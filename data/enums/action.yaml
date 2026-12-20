@@ -1,0 +1,586 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  # Subsystem SQL definitions own metadata; this manifest pins shared names.
+  source: sql/actions.sql
+  lua:
+    table: bahamut.action
+
+values:
+  FOUL_BITE:
+    id: 23144
+  MAGITEK_CANNON:
+    id: 23224
+  STICKY_TONGUE:
+    id: 23262
+  RANINE_STARE:
+    id: 23263
+  SLIMY_SECRETION:
+    id: 23264
+  LIVID_LAP:
+    id: 23265
+  GUT_PRESS:
+    id: 23266
+  RANINE_GLARE:
+    id: 23269
+  BOMB_TOSS_23311:
+    id: 23311
+  BOMB_TOSS_23312:
+    id: 23312
+  FIRECRACKER_SHOWER:
+    id: 23315
+  BREATH_OF_THE_LION:
+    id: 23456
+  VOICE_OF_THE_LION:
+    id: 23457
+  BREATH_OF_THE_DRAGON:
+    id: 23458
+  VOICE_OF_THE_DRAGON:
+    id: 23459
+  BREATH_OF_THE_RAM:
+    id: 23460
+  VOICE_OF_THE_RAM:
+    id: 23461
+  DISSENT_OF_THE_BAT:
+    id: 23462
+  CHAOTIC_CHORUS:
+    id: 23463
+  THE_SCORPIONS_STING:
+    id: 23464
+  SECOND_WIND:
+    id: 27100
+  BLINDSIDE:
+    id: 27101
+  TAUNT:
+    id: 27102
+  FEATHERFOOT:
+    id: 27103
+  FISTS_OF_FIRE:
+    id: 27104
+  FISTS_OF_EARTH:
+    id: 27105
+  HUNDRED_FISTS:
+    id: 27106
+  SPINNING_HEEL:
+    id: 27107
+  SHOULDER_TACKLE:
+    id: 27108
+  FISTS_OF_WIND:
+    id: 27109
+  PUMMEL:
+    id: 27110
+  CONCUSSIVE_BLOW:
+    id: 27111
+  SIMIAN_THRASH:
+    id: 27112
+  AURA_PULSE:
+    id: 27113
+  POUNCE:
+    id: 27114
+  DEMOLISH:
+    id: 27115
+  HOWLING_FIST:
+    id: 27116
+  SUCKER_PUNCH:
+    id: 27117
+  DRAGON_KICK:
+    id: 27118
+  HAYMAKER:
+    id: 27119
+  SENTINEL:
+    id: 27140
+  AEGIS_BOON:
+    id: 27141
+  RAMPART:
+    id: 27142
+  TEMPERED_WILL:
+    id: 27143
+  OUTMANEUVER:
+    id: 27144
+  FLASH:
+    id: 27145
+  COVER:
+    id: 27146
+  DIVINE_VEIL:
+    id: 27147
+  HALLOWED_GROUND:
+    id: 27148
+  HOLY_SUCCOR:
+    id: 27149
+  FAST_BLADE:
+    id: 27150
+  FLAT_BLADE:
+    id: 27151
+  SAVAGE_BLADE:
+    id: 27152
+  GORING_BLADE:
+    id: 27153
+  RIOT_BLADE:
+    id: 27154
+  RAGE_OF_HALONE:
+    id: 27155
+  SHIELD_BASH:
+    id: 27156
+  WAR_DRUM:
+    id: 27157
+  PHALANX:
+    id: 27158
+  SPIRITS_WITHIN:
+    id: 27159
+  PROVOKE:
+    id: 27180
+  FORESIGHT:
+    id: 27181
+  BLOODBATH:
+    id: 27182
+  BERSERK:
+    id: 27183
+  RAMPAGE:
+    id: 27184
+  ENDURING_MARCH:
+    id: 27185
+  VENGEANCE:
+    id: 27186
+  ANTAGONIZE:
+    id: 27187
+  COLLUSION:
+    id: 27188
+  MIGHTY_STRIKES:
+    id: 27189
+  HEAVY_SWING:
+    id: 27190
+  SKULL_SUNDER:
+    id: 27191
+  STEEL_CYCLONE:
+    id: 27192
+  BRUTAL_SWING:
+    id: 27193
+  MAIM:
+    id: 27194
+  GODSBANE:
+    id: 27195
+  PATH_OF_THE_STORM:
+    id: 27196
+  WHIRLWIND:
+    id: 27197
+  FRACTURE:
+    id: 27198
+  OVERPOWER:
+    id: 27199
+  HAWKS_EYE:
+    id: 27220
+  QUELLING_STRIKE:
+    id: 27221
+  DECOY:
+    id: 27222
+  CHAMELEON:
+    id: 27223
+  BARRAGE:
+    id: 27224
+  RAGING_STRIKE:
+    id: 27225
+  SWIFTSONG:
+    id: 27226
+  BATTLE_VOICE:
+    id: 27227
+  HEAVY_SHOT:
+    id: 27228
+  LEADEN_ARROW:
+    id: 27229
+  WIDE_VOLLEY:
+    id: 27230
+  QUICK_NOCK:
+    id: 27231
+  RAIN_OF_DEATH:
+    id: 27232
+  PIERCING_ARROW:
+    id: 27233
+  GLOOM_ARROW:
+    id: 27234
+  BLOODLETTER:
+    id: 27235
+  SHADOWBIND:
+    id: 27236
+  BALLAD_OF_MAGI:
+    id: 27237
+  PAEON_OF_WAR:
+    id: 27238
+  MINUET_OF_RIGOR:
+    id: 27239
+  REFILL:
+    id: 27258
+  LIGHT_SHOT:
+    id: 27259
+  INVIGORATE:
+    id: 27260
+  POWER_SURGE:
+    id: 27261
+  LIFE_SURGE:
+    id: 27262
+  DREAD_SPIKE:
+    id: 27263
+  BLOOD_FOR_BLOOD:
+    id: 27264
+  KEEN_FLURRY:
+    id: 27265
+  JUMP:
+    id: 27266
+  ELUSIVE_JUMP:
+    id: 27267
+  DRAGONFIRE_DIVE:
+    id: 27268
+  TRUE_THRUST:
+    id: 27269
+  LEG_SWEEP:
+    id: 27270
+  DOOM_SPIKE:
+    id: 27271
+  DISEMBOWEL:
+    id: 27272
+  HEAVY_THRUST:
+    id: 27273
+  VORPAL_THRUST:
+    id: 27274
+  IMPULSE_DRIVE:
+    id: 27275
+  CHAOS_THRUST:
+    id: 27276
+  RING_OF_TALONS:
+    id: 27277
+  FEINT:
+    id: 27278
+  FULL_THRUST:
+    id: 27279
+  DARK_SEAL:
+    id: 27300
+  RESONANCE:
+    id: 27301
+  EXCRUCIATE:
+    id: 27302
+  NECROGENESIS:
+    id: 27303
+  PARSIMONY:
+    id: 27304
+  CONVERT:
+    id: 27305
+  SLEEP:
+    id: 27306
+  SANGUINE_RITE:
+    id: 27307
+  BLIZZARD:
+    id: 27308
+  BLIZZARA:
+    id: 27309
+  FIRE:
+    id: 27310
+  FIRA:
+    id: 27311
+  FIRAGA:
+    id: 27312
+  THUNDER:
+    id: 27313
+  THUNDARA:
+    id: 27314
+  THUNDAGA:
+    id: 27315
+  BURST:
+    id: 27316
+  SLEEPGA:
+    id: 27317
+  FLARE:
+    id: 27318
+  FREEZE:
+    id: 27319
+  SACRED_PRISM:
+    id: 27340
+  SHROUD_OF_SAINTS:
+    id: 27341
+  CLERIC_STANCE:
+    id: 27342
+  BLISSFUL_MIND:
+    id: 27343
+  PRESENCE_OF_MIND:
+    id: 27344
+  BENEDICTION:
+    id: 27345
+  CURE:
+    id: 27346
+  CURA:
+    id: 27347
+  CURAGA:
+    id: 27348
+  RAISE:
+    id: 27349
+  STONESKIN:
+    id: 27350
+  PROTECT:
+    id: 27351
+  REPOSE:
+    id: 27352
+  AERO:
+    id: 27353
+  AERORA:
+    id: 27354
+  STONE:
+    id: 27355
+  STONERA:
+    id: 27356
+  ESUNA:
+    id: 27357
+  REGEN:
+    id: 27358
+  HOLY:
+    id: 27359
+  EARTHEN_FAVOR:
+    id: 29702
+  STROKE_OF_LUCK:
+    id: 29703
+  NATURES_BOUNTY:
+    id: 29704
+  SHARP_VISION:
+    id: 29705
+  FIELD_MASTERY:
+    id: 29706
+  VETERAN_TRADE:
+    id: 29707
+  WAY_OF_PLENTY:
+    id: 29717
+  KINGS_YIELD:
+    id: 29718
+  SWEAT_OF_BROW:
+    id: 29719
+  STONE_RESOLVE:
+    id: 29721
+  GREEN_MIND:
+    id: 29722
+  CLEVER_ARC:
+    id: 29723
+  MASTER_OF_ROCK:
+    id: 29724
+  MASTER_OF_TIMBER:
+    id: 29725
+  MASTER_OF_FISH:
+    id: 29726
+  TRUTH_OF_MOUNTAINS:
+    id: 29727
+  TRUTH_OF_FORESTS:
+    id: 29728
+  TRUTH_OF_SEAS:
+    id: 29729
+  NALDTHALS_WARD:
+    id: 29730
+  MENPHINAS_WARD:
+    id: 29731
+  NOPHICAS_WARD:
+    id: 29732
+  LLYMLAENS_WARD:
+    id: 29733
+  THALIAKS_WARD:
+    id: 29734
+  BYREGOTS_WARD:
+    id: 29735
+  DEEP_VIGOR:
+    id: 29736
+  BRUNT_FORCE:
+    id: 29737
+  DEFT_GRASP:
+    id: 29738
+  SOLID_REASON:
+    id: 29739
+  AGELESS_WORDS:
+    id: 29740
+  TIDAL_FAITH:
+    id: 29741
+  FINGERPRINTS_OF_THE_GODS:
+    id: 29742
+  LAY_OF_THE_LAND:
+    id: 29801
+  LAY_OF_THE_LAND_II:
+    id: 29802
+  LAY_OF_THE_LAND_III:
+    id: 29803
+  LAY_OF_THE_LAND_IV:
+    id: 29804
+  LAY_OF_THE_LAND_V:
+    id: 29805
+  LAY_OF_THE_LAND_VI:
+    id: 29806
+  LAY_OF_THE_LAND_VII:
+    id: 29807
+  LAY_OF_THE_LAND_VIII:
+    id: 29808
+  LAY_OF_THE_LAND_IX:
+    id: 29809
+  LAY_OF_THE_LAND_X:
+    id: 29810
+  ARBOR_CALL:
+    id: 29811
+  ARBOR_CALL_II:
+    id: 29812
+  ARBOR_CALL_III:
+    id: 29813
+  ARBOR_CALL_IV:
+    id: 29814
+  ARBOR_CALL_V:
+    id: 29815
+  ARBOR_CALL_VI:
+    id: 29816
+  ARBOR_CALL_VII:
+    id: 29817
+  ARBOR_CALL_VIII:
+    id: 29818
+  ARBOR_CALL_IX:
+    id: 29819
+  ARBOR_CALL_X:
+    id: 29820
+  GULLEYE:
+    id: 29821
+  GULLEYE_II:
+    id: 29822
+  GULLEYE_III:
+    id: 29823
+  GULLEYE_IV:
+    id: 29824
+  GULLEYE_V:
+    id: 29825
+  GULLEYE_VI:
+    id: 29826
+  GULLEYE_VII:
+    id: 29827
+  GULLEYE_VIII:
+    id: 29828
+  GULLEYE_IX:
+    id: 29829
+  GULLEYE_X:
+    id: 29830
+  PROSPECT:
+    id: 29831
+  PROSPECT_II:
+    id: 29832
+  PROSPECT_III:
+    id: 29833
+  PROSPECT_IV:
+    id: 29834
+  PROSPECT_V:
+    id: 29835
+  PROSPECT_VI:
+    id: 29836
+  PROSPECT_VII:
+    id: 29837
+  PROSPECT_VIII:
+    id: 29838
+  PROSPECT_IX:
+    id: 29839
+  PROSPECT_X:
+    id: 29840
+  TRIANGULATE:
+    id: 29841
+  TRIANGULATE_II:
+    id: 29842
+  TRIANGULATE_III:
+    id: 29843
+  TRIANGULATE_IV:
+    id: 29844
+  TRIANGULATE_V:
+    id: 29845
+  TRIANGULATE_VI:
+    id: 29846
+  TRIANGULATE_VII:
+    id: 29847
+  TRIANGULATE_VIII:
+    id: 29848
+  TRIANGULATE_IX:
+    id: 29849
+  TRIANGULATE_X:
+    id: 29850
+  DOWSE:
+    id: 29851
+  DOWSE_II:
+    id: 29852
+  DOWSE_III:
+    id: 29853
+  DOWSE_IV:
+    id: 29854
+  DOWSE_V:
+    id: 29855
+  DOWSE_VI:
+    id: 29856
+  DOWSE_VII:
+    id: 29857
+  DOWSE_VIII:
+    id: 29858
+  DOWSE_IX:
+    id: 29859
+  DOWSE_X:
+    id: 29860
+  WRIST_FLICK:
+    id: 29861
+  BEASTKIN_ELUDER:
+    id: 29862
+  SEEDKIN_ELUDER:
+    id: 29863
+  WAVEKIN_ELUDER:
+    id: 29864
+  SPOKEN_ELUDER:
+    id: 29865
+  ASHKIN_ELUDER:
+    id: 29866
+  SCALEKIN_ELUDER:
+    id: 29867
+  VILEKIN_ELUDER:
+    id: 29868
+  CLOUDKIN_ELUDER:
+    id: 29869
+  SOULKIN_ELUDER:
+    id: 29870
+  VOIDSENT_ELUDER:
+    id: 29871
+  FORGEKIN_ELUDER:
+    id: 29872
+  STEALTH:
+    id: 29873
+  STEALTH_II:
+    id: 29874
+  STEALTH_III:
+    id: 29875
+  STEALTH_IV:
+    id: 29876
+
+comments:
+  SPELL: C++ Magic category; name kept for the effect-script callers
+
+tables:
+  - lua:
+      table: bahamut.actionType
+    values:
+      NONE: 0
+      PHYSICAL: 1
+      MAGIC: 2
+      HEAL: 3
+      STATUS: 4
+  - lua:
+      table: bahamut.actionProperty
+      value_format: hex
+    values:
+      NONE: 0
+      PHYSICAL: 1
+      MAGIC: 2
+      HEAL: 4
+      STATUS: 8
+      RANGED: 16
+  - lua:
+      table: bahamut.commandType
+      comment: |-
+        Mirrors BattleCommandType. skill.getCommandType() returns these values and
+        effect scripts compare against them, so a mismatch silently breaks every proc.
+    native:
+      header: src/map/battle/battle_command_request.h
+      enum: BattleCommandType
+    values:
+      NONE: None
+      AUTO_ATTACK: AutoAttack
+      ABILITY: Ability
+      SPELL: Magic
+      WEAPONSKILL: WeaponSkill
+      RANGE: Range
+      ITEM: Item

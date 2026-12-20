@@ -1,0 +1,147 @@
+-----------------------------------
+-- Regional chocobo caravan escort
+-- Client UI: xivl-client-scripts:docs/content-director-ui-contracts.md.
+-----------------------------------
+
+require('globals/caravan')
+
+---@type BahamutContentScript
+local content = Caravan:new{ name = bahamut.caravan.areaName }
+
+-- Speed, timeout, arrival radius and HP warning thresholds.
+local speed = 5
+local limitSeconds = 5 * 60
+local arrivalRadius = 2
+
+local function finish(player, area, state, success)
+    state.outcome = success
+    if success then
+        local route = state.route
+        area:getContentDirector():completeCaravan(route.cargo, route.company, route.offset)
+    end
+
+    -- Teardown clears the run, so presence is asked before the close.
+    local ownerPresent = content:ownerPresent(player, area)
+    area:contentFinished()
+    if ownerPresent then
+        local route = state.route
+        getWorldManager():warpToPublicArea(player, route.x, route.y, route.z, route.rot)
+    end
+end
+
+function content.onCreate(player, area, director)
+    local route, managerClass = bahamut.caravan.routeForZone(player:getZoneId())
+    assert(route)
+    local chocobo = assert(getWorldManager().spawnBattleNpcById(route.first, area))
+    local manager = assert(area:spawnActor(managerClass, 'Caravan_Manager', route.x, route.y, route.z, route.rot))
+    director:addMember(player)
+    director:addMember(director)
+    director:addMember(chocobo)
+    director:addMember(manager)
+    director:startContentGroup()
+    local now = player:getServerTime()
+    content:begin(area,
+        {
+            route = route,
+            ownerId = player.actorId,
+            chocoboId = chocobo.actorId,
+            finishTime = now + limitSeconds,
+            lastTime = 0,
+            distance = 0,
+            wave = 0,
+            waiting = false,
+            engaged = {},
+            uiInitialized = false,
+        })
+end
+
+function content.onUpdate(player, area, director)
+    local state = content:runOf(area)
+    if not state then
+        return
+    end
+
+    local now = area.runElapsedSeconds
+    if player:isDead() or player:getHP() <= 0 or now >= limitSeconds or not content:ownerPresent(player, area) then
+        finish(player, area, state, false)
+        return
+    end
+
+    if not area.warpComplete then
+        state.lastTime = now
+        return
+    end
+
+    local chocobo
+    for _, ally in ipairs(area:getAllies()) do
+        if ally.actorId == state.chocoboId then
+            chocobo = ally
+        end
+    end
+
+    -- Losing the escort fails before any arrival or clear can win.
+    if not chocobo or chocobo:getHP() <= 0 then
+        finish(player, area, state, false)
+        return
+    end
+
+    if state.outcome ~= nil then
+        finish(player, area, state, state.outcome)
+        return
+    end
+
+    local delta = math.max(0, now - state.lastTime)
+    state.lastTime = now
+    local mobs = area:getMobs()
+    for _, mob in ipairs(mobs) do
+        if not state.engaged[mob.actorId] then
+            state.engaged[mob.actorId] = true
+            mob:addBaseEnmity(chocobo)
+            mob:engage(chocobo)
+        end
+    end
+
+    if state.waiting then
+        if #mobs == 0 then
+            state.waiting = false
+        end
+
+        delta = 0
+    end
+
+    local route = state.route
+    -- Two two-attacker waves at one-third and two-thirds distance.
+    local stop = route.distance * (state.wave + 1) / 3
+    state.distance = math.min(route.distance, state.distance + speed * delta)
+    if state.wave < 2 and state.distance >= stop then
+        state.distance = stop
+        for index = 1, 2 do
+            local mob = assert(getWorldManager().spawnBattleNpcById(route.first + 1 + state.wave * 2 + index - 1, area))
+            director:addMember(mob)
+        end
+
+        state.wave = state.wave + 1
+        state.waiting = true
+    end
+
+    local x = route.x + math.sin(route.rot) * state.distance
+    local z = route.z + math.cos(route.rot) * state.distance
+    chocobo:moveTo(x, route.y, z, route.rot)
+    local ratio = chocobo:getHP() / math.max(1, chocobo:getMaxHP())
+    local hpStatus = ratio <= 0.25 and 3 or (ratio <= 0.5 and 2 or 1)
+    director:updateCaravan(not state.uiInitialized, state.finishTime, math.floor(state.distance * 100 / route.distance),
+        state.waiting and 2 or 1, hpStatus, x, route.y, z)
+    state.uiInitialized = true
+    if not state.waiting and state.wave == 2 and route.distance - state.distance <= arrivalRadius then
+        finish(player, area, state, true)
+    end
+end
+
+function content.onAbort(player, area, director)
+    local state = content:runOf(area)
+    if state then
+        finish(player, area, state, false)
+    end
+end
+
+return content

@@ -1,0 +1,2658 @@
+_note: 'Bahamut-authored data: per-actor quest-ENpc event-condition table for the starter zone opener cast (Gridania/Limsa/Ul''dah crowd NPCs, the Man0u1/Man0l1/Man0g1 private-area casts, the Echo-vision Yda/Papalymo pair, and quest NPCs such as Flame Lieutenant Aubrey that later content registers). Each record is one QuestEnpcRegistry entry: the actor class, its spawn unique_id (and any alternate unique_ids a shared class answers to across private areas), the quest flag graphic, and the talk/notice/emote/push event conditions the client expects to see armed for that actor. No upstream source; curated directly from the prior hand-coded registry against actor_class.sql and the town seed data.'
+entries:
+- actorClassId: kQuestEnpcYdaActorClassId
+  uniqueId: Yda
+  flagGraphic: Map
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  noticeEventConditions:
+  - {unknown1: 0, unknown2: 0, conditionName: noticeEvent}
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 30.0, outwards: false}
+- actorClassId: kQuestEnpcPapalymoActorClassId
+  uniqueId: Papalymo
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  noticeEventConditions:
+  - {unknown1: 0, unknown2: 0, conditionName: noticeEvent}
+- actorClassId: 1000017
+  uniqueId: Farrimond
+  altUniqueIds: [Man0g1_Pa3_Farrimond, Man0g1_Pa4_Farrimond, Man2g0_Farrimond]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000683
+  uniqueId: Cecilia
+  altUniqueIds: [Man0g1_Pa3_Cecilia, Man0g1_Pa4_Cecilia]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000680
+  uniqueId: Swethyna
+  altUniqueIds: [Man0g1_Swethyna_Echo]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000876
+  uniqueId: Tkebbe
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  altUniqueIds: [Man2g0_Tkebbe]
+- actorClassId: 1000951
+  uniqueId: Lonsygg
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1099046
+  uniqueId: Gridania_Opening_Exit
+  altUniqueIds: [Uldah_Opening_Exit]
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 30.0, outwards: false}
+- actorClassId: 1099047
+  uniqueId: Gridania_Blocker1
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 30.0, outwards: false}
+- actorClassId: 1000438
+  uniqueId: Well_Traveled_Merchant
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000439
+  uniqueId: Tipsy_Adventurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000440
+  uniqueId: Cultivated_Tender
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000441
+  uniqueId: Anxious_Adventurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000442
+  uniqueId: Baby_Faced_Adventurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000443
+  uniqueId: Austere_Adventurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000444
+  uniqueId: Undignified_Adventurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000445
+  uniqueId: Shadowy_Traveler
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000446
+  uniqueId: Astute_Merchant
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000447
+  uniqueId: Voluptuous_Vixen
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000448
+  uniqueId: Indifferent_Passerby
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000449
+  uniqueId: Prattling_Adventurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000450
+  uniqueId: Lanky_Traveler
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000451
+  uniqueId: Grinning_Adventurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001652
+  uniqueId: Rostnsthal
+  altUniqueIds: [Exc306_Rostnsthal]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 30.0, outwards: false}
+- actorClassId: 1090025
+  uniqueId: Exit_Door
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 30.0, outwards: false}
+- actorClassId: 1000151
+  uniqueId: Hob
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  altUniqueIds: [Man2l0_Instance_Hob, Man2l0_Echo_Hob]
+- actorClassId: 1500004
+  uniqueId: Gert
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1500005
+  uniqueId: Lorhzant
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000261
+  uniqueId: Muscle_Bound_Deckhand
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000260
+  uniqueId: Pearly_Toothed_Porter
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1290002
+  uniqueId: Privatearea_Exit
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 30.0, outwards: false}
+- actorClassId: 1000042
+  uniqueId: Ascilia
+  altUniqueIds: [Man0u1_Ascilia_Echo, Man1u0_Ascilia, Man2u0_Ascilia_Coach]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 30.0, outwards: false}
+- actorClassId: 1000186
+  uniqueId: Warburton
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000840
+  uniqueId: Rururaji
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001490
+  uniqueId: Big_Bellied_Barker
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001491
+  uniqueId: Fretful_Farmhand
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001492
+  uniqueId: Debauched_Demoness
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001493
+  uniqueId: Dapper_Dan
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001494
+  uniqueId: Loutish_Lad
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001495
+  uniqueId: Gil_Digging_Mistress
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001496
+  uniqueId: Twittering_Tomboy
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001644
+  uniqueId: Stocky_Stranger
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090372
+  uniqueId: Exit_Trigger
+  altUniqueIds: [Blocker1, Blocker2]
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- {actorClassId: 1090373, uniqueId: Opening_Stoper_Uldah, flagGraphic: None}
+- actorClassId: 1000401
+  uniqueId: Keen_Eyed_Merchant
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001042
+  uniqueId: High_Spirited_Fellow
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001044
+  uniqueId: Disreputable_Midlander
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001112
+  uniqueId: Long_Legged_Lady
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001645
+  uniqueId: Large_Lunged_Laborer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001646
+  uniqueId: Tooth_Grinding_Traveler
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001647
+  uniqueId: Full_Lipped_Fille
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1500129
+  uniqueId: Yayatoki
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000841
+  uniqueId: Momodi
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  altUniqueIds: [Man1u0_Momodi]
+- actorClassId: 1000807
+  uniqueId: Man0u1_Qs_Overcompetitive_Adv
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000864
+  uniqueId: Otopa_Pottopa
+  altUniqueIds: [Man0u1_Qs_Otopa_Pottopa]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000936
+  uniqueId: Man0u1_Qs_Undaunted_Adventurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000937
+  uniqueId: Man0u1_Qs_Greedy_Merchant
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000938
+  uniqueId: Man0u1_Qs_Lionhearted_Adv
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000939
+  uniqueId: Man0u1_Qs_Spry_Salesman
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000940
+  uniqueId: Man0u1_Qs_Upbeat_Adventurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000941
+  uniqueId: Man0u1_Qs_Seemingly_Calm_Adv
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000948
+  uniqueId: Man0u1_Qs_Thancred
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  altUniqueIds: [Man1u0_Thancred, Man1u0_Thancred_Funeral]
+- actorClassId: 1000950
+  uniqueId: Elecotte
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000635
+  uniqueId: Hnaufrid
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000863
+  uniqueId: Lulutsu
+  altUniqueIds: [Man0u1_Lulutsu_Lobby]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000962
+  uniqueId: Papawa
+  altUniqueIds: [Man0u1_Papawa_Lobby]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000965
+  uniqueId: Abylgo_Hamylgo
+  altUniqueIds: [Man0u1_Abylgo_Hamylgo]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000964
+  uniqueId: Fruhybolg
+  altUniqueIds: [Man0u1_Fruhybolg]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000967
+  uniqueId: Swerdahrm
+  altUniqueIds: [Man0u1_Swerdahrm]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000969
+  uniqueId: Man0u1_Qmhalawi
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001020
+  uniqueId: Man0u1_Undefeated_Gladiator
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000995
+  uniqueId: Man0u1_Poorly_Outfitted_Glad
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000999
+  uniqueId: Man0u1_Disheartened_Gladiator
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000997
+  uniqueId: Man0u1_Aggrieved_Gladiator
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090283
+  uniqueId: Man0u1_Arena_Gate_Trig
+  altUniqueIds: [Man0u1_Coliseum_Entry_Trig, Man1u0_Room_Trig]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  noticeEventConditions:
+  - {unknown1: 0, unknown2: 1, conditionName: noticeEvent}
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 12.0, outwards: false, silent: false}
+- actorClassId: 1090286
+  uniqueId: Man0u1_Stairs_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false, silent: false}
+- actorClassId: 1090288
+  uniqueId: Man0u1_Stage_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false, silent: false}
+- actorClassId: 1000861
+  uniqueId: Linette
+  altUniqueIds: [Man0u1_Linette_Scene]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000637
+  uniqueId: Shilgen
+  altUniqueIds: [Man0u1_Shilgen]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001203
+  uniqueId: Tyago_Moui
+  altUniqueIds: [Man0u1_Tyago_Moui]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001286
+  uniqueId: Man0u1_Nittma_Guttma
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001054
+  uniqueId: Man0u1_Corguevais_Scene
+  altUniqueIds: [Man0u1_Corguevais_Echo, Man1u0_Corguevais]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000842
+  uniqueId: Man0u1_Flhaminn_Teach
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  emoteEventConditions:
+  - {unknown1: 4, unknown2: 0, emoteId: 103, conditionName: emoteDefault1}
+  - {unknown1: 4, unknown2: 0, emoteId: 108, conditionName: emoteDefault2}
+  - {unknown1: 4, unknown2: 0, emoteId: 121, conditionName: emoteDefault3}
+  - {unknown1: 4, unknown2: 0, emoteId: 125, conditionName: emoteDefault4}
+  - {unknown1: 4, unknown2: 0, emoteId: 140, conditionName: emoteDefault5}
+  - {unknown1: 4, unknown2: 0, emoteId: 135, conditionName: emoteDefault6}
+- actorClassId: 1000038
+  uniqueId: Man0u1_Flhaminn_Echo
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  altUniqueIds: [Man1u0_Flhaminn, Man1u0_Flhaminn_Bridge, Man2u0_Flhaminn_Coach, Man2u0_Flhaminn_Sickroom]
+- actorClassId: 1001283
+  uniqueId: Man0u1_Manic_Miner
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  emoteEventConditions:
+  - {unknown1: 4, unknown2: 0, emoteId: 103, conditionName: emoteDefault1}
+  - {unknown1: 4, unknown2: 0, emoteId: 108, conditionName: emoteDefault2}
+  - {unknown1: 4, unknown2: 0, emoteId: 121, conditionName: emoteDefault3}
+  - {unknown1: 4, unknown2: 0, emoteId: 125, conditionName: emoteDefault4}
+  - {unknown1: 4, unknown2: 0, emoteId: 140, conditionName: emoteDefault5}
+  - {unknown1: 4, unknown2: 0, emoteId: 135, conditionName: emoteDefault6}
+- actorClassId: 1001284
+  uniqueId: Man0u1_Maddened_Miner
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  emoteEventConditions:
+  - {unknown1: 4, unknown2: 0, emoteId: 103, conditionName: emoteDefault1}
+  - {unknown1: 4, unknown2: 0, emoteId: 108, conditionName: emoteDefault2}
+  - {unknown1: 4, unknown2: 0, emoteId: 121, conditionName: emoteDefault3}
+  - {unknown1: 4, unknown2: 0, emoteId: 125, conditionName: emoteDefault4}
+  - {unknown1: 4, unknown2: 0, emoteId: 140, conditionName: emoteDefault5}
+  - {unknown1: 4, unknown2: 0, emoteId: 135, conditionName: emoteDefault6}
+- actorClassId: 1001287
+  uniqueId: Man0u1_Maudlin_Miner
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001288
+  uniqueId: Man0u1_Mocking_Miner
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001289
+  uniqueId: Man0u1_Monitoring_Miner
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001290
+  uniqueId: Man0u1_Displeased_Dancer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000690
+  uniqueId: Man0u1_Muscular_Miner
+  altUniqueIds: [Man0u1_Muscular_Miner_Ward]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000981
+  uniqueId: Man0u1_Closefisted_Woman
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000895
+  uniqueId: Man0u1_Astonished_Adv
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000857
+  uniqueId: Man0u1_Popokkuli
+  altUniqueIds: [Popokkuli]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000858
+  uniqueId: Man0u1_Seserukka
+  altUniqueIds: [Seserukka]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090285
+  uniqueId: Gate_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 10.0, outwards: false, silent: false}
+- actorClassId: 1090077
+  uniqueId: Man0u1_Camp_Echo_Trig
+  flagGraphic: None
+  noticeEventConditions:
+  - {unknown1: 0, unknown2: 1, conditionName: noticeEvent}
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 10.0, outwards: false, silent: false}
+  altUniqueIds: [Man1u0_Bridge_Trig]
+- actorClassId: 1000808
+  uniqueId: Man0u1_Untidy_Outlander
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000809
+  uniqueId: Man0u1_Malnourished_Midlander
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000817
+  uniqueId: Man0u1_Helpless_Hyur
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000597
+  uniqueId: Nogeloix
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000634
+  uniqueId: Kylene
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090119
+  uniqueId: Ward_Door
+  flagGraphic: None
+  noticeEventConditions:
+  - {unknown1: 0, unknown2: 1, conditionName: noticeEvent}
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false, silent: false}
+- actorClassId: 1090121
+  uniqueId: Man0u1_Seq100_Trig
+  flagGraphic: None
+  noticeEventConditions:
+  - {unknown1: 0, unknown2: 1, conditionName: noticeEvent}
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 2.0, outwards: false, silent: false}
+- actorClassId: 1090120
+  uniqueId: Man0u1_Seq105_Trig
+  flagGraphic: None
+  noticeEventConditions:
+  - {unknown1: 0, unknown2: 1, conditionName: noticeEvent}
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 2.0, outwards: false, silent: false}
+- actorClassId: 1000689
+  uniqueId: Man0u1_Slowwitted_Miner
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000699
+  uniqueId: Man0u1_Qualmish_Miner
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001207
+  uniqueId: Man0u1_Worrisome_Assistant
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  altUniqueIds: [Man2u0_Worrisome_Assistant, Man2u0_Worrisome_Assistant2]
+- actorClassId: 1001210
+  uniqueId: Man0u1_Wellwashed_Leech
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  altUniqueIds: [Man2u0_Wellwashed_Leech, Man2u0_Wellwashed_Leech2]
+- actorClassId: 1600040
+  uniqueId: Pamisolaux
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1600042
+  uniqueId: Nortmoen
+  altUniqueIds: [Man0u1_Nortmoen]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000001
+  uniqueId: Yshtola
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  altUniqueIds: [Man2l0_Echo2_Yshtola, Man1l0_Echo_Yshtola, Com0l5_Yshtola_Bridge]
+- actorClassId: 1000075
+  uniqueId: Crapulous_Adventurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000076
+  uniqueId: Duplicitous_Trader
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000077
+  uniqueId: Debonair_Pirate
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000098
+  uniqueId: Onyx_Haired_Adventurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000099
+  uniqueId: Skittish_Adventurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000100
+  uniqueId: Relaxing_Adventurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000137
+  uniqueId: Man0l1_Baderon
+  altUniqueIds: [Baderon, Man1l0_Echo_Baderon]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000167
+  uniqueId: Mytesyn
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001643
+  uniqueId: Cocksure_Cockswain
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001649
+  uniqueId: Sententious_Sellsword
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001650
+  uniqueId: Solicitous_Sellsword
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000138
+  uniqueId: Charlys
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000152
+  uniqueId: Isaudorel
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000472
+  uniqueId: Merlzirn
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090001
+  uniqueId: Msk_Trigger
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 30.0, outwards: false}
+- actorClassId: 1000096
+  uniqueId: Man0l1_Nervous_Barracuda
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000097
+  uniqueId: Man0l1_Intimidating_Barracuda
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000107
+  uniqueId: Man0l1_Overeager_Barracuda
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000108
+  uniqueId: Man0l1_Sophisticated_Barracuda
+  altUniqueIds: [Man1l0_Echo2_Sophisticated_Cuda]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000109
+  uniqueId: Man0l1_Smirking_Barracuda
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000142
+  uniqueId: Man0l1_Mannskoen
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000161
+  uniqueId: Totoruto
+  altUniqueIds: [Man0l1_Totoruto]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000869
+  uniqueId: Man0l1_Adventurer1
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000870
+  uniqueId: Man0l1_Adventurer2
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000871
+  uniqueId: Man0l1_Adventurer3
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090003
+  uniqueId: Echo_Exit_Trigger
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 30.0, outwards: false}
+  altUniqueIds: [Push_Msk]
+- actorClassId: 1000153
+  uniqueId: Nnmulika
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000155
+  uniqueId: Man0l1_Fsh_Sisipu
+  altUniqueIds: [Sisipu]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  emoteEventConditions:
+  - {unknown1: 4, unknown2: 0, emoteId: 105, conditionName: emoteDefault1}
+  - {unknown1: 4, unknown2: 0, emoteId: 107, conditionName: emoteDefault2}
+  - {unknown1: 4, unknown2: 0, emoteId: 129, conditionName: emoteDefault3}
+  - {unknown1: 4, unknown2: 0, emoteId: 128, conditionName: emoteDefault4}
+  - {unknown1: 4, unknown2: 0, emoteId: 118, conditionName: emoteDefault5}
+  - {unknown1: 4, unknown2: 0, emoteId: 116, conditionName: emoteDefault6}
+- actorClassId: 1090004
+  uniqueId: Seafld0_Push_Limsa_Entrance
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 30.0, outwards: false}
+- actorClassId: 1090006
+  uniqueId: FSH_Trigger
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 30.0, outwards: false}
+- actorClassId: 1000156
+  uniqueId: Man0l1_Fld1_Sisipu
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000091
+  uniqueId: Man0l1_Fld1_Windworn_Corpse
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000092
+  uniqueId: Man0l1_Fld1_Glassyeyed_Corpse
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000378
+  uniqueId: Man0l1_Fld1_Fearstricken_Corpse
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000144
+  uniqueId: Bodenolf
+  altUniqueIds: [Man0l1_Bodenolf]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000145
+  uniqueId: Man0l1_Hnaanza
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000111
+  uniqueId: Man0l1_Tattooed_Pirate
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  altUniqueIds: [Com0l5_Tattooed_Pirate]
+- actorClassId: 1000135
+  uniqueId: Iofa
+  altUniqueIds: [Man0l1_Iofa]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000176
+  uniqueId: Man0l1_Mimidoa
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000163
+  uniqueId: Joellaut
+  altUniqueIds: [Man0l1_Joellaut]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000247
+  uniqueId: Man0l1_Werner
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000267
+  uniqueId: Hihine
+  altUniqueIds: [Man0l1_Hihine]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000268
+  uniqueId: Trinne
+  altUniqueIds: [Man0l1_Trinne]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090007
+  uniqueId: Man0l1_Trigger_Armbsm
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 30.0, outwards: false}
+- actorClassId: 1000230
+  uniqueId: Miounne
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000458
+  uniqueId: Vkorolon
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000562
+  uniqueId: Wispily_Whiskered_Woodworker
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  altUniqueIds: [Man2g0_Wispily_Woodworker]
+- actorClassId: 1001057
+  uniqueId: Amiable_Adventurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001058
+  uniqueId: Morose_Merchant
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001059
+  uniqueId: Narrow_Eyed_Adventurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001060
+  uniqueId: Well_Bundled_Adventurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001062
+  uniqueId: Beaming_Adventurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001648
+  uniqueId: Unconcerned_Passerby
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000231
+  uniqueId: Hereward
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000234
+  uniqueId: Man0g1_Soileine
+  altUniqueIds: [Man0g1_Soileine_Echo]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000033
+  uniqueId: Man0g1_Oapppesi_Echo
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  altUniqueIds: [Man2g0_Oapppesi_Hold, Man2g0_Oapppesi_Fane]
+- actorClassId: 1000009
+  uniqueId: Man0g1_Yda_Echo
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  altUniqueIds: [Man2g0_Yda_Fane, Man2g0_Yda_Festival, Man2g0_Yda_Echo]
+- actorClassId: 1000010
+  uniqueId: Man0g1_Papalymo_Echo
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  altUniqueIds: [Man2g0_Papalymo_Fane, Man2g0_Papalymo_Festival, Man2g0_Papalymo_Echo, Com0g5_Papalymo_City, Com0g5_Papalymo_Field]
+- actorClassId: 1000372
+  uniqueId: Man0g1_Ingram_Echo
+  altUniqueIds: [Cnj306_Ingram]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000460
+  uniqueId: Man0g1_Hetzkin_Echo
+  altUniqueIds: [Man0g1_Hetzkin_Fane]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000513
+  uniqueId: Man0g1_Gugula_Echo
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000737
+  uniqueId: Man0g1_Biddy_Echo
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000956
+  uniqueId: Man0g1_Challinie_Echo
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090200
+  uniqueId: Man0g1_Cnj_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 12.0, outwards: false}
+  altUniqueIds: [Man0g1_Cnj_Trig_2]
+- actorClassId: 1000236
+  uniqueId: Opyltyl
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000410
+  uniqueId: Man0g1_Aunillie_Drill
+  altUniqueIds: [Man0g1_Aunillie_Chat]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  noticeEventConditions:
+  - {unknown1: 0, unknown2: 0, conditionName: noticeEvent}
+  emoteEventConditions:
+  - {unknown1: 4, unknown2: 0, emoteId: 108, conditionName: emoteDefault1}
+- actorClassId: 1000409
+  uniqueId: Man0g1_Nicollaux_Drill
+  altUniqueIds: [Man0g1_Nicollaux_Chat]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  noticeEventConditions:
+  - {unknown1: 0, unknown2: 0, conditionName: noticeEvent}
+  emoteEventConditions:
+  - {unknown1: 4, unknown2: 0, emoteId: 107, conditionName: emoteDefault1}
+- actorClassId: 1000239
+  uniqueId: Man0g1_Sansa_Drill
+  altUniqueIds: [Man0g1_Sansa_Chat, Com0g5_Sansa]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  noticeEventConditions:
+  - {unknown1: 0, unknown2: 0, conditionName: noticeEvent}
+  emoteEventConditions:
+  - {unknown1: 4, unknown2: 0, emoteId: 105, conditionName: emoteDefault1}
+- actorClassId: 1000238
+  uniqueId: Man0g1_Powle_Drill
+  altUniqueIds: [Man0g1_Powle_Chat]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  noticeEventConditions:
+  - {unknown1: 0, unknown2: 0, conditionName: noticeEvent}
+  emoteEventConditions:
+  - {unknown1: 4, unknown2: 0, emoteId: 106, conditionName: emoteDefault1}
+- actorClassId: 1000412
+  uniqueId: Man0g1_Ryd_Drill
+  altUniqueIds: [Man0g1_Ryd_Chat]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  noticeEventConditions:
+  - {unknown1: 0, unknown2: 0, conditionName: noticeEvent}
+  emoteEventConditions:
+  - {unknown1: 4, unknown2: 0, emoteId: 101, conditionName: emoteDefault1}
+- actorClassId: 1000411
+  uniqueId: Man0g1_Elyn_Drill
+  altUniqueIds: [Man0g1_Elyn_Chat]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  noticeEventConditions:
+  - {unknown1: 0, unknown2: 0, conditionName: noticeEvent}
+  emoteEventConditions:
+  - {unknown1: 4, unknown2: 0, emoteId: 122, conditionName: emoteDefault1}
+- actorClassId: 1000237
+  uniqueId: Man0g1_Fufucha_Drill
+  altUniqueIds: [Man0g1_Fufucha_Chat, Man2g0_Fufucha]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090201
+  uniqueId: Man0g1_Kids_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 12.0, outwards: false}
+- actorClassId: 1090202
+  uniqueId: Man0g1_Gate_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 25.0, outwards: false}
+- actorClassId: 1090203
+  uniqueId: Man0g1_Stump_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 12.0, outwards: false}
+- actorClassId: 1090204
+  uniqueId: Man0g1_Stump_Exit_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 15.0, outwards: true}
+- actorClassId: 1090046
+  uniqueId: Man0g1_Btn_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 12.0, outwards: false}
+- actorClassId: 1000242
+  uniqueId: Willelda
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000243
+  uniqueId: Burchard
+  altUniqueIds: [Man0g1_Pa3_Burchard, Man0g1_Pa4_Burchard, Man2g0_Burchard]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000681
+  uniqueId: Nuala
+  altUniqueIds: [Man0g1_Pa3_Nuala, Man0g1_Pa4_Nuala]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000015
+  uniqueId: Man0g1_Pa3_Tkebbe
+  altUniqueIds: [Man0g1_Pa4_Tkebbe]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000682
+  uniqueId: Man0g1_Pa3_Mansel
+  altUniqueIds: [Man0g1_Pa4_Mansel]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000741
+  uniqueId: Man0g1_Pa3_Jijimaya
+  altUniqueIds: [Man0g1_Pa4_Jijimaya]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000734
+  uniqueId: Man0g1_Pa3_Langloisiert
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000733
+  uniqueId: Man0g1_Pa3_Turstin
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000735
+  uniqueId: Man0g1_Pa3_Helbhanth
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000738
+  uniqueId: Man0g1_Pa3_Pasdevillet
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000465
+  uniqueId: Anaidjaa
+  altUniqueIds: [Man1g0_Anaidjaa_Echo]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000014
+  uniqueId: Man1g0_Fye_Echo
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  altUniqueIds: [Man2g0_Fye_Fane, Man2g0_Fye_Festival]
+- actorClassId: 1000240
+  uniqueId: Man1g0_Zezekuta_Echo
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000466
+  uniqueId: Frances
+  altUniqueIds: [Man1g0_Frances_Echo]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000822
+  uniqueId: Caplan
+  altUniqueIds: [Man1g0_Caplan_Echo]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000622
+  uniqueId: Decima
+  altUniqueIds: [Man1g0_Decima_Echo]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000623
+  uniqueId: Chalyo_Tamlyo
+  altUniqueIds: [Man1g0_Chalyo_Tamlyo_Echo]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000823
+  uniqueId: Ulmhylt
+  altUniqueIds: [Man1g0_Ulmhylt_Echo]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000826
+  uniqueId: Man1g0_Squealing_Sprat_Echo
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  altUniqueIds: [Man2g0_Squealing_Sprat]
+- actorClassId: 1000824
+  uniqueId: Man1g0_Sugar_Schoolgirl_Echo
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  altUniqueIds: [Man2g0_Sugarstrung_Girl]
+- actorClassId: 1000827
+  uniqueId: Man1g0_Deserted_Daughter_Echo
+  altUniqueIds: [Man1g0_Deserted_Daughter_Echo2, Man2g0_Deserted_Daughter]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000828
+  uniqueId: Man1g0_Troublesome_Tomboy_Echo
+  altUniqueIds: [Man1g0_Troublesome_Tomboy_Echo2, Man2g0_Troublesome_Tomboy]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000463
+  uniqueId: Nonolato
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090170
+  uniqueId: Man1g0_Crp_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090171
+  uniqueId: Man1g0_Orchard_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090172
+  uniqueId: Man1g0_Btn_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090173
+  uniqueId: Man1g0_Stump_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090174
+  uniqueId: Man1g0_Stump_Echo_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090175
+  uniqueId: Man1g0_Arc_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1000942
+  uniqueId: Man1u0_Ruminating_Elezen
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000943
+  uniqueId: Man1u0_Well_Dressed_Midlander
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000944
+  uniqueId: Man1u0_Queerly_Coordinated_Lala
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000945
+  uniqueId: Man1u0_Silver_Haired_Seductress
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000946
+  uniqueId: Man1u0_Waxen_Faced_Widower
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000947
+  uniqueId: Man1u0_Lumbering_Lalafell
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000862
+  uniqueId: Gagaruna
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001462
+  uniqueId: Qata_Nelhah
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001455
+  uniqueId: Mammet
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000651
+  uniqueId: Popori
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001504
+  uniqueId: Man1u0_Kochacha
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001505
+  uniqueId: Man1u0_Patient_Crow
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001506
+  uniqueId: Man1u0_Gwenolie
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001507
+  uniqueId: Man1u0_Raginhart
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001867
+  uniqueId: Man1u0_Niellefresne
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  altUniqueIds: [Man1u0_Niellefresne_Funeral]
+- actorClassId: 1000040
+  uniqueId: Man1u0_Popokkuli
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000041
+  uniqueId: Man1u0_Seserukka
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000855
+  uniqueId: Man1u0_Qoqoba
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000039
+  uniqueId: Man1u0_Greinfarr
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000293
+  uniqueId: Deaustie
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000846
+  uniqueId: Yayake
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001424
+  uniqueId: Gegeissa
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001214
+  uniqueId: Man1u0_Downcast_Derelict
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001215
+  uniqueId: Man1u0_Swollen_Eyed_Strumpet
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000887
+  uniqueId: Man1u0_Zssapa
+  altUniqueIds: [Z_Ssapa]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001145
+  uniqueId: Sinette
+  altUniqueIds: [Man1u0_Sinette]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001216
+  uniqueId: Man1u0_Ailing_Roegadyn
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000046
+  uniqueId: Gogofu
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090114
+  uniqueId: Gambhall_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 2.0, outwards: false}
+- actorClassId: 1090045
+  uniqueId: Man1u0_Thauma_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090047
+  uniqueId: Man1u0_Thauma2_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090075
+  uniqueId: Man1u0_Flhaminn_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1000183
+  uniqueId: Man2l0_Echo_Cuda1
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 1, unknown2: 0, conditionName: talkDefault}
+  noticeEventConditions:
+  - {unknown1: 1, unknown2: 0, conditionName: noticeEvent}
+- actorClassId: 1000184
+  uniqueId: Man2l0_Echo_Cuda2
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 1, unknown2: 0, conditionName: talkDefault}
+  noticeEventConditions:
+  - {unknown1: 1, unknown2: 0, conditionName: noticeEvent}
+- actorClassId: 1090386
+  uniqueId: Docks_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090098
+  uniqueId: Man2l0_Echo_Eventdoor1
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 2.0, outwards: false}
+- actorClassId: 1090099
+  uniqueId: Man2l0_Echo_Eventdoor2
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 2.0, outwards: false}
+- actorClassId: 1090085
+  uniqueId: Man2l0_Echo_Push_Dutystart
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090086
+  uniqueId: Man2l0_Seafld2_Push
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090087
+  uniqueId: Man2l0_Seafld3_Push
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090082
+  uniqueId: Man1l0_Seafld1_Push
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090118
+  uniqueId: Man2u0_Sickroom_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 2.0, outwards: false}
+- actorClassId: 1090144
+  uniqueId: Man2u0_Ward_Exit_Trig
+  altUniqueIds: [Man2u0_Corridor_Exit_Trig]
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090141
+  uniqueId: Man2u0_Sickroom_Exit_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090168
+  uniqueId: Man2u0_Phrontistery_Exit_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090169
+  uniqueId: Man2u0_Blackbrush_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090253
+  uniqueId: Arrzaneth_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090131
+  uniqueId: Man2u0_Crypt_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 2.0, outwards: false}
+- actorClassId: 1001277
+  uniqueId: Man2u0_Chapeaued_Chap
+  altUniqueIds: [Man2u0_Chapeaued_Chap2, Merchward_Chapeaued_Chap]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000047
+  uniqueId: Hahayo
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000374
+  uniqueId: Rorojaru
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000235
+  uniqueId: Man2g0_Fight_Oapppesi
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1700030
+  uniqueId: Man2g0_Soileine_Echo
+  altUniqueIds: [Man2g0_Soileine_Echo_25]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000744
+  uniqueId: Man2g0_Disquieted_Lancer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000745
+  uniqueId: Man2g0_Enthusiastic_Archer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000746
+  uniqueId: Man2g0_Embittered_Archer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000747
+  uniqueId: Man2g0_Disconcert_Conjurer
+  altUniqueIds: [Man2g0_Disconcert_Conj_25]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000748
+  uniqueId: Man2g0_Silky_Conjurer
+  altUniqueIds: [Man2g0_Silky_Conjurer_25]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000743
+  uniqueId: Man2g0_Wise_Conjurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000749
+  uniqueId: Man2g0_Enigmatic_Conjurer
+  altUniqueIds: [Man2g0_Enigmatic_Conj_25]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000754
+  uniqueId: Man2g0_Niall
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001873
+  uniqueId: Man2g0_Ursbaen
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000016
+  uniqueId: Man2g0_Ngolbb
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000023
+  uniqueId: Man2g0_Handeloup
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000024
+  uniqueId: Man2g0_Grinnaux
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000825
+  uniqueId: Man2g0_Orphan
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000756
+  uniqueId: Man2g0_Aging_Elezen
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000755
+  uniqueId: Man2g0_Respectable_Roe
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000757
+  uniqueId: Man2g0_Urbane_Elezen
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001488
+  uniqueId: Man2g0_Merry_Old_Matron
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001489
+  uniqueId: Man2g0_Wellgroomed_Woman
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001486
+  uniqueId: Man2g0_Goodwife
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001485
+  uniqueId: Man2g0_Overanimated_Hyur
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001487
+  uniqueId: Man2g0_Fastidious_Fellow
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090178
+  uniqueId: Man2g0_Cnj_Guild_Trig
+  altUniqueIds: [Man206_Nineivies_Trig, Man300_Mesa_Trig]
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090179
+  uniqueId: Man2g0_Amphitheatre_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090180
+  uniqueId: Man2g0_Echo_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- {actorClassId: 1001469, uniqueId: Eldid, flagGraphic: None}
+- {actorClassId: 1000326, uniqueId: Cicely, flagGraphic: None}
+- actorClassId: 1000843
+  uniqueId: Merchward_Minfilia
+  altUniqueIds: [Man206_Ws_Minfilia, Man300_Ws_Minfilia]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001046
+  uniqueId: Merchward_Tataru
+  altUniqueIds: [Man206_Ws_Tataru, Man300_Ws_Tataru]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090160
+  uniqueId: Merchward_Exit_Door
+  altUniqueIds: [Man206_Ws_Exit_Door, Man300_Pw_Exit_Door, Man300_Pw2_Exit_Door, Man300_Ws_Exit_Door]
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 3.0, outwards: false}
+  pushEnabledByDefault: true
+- actorClassId: 1090161
+  uniqueId: Merchward_Office_W_Door
+  altUniqueIds: [Man206_Ws_Office_W_Door, Man300_Pw_Office_W_Door, Man300_Pw2_Office_W_Door, Man300_Ws_Office_W_Door]
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 3.0, outwards: false}
+  pushEnabledByDefault: true
+- actorClassId: 1090162
+  uniqueId: Merchward_Office_E_Door
+  altUniqueIds: [Man206_Ws_Office_E_Door, Man300_Pw_Office_E_Door, Man300_Pw2_Office_E_Door, Man300_Ws_Office_E_Door]
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 3.0, outwards: false}
+  pushEnabledByDefault: true
+- actorClassId: 1090265
+  uniqueId: Market_Entrance_Uldah
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090177
+  uniqueId: Man206_Gridania_Snpc_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1001228
+  uniqueId: Merchward_Satzfloh
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001229
+  uniqueId: Merchward_Percevains
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001230
+  uniqueId: Merchward_Una_Tayuun
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001274
+  uniqueId: Merchward_Rough_Fellow
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001275
+  uniqueId: Merchward_Red_Shoed_Rascal
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001276
+  uniqueId: Merchward_Abs_Gladiator
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001278
+  uniqueId: Merchward_Barratrous_Bucc
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001279
+  uniqueId: Merchward_Softhearted_Sept
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001280
+  uniqueId: Merchward_Indigo_Archer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001281
+  uniqueId: Merchward_Loam_Lady
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001282
+  uniqueId: Merchward_Uncomf_Brute
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001373
+  uniqueId: Merchward_Sahja_Zhwan
+  altUniqueIds: [Man206_Ws_Sahja_Zhwan, Man300_Ws_Sahja_Zhwan]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001374
+  uniqueId: Merchward_Nenekani
+  altUniqueIds: [Man206_Ws_Nenekani, Man300_Ws_Nenekani]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001375
+  uniqueId: Merchward_Godfrey
+  altUniqueIds: [Man206_Ws_Godfrey, Man300_Ws_Godfrey]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001376
+  uniqueId: Merchward_Fenana
+  altUniqueIds: [Man206_Ws_Fenana, Man300_Ws_Fenana]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001377
+  uniqueId: Merchward_Nonoru
+  altUniqueIds: [Man206_Ws_Nonoru, Man300_Ws_Nonoru]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001378
+  uniqueId: Merchward_Seranelien
+  altUniqueIds: [Man206_Ws_Seranelien, Man300_Ws_Seranelien]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001085
+  uniqueId: Man206_Ws_Almxio
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001086
+  uniqueId: Man206_Ws_Zoxio
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001178
+  uniqueId: Man206_Ws_Diluxio
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+  altUniqueIds: [Man300_Pw_Diluxio, Man300_Pw2_Diluxio]
+- actorClassId: 1001237
+  uniqueId: Flaxio
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001238
+  uniqueId: Dokixia
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000934
+  uniqueId: Titinin
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000955
+  uniqueId: Naida_Zamaida
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001445
+  uniqueId: Singleton
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090058
+  uniqueId: Pgl200_Gsm_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090042
+  uniqueId: Pgl200_Pgl_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090199
+  uniqueId: Pgl200_Coin_1
+  altUniqueIds: [Pgl200_Coin_2, Pgl200_Coin_3, Pgl200_Coin_4, Pgl200_Coin_5]
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1001009
+  uniqueId: Melisie
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001256
+  uniqueId: Gunnulf
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001012
+  uniqueId: Shamani_Lohmani
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001007
+  uniqueId: Halstein
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001257
+  uniqueId: Heibert
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001260
+  uniqueId: Ipaghlo
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000952
+  uniqueId: Pgl200_Sultry_Strumpet
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000953
+  uniqueId: Pgl200_Beauteous_Beauty
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000954
+  uniqueId: Pgl200_Esperaunce
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000101
+  uniqueId: Man1l0_Echo_Adventurer
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000102
+  uniqueId: Man1l0_Echo_Whispering_Adv
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000103
+  uniqueId: Man1l0_Echo_Unapproach_Adv
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000104
+  uniqueId: Man1l0_Echo_Fishsmelling_Adv
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000105
+  uniqueId: Man1l0_Echo_Spearwielding_Adv
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000182
+  uniqueId: Man1l0_Echo2_Hulking_Cuda
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000110
+  uniqueId: Man1l0_Echo2_Frightened_Cuda
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000112
+  uniqueId: Man1l0_Echo2_Zealous_Pirate
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000113
+  uniqueId: Man1l0_Echo2_Enraged_Pirate
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000088
+  uniqueId: Man1l0_Echo2_Pine_Scented_Pirate
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000089
+  uniqueId: Man1l0_Echo2_Baritone_Pirate
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000190
+  uniqueId: Man1l0_Echo2_Bayard
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000087
+  uniqueId: Man1l0_Echo2_Disgruntled_Pirate
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000120
+  uniqueId: Man1l0_Echo3_Assessor2
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000121
+  uniqueId: Man1l0_Echo3_Assessor
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000160
+  uniqueId: Man1l0_Echo3_Haldberk
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000178
+  uniqueId: Man1l0_Echo3_Lilina
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000115
+  uniqueId: Man1l0_Echo3_Voluptuous_Pirate
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000118
+  uniqueId: Man1l0_Echo3_Peacockish_Pirate
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000868
+  uniqueId: Man1l0_Echo3_Coquettish_Pirate
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000117
+  uniqueId: Man1l0_Echo3_Thewy_Pirate
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000119
+  uniqueId: Man1l0_Echo3_Freckled_Pirate
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000197
+  uniqueId: Man1l0_Echo3_Ivan
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000003
+  uniqueId: Waekbyrt
+  altUniqueIds: [Man1l0_Echo2_Waekbyrt, Exc306_Waekbyrt]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000150
+  uniqueId: Ptahjha
+  altUniqueIds: [Man1l0_Echo3_Ptahjha]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000008
+  uniqueId: Man1l0_Echo3_Merodaulyn
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 1, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090080
+  uniqueId: Man1l0_Echo_Push
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090081
+  uniqueId: Man1l0_Echo2_Push
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 1.0, outwards: false}
+- actorClassId: 1090083
+  uniqueId: Man1l0_Echo3_Push_Lower
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090084
+  uniqueId: Man1l0_Echo3_Push_Upper
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090247
+  uniqueId: Man200_Quicksand_Trig
+  altUniqueIds: [Man200_Quicksand2_Trig, Man200_Quicksand3_Trig, Man200_Drowning_Wench_Trig, Man200_Drowning_Wench2_Trig, Man200_Drowning_Wench3_Trig, Man200_Carline_Canopy_Trig]
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 10.0, outwards: false}
+- actorClassId: 1001047
+  uniqueId: Man300_Pw_Hedyn
+  altUniqueIds: [Man300_Pw2_Hedyn]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001179
+  uniqueId: Man300_Pw_Lanxio
+  altUniqueIds: [Man300_Pw2_Lanxio]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001380
+  uniqueId: Man300_Pw_Yoyoka
+  altUniqueIds: [Man300_Pw2_Yoyoka]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001381
+  uniqueId: Man300_Pw_Cliaux
+  altUniqueIds: [Man300_Pw2_Cliaux]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001382
+  uniqueId: Man300_Pw_Cenmin
+  altUniqueIds: [Man300_Pw2_Cenmin]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001383
+  uniqueId: Man300_Pw_Maucolyn
+  altUniqueIds: [Man300_Pw2_Maucolyn]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001384
+  uniqueId: Man300_Pw_Memezofu
+  altUniqueIds: [Man300_Pw2_Memezofu]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001385
+  uniqueId: Man300_Pw_Nyxia
+  altUniqueIds: [Man300_Pw2_Nyxia]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001386
+  uniqueId: Man300_Pw_Gonaxia
+  altUniqueIds: [Man300_Pw2_Gonaxia]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001387
+  uniqueId: Man300_Pw_Zexia
+  altUniqueIds: [Man300_Pw2_Zexia]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001388
+  uniqueId: Man300_Pw_Pannixia
+  altUniqueIds: [Man300_Pw2_Pannixia]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001389
+  uniqueId: Man300_Pw_Daxia
+  altUniqueIds: [Man300_Pw2_Daxia]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001050
+  uniqueId: Man300_Nananoby
+  altUniqueIds: [Man300_Pw2_Nananoby]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090241
+  uniqueId: Man300_Drybone_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090181
+  uniqueId: Man304_Soil_1
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090182
+  uniqueId: Man304_Soil_2
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090183
+  uniqueId: Man304_Soil_3
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090184
+  uniqueId: Man304_Soil_4
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090185
+  uniqueId: Man304_Soil_5
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090186
+  uniqueId: Man304_Ws_Hall_Trig
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 3.0, outwards: false}
+- actorClassId: 1000812
+  uniqueId: Merchward_Troubled_Trader
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001379
+  uniqueId: Merchward_Burly_Voiced_Brute
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001015
+  uniqueId: Merchward_Nonchalant_Goldsmith
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000835
+  uniqueId: Merchward_Soil_Scented_Botanist
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001222
+  uniqueId: Merchward_Stern_Faced_Sea_Wolf
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090187
+  uniqueId: Man308_Gold_Court_Trigger
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090188
+  uniqueId: Man308_Paglthan_Gate_Trigger
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090189
+  uniqueId: Man308_Paglthan_Approach_Trigger
+  altUniqueIds: [Man308_Cave_Exit_Trigger]
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1001390
+  uniqueId: Man308_Cloudy_Eyed_Prisoner
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001391
+  uniqueId: Man308_Emotionless_Prisoner
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1700004
+  uniqueId: Man308_Tempered_Lalafell_Maid
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1700003
+  uniqueId: Man308_Tempered_Elezen
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1700002
+  uniqueId: Man308_Tempered_Midlander
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090190
+  uniqueId: Man402_Nine_Ivies_Trigger
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1001239
+  uniqueId: Man402_Wounded_Rebel_Warrior
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1060022
+  uniqueId: Louisoix
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1500198
+  uniqueId: Flame_Aubrey
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1500200
+  uniqueId: Serpent_Fulke
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1500199
+  uniqueId: Storm_Guincum
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001628
+  uniqueId: Gc_1001628
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001629
+  uniqueId: Q_Walcher
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001447
+  uniqueId: Taylor
+  altUniqueIds: [Com0u5_Taylor]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001448
+  uniqueId: Walhbert
+  altUniqueIds: [Com0u5_Walhbert]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001449
+  uniqueId: Spiraling path
+  altUniqueIds: [Com0u5_Spiraling_Path]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1060009
+  uniqueId: Com0u5_Urianger_Dock
+  altUniqueIds: [Com0l5_Urianger, Com0g5_Urianger_Field]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090191
+  uniqueId: Man406_Revenants_Toll_Trigger
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1000477
+  uniqueId: Man406_Resistance_Leader
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000478
+  uniqueId: Man406_Resistance_Hf
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000479
+  uniqueId: Man406_Resistance_Rd
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000480
+  uniqueId: Man406_Resistance_Rrm
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000481
+  uniqueId: Man406_Resistance_Bb
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000483
+  uniqueId: Man406_Resistance_Hf2
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001392
+  uniqueId: Nomomo
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000932
+  uniqueId: Slyhhia
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000587
+  uniqueId: Keelty
+  altUniqueIds: [Arc300_Keelty_Owls_Nest, Arc300_Keelty_Aftermath]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000504
+  uniqueId: Telent
+  altUniqueIds: [Com0g5_Telent]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000505
+  uniqueId: Cnj300_Morys_Lifemend
+  altUniqueIds: [Cnj300_Morys_Forest_Border, Cnj306_Morys]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000370
+  uniqueId: Gc_1000370
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000573
+  uniqueId: Newly_Outfitted_Knight
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000168
+  uniqueId: Prudentia
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000169
+  uniqueId: Pulmia
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000292
+  uniqueId: Cul300_Thickset_Tailor
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000063
+  uniqueId: Gerulf
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000170
+  uniqueId: Rsushmo
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000065
+  uniqueId: Frailoise
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000004
+  uniqueId: Nunuba
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000173
+  uniqueId: Maisie
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000201
+  uniqueId: Rerenasu
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000599
+  uniqueId: Jmoldva
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001076
+  uniqueId: Gla300_Yoyobina
+  altUniqueIds: [Gla306_Yoyobina_Second]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000601
+  uniqueId: Gla306_Echo_Challenger
+  altUniqueIds: [Gla306_Echo_Challenger_Second]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000402
+  uniqueId: Dreues
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000403
+  uniqueId: Lnc300_Brazen_Broker
+  altUniqueIds: [Lnc306_Brazen_Broker]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1700010
+  uniqueId: Min300_Coach_Driver
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000604
+  uniqueId: Min300_Nenekko_Eshtaime
+  altUniqueIds: [Min306_Nenekko_Border, Min306_Nenekko_Stop1, Min306_Nenekko_Stop2, Min306_Nenekko_Stop3, Min306_Nenekko_Docks]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000603
+  uniqueId: Pgl300_Hurrey
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001013
+  uniqueId: Pgl306_Lewena_Handmaiden
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000847
+  uniqueId: Illofii
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000607
+  uniqueId: Thm300_Ossuary_Rival
+  altUniqueIds: [Thm306_Wreck_Rival]
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001008
+  uniqueId: Thm300_Smith_Trigger
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090008
+  uniqueId: Pgl306_Silver_Bazaar_Trigger
+  altUniqueIds: [Arc200_Fence_Trigger, Lnc300_Caravan_Trigger, Lnc306_Caravan_Trigger, Cnj300_Amberscale_Trigger, Thm200_Vengeance_Trigger, Fsh306_Stairs_Trigger, Fsh300_Barrel_Trigger_A, Fsh300_Barrel_Trigger_B, Fsh300_Barrel_Trigger_C, Fsh300_Barrel_Trigger_D, Min300_Buried_Box, Min306_Sildih_View, Min306_Dig_S1A, Min306_Dig_S1B, Min306_Dig_S2A, Min306_Dig_S2B, Min306_Dig_S3A, Min306_Dig_S3B, Cul300_Alley_Trigger, Cul306_64_Trigger, Cul306_Bethel_Trigger, Cul306_Ramp_Trigger, Cul200_Finale_Trigger, Gla306_Stands_Trigger, Gla306_Silver_Bazaar_Trigger, Com0u1_Urianger_Trigger, Com0g1_Urianger_Trigger, Com0l1_Urianger_Trigger, Com0u4_Battle_Entry, Com0u4_Docks_Entry, Com0u5_Battle_Entry, Com0u5_Royal_Promenade, Com0u6_Battle_Entry, Com0g4_Battle_Entry, Com0l4_Battle_Entry, Com0l4_Glade_Entry, Com0l5_Battle_Entry, Com0g5_Ceremony, Com0g5_Battle_Entry, Arc300_Owls_Nest, Arc300_Ambush_Entry, Arc306_Keelty_Search, Arc306_Guild_Return, Exc306_First_Door, Exc306_Barrel, Exc306_Guild_Entry, Exc306_Lounge, Exc306_Deck, Exc306_Second_Door, Cnj306_Fane_Entry, Cnj306_Amberscale, Cnj306_Escort_Entry, Cnj306_Wolf_Entry]
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1001334
+  uniqueId: Radulf
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001631
+  uniqueId: Gc_1001631
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001632
+  uniqueId: Gc_1001632
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001633
+  uniqueId: Gc_1001633
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1099528
+  uniqueId: Com0g6_Battle_Entry
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 3, outwards: false, silent: false, isEnabled: false}
+- actorClassId: 1099531
+  uniqueId: Com0g6_Stillglade_Entry
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 3, outwards: false, silent: false, isEnabled: false}
+- actorClassId: 1001568
+  uniqueId: Com0l5_Merlwyb
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001740
+  uniqueId: Com0l5_Hot_Headed_Pirate
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000053
+  uniqueId: Com0l5_Slaiboli
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000054
+  uniqueId: Com0l5_Syhrdaeg
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000351
+  uniqueId: Zanthael
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000020
+  uniqueId: Com0g6_Lewin
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001572
+  uniqueId: Com0g6_Cid
+  altUniqueIds: [Com0u6_Cid_Landing]
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000185
+  uniqueId: Com0u5_Thancred_Dock
+  altUniqueIds: [Com0u5_Thancred_Final]
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001741
+  uniqueId: Com0u5_Sophiane
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001742
+  uniqueId: Com0u5_Blanhylt
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001743
+  uniqueId: Com0u5_Aleyn
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001744
+  uniqueId: Com0u5_Ufhiroh
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001745
+  uniqueId: Com0u5_Sedodo
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001731
+  uniqueId: Com0u6_Ebolaff
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001733
+  uniqueId: Com0u6_Jijina
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001732
+  uniqueId: Com0u6_Saelbmoht
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001754
+  uniqueId: Com0u6_Violenne
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1500208
+  uniqueId: Com0u6_Stangyth
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001717
+  uniqueId: Com0u6_Goodife
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000829
+  uniqueId: Com0g5_Odhinek
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000565
+  uniqueId: Com0g5_Ceinguled
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000701
+  uniqueId: Com0g5_Zuzupoja
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1060011
+  uniqueId: Gc_1060011
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001578
+  uniqueId: Com0l4_Nymiene
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001579
+  uniqueId: Com0l4_Aergfloh
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001102
+  uniqueId: Sandre
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090193
+  uniqueId: Etc1g0_Watcher_1
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090194
+  uniqueId: Etc1g0_Watcher_2
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090195
+  uniqueId: Etc1g0_Watcher_3
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1000512
+  uniqueId: Maroile
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1001729
+  uniqueId: Kokosamu
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1090196
+  uniqueId: Etc1g1_Extinguished_Hearth_1
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090197
+  uniqueId: Etc1g1_Extinguished_Hearth_2
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1090198
+  uniqueId: Etc1g1_Extinguished_Hearth_3
+  flagGraphic: None
+  pushWithCircleEventConditions:
+  - {conditionName: pushDefault, radius: 6.0, outwards: false}
+- actorClassId: 1000586
+  uniqueId: Arc300_Vairemont
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}

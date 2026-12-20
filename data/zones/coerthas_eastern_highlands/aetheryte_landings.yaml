@@ -1,0 +1,25 @@
+aetheryte_landings:
+  - id: 1280093
+    place: 'Camp Crooked Fork'
+    position_x: 1122.210
+    position_y: 270.004
+    position_z: -1149.290
+    rotation: 0.000
+  - id: 1280100
+    place: 'Maiden Glen'
+    position_x: 1737.000
+    position_y: 176.500
+    position_z: -1250.000
+    rotation: 0.000
+  - id: 1280101
+    place: 'Hushed Boughs'
+    position_x: 1390.000
+    position_y: 222.600
+    position_z: -736.000
+    rotation: 0.000
+  - id: 1280102
+    place: 'Scarwing Fall'
+    position_x: 1788.000
+    position_y: 164.800
+    position_z: -829.000
+    rotation: 0.000

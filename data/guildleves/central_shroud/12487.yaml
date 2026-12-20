@@ -1,0 +1,98 @@
+guildleve_id: 12487
+objective_mode: kill_for_items
+content_area_name: SimpleContentGL12487
+# Actor classes carry the catalog display IDs; point, supply and defense members belong to no aim.
+target_actor_classes_by_aim:
+  - []
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - []
+  - []
+  - []
+  - []
+# Charred pages release the nannies and faded pages the billies, three of each
+# (xivl-captures:studies/elemen-battlecraft-leve-objectives). Each fallen pair is one page of
+# The Necrologos; that trigger is CALIBRATION. Retail sets the row 4 target to 2
+# (xivl-captures:docs/guildleve-12487-observed-lifecycle.md).
+adds:
+  - ids: [62487015, 62487016]
+    on: aim
+    aim_slot: 0
+    hold_completion: true
+    credit_aim: 3
+  - ids: [62487017, 62487018]
+    on: aim
+    aim_slot: 1
+    hold_completion: true
+    credit_aim: 3
+# Positions are six captured search points of this leve
+# (xivl-captures:derived/spawn_observations.csv). The page each yields, the 65 percent find
+# chance and the Angler pair on a miss are CALIBRATION.
+points:
+  - x: 5.000
+    y: 4.516
+    z: -450.000
+    trigger: examine
+    chance: 65
+    credit: 0
+    trap_ids: [62487003, 62487004]
+  - x: 11.000
+    y: 4.230
+    z: -435.000
+    trigger: examine
+    chance: 65
+    credit: 1
+    trap_ids: [62487005, 62487006]
+  - x: 57.000
+    y: 16.406
+    z: -531.000
+    trigger: examine
+    chance: 65
+    credit: 0
+    trap_ids: [62487007, 62487008]
+  - x: 0.272
+    y: 5.009
+    z: -413.048
+    trigger: examine
+    chance: 65
+    credit: 1
+    trap_ids: [62487009, 62487010]
+  - x: 1.000
+    y: 4.713
+    z: -421.000
+    trigger: examine
+    chance: 65
+    credit: 0
+    trap_ids: [62487011, 62487012]
+  - x: 63.544
+    y: 16.391
+    z: -520.014
+    trigger: examine
+    chance: 65
+    credit: 1
+    trap_ids: [62487013, 62487014]
+# Captured marker positions of this leve. The radius is CALIBRATION.
+markers:
+  - index: 0
+    zone_id: 150
+    x: 0.272
+    y: 5.009
+    z: -413.048
+    radius: 15.0
+    anchor_battle_npc_id: 62487000
+  - index: 1
+    zone_id: 150
+    x: 141.184
+    y: 16.727
+    z: -434.127
+    radius: 15.0
+    anchor_battle_npc_id: 62487001
+  - index: 2
+    zone_id: 150
+    x: 60.376
+    y: 16.375
+    z: -525.834
+    radius: 15.0
+    anchor_battle_npc_id: 62487002

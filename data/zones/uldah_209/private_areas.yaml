@@ -1,0 +1,85 @@
+private_areas:
+  - id: 24
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 5
+    day_music: 66
+    night_music: 0
+    battle_music: 0
+  - id: 25
+    class_path: '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent'
+    private_area_name: 'SimpleContentMan0u101'
+    private_area_type: 1
+    day_music: 66
+    night_music: 66
+    battle_music: 0
+  - id: 28
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 6
+    day_music: 66
+    night_music: 0
+    battle_music: 0
+  - id: 30
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 8
+    day_music: 66
+    night_music: 0
+    battle_music: 0
+  - id: 42
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 4
+    day_music: 40
+    night_music: 0
+    battle_music: 0
+  - id: 50
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 7
+    day_music: 40
+    night_music: 0
+    battle_music: 0
+  - id: 63
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 9
+    day_music: 66
+    night_music: 0
+    battle_music: 0
+  - id: 73
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 10
+    day_music: 66
+    night_music: 0
+    battle_music: 0
+  - id: 74
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 11
+    day_music: 66
+    night_music: 0
+    battle_music: 0
+  - id: 75
+    class_path: '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent'
+    private_area_name: 'SimpleContentMan30801'
+    private_area_type: 1
+    day_music: 66
+    night_music: 66
+    battle_music: 0
+  - id: 88
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 12
+    day_music: 66
+    night_music: 0
+    battle_music: 0
+  - id: 89
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 13
+    day_music: 66
+    night_music: 0
+    battle_music: 0

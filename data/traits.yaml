@@ -1,0 +1,319 @@
+meta: {source: promoted from csv/xtx_command.csv (English text); pin manifest data/enums/trait.yaml is the naming authority}
+traits:
+- {id: 27000, en: Whirlwind}
+- {id: 27037, en: Broad Swing}
+- {id: 27038, en: Full Swing}
+- {id: 27039, en: Heavy Swing}
+- {id: 27100, en: Second Wind}
+- {id: 27101, en: Blindside}
+- {id: 27102, en: Taunt}
+- {id: 27103, en: Featherfoot}
+- {id: 27104, en: Fists of Fire}
+- {id: 27105, en: Fists of Earth}
+- {id: 27106, en: Hundred Fists}
+- {id: 27107, en: Spinning Heel}
+- {id: 27108, en: Shoulder Tackle}
+- {id: 27109, en: Fists of Wind}
+- {id: 27110, en: Pummel}
+- {id: 27111, en: Concussive Blow}
+- {id: 27112, en: Simian Thrash}
+- {id: 27113, en: Aura Pulse}
+- {id: 27114, en: Pounce}
+- {id: 27115, en: Demolish}
+- {id: 27116, en: Howling Fist}
+- {id: 27117, en: Sucker Punch}
+- {id: 27118, en: Dragon Kick}
+- {id: 27119, en: Haymaker}
+- {id: 27120, en: Enhanced Second Wind}
+- {id: 27121, en: Enhanced Blindside}
+- {id: 27122, en: Swift Taunt}
+- {id: 27123, en: Enhanced Featherfoot}
+- {id: 27124, en: Enhanced Fists of Fire}
+- {id: 27125, en: Enhanced Fists of Earth}
+- {id: 27126, en: Enhanced Physical Accuracy}
+- {id: 27127, en: Enhanced Physical Attack}
+- {id: 27128, en: Enhanced Physical Attack II}
+- {id: 27129, en: Enhanced Evasion}
+- {id: 27130, en: Enhanced Physical Crit Damage}
+- {id: 27140, en: Sentinel}
+- {id: 27141, en: Aegis Boon}
+- {id: 27142, en: Rampart}
+- {id: 27143, en: Tempered Will}
+- {id: 27144, en: Outmaneuver}
+- {id: 27145, en: Flash}
+- {id: 27146, en: Cover}
+- {id: 27147, en: Divine Veil}
+- {id: 27148, en: Hallowed Ground}
+- {id: 27149, en: Holy Succor}
+- {id: 27150, en: Fast Blade}
+- {id: 27151, en: Flat Blade}
+- {id: 27152, en: Savage Blade}
+- {id: 27153, en: Goring Blade}
+- {id: 27154, en: Riot Blade}
+- {id: 27155, en: Rage of Halone}
+- {id: 27156, en: Shield Bash}
+- {id: 27157, en: War Drum}
+- {id: 27158, en: Phalanx}
+- {id: 27159, en: Spirits Within}
+- {id: 27160, en: Enhanced Sentinel}
+- {id: 27161, en: Enhanced Flash}
+- {id: 27162, en: Enhanced Flash II}
+- {id: 27163, en: Enhanced Rampart}
+- {id: 27164, en: Swift Aegis Boon}
+- {id: 27165, en: Enhanced Outmaneuver}
+- {id: 27166, en: Enhanced Physical Crit Resilience}
+- {id: 27167, en: Enhanced Block Rate}
+- {id: 27168, en: Enhanced Physical Defense}
+- {id: 27169, en: Enhanced Physical Defense II}
+- {id: 27170, en: Enhanced Physical Defense III}
+- {id: 27180, en: Provoke}
+- {id: 27181, en: Foresight}
+- {id: 27182, en: Bloodbath}
+- {id: 27183, en: Berserk}
+- {id: 27184, en: Rampage}
+- {id: 27185, en: Enduring March}
+- {id: 27186, en: Vengeance}
+- {id: 27187, en: Antagonize}
+- {id: 27188, en: Collusion}
+- {id: 27189, en: Mighty Strikes}
+- {id: 27190, en: Heavy Swing}
+- {id: 27191, en: Skull Sunder}
+- {id: 27192, en: Steel Cyclone}
+- {id: 27193, en: Brutal Swing}
+- {id: 27194, en: Maim}
+- {id: 27195, en: Godsbane}
+- {id: 27196, en: Path of the Storm}
+- {id: 27197, en: Whirlwind}
+- {id: 27198, en: Fracture}
+- {id: 27199, en: Overpower}
+- {id: 27200, en: Enhanced Provoke}
+- {id: 27201, en: Swift Foresight}
+- {id: 27202, en: Swift Bloodbath}
+- {id: 27203, en: Enhanced Enduring March}
+- {id: 27204, en: Enhanced Rampage}
+- {id: 27205, en: Enhanced Berserk}
+- {id: 27206, en: Enhanced Physical Crit Evasion}
+- {id: 27207, en: Enhanced Parry}
+- {id: 27208, en: Enhanced Physical Defense}
+- {id: 27209, en: Enhanced Physical Defense II}
+- {id: 27210, en: Enhanced Physical Attack Power}
+- {id: 27220, en: Hawk's Eye}
+- {id: 27221, en: Quelling Strike}
+- {id: 27222, en: Decoy}
+- {id: 27223, en: Chameleon}
+- {id: 27224, en: Barrage}
+- {id: 27225, en: Raging Strike}
+- {id: 27226, en: Swiftsong}
+- {id: 27227, en: Battle Voice}
+- {id: 27228, en: Heavy Shot}
+- {id: 27229, en: Leaden Arrow}
+- {id: 27230, en: Wide Volley}
+- {id: 27231, en: Quick Nock}
+- {id: 27232, en: Rain of Death}
+- {id: 27233, en: Piercing Arrow}
+- {id: 27234, en: Gloom Arrow}
+- {id: 27235, en: Bloodletter}
+- {id: 27236, en: Shadowbind}
+- {id: 27237, en: Ballad of Magi}
+- {id: 27238, en: Paeon of War}
+- {id: 27239, en: Minuet of Rigor}
+- {id: 27240, en: Enhanced Hawk's Eye}
+- {id: 27241, en: Enhanced Quelling Strike}
+- {id: 27242, en: Enhanced Barrage}
+- {id: 27243, en: Enhanced Raging Strike}
+- {id: 27244, en: Enhanced Decoy}
+- {id: 27245, en: Swift Chameleon}
+- {id: 27246, en: Enhanced Physical Crit Accuracy}
+- {id: 27247, en: Enhanced Physical Crit Evasion}
+- {id: 27248, en: Enhanced Physical Evasion}
+- {id: 27249, en: Enhanced Physical Accuracy}
+- {id: 27250, en: Enhanced Physical Accuracy II}
+- {id: 27258, en: Refill}
+- {id: 27259, en: Light Shot}
+- {id: 27260, en: Invigorate}
+- {id: 27261, en: Power Surge}
+- {id: 27262, en: Life Surge}
+- {id: 27263, en: Dread Spike}
+- {id: 27264, en: Blood for Blood}
+- {id: 27265, en: Keen Flurry}
+- {id: 27266, en: Jump}
+- {id: 27267, en: Elusive Jump}
+- {id: 27268, en: Dragonfire Dive}
+- {id: 27269, en: True Thrust}
+- {id: 27270, en: Leg Sweep}
+- {id: 27271, en: Doom Spike}
+- {id: 27272, en: Disembowel}
+- {id: 27273, en: Heavy Thrust}
+- {id: 27274, en: Vorpal Thrust}
+- {id: 27275, en: Impulse Drive}
+- {id: 27276, en: Chaos Thrust}
+- {id: 27277, en: Ring of Talons}
+- {id: 27278, en: Feint}
+- {id: 27279, en: Full Thrust}
+- {id: 27280, en: Enhanced Invigorate}
+- {id: 27281, en: Enhanced Power Surge}
+- {id: 27282, en: Enhanced Life Surge}
+- {id: 27283, en: Enhanced Blood for Blood}
+- {id: 27284, en: Swift Blood for Blood}
+- {id: 27285, en: Enhanced Keen Flurry}
+- {id: 27286, en: Store TP}
+- {id: 27287, en: Enhanced Physical Crit Accuracy}
+- {id: 27288, en: Enhanced Physical Attack Power}
+- {id: 27289, en: Enhanced Physical Attack Power II}
+- {id: 27290, en: Enhanced Physical Attack Power III}
+- {id: 27300, en: Dark Seal}
+- {id: 27301, en: Resonance}
+- {id: 27302, en: Excruciate}
+- {id: 27303, en: Necrogenesis}
+- {id: 27304, en: Parsimony}
+- {id: 27305, en: Convert}
+- {id: 27306, en: Sleep}
+- {id: 27307, en: Sanguine Rite}
+- {id: 27308, en: Blizzard}
+- {id: 27309, en: Blizzara}
+- {id: 27310, en: Fire}
+- {id: 27311, en: Fira}
+- {id: 27312, en: Firaga}
+- {id: 27313, en: Thunder}
+- {id: 27314, en: Thundara}
+- {id: 27315, en: Thundaga}
+- {id: 27316, en: Burst}
+- {id: 27317, en: Sleepga}
+- {id: 27318, en: Flare}
+- {id: 27319, en: Freeze}
+- {id: 27320, en: Swift Dark Seal}
+- {id: 27321, en: Enhanced Excruciate}
+- {id: 27322, en: Swift Necrogenesis}
+- {id: 27323, en: Enhanced Parsimony}
+- {id: 27324, en: Enhanced Sanguine Rite}
+- {id: 27325, en: Enhanced Enfeebling Magic}
+- {id: 27326, en: Enhanced Enfeebling Magic II}
+- {id: 27327, en: Enhanced Magic Potency}
+- {id: 27328, en: Enhanced Magic Potency II}
+- {id: 27329, en: Enhanced Magic Crit Potency}
+- {id: 27330, en: Auto-refresh}
+- {id: 27340, en: Sacred Prism}
+- {id: 27341, en: Shroud of Saints}
+- {id: 27342, en: Cleric Stance}
+- {id: 27343, en: Blissful Mind}
+- {id: 27344, en: Presence of Mind}
+- {id: 27345, en: Benediction}
+- {id: 27346, en: Cure}
+- {id: 27347, en: Cura}
+- {id: 27348, en: Curaga}
+- {id: 27349, en: Raise}
+- {id: 27350, en: Stoneskin}
+- {id: 27351, en: Protect}
+- {id: 27352, en: Repose}
+- {id: 27353, en: Aero}
+- {id: 27354, en: Aerora}
+- {id: 27355, en: Stone}
+- {id: 27356, en: Stonera}
+- {id: 27357, en: Esuna}
+- {id: 27358, en: Regen}
+- {id: 27359, en: Holy}
+- {id: 27360, en: Swift Sacred Prism}
+- {id: 27361, en: Swift Shroud of Saints}
+- {id: 27362, en: Enhanced Blissful Mind}
+- {id: 27363, en: Enhanced Raise}
+- {id: 27364, en: Enhanced Stoneskin}
+- {id: 27365, en: Enhanced Protect}
+- {id: 27366, en: Greater Enhancing Magic}
+- {id: 27367, en: Greater Healing}
+- {id: 27368, en: Greater Healing II}
+- {id: 27369, en: Enhanced Magic Accuracy}
+- {id: 27370, en: Auto-refresh}
+- {id: 27402, en: Raging Strike}
+- {id: 27403, en: Raging Strike II}
+- {id: 27404, en: Raging Strike III}
+- {id: 27406, en: Quelling Strike}
+- {id: 27407, en: Quelling Strike II}
+- {id: 27409, en: Hawk's Eye}
+- {id: 27410, en: Hawk's Eye II}
+- {id: 27412, en: Scavenge}
+- {id: 27413, en: Scavenge II}
+- {id: 27415, en: Quickstride}
+- {id: 27416, en: Quickstride II}
+- {id: 27418, en: Chameleon}
+- {id: 27419, en: Chameleon II}
+- {id: 27421, en: Trifurcate}
+- {id: 27422, en: Trifurcate II}
+- {id: 27424, en: Decoy}
+- {id: 27425, en: Decoy II}
+- {id: 27427, en: Farshot}
+- {id: 27428, en: Farshot II}
+- {id: 27430, en: Subtle Release}
+- {id: 27512, en: Puncture}
+- {id: 27513, en: Puncture II}
+- {id: 27515, en: Shadowbind}
+- {id: 27516, en: Shadowbind II}
+- {id: 27518, en: Wide Volley}
+- {id: 27519, en: Wide Volley II}
+- {id: 27521, en: Scouring Strike}
+- {id: 27522, en: Scouring Strike II}
+- {id: 27524, en: Arrow Helix}
+- {id: 27525, en: Arrow Helix II}
+- {id: 27527, en: Quick Nock}
+- {id: 27528, en: Quick Nock II}
+- {id: 27530, en: Shrieker}
+- {id: 27532, en: Barrage}
+- {id: 27534, en: Foeseeker}
+- {id: 27536, en: Bloodletter}
+- {id: 27537, en: Bloodletter II}
+- {id: 27539, en: .Mindscatter}
+- {id: 27541, en: .Smite}
+- {id: 27543, en: .Swarmsting}
+- {id: 27577, en: Multishot}
+- {id: 27578, en: Close Shot}
+- {id: 27579, en: Heavy Shot}
+- {id: 27582, en: Ferocity}
+- {id: 27583, en: Ferocity II}
+- {id: 27584, en: Ferocity III}
+- {id: 27586, en: Speed Surge}
+- {id: 27587, en: Speed Surge II}
+- {id: 27589, en: Invigorate}
+- {id: 27590, en: Invigorate II}
+- {id: 27591, en: Invigorate III}
+- {id: 27593, en: Comrade in Arms}
+- {id: 27594, en: Comrade in Arms II}
+- {id: 27596, en: Life Surge}
+- {id: 27597, en: Life Surge II}
+- {id: 27599, en: Keen Flurry}
+- {id: 27600, en: Keen Flurry II}
+- {id: 27602, en: Collusion}
+- {id: 27603, en: Collusion II}
+- {id: 27605, en: Diversion}
+- {id: 27606, en: Diversion II}
+- {id: 27608, en: Line of Fire}
+- {id: 27610, en: .Jump}
+- {id: 27692, en: Skewer}
+- {id: 27693, en: Skewer II}
+- {id: 27695, en: Trammel}
+- {id: 27697, en: Moonrise}
+- {id: 27698, en: Moonrise II}
+- {id: 27700, en: .Overrun}
+- {id: 27701, en: .Overrun II}
+- {id: 27702, en: .Overrun III}
+- {id: 27704, en: Leg Sweep}
+- {id: 27705, en: Leg Sweep II}
+- {id: 27707, en: Feint}
+- {id: 27708, en: Feint II}
+- {id: 27710, en: Doomspike}
+- {id: 27711, en: Doomspike II}
+- {id: 27713, en: Heavy Trammel}
+- {id: 27715, en: Twisting Vice}
+- {id: 27717, en: Chaos Thrust}
+- {id: 27719, en: .Ring of Thorns}
+- {id: 27721, en: .Onslaught}
+- {id: 27723, en: .Righteous Way}
+- {id: 27757, en: Heavy Thrust}
+- {id: 27758, en: Pierce}
+- {id: 27759, en: Full Thrust}
+- {id: 27942, en: Aegis Boon}
+- {id: 27943, en: Aegis Boon II}
+- {id: 27945, en: Outmaneuver}
+- {id: 27946, en: Outmaneuver II}
+- {id: 27948, en: War Drum}
+- {id: 27949, en: War Drum II}
+- {id: 27951, en: Deflection}
+- {id: 27952, en: Deflection II}

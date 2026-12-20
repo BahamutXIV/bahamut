@@ -1,0 +1,33 @@
+templates:
+  gla300_j_moldva:
+    id: 206000
+    pool: gla300_j_moldva
+    script: gla300_j_moldva
+    attributes:
+      private_area_name: SimpleContentGla30001
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+spawns:
+  # J'moldva's own post (actor_spawn_locations Jmoldva row).
+  206000:
+    template: gla300_j_moldva
+    at: [195.040, 27.900, -1591.100, -0.150]
+    level: [30, 30]
+    unique_id: Gla300_Jmoldva

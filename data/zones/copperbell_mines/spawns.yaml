@@ -1,0 +1,187 @@
+spawns:
+  - id: 2923
+    actor_class_id: 1280054
+    unique_id: 'Copperbellmines_Aetherytegate_Exit'
+    zone_id: 178
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -620.374
+    position_y: 110.429
+    position_z: -113.903
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2925
+    actor_class_id: 5900015
+    unique_id: 'Copperbell_Mines_Door_Entrance_2653'
+    zone_id: 178
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -608.000
+    position_y: 111.000
+    position_z: -176.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 414
+      map_obj_instance: 2653
+      opening_active_target: 0
+  - id: 2926
+    actor_class_id: 5900015
+    unique_id: 'Copperbell_Mines_Door_2655'
+    zone_id: 178
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -512.000
+    position_y: 111.000
+    position_z: -112.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 414
+      map_obj_instance: 2655
+      opening_active_target: 0
+  - id: 2927
+    actor_class_id: 5900015
+    unique_id: 'Copperbell_Mines_Door_2656'
+    zone_id: 178
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -352.000
+    position_y: 111.000
+    position_z: -112.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 414
+      map_obj_instance: 2656
+      opening_active_target: 0
+  - id: 2928
+    actor_class_id: 5900015
+    unique_id: 'Copperbell_Mines_Door_2659'
+    zone_id: 178
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -576.000
+    position_y: 111.000
+    position_z: 80.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 414
+      map_obj_instance: 2659
+      opening_active_target: 0
+  - id: 2929
+    actor_class_id: 5900015
+    unique_id: 'Copperbell_Mines_Door_2660'
+    zone_id: 178
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -624.000
+    position_y: 111.000
+    position_z: 160.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 414
+      map_obj_instance: 2660
+      opening_active_target: 0
+  - id: 2930
+    actor_class_id: 5900015
+    unique_id: 'Copperbell_Mines_Door_2657'
+    zone_id: 178
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -448.000
+    position_y: 111.000
+    position_z: -16.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 414
+      map_obj_instance: 2657
+      opening_active_target: 0
+  - id: 3182
+    actor_class_id: 5900015
+    unique_id: 'Copperbell_Mines_Door_2645'
+    zone_id: 178
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -352.107
+    position_y: 111.762
+    position_z: 17.218
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3183
+    actor_class_id: 5900015
+    unique_id: 'Copperbell_Mines_Door_2652'
+    zone_id: 178
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -592.000
+    position_y: 111.000
+    position_z: -192.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3184
+    actor_class_id: 5900015
+    unique_id: 'Copperbell_Mines_Door_2654'
+    zone_id: 178
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -593.085
+    position_y: 111.579
+    position_z: -81.003
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3185
+    actor_class_id: 5900015
+    unique_id: 'Copperbell_Mines_Door_2658'
+    zone_id: 178
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -336.000
+    position_y: 111.000
+    position_z: -32.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3186
+    actor_class_id: 5900015
+    unique_id: 'Copperbell_Mines_Door_2661'
+    zone_id: 178
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -448.000
+    position_y: 107.000
+    position_z: 144.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

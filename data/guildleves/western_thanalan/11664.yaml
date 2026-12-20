@@ -1,0 +1,34 @@
+guildleve_id: 11664
+objective_mode: kill_for_items
+content_area_name: SimpleContentGL11664
+# Aim 1: display target 3201901 Wight uses the exact-name actor class 2201901. Its spawn positions are CALIBRATION.
+target_actor_classes: [2201901]
+target_battle_npc_ids_by_aim:
+  - [61664000, 61664001, 61664002, 61664003, 61664004, 61664005, 61664006, 61664007, 61664008, 61664009, 61664010, 61664011, 61664012, 61664013, 61664014, 61664015, 61664016, 61664017, 61664018, 61664019]
+  - []
+  - []
+  - []
+drops:
+  - {aim_slot: 0, chance: 80, min: 1, max: 1}
+markers:
+  - index: 0
+    zone_id: 172
+    x: -1324.910
+    y: 56.023
+    z: -151.597
+    radius: 15.0
+    anchor_battle_npc_id: 61664020
+  - index: 1
+    zone_id: 172
+    x: -1308.910
+    y: 56.023
+    z: -151.597
+    radius: 15.0
+    anchor_battle_npc_id: 61664021
+  - index: 2
+    zone_id: 172
+    x: -1316.910
+    y: 56.023
+    z: -138.597
+    radius: 15.0
+    anchor_battle_npc_id: 61664022

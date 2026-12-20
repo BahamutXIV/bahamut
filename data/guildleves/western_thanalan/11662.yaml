@@ -1,0 +1,31 @@
+guildleve_id: 11662
+objective_mode: kill_all
+content_area_name: SimpleContentGL11662
+# Catalog display targets 3200901 use the listed classes of the same name.
+target_actor_classes_by_aim:
+  - [2200901]
+  - []
+  - []
+  - []
+markers:
+  - index: 0
+    zone_id: 172
+    x: -1577.864
+    y: 61.520
+    z: -335.504
+    radius: 15.0
+    anchor_battle_npc_id: 61662010
+  - index: 1
+    zone_id: 172
+    x: -1567.864
+    y: 61.520
+    z: -335.504
+    radius: 15.0
+    anchor_battle_npc_id: 61662011
+  - index: 2
+    zone_id: 172
+    x: -1572.864
+    y: 61.520
+    z: -330.504
+    radius: 15.0
+    anchor_battle_npc_id: 61662012

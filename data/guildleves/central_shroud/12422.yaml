@@ -1,0 +1,39 @@
+guildleve_id: 12422
+objective_mode: kill_all
+content_area_name: SimpleContentGL12422
+# Catalog display target 3205601 (Chiglet) uses actor class 2205601
+# (ChigoeStandard), the class of that name, as a calibration.
+target_actor_classes: [2205601]
+target_battle_npc_ids_by_aim:
+  - [62422000, 62422001, 62422002, 62422003, 62422004, 62422005]
+  - []
+  - []
+  - []
+# Stage membership follows the catalog aims and the retail objective text.
+stages:
+  - [62422000, 62422001, 62422002, 62422003]
+  - [62422004, 62422005]
+stage_markers: [0, 1]
+markers:
+  # Bahamut-authored encounter centers near Camp Bentbranch.
+  - index: 0
+    zone_id: 150
+    x: 399.566
+    y: 15.718
+    z: -66.140
+    radius: 15.0
+    anchor_battle_npc_id: 62422006
+  - index: 1
+    zone_id: 150
+    x: 513.656
+    y: 16.038
+    z: -150.880
+    radius: 15.0
+    anchor_battle_npc_id: 62422007
+  - index: 2
+    zone_id: 150
+    x: 404.566
+    y: 15.718
+    z: -61.140
+    radius: 15.0
+    anchor_battle_npc_id: 62422008

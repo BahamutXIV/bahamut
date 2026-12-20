@@ -1,0 +1,50 @@
+#pragma once
+
+// Generated from {{ source }}.
+{% if record_fields %}
+#include <array>
+{% endif %}
+#include <cstdint>
+{% if record_fields | selectattr(1) | list %}
+#include <string_view>
+{% endif %}
+
+namespace bahamut
+{
+
+enum class {{ class_name }} : {{ underlying | default("std::uint32_t") }}
+{
+{% for member in members %}
+    {{ member.name | cpp_member }} = {{ member.value }}U,
+{% endfor %}
+};
+
+{% if record_fields %}
+struct {{ class_name }}Record
+{
+    {{ class_name }} id;
+{% for name, is_text in record_fields %}
+    {{ "std::string_view" if is_text else "std::uint32_t" }} {{ name }};
+{% endfor %}
+};
+
+inline constexpr std::array<{{ class_name }}Record, {{ members | length }}> k{{ class_name }}Records = { {
+{% for member in members %}
+    { {{ class_name }}::{{ member.name | cpp_member }}{% for value in member.record.values() %}, {{ value | cpp_literal }}{% endfor %} },
+{% endfor %}
+} };
+
+[[nodiscard]] constexpr const {{ class_name }}Record* Find{{ class_name }}Record({{ class_name }} id) noexcept
+{
+    for (const {{ class_name }}Record& record : k{{ class_name }}Records)
+    {
+        if (record.id == id)
+        {
+            return &record;
+        }
+    }
+    return nullptr;
+}
+
+{% endif %}
+} // namespace bahamut

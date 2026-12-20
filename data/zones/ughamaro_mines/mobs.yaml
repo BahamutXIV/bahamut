@@ -1,0 +1,1323 @@
+templates:
+  ughamaro_overman_39346:
+    id: 137006
+    pool: ughamaro_overman_39346
+    script: bnpc_39346
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: TITAN_COPPERPIECE, quantity: 1, chance: 5}
+        - {item: SILVER_UGHAMARO_COFFER_KEY, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ughamaro_underman_39347:
+    id: 137007
+    pool: ughamaro_underman_39347
+    script: bnpc_39347
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: TITAN_COPPERPIECE, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  kobold_prelate_39341:
+    id: 137001
+    pool: kobold_prelate_39341
+    script: bnpc_39341
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: KOBOLD_IRON_TASSETS, quantity: 1, chance: 2}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ughamaro_gateman_39343:
+    id: 137003
+    pool: ughamaro_gateman_39343
+    script: bnpc_39343
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: TITAN_COPPERPIECE, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ughamaro_junkman_39345:
+    id: 137005
+    pool: ughamaro_junkman_39345
+    script: bnpc_39345
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: TITAN_COPPERPIECE, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  alchemists_tinder_39340:
+    id: 137000
+    pool: alchemists_tinder_39340
+    script: bnpc_39340
+    loot:
+      drops:
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ughamaro_ashman_39342:
+    id: 137002
+    pool: ughamaro_ashman_39342
+    script: bnpc_39342
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: TITAN_COPPERPIECE, quantity: 1, chance: 5}
+        - {item: BRASS_UGHAMARO_COFFER_KEY, quantity: 1, chance: 3}
+        - {item: COPPER_UGHAMARO_COFFER_KEY, quantity: 1, chance: 3}
+        - {item: BRONZE_UGHAMARO_COFFER_KEY, quantity: 1, chance: 3}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ughamaro_gurneyman_39344:
+    id: 137004
+    pool: ughamaro_gurneyman_39344
+    script: bnpc_39344
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: TITAN_COPPERPIECE, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+spawns:
+  137128:
+    template: ughamaro_overman_39346
+    at: [15.235, -11.998, -3088.960, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_699f36fc1a81883903ed0900
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137129:
+    template: ughamaro_overman_39346
+    at: [-16.795, -11.390, -3154.290, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_97275837cd7adaadb892d9be
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137130:
+    template: ughamaro_underman_39347
+    at: [-9.385, -13.373, -3116.010, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_64caa44d5dd036230faa3229
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137131:
+    template: ughamaro_underman_39347
+    at: [15.039, -10.643, -3115.290, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_1d5bc95ad2e53d205bd39a3f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137132:
+    template: kobold_prelate_39341
+    at: [146.304, -11.924, -2989.810, 0.000]
+    level:
+    - 50
+    - 53
+    unique_id: Map_5192228e3464b496f3a64ee4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137133:
+    template: kobold_prelate_39341
+    at: [120.270, -11.484, -3087.420, 0.000]
+    level:
+    - 50
+    - 53
+    unique_id: Map_b71de78c123d7a16bcec1a53
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137134:
+    template: kobold_prelate_39341
+    at: [67.194, -12.282, -3056.750, 0.000]
+    level:
+    - 50
+    - 53
+    unique_id: Map_573d381313c30936bda297b9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137135:
+    template: kobold_prelate_39341
+    at: [156.639, -11.879, -3054.870, 0.000]
+    level:
+    - 50
+    - 53
+    unique_id: Map_75189b1589a60b391ee3a9dc
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137136:
+    template: ughamaro_gateman_39343
+    at: [120.368, -13.870, -3048.940, 0.000]
+    level:
+    - 56
+    - 57
+    unique_id: Map_bd13433ff4d01ca3b7d9fd1e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137137:
+    template: ughamaro_gateman_39343
+    at: [138.176, -12.215, -3022.520, 0.000]
+    level:
+    - 56
+    - 57
+    unique_id: Map_254bd08ab7bcbe5767852df2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137138:
+    template: ughamaro_junkman_39345
+    at: [150.624, -11.957, -3087.890, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Map_00b97da247e0c04615f84064
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137139:
+    template: ughamaro_junkman_39345
+    at: [138.150, -13.958, -3045.630, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Map_fb96d995ebe1d7d518e56043
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137140:
+    template: alchemists_tinder_39340
+    at: [58.390, -3.228, -2930.690, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_734c23756e96361b97f4a862
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137141:
+    template: alchemists_tinder_39340
+    at: [157.694, -14.357, -2910.400, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_dc2b074d20f00dbc7ecd6500
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137142:
+    template: alchemists_tinder_39340
+    at: [111.594, -10.778, -2927.000, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_2177a4bf0b3bcdeddcf54a9a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137143:
+    template: ughamaro_ashman_39342
+    at: [-19.394, -11.490, -2932.270, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_d573b717ed6ac2de1f471620
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137144:
+    template: ughamaro_ashman_39342
+    at: [54.203, -13.712, -2987.020, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_a4b0505c368d143454c06be6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137145:
+    template: ughamaro_ashman_39342
+    at: [49.209, 9.745, -2890.350, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_0acc9bcf56048ff56cf5500a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137146:
+    template: ughamaro_gurneyman_39344
+    at: [208.787, -11.758, -2992.630, 0.000]
+    level:
+    - 52
+    - 57
+    unique_id: Map_f6c83d13ec9e1f2ed8d2ea88
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137147:
+    template: ughamaro_gurneyman_39344
+    at: [186.279, -10.022, -2961.650, 0.000]
+    level:
+    - 52
+    - 57
+    unique_id: Map_7e95679681fc049978a51bb0
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137148:
+    template: ughamaro_gurneyman_39344
+    at: [177.349, -12.643, -3023.890, 0.000]
+    level:
+    - 52
+    - 57
+    unique_id: Map_28893d36e020ce957b350255
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137149:
+    template: ughamaro_gurneyman_39344
+    at: [142.953, -12.707, -3123.990, 0.000]
+    level:
+    - 52
+    - 57
+    unique_id: Map_82fd903f80dc611a3016db25
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137150:
+    template: ughamaro_gurneyman_39344
+    at: [177.126, -11.066, -2992.290, 0.000]
+    level:
+    - 52
+    - 57
+    unique_id: Map_8eb2cf8a1b5f6e79687669be
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137151:
+    template: ughamaro_gurneyman_39344
+    at: [51.157, -12.194, -3022.500, 0.000]
+    level:
+    - 52
+    - 57
+    unique_id: Map_39e812d9e372be5085b87da0
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137152:
+    template: ughamaro_gurneyman_39344
+    at: [33.458, -12.474, -3058.200, 0.000]
+    level:
+    - 52
+    - 57
+    unique_id: Map_f0e47b6dd9bb3d003a072d8b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137153:
+    template: ughamaro_gurneyman_39344
+    at: [15.105, 28.924, -2830.050, 0.000]
+    level:
+    - 52
+    - 57
+    unique_id: Map_2a1ba3fcaefc2e719cdbeea9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137154:
+    template: ughamaro_gurneyman_39344
+    at: [23.565, -12.197, -2961.480, 0.000]
+    level:
+    - 52
+    - 57
+    unique_id: Map_6938f0b1bed896cdf9d94372
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137155:
+    template: ughamaro_gurneyman_39344
+    at: [20.135, 22.977, -2866.700, 0.000]
+    level:
+    - 52
+    - 57
+    unique_id: Map_faedcb7ec7f98cb06fcf1fe2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137156:
+    template: ughamaro_gurneyman_39344
+    at: [76.329, -12.642, -2959.830, 0.000]
+    level:
+    - 52
+    - 57
+    unique_id: Map_11ec7d5e12094d5ff5591bf1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137157:
+    template: ughamaro_gurneyman_39344
+    at: [48.312, 33.889, -2833.220, 0.000]
+    level:
+    - 52
+    - 57
+    unique_id: Map_0d4488ab1ba23b988f866741
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137158:
+    template: ughamaro_overman_39346
+    at: [-19.314, -12.199, -3133.840, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_3bebac2853d3715fef9818d4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137159:
+    template: ughamaro_overman_39346
+    at: [16.476, -9.856, -3101.020, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_1f9bbdf71253309ffd4173a5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137160:
+    template: ughamaro_underman_39347
+    at: [3.680, -14.270, -3104.790, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_fa481532b81a688b0281e521
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137161:
+    template: ughamaro_underman_39347
+    at: [-13.806, -11.756, -3143.130, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_3a6068b2ffb7cb90b4d55372
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137162:
+    template: ughamaro_underman_39347
+    at: [-14.208, -12.339, -3125.610, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_51189561cc735175e3283e7c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137163:
+    template: kobold_prelate_39341
+    at: [149.091, -11.500, -3009.440, 0.000]
+    level:
+    - 50
+    - 53
+    unique_id: Map_420d8c9f3f7e4b4c99eaf600
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137164:
+    template: kobold_prelate_39341
+    at: [146.779, -11.904, -3052.440, 0.000]
+    level:
+    - 50
+    - 53
+    unique_id: Map_27c8417db834dd3f5c1843c8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137165:
+    template: kobold_prelate_39341
+    at: [111.453, -12.560, -3053.390, 0.000]
+    level:
+    - 50
+    - 53
+    unique_id: Map_e6465c0825d37874a4d64682
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137166:
+    template: ughamaro_gateman_39343
+    at: [82.431, -11.981, -3056.160, 0.000]
+    level:
+    - 56
+    - 57
+    unique_id: Map_ecb5a01db09d2edc5159b5f1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137167:
+    template: ughamaro_gateman_39343
+    at: [108.909, -8.862, -3084.040, 0.000]
+    level:
+    - 56
+    - 57
+    unique_id: Map_de0d2ae265a031158a2994f1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137168:
+    template: ughamaro_gateman_39343
+    at: [132.614, -14.275, -3035.360, 0.000]
+    level:
+    - 56
+    - 57
+    unique_id: Map_0b5c0ec31ab738a1b7e80867
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137169:
+    template: ughamaro_gateman_39343
+    at: [57.227, -14.500, -2977.100, 0.000]
+    level:
+    - 56
+    - 57
+    unique_id: Map_7b7d903237ec4b129a8453fa
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137170:
+    template: ughamaro_junkman_39345
+    at: [135.155, -12.175, -3085.190, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Map_e6bb37f63e36e2646744fc63
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137171:
+    template: ughamaro_junkman_39345
+    at: [49.239, -12.282, -3004.450, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Map_ac188da13d3e8397caa3f710
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137172:
+    template: ughamaro_junkman_39345
+    at: [144.632, -11.948, -3106.240, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Map_d7989346e550795c38a24165
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137173:
+    template: ughamaro_junkman_39345
+    at: [48.312, -10.397, -3057.490, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Map_eb4ba8d0e061658ea92f3ff0
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137174:
+    template: alchemists_tinder_39340
+    at: [146.041, -10.236, -2953.540, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_b7cba25876ac249a84eb44c6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137175:
+    template: alchemists_tinder_39340
+    at: [81.532, -9.773, -2935.120, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_b38e099937cfb223255dd72d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137176:
+    template: alchemists_tinder_39340
+    at: [140.513, -11.785, -2926.520, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_7b0119daac98cca3366fa61e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137177:
+    template: alchemists_tinder_39340
+    at: [66.182, -14.353, -2969.640, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_df791440d8574b7f73180926
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137178:
+    template: alchemists_tinder_39340
+    at: [157.163, -11.696, -2958.660, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_d5bdf357a08f949237707062
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137179:
+    template: ughamaro_ashman_39342
+    at: [-4.818, -11.472, -2958.090, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_a6974f3a6b40d0a3e67a8f46
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137180:
+    template: ughamaro_ashman_39342
+    at: [48.836, -12.298, -2963.590, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_e9129c454753ee9bd1a51636
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137181:
+    template: ughamaro_ashman_39342
+    at: [49.136, 3.399, -2912.060, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_065f927c2acc64d8ed9478ce
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137182:
+    template: ughamaro_ashman_39342
+    at: [-14.884, -11.839, -2945.140, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_53006941e267108e3b88c6c1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137183:
+    template: ughamaro_ashman_39342
+    at: [72.012, -6.015, -2927.490, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_a4ed139a434f6cb22158eaed
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137184:
+    template: ughamaro_gurneyman_39344
+    at: [174.703, -11.828, -3075.790, 0.000]
+    level:
+    - 52
+    - 57
+    unique_id: Map_bc0cbfc122171ccf699e7876
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137185:
+    template: ughamaro_gurneyman_39344
+    at: [177.412, -11.946, -3052.230, 0.000]
+    level:
+    - 52
+    - 57
+    unique_id: Map_61e0019cf2506ca11813fc22
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137186:
+    template: ughamaro_gurneyman_39344
+    at: [51.636, -12.300, -3041.140, 0.000]
+    level:
+    - 52
+    - 57
+    unique_id: Map_9a66e37ce684d08f0accdaf4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137187:
+    template: ughamaro_gurneyman_39344
+    at: [44.224, 17.210, -2865.470, 0.000]
+    level:
+    - 52
+    - 57
+    unique_id: Map_3aac956d93aebf5cbefa5a9e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137188:
+    template: ughamaro_overman_39346
+    at: [-0.030, -14.495, -3112.080, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_52b092aa1372a787886322ac
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137189:
+    template: ughamaro_overman_39346
+    at: [6.948, -13.072, -3114.520, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_954074d36536591c14c853e8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137190:
+    template: ughamaro_underman_39347
+    at: [-21.379, -11.349, -3147.950, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_3eee082c330142f770757ac2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137191:
+    template: ughamaro_underman_39347
+    at: [-20.026, -12.183, -3140.630, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_d45475f05fc54aad60bf72da
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137192:
+    template: kobold_prelate_39341
+    at: [51.156, -12.433, -2994.690, 0.000]
+    level:
+    - 50
+    - 53
+    unique_id: Map_a3e905145e62f7fe3c97b340
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137193:
+    template: kobold_prelate_39341
+    at: [130.171, -14.387, -3046.500, 0.000]
+    level:
+    - 50
+    - 53
+    unique_id: Map_b55fd44103ee3122e4e3bec7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137194:
+    template: kobold_prelate_39341
+    at: [142.335, -12.225, -3013.140, 0.000]
+    level:
+    - 50
+    - 53
+    unique_id: Map_98c260b20f184b70ffe86baf
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137195:
+    template: ughamaro_gateman_39343
+    at: [145.868, -12.070, -2998.800, 0.000]
+    level:
+    - 56
+    - 57
+    unique_id: Map_b1da142846061e07c7567275
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137196:
+    template: ughamaro_gateman_39343
+    at: [50.373, -11.763, -3014.280, 0.000]
+    level:
+    - 56
+    - 57
+    unique_id: Map_220f9b3669ef6b5819186f3e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137197:
+    template: ughamaro_gateman_39343
+    at: [59.177, -11.785, -3057.060, 0.000]
+    level:
+    - 56
+    - 57
+    unique_id: Map_6a64ad55e67bfe5e92f95881
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137198:
+    template: ughamaro_gateman_39343
+    at: [51.248, -12.059, -3051.410, 0.000]
+    level:
+    - 56
+    - 57
+    unique_id: Map_e7a823897fd1e0c6d6dab69b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137199:
+    template: ughamaro_junkman_39345
+    at: [144.427, -11.869, -3097.620, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Map_87e7dc6c3c95642ca3f003fd
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137200:
+    template: ughamaro_junkman_39345
+    at: [51.369, -11.986, -3030.750, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Map_eff6826557636c90ceab80bf
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137201:
+    template: ughamaro_junkman_39345
+    at: [142.723, -11.968, -3086.660, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Map_4a6f205cbad7c8a075b013a9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137202:
+    template: ughamaro_junkman_39345
+    at: [42.059, -11.510, -3055.440, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Map_f9e16aed9de5783868eb3a02
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137203:
+    template: alchemists_tinder_39340
+    at: [141.189, -10.704, -2964.390, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_354294bb832e2c036a3f963e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137204:
+    template: alchemists_tinder_39340
+    at: [141.459, -10.618, -2919.390, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_92fb5de6f0b5e7655bdf5c35
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137205:
+    template: ughamaro_ashman_39342
+    at: [150.947, -13.994, -2919.420, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_bf63c7049e0fb6951bff03f4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137206:
+    template: ughamaro_ashman_39342
+    at: [38.551, -11.889, -2961.360, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_dad68a885f968291a3cdf657
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137207:
+    template: ughamaro_ashman_39342
+    at: [49.593, 6.342, -2900.600, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_a2e045c0630384f29f52f6ce
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137208:
+    template: ughamaro_ashman_39342
+    at: [-10.573, -10.114, -2930.190, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_8b4a5eba453915d1ddcef159
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137209:
+    template: ughamaro_ashman_39342
+    at: [-13.488, -11.357, -2953.430, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_11ed6dbf02aae9ffdb528ab2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137210:
+    template: ughamaro_overman_39346
+    at: [20.047, -12.035, -3067.080, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_af79f743df46235ebc592c02
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137211:
+    template: ughamaro_overman_39346
+    at: [190.838, -12.320, -2988.480, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_b39c03e88751d3cffdcd2dfb
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137212:
+    template: ughamaro_overman_39346
+    at: [176.110, -11.981, -3063.290, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_12a565522a4eafaceabbfd00
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137213:
+    template: ughamaro_overman_39346
+    at: [159.704, -11.875, -3089.130, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_9d760783559ded9ae9802d2d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137214:
+    template: ughamaro_overman_39346
+    at: [145.089, -13.330, -3114.230, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_cf1fd81d89d066797c0ff520
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137215:
+    template: ughamaro_overman_39346
+    at: [173.419, -12.869, -3016.810, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_70a8d73ed0e7edd2997a61ff
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137216:
+    template: ughamaro_overman_39346
+    at: [174.988, -13.313, -3029.740, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_54f209e5e3d3bb92e04cf0c2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137217:
+    template: ughamaro_underman_39347
+    at: [167.912, -11.811, -3089.840, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_4de0381b0c7467d0d3e13b7b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137218:
+    template: ughamaro_underman_39347
+    at: [176.112, -11.896, -3038.940, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_cac32d92856622ce834da107
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137219:
+    template: ughamaro_underman_39347
+    at: [172.569, -10.721, -2999.470, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_24113b530b29d40e8e99b26e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137220:
+    template: ughamaro_underman_39347
+    at: [200.714, -12.316, -2993.250, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_b8f7547fc4f2d794637a8029
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137221:
+    template: ughamaro_underman_39347
+    at: [174.742, -12.293, -3086.010, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_c527a27b2c7ab47945529067
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137222:
+    template: ughamaro_underman_39347
+    at: [183.074, -10.282, -2988.480, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_d989bd408c065958e9e15ec9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137223:
+    template: kobold_prelate_39341
+    at: [207.116, -10.302, -2951.260, 0.000]
+    level:
+    - 50
+    - 53
+    unique_id: Map_31cb521e3a7c5168c93917bc
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137224:
+    template: kobold_prelate_39341
+    at: [200.274, -9.533, -2962.280, 0.000]
+    level:
+    - 50
+    - 53
+    unique_id: Map_38d42e78a5b5015c3c01f22f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137225:
+    template: kobold_prelate_39341
+    at: [191.218, -14.215, -2954.620, 0.000]
+    level:
+    - 50
+    - 53
+    unique_id: Map_b1b192fbed1ad742871b88b5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137226:
+    template: ughamaro_gateman_39343
+    at: [174.127, -11.844, -3009.140, 0.000]
+    level:
+    - 56
+    - 57
+    unique_id: Map_891de6da1175d7cbda8b7a08
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137227:
+    template: ughamaro_gateman_39343
+    at: [166.741, -11.925, -3056.580, 0.000]
+    level:
+    - 56
+    - 57
+    unique_id: Map_7bfa4646e3e9aacddb721c3f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137228:
+    template: ughamaro_gateman_39343
+    at: [25.614, -11.827, -3059.710, 0.000]
+    level:
+    - 56
+    - 57
+    unique_id: Map_e5be525fbbe297d5cd855fbb
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137229:
+    template: ughamaro_junkman_39345
+    at: [173.206, -10.794, -2952.300, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Map_5ab96272059da834f5df9810
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137230:
+    template: ughamaro_junkman_39345
+    at: [48.126, 1.546, -2922.260, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Map_a3da095ad245644659b5d520
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137231:
+    template: ughamaro_junkman_39345
+    at: [57.581, -14.150, -2966.290, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Map_72d0be669dc7adb05059fc71
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137232:
+    template: alchemists_tinder_39340
+    at: [14.798, 27.411, -2848.810, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_dfb7b483b6af8ad88cc130db
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137233:
+    template: alchemists_tinder_39340
+    at: [50.286, 12.368, -2875.410, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_8aa17a4422145b7cf5722258
+    slot_key: ''
+    link_group: ''
+    roams: true
+  137234:
+    template: alchemists_tinder_39340
+    at: [34.350, 19.338, -2864.280, 0.000]
+    level:
+    - 50
+    - 50
+    unique_id: Map_009b8d150598e8fdf6aceabf
+    slot_key: ''
+    link_group: ''
+    roams: true

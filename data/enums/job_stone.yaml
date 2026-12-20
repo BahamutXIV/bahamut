@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+#
+# Values are important-item catalog IDs, not active-job IDs or equipment slots.
+# Each record pairs a stone with its base class, its job and its icon:
+# xivl-decomp:docs/script/equipment-soulstones.md#important-item-backing
+
+meta:
+  source: >-
+    sql/item.sql Important/ rows 2000201-2000207;
+    xivl-decomp:docs/script/equipment-soulstones.md#important-item-backing;
+    pin manifest is the source
+  lua:
+    table: bahamut.jobStone
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/job_stone.lua
+      title: Job Stones
+    - template: enum.h.j2
+      header: job_stone.h
+      class_name: JobStone
+
+values:
+  PALADIN:
+    id: 2000201
+    record: { classId: 3, jobId: 16, iconId: 61680 }
+  MONK:
+    id: 2000202
+    record: { classId: 2, jobId: 15, iconId: 61681 }
+  WARRIOR:
+    id: 2000203
+    record: { classId: 4, jobId: 17, iconId: 61682 }
+  DRAGOON:
+    id: 2000204
+    record: { classId: 8, jobId: 19, iconId: 61683 }
+  BARD:
+    id: 2000205
+    record: { classId: 7, jobId: 18, iconId: 61684 }
+  WHITE_MAGE:
+    id: 2000206
+    record: { classId: 23, jobId: 27, iconId: 61685 }
+  BLACK_MAGE:
+    id: 2000207
+    record: { classId: 22, jobId: 26, iconId: 61686 }

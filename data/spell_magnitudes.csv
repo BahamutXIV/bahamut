@@ -1,0 +1,272 @@
+id,name_en,magnitude
+12007,Skill Change,3
+22114,Stone Throw,50
+22550,Standard Synthesis,1
+22551,Rapid Synthesis,1
+22552,Careful Synthesis,1
+22553,Standard Synthesis,1
+22554,Rapid Synthesis,1
+22555,Careful Synthesis,1
+22556,Standard Synthesis,1
+22557,Rapid Synthesis,1
+22558,Careful Synthesis,1
+22559,Standard Synthesis,1
+22560,Rapid Synthesis,1
+22561,Careful Synthesis,1
+22562,Standard Synthesis,1
+22563,Rapid Synthesis,1
+22564,Careful Synthesis,1
+22565,Standard Synthesis,1
+22566,Rapid Synthesis,1
+22567,Careful Synthesis,1
+22568,Standard Synthesis,1
+22569,Rapid Synthesis,1
+22570,Careful Synthesis,1
+22571,Standard Synthesis,1
+22572,Rapid Synthesis,1
+22573,Careful Synthesis,1
+22574,Standard Synthesis,1
+22575,Rapid Synthesis,1
+22576,Careful Synthesis,1
+22577,Standard Synthesis,1
+22578,Rapid Synthesis,1
+22579,Careful Synthesis,1
+22580,Standard Synthesis,1
+22581,Rapid Synthesis,1
+22582,Careful Synthesis,1
+22583,Standard Synthesis,1
+22584,Rapid Synthesis,1
+22585,Careful Synthesis,1
+22586,Standard Synthesis,1
+22587,Rapid Synthesis,1
+22588,Careful Synthesis,1
+22589,Standard Synthesis,1
+22590,Rapid Synthesis,1
+22591,Careful Synthesis,1
+22592,Standard Synthesis,1
+22593,Rapid Synthesis,1
+22594,Careful Synthesis,1
+22595,Standard Synthesis,1
+22596,Rapid Synthesis,1
+22597,Careful Synthesis,1
+23229,Formic Pheromones,28800
+23458,Breath of the Dragon,1350
+23459,Voice of the Dragon,1300
+23460,Breath of the Ram,1350
+23487,Second Wind,4000
+23494,Wyvern Dive,800
+23506,Sand Pillar,6150
+23507,Sand Spire,8000
+23508,Fire II,600
+23509,Burn II,19
+23510,Flare,2000
+23511,Blizzard II,600
+23512,Frost II,19
+23513,Freeze,2000
+23514,Aero II,600
+23515,Choke II,19
+23516,Tornado,2000
+23517,Stone II,600
+23518,Rasp II,19
+23519,Quake,2000
+23520,Thunder II,600
+23521,Shock II,19
+23522,Burst,2000
+23523,Water II,600
+23524,Drown II,19
+23525,Flood,2000
+23532,Stygian Spikes II,3
+23534,Shock Spikes II,120
+23541,Mistral Shriek,1667
+23560,Formic Pheromones,3600
+23584,Dia II,100
+23586,Sunset Plumes,230
+23589,Ranged Attack,100
+23619,Voidbrume,320
+23620,Aetherial Eruption,380
+23621,Aetherial Eruption,380
+23622,Aetherial Eruption,50
+23625,Megaflare,2500
+26502,Second Wind,1600
+26503,Second Wind II,1600
+26504,Second Wind III,1600
+26612,Victimize,50
+26613,Victimize II,50
+26615,Concussive Blow,50
+26616,Concussive Blow II,50
+26618,Haymaker,50
+26619,Haymaker II,50
+26621,Seismic Shock,50
+26622,Seismic Shock II,50
+26624,Jarring Strike,50
+26625,Jarring Strike II,50
+26626,Jarring Strike III,50
+26628,Aura Pulse,50
+26629,Aura Pulse II,50
+26630,Aura Pulse III,50
+26634,Pounce,50
+26635,Pounce II,50
+26637,Follow Through,50
+26638,Follow Through II,50
+26792,Red Lotus,75
+26793,Red Lotus II,75
+26795,Circle Slash,75
+26796,Circle Slash II,75
+26798,Phalanx,75
+26799,Phalanx II,75
+26802,Spinstroke,75
+26803,Spinstroke II,75
+26805,Onion Cut,75
+26807,Howling Vortex,75
+26808,Howling Vortex II,75
+26809,Luminous Spire,75
+26811,Rage of Halone,75
+26812,Rage of Halone II,75
+26814,Riot Blade,75
+26815,Riot Blade II,75
+26817,.Stroke of Time,75
+26819,.Inferno Edge,75
+26821,Void Rend,75
+27100,Second Wind,1550
+27149,Holy Succor,1500
+27268,Dragonfire Dive,1200
+27308,Blizzard,800
+27309,Blizzara,550
+27310,Fire,950
+27311,Fira,1200
+27312,Firaga,1600
+27313,Thunder,1050
+27314,Thundara,500
+27315,Thundaga,2150
+27316,Burst,2200
+27318,Flare,2000
+27319,Freeze,1200
+27346,Cure,1000
+27347,Cura,2000
+27348,Curaga,3400
+27353,Aero,800
+27354,Aerora,1200
+27355,Stone,950
+27356,Stonera,950
+27359,Holy,2000
+28052,Shield Bash,400
+28053,Shield Bash II,500
+28054,Shield Bash III,600
+28592,Scourge,900
+28593,Scourge II,900
+28594,Scourge III,900
+28595,Scourge IV,900
+28597,Banish,900
+28598,Banish II,900
+28599,Banish III,900
+28600,Banish IV,900
+28602,Bio,100
+28603,Bio II,100
+28604,Bio III,100
+28606,Dia,100
+28607,Dia II,100
+28608,Dia III,100
+28610,Drain,450
+28611,Drain II,450
+28612,Drain III,450
+28622,Shadowsear,2000
+28623,Shadowsear II,2000
+28625,.-,1200
+28626,.-,1200
+28628,.-,1200
+28660,Siphon MP,15
+28661,Siphon MP II,15
+28666,Sacrifice,800
+28667,Sacrifice II,1200
+28668,Sacrifice III,1600
+28669,Sacrifice IV,1600
+28671,Stygian Spikes,3
+28672,Stygian Spikes II,3
+28673,Stygian Spikes III,3
+28932,Fire,600
+28933,Fire II,600
+28934,Fire III,600
+28935,Fire IV,600
+28937,Blizzard,600
+28938,Blizzard II,600
+28939,Blizzard III,600
+28940,Blizzard IV,600
+28942,Aero,600
+28943,Aero II,600
+28944,Aero III,600
+28945,Aero IV,600
+28947,Stone,600
+28948,Stone II,600
+28949,Stone III,600
+28950,Stone IV,600
+28952,Thunder,600
+28953,Thunder II,600
+28954,Thunder III,600
+28955,Thunder IV,600
+28957,Water,600
+28958,Water II,600
+28959,Water III,600
+28960,Water IV,600
+28962,Burn,9
+28963,Burn II,19
+28964,Burn III,30
+28966,Frost,9
+28967,Frost II,19
+28968,Frost III,30
+28970,Choke,9
+28971,Choke II,19
+28972,Choke III,30
+28974,Rasp,9
+28975,Rasp II,19
+28976,Rasp III,30
+28978,Shock,9
+28979,Shock II,19
+28980,Shock III,30
+28982,Drown,9
+28983,Drown II,19
+28984,Drown III,30
+28986,Flare,2000
+28987,Flare II,2000
+28989,Freeze,2000
+28990,Freeze II,2000
+28992,Tornado,2000
+28993,Tornado II,2000
+28995,Quake,2000
+28996,Quake II,2000
+28998,Burst,2000
+28999,Burst II,2000
+29001,Flood,2000
+29002,Flood II,2000
+29010,Cure,1000
+29011,Cure II,1500
+29012,Cure III,2000
+29013,Cure IV,4000
+29027,Shock Spikes,120
+29028,Shock Spikes II,120
+29029,Shock Spikes III,120
+29046,Curaga,1000
+29047,Curaga II,1500
+29458,Cure,1000
+29459,Cure II,1000
+29460,Cure III,1000
+29461,Cure IV,1000
+29521,Brand of Fire,20
+29522,Brand of Ice,20
+29523,Brand of Wind,20
+29524,Brand of Earth,20
+29525,Brand of Lightning,20
+29526,Brand of Water,20
+29528,Improvise,200
+29535,Magnum Opus,150
+29537,Eye for Detail,50
+29541,Byregot's Blessing,100
+29542,Inner Quiet,100
+29543,Good Measure,100
+29544,Inspiration,50
+29545,Pride of Labor,50
+29546,Innovation,50
+29547,Sublimation,50
+29548,Resolution,50
+29549,Fit for Kings,50
+29551,Heart and Soul,125
+29552,Purification,125

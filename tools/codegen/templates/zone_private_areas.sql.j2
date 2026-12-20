@@ -1,0 +1,24 @@
+-- Generated from {{ source_glob }} by python -m tools.codegen. Do not edit.
+DROP TABLE IF EXISTS `zone_private_areas`;
+CREATE TABLE IF NOT EXISTS `zone_private_areas` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `parent_zone_id` int(10) unsigned NOT NULL,
+  `class_path` varchar(64) NOT NULL,
+  `private_area_name` varchar(32) NOT NULL,
+  `private_area_type` int(10) unsigned NOT NULL,
+  `day_music` smallint(6) unsigned NOT NULL DEFAULT 0,
+  `night_music` smallint(6) unsigned NOT NULL DEFAULT 0,
+  `battle_music` smallint(6) unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+{% for line in constants %}
+{{ line }}
+{% endfor %}
+
+{% for row in rows %}
+{% for line in row.comment_lines %}
+{{ line }}
+{% endfor %}
+INSERT INTO `zone_private_areas` VALUES ({{ row.sql_values | join(", ") }});
+{% endfor %}

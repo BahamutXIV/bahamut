@@ -1,0 +1,13 @@
+seamless_bounds:
+  - id: 36
+    region_id: 103
+    zone2_id: 157
+    zone1_bounding_box: {x1: -715.000, z1: -1959.610, x2: -675.000, z2: -1930.000, height_min: 0.000, height_max: 16.000}
+    zone2_bounding_box: {x1: -715.000, z1: -1985.000, x2: -675.000, z2: -1959.610, height_min: 0.000, height_max: 16.000}
+    merge_bounding_box: {x1: -720.000, z1: -1980.000, x2: -670.000, z2: -1935.000, height_min: 0.000, height_max: 16.000}
+  - id: 39
+    region_id: 103
+    zone2_id: 157
+    zone1_bounding_box: {x1: -1028.000, z1: -2395.000, x2: -1016.000, z2: -2384.000, height_min: -12.000, height_max: 0.000}
+    zone2_bounding_box: {x1: -1046.000, z1: -2386.000, x2: -1033.000, z2: -2375.000, height_min: -12.000, height_max: 0.000}
+    merge_bounding_box: {x1: -1046.000, z1: -2395.000, x2: -1016.000, z2: -2375.000, height_min: -12.000, height_max: 0.000}

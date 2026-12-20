@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: data/weather.yaml
+  rows: data/weather.yaml
+  lua:
+    table: bahamut.weather
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/weather.lua
+      title: Weather Types
+    - template: weather.h.j2
+      header: weather.h
+      underlying: std::uint16_t
+
+values:
+  CLEAR: 8001
+  FAIR: 8002
+  CLOUDY: 8003
+  FOGGY: 8004
+  WINDY: 8005
+  BLUSTERY: 8006
+  RAINY: 8007
+  SHOWERY: 8008
+  THUNDERY: 8009
+  STORMY: 8010
+  DUSTY: 8011
+  SANDY: 8012
+  HOT: 8013
+  BLISTERING: 8014
+  SNOWY: 8015
+  WINTRY: 8016
+  GLOOMY: 8017
+  SEASONAL: 8027
+  PRIMAL: 8028
+  SEASONAL_FIREWORKS: 8029
+  DALAMUD: 8030
+  AURORA: 8031
+  DALAMUD_THUNDER: 8032
+  DAY: 8065
+  TWILIGHT: 8066
+  UNKNOWN_8067: 8067
+  UNKNOWN_8068: 8068
+  UNKNOWN_8069: 8069
+  UNKNOWN_8081: 8081

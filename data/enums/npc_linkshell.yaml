@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: >-
+    csv/xtx_npclslist.csv row numbering (row 1 "Adventurers' Guild", row 6
+    "Path of the Twelve", row 7 "Ashcrown Consortium", rows 10-16 the combat
+    guilds, row 25 "Amajina & Sons Mineral Concern"); npcLs has no client sheet
+    (xtx_npclslist.csv and xtx_npcLsBfrxtx.csv are unrelated linkshell-name and
+    dialogue sheets) and takes its numbers from the kNpcLinkshell constants;
+    pin manifest is the source
+  lua:
+    table: bahamut.npcLinkshell
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/npc_linkshell.lua
+      title: NPC Linkshells
+
+# Sheet rows, the numbering activeQuest:newNpcLsMsg takes. The wire index the
+# character state stores is the row minus one, so these are not indexes.
+values:
+  ADVENTURERS_GUILD: 1
+  PATH_OF_THE_TWELVE: 6
+  ASHCROWN_CONSORTIUM: 7
+  PLATINUM_MIRAGE: 10
+  COLISEUM: 11
+  ASTALICIA: 12
+  QUIVERS_HOLD: 13
+  WAILING_BARRACKS: 14
+  ARRZANETH_OSSUARY: 15
+  STILLGLADE_FANE: 16
+  AMAJINA_SONS_MINERAL_CONCERN: 25
+
+tables:
+  - lua:
+      table: bahamut.npcLs
+    native:
+      header: src/map/actor/character_state.h
+      constants: kNpcLinkshell
+      not_mirrored: [ChatCount]
+    values:
+      GONE: Gone
+      INACTIVE: Inactive
+      ACTIVE: Active
+      ALERT: Alert

@@ -1,0 +1,160 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: >-
+    hitEffect is the legacy hit-effect mask vocabulary the action scripts
+    compose; no C++ name binds it. hitDirection binds the kHitDirection constants
+    in src/map/map_runtime_internal.h; pin manifest is the source
+  lua:
+    table: bahamut.hitEffect
+    order: declared
+    value_format: hex
+    duplicates: true
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/hit.lua
+      title: Hits
+
+# Blank lines group related members; several members share a value.
+lua_only:
+  HIT_EFFECT_TYPE: 134217728
+  ADDITIONAL_EFFECT_TYPE: 402653184
+  STATUS_EFFECT_TYPE: 536870912
+  STATUS_LOSS_TYPE: 671088640
+  MAGIC_EFFECT_TYPE: 805306368
+  SELF_HEAL_TYPE: 1207959552
+  ANIMATION_EFFECT_TYPE: 1610612736
+
+  RECOIL_LV1: 0
+  RECOIL_LV2: 1
+  RECOIL_LV3: 2
+
+  CRITICAL_HIT: 3
+
+  HIT_VISUAL1: 4
+  HIT_VISUAL2: 8
+  HIT_VISUAL3: 16
+  HIT_VISUAL4: 32
+
+  PROTECT: 64
+  SHELL: 128
+  PROTECT_SHELL_SPECIAL: 192
+
+  HIT_EFFECT1: 512
+  HIT_EFFECT2: 1024
+  HIT_EFFECT3: 2048
+  HIT_EFFECT4: 4096
+  HIT_EFFECT5: 8192
+  GUSTY_HIT_EFFECT: 3072
+  GREEN_TINTED_HIT_EFFECT: 4608
+
+  MISS: 0
+  EVADE: 512
+  HIT: 1536
+  CRIT: 2048
+  PARRY: 3584
+  BLOCK: 4096
+
+  KNOCKBACK_LV1: 5632
+  KNOCKBACK_LV2: 6144
+  KNOCKBACK_LV3: 6656
+  KNOCKBACK_LV4: 7168
+  KNOCKBACK_LV5: 7680
+
+  KNOCKBACK_COUNTER_CLOCKWISE_LV1: 8192
+  KNOCKBACK_COUNTER_CLOCKWISE_LV2: 8704
+
+  KNOCKBACK_CLOCKWISE_LV1: 9216
+  KNOCKBACK_CLOCKWISE_LV2: 9728
+
+  DRAW_IN: 10240
+
+  UNKNOWN_SHIELD_EFFECT: 12288
+  STONESKIN: 12800
+
+  SKILL_COMBO1: 32768
+  SKILL_COMBO2: 65536
+  SKILL_COMBO3: 98304
+  SKILL_COMBO4: 131072
+
+  UNKNOWN: 524288
+
+  UNKNOWN_ADDITIONAL_FLAG: 1
+
+  FIRE_EFFECT: 1024
+  ICE_EFFECT: 2048
+  WIND_EFFECT: 3072
+  EARTH_EFFECT: 4096
+  LIGHTNING_EFFECT: 5120
+  WATER_EFFECT: 6144
+  ASTRAL_EFFECT: 7168
+  UMBRAL_EFFECT: 8192
+
+  STATUS_EFFECT1: 12288
+  STATUS_EFFECT2: 13312
+
+  HP_ABSORB_EFFECT: 14336
+  MP_ABSORB_EFFECT: 15360
+  TP_ABSORB_EFFECT: 16384
+  TRIPLE_ABSORB_EFFECT: 17408
+  MOOGLE_EFFECT: 18432
+
+  FULL_RESIST: 0
+  WEAK_RESIST: 1
+  NO_RESIST: 2
+
+  MAGIC_SHELL: 16
+  MAGIC_SHIELD: 32
+
+  HEAL: 256
+  MP: 512
+  TP: 1024
+
+  SELF_HEAL_HP: 0
+  SELF_HEAL_MP: 1
+  SELF_HEAL_TP: 2
+
+  SELF_HEAL: 1024
+
+comments:
+  CRITICAL_HIT: "RECOIL_LV2 | RECOIL_LV3"
+  PROTECT_SHELL_SPECIAL: "PROTECT | SHELL"
+  HIT_EFFECT2: "Plays the standard hit visual effect, but with no sound if used alone."
+  HIT_EFFECT4: "Plays the blocking animation"
+  GUSTY_HIT_EFFECT: "HIT_EFFECT3 | HIT_EFFECT2"
+  GREEN_TINTED_HIT_EFFECT: "HIT_EFFECT4 | HIT_EFFECT1"
+  HIT: "HIT_EFFECT1 | HIT_EFFECT2"
+  PARRY: "HIT | HIT_EFFECT3"
+  KNOCKBACK_LV1: "HIT_EFFECT4 | HIT_EFFECT2 | HIT_EFFECT1"
+  KNOCKBACK_LV2: "HIT_EFFECT4 | HIT_EFFECT3"
+  KNOCKBACK_LV3: "HIT_EFFECT4 | HIT_EFFECT3 | HIT_EFFECT1"
+  KNOCKBACK_LV4: "HIT_EFFECT4 | HIT_EFFECT3 | HIT_EFFECT2"
+  KNOCKBACK_LV5: "HIT_EFFECT4 | HIT_EFFECT3 | HIT_EFFECT2 | HIT_EFFECT1"
+  KNOCKBACK_COUNTER_CLOCKWISE_LV2: "HIT_EFFECT5 | HIT_EFFECT1"
+  KNOCKBACK_CLOCKWISE_LV1: "HIT_EFFECT5 | HIT_EFFECT2"
+  KNOCKBACK_CLOCKWISE_LV2: "HIT_EFFECT5 | HIT_EFFECT2 | HIT_EFFECT1"
+  DRAW_IN: "HIT_EFFECT5 | HIT_EFFECT3"
+  UNKNOWN_SHIELD_EFFECT: "HIT_EFFECT5 | HIT_EFFECT4"
+  STONESKIN: "HIT_EFFECT5 | HIT_EFFECT4 | HIT_EFFECT1"
+  SKILL_COMBO3: "SKILL_COMBO1 | SKILL_COMBO2"
+  MAGIC_SHELL: "Used with shell effects; MAGIC_EFFECT_TYPE has no protect or stoneskin flag."
+  MAGIC_SHIELD: "When used with an command that has an animation, this plays a purple shield effect. DoTs also have this flag set (at least on ifrit) but they have no animations so it doesnt show"
+  MP: "Shows MP with MAGIC_EFFECT_TYPE; combine with HEAL for blue text."
+  TP: "Shows TP with MAGIC_EFFECT_TYPE; combine with HEAL for blue text."
+  SELF_HEAL_MP: "Shows MP on self; combine with SELF_HEAL for blue text."
+  SELF_HEAL_TP: "Shows TP on self; combine with SELF_HEAL for blue text."
+
+tables:
+  - lua:
+      table: bahamut.hitDirection
+      value_format: hex
+    native:
+      header: src/map/map_runtime_internal.h
+      constants: kHitDirection
+    values:
+      FRONT: Front
+      RIGHT: Right
+      REAR: Rear
+      LEFT: Left
+    lua_only:
+      NONE: 0

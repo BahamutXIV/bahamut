@@ -1,0 +1,60 @@
+schemaVersion: 1
+description: Owner-selected Bahamut calibration for automatic attacks and spell MP.
+source:
+  authority: owner-selected Bahamut calibration
+autoAttack:
+  heightLimit: 5.0
+  # Reaches are surface to surface: centre distance less both body radii.
+  # Default melee matches the client command data's 5y melee weaponskill range;
+  # polearms keep one extra yalm.
+  reach:
+    default: 5.0
+    farshot: 30.0
+    categories:
+      - name: polearm
+        rangeStart: 4080000
+        rangeWidth: 10000
+        reach: 6.0
+        ranged: false
+      - name: bow
+        rangeStart: 4070000
+        rangeWidth: 10000
+        reach: 20.0
+        ranged: true
+      - name: itemBand4090000
+        rangeStart: 4090000
+        rangeWidth: 10000
+        reach: 20.0
+        ranged: true
+      - name: itemBand4050000
+        rangeStart: 4050000
+        rangeWidth: 10000
+        reach: 20.0
+        ranged: true
+      - name: throw
+        rangeStart: 3910000
+        rangeWidth: 10000
+        reach: 20.0
+        ranged: true
+spellMp:
+  bands:
+    - maxLevel: 10
+      basePool: 100
+      levelSlope: 10
+      levelOffset: 0
+    - maxLevel: 20
+      basePool: 200
+      levelSlope: 20
+      levelOffset: 10
+    - maxLevel: 30
+      basePool: 400
+      levelSlope: 40
+      levelOffset: 20
+    - maxLevel: 40
+      basePool: 800
+      levelSlope: 70
+      levelOffset: 30
+    - maxLevel: 65535
+      basePool: 1500
+      levelSlope: 130
+      levelOffset: 40

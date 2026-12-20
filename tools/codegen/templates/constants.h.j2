@@ -1,0 +1,13 @@
+#pragma once
+
+// Generated from {{ source }}.
+#include <cstdint>
+
+namespace bahamut
+{
+
+{% for member in members %}
+inline constexpr std::uint32_t k{{ member.name | cpp_member }}{{ suffix }} = {{ member.value }}U;
+{% endfor %}
+
+} // namespace bahamut

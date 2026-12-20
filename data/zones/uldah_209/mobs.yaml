@@ -1,0 +1,161 @@
+templates:
+  tourney_gladiator:
+    id: 209000
+    pool: tourney_gladiator
+    script: tourney_gladiator
+    attributes:
+      private_area_name: SimpleContentMan0u101
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 1000
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+
+  gla200_ala_mhigan_challenger:
+    id: 209001
+    pool: gla200_ala_mhigan_challenger
+    script: gla200_ala_mhigan_challenger
+    loot:
+      drops:
+        - {item: WATER_SHARD, quantity: 1, chance: 9}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+    attributes:
+      private_area_name: SimpleContentGla20001
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+
+  gla306_ala_mhigan_bladedancer:
+    id: 209002
+    pool: gla306_ala_mhigan_bladedancer
+    script: gla306_ala_mhigan_bladedancer
+    loot:
+      drops:
+        - {item: ICE_SHARD, quantity: 1, chance: 7}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.5}
+    attributes:
+      private_area_name: SimpleContentGla30601
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+
+  gla306_ala_mhigan_challenger:
+    id: 209003
+    pool: gla306_ala_mhigan_challenger
+    script: gla306_ala_mhigan_challenger
+    loot:
+      drops:
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.5}
+    attributes:
+      private_area_name: SimpleContentGla30602
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  # One hostile content enemy; default level-scaled statistics, no loot or respawn.
+  pgl200_toothless_gladiator:
+    id: 209004
+    pool: pgl200_toothless_gladiator
+    script: ''
+    attributes:
+      private_area_name: SimpleContentPgl20002
+      private_area_level: 0
+      spawn_type: 1
+      is_ambient: false
+spawns:
+  209000:
+    template: tourney_gladiator
+    at: [-170.794, 174.984, 160.326, -1.580]
+    level:
+    - 5
+    - 5
+    unique_id: Tourney_Gladiator
+    roams: true
+  # 6 yalms ahead of the Coliseum bout entry, facing it.
+  209001:
+    template: gla200_ala_mhigan_challenger
+    at: [-187.225, 190.150, 225.730, 3.142]
+    level: [20, 20]
+    unique_id: Gla200_Ala_Mhigan_Challenger
+  209002:
+    template: gla306_ala_mhigan_bladedancer
+    at: [-187.225, 190.150, 225.730, 3.142]
+    level: [36, 36]
+    unique_id: Gla306_Ala_Mhigan_Bladedancer
+  209003:
+    template: gla306_ala_mhigan_challenger
+    at: [-187.225, 190.150, 225.730, 3.142]
+    level: [36, 36]
+    unique_id: Gla306_Ala_Mhigan_Challenger
+  # Six yalms ahead of the duty entry at Singleton's post, facing it.
+  209004:
+    template: pgl200_toothless_gladiator
+    at: [-186.746, 194.600, 184.263, -2.082]
+    level: [20, 20]
+    unique_id: Pgl200_Toothless_Gladiator
+    roams: false

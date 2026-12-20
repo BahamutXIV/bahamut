@@ -1,0 +1,8 @@
+entrances:
+  - id: 8
+    private_area_name: 'PrivateAreaMasterPast'
+    spawn_type: 15
+    spawn_x: -838.100
+    spawn_y: 6.000
+    spawn_z: 231.940
+    spawn_rotation: 1.100

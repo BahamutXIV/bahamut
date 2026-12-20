@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: Scrubbing the Soul
+-- Quest ID: 110735
+-- Quest Actor: Etc3g1
+-- Wiki: https://bahamut.miraheze.org/wiki/Scrubbing_the_Soul
+-----------------------------------

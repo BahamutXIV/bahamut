@@ -1,0 +1,68 @@
+spawns:
+  - id: 3250
+    actor_class_id: 1000001
+    unique_id: 'Com0l5_Yshtola_Bridge'
+    zone_id: 140
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 1
+    position_x: -333.000
+    position_y: 0.000
+    position_z: -321.000
+    rotation: 1.571
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111405
+  - id: 3437
+    actor_class_id: 1000111
+    unique_id: 'Com0l5_Tattooed_Pirate'
+    zone_id: 140
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 1
+    position_x: -310.600
+    position_y: 0.000
+    position_z: -320.400
+    rotation: -1.571
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3438
+    actor_class_id: 1001740
+    unique_id: 'Com0l5_Hot_Headed_Pirate'
+    zone_id: 140
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 1
+    position_x: -324.000
+    position_y: 0.000
+    position_z: -316.000
+    rotation: 2.356
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3439
+    actor_class_id: 1000053
+    unique_id: 'Com0l5_Slaiboli'
+    zone_id: 140
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 1
+    position_x: -324.700
+    position_y: 0.000
+    position_z: -308.300
+    rotation: 3.142
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3440
+    actor_class_id: 1000054
+    unique_id: 'Com0l5_Syhrdaeg'
+    zone_id: 140
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 1
+    position_x: -316.600
+    position_y: 0.000
+    position_z: -307.800
+    rotation: 3.142
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

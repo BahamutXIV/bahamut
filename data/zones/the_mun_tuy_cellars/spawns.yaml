@@ -1,0 +1,357 @@
+spawns:
+  - id: 2907
+    actor_class_id: 1500042
+    unique_id: 'Mun_Tuy_Battlewarden'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -681.901
+    position_y: -15.628
+    position_z: -2068.686
+    rotation: -2.672
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2919
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3160'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -968.302
+    position_y: -24.000
+    position_z: -2194.460
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 311
+      map_obj_instance: 3160
+      opening_active_target: 0
+  - id: 2921
+    actor_class_id: 1280082
+    unique_id: 'Muntuycellars_Aetherytegate_Exit'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -687.916
+    position_y: -15.308
+    position_z: -2063.940
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2922
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3161'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1002.500
+    position_y: -19.000
+    position_z: -2098.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 311
+      map_obj_instance: 3161
+      opening_active_target: 0
+  - id: 2933
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3167'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -885.500
+    position_y: -35.000
+    position_z: -2225.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 311
+      map_obj_instance: 3167
+      opening_active_target: 0
+  - id: 2934
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3164'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -842.500
+    position_y: -35.000
+    position_z: -2191.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 311
+      map_obj_instance: 3164
+      opening_active_target: 0
+  - id: 2935
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3165'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -850.000
+    position_y: -35.000
+    position_z: -2197.500
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 311
+      map_obj_instance: 3165
+      opening_active_target: 0
+  - id: 2936
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3166'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -848.000
+    position_y: -36.000
+    position_z: -2211.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 311
+      map_obj_instance: 3166
+      opening_active_target: 0
+  - id: 2937
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3168'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -878.000
+    position_y: -35.000
+    position_z: -2218.500
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 311
+      map_obj_instance: 3168
+      opening_active_target: 0
+  - id: 2938
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3169'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -880.000
+    position_y: -36.000
+    position_z: -2205.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 311
+      map_obj_instance: 3169
+      opening_active_target: 0
+  - id: 2939
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3172'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -712.305
+    position_y: -16.000
+    position_z: -2098.447
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 311
+      map_obj_instance: 3172
+      opening_active_target: 0
+  - id: 2940
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3173'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -816.000
+    position_y: -23.000
+    position_z: -2000.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 311
+      map_obj_instance: 3173
+      opening_active_target: 0
+  - id: 2941
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3162'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1009.000
+    position_y: -19.000
+    position_z: -2090.500
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 311
+      map_obj_instance: 3162
+      opening_active_target: 0
+  - id: 2942
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3163'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1008.000
+    position_y: -20.000
+    position_z: -2077.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 311
+      map_obj_instance: 3163
+      opening_active_target: 0
+  - id: 2943
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3170'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -711.500
+    position_y: -15.000
+    position_z: -2223.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 311
+      map_obj_instance: 3170
+      opening_active_target: 0
+  - id: 2944
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3171'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -785.000
+    position_y: -23.000
+    position_z: -2119.500
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 311
+      map_obj_instance: 3171
+      opening_active_target: 0
+  - id: 3176
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3156'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -936.328
+    position_y: -12.000
+    position_z: -2386.452
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3177
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3157'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -688.000
+    position_y: -16.000
+    position_z: -2307.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3178
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3158'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -687.000
+    position_y: -15.000
+    position_z: -2293.500
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3179
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3159'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -693.500
+    position_y: -15.000
+    position_z: -2286.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3180
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3225'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -695.993
+    position_y: 8.998
+    position_z: -1968.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3181
+    actor_class_id: 5900016
+    unique_id: 'Muntuy_Cellars_Door_3226'
+    zone_id: 157
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1031.993
+    position_y: -7.002
+    position_z: -2384.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

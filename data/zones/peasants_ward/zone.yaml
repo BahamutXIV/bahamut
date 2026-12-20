@@ -1,0 +1,21 @@
+id: 161
+# Bahamut binding: the client region resource root 204 lists the ward hall layout
+# prv_f0_mlt01 (0x729F0001) and root 103 lists no ward layout, as 181 sits under 205
+# with 180 and 233.
+region_id: 204
+# Bahamut binding of a zone code the client ships beside fst0Market01,
+# which the client manifest does not bind to an id.
+zone_name: 'fst0Event01'
+place_name: 'Peasants Ward'
+server_ip: '127.0.0.1'
+server_port: 1989
+class_path: '/Area/Zone/ZoneMasterFstF0'
+day_music: 51
+night_music: 51
+battle_music: 13
+is_isolated: 0
+is_inn: 0
+can_ride_chocobo: 0
+can_stealth: 0
+is_instance_raid: 0
+load_nav_mesh: 0

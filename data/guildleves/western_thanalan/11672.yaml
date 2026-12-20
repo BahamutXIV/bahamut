@@ -1,0 +1,35 @@
+# Catalog mob1 3000009 is the leve dodo, actor class 9111237.
+guildleve_id: 11672
+# Dummy client row, no wiki or retail entry: held back.
+held_back: true
+objective_mode: kill_all
+content_area_name: SimpleContentGL11672
+kill_objective_codes: [0]
+target_actor_classes: [9111237]
+target_battle_npc_ids_by_aim:
+  - [61672000, 61672001, 61672002, 61672003, 61672004, 61672005, 61672006, 61672007, 61672008]
+  - []
+  - []
+  - []
+markers:
+  - index: 0
+    zone_id: 172
+    x: -1317.910
+    y: 56.023
+    z: -145.597
+    radius: 15.0
+    anchor_battle_npc_id: 61672009
+  - index: 1
+    zone_id: 172
+    x: -1309.910
+    y: 56.023
+    z: -145.597
+    radius: 15.0
+    anchor_battle_npc_id: 61672010
+  - index: 2
+    zone_id: 172
+    x: -1313.910
+    y: 56.023
+    z: -140.597
+    radius: 15.0
+    anchor_battle_npc_id: 61672011

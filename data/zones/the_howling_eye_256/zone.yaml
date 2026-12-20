@@ -1,0 +1,20 @@
+id: 256
+region_id: 102
+zone_name: 'roc0Field02a'
+place_name: 'The Howling Eye'
+server_ip: '127.0.0.1'
+server_port: 1989
+class_path: '/Area/Zone/ZoneMasterRocR0'
+# Music follows the secondary crosswalk
+# xivl-captures:studies/classic-music-reference/derived/music-crosswalk.csv; no primary
+# capture binds these tracks to this zone. Night
+# repeats day; phased fights use their first-phase battle track.
+day_music: 0
+night_music: 0
+battle_music: 104
+is_isolated: 0
+is_inn: 0
+can_ride_chocobo: 0
+can_stealth: 0
+is_instance_raid: 0
+load_nav_mesh: 0

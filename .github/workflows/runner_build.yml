@@ -1,0 +1,150 @@
+name: Runner Build
+
+on:
+  workflow_call:
+    inputs:
+      runner:
+        description: 'JSON array of runner labels to build on, e.g. ["windows-latest"].'
+        required: true
+        type: string
+      build_type:
+        description: 'CMake build type.'
+        required: false
+        type: string
+        default: 'Debug'
+      upload_artifact:
+        description: 'Upload the build tree as an artifact for a downstream job.'
+        required: false
+        type: boolean
+        default: false
+      enable_example_module:
+        description: 'Enable the example content module through modules/init.local.txt.'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  Runner_Build:
+    name: Build
+    runs-on: ${{ fromJSON(inputs.runner) }}
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+
+      # Ninja needs the MSVC toolchain on PATH; the default VS generator finds it
+      # implicitly, Ninja does not.
+      - name: Set up MSVC environment
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Select build Python
+        shell: python
+        run: |
+          import os
+          import sys
+          from pathlib import Path
+
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as environment:
+              environment.write(f"BAHAMUT_PYTHON={Path(sys.executable).as_posix()}\n")
+
+      - name: Install Python build dependencies
+        run: python -m pip install --disable-pip-version-check --quiet pyyaml jinja2 jsonschema
+
+      # Mirrors the deps stage of docker/Dockerfile.
+      - name: Install dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends build-essential cmake ninja-build git ca-certificates pkg-config libssl-dev libluajit-5.1-dev libmariadb-dev libzmq3-dev python3-yaml python3-jinja2 python3-jsonschema zlib1g-dev
+
+      # The reusable workflow may be invoked manually on a macOS runner.
+      - name: Install dependencies (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          brew install --quiet cmake ninja luajit openssl@3 mariadb-connector-c zeromq
+
+      # Compiler-object cache. A warm run replays cached objects instead of
+      # recompiling the vendored ext/ tree and unchanged first-party sources.
+      # Hosted runners use the Actions cache backend.
+      - name: Configure sccache environment
+        shell: python
+        run: |
+          import os
+
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              if os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted":
+                  f.write("SCCACHE_GHA_ENABLED=true\n")
+              f.write("SCCACHE_CACHE_SIZE=2G\n")
+
+      - name: Set up sccache
+        uses: mozilla-actions/sccache-action@v0.0.10
+
+      # Configure reads the module list, so the local manifest must exist first.
+      - name: Enable example module
+        if: inputs.enable_example_module
+        shell: python
+        run: |
+          from pathlib import Path
+
+          Path("modules/init.local.txt").write_text("example\n", encoding="utf-8")
+
+      # Configure lines live in CMakePresets.json (ci-windows / ci-linux /
+      # ci-macos); the workflow passes the build type through the
+      # BAHAMUT_BUILD_TYPE environment variable the presets read, plus the
+      # Homebrew prefixes on macOS, which only the runner can resolve. The Windows
+      # preset embeds debug info (/Z7) instead of MSVC's default separate-PDB
+      # /Zi, which sccache cannot cache; CMP0141=NEW is required for that
+      # variable to take effect under this project's cmake_minimum_required.
+      - name: Configure (Windows)
+        if: runner.os == 'Windows'
+        env:
+          BAHAMUT_BUILD_TYPE: ${{ inputs.build_type }}
+        run: cmake --preset ci-windows "-DPython3_EXECUTABLE=$env:BAHAMUT_PYTHON"
+
+      # Flags mirror the docker preset; warnings-as-errors stays off.
+      - name: Configure (Linux)
+        if: runner.os == 'Linux'
+        env:
+          BAHAMUT_BUILD_TYPE: ${{ inputs.build_type }}
+        run: cmake --preset ci-linux "-DPython3_EXECUTABLE=$BAHAMUT_PYTHON"
+
+      - name: Configure (macOS)
+        if: runner.os == 'macOS'
+        env:
+          BAHAMUT_BUILD_TYPE: ${{ inputs.build_type }}
+        run: |
+          cmake --preset ci-macos \
+            "-DPython3_EXECUTABLE=$BAHAMUT_PYTHON" \
+            "-DBAHAMUT_LUAJIT_ROOT=$(brew --prefix luajit)" \
+            "-DBAHAMUT_OPENSSL_ROOT=$(brew --prefix openssl@3)" \
+            "-DBAHAMUT_MARIADB_ROOT=$(brew --prefix mariadb-connector-c)"
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Show sccache stats
+        if: always()
+        run: sccache --show-stats
+
+      # Builds uploads the Release tree consumed by Tests. PDBs stay out of the
+      # test artifact.
+      - name: Upload test binaries
+        if: inputs.upload_artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ format('bahamut_{0}_{1}_{2}', runner.os, inputs.build_type, github.sha) }}
+          path: |
+            build/bin/**
+            build/**/CTestTestfile.cmake
+            !build/bin/**/*.pdb

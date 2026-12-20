@@ -1,0 +1,30 @@
+guildleve_id: 12401
+objective_mode: kill_all
+content_area_name: SimpleContentGL12401
+# Catalog aim slot 0: calibrated Funguar actor class, not retail identity.
+target_actor_classes: [2205901]
+markers:
+  # Bahamut calibration center; the private roster uses dedicated rows.
+  - index: 0
+    zone_id: 150
+    x: 343.450
+    y: 4.175
+    z: -688.813
+    radius: 15.0
+    anchor_battle_npc_id: 62401003
+  # Bahamut calibration center; the private roster uses dedicated rows.
+  - index: 1
+    zone_id: 150
+    x: 353.450
+    y: 4.175
+    z: -688.813
+    radius: 15.0
+    anchor_battle_npc_id: 62401004
+  # Bahamut calibration center; the private roster uses dedicated rows.
+  - index: 2
+    zone_id: 150
+    x: 348.450
+    y: 4.175
+    z: -683.813
+    radius: 15.0
+    anchor_battle_npc_id: 62401005

@@ -1,0 +1,19 @@
+zone_lines:
+  - id: 3
+    comment: |-
+      The West Shroud to Mor Dhona border sits at Black Shroud world (-2792, -392)
+      and Mor Dhona world (914, -220): markers 3028 and 5006 of sheet
+      2Dmap_marker.csv, extraction 2012.09.19.0001, through the same map offsets
+      as rows 1 and 2. Boxes, height bands, landings, rotations and spreads are
+      bahamut placement: each box extends outward past its marker as rows 1 and 2
+      do. Row 3 lands on a floor probed from the zone collision mesh. Row 4 lands
+      on an owner-recorded standing position, east of the row 3 source box
+      (x -2840 to -2784) so the landing cannot fire row 3 again.
+    source_bounding_box: {x1: -2840.000, z1: -420.000, x2: -2784.000, z2: -364.000, height_min: -45.000, height_max: 15.000}
+    destination_zone_id: 190
+    spawn_type: 15
+    destination_x: 870.000
+    destination_y: 32.600
+    destination_z: -220.000
+    destination_rotation: -1.571
+    destination_lateral_spread: 1.500

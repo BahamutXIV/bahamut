@@ -1,0 +1,15 @@
+private_areas:
+  - id: 85
+    class_path: '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent'
+    private_area_name: 'SimpleContentCom0u101'
+    private_area_type: 1
+    day_music: 68
+    night_music: 68
+    battle_music: 25
+  - id: 87
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 6
+    day_music: 68
+    night_music: 0
+    battle_music: 0

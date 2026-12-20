@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: To Deskunk A Beer
+-- Quest ID: 110668
+-- Quest Actor: Etc2g4
+-- Wiki: https://bahamut.miraheze.org/wiki/To_Deskunk_A_Beer
+-----------------------------------

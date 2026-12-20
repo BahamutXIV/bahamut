@@ -1,0 +1,22 @@
+zone_lines:
+  - id: 8
+    comment: |-
+      The overland borders from the North Shroud to Coerthas, from Coerthas to Mor
+      Dhona and from Mor Dhona to Thanalan. Each source box starts at an
+      owner-recorded standing position where the crossing fires and extends outward
+      over the dead-end ground beyond it. The Black Shroud and Coerthas markers 3027
+      and 4020, the Coerthas marker 4021 and the Thanalan marker 2026 of sheet
+      2Dmap_marker.csv, extraction 2012.09.19.0001, sit within 20 yalms of those
+      positions. The Coerthas side of the Shroud border is the Eastern Lowlands (145)
+      collision mesh, and the Thanalan side of the Mor Dhona border is the Northern
+      Thanalan (173) mesh. Boxes, height bands and landings are bahamut placement
+      fitted to the zone collision meshes, and every landing sits on navmesh floor
+      at least 31 yalms outside the reverse box.
+    source_bounding_box: {x1: -1690.000, z1: -1940.000, x2: -1629.000, z2: -1906.000, height_min: 10.000, height_max: 48.000}
+    destination_zone_id: 145
+    spawn_type: 15
+    destination_x: 1856.000
+    destination_y: 144.000
+    destination_z: 1821.000
+    destination_rotation: -3.000
+    destination_lateral_spread: 1.500

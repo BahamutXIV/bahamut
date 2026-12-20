@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: Clasping to Hope
+-- Quest ID: 110682
+-- Quest Actor: Etc1u7
+-- Wiki: https://bahamut.miraheze.org/wiki/Clasping_to_Hope
+-----------------------------------

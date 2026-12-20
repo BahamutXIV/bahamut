@@ -1,0 +1,93 @@
+# Build output
+build/
+build-*/
+out/
+cmake-build-*/
+
+# CMake
+CMakeUserPresets.json
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+install_manifest.txt
+
+# Compiled binaries / objects
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.pdb
+*.ilk
+*.exp
+
+# Curated external dependency inputs under ext are intentionally tracked.
+!ext/**/*.dll
+!ext/**/*.lib
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+*.swo
+.cache/
+compile_commands.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local config (do not commit local secrets / overrides)
+settings/*.lua
+modules/init.local.txt
+
+# Logs and runtime
+*.log
+logs/**
+!logs/.gitkeep
+navmeshes/
+
+# Database dumps (do not commit dumps)
+*.dump
+*.sql.gz
+# dbtool.py backup dumps
+db-backups/
+sql/backups/
+
+# Secrets: TLS keys/certs and local env files (never commit live-stack secrets)
+**/*.key
+**/*.cert
+**/*.pem
+.env
+.env.*
+!.env.example
+
+# Lua language-server tooling (local editor state)
+.luarc.json
+
+# Crash and profiler dumps
+*.dmp
+
+# Agent / AI tooling
+.claude/
+.agents/
+AGENTS.md
+CLAUDE.md
+docs/ai_agents/local/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Lint tool cache
+.ruff_cache/
+docker-compose.override.yml

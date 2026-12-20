@@ -1,0 +1,34 @@
+guildleve_id: 3200
+objective_mode: gather_items
+content_area_name: SimpleContentGL3200
+gathering_sources:
+  - catalog_point_id: 2179
+    actor_class_id: 1200052
+    aim_slot: 0
+    x: 97.737
+    y: 48.394
+    z: -69.143
+    radius: 4
+    grade_by_difficulty: [1, 2, 3, 4, 5]
+markers:
+  - index: 0
+    zone_id: 128
+    x: 97.737
+    y: 48.394
+    z: -69.143
+    radius: 4.0
+    anchor_battle_npc_id: 53200011
+  - index: 1
+    zone_id: 128
+    x: 105.737
+    y: 48.394
+    z: -69.143
+    radius: 4.0
+    anchor_battle_npc_id: 53200012
+  - index: 2
+    zone_id: 128
+    x: 97.737
+    y: 48.394
+    z: -61.143
+    radius: 4.0
+    anchor_battle_npc_id: 53200013

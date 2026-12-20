@@ -1,0 +1,501 @@
+spawns:
+  - id: 735
+    actor_class_id: 1280005
+    unique_id: 'Camp_Bloodshore_Aetheryte'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1123.290
+    position_y: 45.700
+    position_z: -928.690
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 742
+    actor_class_id: 1280012
+    unique_id: 'Tigerhelm_Aetherytegate'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1628.000
+    position_y: 62.000
+    position_z: -449.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 743
+    actor_class_id: 1280013
+    unique_id: 'Southbloodshore_Aetherytegate'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1522.000
+    position_y: 3.000
+    position_z: -669.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 744
+    actor_class_id: 1280014
+    unique_id: 'Agelysswise_Aetherytegate'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1410.000
+    position_y: 55.000
+    position_z: -1650.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 935
+    actor_class_id: 1060027
+    unique_id: 'Yoshi_P'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1120.269
+    position_y: 52.100
+    position_z: -445.590
+    rotation: 2.426
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 998
+    actor_class_id: 1500009
+    unique_id: 'Brunadier'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1130.470
+    position_y: 45.540
+    position_z: -929.310
+    rotation: -0.770
+    actor_state: 0
+    animation_id: 1040
+    custom_display_name: null
+  - id: 999
+    actor_class_id: 1000614
+    unique_id: 'Kokomui'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1131.020
+    position_y: 45.510
+    position_z: -926.480
+    rotation: -0.600
+    actor_state: 0
+    animation_id: 1015
+    custom_display_name: null
+  - id: 1000
+    actor_class_id: 1500016
+    unique_id: 'Bloodshore_Battlewarden'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1110.330
+    position_y: 46.510
+    position_z: -925.960
+    rotation: -0.840
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2321
+    actor_class_id: 1001306
+    unique_id: 'Q_Syzfrusk'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 583.933
+    position_y: 54.165
+    position_z: -1199.930
+    rotation: 1.633
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2322
+    actor_class_id: 1001307
+    unique_id: 'Q_Inairoh'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 599.452
+    position_y: 55.000
+    position_z: -1214.030
+    rotation: 0.004
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2323
+    actor_class_id: 1001308
+    unique_id: 'Magaswyn'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 615.646
+    position_y: 53.594
+    position_z: -1180.390
+    rotation: 0.803
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2324
+    actor_class_id: 1001309
+    unique_id: 'Senahchalahko'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 634.541
+    position_y: 52.843
+    position_z: -1182.980
+    rotation: -0.593
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2325
+    actor_class_id: 1001310
+    unique_id: 'Waldibert'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 606.281
+    position_y: 53.785
+    position_z: -1185.140
+    rotation: 1.698
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2326
+    actor_class_id: 1001311
+    unique_id: 'Ebandala'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 623.059
+    position_y: 53.561
+    position_z: -1195.070
+    rotation: 0.302
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2327
+    actor_class_id: 1001313
+    unique_id: 'Hundred_Eyes'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 658.993
+    position_y: 64.546
+    position_z: -1110.360
+    rotation: 0.667
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2328
+    actor_class_id: 1001312
+    unique_id: 'Guiding_Star'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 665.399
+    position_y: 64.161
+    position_z: -1110.090
+    rotation: -0.685
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2329
+    actor_class_id: 1001805
+    unique_id: 'Q_Sizha_Opocan'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 627.653
+    position_y: 53.553
+    position_z: -1196.690
+    rotation: 0.089
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2330
+    actor_class_id: 1001629
+    unique_id: 'Q_Walcher'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 622.041
+    position_y: 53.794
+    position_z: -1206.780
+    rotation: -0.817
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2331
+    actor_class_id: 1500012
+    unique_id: 'Eyriguht'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 610.808
+    position_y: 53.134
+    position_z: -1162.820
+    rotation: 0.511
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2845
+    actor_class_id: 1500213
+    unique_id: 'Storm_Friont'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1121.300
+    position_y: 45.470
+    position_z: -913.200
+    rotation: 1.100
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2846
+    actor_class_id: 1500228
+    unique_id: 'Pack_Chocobo'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1119.200
+    position_y: 45.470
+    position_z: -913.300
+    rotation: 0.400
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2847
+    actor_class_id: 1500216
+    unique_id: 'Arlth'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1116.900
+    position_y: 45.400
+    position_z: -912.800
+    rotation: 1.800
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2848
+    actor_class_id: 1600095
+    unique_id: 'Danyell'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1133.360
+    position_y: 45.400
+    position_z: -919.600
+    rotation: -1.560
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2849
+    actor_class_id: 1500237
+    unique_id: 'Alistair'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1133.400
+    position_y: 45.400
+    position_z: -922.000
+    rotation: -1.600
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2851
+    actor_class_id: 1500270
+    unique_id: 'Atelloune'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1110.000
+    position_y: 53.280
+    position_z: -449.400
+    rotation: 3.000
+    actor_state: 0
+    animation_id: 1031
+    custom_display_name: null
+  - id: 2852
+    actor_class_id: 1500244
+    unique_id: 'Syvinmhas'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1100.000
+    position_y: 54.370
+    position_z: -452.500
+    rotation: 3.100
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2853
+    actor_class_id: 1600127
+    unique_id: 'Hahs_Panipahr'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1096.100
+    position_y: 54.170
+    position_z: -456.000
+    rotation: 3.100
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2854
+    actor_class_id: 1001606
+    unique_id: 'Tutumoko'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1096.900
+    position_y: 54.480
+    position_z: -451.800
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2855
+    actor_class_id: 1001607
+    unique_id: 'Brianna'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1104.400
+    position_y: 54.000
+    position_z: -445.500
+    rotation: -1.580
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2856
+    actor_class_id: 1001603
+    unique_id: 'Lolojo'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1078.700
+    position_y: 54.500
+    position_z: -451.900
+    rotation: -2.600
+    actor_state: 0
+    animation_id: 1016
+    custom_display_name: null
+  - id: 3193
+    actor_class_id: 1090199
+    unique_id: 'Etc1l9_Conch_Shell_Objective'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1267.000
+    position_y: 1.000
+    position_z: -827.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3226
+    actor_class_id: 1090008
+    unique_id: 'Com0l1_Urianger_Trigger'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1528.580
+    position_y: 60.753
+    position_z: -1258.280
+    rotation: 2.474
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111401
+  - id: 3237
+    actor_class_id: 1090008
+    unique_id: 'Com0l4_Battle_Entry'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 983.920
+    position_y: 64.457
+    position_z: -1566.650
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111404
+  # Com0l5 X/Z for 3247, 3249 and 3250 are quest markers 11150401, 11150403 and 11150405
+  # (xivl-client-data:docs/quest-marker-rows.md). Calibration: their Y and rotation; 3249 faces the clearing landing.
+  # 3248 is an owner placement from a live walk.
+  # CALIBRATION, pending a tracked fid-bank census: a motion pack names the model's cmn/fid idle bank. Merlwyb's c010
+  # ships no bank 0001, the one a 0 loads, and 1305 holds her cut idle cbfm_ad_id0. Urianger's c003 bank 1031 adds the
+  # arms pose cbfp_u_ude to the standing idle.
+  - id: 3247
+    actor_class_id: 1090008
+    unique_id: 'Com0l5_Battle_Entry'
+    zone_id: 130
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 669.000
+    position_y: 49.584
+    position_z: -606.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111405
+  - id: 3248
+    actor_class_id: 1001568
+    unique_id: 'Com0l5_Merlwyb'
+    zone_id: 130
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 1
+    position_x: 620.068
+    position_y: 51.277
+    position_z: -597.046
+    rotation: -1.261
+    actor_state: 0
+    animation_id: 1305
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111405
+  - id: 3249
+    actor_class_id: 1060009
+    unique_id: 'Com0l5_Urianger'
+    zone_id: 130
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 1
+    position_x: 617.000
+    position_y: 51.420
+    position_z: -596.000
+    rotation: 2.119
+    actor_state: 0
+    animation_id: 1031
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111405
+  # 3436 centres the Com0l5 clearing ring (Qx_ulIIe0fc 2:39 minimap), so the cast and the landing stand inside its caution
+  # circle. The Bridge cast 3437-3440 is read off the hall minimaps (Qx_ulIIe0fc 9:22-9:44, EcZv51kLEUw 11:44-12:20), Y on
+  # the hall floor, each facing into the hall.
+  - id: 3436
+    actor_class_id: 1290002
+    unique_id: 'Com0l5_Clearing_Privarea_Exit'
+    zone_id: 130
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 1
+    position_x: 619.000
+    position_y: 49.221
+    position_z: -607.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

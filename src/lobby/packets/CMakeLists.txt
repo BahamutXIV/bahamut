@@ -1,0 +1,18 @@
+target_sources(bahamut_lobby_core
+    PRIVATE
+        secure_handshake_packet.cpp
+        support/wire_util.cpp
+        support/chara_info.cpp
+        c2s/0x0003_get_characters.cpp
+        c2s/0x0004_select_character.cpp
+        c2s/0x0005_session.cpp
+        c2s/0x000b_character_modify.cpp
+        s2c/0x0002_error.cpp
+        s2c/0x000c_account_list.cpp
+        s2c/0x000d_character_list.cpp
+        s2c/0x000e_chara_creator.cpp
+        s2c/0x000f_select_character_confirm.cpp
+        s2c/0x0015_world_list.cpp
+        s2c/0x0016_import_list.cpp
+        s2c/0x0017_retainer_list.cpp
+)

@@ -1,0 +1,368 @@
+# Fishing catalog: pools, pool items, bait rules and areas. Map startup loads it.
+pools:
+  - {id: 10051, place_id: 1005, gathering_type: "fishing", grade: 1, water_type: "neutral", label: "Bearded Rock"}
+  - {id: 10052, place_id: 1005, gathering_type: "spearfishing", grade: 1, water_type: "neutral", label: "Bearded Rock"}
+  - {id: 10061, place_id: 1006, gathering_type: "fishing", grade: 2, water_type: "neutral", label: "Skull Valley"}
+  - {id: 10062, place_id: 1006, gathering_type: "spearfishing", grade: 2, water_type: "neutral", label: "Skull Valley"}
+  - {id: 10071, place_id: 1007, gathering_type: "fishing", grade: 5, water_type: "neutral", label: "Bald Knoll"}
+  - {id: 10081, place_id: 1008, gathering_type: "fishing", grade: 3, water_type: "neutral", label: "Bloodshore"}
+  - {id: 10082, place_id: 1008, gathering_type: "spearfishing", grade: 3, water_type: "neutral", label: "Bloodshore"}
+  - {id: 10091, place_id: 1009, gathering_type: "fishing", grade: 5, water_type: "neutral", label: "Iron Lake"}
+  - {id: 10092, place_id: 1009, gathering_type: "spearfishing", grade: 5, water_type: "neutral", label: "Iron Lake"}
+  - {id: 10151, place_id: 1015, gathering_type: "fishing", grade: 4, water_type: "neutral", label: "Cedarwood"}
+  - {id: 10152, place_id: 1015, gathering_type: "spearfishing", grade: 4, water_type: "neutral", label: "Cedarwood"}
+  - {id: 10511, place_id: 1051, gathering_type: "fishing", grade: 1, water_type: "neutral", label: "Limsa Lominsa"}
+  - {id: 11011, place_id: 1101, gathering_type: "fishing", grade: 5, water_type: "neutral", label: "Mistbeard Cove"}
+  - {id: 11131, place_id: 1113, gathering_type: "fishing", grade: 5, water_type: "neutral", label: "Cassiopeia Hollow"}
+  - {id: 20011, place_id: 2001, gathering_type: "fishing", grade: 1, water_type: "neutral", label: "Gridania"}
+  - {id: 20121, place_id: 2012, gathering_type: "fishing", grade: 1, water_type: "neutral", label: "Bentbranch"}
+  - {id: 20122, place_id: 2012, gathering_type: "spearfishing", grade: 1, water_type: "neutral", label: "Bentbranch"}
+  - {id: 20131, place_id: 2013, gathering_type: "fishing", grade: 5, water_type: "neutral", label: "Nine Ivies"}
+  - {id: 20132, place_id: 2013, gathering_type: "spearfishing", grade: 5, water_type: "neutral", label: "Nine Ivies"}
+  - {id: 20141, place_id: 2014, gathering_type: "fishing", grade: 2, water_type: "neutral", label: "Emerald Moss"}
+  - {id: 20142, place_id: 2014, gathering_type: "spearfishing", grade: 2, water_type: "neutral", label: "Emerald Moss"}
+  - {id: 20161, place_id: 2016, gathering_type: "fishing", grade: 3, water_type: "neutral", label: "Tranquil Paths"}
+  - {id: 20162, place_id: 2016, gathering_type: "spearfishing", grade: 3, water_type: "neutral", label: "Tranquil Paths"}
+  - {id: 20201, place_id: 2020, gathering_type: "fishing", grade: 4, water_type: "neutral", label: "Humblehearth"}
+  - {id: 20202, place_id: 2020, gathering_type: "spearfishing", grade: 4, water_type: "neutral", label: "Humblehearth"}
+  - {id: 21011, place_id: 2101, gathering_type: "fishing", grade: 3, water_type: "neutral", label: "The Mun Tuy Cellars"}
+  - {id: 21131, place_id: 2113, gathering_type: "fishing", grade: 4, water_type: "neutral", label: "The Tam Tara Deepcroft"}
+  - {id: 30061, place_id: 3006, gathering_type: "fishing", grade: 1, water_type: "neutral", label: "Black Brush"}
+  - {id: 30062, place_id: 3006, gathering_type: "spearfishing", grade: 1, water_type: "neutral", label: "Black Brush"}
+  - {id: 30071, place_id: 3007, gathering_type: "fishing", grade: 2, water_type: "neutral", label: "Drybone"}
+  - {id: 30072, place_id: 3007, gathering_type: "spearfishing", grade: 2, water_type: "neutral", label: "Drybone"}
+  - {id: 30081, place_id: 3008, gathering_type: "fishing", grade: 3, water_type: "neutral", label: "Horizon's Edge"}
+  - {id: 30082, place_id: 3008, gathering_type: "spearfishing", grade: 3, water_type: "neutral", label: "Horizon's Edge"}
+  - {id: 30101, place_id: 3010, gathering_type: "fishing", grade: 5, water_type: "neutral", label: "Broken Water"}
+  - {id: 30151, place_id: 3015, gathering_type: "fishing", grade: 5, water_type: "neutral", label: "Halatali"}
+  - {id: 30152, place_id: 3015, gathering_type: "spearfishing", grade: 5, water_type: "neutral", label: "Halatali"}
+  - {id: 30191, place_id: 3019, gathering_type: "fishing", grade: 4, water_type: "neutral", label: "Nophica's Wells"}
+  - {id: 30192, place_id: 3019, gathering_type: "spearfishing", grade: 4, water_type: "neutral", label: "Nophica's Wells"}
+  - {id: 30511, place_id: 3051, gathering_type: "fishing", grade: 1, water_type: "neutral", label: "Ul'dah"}
+  - {id: 40091, place_id: 4009, gathering_type: "fishing", grade: 5, water_type: "neutral", label: "Dragonhead"}
+  - {id: 40092, place_id: 4009, gathering_type: "spearfishing", grade: 5, water_type: "neutral", label: "Dragonhead"}
+  - {id: 40111, place_id: 4011, gathering_type: "fishing", grade: 4, water_type: "neutral", label: "The Fields of Glory"}
+  - {id: 40112, place_id: 4011, gathering_type: "spearfishing", grade: 4, water_type: "neutral", label: "The Fields of Glory"}
+  - {id: 40131, place_id: 4013, gathering_type: "fishing", grade: 5, water_type: "neutral", label: "Riversmeet"}
+pool_items:
+  - {pool_id: 10051, item_id: 3011205, weight: 100, min_depth: 7, max_depth: 7, sweet_spot: 2, difficulty: 10, min_rank: 1} # TIGER_COD
+  - {pool_id: 10051, item_id: 3011210, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 10, min_rank: 1} # MERLTHOR_GOBY
+  - {pool_id: 10051, item_id: 3011216, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 10, min_rank: 1} # MALM_KELP
+  - {pool_id: 10051, item_id: 3011228, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 10, min_rank: 1} # SEA_CUCUMBER
+  - {pool_id: 10051, item_id: 3011231, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 10, min_rank: 1} # VONGOLA_CLAM
+  - {pool_id: 10051, item_id: 10006108, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 10, min_rank: 1} # WHITE_CORAL
+  - {pool_id: 10051, item_id: 11000127, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 10, min_rank: 1, required_quest_id: 110500, min_phase: 1} # PIXIE_REMORA, TO_FIGHT_A_FISHBACK
+  - {pool_id: 10052, item_id: 3940002, weight: 100, min_depth: 0, max_depth: 10, difficulty: 10, min_rank: 1} # LUGWORM
+  - {pool_id: 10052, item_id: 3940004, weight: 100, min_depth: 0, max_depth: 10, difficulty: 10, min_rank: 1} # PILL_BUG
+  - {pool_id: 10052, item_id: 10009607, weight: 100, min_depth: 0, max_depth: 10, difficulty: 10, min_rank: 1} # WHITE_SCORPION
+  - {pool_id: 10052, item_id: 10009608, weight: 100, min_depth: 0, max_depth: 10, difficulty: 10, min_rank: 1} # GRASS_VIPER
+  - {pool_id: 10052, item_id: 10010723, weight: 100, min_depth: 0, max_depth: 10, difficulty: 10, min_rank: 1} # ALL_PURPOSE_BROWN_DYE
+  - {pool_id: 10061, item_id: 3011129, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 20, min_rank: 10} # HELMET_CRAB
+  - {pool_id: 10061, item_id: 3011203, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 20, min_rank: 10} # NAUTILUS
+  - {pool_id: 10061, item_id: 3011205, weight: 100, min_depth: 7, max_depth: 7, sweet_spot: 2, difficulty: 20, min_rank: 10} # TIGER_COD
+  - {pool_id: 10061, item_id: 3011208, weight: 100, min_depth: 8, max_depth: 8, sweet_spot: 3, difficulty: 20, min_rank: 10} # CORAL_BUTTERFLY
+  - {pool_id: 10061, item_id: 3011213, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 20, min_rank: 10} # ROTHLYT_OYSTER
+  - {pool_id: 10061, item_id: 3011216, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 20, min_rank: 10} # MALM_KELP
+  - {pool_id: 10061, item_id: 3011228, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 20, min_rank: 10} # SEA_CUCUMBER
+  - {pool_id: 10061, item_id: 3011230, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 20, min_rank: 10} # RAZOR_CLAM
+  - {pool_id: 10061, item_id: 10006108, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 20, min_rank: 10} # WHITE_CORAL
+  - {pool_id: 10061, item_id: 11000127, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 20, min_rank: 10, required_quest_id: 110500, min_phase: 1} # PIXIE_REMORA, TO_FIGHT_A_FISHBACK
+  - {pool_id: 10062, item_id: 3011136, weight: 100, min_depth: 0, max_depth: 10, difficulty: 20, min_rank: 10} # BOX_TURTLE
+  - {pool_id: 10062, item_id: 3011210, weight: 100, min_depth: 0, max_depth: 10, difficulty: 20, min_rank: 10} # MERLTHOR_GOBY
+  - {pool_id: 10062, item_id: 3011228, weight: 100, min_depth: 0, max_depth: 10, difficulty: 20, min_rank: 10} # SEA_CUCUMBER
+  - {pool_id: 10062, item_id: 3011230, weight: 100, min_depth: 0, max_depth: 10, difficulty: 20, min_rank: 10} # RAZOR_CLAM
+  - {pool_id: 10062, item_id: 10010723, weight: 100, min_depth: 0, max_depth: 10, difficulty: 20, min_rank: 10} # ALL_PURPOSE_BROWN_DYE
+  - {pool_id: 10071, item_id: 3011201, weight: 100, min_depth: 7, max_depth: 7, sweet_spot: 2, difficulty: 50, min_rank: 40} # SABER_SARDINE
+  - {pool_id: 10071, item_id: 3011216, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 50, min_rank: 40} # MALM_KELP
+  - {pool_id: 10071, item_id: 3011224, weight: 100, min_depth: 6, max_depth: 6, sweet_spot: 1, difficulty: 50, min_rank: 40} # WAHOO
+  - {pool_id: 10071, item_id: 3011227, weight: 100, min_depth: 7, max_depth: 7, sweet_spot: 2, difficulty: 50, min_rank: 40} # HARALDR_HADDOCK
+  - {pool_id: 10071, item_id: 10006108, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 50, min_rank: 40} # WHITE_CORAL
+  - {pool_id: 10071, item_id: 10011198, weight: 100, min_depth: 8, max_depth: 8, sweet_spot: 3, difficulty: 50, min_rank: 40} # YOUNG_INDIGO_HERRING
+  - {pool_id: 10071, item_id: 10011210, weight: 100, min_depth: 5, max_depth: 5, sweet_spot: 0, difficulty: 50, min_rank: 40} # NAVIGATORS_EAR
+  - {pool_id: 10071, item_id: 10013016, weight: 100, min_depth: 0, max_depth: 0, sweet_spot: -5, difficulty: 50, min_rank: 40} # OSSIFIED_MATTER
+  - {pool_id: 10081, item_id: 3011203, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 30, min_rank: 20} # NAUTILUS
+  - {pool_id: 10081, item_id: 3011209, weight: 100, min_depth: 6, max_depth: 6, sweet_spot: 1, difficulty: 30, min_rank: 20} # BIANAQ_BREAM
+  - {pool_id: 10081, item_id: 3011213, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 30, min_rank: 20} # ROTHLYT_OYSTER
+  - {pool_id: 10081, item_id: 3011216, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 30, min_rank: 20} # MALM_KELP
+  - {pool_id: 10081, item_id: 3011229, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 30, min_rank: 20} # SEA_PICKLE
+  - {pool_id: 10081, item_id: 10013014, weight: 100, min_depth: 0, max_depth: 0, sweet_spot: -5, difficulty: 30, min_rank: 20} # CALCIFIED_MATTER
+  - {pool_id: 10081, item_id: 11000127, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 30, min_rank: 20, required_quest_id: 110500, min_phase: 1} # PIXIE_REMORA, TO_FIGHT_A_FISHBACK
+  - {pool_id: 10082, item_id: 3011136, weight: 100, min_depth: 0, max_depth: 10, difficulty: 30, min_rank: 20} # BOX_TURTLE
+  - {pool_id: 10082, item_id: 10009608, weight: 100, min_depth: 0, max_depth: 10, difficulty: 30, min_rank: 20} # GRASS_VIPER
+  - {pool_id: 10082, item_id: 10010723, weight: 100, min_depth: 0, max_depth: 10, difficulty: 30, min_rank: 20} # ALL_PURPOSE_BROWN_DYE
+  - {pool_id: 10091, item_id: 3011102, weight: 100, min_depth: 6, max_depth: 6, sweet_spot: 1, difficulty: 50, min_rank: 40} # DARK_BASS
+  - {pool_id: 10091, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 50, min_rank: 40} # CRAYFISH
+  - {pool_id: 10091, item_id: 3011104, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 50, min_rank: 40} # CRIMSON_CRAYFISH
+  - {pool_id: 10091, item_id: 3011106, weight: 100, min_depth: 7, max_depth: 7, sweet_spot: 2, difficulty: 50, min_rank: 40} # MAIDEN_CARP
+  - {pool_id: 10091, item_id: 3011123, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 50, min_rank: 40} # LAVA_TOAD
+  - {pool_id: 10092, item_id: 3011136, weight: 100, min_depth: 0, max_depth: 10, difficulty: 50, min_rank: 40} # BOX_TURTLE
+  - {pool_id: 10092, item_id: 10009605, weight: 100, min_depth: 0, max_depth: 10, difficulty: 50, min_rank: 40} # TARANTULA
+  - {pool_id: 10092, item_id: 10009606, weight: 100, min_depth: 0, max_depth: 10, difficulty: 50, min_rank: 40} # BLACK_SCORPION
+  - {pool_id: 10092, item_id: 10010723, weight: 100, min_depth: 0, max_depth: 10, difficulty: 50, min_rank: 40} # ALL_PURPOSE_BROWN_DYE
+  - {pool_id: 10151, item_id: 3011204, weight: 100, min_depth: 6, max_depth: 6, sweet_spot: 1, difficulty: 40, min_rank: 30} # SILVER_SHARK
+  - {pool_id: 10151, item_id: 3011209, weight: 100, min_depth: 6, max_depth: 6, sweet_spot: 1, difficulty: 40, min_rank: 30} # BIANAQ_BREAM
+  - {pool_id: 10151, item_id: 3011211, weight: 100, min_depth: 8, max_depth: 8, sweet_spot: 3, difficulty: 40, min_rank: 30} # INDIGO_HERRING
+  - {pool_id: 10151, item_id: 3011212, weight: 100, min_depth: 7, max_depth: 7, sweet_spot: 2, difficulty: 40, min_rank: 30} # BLOWFISH
+  - {pool_id: 10151, item_id: 3011216, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 40, min_rank: 30} # MALM_KELP
+  - {pool_id: 10151, item_id: 3011217, weight: 100, min_depth: 5, max_depth: 5, sweet_spot: 0, difficulty: 40, min_rank: 30} # ASH_TUNA
+  - {pool_id: 10151, item_id: 3011225, weight: 100, min_depth: 6, max_depth: 6, sweet_spot: 1, difficulty: 40, min_rank: 30} # HAMMERHEAD_SHARK
+  - {pool_id: 10151, item_id: 3011227, weight: 100, min_depth: 7, max_depth: 7, sweet_spot: 2, difficulty: 40, min_rank: 30} # HARALDR_HADDOCK
+  - {pool_id: 10151, item_id: 10006109, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 40, min_rank: 30} # BLUE_CORAL
+  - {pool_id: 10151, item_id: 10006110, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 40, min_rank: 30} # RED_CORAL
+  - {pool_id: 10151, item_id: 10013015, weight: 100, min_depth: 0, max_depth: 0, sweet_spot: -5, difficulty: 40, min_rank: 30} # CULTURED_MATTER
+  - {pool_id: 10152, item_id: 3940003, weight: 100, min_depth: 0, max_depth: 10, difficulty: 40, min_rank: 30} # MOTH_PUPA
+  - {pool_id: 10152, item_id: 10009605, weight: 100, min_depth: 0, max_depth: 10, difficulty: 40, min_rank: 30} # TARANTULA
+  - {pool_id: 10152, item_id: 10009607, weight: 100, min_depth: 0, max_depth: 10, difficulty: 40, min_rank: 30} # WHITE_SCORPION
+  - {pool_id: 10152, item_id: 10010723, weight: 100, min_depth: 0, max_depth: 10, difficulty: 40, min_rank: 30} # ALL_PURPOSE_BROWN_DYE
+  - {pool_id: 10511, item_id: 3011202, weight: 100, min_depth: 9, max_depth: 9, sweet_spot: 4, difficulty: 10, min_rank: 1} # OCEAN_CLOUD
+  - {pool_id: 10511, item_id: 3011205, weight: 100, min_depth: 7, max_depth: 7, sweet_spot: 2, difficulty: 10, min_rank: 1} # TIGER_COD
+  - {pool_id: 10511, item_id: 3011210, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 10, min_rank: 1} # MERLTHOR_GOBY
+  - {pool_id: 10511, item_id: 3011216, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 10, min_rank: 1} # MALM_KELP
+  - {pool_id: 10511, item_id: 3011231, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 10, min_rank: 1} # VONGOLA_CLAM
+  - {pool_id: 11011, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 50, min_rank: 40} # CRAYFISH
+  - {pool_id: 11011, item_id: 3011104, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 50, min_rank: 40} # CRIMSON_CRAYFISH
+  - {pool_id: 11011, item_id: 3011114, weight: 100, min_depth: 8, max_depth: 8, sweet_spot: 3, difficulty: 50, min_rank: 40} # BLINDFISH
+  - {pool_id: 11011, item_id: 3011117, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 50, min_rank: 40} # LAMP_MARIMO
+  - {pool_id: 11011, item_id: 3011118, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 50, min_rank: 40} # MONKE_ONKE
+  - {pool_id: 11131, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 50, min_rank: 40} # CRAYFISH
+  - {pool_id: 11131, item_id: 3011104, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 50, min_rank: 40} # CRIMSON_CRAYFISH
+  - {pool_id: 11131, item_id: 3011114, weight: 100, min_depth: 8, max_depth: 8, sweet_spot: 3, difficulty: 50, min_rank: 40} # BLINDFISH
+  - {pool_id: 11131, item_id: 3011117, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 50, min_rank: 40} # LAMP_MARIMO
+  - {pool_id: 11131, item_id: 3011134, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 50, min_rank: 40} # NETHER_NEWT
+  - {pool_id: 20011, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 10, min_rank: 1} # CRAYFISH
+  - {pool_id: 20011, item_id: 3011108, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 10, min_rank: 1} # PIPIRA
+  - {pool_id: 20011, item_id: 3011110, weight: 100, min_depth: 9, max_depth: 9, sweet_spot: 4, difficulty: 10, min_rank: 1} # BRASS_LOACH
+  - {pool_id: 20011, item_id: 3011112, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 10, min_rank: 1} # RAINBOW_TROUT
+  - {pool_id: 20011, item_id: 3011117, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 10, min_rank: 1} # LAMP_MARIMO
+  - {pool_id: 20011, item_id: 3011132, weight: 100, min_depth: 9, max_depth: 9, sweet_spot: 4, difficulty: 10, min_rank: 1} # TREE_TOAD
+  - {pool_id: 20121, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 10, min_rank: 1} # CRAYFISH
+  - {pool_id: 20121, item_id: 3011108, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 10, min_rank: 1} # PIPIRA
+  - {pool_id: 20121, item_id: 3011110, weight: 100, min_depth: 9, max_depth: 9, sweet_spot: 4, difficulty: 10, min_rank: 1} # BRASS_LOACH
+  - {pool_id: 20121, item_id: 3011111, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 10, min_rank: 1} # ALA_MHIGAN_FIGHTING_FISH
+  - {pool_id: 20121, item_id: 3011112, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 10, min_rank: 1} # RAINBOW_TROUT
+  - {pool_id: 20121, item_id: 3011132, weight: 100, min_depth: 9, max_depth: 9, sweet_spot: 4, difficulty: 10, min_rank: 1} # TREE_TOAD
+  - {pool_id: 20121, item_id: 3011133, weight: 100, min_depth: 9, max_depth: 9, sweet_spot: 4, difficulty: 10, min_rank: 1} # DART_FROG
+  - {pool_id: 20122, item_id: 10009608, weight: 100, min_depth: 0, max_depth: 10, difficulty: 10, min_rank: 1} # GRASS_VIPER
+  - {pool_id: 20131, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 50, min_rank: 40} # CRAYFISH
+  - {pool_id: 20131, item_id: 3011107, weight: 100, min_depth: 8, max_depth: 8, sweet_spot: 3, difficulty: 50, min_rank: 40} # VELODYNA_CARP
+  - {pool_id: 20131, item_id: 3011108, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 50, min_rank: 40} # PIPIRA
+  - {pool_id: 20131, item_id: 3011118, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 50, min_rank: 40} # MONKE_ONKE
+  - {pool_id: 20131, item_id: 3011120, weight: 100, min_depth: 4, max_depth: 4, sweet_spot: -1, difficulty: 50, min_rank: 40} # NORTHERN_PIKE
+  - {pool_id: 20131, item_id: 10013017, weight: 100, min_depth: 0, max_depth: 0, sweet_spot: -5, difficulty: 50, min_rank: 40} # CRETIFIED_MATTER
+  - {pool_id: 20132, item_id: 3011133, weight: 100, min_depth: 0, max_depth: 10, difficulty: 50, min_rank: 40} # DART_FROG
+  - {pool_id: 20132, item_id: 10009605, weight: 100, min_depth: 0, max_depth: 10, difficulty: 50, min_rank: 40} # TARANTULA
+  - {pool_id: 20132, item_id: 10010726, weight: 100, min_depth: 0, max_depth: 10, difficulty: 50, min_rank: 40} # ALL_PURPOSE_PURPLE_DYE
+  - {pool_id: 20141, item_id: 3011101, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 20, min_rank: 10} # BLACK_EEL
+  - {pool_id: 20141, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 20, min_rank: 10} # CRAYFISH
+  - {pool_id: 20141, item_id: 3011108, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 20, min_rank: 10} # PIPIRA
+  - {pool_id: 20141, item_id: 3011111, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 20, min_rank: 10} # ALA_MHIGAN_FIGHTING_FISH
+  - {pool_id: 20141, item_id: 3011113, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 20, min_rank: 10} # YUGRAM_SALMON
+  - {pool_id: 20141, item_id: 3011128, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 20, min_rank: 10} # RIVER_CRAB
+  - {pool_id: 20141, item_id: 3011133, weight: 100, min_depth: 9, max_depth: 9, sweet_spot: 4, difficulty: 20, min_rank: 10} # DART_FROG
+  - {pool_id: 20141, item_id: 3011136, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 20, min_rank: 10} # BOX_TURTLE
+  - {pool_id: 20142, item_id: 3011135, weight: 100, min_depth: 0, max_depth: 10, difficulty: 20, min_rank: 10} # ALLAGAN_SNAIL
+  - {pool_id: 20142, item_id: 3011136, weight: 100, min_depth: 0, max_depth: 10, difficulty: 20, min_rank: 10} # BOX_TURTLE
+  - {pool_id: 20142, item_id: 10010726, weight: 100, min_depth: 0, max_depth: 10, difficulty: 20, min_rank: 10} # ALL_PURPOSE_PURPLE_DYE
+  - {pool_id: 20161, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 30, min_rank: 20} # CRAYFISH
+  - {pool_id: 20161, item_id: 3011105, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 30, min_rank: 20} # BONE_CRAYFISH
+  - {pool_id: 20161, item_id: 3011109, weight: 100, min_depth: 4, max_depth: 4, sweet_spot: -1, difficulty: 30, min_rank: 20} # BLACK_GHOST
+  - {pool_id: 20161, item_id: 3011112, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 30, min_rank: 20} # RAINBOW_TROUT
+  - {pool_id: 20161, item_id: 3011113, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 30, min_rank: 20} # YUGRAM_SALMON
+  - {pool_id: 20161, item_id: 3011128, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 30, min_rank: 20} # RIVER_CRAB
+  - {pool_id: 20161, item_id: 3011136, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 30, min_rank: 20} # BOX_TURTLE
+  - {pool_id: 20162, item_id: 3011135, weight: 100, min_depth: 0, max_depth: 10, difficulty: 30, min_rank: 20} # ALLAGAN_SNAIL
+  - {pool_id: 20162, item_id: 3011136, weight: 100, min_depth: 0, max_depth: 10, difficulty: 30, min_rank: 20} # BOX_TURTLE
+  - {pool_id: 20162, item_id: 10010726, weight: 100, min_depth: 0, max_depth: 10, difficulty: 30, min_rank: 20} # ALL_PURPOSE_PURPLE_DYE
+  - {pool_id: 20201, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 40, min_rank: 30} # CRAYFISH
+  - {pool_id: 20201, item_id: 3011105, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 40, min_rank: 30} # BONE_CRAYFISH
+  - {pool_id: 20201, item_id: 3011113, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 40, min_rank: 30} # YUGRAM_SALMON
+  - {pool_id: 20201, item_id: 3011118, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 40, min_rank: 30} # MONKE_ONKE
+  - {pool_id: 20201, item_id: 3011121, weight: 100, min_depth: 4, max_depth: 4, sweet_spot: -1, difficulty: 40, min_rank: 30} # SOUTHERN_PIKE
+  - {pool_id: 20202, item_id: 10009204, weight: 100, min_depth: 0, max_depth: 10, difficulty: 40, min_rank: 30} # MUDDY_WATER
+  - {pool_id: 20202, item_id: 10009605, weight: 100, min_depth: 0, max_depth: 10, difficulty: 40, min_rank: 30} # TARANTULA
+  - {pool_id: 20202, item_id: 10010726, weight: 100, min_depth: 0, max_depth: 10, difficulty: 40, min_rank: 30} # ALL_PURPOSE_PURPLE_DYE
+  - {pool_id: 21011, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 30, min_rank: 20} # CRAYFISH
+  - {pool_id: 21011, item_id: 3011105, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 30, min_rank: 20} # BONE_CRAYFISH
+  - {pool_id: 21011, item_id: 3011107, weight: 100, min_depth: 8, max_depth: 8, sweet_spot: 3, difficulty: 30, min_rank: 20} # VELODYNA_CARP
+  - {pool_id: 21011, item_id: 3011114, weight: 100, min_depth: 8, max_depth: 8, sweet_spot: 3, difficulty: 30, min_rank: 20} # BLINDFISH
+  - {pool_id: 21011, item_id: 3011118, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 30, min_rank: 20} # MONKE_ONKE
+  - {pool_id: 21131, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 40, min_rank: 30} # CRAYFISH
+  - {pool_id: 21131, item_id: 3011105, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 40, min_rank: 30} # BONE_CRAYFISH
+  - {pool_id: 21131, item_id: 3011107, weight: 100, min_depth: 8, max_depth: 8, sweet_spot: 3, difficulty: 40, min_rank: 30} # VELODYNA_CARP
+  - {pool_id: 21131, item_id: 3011114, weight: 100, min_depth: 8, max_depth: 8, sweet_spot: 3, difficulty: 40, min_rank: 30} # BLINDFISH
+  - {pool_id: 21131, item_id: 3011118, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 40, min_rank: 30} # MONKE_ONKE
+  - {pool_id: 30061, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 10, min_rank: 1} # CRAYFISH
+  - {pool_id: 30061, item_id: 3011106, weight: 100, min_depth: 7, max_depth: 7, sweet_spot: 2, difficulty: 10, min_rank: 1} # MAIDEN_CARP
+  - {pool_id: 30061, item_id: 3011108, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 10, min_rank: 1} # PIPIRA
+  - {pool_id: 30061, item_id: 3011110, weight: 100, min_depth: 9, max_depth: 9, sweet_spot: 4, difficulty: 10, min_rank: 1} # BRASS_LOACH
+  - {pool_id: 30061, item_id: 3011115, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 10, min_rank: 1} # STRIPED_GOBY
+  - {pool_id: 30061, item_id: 3011116, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 10, min_rank: 1} # SANDFISH
+  - {pool_id: 30062, item_id: 3011115, weight: 100, min_depth: 0, max_depth: 10, difficulty: 10, min_rank: 1} # STRIPED_GOBY
+  - {pool_id: 30062, item_id: 3011133, weight: 100, min_depth: 0, max_depth: 10, difficulty: 10, min_rank: 1} # DART_FROG
+  - {pool_id: 30062, item_id: 3011135, weight: 100, min_depth: 0, max_depth: 10, difficulty: 10, min_rank: 1} # ALLAGAN_SNAIL
+  - {pool_id: 30062, item_id: 3940001, weight: 100, min_depth: 0, max_depth: 10, difficulty: 10, min_rank: 1} # BLOODWORM
+  - {pool_id: 30062, item_id: 3940003, weight: 100, min_depth: 0, max_depth: 10, difficulty: 10, min_rank: 1} # MOTH_PUPA
+  - {pool_id: 30062, item_id: 10009204, weight: 100, min_depth: 0, max_depth: 10, difficulty: 10, min_rank: 1} # MUDDY_WATER
+  - {pool_id: 30062, item_id: 10009608, weight: 100, min_depth: 0, max_depth: 10, difficulty: 10, min_rank: 1} # GRASS_VIPER
+  - {pool_id: 30062, item_id: 10010721, weight: 100, min_depth: 0, max_depth: 10, difficulty: 10, min_rank: 1} # ALL_PURPOSE_BLACK_DYE
+  - {pool_id: 30062, item_id: 10010726, weight: 100, min_depth: 0, max_depth: 10, difficulty: 10, min_rank: 1} # ALL_PURPOSE_PURPLE_DYE
+  - {pool_id: 30071, item_id: 3011101, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 20, min_rank: 10} # BLACK_EEL
+  - {pool_id: 30071, item_id: 3011102, weight: 100, min_depth: 6, max_depth: 6, sweet_spot: 1, difficulty: 20, min_rank: 10} # DARK_BASS
+  - {pool_id: 30071, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 20, min_rank: 10} # CRAYFISH
+  - {pool_id: 30071, item_id: 3011106, weight: 100, min_depth: 7, max_depth: 7, sweet_spot: 2, difficulty: 20, min_rank: 10} # MAIDEN_CARP
+  - {pool_id: 30071, item_id: 3011108, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 20, min_rank: 10} # PIPIRA
+  - {pool_id: 30071, item_id: 3011111, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 20, min_rank: 10} # ALA_MHIGAN_FIGHTING_FISH
+  - {pool_id: 30071, item_id: 3011115, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 20, min_rank: 10} # STRIPED_GOBY
+  - {pool_id: 30071, item_id: 3011116, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 20, min_rank: 10} # SANDFISH
+  - {pool_id: 30072, item_id: 3011136, weight: 100, min_depth: 0, max_depth: 10, difficulty: 20, min_rank: 10} # BOX_TURTLE
+  - {pool_id: 30072, item_id: 10009204, weight: 100, min_depth: 0, max_depth: 10, difficulty: 20, min_rank: 10} # MUDDY_WATER
+  - {pool_id: 30072, item_id: 10009607, weight: 100, min_depth: 0, max_depth: 10, difficulty: 20, min_rank: 10} # WHITE_SCORPION
+  - {pool_id: 30072, item_id: 10009608, weight: 100, min_depth: 0, max_depth: 10, difficulty: 20, min_rank: 10} # GRASS_VIPER
+  - {pool_id: 30072, item_id: 10010721, weight: 100, min_depth: 0, max_depth: 10, difficulty: 20, min_rank: 10} # ALL_PURPOSE_BLACK_DYE
+  - {pool_id: 30081, item_id: 3011102, weight: 100, min_depth: 6, max_depth: 6, sweet_spot: 1, difficulty: 30, min_rank: 20} # DARK_BASS
+  - {pool_id: 30081, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 30, min_rank: 20} # CRAYFISH
+  - {pool_id: 30081, item_id: 3011109, weight: 100, min_depth: 4, max_depth: 4, sweet_spot: -1, difficulty: 30, min_rank: 20} # BLACK_GHOST
+  - {pool_id: 30081, item_id: 3011128, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 30, min_rank: 20} # RIVER_CRAB
+  - {pool_id: 30081, item_id: 3011136, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 30, min_rank: 20} # BOX_TURTLE
+  - {pool_id: 30081, item_id: 3011202, weight: 100, min_depth: 9, max_depth: 9, sweet_spot: 4, difficulty: 30, min_rank: 20} # OCEAN_CLOUD
+  - {pool_id: 30081, item_id: 3011205, weight: 100, min_depth: 7, max_depth: 7, sweet_spot: 2, difficulty: 30, min_rank: 20} # TIGER_COD
+  - {pool_id: 30081, item_id: 3011207, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 30, min_rank: 20} # BLACK_SOLE
+  - {pool_id: 30081, item_id: 3011216, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 30, min_rank: 20} # MALM_KELP
+  - {pool_id: 30081, item_id: 3011225, weight: 100, min_depth: 6, max_depth: 6, sweet_spot: 1, difficulty: 30, min_rank: 20} # HAMMERHEAD_SHARK
+  - {pool_id: 30082, item_id: 3011136, weight: 100, min_depth: 0, max_depth: 10, difficulty: 30, min_rank: 20} # BOX_TURTLE
+  - {pool_id: 30082, item_id: 3940001, weight: 100, min_depth: 0, max_depth: 10, difficulty: 30, min_rank: 20} # BLOODWORM
+  - {pool_id: 30082, item_id: 10009204, weight: 100, min_depth: 0, max_depth: 10, difficulty: 30, min_rank: 20} # MUDDY_WATER
+  - {pool_id: 30082, item_id: 10010721, weight: 100, min_depth: 0, max_depth: 10, difficulty: 30, min_rank: 20} # ALL_PURPOSE_BLACK_DYE
+  - {pool_id: 30101, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 50, min_rank: 40} # CRAYFISH
+  - {pool_id: 30101, item_id: 3011105, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 50, min_rank: 40} # BONE_CRAYFISH
+  - {pool_id: 30101, item_id: 3011107, weight: 100, min_depth: 8, max_depth: 8, sweet_spot: 3, difficulty: 50, min_rank: 40} # VELODYNA_CARP
+  - {pool_id: 30101, item_id: 3011109, weight: 100, min_depth: 4, max_depth: 4, sweet_spot: -1, difficulty: 50, min_rank: 40} # BLACK_GHOST
+  - {pool_id: 30101, item_id: 3011111, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 50, min_rank: 40} # ALA_MHIGAN_FIGHTING_FISH
+  - {pool_id: 30151, item_id: 3011101, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 50, min_rank: 40} # BLACK_EEL
+  - {pool_id: 30151, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 50, min_rank: 40} # CRAYFISH
+  - {pool_id: 30151, item_id: 3011104, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 50, min_rank: 40} # CRIMSON_CRAYFISH
+  - {pool_id: 30151, item_id: 3011105, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 50, min_rank: 40} # BONE_CRAYFISH
+  - {pool_id: 30151, item_id: 3011107, weight: 100, min_depth: 8, max_depth: 8, sweet_spot: 3, difficulty: 50, min_rank: 40} # VELODYNA_CARP
+  - {pool_id: 30151, item_id: 3011109, weight: 100, min_depth: 4, max_depth: 4, sweet_spot: -1, difficulty: 50, min_rank: 40} # BLACK_GHOST
+  - {pool_id: 30151, item_id: 3011111, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 50, min_rank: 40} # ALA_MHIGAN_FIGHTING_FISH
+  - {pool_id: 30151, item_id: 3011115, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 50, min_rank: 40} # STRIPED_GOBY
+  - {pool_id: 30152, item_id: 3011136, weight: 100, min_depth: 0, max_depth: 10, difficulty: 50, min_rank: 40} # BOX_TURTLE
+  - {pool_id: 30152, item_id: 10009606, weight: 100, min_depth: 0, max_depth: 10, difficulty: 50, min_rank: 40} # BLACK_SCORPION
+  - {pool_id: 30152, item_id: 10010721, weight: 100, min_depth: 0, max_depth: 10, difficulty: 50, min_rank: 40} # ALL_PURPOSE_BLACK_DYE
+  - {pool_id: 30191, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 40, min_rank: 30} # CRAYFISH
+  - {pool_id: 30191, item_id: 3011104, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 40, min_rank: 30} # CRIMSON_CRAYFISH
+  - {pool_id: 30191, item_id: 3011105, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 40, min_rank: 30} # BONE_CRAYFISH
+  - {pool_id: 30191, item_id: 3011111, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 40, min_rank: 30} # ALA_MHIGAN_FIGHTING_FISH
+  - {pool_id: 30192, item_id: 3011116, weight: 100, min_depth: 0, max_depth: 10, difficulty: 40, min_rank: 30} # SANDFISH
+  - {pool_id: 30192, item_id: 10009204, weight: 100, min_depth: 0, max_depth: 10, difficulty: 40, min_rank: 30} # MUDDY_WATER
+  - {pool_id: 30192, item_id: 10010721, weight: 100, min_depth: 0, max_depth: 10, difficulty: 40, min_rank: 30} # ALL_PURPOSE_BLACK_DYE
+  - {pool_id: 30511, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 10, min_rank: 1} # CRAYFISH
+  - {pool_id: 30511, item_id: 3011106, weight: 100, min_depth: 7, max_depth: 7, sweet_spot: 2, difficulty: 10, min_rank: 1} # MAIDEN_CARP
+  - {pool_id: 30511, item_id: 3011108, weight: 100, min_depth: 2, max_depth: 2, sweet_spot: -3, difficulty: 10, min_rank: 1} # PIPIRA
+  - {pool_id: 30511, item_id: 3011110, weight: 100, min_depth: 9, max_depth: 9, sweet_spot: 4, difficulty: 10, min_rank: 1} # BRASS_LOACH
+  - {pool_id: 30511, item_id: 3011115, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 10, min_rank: 1} # STRIPED_GOBY
+  - {pool_id: 40091, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 50, min_rank: 40} # CRAYFISH
+  - {pool_id: 40091, item_id: 3011104, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 50, min_rank: 40} # CRIMSON_CRAYFISH
+  - {pool_id: 40091, item_id: 3011107, weight: 100, min_depth: 8, max_depth: 8, sweet_spot: 3, difficulty: 50, min_rank: 40} # VELODYNA_CARP
+  - {pool_id: 40091, item_id: 3011115, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 50, min_rank: 40} # STRIPED_GOBY
+  - {pool_id: 40091, item_id: 3011120, weight: 100, min_depth: 4, max_depth: 4, sweet_spot: -1, difficulty: 50, min_rank: 40} # NORTHERN_PIKE
+  - {pool_id: 40092, item_id: 3011115, weight: 100, min_depth: 0, max_depth: 10, difficulty: 50, min_rank: 40} # STRIPED_GOBY
+  - {pool_id: 40092, item_id: 3011135, weight: 100, min_depth: 0, max_depth: 10, difficulty: 50, min_rank: 40} # ALLAGAN_SNAIL
+  - {pool_id: 40092, item_id: 10009204, weight: 100, min_depth: 0, max_depth: 10, difficulty: 50, min_rank: 40} # MUDDY_WATER
+  - {pool_id: 40111, item_id: 3011102, weight: 100, min_depth: 6, max_depth: 6, sweet_spot: 1, difficulty: 40, min_rank: 30} # DARK_BASS
+  - {pool_id: 40111, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 40, min_rank: 30} # CRAYFISH
+  - {pool_id: 40111, item_id: 3011105, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 40, min_rank: 30} # BONE_CRAYFISH
+  - {pool_id: 40111, item_id: 3011118, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 40, min_rank: 30} # MONKE_ONKE
+  - {pool_id: 40111, item_id: 3011136, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 40, min_rank: 30} # BOX_TURTLE
+  - {pool_id: 40112, item_id: 3011115, weight: 100, min_depth: 0, max_depth: 10, difficulty: 40, min_rank: 30} # STRIPED_GOBY
+  - {pool_id: 40112, item_id: 3011135, weight: 100, min_depth: 0, max_depth: 10, difficulty: 40, min_rank: 30} # ALLAGAN_SNAIL
+  - {pool_id: 40112, item_id: 10009204, weight: 100, min_depth: 0, max_depth: 10, difficulty: 40, min_rank: 30} # MUDDY_WATER
+  - {pool_id: 40131, item_id: 3011103, weight: 100, min_depth: 3, max_depth: 3, sweet_spot: -2, difficulty: 50, min_rank: 40} # CRAYFISH
+  - {pool_id: 40131, item_id: 3011104, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 50, min_rank: 40} # CRIMSON_CRAYFISH
+  - {pool_id: 40131, item_id: 3011107, weight: 100, min_depth: 8, max_depth: 8, sweet_spot: 3, difficulty: 50, min_rank: 40} # VELODYNA_CARP
+  - {pool_id: 40131, item_id: 3011115, weight: 100, min_depth: 1, max_depth: 1, sweet_spot: -4, difficulty: 50, min_rank: 40} # STRIPED_GOBY
+  - {pool_id: 40131, item_id: 3011120, weight: 100, min_depth: 4, max_depth: 4, sweet_spot: -1, difficulty: 50, min_rank: 40} # NORTHERN_PIKE
+bait_rules:
+  - {item_id: 3940001, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0} # BLOODWORM
+  - {item_id: 3940002, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0} # LUGWORM
+  - {item_id: 3940003, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0} # MOTH_PUPA
+  - {item_id: 3940004, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0} # PILL_BUG
+  - {item_id: 3940005, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0} # CRAYFISH_BALL
+  - {item_id: 3940006, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0} # GOBY_BALL
+  - {item_id: 3940007, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0} # CRAB_BALL
+  - {item_id: 3940008, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0} # BASS_BALL
+  - {item_id: 3940009, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0} # HERRING_BALL
+  - {item_id: 3940010, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0} # RAT_TAIL
+  - {item_id: 3940011, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0} # MIDGE_BASKET
+  - {item_id: 3940012, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0} # SYRPHID_BASKET
+  - {item_id: 3940101, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0.10} # CHOCOBO_FLY
+  - {item_id: 3940102, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0.10} # CROW_FLY
+  - {item_id: 3940103, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0.10} # SNURBLE_FLY
+  - {item_id: 3940104, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0.10} # WILDFOWL_FLY
+  - {item_id: 3940105, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0.10} # VULTURE_FLY
+  - {item_id: 3940106, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0.10} # FLOATING_MINNOW
+  - {item_id: 3940107, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0.10} # SINKING_MINNOW
+  - {item_id: 3940108, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0.10} # TOPWATER_FROG
+  - {item_id: 3940109, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0.10} # SPOON_LURE
+  - {item_id: 3940110, water_type: "neutral", pool_id: 0, bite_bonus: 0, weight_multiplier: 1, lure_loss_chance: 0.10} # CAGE_FEEDER
+areas:
+  - {id: 1, place_id: 1005, place_name: "Bearded Rock", region: 1, grade: 1, anchor_x: 29.970, anchor_z: -35.470, zone_id: 128, fishing_pool_id: 10051, spearfishing_pool_id: 10052, water_type: "neutral"}
+  - {id: 2, place_id: 1005, place_name: "Bearded Rock", region: 1, grade: 1, anchor_x: 29.970, anchor_z: -35.470, zone_id: 141, fishing_pool_id: 10051, spearfishing_pool_id: 10052, water_type: "neutral"}
+  - {id: 3, place_id: 1015, place_name: "Cedarwood", region: 1, grade: 4, anchor_x: 582.470, anchor_z: -1.200, zone_id: 128, fishing_pool_id: 10151, spearfishing_pool_id: 10152, water_type: "neutral"}
+  - {id: 4, place_id: 1015, place_name: "Cedarwood", region: 1, grade: 4, anchor_x: 582.470, anchor_z: -1.200, zone_id: 141, fishing_pool_id: 10151, spearfishing_pool_id: 10152, water_type: "neutral"}
+  - {id: 5, place_id: 1006, place_name: "Skull Valley", region: 1, grade: 2, anchor_x: -991.880, anchor_z: -1120.790, zone_id: 129, fishing_pool_id: 10061, spearfishing_pool_id: 10062, water_type: "neutral"}
+  - {id: 6, place_id: 1006, place_name: "Skull Valley", region: 1, grade: 2, anchor_x: -991.880, anchor_z: -1120.790, zone_id: 204, fishing_pool_id: 10061, spearfishing_pool_id: 10062, water_type: "neutral"}
+  - {id: 7, place_id: 1006, place_name: "Skull Valley", region: 1, grade: 2, anchor_x: -991.880, anchor_z: -1120.790, zone_id: 248, fishing_pool_id: 10061, spearfishing_pool_id: 10062, water_type: "neutral"}
+  - {id: 8, place_id: 1006, place_name: "Skull Valley", region: 1, grade: 2, anchor_x: -991.880, anchor_z: -1120.790, zone_id: 260, fishing_pool_id: 10061, spearfishing_pool_id: 10062, water_type: "neutral"}
+  - {id: 9, place_id: 1006, place_name: "Skull Valley", region: 1, grade: 2, anchor_x: -991.880, anchor_z: -1120.790, zone_id: 261, fishing_pool_id: 10061, spearfishing_pool_id: 10062, water_type: "neutral"}
+  - {id: 10, place_id: 1007, place_name: "Bald Knoll", region: 1, grade: 5, anchor_x: -1883.470, anchor_z: -1372.680, zone_id: 129, fishing_pool_id: 10071, spearfishing_pool_id: 0, water_type: "neutral"}
+  - {id: 11, place_id: 1007, place_name: "Bald Knoll", region: 1, grade: 5, anchor_x: -1883.470, anchor_z: -1372.680, zone_id: 204, fishing_pool_id: 10071, spearfishing_pool_id: 0, water_type: "neutral"}
+  - {id: 12, place_id: 1007, place_name: "Bald Knoll", region: 1, grade: 5, anchor_x: -1883.470, anchor_z: -1372.680, zone_id: 248, fishing_pool_id: 10071, spearfishing_pool_id: 0, water_type: "neutral"}
+  - {id: 13, place_id: 1007, place_name: "Bald Knoll", region: 1, grade: 5, anchor_x: -1883.470, anchor_z: -1372.680, zone_id: 260, fishing_pool_id: 10071, spearfishing_pool_id: 0, water_type: "neutral"}
+  - {id: 14, place_id: 1007, place_name: "Bald Knoll", region: 1, grade: 5, anchor_x: -1883.470, anchor_z: -1372.680, zone_id: 261, fishing_pool_id: 10071, spearfishing_pool_id: 0, water_type: "neutral"}
+  - {id: 15, place_id: 1008, place_name: "Bloodshore", region: 1, grade: 3, anchor_x: 1123.290, anchor_z: -928.690, zone_id: 130, fishing_pool_id: 10081, spearfishing_pool_id: 10082, water_type: "neutral"}
+  - {id: 16, place_id: 1008, place_name: "Bloodshore", region: 1, grade: 3, anchor_x: 1123.290, anchor_z: -928.690, zone_id: 205, fishing_pool_id: 10081, spearfishing_pool_id: 10082, water_type: "neutral"}
+  - {id: 17, place_id: 1009, place_name: "Iron Lake", region: 1, grade: 5, anchor_x: -278.181, anchor_z: -2260.790, zone_id: 135, fishing_pool_id: 10091, spearfishing_pool_id: 10092, water_type: "neutral"}
+  - {id: 18, place_id: 1101, place_name: "Mistbeard Cove", region: 1, grade: 5, anchor_x: 0.000, anchor_z: 0.000, zone_id: 131, fishing_pool_id: 11011, spearfishing_pool_id: 0, water_type: "neutral"}
+  - {id: 19, place_id: 1113, place_name: "Cassiopeia Hollow", region: 1, grade: 5, anchor_x: 0.000, anchor_z: 0.000, zone_id: 132, fishing_pool_id: 11131, spearfishing_pool_id: 0, water_type: "neutral"}
+  - {id: 20, place_id: 1051, place_name: "Limsa Lominsa", region: 1, grade: 1, anchor_x: 0.000, anchor_z: 0.000, zone_id: 133, fishing_pool_id: 10511, spearfishing_pool_id: 0, water_type: "neutral"}
+  - {id: 21, place_id: 1051, place_name: "Limsa Lominsa", region: 1, grade: 1, anchor_x: 0.000, anchor_z: 0.000, zone_id: 230, fishing_pool_id: 10511, spearfishing_pool_id: 0, water_type: "neutral"}
+  - {id: 22, place_id: 1051, place_name: "Strait of Merlthor", region: 1, grade: 1, anchor_x: 0.000, anchor_z: 0.000, zone_id: 200, fishing_pool_id: 10511, spearfishing_pool_id: 0, water_type: "neutral"}
+  - {id: 23, place_id: 2012, place_name: "Bentbranch", region: 2, grade: 1, anchor_x: 288.000, anchor_z: -543.928, zone_id: 150, fishing_pool_id: 20121, spearfishing_pool_id: 20122, water_type: "neutral"}
+  - {id: 24, place_id: 2012, place_name: "Bentbranch", region: 2, grade: 1, anchor_x: 288.000, anchor_z: -543.928, zone_id: 162, fishing_pool_id: 20121, spearfishing_pool_id: 20122, water_type: "neutral"}
+  - {id: 25, place_id: 2020, place_name: "Humblehearth", region: 2, grade: 4, anchor_x: -94.070, anchor_z: -543.160, zone_id: 150, fishing_pool_id: 20201, spearfishing_pool_id: 20202, water_type: "neutral"}
+  - {id: 26, place_id: 2020, place_name: "Humblehearth", region: 2, grade: 4, anchor_x: -94.070, anchor_z: -543.160, zone_id: 162, fishing_pool_id: 20201, spearfishing_pool_id: 20202, water_type: "neutral"}
+  - {id: 27, place_id: 2013, place_name: "Nine Ivies", region: 2, grade: 5, anchor_x: 1702.000, anchor_z: -862.000, zone_id: 151, fishing_pool_id: 20131, spearfishing_pool_id: 20132, water_type: "neutral"}
+  - {id: 28, place_id: 2014, place_name: "Emerald Moss", region: 2, grade: 2, anchor_x: -1052.000, anchor_z: -1760.000, zone_id: 152, fishing_pool_id: 20141, spearfishing_pool_id: 20142, water_type: "neutral"}
+  - {id: 29, place_id: 2014, place_name: "Emerald Moss", region: 2, grade: 2, anchor_x: -1052.000, anchor_z: -1760.000, zone_id: 207, fishing_pool_id: 20141, spearfishing_pool_id: 20142, water_type: "neutral"}
+  - {id: 30, place_id: 2014, place_name: "Emerald Moss", region: 2, grade: 2, anchor_x: -1052.000, anchor_z: -1760.000, zone_id: 247, fishing_pool_id: 20141, spearfishing_pool_id: 20142, water_type: "neutral"}
+  - {id: 31, place_id: 2014, place_name: "Emerald Moss", region: 2, grade: 2, anchor_x: -1052.000, anchor_z: -1760.000, zone_id: 258, fishing_pool_id: 20141, spearfishing_pool_id: 20142, water_type: "neutral"}
+  - {id: 32, place_id: 2014, place_name: "Emerald Moss", region: 2, grade: 2, anchor_x: -1052.000, anchor_z: -1760.000, zone_id: 259, fishing_pool_id: 20141, spearfishing_pool_id: 20142, water_type: "neutral"}
+  - {id: 33, place_id: 2016, place_name: "Tranquil Paths", region: 2, grade: 3, anchor_x: 734.000, anchor_z: 1126.000, zone_id: 154, fishing_pool_id: 20161, spearfishing_pool_id: 20162, water_type: "neutral"}
+  - {id: 34, place_id: 2016, place_name: "Tranquil Paths", region: 2, grade: 3, anchor_x: 734.000, anchor_z: 1126.000, zone_id: 208, fishing_pool_id: 20161, spearfishing_pool_id: 20162, water_type: "neutral"}
+  - {id: 35, place_id: 2001, place_name: "Gridania", region: 2, grade: 1, anchor_x: 0.000, anchor_z: 0.000, zone_id: 155, fishing_pool_id: 20011, spearfishing_pool_id: 0, water_type: "neutral"}
+  - {id: 36, place_id: 2001, place_name: "Gridania", region: 2, grade: 1, anchor_x: 0.000, anchor_z: 0.000, zone_id: 206, fishing_pool_id: 20011, spearfishing_pool_id: 0, water_type: "neutral"}
+  - {id: 37, place_id: 2101, place_name: "The Mun-Tuy Cellars", region: 2, grade: 3, anchor_x: 0.000, anchor_z: 0.000, zone_id: 157, fishing_pool_id: 21011, spearfishing_pool_id: 0, water_type: "neutral"}
+  - {id: 38, place_id: 2113, place_name: "The Tam-Tara Deepcroft", region: 2, grade: 4, anchor_x: 0.000, anchor_z: 0.000, zone_id: 158, fishing_pool_id: 21131, spearfishing_pool_id: 0, water_type: "neutral"}
+  - {id: 39, place_id: 3006, place_name: "Black Brush", region: 3, grade: 1, anchor_x: 35.806, anchor_z: -479.864, zone_id: 170, fishing_pool_id: 30061, spearfishing_pool_id: 30062, water_type: "neutral"}
+  - {id: 40, place_id: 3006, place_name: "Black Brush", region: 3, grade: 1, anchor_x: 35.806, anchor_z: -479.864, zone_id: 182, fishing_pool_id: 30061, spearfishing_pool_id: 30062, water_type: "neutral"}
+  - {id: 41, place_id: 3007, place_name: "Drybone", region: 3, grade: 2, anchor_x: 1249.810, anchor_z: -544.045, zone_id: 171, fishing_pool_id: 30071, spearfishing_pool_id: 30072, water_type: "neutral"}
+  - {id: 42, place_id: 3007, place_name: "Drybone", region: 3, grade: 2, anchor_x: 1249.810, anchor_z: -544.045, zone_id: 210, fishing_pool_id: 30071, spearfishing_pool_id: 30072, water_type: "neutral"}
+  - {id: 43, place_id: 3007, place_name: "Drybone", region: 3, grade: 2, anchor_x: 1249.810, anchor_z: -544.045, zone_id: 249, fishing_pool_id: 30071, spearfishing_pool_id: 30072, water_type: "neutral"}
+  - {id: 44, place_id: 3007, place_name: "Drybone", region: 3, grade: 2, anchor_x: 1249.810, anchor_z: -544.045, zone_id: 262, fishing_pool_id: 30071, spearfishing_pool_id: 30072, water_type: "neutral"}
+  - {id: 45, place_id: 3007, place_name: "Drybone", region: 3, grade: 2, anchor_x: 1249.810, anchor_z: -544.045, zone_id: 263, fishing_pool_id: 30071, spearfishing_pool_id: 30072, water_type: "neutral"}
+  - {id: 46, place_id: 3015, place_name: "Halatali", region: 3, grade: 5, anchor_x: 1599.000, anchor_z: -233.000, zone_id: 171, fishing_pool_id: 30151, spearfishing_pool_id: 30152, water_type: "neutral"}
+  - {id: 47, place_id: 3015, place_name: "Halatali", region: 3, grade: 5, anchor_x: 1599.000, anchor_z: -233.000, zone_id: 210, fishing_pool_id: 30151, spearfishing_pool_id: 30152, water_type: "neutral"}
+  - {id: 48, place_id: 3015, place_name: "Halatali", region: 3, grade: 5, anchor_x: 1599.000, anchor_z: -233.000, zone_id: 249, fishing_pool_id: 30151, spearfishing_pool_id: 30152, water_type: "neutral"}
+  - {id: 49, place_id: 3015, place_name: "Halatali", region: 3, grade: 5, anchor_x: 1599.000, anchor_z: -233.000, zone_id: 262, fishing_pool_id: 30151, spearfishing_pool_id: 30152, water_type: "neutral"}
+  - {id: 50, place_id: 3015, place_name: "Halatali", region: 3, grade: 5, anchor_x: 1599.000, anchor_z: -233.000, zone_id: 263, fishing_pool_id: 30151, spearfishing_pool_id: 30152, water_type: "neutral"}
+  - {id: 51, place_id: 3008, place_name: "Horizon's Edge", region: 3, grade: 3, anchor_x: -1314.650, anchor_z: -145.546, zone_id: 172, fishing_pool_id: 30081, spearfishing_pool_id: 30082, water_type: "neutral"}
+  - {id: 52, place_id: 3008, place_name: "Horizon's Edge", region: 3, grade: 3, anchor_x: -1314.650, anchor_z: -145.546, zone_id: 211, fishing_pool_id: 30081, spearfishing_pool_id: 30082, water_type: "neutral"}
+  - {id: 53, place_id: 3019, place_name: "Nophica's Wells", region: 3, grade: 4, anchor_x: -866.000, anchor_z: 376.000, zone_id: 172, fishing_pool_id: 30191, spearfishing_pool_id: 30192, water_type: "neutral"}
+  - {id: 54, place_id: 3019, place_name: "Nophica's Wells", region: 3, grade: 4, anchor_x: -866.000, anchor_z: 376.000, zone_id: 211, fishing_pool_id: 30191, spearfishing_pool_id: 30192, water_type: "neutral"}
+  - {id: 55, place_id: 3010, place_name: "Broken Water", region: 3, grade: 5, anchor_x: 1687.870, anchor_z: 991.812, zone_id: 174, fishing_pool_id: 30101, spearfishing_pool_id: 0, water_type: "neutral"}
+  - {id: 56, place_id: 3051, place_name: "Ul'dah", region: 3, grade: 1, anchor_x: 0.000, anchor_z: 0.000, zone_id: 175, fishing_pool_id: 30511, spearfishing_pool_id: 0, water_type: "neutral"}
+  - {id: 57, place_id: 3051, place_name: "Ul'dah", region: 3, grade: 1, anchor_x: 0.000, anchor_z: 0.000, zone_id: 209, fishing_pool_id: 30511, spearfishing_pool_id: 0, water_type: "neutral"}
+  - {id: 58, place_id: 4009, place_name: "Dragonhead", region: 4, grade: 5, anchor_x: 221.240, anchor_z: -255.696, zone_id: 143, fishing_pool_id: 40091, spearfishing_pool_id: 40092, water_type: "neutral"}
+  - {id: 59, place_id: 4011, place_name: "The Fields of Glory", region: 4, grade: 4, anchor_x: 1501.030, anchor_z: 768.135, zone_id: 145, fishing_pool_id: 40111, spearfishing_pool_id: 40112, water_type: "neutral"}
+  - {id: 60, place_id: 4013, place_name: "Riversmeet", region: 4, grade: 5, anchor_x: 0.000, anchor_z: 0.000, zone_id: 148, fishing_pool_id: 40131, spearfishing_pool_id: 0, water_type: "neutral"}

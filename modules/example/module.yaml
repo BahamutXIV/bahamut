@@ -1,0 +1,45 @@
+# Template content descriptor. It takes effect only while "example" is listed
+# in modules/init.txt or modules/init.local.txt. See modules/README.md.
+schema_version: 1
+
+classes:
+  - id: 44
+    name: Example Class
+    symbol: EXM
+    growth_class: 3
+    equipment_class: 3
+    equipment_job: 16
+    preview_class: 3
+    max_level: 50
+    hp_base: 300
+    hp_per_level: 30
+    mp_base: 150
+    mp_per_level: 20
+    attribute_growth_multipliers:
+      strength: 1.0
+      mind: 0.9
+    job_stone:
+      item_id: 2000900
+      # Reuses the retail Paladin stone icon.
+      icon_id: 61680
+      name: Soul of the Example
+      minimum_level: 30
+      unlock_quest_id: 0
+      job_id: 45
+
+actions:
+  - id: 26000
+    class_id: 44
+    level: 1
+    family: ability
+    script: modules/example/actions/example_action
+
+traits:
+  - id: 26001
+    class_id: 44
+    level: 10
+
+rating_traits:
+  - class_id: 44
+    level: 12
+    accuracy: 8

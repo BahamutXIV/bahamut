@@ -1,0 +1,13 @@
+target_sources(bahamut_common
+    PRIVATE
+        active_database.cpp
+        blob.cpp
+        caching_database.cpp
+        database.cpp
+        libmariadb/libmariadb_connection.cpp
+        libmariadb/libmariadb_database.cpp
+        libmariadb/libmariadb_prepared_statement.cpp
+        libmariadb/libmariadb_result_set.cpp
+        result_set.cpp
+        transaction.cpp
+)

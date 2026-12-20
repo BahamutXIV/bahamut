@@ -1,0 +1,33 @@
+guildleve_id: 11622
+objective_mode: kill_all
+content_area_name: SimpleContentGL11622
+# Two Bark Weevils and four Chiglets mirror the catalog aim slots with
+# the classes of those names.
+target_actor_classes_by_aim:
+  - [2203901]
+  - [2205601]
+  - []
+  - []
+markers:
+  # Bahamut-authored encounter centers near Camp Black Brush.
+  - index: 0
+    zone_id: 170
+    x: 138.040
+    y: 191.211
+    z: -512.791
+    radius: 15.0
+    anchor_battle_npc_id: 61622006
+  - index: 1
+    zone_id: 170
+    x: 148.040
+    y: 191.211
+    z: -512.791
+    radius: 15.0
+    anchor_battle_npc_id: 61622007
+  - index: 2
+    zone_id: 170
+    x: 143.040
+    y: 191.211
+    z: -507.791
+    radius: 15.0
+    anchor_battle_npc_id: 61622008

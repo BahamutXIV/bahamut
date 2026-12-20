@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+#
+# Retail source record:
+# xivl-client-data:manifests/tables.json
+# Family and sex records: xivl-client-data:docs/tribe-row-domains.md (tribe
+# column 1 groups the family, column 2 is the sex: 0 male, 1 female).
+
+meta:
+  source: >-
+    csv/xtx_tribe.csv English rows; supported character-path subset; pin
+    manifest is the source
+  lua:
+    table: bahamut.tribe
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/tribe.lua
+      title: Tribe Identities
+    - template: enum.h.j2
+      header: tribe.h
+      class_name: Tribe
+
+values:
+  MIDLANDER_MALE:
+    id: 1
+    record: { family: HYUR, sex: MALE }
+  MIDLANDER_FEMALE:
+    id: 2
+    record: { family: HYUR, sex: FEMALE }
+  HIGHLANDER_MALE:
+    id: 3
+    record: { family: HYUR, sex: MALE }
+  WILDWOOD_MALE:
+    id: 4
+    record: { family: ELEZEN, sex: MALE }
+  WILDWOOD_FEMALE:
+    id: 5
+    record: { family: ELEZEN, sex: FEMALE }
+  DUSKWIGHT_MALE:
+    id: 6
+    record: { family: ELEZEN, sex: MALE }
+  DUSKWIGHT_FEMALE:
+    id: 7
+    record: { family: ELEZEN, sex: FEMALE }
+  PLAINSFOLK_MALE:
+    id: 8
+    record: { family: LALAFELL, sex: MALE }
+  PLAINSFOLK_FEMALE:
+    id: 9
+    record: { family: LALAFELL, sex: FEMALE }
+  DUNESFOLK_MALE:
+    id: 10
+    record: { family: LALAFELL, sex: MALE }
+  DUNESFOLK_FEMALE:
+    id: 11
+    record: { family: LALAFELL, sex: FEMALE }
+  SEEKER_OF_THE_SUN_FEMALE:
+    id: 12
+    record: { family: MIQOTE, sex: FEMALE }
+  KEEPER_OF_THE_MOON_FEMALE:
+    id: 13
+    record: { family: MIQOTE, sex: FEMALE }
+  SEA_WOLF_MALE:
+    id: 14
+    record: { family: ROEGADYN, sex: MALE }
+  HELLSGUARD_MALE:
+    id: 15
+    record: { family: ROEGADYN, sex: MALE }

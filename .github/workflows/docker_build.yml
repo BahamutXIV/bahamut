@@ -1,0 +1,230 @@
+name: Reusable Docker Build Workflow
+
+# Reusable: reached via workflow_dispatch (manual validation build) or a
+# caller workflow. Builds Linux container images on hosted Ubuntu.
+on:
+  workflow_call:
+    inputs:
+      save_cache:
+        type: boolean
+        default: false
+        description: >-
+          Force persisting the in-image compiler/build cache. A build on the
+          default branch always persists; set this true to also persist from a
+          non-default ref (e.g. warming a feature branch). Restore-only
+          otherwise.
+      push_images:
+        type: boolean
+        default: false
+        description: Push the five compose service images to GHCR after candidate acceptance.
+      image_tag:
+        type: string
+        default: ''
+        description: >-
+          Tag applied to each pushed image alongside latest. Required when
+          push_images is true.
+      checkout_ref:
+        type: string
+        default: ''
+        description: >-
+          Ref or sha to check out. Empty keeps the default (the ref/sha that
+          triggered the workflow); set this so a chained caller can pin the
+          exact merged sha instead of the default-branch head at event time.
+  workflow_dispatch:
+    inputs:
+      save_cache:
+        type: boolean
+        default: false
+        description: >-
+          Force persisting the in-image compiler/build cache from this ref.
+          A dispatch on the default branch persists regardless.
+      push_images:
+        type: boolean
+        default: false
+        description: Push the five compose service images to GHCR after candidate acceptance.
+      image_tag:
+        type: string
+        default: ''
+        description: >-
+          Tag applied to each pushed image alongside latest. Required when
+          push_images is true.
+
+permissions:
+  contents: read
+  # The push leg publishes compose images to GHCR; callers must grant
+  # packages: write for the call to resolve even when not pushing.
+  packages: write
+
+# Writers (default-branch builds and explicit save_cache dispatches) serialize
+# per ref so two concurrent writers cannot clobber the same cache key. Readers
+# get a unique group and never queue.
+concurrency:
+  group: >-
+    ${{ (inputs.save_cache || github.ref == 'refs/heads/main')
+        && format('docker-cache-writer-{0}', github.ref)
+        || format('docker-build-reader-{0}', github.run_id) }}
+  cancel-in-progress: false
+
+env:
+  # Must match the RUN --mount id= values in docker/Dockerfile's builder stage.
+  build_id: bahamut-build-linux-release
+  ccache_id: bahamut-ccache-linux-release
+
+jobs:
+  Docker_Build:
+    name: Build Compose Images
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    # A default-branch build is the cache writer; save_cache forces it from any
+    # ref. Everything else restores read-only.
+    env:
+      is_writer: ${{ inputs.save_cache || github.ref == 'refs/heads/main' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.checkout_ref }}
+          fetch-depth: 0
+
+      - name: Resolve read-only Git build inputs
+        run: |
+          test -z "$(git status --porcelain --untracked-files=normal)"
+          echo "source_sha=$(git rev-parse --verify HEAD)" >> "$GITHUB_ENV"
+          echo "BAHAMUT_DOCKER_GIT_DIR=$(git rev-parse --path-format=absolute --git-dir)" >> "$GITHUB_ENV"
+          echo "BAHAMUT_DOCKER_GIT_COMMON_DIR=$(git rev-parse --path-format=absolute --git-common-dir)" >> "$GITHUB_ENV"
+
+      - name: Log in to GHCR
+        if: inputs.push_images
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compute lowercased image owner
+        # Image refs must be lowercase; the repository owner is not
+        # guaranteed to be, so fold it once here for the tagging steps below.
+        if: inputs.push_images
+        env:
+          repo_owner: ${{ github.repository_owner }}
+        run: echo "owner_lc=${repo_owner,,}" >> "$GITHUB_ENV"
+
+      - name: Validate compose configuration
+        # Also resolve the deploy overlay with its required variables set, so
+        # an overlay typo fails here instead of on the deploy host mid-deploy.
+        env:
+          BAHAMUT_IMAGE_TAG: validate
+        run: |
+          docker compose config --quiet
+          docker compose -f docker-compose.yml -f docker-compose.deploy.yml config --quiet
+
+      - name: Set up Docker Buildx
+        id: setup_buildx
+        # The builder name feeds the cache-dance step below.
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+
+      # ccache and the CMake build tree live in BuildKit cache mounts, which do
+      # not survive between runners. Exactly one of the next two steps runs:
+      # writers (default branch or save_cache) restore and save, others only
+      # restore. cache-dance moves the directories in and out of the mounts.
+      - name: Restore build cache
+        if: ${{ env.is_writer != 'true' }}
+        uses: actions/cache/restore@v5
+        env:
+          cmake_hash: ${{ hashFiles('**/CMakeLists.txt', '**/*.cmake') }}
+          source_hash: ${{ hashFiles('src/**/*', 'ext/**/*', 'tools/**/*', 'data/**/*') }}
+        with:
+          path: |
+            /tmp/${{ env.build_id }}
+            /tmp/${{ env.ccache_id }}
+          key: buildcache-docker-linux-release-${{ env.cmake_hash }}-${{ env.source_hash }}
+          restore-keys: |
+            buildcache-docker-linux-release-${{ env.cmake_hash }}-
+
+      - name: Cache build
+        if: ${{ env.is_writer == 'true' }}
+        uses: actions/cache@v5
+        env:
+          cmake_hash: ${{ hashFiles('**/CMakeLists.txt', '**/*.cmake') }}
+          source_hash: ${{ hashFiles('src/**/*', 'ext/**/*', 'tools/**/*', 'data/**/*') }}
+        with:
+          path: |
+            /tmp/${{ env.build_id }}
+            /tmp/${{ env.ccache_id }}
+          key: buildcache-docker-linux-release-${{ env.cmake_hash }}-${{ env.source_hash }}
+          restore-keys: |
+            buildcache-docker-linux-release-${{ env.cmake_hash }}-
+
+      - name: Inject cache into container
+        # Placed after the actions/cache steps so its post-run extraction (which
+        # runs in reverse step order) fires before actions/cache saves. cache-map
+        # ids must match docker/Dockerfile's RUN --mount id= values.
+        uses: reproducible-containers/buildkit-cache-dance@5422eac04292c961a382e0f584ea0f03ad9da723 # v3.4.0
+        with:
+          builder: ${{ steps.setup_buildx.outputs.name }}
+          cache-map: |
+            {
+              "/tmp/${{ env.build_id }}": {
+                "target": "/src/build-linux",
+                "id": "${{ env.build_id }}"
+              },
+              "/tmp/${{ env.ccache_id }}": {
+                "target": "/root/.ccache",
+                "id": "${{ env.ccache_id }}"
+              }
+            }
+          skip-extraction: ${{ env.is_writer != 'true' }}
+
+      - name: Build compose images
+        # bake enables every compose profile, so this builds all images,
+        # including tools. test-server writes the shared stage caches and
+        # db-init writes the tools stage. ignore-error keeps a failed cache
+        # export from failing the build. push_images also tags the five
+        # published services for GHCR.
+        env:
+          push_images: ${{ inputs.push_images }}
+          image_tag: ${{ inputs.image_tag }}
+        run: |
+          extra_tags=()
+          for svc in auth lobby world map tools test-server db-init; do
+            extra_tags+=(--set "${svc}.tags=bahamut-${svc}:latest")
+          done
+          if [ "$push_images" = "true" ]; then
+            if [ -z "$image_tag" ]; then
+              echo "image_tag is required when push_images is true" >&2
+              exit 1
+            fi
+            for svc in auth lobby world map tools; do
+              extra_tags+=(--set "${svc}.tags=ghcr.io/${owner_lc}/bahamut-${svc}:latest")
+              extra_tags+=(--set "${svc}.tags=ghcr.io/${owner_lc}/bahamut-${svc}:${image_tag}")
+            done
+          fi
+          docker buildx bake -f docker-compose.yml --load "${extra_tags[@]}"
+
+      - name: Accept exact assembled candidates
+        run: |
+          python3 -m tools.ci.docker_checks accept --output-dir out/docker-acceptance --github-env "$GITHUB_ENV"
+
+      - name: Retain candidate acceptance logs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-linux-Release-${{ env.source_sha }}
+          path: out/docker-acceptance/
+          if-no-files-found: warn
+
+      - name: Push images to GHCR
+        if: inputs.push_images
+        env:
+          image_tag: ${{ inputs.image_tag }}
+        run: |
+          for svc in auth lobby world map tools; do
+            accepted_name="candidate_${svc}_id"
+            test -n "${!accepted_name}"
+            for tag in latest "$image_tag"; do
+              actual_id=$(docker image inspect --format '{{.Id}}' "ghcr.io/${owner_lc}/bahamut-${svc}:${tag}")
+              test "$actual_id" = "${!accepted_name}"
+            done
+            docker push "ghcr.io/${owner_lc}/bahamut-${svc}:latest"
+            docker push "ghcr.io/${owner_lc}/bahamut-${svc}:${image_tag}"
+          done

@@ -1,0 +1,5 @@
+-----------------------------------
+-- Quest: The Dreamer's Gospel (Limsa Lominsa)
+-- Quest ID: 110804
+-- Quest Actor: Spl0l1
+-----------------------------------

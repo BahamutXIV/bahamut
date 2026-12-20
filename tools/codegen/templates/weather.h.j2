@@ -1,0 +1,15 @@
+#pragma once
+
+#include <cstdint>
+
+namespace bahamut::protocol::map
+{
+
+{% for member in members %}
+inline constexpr {{ underlying }} kSetWeather{{ member.name | cpp_member }} = {{ member.value }};
+{% endfor %}
+inline constexpr std::uint16_t kSetWeatherTransitionImmediate = 1;
+// 5 in all 11 retail derived/payload_samples.json 0x000d samples.
+inline constexpr std::uint16_t kSetWeatherTransitionArrival = 5;
+
+} // namespace bahamut::protocol::map

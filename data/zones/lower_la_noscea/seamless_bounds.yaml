@@ -1,0 +1,19 @@
+seamless_bounds:
+  - id: 5
+    region_id: 101
+    zone2_id: 130
+    zone1_bounding_box: {x1: 877.000, z1: -285.000, x2: 885.000, z2: -283.000, height_min: null, height_max: null}
+    zone2_bounding_box: {x1: 922.000, z1: -354.000, x2: 932.000, z2: -362.000, height_min: null, height_max: null}
+    merge_bounding_box: {x1: 901.000, z1: -304.000, x2: 887.000, z2: -332.000, height_min: null, height_max: null}
+  - id: 7
+    region_id: 101
+    zone2_id: 129
+    zone1_bounding_box: {x1: -469.700, z1: -604.000, x2: -477.000, z2: -614.000, height_min: null, height_max: null}
+    zone2_bounding_box: {x1: -546.100, z1: -667.200, x2: -554.500, z2: -676.800, height_min: null, height_max: null}
+    merge_bounding_box: {x1: -522.000, z1: -616.000, x2: -495.000, z2: -645.000, height_min: null, height_max: null}
+  - id: 32
+    region_id: 101
+    zone2_id: 235
+    zone1_bounding_box: {x1: 250.000, z1: 270.000, x2: 282.200, z2: 310.000, height_min: 11.000, height_max: 27.000}
+    zone2_bounding_box: {x1: 282.200, z1: 250.000, x2: 315.000, z2: 290.000, height_min: 11.000, height_max: 27.000}
+    merge_bounding_box: {x1: 260.000, z1: 265.000, x2: 305.000, z2: 305.000, height_min: 11.000, height_max: 27.000}

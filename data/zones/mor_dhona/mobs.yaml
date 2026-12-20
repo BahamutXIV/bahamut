@@ -1,0 +1,5363 @@
+templates:
+  toxic_toad_1343:
+    id: 190024
+    pool: toxic_toad_1343
+    script: bnpc_1343
+    loot:
+      drops:
+        - {item: ICE_SHARD, quantity: 1, chance: 3.5}
+        - {item: WIND_SHARD, quantity: 1, chance: 1.75}
+        - {item: WATER_SHARD, quantity: 1, chance: 7}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 1}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+        - {item: GIGANTOAD_SKIN, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  toadstool_1344:
+    id: 190025
+    pool: toadstool_1344
+    script: bnpc_1344
+    loot:
+      drops:
+        - {item: ICE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 1.75}
+        - {item: WATER_SHARD, quantity: 1, chance: 3.5}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 1}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 1}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: BUTTON_MUSHROOM, quantity: 1, chance: 3}
+        - {item: SHRIEKSHROOM, quantity: 1, chance: 5}
+        - {item: BUFFALO_BEANS, quantity: 1, chance: 5}
+        - {item: KUKURU_BEAN, quantity: 1, chance: 3}
+        - {item: COTTON_BOLL, quantity: 1, chance: 8}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  headrip_ogre_1345:
+    id: 190026
+    pool: headrip_ogre_1345
+    script: bnpc_1345
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: SOILED_FEMUR, quantity: 1, chance: 5}
+        - {item: OGRE_HORN, quantity: 1, chance: 3}
+        - {item: SILVER_ARROWHEADS, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  truffle_hog_1347:
+    id: 190028
+    pool: truffle_hog_1347
+    script: bnpc_1347
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: HOG_HIDE, quantity: 1, chance: 5}
+        - {item: BOAR_HIDE, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  mountain_peiste_1348:
+    id: 190029
+    pool: mountain_peiste_1348
+    script: bnpc_1348
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: BASILISK_EGG, quantity: 1, chance: 1}
+        - {item: BASILISK_SKIN, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  morbol_1349:
+    id: 190030
+    pool: morbol_1349
+    script: bnpc_1349
+    loot:
+      drops:
+        - {item: WATER_SHARD, quantity: 1, chance: 7}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  diremite_1350:
+    id: 190031
+    pool: diremite_1350
+    script: bnpc_1350
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 3.5}
+        - {item: ICE_SHARD, quantity: 1, chance: 1.75}
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 1}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+        - {item: DIREMITE_WEB, quantity: 1, chance: 6}
+        - {item: DIREMITE_SINEW, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  pugot_1351:
+    id: 190032
+    pool: pugot_1351
+    script: bnpc_1351
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: HOG_HIDE, quantity: 1, chance: 5}
+        - {item: BOAR_HIDE, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  rainbow_basilisk_1352:
+    id: 190033
+    pool: rainbow_basilisk_1352
+    script: bnpc_1352
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: BASILISK_EGG, quantity: 1, chance: 1}
+        - {item: BASILISK_SKIN, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  smolenkos_1353:
+    id: 190034
+    pool: smolenkos_1353
+    script: bnpc_1353
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 3.5}
+        - {item: ICE_SHARD, quantity: 1, chance: 1.75}
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 1}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+        - {item: MARBLED_EYE, quantity: 1, chance: 4}
+        - {item: AHRIMAN_WING, quantity: 1, chance: 3}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  headrip_ogre_1346:
+    id: 190027
+    pool: headrip_ogre_1346
+    script: bnpc_1346
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: SOILED_FEMUR, quantity: 1, chance: 5}
+        - {item: OGRE_HORN, quantity: 1, chance: 3}
+        - {item: SILVER_ARROWHEADS, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  viith_legion_sagittarius_1354:
+    id: 190035
+    pool: viith_legion_sagittarius_1354
+    script: bnpc_1354
+    loot:
+      drops:
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  viith_legion_eques_1355:
+    id: 190036
+    pool: viith_legion_eques_1355
+    script: bnpc_1355
+    loot:
+      drops:
+        - {item: WATER_SHARD, quantity: 1, chance: 7}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  viith_legion_hoplomachus_1356:
+    id: 190037
+    pool: viith_legion_hoplomachus_1356
+    script: bnpc_1356
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  goblin_bouncer_1357:
+    id: 190038
+    pool: goblin_bouncer_1357
+    script: bnpc_1357
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WHITE_TRUFFLE, quantity: 1, chance: 5}
+        - {item: MARJORAM, quantity: 1, chance: 5}
+        - {item: GOBLIN_GLADIUS, quantity: 1, chance: 1}
+        - {item: BLUNT_GOBLIN_LONGSWORD, quantity: 1, chance: 5}
+        - {item: RAGSTONE_WHETSTONE, quantity: 1, chance: 5}
+        - {item: BLACK_PEARL, quantity: 1, chance: 5}
+        - {item: GOBLIN_MASK, quantity: 1, chance: 2}
+        - {item: BRASS_GOBCOG, quantity: 1, chance: 5}
+        - {item: BROKEN_GOBLIN_GLADIUS, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  magitek_vanguard_h_i_39717:
+    id: 190058
+    pool: magitek_vanguard_h_i_39717
+    script: bnpc_39717
+    loot:
+      drops:
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 300
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  magitek_vanguard_h_i_39718:
+    id: 190059
+    pool: magitek_vanguard_h_i_39718
+    script: bnpc_39718
+    loot:
+      drops:
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 300
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  magitek_vanguard_h_i_39719:
+    id: 190060
+    pool: magitek_vanguard_h_i_39719
+    script: bnpc_39719
+    loot:
+      drops:
+        - {item: WATER_SHARD, quantity: 1, chance: 7}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 300
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  elite_secutor_39707:
+    id: 190048
+    pool: elite_secutor_39707
+    script: bnpc_39707
+    loot:
+      drops:
+        - {item: WATER_SHARD, quantity: 1, chance: 7}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  elite_hoplomachus_39708:
+    id: 190049
+    pool: elite_hoplomachus_39708
+    script: bnpc_39708
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  elite_laquearius_39709:
+    id: 190050
+    pool: elite_laquearius_39709
+    script: bnpc_39709
+    loot:
+      drops:
+        - {item: ICE_SHARD, quantity: 1, chance: 7}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  elite_eques_39710:
+    id: 190051
+    pool: elite_eques_39710
+    script: bnpc_39710
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  elite_sagittarius_39711:
+    id: 190052
+    pool: elite_sagittarius_39711
+    script: bnpc_39711
+    loot:
+      drops:
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  elite_medicus_39712:
+    id: 190053
+    pool: elite_medicus_39712
+    script: bnpc_39712
+    loot:
+      drops:
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  elite_signifer_39713:
+    id: 190054
+    pool: elite_signifer_39713
+    script: bnpc_39713
+    loot:
+      drops:
+        - {item: WATER_SHARD, quantity: 1, chance: 7}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  magitek_vanguard_39716:
+    id: 190057
+    pool: magitek_vanguard_39716
+    script: bnpc_39716
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  imperial_secutor_39700:
+    id: 190041
+    pool: imperial_secutor_39700
+    script: bnpc_39700
+    loot:
+      drops:
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  imperial_hoplomachus_39701:
+    id: 190042
+    pool: imperial_hoplomachus_39701
+    script: bnpc_39701
+    loot:
+      drops:
+        - {item: WATER_SHARD, quantity: 1, chance: 7}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  imperial_eques_39703:
+    id: 190044
+    pool: imperial_eques_39703
+    script: bnpc_39703
+    loot:
+      drops:
+        - {item: ICE_SHARD, quantity: 1, chance: 7}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  imperial_medicus_39705:
+    id: 190046
+    pool: imperial_medicus_39705
+    script: bnpc_39705
+    loot:
+      drops:
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  imperial_signifer_39706:
+    id: 190047
+    pool: imperial_signifer_39706
+    script: bnpc_39706
+    loot:
+      drops:
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  imperial_war_hound_39714:
+    id: 190055
+    pool: imperial_war_hound_39714
+    script: bnpc_39714
+    loot:
+      drops:
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+        - {item: PRICKLY_PINEAPPLE, quantity: 1, chance: 5}
+        - {item: WOLF_FANG, quantity: 1, chance: 4}
+        - {item: HYENA_FANG, quantity: 1, chance: 3}
+        - {item: WOLF_HIDE, quantity: 1, chance: 3}
+        - {item: WOLF_FUR, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  viith_legion_centurion_39715:
+    id: 190056
+    pool: viith_legion_centurion_39715
+    script: bnpc_39715
+    loot:
+      drops:
+        - {item: ICE_SHARD, quantity: 1, chance: 7}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  imperial_laquearius_39702:
+    id: 190043
+    pool: imperial_laquearius_39702
+    script: bnpc_39702
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  imperial_sagittarius_39704:
+    id: 190045
+    pool: imperial_sagittarius_39704
+    script: bnpc_39704
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  evil_eye_39900:
+    id: 190061
+    pool: evil_eye_39900
+    script: bnpc_39900
+    loot:
+      drops:
+        - {item: ICE_SHARD, quantity: 1, chance: 7}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 1}
+        - {item: MARBLED_EYE, quantity: 1, chance: 4}
+        - {item: AHRIMAN_WING, quantity: 1, chance: 3}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  hunter_kalong_39901:
+    id: 190062
+    pool: hunter_kalong_39901
+    script: bnpc_39901
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 1}
+        - {item: CROW_FLY, quantity: 1, chance: 10}
+        - {item: COTTON_BOLL, quantity: 1, chance: 10}
+        - {item: BAT_FANG, quantity: 1, chance: 4}
+        - {item: BAT_WING, quantity: 1, chance: 5}
+        - {item: BRONZE_ARROWHEADS, quantity: 1, chance: 10}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  widowmaker_39902:
+    id: 190063
+    pool: widowmaker_39902
+    script: bnpc_39902
+    loot:
+      drops:
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+        - {item: DIREMITE_WEB, quantity: 1, chance: 6}
+        - {item: DIREMITE_SINEW, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  saltspray_pteroc_39903:
+    id: 190064
+    pool: saltspray_pteroc_39903
+    script: bnpc_39903
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: PUK_EGG, quantity: 1, chance: 1}
+        - {item: PUK_WING, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  fallen_captain_39904:
+    id: 190065
+    pool: fallen_captain_39904
+    script: bnpc_39904
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: BRONZE_ARROW, quantity: 1, chance: 10}
+        - {item: IRON_PLATE, quantity: 1, chance: 10}
+        - {item: IRON_CHAIN, quantity: 1, chance: 10}
+        - {item: BONE_CHIP, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  puroboros_39905:
+    id: 190066
+    pool: puroboros_39905
+    script: bnpc_39905
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: BOMB_ARM, quantity: 1, chance: 4}
+        - {item: BOMB_ASH, quantity: 1, chance: 6}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  qiqirn_scrambler_39906:
+    id: 190067
+    pool: qiqirn_scrambler_39906
+    script: bnpc_39906
+    loot:
+      drops:
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  imperial_war_hound_39907:
+    id: 190068
+    pool: imperial_war_hound_39907
+    script: bnpc_39907
+    loot:
+      drops:
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+        - {item: PRICKLY_PINEAPPLE, quantity: 1, chance: 10}
+        - {item: WOLF_FANG, quantity: 1, chance: 4}
+        - {item: HYENA_FANG, quantity: 1, chance: 3}
+        - {item: WOLF_HIDE, quantity: 1, chance: 3}
+        - {item: WOLF_FUR, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  viith_legion_secutor_39908:
+    id: 190069
+    pool: viith_legion_secutor_39908
+    script: bnpc_39908
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  viith_legion_laquearius_39909:
+    id: 190070
+    pool: viith_legion_laquearius_39909
+    script: bnpc_39909
+    loot:
+      drops:
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  viith_legion_medicus_39910:
+    id: 190071
+    pool: viith_legion_medicus_39910
+    script: bnpc_39910
+    loot:
+      drops:
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  viith_legion_signifer_39911:
+    id: 190072
+    pool: viith_legion_signifer_39911
+    script: bnpc_39911
+    loot:
+      drops:
+        - {item: WATER_SHARD, quantity: 1, chance: 7}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  dodore_3017:
+    id: 190039
+    pool: dodore_3017
+    script: bnpc_3017
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 3.5}
+        - {item: ICE_SHARD, quantity: 1, chance: 1.75}
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 1}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+        - {item: DODO_TENDERLOIN, quantity: 1, chance: 3}
+        - {item: DODO_EGG, quantity: 1, chance: 2}
+        - {item: WYVERN_OBSIDIAN, quantity: 1, chance: 5}
+        - {item: DODO_FEATHER, quantity: 1, chance: 5}
+        - {item: CHOCOBO_FEATHER, quantity: 1, chance: 5}
+        - {item: DODO_SKIN, quantity: 1, chance: 6}
+        - {item: DODORE_WING, quantity: 1, chance: 3}
+        - {item: VAMPIRE_PLANT, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 8017
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: false
+  dodore_s_minion_3018:
+    id: 190040
+    pool: dodore_s_minion_3018
+    script: bnpc_3018
+    loot:
+      drops:
+        - {item: ICE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 1}
+        - {item: DODO_TENDERLOIN, quantity: 1, chance: 3}
+        - {item: DODO_EGG, quantity: 1, chance: 2}
+        - {item: OBSIDIAN, quantity: 1, chance: 5}
+        - {item: DODO_FEATHER, quantity: 1, chance: 5}
+        - {item: CHOCOBO_FEATHER, quantity: 1, chance: 5}
+        - {item: DODO_SKIN, quantity: 1, chance: 6}
+        - {item: AHRIMAN_WING, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 8017
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: false
+  man406_ring:
+    id: 190073
+    pool: ring
+    script: escort_ring
+    attributes:
+      private_area_name: SimpleContentMan40602
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  man406_imperial_centurion:
+    id: 190074
+    pool: imperial_centurion
+    script: imperial_centurion
+    attributes:
+      private_area_name: SimpleContentMan40602
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  man406_imperial_hoplomachus:
+    id: 190075
+    pool: imperial_hoplomachus
+    script: imperial_hoplomachus
+    attributes:
+      private_area_name: SimpleContentMan40602
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  man406_imperial_sagittarius:
+    id: 190076
+    pool: imperial_sagittarius
+    script: imperial_sagittarius
+    attributes:
+      private_area_name: SimpleContentMan40602
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  man406_imperial_juggernaut:
+    id: 190077
+    pool: imperial_juggernaut
+    script: imperial_juggernaut
+    attributes:
+      private_area_name: SimpleContentMan40602
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  man406_echo_ring:
+    id: 190078
+    pool: ring
+    script: escort_ring
+    attributes:
+      private_area_name: SimpleContentMan40603
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+spawns:
+  190175:
+    template: toxic_toad_1343
+    at: [479.705, 16.754, 623.944, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190176:
+    template: toxic_toad_1343
+    at: [430.247, 16.700, 611.392, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190177:
+    template: toxic_toad_1343
+    at: [326.732, 20.444, 704.527, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190178:
+    template: toxic_toad_1343
+    at: [339.788, 18.845, 762.807, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190179:
+    template: toxic_toad_1343
+    at: [163.326, 16.700, 554.737, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190180:
+    template: toxic_toad_1343
+    at: [163.921, 17.305, 462.613, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190181:
+    template: toxic_toad_1343
+    at: [91.062, 18.335, 453.231, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190182:
+    template: toxic_toad_1343
+    at: [124.565, 19.138, 397.227, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190183:
+    template: toxic_toad_1343
+    at: [156.895, 18.572, 421.857, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190184:
+    template: toxic_toad_1343
+    at: [232.318, 16.700, 420.767, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190185:
+    template: toxic_toad_1343
+    at: [292.877, 16.700, 471.347, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_11
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190186:
+    template: toxic_toad_1343
+    at: [310.982, 19.566, 508.550, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_12
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190187:
+    template: toxic_toad_1343
+    at: [386.076, 20.014, 510.811, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190188:
+    template: toadstool_1344
+    at: [307.083, 19.235, 250.965, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Toadstool_190_Fresh_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190189:
+    template: toadstool_1344
+    at: [333.757, 20.878, 212.007, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Toadstool_190_Fresh_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190190:
+    template: toadstool_1344
+    at: [332.317, 25.337, 282.662, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Toadstool_190_Fresh_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190191:
+    template: toadstool_1344
+    at: [364.023, 36.432, 289.901, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Toadstool_190_Fresh_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190192:
+    template: toadstool_1344
+    at: [398.398, 42.839, 311.905, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Toadstool_190_Fresh_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190193:
+    template: toadstool_1344
+    at: [460.998, 39.829, 288.762, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Toadstool_190_Fresh_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190194:
+    template: toadstool_1344
+    at: [465.865, 33.525, 233.434, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Toadstool_190_Fresh_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190195:
+    template: toadstool_1344
+    at: [507.956, 32.981, 204.203, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Toadstool_190_Fresh_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190196:
+    template: toadstool_1344
+    at: [570.473, 32.726, 245.414, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Toadstool_190_Fresh_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190197:
+    template: toadstool_1344
+    at: [619.156, 33.394, 210.695, 0.000]
+    level:
+    - 53
+    - 56
+    unique_id: Toadstool_190_Fresh_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190198:
+    template: toxic_toad_1343
+    at: [640.112, 31.911, 132.995, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_14
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190199:
+    template: toxic_toad_1343
+    at: [673.337, 28.700, 100.975, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_15
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190200:
+    template: headrip_ogre_1345
+    at: [402.332, 42.623, 51.750, 0.000]
+    level:
+    - 60
+    - 64
+    unique_id: Headrip_Ogre_190_Fresh_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190201:
+    template: headrip_ogre_1345
+    at: [445.574, 43.514, 71.528, 0.000]
+    level:
+    - 60
+    - 64
+    unique_id: Headrip_Ogre_190_Fresh_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190202:
+    template: headrip_ogre_1345
+    at: [446.938, 43.995, 2.223, 0.000]
+    level:
+    - 60
+    - 64
+    unique_id: Headrip_Ogre_190_Fresh_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190203:
+    template: toxic_toad_1343
+    at: [480.598, 40.700, -24.148, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_16
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190204:
+    template: toxic_toad_1343
+    at: [484.708, 44.407, -78.159, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_17
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190205:
+    template: headrip_ogre_1345
+    at: [501.685, 44.273, -145.179, 0.000]
+    level:
+    - 60
+    - 64
+    unique_id: Headrip_Ogre_190_Fresh_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190206:
+    template: headrip_ogre_1345
+    at: [574.038, 44.000, -192.249, 0.000]
+    level:
+    - 60
+    - 64
+    unique_id: Headrip_Ogre_190_Fresh_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190207:
+    template: toxic_toad_1343
+    at: [648.070, 33.101, -194.957, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_18
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190208:
+    template: toxic_toad_1343
+    at: [735.727, 36.552, -420.380, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_19
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190209:
+    template: toxic_toad_1343
+    at: [794.176, 40.700, -529.686, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_20
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190210:
+    template: toxic_toad_1343
+    at: [826.043, 42.630, -556.049, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_21
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190211:
+    template: toxic_toad_1343
+    at: [797.560, 43.905, -588.322, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_22
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190212:
+    template: toxic_toad_1343
+    at: [774.376, 45.259, -651.590, 0.000]
+    level:
+    - 49
+    - 51
+    unique_id: Toxic_Toad_190_Fresh_23
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190213:
+    template: truffle_hog_1347
+    at: [688.081, 43.185, -705.339, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190214:
+    template: truffle_hog_1347
+    at: [636.517, 48.664, -683.457, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190215:
+    template: truffle_hog_1347
+    at: [639.788, 41.797, -735.697, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190216:
+    template: truffle_hog_1347
+    at: [577.562, 44.710, -761.859, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190217:
+    template: truffle_hog_1347
+    at: [581.521, 48.672, -790.909, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190218:
+    template: truffle_hog_1347
+    at: [389.927, 48.361, -682.099, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190219:
+    template: truffle_hog_1347
+    at: [357.096, 50.651, -706.148, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190220:
+    template: truffle_hog_1347
+    at: [167.088, 44.703, -652.094, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190221:
+    template: truffle_hog_1347
+    at: [127.206, 47.763, -621.795, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190222:
+    template: truffle_hog_1347
+    at: [85.561, 33.658, -689.205, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190223:
+    template: truffle_hog_1347
+    at: [8.294, 22.709, -692.127, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_11
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190224:
+    template: truffle_hog_1347
+    at: [-44.628, 24.275, -727.098, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_12
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190225:
+    template: truffle_hog_1347
+    at: [-114.794, 19.295, -704.526, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190226:
+    template: truffle_hog_1347
+    at: [-123.913, 19.485, -756.684, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_14
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190227:
+    template: mountain_peiste_1348
+    at: [-297.060, 8.170, -686.432, 0.000]
+    level:
+    - 60
+    - 65
+    unique_id: Mountain_Peiste_190_Fresh_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190228:
+    template: mountain_peiste_1348
+    at: [-304.629, 9.556, -723.869, 0.000]
+    level:
+    - 60
+    - 65
+    unique_id: Mountain_Peiste_190_Fresh_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190229:
+    template: mountain_peiste_1348
+    at: [-388.332, 20.315, -765.954, 0.000]
+    level:
+    - 60
+    - 65
+    unique_id: Mountain_Peiste_190_Fresh_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190230:
+    template: mountain_peiste_1348
+    at: [-380.520, -4.884, -656.225, 0.000]
+    level:
+    - 60
+    - 65
+    unique_id: Mountain_Peiste_190_Fresh_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190231:
+    template: mountain_peiste_1348
+    at: [-519.736, -3.515, -756.217, 0.000]
+    level:
+    - 60
+    - 65
+    unique_id: Mountain_Peiste_190_Fresh_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190232:
+    template: mountain_peiste_1348
+    at: [-520.348, -3.465, -703.211, 0.000]
+    level:
+    - 60
+    - 65
+    unique_id: Mountain_Peiste_190_Fresh_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190233:
+    template: morbol_1349
+    at: [-597.330, -7.300, -608.498, 0.000]
+    level:
+    - 63
+    - 65
+    unique_id: Morbol_190_Fresh_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190234:
+    template: morbol_1349
+    at: [-620.709, -5.186, -574.890, 0.000]
+    level:
+    - 63
+    - 65
+    unique_id: Morbol_190_Fresh_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190235:
+    template: mountain_peiste_1348
+    at: [-593.521, -13.494, -535.093, 0.000]
+    level:
+    - 60
+    - 65
+    unique_id: Mountain_Peiste_190_Fresh_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190236:
+    template: mountain_peiste_1348
+    at: [-589.263, -23.915, -465.978, 0.000]
+    level:
+    - 60
+    - 65
+    unique_id: Mountain_Peiste_190_Fresh_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190237:
+    template: morbol_1349
+    at: [-505.558, -28.382, -436.273, 0.000]
+    level:
+    - 63
+    - 65
+    unique_id: Morbol_190_Fresh_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190238:
+    template: morbol_1349
+    at: [-524.170, -31.744, -370.589, 0.000]
+    level:
+    - 63
+    - 65
+    unique_id: Morbol_190_Fresh_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190239:
+    template: morbol_1349
+    at: [-549.186, -31.300, -403.090, 0.000]
+    level:
+    - 63
+    - 65
+    unique_id: Morbol_190_Fresh_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190240:
+    template: mountain_peiste_1348
+    at: [-582.866, -26.074, -462.023, 0.000]
+    level:
+    - 60
+    - 65
+    unique_id: Mountain_Peiste_190_Fresh_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190241:
+    template: diremite_1350
+    at: [-706.424, -3.937, -510.132, 0.000]
+    level:
+    - 40
+    - 45
+    unique_id: Diremite_190_Fresh_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190242:
+    template: pugot_1351
+    at: [-770.558, -2.568, -590.520, 0.000]
+    level:
+    - 43
+    - 47
+    unique_id: Pugot_190_Fresh_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190243:
+    template: pugot_1351
+    at: [-829.691, -1.450, -533.863, 0.000]
+    level:
+    - 43
+    - 47
+    unique_id: Pugot_190_Fresh_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190244:
+    template: diremite_1350
+    at: [-832.766, -2.288, -495.220, 0.000]
+    level:
+    - 40
+    - 45
+    unique_id: Diremite_190_Fresh_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190245:
+    template: diremite_1350
+    at: [-878.942, -1.804, -581.617, 0.000]
+    level:
+    - 40
+    - 45
+    unique_id: Diremite_190_Fresh_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190246:
+    template: pugot_1351
+    at: [-913.457, -2.171, -574.299, 0.000]
+    level:
+    - 43
+    - 47
+    unique_id: Pugot_190_Fresh_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190247:
+    template: pugot_1351
+    at: [-705.034, -4.577, -459.117, 0.000]
+    level:
+    - 43
+    - 47
+    unique_id: Pugot_190_Fresh_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190248:
+    template: diremite_1350
+    at: [-687.511, -7.510, -388.295, 0.000]
+    level:
+    - 40
+    - 45
+    unique_id: Diremite_190_Fresh_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190249:
+    template: rainbow_basilisk_1352
+    at: [-451.009, -52.771, -241.627, 0.000]
+    level:
+    - 60
+    - 65
+    unique_id: Rainbow_Basilisk_190_Fresh_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190250:
+    template: rainbow_basilisk_1352
+    at: [-489.214, -55.300, -216.331, 0.000]
+    level:
+    - 60
+    - 65
+    unique_id: Rainbow_Basilisk_190_Fresh_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190251:
+    template: smolenkos_1353
+    at: [-540.343, -50.011, -212.619, 0.000]
+    level:
+    - 80
+    - 85
+    unique_id: Smolenkos_190_Fresh_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190252:
+    template: headrip_ogre_1346
+    at: [-571.020, -51.743, -134.034, 0.000]
+    level:
+    - 70
+    - 80
+    unique_id: Headrip_Ogre_190_Fresh_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190253:
+    template: smolenkos_1353
+    at: [-641.178, -51.345, -118.709, 0.000]
+    level:
+    - 80
+    - 85
+    unique_id: Smolenkos_190_Fresh_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190254:
+    template: smolenkos_1353
+    at: [-538.768, -42.294, -340.921, 0.000]
+    level:
+    - 80
+    - 85
+    unique_id: Smolenkos_190_Fresh_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190255:
+    template: rainbow_basilisk_1352
+    at: [-544.247, -31.055, -404.156, 0.000]
+    level:
+    - 60
+    - 65
+    unique_id: Rainbow_Basilisk_190_Fresh_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190256:
+    template: smolenkos_1353
+    at: [-604.238, -29.599, -388.698, 0.000]
+    level:
+    - 80
+    - 85
+    unique_id: Smolenkos_190_Fresh_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190257:
+    template: smolenkos_1353
+    at: [-649.913, -27.619, -356.214, 0.000]
+    level:
+    - 80
+    - 85
+    unique_id: Smolenkos_190_Fresh_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190258:
+    template: headrip_ogre_1346
+    at: [-634.733, -28.106, -319.527, 0.000]
+    level:
+    - 70
+    - 80
+    unique_id: Headrip_Ogre_190_Fresh_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190259:
+    template: rainbow_basilisk_1352
+    at: [-572.195, -30.080, -281.913, 0.000]
+    level:
+    - 60
+    - 65
+    unique_id: Rainbow_Basilisk_190_Fresh_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190260:
+    template: rainbow_basilisk_1352
+    at: [-605.095, -31.300, -360.972, 0.000]
+    level:
+    - 60
+    - 65
+    unique_id: Rainbow_Basilisk_190_Fresh_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190261:
+    template: smolenkos_1353
+    at: [-375.841, -26.205, -265.027, 0.000]
+    level:
+    - 80
+    - 85
+    unique_id: Smolenkos_190_Fresh_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190262:
+    template: rainbow_basilisk_1352
+    at: [-279.215, -7.300, -348.666, 0.000]
+    level:
+    - 60
+    - 65
+    unique_id: Rainbow_Basilisk_190_Fresh_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190263:
+    template: viith_legion_sagittarius_1354
+    at: [256.288, 20.000, 451.617, 0.000]
+    level:
+    - 52
+    - 55
+    unique_id: Viith_Legion_Sagittarius_190_Fresh_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190264:
+    template: viith_legion_eques_1355
+    at: [297.541, 18.633, 446.123, 0.000]
+    level:
+    - 52
+    - 55
+    unique_id: Viith_Legion_Eques_190_Fresh_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190265:
+    template: viith_legion_hoplomachus_1356
+    at: [318.648, 17.905, 419.001, 0.000]
+    level:
+    - 52
+    - 55
+    unique_id: Viith_Legion_Hoplomachus_190_Fresh_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190266:
+    template: viith_legion_hoplomachus_1356
+    at: [304.913, 19.223, 385.367, 0.000]
+    level:
+    - 52
+    - 55
+    unique_id: Viith_Legion_Hoplomachus_190_Fresh_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190267:
+    template: truffle_hog_1347
+    at: [320.046, 22.031, 364.183, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_15
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190268:
+    template: truffle_hog_1347
+    at: [251.089, 19.943, 381.425, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_16
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190269:
+    template: truffle_hog_1347
+    at: [195.341, 19.227, 398.642, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_17
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190270:
+    template: goblin_bouncer_1357
+    at: [228.014, 18.009, 384.824, 0.000]
+    level:
+    - 49
+    - 53
+    unique_id: Goblin_Bouncer_190_Fresh_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190271:
+    template: goblin_bouncer_1357
+    at: [172.566, 18.789, 385.597, 0.000]
+    level:
+    - 49
+    - 53
+    unique_id: Goblin_Bouncer_190_Fresh_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190272:
+    template: truffle_hog_1347
+    at: [145.155, 18.070, 406.836, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_18
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190273:
+    template: viith_legion_sagittarius_1354
+    at: [151.523, 18.609, 444.152, 0.000]
+    level:
+    - 52
+    - 55
+    unique_id: Viith_Legion_Sagittarius_190_Fresh_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190274:
+    template: viith_legion_eques_1355
+    at: [193.681, 18.290, 486.193, 0.000]
+    level:
+    - 52
+    - 55
+    unique_id: Viith_Legion_Eques_190_Fresh_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190275:
+    template: viith_legion_hoplomachus_1356
+    at: [250.997, 20.778, 523.173, 0.000]
+    level:
+    - 52
+    - 55
+    unique_id: Viith_Legion_Hoplomachus_190_Fresh_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190276:
+    template: viith_legion_sagittarius_1354
+    at: [155.965, 17.897, 569.749, 0.000]
+    level:
+    - 52
+    - 55
+    unique_id: Viith_Legion_Sagittarius_190_Fresh_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190277:
+    template: viith_legion_eques_1355
+    at: [201.403, 18.431, 613.836, 0.000]
+    level:
+    - 52
+    - 55
+    unique_id: Viith_Legion_Eques_190_Fresh_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190278:
+    template: viith_legion_sagittarius_1354
+    at: [51.303, 21.043, 526.308, 0.000]
+    level:
+    - 52
+    - 55
+    unique_id: Viith_Legion_Sagittarius_190_Fresh_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190279:
+    template: viith_legion_eques_1355
+    at: [5.736, 19.843, 448.715, 0.000]
+    level:
+    - 52
+    - 55
+    unique_id: Viith_Legion_Eques_190_Fresh_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190280:
+    template: truffle_hog_1347
+    at: [-54.404, 21.531, 466.673, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_19
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190281:
+    template: truffle_hog_1347
+    at: [-121.698, 33.861, 525.891, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_20
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190282:
+    template: goblin_bouncer_1357
+    at: [-53.490, 31.766, 516.587, 0.000]
+    level:
+    - 49
+    - 53
+    unique_id: Goblin_Bouncer_190_Fresh_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190283:
+    template: goblin_bouncer_1357
+    at: [11.825, 30.374, 517.284, 0.000]
+    level:
+    - 49
+    - 53
+    unique_id: Goblin_Bouncer_190_Fresh_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190284:
+    template: truffle_hog_1347
+    at: [10.211, 31.375, 570.550, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_21
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190285:
+    template: truffle_hog_1347
+    at: [108.114, 22.039, 578.871, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Truffle_Hog_190_Fresh_22
+    slot_key: ''
+    link_group: ''
+    roams: true
+  190286:
+    template: magitek_vanguard_h_i_39717
+    at: [-658.016, -4.712, -60.767, 0.000]
+    level:
+    - 61
+    - 61
+    unique_id: Map_700408803461a21638a262ee
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190287:
+    template: magitek_vanguard_h_i_39718
+    at: [-748.061, -4.563, -120.812, 0.000]
+    level:
+    - 62
+    - 62
+    unique_id: Map_ce235ae60b91f44e84489807
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190288:
+    template: magitek_vanguard_h_i_39719
+    at: [-811.637, -7.300, -291.858, 0.000]
+    level:
+    - 63
+    - 63
+    unique_id: Map_3c79eda6cc2612b8713bb68b
+    slot_key: ''
+    link_group: castrum_h1_gold
+    roams: false
+  190289:
+    template: elite_secutor_39707
+    at: [-814.386, -5.967, -300.147, 0.000]
+    level:
+    - 56
+    - 56
+    unique_id: Map_02491323bd6c0a9ea4073aaa
+    slot_key: ''
+    link_group: castrum_h1_gold
+    roams: false
+  190290:
+    template: elite_hoplomachus_39708
+    at: [-804.013, -7.253, -284.881, 0.000]
+    level:
+    - 56
+    - 56
+    unique_id: Map_36baf208da32d50f63fbcc6f
+    slot_key: ''
+    link_group: castrum_h1_gold
+    roams: false
+  190291:
+    template: elite_laquearius_39709
+    at: [-820.196, -7.149, -282.476, 0.000]
+    level:
+    - 56
+    - 56
+    unique_id: Map_c70ecb7887ecf971e6fd79ae
+    slot_key: ''
+    link_group: castrum_h1_gold
+    roams: false
+  190292:
+    template: elite_eques_39710
+    at: [-824.698, -5.793, -292.897, 0.000]
+    level:
+    - 56
+    - 56
+    unique_id: Map_10af5b50f439c50aab55abc6
+    slot_key: ''
+    link_group: castrum_h1_gold
+    roams: false
+  190293:
+    template: elite_sagittarius_39711
+    at: [-802.792, -7.300, -299.835, 0.000]
+    level:
+    - 56
+    - 56
+    unique_id: Map_2432f1f59f53635c5f658b2b
+    slot_key: ''
+    link_group: castrum_h1_gold
+    roams: false
+  190294:
+    template: elite_medicus_39712
+    at: [-808.013, -5.465, -306.945, 0.000]
+    level:
+    - 56
+    - 56
+    unique_id: Map_df0c164d9ec6d253d55a7ae7
+    slot_key: ''
+    link_group: castrum_h1_gold
+    roams: false
+  190295:
+    template: elite_signifer_39713
+    at: [-829.629, -4.727, -282.437, 0.000]
+    level:
+    - 56
+    - 56
+    unique_id: Map_57677c642d5e4a81456c74a9
+    slot_key: ''
+    link_group: castrum_h1_gold
+    roams: false
+  190296:
+    template: magitek_vanguard_39716
+    at: [-714.804, -2.379, 3.563, 0.000]
+    level:
+    - 58
+    - 58
+    unique_id: Map_85109f7829c456c2aa5c0fbf
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190297:
+    template: magitek_vanguard_39716
+    at: [-758.178, -2.749, -208.381, 0.000]
+    level:
+    - 58
+    - 58
+    unique_id: Map_fbee4afad7728e11daeedb2d
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190298:
+    template: magitek_vanguard_39716
+    at: [-864.803, 3.742, -340.571, 0.000]
+    level:
+    - 58
+    - 58
+    unique_id: Map_63c2b6976bcfabc54e0ffda0
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190299:
+    template: imperial_secutor_39700
+    at: [-624.290, -2.403, 5.291, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_3f2287ea745f15921341fe84
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190300:
+    template: imperial_hoplomachus_39701
+    at: [-602.199, -2.244, -89.346, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_17ee325b61686c205e5cc57e
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190301:
+    template: imperial_eques_39703
+    at: [-677.551, -7.300, -23.416, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_680fbac1e6e5fde2d81a9c22
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190302:
+    template: imperial_medicus_39705
+    at: [-632.188, -2.761, -80.546, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_0e23995fcac747e29f9ee16e
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190303:
+    template: imperial_signifer_39706
+    at: [-675.646, -3.332, 7.698, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_41da31eaec7ab4ae1cb3e4e9
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190304:
+    template: imperial_war_hound_39714
+    at: [-598.711, -3.866, -61.038, 0.000]
+    level:
+    - 54
+    - 55
+    unique_id: Map_d5a05c5dedc1834d38aff553
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190305:
+    template: viith_legion_centurion_39715
+    at: [-711.290, -4.166, -26.149, 0.000]
+    level:
+    - 57
+    - 57
+    unique_id: Map_23dddb8a5f4d59725754988a
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190306:
+    template: imperial_hoplomachus_39701
+    at: [-713.072, -4.035, -77.275, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_a4cd14571c1ef9536d5d81ea
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190307:
+    template: imperial_laquearius_39702
+    at: [-689.856, -6.634, -44.294, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_7df62c59ab6e911e02ac39c5
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190308:
+    template: imperial_sagittarius_39704
+    at: [-656.621, -0.717, -81.754, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_b9efc163f000cd48a103e26a
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190309:
+    template: imperial_medicus_39705
+    at: [-703.402, -4.234, -10.078, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_69acef6343e86a2c9d41b635
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190310:
+    template: imperial_signifer_39706
+    at: [-639.965, -3.725, -65.682, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_da9bdfb7a14f1a1a12e47071
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190311:
+    template: imperial_war_hound_39714
+    at: [-694.040, -4.303, -59.087, 0.000]
+    level:
+    - 54
+    - 55
+    unique_id: Map_71db79328345ecb71601f527
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190312:
+    template: viith_legion_centurion_39715
+    at: [-612.364, -3.836, -79.587, 0.000]
+    level:
+    - 57
+    - 57
+    unique_id: Map_9c989369e7a4cdabbb1d4e49
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190313:
+    template: imperial_secutor_39700
+    at: [-699.951, -3.984, -34.512, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_7a4865becfd0ab8a29b7b54c
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190314:
+    template: imperial_hoplomachus_39701
+    at: [-720.933, -2.184, -8.932, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_7eb3f0ed7f11782c5d41bb68
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190315:
+    template: imperial_eques_39703
+    at: [-668.603, -3.051, -77.444, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_5134827290067e670b71a993
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190316:
+    template: imperial_sagittarius_39704
+    at: [-677.471, -6.599, -41.632, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_6f66fbdface10f0baf64bec8
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190317:
+    template: imperial_medicus_39705
+    at: [-699.916, -4.753, -80.849, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_36bd537ad724c6ed9b15ad1b
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190318:
+    template: imperial_signifer_39706
+    at: [-728.922, -4.617, -46.232, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_996615375be8ec9626a7da5e
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190319:
+    template: viith_legion_centurion_39715
+    at: [-638.198, -3.096, 8.283, 0.000]
+    level:
+    - 57
+    - 57
+    unique_id: Map_f47917f656a37dc08f593146
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190320:
+    template: imperial_secutor_39700
+    at: [-795.848, 3.083, -136.753, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_1ebbd25c6cfc7de125835524
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190321:
+    template: imperial_hoplomachus_39701
+    at: [-715.864, -2.859, -139.173, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_ce7367213ebaf95decbe3297
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190322:
+    template: imperial_laquearius_39702
+    at: [-723.688, -4.456, -103.556, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_4fad03bda9a8e11c2f0c58c3
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190323:
+    template: imperial_medicus_39705
+    at: [-780.730, -1.803, -120.249, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_fbd65c9c16d06929574872df
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190324:
+    template: imperial_signifer_39706
+    at: [-757.585, -1.743, -102.944, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_669c41fe3604235336083949
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190325:
+    template: imperial_war_hound_39714
+    at: [-710.123, -4.364, -120.173, 0.000]
+    level:
+    - 54
+    - 55
+    unique_id: Map_0e6d20695ea2ff6753defe57
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190326:
+    template: viith_legion_centurion_39715
+    at: [-728.944, -4.547, -118.476, 0.000]
+    level:
+    - 57
+    - 57
+    unique_id: Map_48d9749734242f590b2a0f60
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190327:
+    template: imperial_eques_39703
+    at: [-703.957, -3.639, -132.343, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_8d5a34e5b75c129aeffd280e
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190328:
+    template: imperial_medicus_39705
+    at: [-731.332, -4.998, -130.960, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_4d117a5e7edbfa11939cf5d6
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190329:
+    template: imperial_war_hound_39714
+    at: [-764.447, -4.000, -130.484, 0.000]
+    level:
+    - 54
+    - 55
+    unique_id: Map_be13ca2fcef630422b1edd90
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190330:
+    template: imperial_secutor_39700
+    at: [-718.962, -5.080, -115.014, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_0d1a78e0cfb049157d02b8b0
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190331:
+    template: imperial_hoplomachus_39701
+    at: [-757.465, -2.861, -113.244, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_b6d1a97e6a09a0e38c7e757c
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190332:
+    template: imperial_eques_39703
+    at: [-787.213, 0.063, -134.043, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_6bed830f8fbae58c19ea3395
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190333:
+    template: imperial_sagittarius_39704
+    at: [-749.598, -3.609, -108.792, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_ddd2618bc04cf93de6d0045f
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190334:
+    template: imperial_laquearius_39702
+    at: [-755.921, -1.672, -175.992, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_685466f4581321d7f8da52af
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190335:
+    template: imperial_eques_39703
+    at: [-780.420, -1.692, -201.540, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_4e8a362842d241a3210083ea
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190336:
+    template: imperial_sagittarius_39704
+    at: [-776.245, -4.271, -162.284, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_1abfa40012dd8d1256aaed1f
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190337:
+    template: imperial_medicus_39705
+    at: [-767.031, -5.913, -228.918, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_12ed701c07b57fd91cd09bc7
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190338:
+    template: imperial_war_hound_39714
+    at: [-748.247, 0.336, -193.934, 0.000]
+    level:
+    - 54
+    - 55
+    unique_id: Map_6b86eb79c0bdf212ef70a747
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190339:
+    template: viith_legion_centurion_39715
+    at: [-780.117, -2.075, -187.568, 0.000]
+    level:
+    - 57
+    - 57
+    unique_id: Map_377866a3ccaa2779714bdff9
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190340:
+    template: imperial_secutor_39700
+    at: [-781.516, -2.054, -174.389, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_c9e32459ba89c1a6c98be542
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190341:
+    template: imperial_hoplomachus_39701
+    at: [-760.867, -2.976, -192.232, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_76965174cb41df7a4aa4f14e
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190342:
+    template: imperial_laquearius_39702
+    at: [-783.818, -1.031, -213.015, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_7637cb3acf3b9ac4994d8651
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190343:
+    template: imperial_signifer_39706
+    at: [-751.739, -1.276, -166.638, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_e422d1578b699274c51987e8
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190344:
+    template: imperial_secutor_39700
+    at: [-778.326, -1.191, -338.155, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_7ca332883fcad61e51e0e0a8
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190345:
+    template: imperial_hoplomachus_39701
+    at: [-763.069, -4.190, -270.081, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_45c7749266c12a61b81cec96
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190346:
+    template: imperial_laquearius_39702
+    at: [-828.302, -1.891, -339.876, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_7ade96e579b791b99ccc98a2
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190347:
+    template: imperial_eques_39703
+    at: [-815.679, -3.151, -244.955, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_9a81311b70fdf77d3a5a2d8f
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190348:
+    template: imperial_secutor_39700
+    at: [-837.337, -3.451, -256.502, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_97608e00c8c613e5f7faa60d
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190349:
+    template: imperial_laquearius_39702
+    at: [-766.856, -3.493, -320.723, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_cbebc1bd9fb20813ab3d1ef5
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190350:
+    template: imperial_sagittarius_39704
+    at: [-753.169, -3.303, -290.513, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_529cccebc79732e322a7e89d
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190351:
+    template: imperial_laquearius_39702
+    at: [-830.573, -0.732, -239.365, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_3ae0b87ad22fb9f0cb6f2974
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190352:
+    template: imperial_sagittarius_39704
+    at: [-850.963, -0.312, -261.649, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_021e15c1161b91d4e47938c3
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190353:
+    template: imperial_signifer_39706
+    at: [-764.023, -0.617, -336.521, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_2e8a107561f05faeb707c563
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190354:
+    template: imperial_secutor_39700
+    at: [-765.484, -5.972, -283.887, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_9d02ba68b50e0a36eeb7df79
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190355:
+    template: imperial_laquearius_39702
+    at: [-789.668, -7.300, -297.021, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_66d99270c1056c2af01e0411
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190356:
+    template: imperial_eques_39703
+    at: [-846.006, -3.220, -273.991, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_c760c3d7e9dab3bb02ed2672
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190357:
+    template: imperial_sagittarius_39704
+    at: [-791.423, -1.709, -336.526, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_328acba01cf3ec7fb05a741b
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190358:
+    template: imperial_medicus_39705
+    at: [-815.871, -1.361, -337.698, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_08e5ec265de324e0f7aedbc1
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190359:
+    template: imperial_signifer_39706
+    at: [-862.447, 0.591, -328.110, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_9e30cae58e263f3c94a82020
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190360:
+    template: imperial_war_hound_39714
+    at: [-814.997, -6.000, -269.151, 0.000]
+    level:
+    - 54
+    - 55
+    unique_id: Map_6d63f04e1e54d7c74cf83997
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190361:
+    template: viith_legion_centurion_39715
+    at: [-835.960, -2.777, -330.680, 0.000]
+    level:
+    - 57
+    - 57
+    unique_id: Map_c2d904bb4704617fc0a09eff
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190362:
+    template: imperial_hoplomachus_39701
+    at: [-822.757, -4.031, -254.410, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_f18b1470a63934b16aba383d
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190363:
+    template: imperial_eques_39703
+    at: [-755.265, -3.025, -279.221, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_1f86a829a694eaaa0629b964
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190364:
+    template: imperial_sagittarius_39704
+    at: [-768.092, -4.000, -256.358, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_e54b52126b6686faab7e7353
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190365:
+    template: imperial_signifer_39706
+    at: [-743.937, -1.501, -295.124, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_f67ba026699d4e2df7c495ef
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190366:
+    template: imperial_war_hound_39714
+    at: [-765.305, -4.588, -308.326, 0.000]
+    level:
+    - 54
+    - 55
+    unique_id: Map_b713420a7b23d7129389ef62
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190367:
+    template: viith_legion_centurion_39715
+    at: [-753.096, -3.943, -300.258, 0.000]
+    level:
+    - 57
+    - 57
+    unique_id: Map_9fc164fc32587c86b2e37d45
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190368:
+    template: imperial_medicus_39705
+    at: [-783.598, -4.538, -269.593, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Map_5886afa9b11de1e180987861
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190369:
+    template: imperial_war_hound_39714
+    at: [-856.049, 0.623, -336.632, 0.000]
+    level:
+    - 54
+    - 55
+    unique_id: Map_bab3601ab9d58f51d1caa4bf
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190370:
+    template: evil_eye_39900
+    at: [-391.100, -28.260, -509.285, 0.000]
+    level:
+    - 50
+    - 59
+    unique_id: Map_192511747c0e82fe3ed395fd
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190371:
+    template: evil_eye_39900
+    at: [-374.377, -15.542, -319.717, 0.000]
+    level:
+    - 50
+    - 59
+    unique_id: Map_17d2ade3c69b85f7c4a65185
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190372:
+    template: evil_eye_39900
+    at: [-424.996, -29.470, -355.553, 0.000]
+    level:
+    - 50
+    - 59
+    unique_id: Map_03d644a37731a6f31bb327dd
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190373:
+    template: evil_eye_39900
+    at: [-432.356, -42.336, -291.192, 0.000]
+    level:
+    - 50
+    - 59
+    unique_id: Map_e759c614189ad9f59ae7f242
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190374:
+    template: evil_eye_39900
+    at: [-511.994, -51.564, -324.760, 0.000]
+    level:
+    - 50
+    - 59
+    unique_id: Map_5eeb5ee21b67ca65ed8fd916
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190375:
+    template: evil_eye_39900
+    at: [-339.762, -10.298, -425.333, 0.000]
+    level:
+    - 50
+    - 59
+    unique_id: Map_d3c58950ca6f319d8d8d89ad
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190376:
+    template: evil_eye_39900
+    at: [-519.815, -23.848, -528.656, 0.000]
+    level:
+    - 50
+    - 59
+    unique_id: Map_1d7e23e2f4b5324f6bd2d019
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190377:
+    template: evil_eye_39900
+    at: [-442.671, -28.973, -463.471, 0.000]
+    level:
+    - 50
+    - 59
+    unique_id: Map_1a0d6bf7c2c09731de1ccfd9
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190378:
+    template: evil_eye_39900
+    at: [-465.056, -37.995, -354.372, 0.000]
+    level:
+    - 50
+    - 59
+    unique_id: Map_1f1d0e7b2c9e6ca76aa9d7fc
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190379:
+    template: evil_eye_39900
+    at: [-373.552, -15.633, -377.071, 0.000]
+    level:
+    - 50
+    - 59
+    unique_id: Map_3f061551cb0698d9289e90d0
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190380:
+    template: evil_eye_39900
+    at: [-470.057, -29.563, -390.607, 0.000]
+    level:
+    - 50
+    - 59
+    unique_id: Map_ad482f1c66a6884a2ce08fef
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190381:
+    template: evil_eye_39900
+    at: [-423.885, -48.822, -191.333, 0.000]
+    level:
+    - 50
+    - 59
+    unique_id: Map_2b3732746eedd4fd5e76bef1
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190382:
+    template: evil_eye_39900
+    at: [-510.989, -52.501, -266.143, 0.000]
+    level:
+    - 50
+    - 59
+    unique_id: Map_043c703cb2c78f68641f3798
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190383:
+    template: hunter_kalong_39901
+    at: [-477.149, -1.422, 82.941, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_ede08f9c52c885715b58d229
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190384:
+    template: hunter_kalong_39901
+    at: [-441.905, -2.352, -54.316, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_3c897aa669366af7d04b8164
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190385:
+    template: hunter_kalong_39901
+    at: [-544.791, -2.476, 175.016, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_6c4c09906e68dc8cb50244d2
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190386:
+    template: hunter_kalong_39901
+    at: [-351.007, -15.103, -74.857, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_2e75c85e7a8b459c2d23beda
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190387:
+    template: hunter_kalong_39901
+    at: [-511.865, -3.266, -135.175, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_6b23f663dd51aa373012938e
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190388:
+    template: hunter_kalong_39901
+    at: [-523.823, -3.184, -0.161, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_aefac952a4cac2e3430196c3
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190389:
+    template: hunter_kalong_39901
+    at: [-373.913, -6.179, -94.421, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_d33e9c6692029a8b9c5cf685
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190390:
+    template: hunter_kalong_39901
+    at: [-435.114, -2.379, -137.526, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_7b5e1410e7fe121c95877687
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190391:
+    template: hunter_kalong_39901
+    at: [-566.705, -3.475, 55.996, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_9e4a1406d9530e2f918bae7b
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190392:
+    template: hunter_kalong_39901
+    at: [-527.345, -3.114, 116.502, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_67276dda1e84dddec0446e14
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190393:
+    template: hunter_kalong_39901
+    at: [-544.798, 0.469, -62.143, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_9c44a1d27bdeb94a78a0df62
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190394:
+    template: hunter_kalong_39901
+    at: [-495.275, -1.035, 174.607, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_02bc5b3ff58ebeb5873256b5
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190395:
+    template: hunter_kalong_39901
+    at: [-497.764, -4.814, 39.998, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_042e21a3b9b47050b131df6d
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190396:
+    template: widowmaker_39902
+    at: [-310.897, 9.932, 595.349, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_1c4ab7853d3c7bc2a8de21a3
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190397:
+    template: widowmaker_39902
+    at: [-392.367, -2.021, 493.977, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_f312c6d9bdf3b3e54bbfb3b8
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190398:
+    template: widowmaker_39902
+    at: [-402.327, -13.758, 415.657, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_e8939ad2369eb4ca2bfa0131
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190399:
+    template: widowmaker_39902
+    at: [-564.642, -4.048, 442.570, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_7ec25604789b187ccda9ef15
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190400:
+    template: widowmaker_39902
+    at: [-541.178, -4.637, 555.674, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_2fab1fe6b263b8e0d0645f1a
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190401:
+    template: widowmaker_39902
+    at: [-517.194, -3.543, 321.825, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_8d3cbd926309029b19edf756
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190402:
+    template: widowmaker_39902
+    at: [-482.533, -4.079, 478.696, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_1533c296b85358709b17161d
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190403:
+    template: widowmaker_39902
+    at: [-392.655, 6.555, 566.246, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_b2c6c8288c97aab1cb490445
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190404:
+    template: widowmaker_39902
+    at: [-487.708, 0.764, 241.394, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_4a04d0ad7adb51ac43984e6d
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190405:
+    template: widowmaker_39902
+    at: [-325.197, -17.347, 416.282, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_9a96b51186043d44f7f39f81
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190406:
+    template: widowmaker_39902
+    at: [-512.562, -4.524, 394.346, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_ae6145435359e7338ad69309
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190407:
+    template: widowmaker_39902
+    at: [-544.792, -7.241, 235.753, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_e3c321a1be965d733021d4cf
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190408:
+    template: widowmaker_39902
+    at: [-413.564, -5.468, 440.097, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_569c029f2b92cc873f1f161b
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190409:
+    template: saltspray_pteroc_39903
+    at: [424.711, 5.968, 328.958, 0.000]
+    level:
+    - 25
+    - 34
+    unique_id: Map_4d7165ef0a7307fc550576f2
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190410:
+    template: saltspray_pteroc_39903
+    at: [491.373, 56.553, 420.759, 0.000]
+    level:
+    - 25
+    - 34
+    unique_id: Map_e4cf759761bba492b44e1f00
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190411:
+    template: saltspray_pteroc_39903
+    at: [551.103, 47.123, 462.212, 0.000]
+    level:
+    - 25
+    - 34
+    unique_id: Map_53e6050e53b7b78532652bf3
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190412:
+    template: saltspray_pteroc_39903
+    at: [593.579, 44.950, 553.998, 0.000]
+    level:
+    - 25
+    - 34
+    unique_id: Map_a98ac565eb1701c7e5ec143b
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190413:
+    template: saltspray_pteroc_39903
+    at: [633.589, 55.707, 389.992, 0.000]
+    level:
+    - 25
+    - 34
+    unique_id: Map_3cb4d10252a188449b36d597
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190414:
+    template: saltspray_pteroc_39903
+    at: [658.448, 58.785, 244.503, 0.000]
+    level:
+    - 25
+    - 34
+    unique_id: Map_947e1b8eadf4866a15181599
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190415:
+    template: saltspray_pteroc_39903
+    at: [518.358, 55.801, 260.596, 0.000]
+    level:
+    - 25
+    - 34
+    unique_id: Map_8350929084425cafa51df2db
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190416:
+    template: saltspray_pteroc_39903
+    at: [489.633, 64.557, 327.738, 0.000]
+    level:
+    - 25
+    - 34
+    unique_id: Map_c9abf8d3cccbf31d028628dd
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190417:
+    template: saltspray_pteroc_39903
+    at: [538.847, 66.619, 441.818, 0.000]
+    level:
+    - 25
+    - 34
+    unique_id: Map_d75710d9bf36fc92a2e55838
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190418:
+    template: saltspray_pteroc_39903
+    at: [761.321, 57.466, 289.648, 0.000]
+    level:
+    - 25
+    - 34
+    unique_id: Map_b6fbcb8b6bb110607da1ed3d
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190419:
+    template: saltspray_pteroc_39903
+    at: [808.523, 41.903, 198.498, 0.000]
+    level:
+    - 25
+    - 34
+    unique_id: Map_ee03474679b4adf69f93dbca
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190420:
+    template: saltspray_pteroc_39903
+    at: [587.538, 53.259, 101.037, 0.000]
+    level:
+    - 25
+    - 34
+    unique_id: Map_29430165c429e71ec89ebcb0
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190421:
+    template: saltspray_pteroc_39903
+    at: [457.879, 51.419, 173.541, 0.000]
+    level:
+    - 25
+    - 34
+    unique_id: Map_948d1ae6e8711eaacf3303eb
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190422:
+    template: fallen_captain_39904
+    at: [479.547, 46.274, -741.864, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_4cd1b7b144d14591a29847b4
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190423:
+    template: fallen_captain_39904
+    at: [629.960, 64.926, -607.938, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_00163e39730ff2ed54b899d9
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190424:
+    template: fallen_captain_39904
+    at: [545.969, 64.700, -681.709, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_4c24a2739ba1b4ea0eb14fe5
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190425:
+    template: fallen_captain_39904
+    at: [420.672, 66.933, -687.709, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_d8bf7b87257b34672b25c31a
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190426:
+    template: fallen_captain_39904
+    at: [334.459, 67.169, -619.568, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_5e9e0f209c4caaba4328234d
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190427:
+    template: fallen_captain_39904
+    at: [453.089, 67.252, -567.954, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_240be30926db8a0fbb0c6ceb
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190428:
+    template: fallen_captain_39904
+    at: [453.241, 55.898, -511.339, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_06f99897e541d638a3952b41
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190429:
+    template: fallen_captain_39904
+    at: [273.495, 66.985, -705.499, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_d665b16eff383e09f1f6661e
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190430:
+    template: fallen_captain_39904
+    at: [172.917, 63.527, -707.034, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_7f05b805585bad172962e4ac
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190431:
+    template: fallen_captain_39904
+    at: [244.193, 57.104, -800.469, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_3816e724a78e2666aafdb323
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190432:
+    template: fallen_captain_39904
+    at: [239.953, 75.046, -743.001, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_16cc3faabb9dd8f66cc4a949
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190433:
+    template: fallen_captain_39904
+    at: [257.298, 44.884, -690.608, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_3dc9358b50e82fb8938973a1
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190434:
+    template: fallen_captain_39904
+    at: [487.525, 59.095, -600.578, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_82c747e2d592463a7fb3df2e
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190435:
+    template: puroboros_39905
+    at: [703.043, 44.570, -453.513, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_8187bf7cffabf21ff1dc4219
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190436:
+    template: puroboros_39905
+    at: [683.239, 59.879, -58.561, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_eeee5593583e3188b67b122a
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190437:
+    template: puroboros_39905
+    at: [821.880, 53.400, -77.859, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_e126528bf60a78bcd1a1d0ae
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190438:
+    template: puroboros_39905
+    at: [722.665, 57.597, -214.802, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_5d70bfef2cfbd75c24a43634
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190439:
+    template: puroboros_39905
+    at: [563.894, 52.480, -150.443, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_2141ac68a632300d9d6b25d0
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190440:
+    template: puroboros_39905
+    at: [657.444, 32.788, -75.538, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_4d04f6494b69ad1d3934bbf2
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190441:
+    template: puroboros_39905
+    at: [560.099, 54.957, -528.095, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_cb38cc04f621cf54de571b9d
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190442:
+    template: puroboros_39905
+    at: [615.883, 63.566, -484.446, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_1de23000f0cb05aae6b5b0ef
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190443:
+    template: puroboros_39905
+    at: [649.801, 53.024, -428.029, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_0315731df14ed83cfd620a85
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190444:
+    template: puroboros_39905
+    at: [529.005, 63.349, -352.200, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_eab075962603adbb8cdaa0b9
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190445:
+    template: puroboros_39905
+    at: [589.288, 53.215, -325.837, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_77ab13228c70eae693ca6226
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190446:
+    template: puroboros_39905
+    at: [786.405, 33.709, -314.405, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_a63b09512a05f82de76ec877
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190447:
+    template: puroboros_39905
+    at: [677.936, 48.524, -197.024, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_a5c67143c29a70922ee17b32
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190448:
+    template: qiqirn_scrambler_39906
+    at: [-11.807, 9.370, 654.305, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_57241aabc5280152619c0c4a
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190449:
+    template: qiqirn_scrambler_39906
+    at: [-232.506, 10.494, 676.347, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_e7da68a6161f6fe7f3bfeb29
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190450:
+    template: qiqirn_scrambler_39906
+    at: [-319.083, 8.293, 708.205, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_3f69fce7f5636a924cee4172
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190451:
+    template: qiqirn_scrambler_39906
+    at: [-177.088, 11.193, 710.534, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_eec11fc3fc14898293900760
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190452:
+    template: qiqirn_scrambler_39906
+    at: [-266.824, 6.719, 726.609, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_077935f7b0a85428719b83ea
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190453:
+    template: qiqirn_scrambler_39906
+    at: [-252.700, 10.134, 627.236, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_2ba1ebbf37a29a8fef9661d6
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190454:
+    template: qiqirn_scrambler_39906
+    at: [-306.294, 6.714, 664.934, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_996dd982f1a9958db2a88f60
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190455:
+    template: qiqirn_scrambler_39906
+    at: [-170.255, 10.276, 669.968, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_75caa241860a407b993d0a4e
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190456:
+    template: qiqirn_scrambler_39906
+    at: [-314.280, 7.596, 630.693, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_2f8ddf05b9e14e9672d027c7
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190457:
+    template: qiqirn_scrambler_39906
+    at: [-262.359, 6.603, 661.899, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_940666b4cbfc2fa395f5a4c3
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190458:
+    template: qiqirn_scrambler_39906
+    at: [-207.926, 7.192, 701.080, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_76da4b349ef23e1dad31ac43
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190459:
+    template: qiqirn_scrambler_39906
+    at: [-260.760, 7.575, 695.834, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_1c7737c362d6acb4c6fb1a5f
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190460:
+    template: qiqirn_scrambler_39906
+    at: [-287.628, 5.773, 703.839, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Map_be93c1d87f44562ba7ed3ce2
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190461:
+    template: imperial_war_hound_39907
+    at: [363.673, 39.894, 435.798, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_4e08ed2889c697b855fbde91
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190462:
+    template: imperial_war_hound_39907
+    at: [357.893, 25.444, 607.901, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_72ca7b78375294cf96f2cd62
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190463:
+    template: imperial_war_hound_39907
+    at: [353.742, 27.510, 434.419, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_7f8036a034f72c3453d9c48b
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190464:
+    template: imperial_war_hound_39907
+    at: [387.333, 22.761, 662.465, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_ed2ee2123231cf618d992a26
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190465:
+    template: imperial_war_hound_39907
+    at: [78.043, 5.524, 682.627, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_0810fb588a98b7e3cd8fdfcd
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190466:
+    template: imperial_war_hound_39907
+    at: [417.947, 43.146, 425.229, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_cb217d0a2952d6592000491e
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190467:
+    template: imperial_war_hound_39907
+    at: [377.077, 22.630, 744.101, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_e6a0b487802456a40fca1eec
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190468:
+    template: imperial_war_hound_39907
+    at: [-94.881, 10.550, 660.544, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_5c754d549b586c3b9994502d
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190469:
+    template: imperial_war_hound_39907
+    at: [229.533, 18.596, 478.940, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_619ba97f71ba6c006633e674
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190470:
+    template: imperial_war_hound_39907
+    at: [376.320, 41.747, 403.640, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_b7578b9cb90e92ef51c05853
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190471:
+    template: imperial_war_hound_39907
+    at: [264.039, 18.211, 486.667, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_6a7df1c4b10d3b2f5e1b9f5b
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190472:
+    template: imperial_war_hound_39907
+    at: [205.438, 22.463, 783.909, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_5323d46eb5f8ae9c9297e50d
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190473:
+    template: imperial_war_hound_39907
+    at: [392.607, 44.149, 440.225, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_8ebc77958d33c567f53dbe24
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190474:
+    template: viith_legion_secutor_39908
+    at: [234.825, 19.376, 774.605, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_c07f8a0cc0b13c277f3d5f02
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190475:
+    template: viith_legion_secutor_39908
+    at: [402.960, 14.268, 404.868, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_b6adc5287235f2fa0e54e57d
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190476:
+    template: viith_legion_secutor_39908
+    at: [346.781, 30.261, 359.492, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_3c0d6ef2c26c64a32072f926
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190477:
+    template: viith_legion_secutor_39908
+    at: [270.715, 21.101, 323.092, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_b8ff597ec6e9eca67c718119
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190478:
+    template: viith_legion_secutor_39908
+    at: [384.721, 19.284, 562.590, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_2ac38ea712eaebd9efd1cd49
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190479:
+    template: viith_legion_secutor_39908
+    at: [373.366, 39.498, 350.635, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_9ce52f9a09d772488edc2a7b
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190480:
+    template: viith_legion_secutor_39908
+    at: [198.219, 19.843, 442.258, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_46c4efab59c4f6787f347615
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190481:
+    template: viith_legion_secutor_39908
+    at: [411.209, 8.094, 364.992, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_7ea75af1422230673e7e9a88
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190482:
+    template: viith_legion_secutor_39908
+    at: [344.982, 34.725, 321.195, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_001c74c796d69c0ebc5f5d9a
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190483:
+    template: viith_legion_secutor_39908
+    at: [119.416, 19.287, 434.856, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_7f02676750bbd2b385188e71
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190484:
+    template: viith_legion_secutor_39908
+    at: [220.708, 26.475, 698.503, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_40b11bccd9a2fcaa19dce19a
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190485:
+    template: viith_legion_secutor_39908
+    at: [-29.479, 17.870, 449.041, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_90520ccfa4f97d67f7eaf39d
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190486:
+    template: viith_legion_secutor_39908
+    at: [376.060, 21.710, 415.310, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_4f9939b0980ce64f648f600e
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190487:
+    template: viith_legion_laquearius_39909
+    at: [122.567, 18.880, 758.104, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_b0ec2178625bfe9088affa9e
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190488:
+    template: viith_legion_laquearius_39909
+    at: [188.936, 19.671, 697.642, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_b95adaab12cb8731da6809ad
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190489:
+    template: viith_legion_laquearius_39909
+    at: [-70.402, 8.653, 690.930, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_693b5e2afa3edf2b0cad1b37
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190490:
+    template: viith_legion_laquearius_39909
+    at: [-105.990, 24.671, 488.095, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_c155736c53ad939aa1356b09
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190491:
+    template: viith_legion_laquearius_39909
+    at: [398.580, 42.830, 469.086, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_2ead675c252f1ed63a31524b
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190492:
+    template: viith_legion_laquearius_39909
+    at: [208.132, 21.584, 736.352, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_abb1a25282fcb52d08e1e2a7
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190493:
+    template: viith_legion_laquearius_39909
+    at: [153.061, 11.948, 732.646, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_7d33de9d8dbdfd1de723df4d
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190494:
+    template: viith_legion_laquearius_39909
+    at: [350.963, 19.906, 673.702, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_27ce77a39dcd3b093826a012
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190495:
+    template: viith_legion_laquearius_39909
+    at: [357.031, 22.357, 532.776, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_93600b2d0ca051fc84f3f21f
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190496:
+    template: viith_legion_laquearius_39909
+    at: [44.314, 30.674, 573.323, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_687d7edf2b9324691b4bc59c
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190497:
+    template: viith_legion_laquearius_39909
+    at: [322.634, 17.824, 736.860, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_fa8d4aad83afd099d1a98825
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190498:
+    template: viith_legion_laquearius_39909
+    at: [134.047, 16.547, 594.687, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_89e26904b34186a107b3db1a
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190499:
+    template: viith_legion_laquearius_39909
+    at: [3.011, 29.776, 543.517, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_8ba9dbbbb97f052881a89f83
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190500:
+    template: viith_legion_medicus_39910
+    at: [132.053, 7.346, 695.437, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_973b1640470b444fe4f1d82c
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190501:
+    template: viith_legion_medicus_39910
+    at: [417.110, 19.899, 734.601, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_4e8e9ed4597f96af8fb365c2
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190502:
+    template: viith_legion_medicus_39910
+    at: [77.610, 30.331, 574.027, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_7a085e76962b3e3be7091676
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190503:
+    template: viith_legion_medicus_39910
+    at: [285.635, 22.267, 750.346, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_5c3c41d1da31c5754a79d10d
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190504:
+    template: viith_legion_medicus_39910
+    at: [167.107, 13.530, 654.673, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_05af64ad9ed425cccad2e21d
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190505:
+    template: viith_legion_medicus_39910
+    at: [337.571, 22.600, 475.352, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_2c6d6358f1d2ef42d8aa87e9
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190506:
+    template: viith_legion_medicus_39910
+    at: [-30.681, 11.153, 692.144, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_0055964f691b46e911d9c7e0
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190507:
+    template: viith_legion_medicus_39910
+    at: [31.324, 7.245, 649.509, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_8d638169642259fc7c6c8f48
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190508:
+    template: viith_legion_medicus_39910
+    at: [-87.351, 34.096, 530.212, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_766b3f93d5b7d3f933d99cd5
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190509:
+    template: viith_legion_medicus_39910
+    at: [409.753, 18.316, 637.787, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_f0c0250679de7d4256fee6b4
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190510:
+    template: viith_legion_medicus_39910
+    at: [256.813, 17.798, 351.105, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_9b0ba0d5d2e241a1219dd512
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190511:
+    template: viith_legion_medicus_39910
+    at: [343.819, 18.912, 504.647, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_3a27fb28ce8528e9a081b2e4
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190512:
+    template: viith_legion_medicus_39910
+    at: [-78.597, 23.768, 485.695, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_e5365bf2ad1670200418e759
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190513:
+    template: viith_legion_signifer_39911
+    at: [-133.200, 8.607, 654.522, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_081018138ddcd35a0085e328
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190514:
+    template: viith_legion_signifer_39911
+    at: [64.157, 9.100, 631.705, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_eb38eb2e6d4866e38fa681dc
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190515:
+    template: viith_legion_signifer_39911
+    at: [402.942, 45.969, 382.659, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_02578304877354863f11c435
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190516:
+    template: viith_legion_signifer_39911
+    at: [176.345, 19.164, 768.856, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_24e88c1655497300f54f006c
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190517:
+    template: viith_legion_signifer_39911
+    at: [217.053, 24.713, 660.816, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_4063db7405b8e593ecf6c0b1
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190518:
+    template: viith_legion_signifer_39911
+    at: [306.460, 21.950, 788.055, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_5d494fc8b58a4a398717aeb8
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190519:
+    template: viith_legion_signifer_39911
+    at: [45.222, 18.864, 447.292, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_e4ebb72d317cadb28a0d753e
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190520:
+    template: viith_legion_signifer_39911
+    at: [394.574, 17.400, 601.513, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_16493484155ff1534ddafb7d
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190521:
+    template: viith_legion_signifer_39911
+    at: [188.074, 19.855, 581.672, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_1b564dece3a261d0ed13fbb6
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190522:
+    template: viith_legion_signifer_39911
+    at: [-21.632, 30.382, 508.734, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_41d41a0abae27ab4fcb9078b
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190523:
+    template: viith_legion_signifer_39911
+    at: [371.086, 20.987, 636.459, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_8f07d6a41f082e7fe3567d0a
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190524:
+    template: viith_legion_signifer_39911
+    at: [264.802, 20.009, 776.590, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_75fb4c445087ea88bab113b1
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190525:
+    template: viith_legion_signifer_39911
+    at: [148.991, 18.688, 769.616, 0.000]
+    level:
+    - 54
+    - 54
+    unique_id: Map_9144c484fbbb69f7988c0bc7
+    slot_key: ''
+    link_group: ''
+    roams: false
+  190526:
+    template: dodore_3017
+    at: [175.191, 19.056, 512.430, 0.000]
+    level:
+    - 60
+    - 60
+    unique_id: Nm_Dodore_190_1
+    slot_key: ''
+    link_group: nm_dodore_190_1_pack
+    roams: true
+  190527:
+    template: dodore_s_minion_3018
+    at: [178.191, 19.056, 512.430, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Nm_Dodore_S_Minion_190_1
+    slot_key: ''
+    link_group: nm_dodore_190_1_pack
+    roams: true
+  190528:
+    template: dodore_s_minion_3018
+    at: [172.191, 19.056, 512.430, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Nm_Dodore_S_Minion_190_2
+    slot_key: ''
+    link_group: nm_dodore_190_1_pack
+    roams: true
+  190529:
+    template: dodore_s_minion_3018
+    at: [175.191, 19.056, 515.430, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Nm_Dodore_S_Minion_190_3
+    slot_key: ''
+    link_group: nm_dodore_190_1_pack
+    roams: true
+  190530:
+    template: man406_imperial_centurion
+    at: [-208.597, 19.352, -691.408, 1.904]
+    level:
+    - 46
+    - 46
+    unique_id: Man406_Imperial_Centurion
+    member: 0
+    roams: true
+  190531:
+    template: man406_imperial_hoplomachus
+    at: [-213.322, 19.143, -689.771, 1.904]
+    level:
+    - 46
+    - 46
+    unique_id: Man406_Imperial_Hoplomachus
+    member: 1
+    roams: true
+  190532:
+    template: man406_imperial_sagittarius
+    at: [-210.960, 19.248, -690.589, 1.904]
+    level:
+    - 46
+    - 46
+    unique_id: Man406_Imperial_Sagittarius
+    member: 2
+    roams: true
+  190533:
+    template: man406_imperial_juggernaut
+    at: [188.595, 43.948, -640.177, -1.428]
+    level:
+    - 50
+    - 50
+    unique_id: Man406_Imperial_Juggernaut
+    member: 3
+    roams: true
+  190534:
+    template: man406_ring
+    at: [-208.597, 19.352, -691.408, 0.000]
+    level:
+    - 1
+    - 1
+    unique_id: Escort_Ring
+    member: 4
+    roams: true
+  190535:
+    template: man406_echo_ring
+    at: [265.470, 56.408, -799.867, 0.000]
+    level:
+    - 1
+    - 1
+    unique_id: Escort_Ring
+    member: 5
+    roams: true

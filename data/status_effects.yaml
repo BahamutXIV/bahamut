@@ -1,0 +1,530 @@
+# Status effect single source of truth.
+#
+# Authored here; the two files below are GENERATED -- do not edit them by hand:
+#   scripts/enum/status_effect.lua  -- full id enum (grouped + aligned)
+#   sql/status_effects.sql    -- gameplay seed subset
+# CMake also generates build-only C++ identities from the same pinned values.
+# Regenerate both: python -m tools.codegen.build_status_effect_tables
+#
+# `value` is the shared enum value and doubles as the SQL `id` for seeded rows, so
+# the enum and the seed cannot drift apart. `sql:` present means this effect
+# seeds a DB row; its `name` defaults to lower(name) and is written only when
+# it diverges.
+#
+# `overwrite` is the same-status reapplication policy: 0 never replaces the
+# existing instance, 1 always replaces, 2 replaces when the new magnitude is at
+# least the existing one, 3 only when it is greater, 4 rejects duplicates.
+#
+# `flags` names members of the bahamut.statusEffectFlags table in
+# data/enums/status_effect.yaml; the generator packs them into the SQL `flags`
+# word. Native code reads that word, and LOSE_ON_DEATH is its bit 0 contract.
+#
+# `script` marks an effect leaf at scripts/effects/<lower-case name>.lua.
+# `modifier` also dispatches the leaf's onGain and onLose for player holders
+# (the leaf must define both); `leaf` only names the script for the native
+# tick and expiry hooks. `replace_hooks: true` also runs them when the status
+# takes part in a replacement, for statuses whose modifiers were always applied
+# there. `holders` lists who runs the modifier hooks, `player` and `mob`, and
+# defaults to `[player]`; it needs `script: modifier`. A mob holder runs them
+# on every gain, loss, replacement, expiry and removal, so `replace_hooks`
+# only gates the player path. The generator emits all of it into the
+# build-only C++ table.
+#
+# `damage_taken` dispatches the leaf's onDamageTaken for a holder that takes a
+# hit. `phase` is `before` (may change the amount, ahead of the generic
+# damage-taken percentages) or `after` (reads the final amount); `order` runs
+# ascending within a phase and is unique per phase. `pulses: true` also runs it
+# for damage-over-time pulses. Statuses sharing an `exclusive` name run only
+# their lowest-order holder. `holders` lists the holder kinds it runs for,
+# `player` and `mob`, and defaults to `[player]`; a hook declared for mobs
+# cannot request healing or MP. The leaf is
+# scripts/effects/<lower-case name>.lua and the declaration alone registers it:
+# without `script`, a status gets no tick, gain or lose dispatch from it.
+#
+# `damage_clears_pending: true` clears a pending application of the status when
+# the amount after mitigation is above zero, before HP is written, including when
+# a minimum-HP lock prevents HP loss, whether or not the mob holds it.
+#
+# `mp_cost_divisor`, `damage_return_permille`, `damage_return_tier1_quarters`
+# and `damage_return_tier2_quarters` (all four or none, positive integers) make
+# the status cut an attack spell's MP at cast admission and return MP after
+# it: the cost is divided by `mp_cost_divisor` (rounding down), and the
+# MP returned is ceil(damage * permille * quarters / 4000), with `quarters` from
+# the tier 1 or tier 2 field by the status tier (tier 2 uses the tier 2 field,
+# any other tier the tier 1 field).
+#
+# `enmity_scale` multiplies the enmity the holder's damage and healing generate
+# while the status is live; `enmity_scale_tier2` replaces it at status tier 2.
+# `enmity_damage_only: true` leaves healing enmity unscaled.
+# `enmity_magnitude_sign` (1 or -1) instead scales both by 1 plus the sign times
+# magnitude / 100, never below 0. A row carries `enmity_scale` or
+# `enmity_magnitude_sign`, not both.
+#
+# `speed_scale` multiplies the holder's movement speed while the status is live
+# (player speed projection and mob movement); `speed_scale_tier2` replaces it at
+# status tier 2. The values are server calibration.
+#
+# Quote names because YAML coerces bare no/yes/on/off/null.
+# The generator validates name/value/sql-id uniqueness and id ranges.
+#
+# SQL seed target provenance class: XIVLegacy-owned evidence.
+# Seeded gameplay parameters are server calibration, not retail-derived values.
+
+groups:
+  # csv/xtx_status.csv rows with no English short name (col index 4 is
+  # '-'); id-based fallback names per the identifier rules. Spliced by id
+  # into the surrounding curated groups rather than appended in one block,
+  # so every id in this file reads in ascending order top to bottom.
+  - pad: 21
+    effects:
+      - { name: "STATUS_EFFECT_221000", value: 221000 }
+      - { name: "STATUS_EFFECT_221001", value: 221001 }
+      - { name: "STATUS_EFFECT_221002", value: 221002 }
+      - { name: "STATUS_EFFECT_221003", value: 221003 }
+      - { name: "STATUS_EFFECT_221004", value: 221004 }
+      - { name: "STATUS_EFFECT_221012", value: 221012 }
+      - { name: "STATUS_EFFECT_221013", value: 221013 }
+      - { name: "STATUS_EFFECT_221014", value: 221014 }
+      - { name: "STATUS_EFFECT_221015", value: 221015 }
+      - { name: "STATUS_EFFECT_221016", value: 221016 }
+      - { name: "STATUS_EFFECT_221017", value: 221017 }
+      - { name: "STATUS_EFFECT_221018", value: 221018 }
+      - { name: "STATUS_EFFECT_221019", value: 221019 }
+      - { name: "STATUS_EFFECT_221020", value: 221020 }
+
+  - pad: 14
+    effects:
+      - { name: "RAGE_OF_HALONE", value: 221021 }
+
+  - pad: 21
+    effects:
+      - { name: "STATUS_EFFECT_221022", value: 221022 }
+      - { name: "STATUS_EFFECT_221023", value: 221023 }
+      - { name: "STATUS_EFFECT_221024", value: 221024 }
+      - { name: "STATUS_EFFECT_221025", value: 221025 }
+      - { name: "STATUS_EFFECT_221026", value: 221026 }
+
+  - pad: 29
+    effects:
+      - { name: "QUICK", value: 223001, speed_scale: 1.25, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "HASTE", value: 223002, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "SLOW", value: 223003, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "PETRIFICATION", value: 223004, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT, PREVENT_SPELL, PREVENT_WEAPON_SKILL, PREVENT_ABILITY, PREVENT_ATTACK, PREVENT_MOVEMENT, PREVENT_TURN], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "PARALYSIS", value: 223005, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 3000, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "SILENCE", value: 223006, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT, PREVENT_SPELL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "BLIND", value: 223007, script: modifier, replace_hooks: true, holders: [player, mob], sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "MUTE", value: 223008, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT, PREVENT_SPELL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "SLOWCAST", value: 223009, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, ACTIVATE_ON_CAST_START], overwrite: 1, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "GLARE", value: 223010, script: modifier, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "POISON", value: 223011, script: modifier, holders: [player, mob], sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "TRANSFIXION", value: 223012, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT, PREVENT_UNTARGET], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "PACIFICATION", value: 223013, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT, PREVENT_WEAPON_SKILL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "AMNESIA", value: 223014, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT, PREVENT_ABILITY], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "STUN", value: 223015, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT, PREVENT_SPELL, PREVENT_WEAPON_SKILL, PREVENT_ABILITY, PREVENT_ATTACK, PREVENT_MOVEMENT, PREVENT_TURN], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "DAZE", value: 223016, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT, PREVENT_SPELL, PREVENT_WEAPON_SKILL, PREVENT_ABILITY, PREVENT_ATTACK, PREVENT_MOVEMENT, PREVENT_TURN], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "EXPOSED_FRONT", value: 223017 }
+      - { name: "EXPOSED_RIGHT", value: 223018 }
+      - { name: "EXPOSED_REAR", value: 223019 }
+      - { name: "EXPOSED_LEFT", value: 223020 }
+      - { name: "INCAPACITATION", value: 223021 }
+      - { name: "INCAPACITATION2", value: 223022 }
+      - { name: "INCAPACITATION3", value: 223023 }
+      - { name: "INCAPACITATION4", value: 223024 }
+      - { name: "INCAPACITATION5", value: 223025 }
+      - { name: "INCAPACITATION6", value: 223026 }
+      - { name: "INCAPACITATION7", value: 223027 }
+      - { name: "INCAPACITATION8", value: 223028 }
+      - { name: "HP_BOOST", value: 223029, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "HP_PENALTY", value: 223030, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "MP_BOOST", value: 223031 }
+      - { name: "MP_PENALTY", value: 223032 }
+      - { name: "ATTACK_UP", value: 223033 }
+      - { name: "ATTACK_DOWN", value: 223034, script: modifier, holders: [mob] }
+      - { name: "ACCURACY_UP", value: 223035 }
+      - { name: "ACCURACY_DOWN", value: 223036 }
+      - { name: "DEFENSE_UP", value: 223037 }
+      - { name: "DEFENSE_DOWN", value: 223038, script: modifier, replace_hooks: true, holders: [player, mob], sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "EVASION_UP", value: 223039, script: modifier, replace_hooks: true, holders: [player, mob] }
+      - { name: "EVASION_DOWN", value: 223040 }
+      - { name: "MAGIC_POTENCY_UP", value: 223041 }
+      - { name: "MAGIC_POTENCY_DOWN", value: 223042 }
+      - { name: "MAGIC_ACCURACY_UP", value: 223043 }
+      - { name: "MAGIC_ACCURACY_DOWN", value: 223044 }
+      - { name: "MAGIC_DEFENSE_UP", value: 223045 }
+      - { name: "MAGIC_DEFENSE_DOWN", value: 223046 }
+      - { name: "MAGIC_RESISTANCE_UP", value: 223047 }
+      - { name: "MAGIC_RESISTANCE_DOWN", value: 223048 }
+      - { name: "COMBAT_FINESSE", value: 223049 }
+      - { name: "COMBAT_HINDRANCE", value: 223050 }
+      - { name: "MAGIC_FINESSE", value: 223051 }
+      - { name: "MAGIC_HINDRANCE", value: 223052 }
+      - { name: "COMBAT_RESILIENCE", value: 223053 }
+      - { name: "COMBAT_VULNERABILITY", value: 223054 }
+      - { name: "MAGIC_VULNERABILITY", value: 223055 }
+      - { name: "MAGIC_RESILIENCE", value: 223056 }
+      - { name: "INHIBITED", value: 223057 }
+      - { name: "AEGIS_BOON", value: 223058, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, LOSE_ON_LOGOUT, ACTIVATE_ON_PREACTION_TARGET, ACTIVATE_ON_BLOCK], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "DEFLECTION", value: 223059 }
+      - { name: "OUTMANEUVER", value: 223060 }
+      - { name: "PROVOKED", value: 223061 }
+      - { name: "SENTINEL", value: 223062, enmity_scale: 1.2, enmity_damage_only: true, damage_taken: { phase: before, order: 40 }, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, LOSE_ON_LOGOUT, ACTIVATE_ON_HIT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "COVER", value: 223063, damage_taken: { phase: after, order: 30 }, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, LOSE_ON_LOGOUT, ACTIVATE_ON_DAMAGE_TAKEN], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "RAMPART", value: 223064, script: modifier, replace_hooks: true, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "STILL_PRECISION", value: 223065 }
+      - { name: "CADENCE", value: 223066 }
+      - { name: "DISCERNING_EYE", value: 223067 }
+      - { name: "TEMPERED_WILL", value: 223068, script: modifier, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "OBSESS", value: 223069 }
+      - { name: "AMBIDEXTERITY", value: 223070 }
+      - { name: "BATTLE_CALM", value: 223071 }
+      - { name: "MASTER_OF_ARMS", value: 223072 }
+      - { name: "TAUNTED", value: 223073, script: modifier, holders: [mob], sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 500, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "BLINDSIDE", value: 223074 }
+      - { name: "FEATHERFOOT", value: 223075, script: modifier, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, LOSE_ON_LOGOUT, ACTIVATE_ON_EVADE], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "PRESENCE_OF_MIND", value: 223076 }
+      - { name: "COEURL_STEP", value: 223077 }
+      - { name: "ENDURING_MARCH", value: 223078, speed_scale: 0.8, speed_scale_tier2: 1.2, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "MURDEROUS_INTENT", value: 223079 }
+      - { name: "ENTRENCH", value: 223080 }
+      - { name: "BLOODBATH", value: 223081, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, LOSE_ON_LOGOUT, ACTIVATE_ON_HIT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "RETALIATION", value: 223082 }
+      - { name: "FORESIGHT", value: 223083, script: modifier, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, LOSE_ON_LOGOUT, ACTIVATE_ON_PARRY], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "DEFENDER", value: 223084 }
+      - { name: "RAMPAGE", value: 223085 }
+      - { name: "ENRAGED", value: 223086 }
+      - { name: "WARMONGER", value: 223087, enmity_magnitude_sign: 1 }
+      - { name: "DISORIENTX1", value: 223088 }
+      - { name: "DISORIENTX2", value: 223089 }
+      - { name: "DISORIENTX3", value: 223090 }
+      - { name: "KEEN_FLURRY", value: 223091, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, ACTIVATE_ON_COMMAND_START], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "COMRADE_IN_ARMS", value: 223092 }
+      - { name: "FEROCITY", value: 223093 }
+      - { name: "INVIGORATE", value: 223094, script: modifier, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "LINE_OF_FIRE", value: 223095 }
+      - { name: "JUMP", value: 223096 }
+      - { name: "COLLUSION", value: 223097, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, LOSE_ON_LOGOUT, ACTIVATE_ON_HIT], overwrite: 1, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "DIVERSION", value: 223098 }
+      - { name: "SPEED_SURGE", value: 223099 }
+      - { name: "LIFE_SURGE", value: 223100 }
+      - { name: "SPEED_SAP", value: 223101 }
+      - { name: "LIFE_SAP", value: 223102 }
+      - { name: "FARSHOT", value: 223103 }
+      - { name: "QUELLING_STRIKE", value: 223104, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, ACTIVATE_ON_COMMAND_START], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "RAGING_STRIKE", value: 223105 }
+      - { name: "HAWKS_EYE", value: 223106, script: modifier, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "SUBTLE_RELEASE", value: 223107 }
+      - { name: "DECOY", value: 223108, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, ACTIVATE_ON_PREACTION_TARGET], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "PROFUNDITY", value: 223109 }
+      - { name: "TRANCE_CHANT", value: 223110 }
+      - { name: "ROAMING_SOUL", value: 223111 }
+      - { name: "PURGE", value: 223112 }
+      - { name: "SPIRITSONG", value: 223113 }
+      - { name: "RESONANCE", value: 223114 }
+      - { name: "SOUGHSPEAK", value: 223115 }
+      - { name: "PRESENCE_OF_MIND2", value: 223116, sql: { name: "presence_of_mind", flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, LOSE_ON_CLASS_CHANGE, ACTIVATE_ON_CAST_START, ACTIVATE_ON_COMMAND_FINISH], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "SANGUINE_RITE", value: 223117 }
+      - { name: "PUNISHING_BARBS", value: 223118 }
+      - { name: "DARK_SEAL", value: 223119 }
+      - { name: "EMULATE", value: 223120 }
+      - { name: "PARADIGM_SHIFT", value: 223121 }
+      - { name: "CONCUSSIVE_BLOWX1", value: 223123 }
+      - { name: "CONCUSSIVE_BLOWX2", value: 223124 }
+      - { name: "CONCUSSIVE_BLOWX3", value: 223125 }
+      - { name: "SKULL_SUNDER", value: 223126 }
+      - { name: "BLOODLETTER", value: 223127, script: modifier, holders: [mob], sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "LEVINBOLT", value: 223128 }
+      - { name: "PROTECT", value: 223129, script: modifier, replace_hooks: true, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "SHELL", value: 223130, script: modifier, replace_hooks: true }
+      - { name: "RERAISE", value: 223131 }
+      - { name: "SHOCK_SPIKES", value: 223132 }
+      - { name: "STONESKIN", value: 223133, script: modifier, replace_hooks: true, holders: [player, mob], damage_taken: { phase: before, order: 20, pulses: true, holders: [player, mob] }, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, ACTIVATE_ON_DAMAGE_TAKEN], overwrite: 1, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "SCOURGE", value: 223134, script: modifier, holders: [player, mob], sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "BIO", value: 223135 }
+      - { name: "DIA", value: 223136 }
+      - { name: "BANISH", value: 223137 }
+      - { name: "STYGIAN_SPIKES", value: 223138 }
+      - { name: "ATK_ABSORBED", value: 223139, script: modifier, replace_hooks: true, holders: [player, mob] }
+      - { name: "DEF_ABSORBED", value: 223140, script: modifier, replace_hooks: true, holders: [player, mob] }
+      - { name: "ACC_ABSORBED", value: 223141, script: modifier, replace_hooks: true, holders: [player, mob] }
+      - { name: "EVA_ABSORBED", value: 223142, script: modifier, replace_hooks: true, holders: [player, mob] }
+      - { name: "ABSORB_ATK", value: 223143, script: modifier, replace_hooks: true, holders: [player, mob] }
+      - { name: "ABSORB_DEF", value: 223144, script: modifier, replace_hooks: true, holders: [player, mob] }
+      - { name: "ABSORB_ACC", value: 223145, script: modifier, replace_hooks: true, holders: [player, mob] }
+      - { name: "ABSORB_EVA", value: 223146, script: modifier, replace_hooks: true, holders: [player, mob] }
+      - { name: "SOUL_WARD", value: 223147 }
+      - { name: "BURN", value: 223148, script: modifier, holders: [player, mob], sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "FROST", value: 223149, script: modifier, holders: [player, mob], sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "SHOCK", value: 223150, script: modifier, holders: [player, mob], sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "DROWN", value: 223151 }
+      - { name: "CHOKE", value: 223152 }
+      - { name: "RASP", value: 223153 }
+      - { name: "FLARE", value: 223154 }
+      - { name: "FREEZE", value: 223155 }
+      - { name: "BURST", value: 223156 }
+      - { name: "FLOOD", value: 223157 }
+      - { name: "TORNADO", value: 223158 }
+      - { name: "QUAKE", value: 223159 }
+      - { name: "BERSERK", value: 223160, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "REGIMEN_OF_RUIN", value: 223161 }
+      - { name: "REGIMEN_OF_TRAUMA", value: 223162 }
+      - { name: "REGIMEN_OF_DESPAIR", value: 223163 }
+      - { name: "REGIMEN_OF_CONSTRAINT", value: 223164 }
+      - { name: "WEAKNESS", value: 223165 }
+      - { name: "SCAVENGE", value: 223166 }
+      - { name: "FASTCAST", value: 223167 }
+      - { name: "MIDNIGHT_HOWL", value: 223168 }
+      - { name: "OUTLAST", value: 223169 }
+      - { name: "STEADFAST", value: 223170 }
+      - { name: "DOUBLE_NOCK", value: 223171 }
+      - { name: "TRIPLE_NOCK", value: 223172 }
+      - { name: "COVERED", value: 223173, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, ACTIVATE_ON_PREACTION_TARGET], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "PERFECT_DODGE", value: 223174 }
+      - { name: "EXPERT_MINING", value: 223175, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "EXPERT_LOGGING", value: 223176, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "EXPERT_HARVESTING", value: 223177, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "EXPERT_FISHING", value: 223178, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "EXPERT_SPEARFISHING", value: 223179, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "REGEN", value: 223180, script: leaf, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "REFRESH", value: 223181, script: modifier, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "REGAIN", value: 223182, script: modifier, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "TP_BLEED", value: 223183, script: modifier, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "EMPOWERED", value: 223184 }
+      - { name: "IMPERILED", value: 223185 }
+      - { name: "ADEPT", value: 223186 }
+      - { name: "INEPT", value: 223187 }
+      - { name: "QUICK2", value: 223188, speed_scale: 1.15 }
+      - { name: "QUICK3", value: 223189 }
+      - { name: "WRIST_FLICK", value: 223190 }
+      - { name: "GLOSSOLALIA", value: 223191 }
+      - { name: "SONOROUS_BLAST", value: 223192, enmity_magnitude_sign: -1 }
+      - { name: "COMRADERY", value: 223193, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30330, loss_text: 30331 } }
+      - { name: "STRENGTH_IN_NUMBERS", value: 223194, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30330, loss_text: 30331 } }
+
+  - pad: 21
+    effects:
+      - { name: "STATUS_EFFECT_223195", value: 223195 }
+      - { name: "STATUS_EFFECT_223196", value: 223196 }
+
+  - pad: 29
+    effects:
+      - { name: "BRINK_OF_DEATH", value: 223197 }
+      - { name: "CRAFTERS_GRACE", value: 223198, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "GATHERERS_GRACE", value: 223199, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "REBIRTH", value: 223200 }
+      - { name: "STEALTH", value: 223201, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ZONING, LOSE_ON_DISPEL, LOSE_ON_LOGOUT, LOSE_ON_AGGRO, LOSE_ON_CLASS_CHANGE, STANCE], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "STEALTH_II", value: 223202, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ZONING, LOSE_ON_DISPEL, LOSE_ON_LOGOUT, LOSE_ON_AGGRO, LOSE_ON_CLASS_CHANGE, STANCE], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "STEALTH_III", value: 223203, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ZONING, LOSE_ON_DISPEL, LOSE_ON_LOGOUT, LOSE_ON_AGGRO, LOSE_ON_CLASS_CHANGE, STANCE], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "STEALTH_IV", value: 223204, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ZONING, LOSE_ON_DISPEL, LOSE_ON_LOGOUT, LOSE_ON_AGGRO, LOSE_ON_CLASS_CHANGE, STANCE], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "COMBO", value: 223205, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 1, silent_on_loss: 0, gain_text: 0, loss_text: 30331 } }
+      - { name: "GORING_BLADE", value: 223206, script: modifier, holders: [player, mob], sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "BERSERK2", value: 223207, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, LOSE_ON_CLASS_CHANGE, ACTIVATE_ON_DAMAGE_TAKEN, ACTIVATE_ON_HIT, STANCE], overwrite: 1, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "RAMPAGE2", value: 223208, script: leaf, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, LOSE_ON_CLASS_CHANGE, ACTIVATE_ON_DAMAGE_TAKEN, ACTIVATE_ON_CRIT, STANCE], overwrite: 1, tick_ms: 5000, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "FISTS_OF_FIRE", value: 223209, script: leaf, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, LOSE_ON_CLASS_CHANGE, ACTIVATE_ON_COMMAND_START, STANCE], overwrite: 2, tick_ms: 3000, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "FISTS_OF_EARTH", value: 223210, script: leaf, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, LOSE_ON_CLASS_CHANGE, ACTIVATE_ON_COMMAND_START, STANCE], overwrite: 2, tick_ms: 3000, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "FISTS_OF_WIND", value: 223211, speed_scale: 1.1, script: leaf, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, LOSE_ON_CLASS_CHANGE, ACTIVATE_ON_COMMAND_START, STANCE], overwrite: 2, tick_ms: 3000, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "POWER_SURGE_I", value: 223212, script: modifier, replace_hooks: true, sql: { name: "power_surge_I", flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, LOSE_ON_CLASS_CHANGE, ACTIVATE_ON_COMMAND_START], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "POWER_SURGE_II", value: 223213, script: modifier, replace_hooks: true, sql: { name: "power_surge_II", flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, LOSE_ON_CLASS_CHANGE, ACTIVATE_ON_COMMAND_START], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "POWER_SURGE_III", value: 223214, script: modifier, replace_hooks: true, sql: { name: "power_surge_III", flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, LOSE_ON_CLASS_CHANGE, ACTIVATE_ON_COMMAND_START], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "LIFE_SURGE_I", value: 223215, sql: { name: "life_surge_I", flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, LOSE_ON_LOGOUT, LOSE_ON_CLASS_CHANGE, ACTIVATE_ON_HIT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "LIFE_SURGE_II", value: 223216, sql: { name: "life_surge_II", flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, LOSE_ON_LOGOUT, LOSE_ON_CLASS_CHANGE, ACTIVATE_ON_HIT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "LIFE_SURGE_III", value: 223217, sql: { name: "life_surge_III", flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, LOSE_ON_LOGOUT, LOSE_ON_CLASS_CHANGE, ACTIVATE_ON_HIT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "DREAD_SPIKE", value: 223218, damage_taken: { phase: before, order: 30 }, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, LOSE_ON_CLASS_CHANGE, ACTIVATE_ON_DAMAGE_TAKEN], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "BLOOD_FOR_BLOOD", value: 223219, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, ACTIVATE_ON_PREACTION_CASTER], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "BARRAGE", value: 223220, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, ACTIVATE_ON_COMMAND_START, ACTIVATE_ON_COMMAND_FINISH], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "RAGING_STRIKE2", value: 223221, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, LOSE_ON_CLASS_CHANGE, ACTIVATE_ON_MISS, ACTIVATE_ON_HIT, STANCE], overwrite: 1, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+
+  - pad: 21
+    effects:
+      - { name: "STATUS_EFFECT_223222", value: 223222 }
+      - { name: "STATUS_EFFECT_223223", value: 223223 }
+
+  - pad: 31
+    effects:
+      - { name: "SWIFTSONG", value: 223224, speed_scale: 1.25, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, LOSE_ON_AGGRO], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "SACRED_PRISM", value: 223225 }
+      - { name: "SHROUD_OF_SAINTS", value: 223226, enmity_scale: 0.5 }
+      - { name: "CLERIC_STANCE", value: 223227, script: modifier, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, LOSE_ON_CLASS_CHANGE, ACTIVATE_ON_PREACTION_CASTER], overwrite: 1, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "BLISSFUL_MIND", value: 223228, script: leaf, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, LOSE_ON_CLASS_CHANGE, STANCE], overwrite: 1, tick_ms: 1000, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "DARK_SEAL2", value: 223229, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, ACTIVATE_ON_COMMAND_START], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "RESONANCE2", value: 223230, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, ACTIVATE_ON_CAST_START, ACTIVATE_ON_COMMAND_FINISH], overwrite: 1, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "EXCRUCIATE", value: 223231, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, ACTIVATE_ON_COMMAND_START, ACTIVATE_ON_CRIT], overwrite: 2, tick_ms: 3000, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "NECROGENESIS", value: 223232, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, ACTIVATE_ON_HIT], overwrite: 1, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "PARSIMONY", value: 223233, mp_cost_divisor: 2, damage_return_permille: 215, damage_return_tier1_quarters: 4, damage_return_tier2_quarters: 5, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, ACTIVATE_ON_CAST_START, ACTIVATE_ON_HIT], overwrite: 1, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "SANGUINE_RITE2", value: 223234, damage_taken: { phase: after, order: 21, exclusive: sanguine }, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, ACTIVATE_ON_DAMAGE_TAKEN], overwrite: 1, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "AERO", value: 223235, script: modifier, holders: [player, mob], sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "OUTMANEUVER2", value: 223236, script: modifier, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, LOSE_ON_LOGOUT, ACTIVATE_ON_BLOCK], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "BLINDSIDE2", value: 223237, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, ACTIVATE_ON_PREACTION_CASTER], overwrite: 1, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "DECOY2", value: 223238, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, ACTIVATE_ON_PREACTION_TARGET], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "PROTECT2", value: 223239, script: modifier, replace_hooks: true, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "SANGUINE_RITE3", value: 223240, script: modifier, replace_hooks: true, damage_taken: { phase: after, order: 20, exclusive: sanguine }, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, ACTIVATE_ON_DAMAGE_TAKEN], overwrite: 1, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "BLOODLETTER2", value: 223241, script: modifier, holders: [player, mob], sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "FULLY_BLISSFUL_MIND", value: 223242, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, LOSE_ON_CLASS_CHANGE, STANCE], overwrite: 1, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "MAGIC_EVASION_DOWN", value: 223243, script: modifier, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "HUNDRED_FISTS", value: 223244, script: modifier, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_CLASS_CHANGE], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "SPINNING_HEEL", value: 223245, script: modifier, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 1, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "DIVINE_VEIL", value: 223248, script: modifier, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, LOSE_ON_LOGOUT, ACTIVATE_ON_PREACTION_TARGET, ACTIVATE_ON_HEALED], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "HALLOWED_GROUND", value: 223249, script: modifier }
+      - { name: "VENGEANCE", value: 223250, damage_taken: { phase: before, order: 10, holders: [player, mob] }, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, ACTIVATE_ON_DAMAGE_TAKEN], overwrite: 1, tick_ms: 5000, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "ANTAGONIZE", value: 223251, enmity_scale: 1.5, enmity_scale_tier2: 1.65, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, LOSE_ON_LOGOUT, ACTIVATE_ON_HIT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "MIGHTY_STRIKES", value: 223252, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_LOGOUT, ACTIVATE_ON_PREACTION_CASTER], overwrite: 1, tick_ms: 3000, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "BATTLE_VOICE", value: 223253, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "BALLAD_OF_MAGI", value: 223254, script: modifier, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "PAEON_OF_WAR", value: 223255, script: modifier, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "MINUET_OF_RIGOR", value: 223256, script: modifier, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "GOLD_LUNG", value: 223258 }
+      - { name: "GOLDBILE", value: 223259 }
+      - { name: "AURUM_VEIL", value: 223260 }
+      - { name: "AURUM_VEIL_II", value: 223261 }
+      - { name: "FLARE2", value: 223262, script: modifier, holders: [player, mob] }
+      - { name: "RESTING", value: 223263 }
+      - { name: "DIVINE_REGEN", value: 223264, script: leaf, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "DEFENSE_AND_EVASION_UP", value: 223265 }
+      - { name: "MAGIC_DEFENSE_AND_EVASION_UP", value: 223266 }
+      - { name: "ATTACK_UP2", value: 223267 }
+      - { name: "MAGIC_POTENCY_UP2", value: 223268 }
+      - { name: "DEFENSE_AND_EVASION_DOWN", value: 223269 }
+      - { name: "MAGIC_DEFENSE_AND_EVASION_DOWN", value: 223270 }
+      - { name: "POISON2", value: 223271 }
+      - { name: "DEEP_BURN", value: 223272 }
+      - { name: "LUNAR_CURTAIN", value: 223273 }
+      - { name: "DEFENSE_UP2", value: 223274 }
+      - { name: "ATTACK_DOWN2", value: 223275 }
+      - { name: "SANCTION", value: 223992, sql: { flags: [LOSE_ON_DEATH], overwrite: 1, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "INTACT_PODLING_TOTING", value: 223993 }
+      - { name: "RED_RIDING_HOODED", value: 223994 }
+      - { name: "MEDICATED", value: 223998, script: leaf, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "WELL_FED", value: 223999, script: leaf, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+
+  - pad: 21
+    effects:
+      - { name: "STATUS_EFFECT_224001", value: 224001 }
+      - { name: "STATUS_EFFECT_224002", value: 224002 }
+      - { name: "STATUS_EFFECT_224003", value: 224003 }
+      - { name: "STATUS_EFFECT_224004", value: 224004 }
+      - { name: "STATUS_EFFECT_224005", value: 224005 }
+      - { name: "STATUS_EFFECT_224006", value: 224006 }
+      - { name: "STATUS_EFFECT_224007", value: 224007 }
+      - { name: "STATUS_EFFECT_224008", value: 224008 }
+      - { name: "STATUS_EFFECT_224009", value: 224009 }
+      - { name: "STATUS_EFFECT_224010", value: 224010 }
+      - { name: "STATUS_EFFECT_225001", value: 225001 }
+      - { name: "STATUS_EFFECT_225002", value: 225002 }
+      - { name: "STATUS_EFFECT_225003", value: 225003 }
+      - { name: "STATUS_EFFECT_225004", value: 225004 }
+      - { name: "STATUS_EFFECT_225005", value: 225005 }
+      - { name: "STATUS_EFFECT_225006", value: 225006 }
+      - { name: "STATUS_EFFECT_225007", value: 225007 }
+      - { name: "STATUS_EFFECT_225008", value: 225008 }
+      - { name: "STATUS_EFFECT_225009", value: 225009 }
+      - { name: "STATUS_EFFECT_225010", value: 225010 }
+
+  - pad: 29
+    effects:
+      - { name: "SLEEP", value: 228001, damage_taken: { phase: after, order: 10, holders: [player, mob] }, damage_clears_pending: true, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT, ACTIVATE_ON_HEALED, PREVENT_SPELL, PREVENT_WEAPON_SKILL, PREVENT_ABILITY, PREVENT_ATTACK, PREVENT_MOVEMENT, PREVENT_TURN], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "BIND", value: 228011, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT, PREVENT_MOVEMENT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "FIXATION", value: 228012 }
+      - { name: "BIND2", value: 228013 }
+      - { name: "HEAVY", value: 228021, speed_scale: 0.8, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_ESUNA, LOSE_ON_LOGOUT], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30335, loss_text: 30338 } }
+      - { name: "CHARM", value: 228031 }
+      - { name: "FLEE", value: 228041 }
+      - { name: "DOOM", value: 228051 }
+      - { name: "SYNTHESIS_SUPPORT", value: 230001, sql: { flags: [], overwrite: 1, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "WOODYARD_ACCESS", value: 230002 }
+      - { name: "SMITHS_FORGE_ACCESS", value: 230003 }
+      - { name: "ARMORERS_FORGE_ACCESS", value: 230004 }
+      - { name: "GEMMARY_ACCESS", value: 230005 }
+      - { name: "TANNERY_ACCESS", value: 230006 }
+      - { name: "CLOTHSHOP_ACCESS", value: 230007 }
+      - { name: "LABORATORY_ACCESS", value: 230008 }
+      - { name: "COOKERY_ACCESS", value: 230009 }
+      - { name: "MINERS_SUPPORT", value: 230010 }
+      - { name: "BOTANISTS_SUPPORT", value: 230011 }
+      - { name: "FISHERS_SUPPORT", value: 230012 }
+      - { name: "GEAR_CHANGE", value: 230013 }
+      - { name: "GEAR_DAMAGE", value: 230014 }
+      - { name: "HEAVY_GEAR_DAMAGE", value: 230015 }
+      - { name: "LAMED", value: 230016 }
+      - { name: "LAMED2", value: 230017 }
+      - { name: "LAMED3", value: 230018 }
+      - { name: "GATHERING_SUCCESS", value: 230100, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 1, silent_on_gain: 1, silent_on_loss: 1, gain_text: 30328, loss_text: 30331 } }
+      - { name: "GATHERING_YIELD", value: 230101, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 1, silent_on_gain: 1, silent_on_loss: 1, gain_text: 30328, loss_text: 30331 } }
+      - { name: "GATHERING_PRIMARY_ATTRIBUTE", value: 230102, sql: { name: gathering_quality, flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 1, silent_on_gain: 1, silent_on_loss: 1, gain_text: 30328, loss_text: 30331 } }
+      - { name: "GATHERING_SECONDARY_ATTRIBUTE", value: 230103, sql: { name: gathering_attempt, flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 1, silent_on_gain: 1, silent_on_loss: 1, gain_text: 30328, loss_text: 30331 } }
+      - { name: "GATHERING_WARD", value: 230104, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 1, silent_on_gain: 1, silent_on_loss: 1, gain_text: 30328, loss_text: 30331 } }
+      - { name: "GATHERING_SENSE", value: 230105, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 1, silent_on_gain: 1, silent_on_loss: 1, gain_text: 30328, loss_text: 30331 } }
+      - { name: "GATHERING_SEARCH", value: 230106, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL, STANCE], overwrite: 2, tick_ms: 0, hidden: 1, silent_on_gain: 1, silent_on_loss: 1, gain_text: 30328, loss_text: 30331 } }
+      - { name: "GATHERING_TRUTH", value: 230107, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 1, silent_on_gain: 1, silent_on_loss: 1, gain_text: 30328, loss_text: 30331 } }
+      - { name: "GATHERING_ELUDER", value: 230108, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 1, silent_on_gain: 1, silent_on_loss: 1, gain_text: 30328, loss_text: 30331 } }
+      - { name: "GATHERING_FAVOR", value: 230109, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 1, silent_on_gain: 1, silent_on_loss: 1, gain_text: 30328, loss_text: 30331 } }
+      - { name: "GATHERING_RESOLVE", value: 230110, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 1, silent_on_gain: 1, silent_on_loss: 1, gain_text: 30328, loss_text: 30331 } }
+      - { name: "GATHERING_EXPERIENCE", value: 230111, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 1, silent_on_gain: 1, silent_on_loss: 1, gain_text: 30328, loss_text: 30331 } }
+      - { name: "GATHERING_REMAINDER", value: 230112, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 1, silent_on_gain: 1, silent_on_loss: 1, gain_text: 30328, loss_text: 30331 } }
+      - { name: "FINGERPRINTS_OF_THE_GODS", value: 230113, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 1, silent_on_gain: 1, silent_on_loss: 1, gain_text: 30328, loss_text: 30331 } }
+      - { name: "SIPHON_MARK", value: 230119 }
+      - { name: "STATUS_EFFECT_231001", value: 231001 }
+      - { name: "POISON3", value: 231002 }
+      - { name: "ENVENOM", value: 231003 }
+      - { name: "BERSERK4", value: 231004 }
+
+  - pad: 21
+    effects:
+      - { name: "STATUS_EFFECT_231005", value: 231005 }
+      - { name: "STATUS_EFFECT_231006", value: 231006 }
+      - { name: "STATUS_EFFECT_231007", value: 231007 }
+      - { name: "STATUS_EFFECT_231008", value: 231008 }
+      - { name: "STATUS_EFFECT_231009", value: 231009 }
+      - { name: "STATUS_EFFECT_231010", value: 231010 }
+      - { name: "STATUS_EFFECT_231011", value: 231011 }
+      - { name: "STATUS_EFFECT_231012", value: 231012 }
+      - { name: "STATUS_EFFECT_231013", value: 231013 }
+      - { name: "STATUS_EFFECT_231014", value: 231014 }
+      - { name: "STATUS_EFFECT_231015", value: 231015 }
+      - { name: "STATUS_EFFECT_231016", value: 231016 }
+      - { name: "STATUS_EFFECT_231017", value: 231017 }
+      - { name: "STATUS_EFFECT_231018", value: 231018 }
+      - { name: "STATUS_EFFECT_231019", value: 231019 }
+      - { name: "STATUS_EFFECT_231020", value: 231020 }
+      - { name: "STATUS_EFFECT_231021", value: 231021 }
+      - { name: "STATUS_EFFECT_231022", value: 231022 }
+      - { name: "STATUS_EFFECT_231023", value: 231023 }
+      - { name: "STATUS_EFFECT_231024", value: 231024 }
+      - { name: "STATUS_EFFECT_231025", value: 231025 }
+      - { name: "STATUS_EFFECT_231026", value: 231026 }
+      - { name: "STATUS_EFFECT_231027", value: 231027 }
+      - { name: "STATUS_EFFECT_231028", value: 231028 }
+      - { name: "STATUS_EFFECT_231029", value: 231029 }
+      - { name: "STATUS_EFFECT_231030", value: 231030 }
+      - { name: "STATUS_EFFECT_231031", value: 231031 }
+      - { name: "STATUS_EFFECT_231032", value: 231032 }
+      - { name: "STATUS_EFFECT_231033", value: 231033 }
+      - { name: "STATUS_EFFECT_231034", value: 231034 }
+      - { name: "STATUS_EFFECT_231035", value: 231035 }
+      - { name: "STATUS_EFFECT_231036", value: 231036 }
+      - { name: "STATUS_EFFECT_231037", value: 231037 }
+      - { name: "STATUS_EFFECT_231038", value: 231038 }
+      - { name: "STATUS_EFFECT_231039", value: 231039 }
+      - { name: "STATUS_EFFECT_231040", value: 231040 }
+      - { name: "STATUS_EFFECT_231041", value: 231041 }
+      - { name: "STATUS_EFFECT_231042", value: 231042 }
+      - { name: "STATUS_EFFECT_232001", value: 232001 }
+      - { name: "STATUS_EFFECT_232002", value: 232002 }
+      - { name: "STATUS_EFFECT_232003", value: 232003 }
+      - { name: "STATUS_EFFECT_232004", value: 232004 }
+      - { name: "STATUS_EFFECT_232005", value: 232005 }
+      - { name: "STATUS_EFFECT_232011", value: 232011 }
+      - { name: "STATUS_EFFECT_232012", value: 232012 }
+      - { name: "STATUS_EFFECT_232013", value: 232013 }
+      - { name: "STATUS_EFFECT_232014", value: 232014 }
+      - { name: "STATUS_EFFECT_232015", value: 232015 }
+
+  - pad: 21
+    effects:
+      - { name: "STATUS_EFFECT_251001", value: 251001 }
+
+  - pad: 21
+    effects:
+      - { name: "STATUS_EFFECT_253001", value: 253001 }
+
+  - pad: 29
+    effects:
+      - { name: "GUARDIANS_ASPECT", value: 253002 }

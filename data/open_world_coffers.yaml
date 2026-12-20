@@ -1,0 +1,385 @@
+# Each physical post is an independent coffer with its own rewards. Posts refill
+# at the same position after two seconds; no family relocation pool. Stronghold
+# posts have fixed rewards. Shposhae selects one equal-weight item, rolls its
+# inclusive quantity range and adds the configured inclusive gil band. Castrum
+# copper grants Fiber; gold selects 85% Fiber / 15% Dalmatica. Castrum silver has
+# no configured reward and is not materialized.
+# PublicTreasureBox with actor class 1200161 and its appearance,
+# talkDefault, init tail (1200161, false, false, 0, 0), and askUseKey(key_item, 1).
+# The numeric class and appearance are unbound for PublicTreasureBox.
+# Client contract: xivl-client-scripts:docs/keyed-treasure-box-registration.md
+# Keyed coffer boundary: xivl-client-scripts:docs/open-world-key-coffer-contract.md
+# Item identities: xivl-client-data:manifests/tables.json _item.csv
+# Coffer appearance: xivl-client-data:manifests/tables.json actorclass_graphic.csv, row 1200161
+coffers:
+  - id: shposhae_copper
+    name: "Copper Treasure Coffer"
+    zone: 235
+    key_item: 10011133
+    respawn_seconds: 2
+    gil_min: 410
+    gil_max: 489
+    positions:
+      - { x: 14.896, y: -71.027, z: -172.742, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8090108, quantity: 1, weight: 1 }
+      - { item: 8070911, quantity: 1, weight: 1 }
+      - { item: 8081120, quantity: 1, weight: 1 }
+      - { item: 8090902, quantity: 1, weight: 1 }
+      - { item: 3020403, quantity: 3, weight: 1, min_quantity: 0 }
+      - { item: 3010014, quantity: 3, weight: 1, min_quantity: 0 }
+  - id: shposhae_silver
+    name: "Silver Treasure Coffer"
+    zone: 235
+    key_item: 10011130
+    respawn_seconds: 2
+    gil_min: 407
+    gil_max: 493
+    positions:
+      - { x: -70.473, y: -90.834, z: -210.282, rotation: 0, weight: 1 }
+    loot:
+      - { item: 10011127, quantity: 1, weight: 1 }
+      - { item: 8080115, quantity: 1, weight: 1 }
+      - { item: 8010703, quantity: 1, weight: 1 }
+      - { item: 8010420, quantity: 1, weight: 1 }
+      - { item: 8051118, quantity: 1, weight: 1 }
+      - { item: 3010401, quantity: 3, weight: 1, min_quantity: 0 }
+      - { item: 3020403, quantity: 3, weight: 1, min_quantity: 0 }
+  - id: shposhae_gold
+    name: "Gold Treasure Coffer"
+    zone: 235
+    key_item: 10011127
+    respawn_seconds: 2
+    gil_min: 493
+    gil_max: 1099
+    positions:
+      - { x: -84.646, y: -99.985, z: -59.165, rotation: 0, weight: 1 }
+    loot:
+      - { item: 4030006, quantity: 1, weight: 1 }
+      - { item: 4100710, quantity: 1, weight: 1 }
+      - { item: 4040106, quantity: 1, weight: 1 }
+      - { item: 8031724, quantity: 1, weight: 1 }
+      - { item: 8031121, quantity: 1, weight: 1 }
+      - { item: 8030920, quantity: 1, weight: 1 }
+      - { item: 3020403, quantity: 3, weight: 1, min_quantity: 0 }
+      - { item: 3010203, quantity: 4, weight: 1, min_quantity: 0 }
+  - id: shposhae_brass
+    name: "Brass Treasure Coffer"
+    zone: 235
+    key_item: 10011134
+    respawn_seconds: 2
+    gil_min: 404
+    gil_max: 495
+    positions:
+      - { x: 206.724, y: -92.264, z: 53.24, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8090608, quantity: 1, weight: 1 }
+      - { item: 8070607, quantity: 1, weight: 1 }
+      - { item: 8011517, quantity: 1, weight: 1 }
+      - { item: 8070809, quantity: 1, weight: 1 }
+      - { item: 8081120, quantity: 1, weight: 1 }
+      - { item: 3020001, quantity: 3, weight: 1, min_quantity: 0 }
+      - { item: 3010206, quantity: 3, weight: 1, min_quantity: 0 }
+  - id: shposhae_mythril
+    name: "Mythril Treasure Coffer"
+    zone: 235
+    key_item: 10011131
+    respawn_seconds: 2
+    gil_min: 402
+    gil_max: 1059
+    positions:
+      - { x: 187.306, y: -93.769, z: -42.039, rotation: 0, weight: 1 }
+    loot:
+      - { item: 10011128, quantity: 1, weight: 1 }
+      - { item: 8080714, quantity: 1, weight: 1 }
+      - { item: 8051118, quantity: 1, weight: 1 }
+      - { item: 8011605, quantity: 1, weight: 1 }
+      - { item: 8011517, quantity: 1, weight: 1 }
+      - { item: 3020001, quantity: 3, weight: 1, min_quantity: 0 }
+      - { item: 3010007, quantity: 3, weight: 1, min_quantity: 0 }
+  - id: shposhae_electrum
+    name: "Electrum Treasure Coffer"
+    zone: 235
+    key_item: 10011128
+    respawn_seconds: 2
+    gil_min: 456
+    gil_max: 963
+    positions:
+      - { x: 100.245, y: -92.4, z: -45.253, rotation: 0, weight: 1 }
+    loot:
+      - { item: 5030107, quantity: 1, weight: 1 }
+      - { item: 5020008, quantity: 1, weight: 1 }
+      - { item: 4100605, quantity: 1, weight: 1 }
+      - { item: 8030924, quantity: 1, weight: 1 }
+      - { item: 8030821, quantity: 1, weight: 1 }
+      - { item: 8030423, quantity: 1, weight: 1 }
+      - { item: 3010403, quantity: 3, weight: 1, min_quantity: 0 }
+      - { item: 3020001, quantity: 3, weight: 1, min_quantity: 0 }
+  - id: shposhae_bronze
+    name: "Bronze Treasure Coffer"
+    zone: 235
+    key_item: 10011135
+    respawn_seconds: 2
+    gil_min: 402
+    gil_max: 440
+    positions:
+      - { x: 296.363, y: -74.352, z: 273.031, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8090407, quantity: 1, weight: 1 }
+      - { item: 8081311, quantity: 1, weight: 1 }
+      - { item: 8071201, quantity: 1, weight: 1 }
+      - { item: 8090402, quantity: 1, weight: 1 }
+      - { item: 3020404, quantity: 3, weight: 1, min_quantity: 0 }
+      - { item: 3010404, quantity: 3, weight: 1, min_quantity: 0 }
+  - id: shposhae_steel
+    name: "Steel Treasure Coffer"
+    zone: 235
+    key_item: 10011132
+    respawn_seconds: 2
+    gil_min: 427
+    gil_max: 1056
+    positions:
+      - { x: 43.133, y: -109.474, z: 208.025, rotation: 0, weight: 1 }
+    loot:
+      - { item: 10011129, quantity: 1, weight: 1 }
+      - { item: 8080245, quantity: 1, weight: 1 }
+      - { item: 8051118, quantity: 1, weight: 1 }
+      - { item: 8011107, quantity: 1, weight: 1 }
+      - { item: 8011605, quantity: 1, weight: 1 }
+      - { item: 3020404, quantity: 3, weight: 1, min_quantity: 0 }
+      - { item: 3010202, quantity: 3, weight: 1, min_quantity: 0 }
+  - id: shposhae_rose_gold
+    name: "Rose Gold Treasure Coffer"
+    zone: 235
+    key_item: 10011129
+    respawn_seconds: 2
+    gil_min: 442
+    gil_max: 1089
+    positions:
+      - { x: -63.666, y: -107.875, z: 273.294, rotation: 0, weight: 1 }
+    loot:
+      - { item: 4070208, quantity: 1, weight: 1 }
+      - { item: 4020108, quantity: 1, weight: 1 }
+      - { item: 4080104, quantity: 1, weight: 1 }
+      - { item: 8032307, quantity: 1, weight: 1 }
+      - { item: 8030821, quantity: 1, weight: 1 }
+      - { item: 8030920, quantity: 1, weight: 1 }
+      - { item: 3020404, quantity: 3, weight: 1, min_quantity: 0 }
+      - { item: 3010008, quantity: 3, weight: 1, min_quantity: 0 }
+  - id: zahar_brass
+    name: "Brass Zahar'ak Coffer"
+    zone: 174
+    key_item: 10011136
+    respawn_seconds: 2
+    positions:
+      - { x: 2225.448, y: 304.601, z: 947.565, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8080112, quantity: 1, weight: 1 }
+  - id: zahar_copper
+    name: "Copper Zahar'ak Coffer"
+    zone: 174
+    key_item: 10011137
+    respawn_seconds: 2
+    positions:
+      - { x: 2287.619, y: 300.407, z: 892.169, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8071212, quantity: 1, weight: 1 }
+  - id: zahar_silver
+    name: "Silver Zahar'ak Coffer"
+    zone: 174
+    key_item: 10011138
+    respawn_seconds: 2
+    positions:
+      - { x: 2369.616, y: 301.058, z: 877.681, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8011323, quantity: 1, weight: 1 }
+  - id: zahar_silver_west
+    name: "Silver Zahar'ak Coffer"
+    zone: 174
+    key_item: 10011138
+    respawn_seconds: 2
+    positions:
+      - { x: 2320.371, y: 298.677, z: 884.464, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8080525, quantity: 1, weight: 1 }
+  - id: zahar_gold
+    name: "Gold Zahar'ak Coffer"
+    zone: 174
+    key_item: 10011139
+    respawn_seconds: 2
+    positions:
+      - { x: 2378.433, y: 297.526, z: 1024.988, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8050149, quantity: 1, weight: 1 }
+  - id: zahar_gold_north_west
+    name: "Gold Zahar'ak Coffer"
+    zone: 174
+    key_item: 10011139
+    respawn_seconds: 2
+    positions:
+      - { x: 2359.03, y: 297.333, z: 1019.241, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8030823, quantity: 1, weight: 1 }
+  - id: zahar_gold_south_west
+    name: "Gold Zahar'ak Coffer"
+    zone: 174
+    key_item: 10011139
+    respawn_seconds: 2
+    positions:
+      - { x: 2372.653, y: 297.089, z: 1030.294, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8030244, quantity: 1, weight: 1 }
+  - id: ughamaro_brass
+    name: "Brass U'Ghamaro Coffer"
+    zone: 137
+    key_item: 10011140
+    respawn_seconds: 2
+    positions:
+      - { x: -12.093, y: -10.946, z: -2934.125, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8081122, quantity: 1, weight: 1 }
+  - id: ughamaro_silver
+    name: "Silver U'Ghamaro Coffer"
+    zone: 137
+    key_item: 10011141
+    respawn_seconds: 2
+    positions:
+      - { x: 12.19, y: -10.803, z: -3116.696, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8011521, quantity: 1, weight: 1 }
+  - id: ughamaro_copper
+    name: "Copper U'Ghamaro Coffer"
+    zone: 137
+    key_item: 10011142
+    respawn_seconds: 2
+    positions:
+      - { x: 142.093, y: -12.196, z: -3119.389, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8070526, quantity: 1, weight: 1 }
+  - id: ughamaro_bronze
+    name: "Bronze U'Ghamaro Coffer"
+    zone: 137
+    key_item: 10011143
+    respawn_seconds: 2
+    positions:
+      - { x: 178.653, y: -11.946, z: -3030.038, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8090207, quantity: 1, weight: 1 }
+  - id: ughamaro_gold
+    name: "Gold U'Ghamaro Coffer"
+    zone: 137
+    key_item: 10011144
+    respawn_seconds: 2
+    positions:
+      - { x: 119.824, y: -11.48, z: -2930.019, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8030112, quantity: 1, weight: 1 }
+  - id: ughamaro_gold_center
+    name: "Gold U'Ghamaro Coffer"
+    zone: 137
+    key_item: 10011144
+    respawn_seconds: 2
+    positions:
+      - { x: 115.064, y: -11.623, z: -2928.91, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8051121, quantity: 1, weight: 1 }
+  - id: ughamaro_gold_south
+    name: "Gold U'Ghamaro Coffer"
+    zone: 137
+    key_item: 10011144
+    respawn_seconds: 2
+    positions:
+      - { x: 120.284, y: -11.484, z: -2927.462, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8010129, quantity: 1, weight: 1 }
+  - id: natalan_brass
+    name: "Brass Natalan Coffer"
+    zone: 143
+    key_item: 10011145
+    respawn_seconds: 2
+    positions:
+      - { x: 570.393, y: 303.189, z: -168.18, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8070112, quantity: 1, weight: 1 }
+  - id: natalan_copper
+    name: "Copper Natalan Coffer"
+    zone: 143
+    key_item: 10011146
+    respawn_seconds: 2
+    positions:
+      - { x: 625.128, y: 301.878, z: -83.736, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8090106, quantity: 1, weight: 1 }
+  - id: natalan_silver
+    name: "Silver Natalan Coffer"
+    zone: 143
+    key_item: 10011147
+    respawn_seconds: 2
+    positions:
+      - { x: 700.82, y: 301.618, z: -17.797, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8070811, quantity: 1, weight: 1 }
+  - id: natalan_steel
+    name: "Steel Natalan Coffer"
+    zone: 143
+    key_item: 10011148
+    respawn_seconds: 2
+    positions:
+      - { x: 642.037, y: 288.051, z: 27.179, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8010708, quantity: 1, weight: 1 }
+  - id: natalan_mythril
+    name: "Mythril Natalan Coffer"
+    zone: 143
+    key_item: 10011149
+    respawn_seconds: 2
+    positions:
+      - { x: 634.741, y: 287.002, z: 109.282, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8010008, quantity: 1, weight: 1 }
+  - id: natalan_gold
+    name: "Gold Natalan Coffer"
+    zone: 143
+    key_item: 10011150
+    respawn_seconds: 2
+    positions:
+      - { x: 586.238, y: 302.21, z: 39.031, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8050727, quantity: 1, weight: 1 }
+  - id: natalan_gold_center
+    name: "Gold Natalan Coffer"
+    zone: 143
+    key_item: 10011150
+    respawn_seconds: 2
+    positions:
+      - { x: 565.144, y: 305.474, z: 25.222, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8051025, quantity: 1, weight: 1 }
+  - id: natalan_gold_west
+    name: "Gold Natalan Coffer"
+    zone: 143
+    key_item: 10011150
+    respawn_seconds: 2
+    positions:
+      - { x: 563.618, y: 306.704, z: 31.569, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8030725, quantity: 1, weight: 1 }
+  - id: castrum_copper
+    name: "Copper Castrum Coffer"
+    zone: 190
+    key_item: 10011213
+    respawn_seconds: 2
+    positions:
+      - { x: -695.739, y: -3.277, z: 5.101, rotation: 0, weight: 1 }
+    loot:
+      - { item: 10011250, quantity: 1, weight: 1 }
+  - id: castrum_gold
+    name: "Gold Castrum Coffer"
+    zone: 190
+    key_item: 10011215
+    respawn_seconds: 2
+    positions:
+      - { x: -855.737, y: -0.969, z: -317.261, rotation: 0, weight: 1 }
+    loot:
+      - { item: 8032829, quantity: 1, weight: 15 }
+      - { item: 10011250, quantity: 1, weight: 85 }

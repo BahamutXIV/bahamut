@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: "fixed packed values promoted from observed-working Bahamut TeleportCommand, CraftCommand, and DummyCommand callers and from encounter scripts; names describe their call-site use without claiming retail packet or bitfield semantics; pin manifest is the source"
+  lua:
+    table: bahamut.animation
+    value_format: hex8
+    duplicates: true
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/animation.lua
+      title: Animation Projections
+
+values:
+  TELEPORT_PREPARE: 0x04000FFA
+  TELEPORT_DEPART: 0x04000FFB
+  # Packed consumable-use motions retained by the current item-command callers.
+  ITEM_USE_GENERIC: 0x05FA1001
+  ITEM_USE_DRINK: 0x05FA2066
+  ITEM_USE_EAT: 0x05FA3065
+  ITEM_USE_THROW: 0x05FA4000
+  CRAFT_COMMAND_22554: 0x10001000
+  CRAFT_COMMAND_22553: 0x10002000
+  CRAFT_COMMAND_22555: 0x10003000
+  CRAFT_COMMAND_29531: 0x10009002
+  MINING_STRIKE_1: 0x14001000
+  MINING_STRIKE_2: 0x14002000
+  MINING_STRIKE_3: 0x14003000
+  # Packed animations of encounter scripts. One value can name different slots on
+  # different monster models, so the table allows duplicate values.
+  APPLY_QUEUED_SUB_STAT: 0x7C000062
+  BOSS_AUTO_ATTACK: 0x11001000
+  GARUDA_LAND: 0x2100D000
+  GARUDA_PLUMAGE: 0x21009000
+  GARUDA_READY: 0x6F00000B
+  GARUDA_ROCK_BREAK_BASE: 0x21003000
+  GARUDA_ROCK_BREAK_MIDDLE: 0x21002000
+  GARUDA_ROCK_BREAK_TOP: 0x21001000
+  GARUDA_ROCK_COLLAPSE: 0x21004000
+  GARUDA_ROCK_SHAKE: 0x21005000
+  GARUDA_TAKEOFF: 0x2100C000
+  IFRIT_APPEAR: 0x21013000
+  IFRIT_AUTO_HEAVY: 0x21001000
+  IFRIT_CYCLONE_ECHO: 0x21008000
+  IFRIT_ERUPTION_READY: 0x6F00000D
+  IFRIT_ERUPTION_THROW: 0x21005000
+  IFRIT_HORNS_REGROW: 0x21014000
+  IFRIT_INVOKE: 0x21011000
+  IFRIT_MARK: 0x211F5000
+  IFRIT_NAIL_APPEAR: 0x21001000
+  IFRIT_NAIL_FADE: 0x04000BB9
+  IFRIT_PLUME_READY: 0x6F00000F
+  IFRIT_PLUME_THROW: 0x2100A000
+  IFRIT_RAGE: 0x2100F000
+  IFRIT_VANISH: 0x21012000
+  RAID_COFFER_OPEN: 0x04065000

@@ -1,0 +1,48 @@
+guildleve_id: 11428
+objective_mode: kill_for_items
+content_area_name: SimpleContentGL11428
+# Actor classes carry the catalog display IDs; summoned and ambient members belong to no aim.
+target_actor_classes_by_aim:
+  - [2204203]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [61428000, 61428001, 61428002, 61428003, 61428004, 61428005, 61428006, 61428007]
+  - []
+  - []
+  - []
+drops:
+  - {aim_slot: 0, chance: 75, min: 1, max: 1}
+stages:
+  - [61428000, 61428001]
+  - [61428002, 61428003]
+  - [61428004, 61428005]
+  - [61428006, 61428007]
+stage_markers: [0, 1, 2, 0]
+adds:
+  - ids: [61428011, 61428012, 61428013]
+    on: aims
+    hold_completion: true
+markers:
+  - index: 0
+    zone_id: 132
+    x: 1109.863
+    y: -78.488
+    z: -902.369
+    radius: 15.0
+    anchor_battle_npc_id: 61428008
+  - index: 1
+    zone_id: 132
+    x: 1203.702
+    y: -5.694
+    z: -749.734
+    radius: 15.0
+    anchor_battle_npc_id: 61428009
+  - index: 2
+    zone_id: 132
+    x: 1414.571
+    y: -51.377
+    z: -946.808
+    radius: 15.0
+    anchor_battle_npc_id: 61428010

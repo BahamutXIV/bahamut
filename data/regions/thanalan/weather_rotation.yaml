@@ -1,0 +1,17 @@
+# Source: xivl-decomp:docs/net/city-weather-selection.md, region 104 membership.
+# Source: xivl-captures:studies/elemen-zone-guide/derived/weather.csv, Thanalan and
+# Ul_dah roster and city linkage. weather17 has no established numeric ID.
+# Weights and deterministic selection are server policy.
+region: 104
+field_zones: [170, 171, 172, 173, 174, 182, 210, 211]
+city_zones: [175, 209]
+weather:
+  - { id: 8001, weight: 20 }
+  - { id: 8002, weight: 30 }
+  - { id: 8003, weight: 20 }
+  - { id: 8004, weight: 15 }
+  - { id: 8007, weight: 10 }
+  - { id: 8012, weight: 5 }
+links:
+  - { from: 8007, to: 8003 }
+  - { from: 8012, to: 8003 }

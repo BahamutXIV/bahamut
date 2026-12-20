@@ -1,0 +1,97 @@
+spawns:
+  - id: 2111
+    actor_class_id: 1000151
+    unique_id: 'Man2l0_Echo_Hob'
+    zone_id: 192
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 0
+    position_x: 1817.490
+    position_y: 11.850
+    position_z: 1830.990
+    rotation: 1.550
+    actor_state: 0
+    animation_id: 1010
+    custom_display_name: null
+  - id: 2112
+    actor_class_id: 1000183
+    unique_id: 'Man2l0_Echo_Cuda1'
+    zone_id: 192
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 0
+    position_x: 1819.430
+    position_y: 11.850
+    position_z: 1831.840
+    rotation: -2.110
+    actor_state: 0
+    animation_id: 1031
+    custom_display_name: null
+  - id: 2113
+    actor_class_id: 1000184
+    unique_id: 'Man2l0_Echo_Cuda2'
+    zone_id: 192
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 0
+    position_x: 1819.050
+    position_y: 11.850
+    position_z: 1829.440
+    rotation: -1.085
+    actor_state: 0
+    animation_id: 1009
+    custom_display_name: null
+  - id: 2114
+    actor_class_id: 5900001
+    unique_id: 'Man2l0_Echo_Doormapob'
+    zone_id: 192
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 0
+    position_x: 1824.000
+    position_y: 11.850
+    position_z: 1824.770
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 1101
+      map_obj_instance: 286
+      opening_active_target: 0
+  - id: 2115
+    actor_class_id: 1090098
+    unique_id: 'Man2l0_Echo_Eventdoor1'
+    zone_id: 192
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 0
+    position_x: 1821.420
+    position_y: 10.352
+    position_z: 1816.840
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2116
+    actor_class_id: 1090099
+    unique_id: 'Man2l0_Echo_Eventdoor2'
+    zone_id: 192
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 1
+    position_x: 1823.960
+    position_y: -60.000
+    position_z: 1798.720
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2117
+    actor_class_id: 1090085
+    unique_id: 'Man2l0_Echo_Push_Dutystart'
+    zone_id: 192
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 0
+    position_x: 1824.000
+    position_y: 11.850
+    position_z: 1824.770
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

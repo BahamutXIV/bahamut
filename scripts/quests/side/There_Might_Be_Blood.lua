@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: There Might Be Blood
+-- Quest ID: 110727
+-- Quest Actor: Etc3u2
+-- Wiki: https://bahamut.miraheze.org/wiki/There_Might_Be_Blood
+-----------------------------------

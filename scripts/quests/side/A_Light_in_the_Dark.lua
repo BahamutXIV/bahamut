@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: A Light in the Dark
+-- Quest ID: 110818
+-- Quest Actor: Etc200
+-- Wiki: https://bahamut.miraheze.org/wiki/A_Light_in_the_Dark
+-----------------------------------

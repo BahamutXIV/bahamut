@@ -1,0 +1,52 @@
+guildleve_id: 1018
+objective_mode: kill_all
+kill_objective_codes: [12006]
+content_area_name: SimpleContentGL1018
+faction:
+  id: 1
+  credit_reward: 10
+# Actor classes carry the catalog display IDs; summoned and ambient members belong to no aim.
+target_actor_classes_by_aim:
+  - [2206542]
+  - [2206543]
+  - [2202209]
+  - []
+target_battle_npc_ids_by_aim:
+  - [64018000]
+  - [64018001]
+  - [64018002]
+  - []
+stages:
+  - [64018000]
+  - [64018001]
+stage_markers: [0, 0]
+adds:
+  - ids: [64018002]
+    repeat_ids: [64018006]
+    on: health
+    watch: 64018001
+    hp_at_most: 99
+    cooldown: 45
+    on_death: true
+markers:
+  - index: 0
+    zone_id: 174
+    x: 1051.699
+    y: 273.763
+    z: 1583.730
+    radius: 15.0
+    anchor_battle_npc_id: 64018003
+  - index: 1
+    zone_id: 174
+    x: 1061.699
+    y: 273.763
+    z: 1583.730
+    radius: 15.0
+    anchor_battle_npc_id: 64018004
+  - index: 2
+    zone_id: 174
+    x: 1056.699
+    y: 273.763
+    z: 1588.730
+    radius: 15.0
+    anchor_battle_npc_id: 64018005

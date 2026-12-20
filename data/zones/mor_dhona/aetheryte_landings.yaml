@@ -1,0 +1,31 @@
+aetheryte_landings:
+  - id: 1280121
+    place: 'Camp Brittlebark'
+    position_x: 487.445
+    position_y: 18.531
+    position_z: 672.244
+    rotation: 0.000
+  - id: 1280122
+    place: 'Camp Revenant''s Toll'
+    position_x: -215.760
+    position_y: 18.540
+    position_z: -668.703
+    rotation: 0.000
+  - id: 1280123
+    place: 'Fogfens'
+    position_x: -458.000
+    position_y: -40.900
+    position_z: -318.000
+    rotation: 0.000
+  - id: 1280124
+    place: 'Singing Shards'
+    position_x: 580.000
+    position_y: 58.200
+    position_z: 206.000
+    rotation: 0.000
+  - id: 1280125
+    place: 'Jagged Crest Cave'
+    position_x: -365.724
+    position_y: -18.591
+    position_z: -25.448
+    rotation: 0.000

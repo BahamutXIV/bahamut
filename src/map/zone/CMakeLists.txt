@@ -1,0 +1,23 @@
+target_sources(bahamut_map_core
+    PRIVATE
+        same_zone_move.cpp
+        seamless_boundary.cpp
+        seamless_boundaries.cpp
+        zone_definitions.cpp
+        zone_entrance.cpp
+        zone_entrance_defaults.cpp
+        zone_entrances.cpp
+        zone_in.cpp
+        zone_in_dispatch.cpp
+        segment_box.cpp
+        zone_line.cpp
+        zone_lines.cpp
+        zone_ownership.cpp
+        zone_ownership_loader.cpp
+        aetheryte_spawn.cpp
+        aetheryte_spawns.cpp
+        zone_private_area.cpp
+        zone_private_areas.cpp
+        zone_registry.cpp
+        zone_runtime_state_registry.cpp
+)

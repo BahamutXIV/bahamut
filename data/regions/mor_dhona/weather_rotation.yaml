@@ -1,0 +1,14 @@
+# Source: xivl-decomp:docs/resource/region-weather-resource-rows.md, lak_l0 membership.
+# Source: xivl-captures:studies/elemen-zone-guide/derived/weather.csv, MorDhona roster.
+# weather17 has no established numeric ID.
+# Weights and deterministic selection are server policy.
+region: 105
+field_zones: [190, 266]
+city_zones: []
+weather:
+  - { id: 8002, weight: 30 }
+  - { id: 8003, weight: 25 }
+  - { id: 8004, weight: 20 }
+  - { id: 8007, weight: 15 }
+  - { id: 8017, weight: 10 }
+links: []

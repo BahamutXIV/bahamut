@@ -1,0 +1,24 @@
+{% import "lua_tables.j2" as lua %}
+-----------------------------------
+-- {{ title }}
+-- GENERATED from {{ origin }}; names pinned in {{ source }}. Do not edit.
+-----------------------------------
+
+bahamut = bahamut or {}
+
+---@enum {{ primary.name }}
+{{ primary.name }} =
+{
+{% set width = (path_tables | sum(attribute="members", start=())) | map(attribute="name") | map("length") | max %}
+{% for zone in path_tables %}
+{% if not loop.first %}
+
+{% endif %}
+    {{ zone.name }} =
+    {
+{% for member in zone.members %}
+        {{ lua.row(member, width, "decimal") }}
+{% endfor %}
+    },
+{% endfor %}
+}

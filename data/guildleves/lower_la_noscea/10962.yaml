@@ -1,0 +1,39 @@
+# Catalog mob display 3200605 uses local Gnat -> Fly family actor class 2200602. Catalog level remains 100; encounter_level 50 is
+# an explicit Bahamut-authored cap.
+guildleve_id: 10962
+objective_mode: kill_all
+content_area_name: SimpleContentGL10962
+encounter_level: 50
+kill_objective_codes: [10021]
+target_actor_classes_by_aim:
+  - [2200602]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [60962000, 60962001, 60962002]
+  - []
+  - []
+  - []
+markers:
+  - index: 0
+    zone_id: 128
+    x: 954.836
+    y: 46.507
+    z: 829.206
+    radius: 15.0
+    anchor_battle_npc_id: 60962003
+  - index: 1
+    zone_id: 128
+    x: 970.836
+    y: 46.507
+    z: 829.206
+    radius: 15.0
+    anchor_battle_npc_id: 60962004
+  - index: 2
+    zone_id: 128
+    x: 962.836
+    y: 46.507
+    z: 840.206
+    radius: 15.0
+    anchor_battle_npc_id: 60962005

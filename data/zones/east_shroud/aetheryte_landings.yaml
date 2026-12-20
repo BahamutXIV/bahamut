@@ -1,0 +1,25 @@
+aetheryte_landings:
+  - id: 1280063
+    place: 'Camp Nine Ivies'
+    position_x: 1702.000
+    position_y: 20.000
+    position_z: -862.000
+    rotation: 0.000
+  - id: 1280070
+    place: 'Verdant Drop'
+    position_x: 1529.830
+    position_y: 26.991
+    position_z: -1140.150
+    rotation: 0.000
+  - id: 1280071
+    place: 'Lynxpelt Patch'
+    position_x: 1296.000
+    position_y: 47.200
+    position_z: -1534.000
+    rotation: 0.000
+  - id: 1280072
+    place: 'Larkscall'
+    position_x: 2297.020
+    position_y: 31.546
+    position_z: -697.828
+    rotation: 0.000

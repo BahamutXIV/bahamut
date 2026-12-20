@@ -1,0 +1,29 @@
+guildleve_id: 10835
+objective_mode: kill_all
+content_area_name: SimpleContentGL10835
+# Catalog display target 3204101 (Wingrat) uses actor class 2204101
+# (BatStandard), the class of that name, as a calibration.
+target_actor_classes: [2204101]
+markers:
+  # Bahamut-authored encounter centers near Camp Bearded Rock.
+  - index: 0
+    zone_id: 128
+    x: 27.970
+    y: 45.830
+    z: -35.470
+    radius: 15.0
+    anchor_battle_npc_id: 60835003
+  - index: 1
+    zone_id: 128
+    x: 31.970
+    y: 45.830
+    z: -35.470
+    radius: 15.0
+    anchor_battle_npc_id: 60835004
+  - index: 2
+    zone_id: 128
+    x: 29.970
+    y: 45.830
+    z: -39.470
+    radius: 15.0
+    anchor_battle_npc_id: 60835005

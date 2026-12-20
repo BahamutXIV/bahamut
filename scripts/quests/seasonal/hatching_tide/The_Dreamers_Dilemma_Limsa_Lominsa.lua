@@ -1,0 +1,5 @@
+-----------------------------------
+-- Quest: The Dreamer's Dilemma (Limsa Lominsa)
+-- Quest ID: 110805
+-- Quest Actor: Spl0l2
+-----------------------------------

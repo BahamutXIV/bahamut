@@ -1,0 +1,187 @@
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [Tests]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      commit_sha:
+        type: string
+        required: true
+        description: 'Full commit SHA of an existing sha-<SHA> image.'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  # Deploys queue rather than cancel: GitHub keeps only the newest pending run
+  # per group, so superseded intermediate deploys collapse to the latest one
+  # instead of racing it.
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  # Every job is guarded by the repository owner, which the published image
+  # names pin, so a fork that enables Actions never reaches the deploy steps.
+  # A Tests run for a non-main ref is not a deploy trigger, so that path skips
+  # quietly. A failed Tests run on main fails loudly here: with every job
+  # skipped the run would conclude success and hide a broken main.
+  Resolve:
+    name: Resolve Commit
+    if: ${{ github.repository_owner == 'BahamutXIV' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.head_branch == 'main') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      deployed_sha: ${{ steps.resolve.outputs.deployed_sha }}
+      redeploy: ${{ steps.resolve.outputs.redeploy }}
+    steps:
+      - name: Download tested commit
+        if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' }}
+        uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id }}
+          name: bahamut-tested-commit
+          path: .ci-handoff
+
+      - name: Resolve deployed commit
+        id: resolve
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          COMMIT_SHA: ${{ inputs.commit_sha }}
+          TESTED_COMMIT_FILE: .ci-handoff/tested-commit.txt
+        run: |
+          if [ "$EVENT_NAME" = "workflow_run" ] && [ "$CONCLUSION" != "success" ]; then
+            echo "Tests run on main concluded '$CONCLUSION'; refusing to deploy its output." >&2
+            exit 1
+          fi
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            if ! printf '%s' "$COMMIT_SHA" | grep -Eq '^[0-9a-f]{40}$'; then
+              echo "commit_sha must be a full 40-character lowercase SHA." >&2
+              exit 1
+            fi
+            deployed_sha="$COMMIT_SHA"
+            redeploy=true
+          else
+            tested_sha="$(cat "$TESTED_COMMIT_FILE")"
+            if [[ ! "$tested_sha" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "Tests published an invalid commit SHA." >&2
+              exit 1
+            fi
+            deployed_sha="$tested_sha"
+            redeploy=false
+          fi
+          echo "deployed_sha=$deployed_sha" >> "$GITHUB_OUTPUT"
+          echo "redeploy=$redeploy" >> "$GITHUB_OUTPUT"
+
+  Build_Push:
+    name: Build and Push Images
+    needs: Resolve
+    if: ${{ github.repository_owner == 'BahamutXIV' && needs.Resolve.outputs.redeploy == 'false' }}
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/docker_build.yml
+    with:
+      push_images: true
+      image_tag: sha-${{ needs.Resolve.outputs.deployed_sha }}
+      checkout_ref: ${{ needs.Resolve.outputs.deployed_sha }}
+
+  Deploy:
+    name: Deploy
+    needs: [Resolve, Build_Push]
+    # !cancelled() is needed so a skipped Build_Push (the redeploy path) still
+    # deploys, but it also drops the implicit success() check on Resolve, so
+    # Resolve's result is required explicitly: a skipped Resolve would
+    # otherwise reach deploy.sh with an empty sha.
+    if: ${{ !cancelled() && github.repository_owner == 'BahamutXIV' && needs.Resolve.result == 'success' && (needs.Build_Push.result == 'success' || needs.Build_Push.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # packages: read only forwards the runtime token to the server so
+    # deploy.sh can docker-login and pull; this job never touches GHCR itself.
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.Resolve.outputs.deployed_sha }}
+
+      - name: Validate deploy configuration
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          SSH_HOST: ${{ vars.DEPLOY_SSH_HOST }}
+          SSH_USER: ${{ vars.DEPLOY_SSH_USER }}
+          KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          missing=""
+          [ -z "$DEPLOY_SSH_KEY" ] && missing="${missing}secrets.DEPLOY_SSH_KEY "
+          [ -z "$SSH_HOST" ] && missing="${missing}vars.DEPLOY_SSH_HOST "
+          [ -z "$SSH_USER" ] && missing="${missing}vars.DEPLOY_SSH_USER "
+          [ -z "$KNOWN_HOSTS" ] && missing="${missing}vars.DEPLOY_KNOWN_HOSTS "
+          if [ -n "$missing" ]; then
+            echo "Missing required deploy configuration: $missing" >&2
+            exit 1
+          fi
+
+      - name: Install SSH key and known hosts
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Sync deploy bundle
+        env:
+          SSH_HOST: ${{ vars.DEPLOY_SSH_HOST }}
+          SSH_PORT: ${{ vars.DEPLOY_SSH_PORT }}
+          SSH_USER: ${{ vars.DEPLOY_SSH_USER }}
+          DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
+        run: |
+          port="${SSH_PORT:-22}"
+          deploy_dir="${DEPLOY_DIR:-bahamut-deploy}"
+          ssh_args=(-i "$HOME/.ssh/deploy_key" -p "$port" -o "UserKnownHostsFile=$HOME/.ssh/known_hosts")
+          # deploy_dir is a local value; the client-side expansion is intended.
+          # shellcheck disable=SC2029
+          ssh "${ssh_args[@]}" "$SSH_USER@$SSH_HOST" "mkdir -p $deploy_dir"
+          # scp rather than rsync so the deploy host needs nothing beyond
+          # openssh and docker.
+          scp -i "$HOME/.ssh/deploy_key" -P "$port" \
+            -o "UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            docker-compose.yml docker-compose.deploy.yml tools/deploy.sh \
+            "$SSH_USER@$SSH_HOST:$deploy_dir/"
+
+      - name: Run deploy
+        env:
+          SSH_HOST: ${{ vars.DEPLOY_SSH_HOST }}
+          SSH_PORT: ${{ vars.DEPLOY_SSH_PORT }}
+          SSH_USER: ${{ vars.DEPLOY_SSH_USER }}
+          DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
+          DEPLOYED_SHA: ${{ needs.Resolve.outputs.deployed_sha }}
+          GHCR_USER: ${{ github.actor }}
+          # Forwarded on stdin only, never argv, so it never lands in process
+          # listings or the runner log.
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$DEPLOYED_SHA" ]; then
+            echo "DEPLOYED_SHA is empty; the Resolve job output did not reach this job." >&2
+            exit 1
+          fi
+          port="${SSH_PORT:-22}"
+          deploy_dir="${DEPLOY_DIR:-bahamut-deploy}"
+          image_tag="sha-$DEPLOYED_SHA"
+          ssh_args=(-i "$HOME/.ssh/deploy_key" -p "$port" -o "UserKnownHostsFile=$HOME/.ssh/known_hosts")
+          # deploy_dir, image_tag and the sha/user values are all local; the
+          # client-side expansion into the remote command is intended.
+          # shellcheck disable=SC2029
+          printf '%s' "$GHCR_TOKEN" | ssh "${ssh_args[@]}" "$SSH_USER@$SSH_HOST" \
+            "cd '$deploy_dir' && IMAGE_TAG='$image_tag' GHCR_USER='$GHCR_USER' bash deploy.sh"

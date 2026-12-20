@@ -1,0 +1,15 @@
+---@meta
+-----------------------------------
+-- Spec: Actor, NPC, and Actor-Template Callbacks
+-- Bahamut returned-table contracts for actor, NPC, and actor-template scripts.
+-----------------------------------
+
+---@class BahamutActorScript
+---@field init fun(actor: BahamutActor): any
+---@field onSpawn fun(actor: BahamutActor, target?: BahamutActor)
+---@field onEventStarted fun(player: BahamutPlayer, actor: BahamutActor, triggerName: string, ...: any)
+---@field onEventUpdate fun(player: BahamutPlayer, actor: BahamutActor, step: integer, menuOptionSelected: integer, ...: any)
+---@field onCombatTick fun(actor: BahamutActor, target: BahamutActor|nil, tick: any, contentGroupCharacters: any)
+---@field tryAggro fun(actor: BahamutActor, contentGroupCharacters: any)
+---@field onRoam fun(actor: BahamutActor, contentGroupCharacters: any)
+---@field onDeath fun(actor: BahamutActor, player: BahamutPlayer, lastAttacker: BahamutActor|nil)

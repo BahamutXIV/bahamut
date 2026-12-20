@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: Shot Through the Heart
+-- Quest ID: 110745
+-- Quest Actor: Etc3l2
+-- Wiki: https://bahamut.miraheze.org/wiki/Shot_Through_the_Heart
+-----------------------------------

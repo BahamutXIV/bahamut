@@ -1,0 +1,123 @@
+templates:
+  bloodthirsty_wolf:
+    id: 166000
+    pool: bloodthirsty_wolf
+    script: bloodthirsty_wolf
+    attributes:
+      private_area_name: SimpleContent30010
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  yda:
+    id: 166001
+    pool: yda
+    script: yda
+    attributes:
+      private_area_name: SimpleContent30010
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 600
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  papalymo:
+    id: 166002
+    pool: papalymo
+    script: papalymo
+    attributes:
+      private_area_name: SimpleContent30010
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 500
+      mp: 0
+      allegiance: 1
+      spell_id: 27313
+      spell_damage: 100
+      spell_range: 20.0
+      cast_ms: 2000
+      recast_ms: 6000
+      cast_type: 2
+      despawn_on_condition_loss: true
+spawns:
+  166000:
+    template: bloodthirsty_wolf
+    at: [374.427, 4.400, -698.711, -1.942]
+    level:
+    - 1
+    - 1
+    unique_id: Mob1
+    roams: false
+    modifiers:
+      - {id: 25, value: 30, is_mob_mod: true} # ROAM_DELAY
+  166001:
+    template: bloodthirsty_wolf
+    at: [375.377, 4.400, -700.247, -1.992]
+    level:
+    - 1
+    - 1
+    unique_id: Mob2
+    roams: false
+    modifiers:
+      - {id: 25, value: 35, is_mob_mod: true} # ROAM_DELAY
+  166002:
+    template: bloodthirsty_wolf
+    at: [375.125, 4.400, -703.591, -1.540]
+    level:
+    - 1
+    - 1
+    unique_id: Mob3
+    roams: false
+    modifiers:
+      - {id: 25, value: 40, is_mob_mod: true} # ROAM_DELAY
+  166003:
+    template: yda
+    at: [365.266, 4.122, -700.730, 1.566]
+    level:
+    - 1
+    - 1
+    unique_id: Yda
+    roams: true
+  166004:
+    template: papalymo
+    at: [365.890, 4.094, -706.720, -0.718]
+    level:
+    - 1
+    - 1
+    unique_id: Papalymo
+    roams: true

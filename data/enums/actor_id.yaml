@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: "src/map/actor/character_state.h kCharacterScenarioQuest constants; the id mask is a C++ helper, not a Lua name"
+  native:
+    header: src/map/actor/character_state.h
+    constants: kCharacterScenarioQuest
+    not_mirrored: [IdMask]
+  lua:
+    table: bahamut.actorId
+    value_format: hex8
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/actor_id.lua
+      title: Actor Id Masks
+
+values:
+  QUEST_MASK: Prefix

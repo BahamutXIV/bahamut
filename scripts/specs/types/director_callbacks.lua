@@ -1,0 +1,14 @@
+---@meta
+-----------------------------------
+-- Spec: Director and Guildleve Callbacks
+-- Bahamut returned-table contracts for director and guildleve scripts.
+-----------------------------------
+
+---@class BahamutDirectorEntity
+---@field classPath? string Director script identity used by Director.
+---@field guildleveId? integer Guildleve id exposed to guildleve scripts.
+---@field actorId? integer Runtime director actor id when bound by the host.
+---@field main fun(self: BahamutDirectorEntity, ...: any)
+---@field onEventStarted fun(player: BahamutPlayer, actor: BahamutActor, triggerName: string, ...: any)
+---@field onUpdate fun(...: any)
+---@field onEventUpdate fun(player: BahamutPlayer, actor: BahamutActor, ...: any)

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: >-
+    csv/command.csv row ids; the Parley row is the command quest_new_reward.csv
+    rows 110004, 110008 and 110012 grant; pin manifest is the source
+  lua:
+    table: bahamut.command
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/command.lua
+      title: Commands
+    - template: enum.h.j2
+      header: command.h
+      class_name: Command
+
+values:
+  # Native mode transitions and auto-attack use these client command row IDs.
+  # src/map/map_runtime*.cpp and src/map/actor/player_init.cpp own their
+  # consumers.
+  ACTIVE_MODE: 21001
+  PASSIVE_MODE: 21002
+  AUTO_ATTACK: 22104
+  PARLEY: 29497
+  # xivl-client-data:manifests/staticactor_class_paths.json
+  # Names use the final class segment without Command; repeated paths keep the row ID.
+  RESET_OCCUPIED: 12002
+  COMBINATION_START: 12004
+  BONUS_POINT: 12005
+  CHANGE_EQUIP_SET: 12007
+  EQUIP: 12009
+  EQUIP_ABILITY: 12010
+  PARTY_TARGET: 12011
+  COMMAND_CANCEL_21005: 21005
+  COMMAND_CANCEL_21006: 21006
+  ITEM: 21007
+  CRAFT_22001: 22001
+  CRAFT_22013: 22013
+  CRAFT_22015: 22015
+  BAZAAR_DEAL: 24214
+  BAZAAR_UNDEAL: 24216
+  TRADE_EXECUTE: 24218
+  ITEM_MOVE_PACKAGE: 24223
+  ITEM_TRANSFER: 24225
+  ITEM_WASTE: 24226
+  BAZAAR_TRADE: 24227
+  ITEM_MATERIALIZE: 24240

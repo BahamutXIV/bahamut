@@ -1,0 +1,34 @@
+-- Generated from {{ source_glob }} by python -m tools.codegen. Do not edit.
+-- Hard loading-screen crossings between two zones in different regions. A row
+-- fires for a player in `source_zone_id` inside the source box, and lands them
+-- in `destination_zone_id`.
+-- Both this table and `seamless_zone_change_bounds` name the second horizontal
+-- axis `z` and are fed `position.z`.
+-- NULL height columns mean the row has no height band.
+DROP TABLE IF EXISTS `zone_lines`;
+CREATE TABLE IF NOT EXISTS `zone_lines` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `source_zone_id` int(10) unsigned NOT NULL,
+  `source_bounding_box_x1` float NOT NULL,
+  `source_bounding_box_z1` float NOT NULL,
+  `source_bounding_box_x2` float NOT NULL,
+  `source_bounding_box_z2` float NOT NULL,
+  `source_height_min` float DEFAULT NULL,
+  `source_height_max` float DEFAULT NULL,
+  `destination_zone_id` int(10) unsigned NOT NULL,
+  `spawn_type` tinyint(3) unsigned NOT NULL DEFAULT 15,
+  `destination_x` float NOT NULL,
+  `destination_y` float NOT NULL,
+  `destination_z` float NOT NULL,
+  `destination_rotation` float NOT NULL,
+  `destination_lateral_spread` float NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `idx_zone_lines_source` (`source_zone_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+{% for row in rows %}
+{% for line in row.comment_lines %}
+{{ line }}
+{% endfor %}
+INSERT INTO `zone_lines` VALUES ({{ row.sql_values | join(", ") }});
+{% endfor %}

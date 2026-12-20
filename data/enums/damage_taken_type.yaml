@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: "no reviewed evidence record; server vocabulary, pin manifest is the source"
+  lua:
+    table: bahamut.damageTakenType
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/damage_taken_type.lua
+      title: Damage Taken Types
+
+values:
+  NONE: 0
+  ATTACK: 1
+  MAGIC: 2
+  WEAPONSKILL: 3
+  ABILITY: 4

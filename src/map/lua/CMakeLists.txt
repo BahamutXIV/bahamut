@@ -1,0 +1,33 @@
+target_sources(bahamut_map_core
+    PRIVATE
+        activity_catalog.cpp
+        battle_npc_appearances.cpp
+        fishing_catalog.cpp
+        gathering_catalog.cpp
+        gathering_actor_spawn.cpp
+        guildleves.cpp
+        items.cpp
+        lua_actor_bindings.cpp
+        lua_battle_command.cpp
+        lua_binding_arguments.cpp
+        lua_catalog_bindings.cpp
+        lua_command.cpp
+        lua_content_bindings.cpp
+        lua_director_bindings.cpp
+        lua_handle_resolver.cpp
+        lua_host_runtime.cpp
+        lua_item_package_bindings.cpp
+        lua_mob_battle_command.cpp
+        lua_mob_behaviors.cpp
+        lua_player_bindings.cpp
+        lua_player_crafting_bindings.cpp
+        lua_player_guildleve_bindings.cpp
+        lua_player_retainer_bindings.cpp
+        lua_quest_bindings.cpp
+        lua_runtime.cpp
+        lua_status_bindings.cpp
+        lua_status_effect.cpp
+        lua_world_bindings.cpp
+        lua_zone_bindings.cpp
+        recipes.cpp
+)

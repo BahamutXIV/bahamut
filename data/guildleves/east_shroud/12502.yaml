@@ -1,0 +1,40 @@
+guildleve_id: 12502
+objective_mode: kill_all
+content_area_name: SimpleContentGL12502
+# Catalog display targets 3201701, 3204902 use the listed classes of the same name.
+target_actor_classes_by_aim:
+  - [2201701]
+  - [2104901]
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [62502000, 62502001, 62502002, 62502003, 62502004, 62502005, 62502006]
+  - [62502007]
+  - []
+  - []
+stages:
+  - [62502000, 62502001, 62502002, 62502003, 62502004, 62502005]
+  - [62502006, 62502007]
+stage_markers: [2, 1]
+markers:
+  - index: 0
+    zone_id: 151
+    x: 1675.040
+    y: 30.502
+    z: -1207.635
+    radius: 15.0
+    anchor_battle_npc_id: 62502008
+  - index: 1
+    zone_id: 151
+    x: 1517.058
+    y: 26.227
+    z: -1127.508
+    radius: 15.0
+    anchor_battle_npc_id: 62502009
+  - index: 2
+    zone_id: 151
+    x: 1680.040
+    y: 30.502
+    z: -1202.635
+    radius: 15.0
+    anchor_battle_npc_id: 62502010

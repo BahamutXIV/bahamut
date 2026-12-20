@@ -1,0 +1,179 @@
+# Starter data for the login and recovery paths.
+# Symbolic identities resolve through the generated enum pin manifests.
+
+towns:
+  LIMSA_LOMINSA:
+    quest: SHAPELESS_MELODY
+    homepoint: LIMSA_LOMINSA
+    zone: RHOTANO_SEA_193
+    startImmediately: true
+    position:
+      x: 0.016
+      y: 10.350
+      z: -36.910
+      rotation: 0.025
+  GRIDANIA:
+    quest: SUNDERED_SKIES
+    homepoint: GRIDANIA
+    zone: CENTRAL_SHROUD_166
+    startImmediately: false
+    position:
+      x: 369.543
+      y: 4.210
+      z: -706.107
+      rotation: -1.267
+  ULDAH:
+    quest: FLOWERS_FOR_ALL
+    homepoint: ULDAH
+    zone: ULDAH_184
+    startImmediately: true
+    position:
+      x: 5.364
+      y: 196.000
+      z: 133.656
+      rotation: -2.849
+
+classLoadouts:
+  PUG:
+    - { item: WEATHERED_HORA, slot: MAIN_HAND }
+    - { item: WEATHERED_SHIRT, slot: BODY }
+    - { item: WEATHERED_SAROUEL_BROWN, slot: LEGS }
+    - { item: WEATHERED_SHOES_TAUPE, slot: FEET }
+    - { item: WEATHERED_SURVIVAL_BELT, slot: WAIST }
+  GLA:
+    - { item: WEATHERED_GLADIUS, slot: MAIN_HAND }
+    - { item: WEATHERED_TABARD, slot: BODY }
+    - { item: WEATHERED_BREECHES_GREY, slot: LEGS }
+    - { item: WEATHERED_SHOES_TAUPE, slot: FEET }
+    - { item: WEATHERED_SURVIVAL_BELT, slot: WAIST }
+  MRD:
+    - { item: WEATHERED_WAR_AXE, slot: MAIN_HAND }
+    - { item: WEATHERED_BANDANA, slot: HEAD }
+    - { item: WEATHERED_KECKS_BROWN, slot: LEGS }
+    - { item: WEATHERED_HALFGLOVES, slot: HANDS }
+    - { item: WEATHERED_SURVIVAL_BELT, slot: WAIST }
+  ARC:
+    - { item: WEATHERED_SHORTBOW, slot: MAIN_HAND }
+    - { item: WEATHERED_HUNTING_TUNIC_BROWN, slot: BODY }
+    - { item: WEATHERED_KECKS_GREY, slot: LEGS }
+    - { item: WEATHERED_SHOES_TAUPE, slot: FEET }
+    - { item: WEATHERED_SURVIVAL_BELT, slot: WAIST }
+    - { item: WARPED_ARROW, slot: PACK, quantity: 999 }
+  LNC:
+    - { item: WEATHERED_SPEAR, slot: MAIN_HAND }
+    - { item: WEATHERED_ACTON_GREY, slot: BODY }
+    - { item: WEATHERED_TIGHTS, slot: LEGS }
+    - { item: WEATHERED_CRAKOWS, slot: FEET }
+    - { item: WEATHERED_SURVIVAL_BELT, slot: WAIST }
+  THM:
+    - { item: WEATHERED_SCEPTER, slot: MAIN_HAND }
+    - { item: WEATHERED_ROBE, slot: BODY }
+    - { item: WEATHERED_CHAUSSES, slot: LEGS }
+    - { item: WEATHERED_PATTENS, slot: FEET }
+    - { item: WEATHERED_SATCHEL_BELT, slot: WAIST }
+  CNJ:
+    - { item: WEATHERED_CANE, slot: MAIN_HAND }
+    - { item: WEATHERED_DALMATICA, slot: BODY }
+    - { item: WEATHERED_SLOPS_GREY, slot: LEGS }
+    - { item: WEATHERED_DUCKBILLS, slot: FEET }
+    - { item: WEATHERED_SATCHEL_BELT, slot: WAIST }
+  # CRP through FSH: each piece matches the retail boot_skillequip.csv graphic
+  # cell for the class (row 100 + class id).
+  CRP:
+    - { item: WEATHERED_SAW, slot: MAIN_HAND }
+    - { item: WEATHERED_KECKS_BROWN, slot: LEGS }
+    - { item: WEATHERED_FINGERLESS_GLOVES, slot: HANDS }
+    - { item: WEATHERED_MOCCASINS, slot: FEET }
+    - { item: WEATHERED_TOOL_BELT, slot: WAIST }
+  BSM:
+    - { item: WEATHERED_CROSS_PEIN_HAMMER, slot: MAIN_HAND }
+    - { item: WEATHERED_SLOPS_GREY, slot: LEGS }
+    - { item: WEATHERED_SMITHYS_GLOVES, slot: HANDS }
+    - { item: WEATHERED_THIGHBOOTS, slot: FEET }
+    - { item: WEATHERED_TOOL_BELT, slot: WAIST }
+  ARM:
+    - { item: WEATHERED_DOMING_HAMMER, slot: MAIN_HAND }
+    - { item: WEATHERED_DOUBLET_VEST_GREY, slot: BODY }
+    - { item: WEATHERED_SLOPS_BROWN, slot: LEGS }
+    - { item: WEATHERED_THIGHBOOTS_GREY, slot: FEET }
+    - { item: WEATHERED_TOOL_BELT, slot: WAIST }
+  GSM:
+    - { item: WEATHERED_CHASER_HAMMER, slot: MAIN_HAND }
+    - { item: WEATHERED_DOUBLET_YELLOW, slot: BODY }
+    - { item: WEATHERED_TROUSERS, slot: LEGS }
+    - { item: WEATHERED_CRAKOWS, slot: FEET }
+    - { item: WEATHERED_TOOL_BELT, slot: WAIST }
+  LTW:
+    - { item: WEATHERED_HEAD_KNIFE, slot: MAIN_HAND }
+    - { item: WEATHERED_COIF_GREY, slot: HEAD }
+    - { item: WEATHERED_DALMATICA_GREY, slot: BODY }
+    - { item: WEATHERED_JACKBOOTS_TAUPE, slot: FEET }
+    - { item: WEATHERED_TOOL_BELT, slot: WAIST }
+  WVR:
+    - { item: RUSTY_NEEDLE, slot: MAIN_HAND }
+    - { item: WEATHERED_GOWN_BEIGE, slot: BODY }
+    - { item: WEATHERED_CHAUSSES_GREY, slot: LEGS }
+    - { item: WEATHERED_PATTENS_GREY, slot: FEET }
+    - { item: WEATHERED_TOOL_BELT, slot: WAIST }
+  ALC:
+    - { item: WEATHERED_ALEMBIC, slot: MAIN_HAND }
+    - { item: WEATHERED_SPECTACLES, slot: HEAD }
+    - { item: WEATHERED_GOWN_GREY, slot: BODY }
+    - { item: WEATHERED_SLOPS_GREY, slot: LEGS }
+    - { item: WEATHERED_TOOL_BELT, slot: WAIST }
+  CUL:
+    - { item: WEATHERED_SKILLET, slot: MAIN_HAND }
+    - { item: WEATHERED_BERET_BEIGE, slot: HEAD }
+    - { item: WEATHERED_HALFROBE_BEIGE, slot: BODY }
+    - { item: WEATHERED_SHOES, slot: FEET }
+    - { item: WEATHERED_TOOL_BELT, slot: WAIST }
+  MIN:
+    - { item: WEATHERED_PICKAXE, slot: MAIN_HAND }
+    - { item: WEATHERED_SLOPS_BEIGE, slot: LEGS }
+    - { item: WEATHERED_WORK_GLOVES, slot: HANDS }
+    - { item: WEATHERED_WORKBOOTS, slot: FEET }
+    - { item: WEATHERED_FIELD_BELT, slot: WAIST }
+  BTN:
+    - { item: WEATHERED_HATCHET, slot: MAIN_HAND }
+    - { item: WEATHERED_SUN_HAT, slot: HEAD }
+    - { item: WEATHERED_JERKIN_BROWN, slot: BODY }
+    - { item: WEATHERED_CULOTTES_GREY, slot: LEGS }
+    - { item: WEATHERED_FIELD_BELT, slot: WAIST }
+  FSH:
+    - { item: WEATHERED_FISHING_ROD, slot: MAIN_HAND }
+    - { item: WEATHERED_BEACH_HAT_BLUE, slot: HEAD }
+    - { item: WEATHERED_KECKS_GREY, slot: LEGS }
+    - { item: WEATHERED_WORKBOOTS_GREY, slot: FEET }
+    - { item: WEATHERED_FIELD_BELT, slot: WAIST }
+
+# Guardian values follow the final 1.23b xtx_text_guardian.csv rows.
+guardianLoadouts:
+  1: HALONES_RING
+  2: MENPHINAS_RING
+  3: THALIAKS_RING
+  4: NYMEIAS_RING
+  5: LLYMLAENS_RING
+  6: OSCHONS_RING
+  7: BYREGOTS_RING
+  8: RHALGRS_RING
+  9: AZEYMAS_RING
+  10: NALDTHALS_RING
+  11: NOPHICAS_RING
+  12: ALTHYKS_RING
+
+tribeLoadouts:
+  MIDLANDER_MALE: [WELL_WORN_UNDERSHIRT, WELL_WORN_HALFTIGHTS]
+  MIDLANDER_FEMALE: [WELL_WORN_BREASTCLOTH, WELL_WORN_PAGNE]
+  HIGHLANDER_MALE: [WELL_WORN_CHESTBAND, WELL_WORN_LOINGUARD_BROWN]
+  WILDWOOD_MALE: [WELL_WORN_UNDERSLEEVES, WELL_WORN_BRAIES]
+  WILDWOOD_FEMALE: [WELL_WORN_BODICE, WELL_WORN_STOCKINGS]
+  DUSKWIGHT_MALE: [WELL_WORN_UNDERSLEEVES_BROWN, WELL_WORN_BRAIES_BROWN]
+  DUSKWIGHT_FEMALE: [WELL_WORN_BODICE_GREY, WELL_WORN_STOCKINGS_GREY]
+  PLAINSFOLK_MALE: [WELL_WORN_CAMISE, WELL_WORN_SHORTS]
+  PLAINSFOLK_FEMALE: [WELL_WORN_CAMISOLE_BROWN, WELL_WORN_DRAWERS_BROWN]
+  DUNESFOLK_MALE: [WELL_WORN_CAMISE_BEIGE, WELL_WORN_SHORTS_BEIGE]
+  DUNESFOLK_FEMALE: [WELL_WORN_CAMISOLE_GREY, WELL_WORN_DRAWERS_GREY]
+  SEEKER_OF_THE_SUN_FEMALE: [WELL_WORN_HALFTOP, WELL_WORN_PANTALETTES_GREY]
+  KEEPER_OF_THE_MOON_FEMALE: [WELL_WORN_HALFTOP_GREY, WELL_WORN_PANTALETTES]
+  SEA_WOLF_MALE: [WELL_WORN_SINGLET_BEIGE, WELL_WORN_TRUNKS_BEIGE]
+  HELLSGUARD_MALE: [WELL_WORN_SINGLET_GREY, WELL_WORN_TRUNKS_GREY]

@@ -1,0 +1,130 @@
+templates:
+  pgl300_kraken_deckhand:
+    id: 230000
+    pool: pgl300_kraken_deckhand
+    script: pgl300_kraken_deckhand
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 9}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+    attributes:
+      private_area_name: SimpleContentPgl30001
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  # Scripted duty membership and ally allegiance; tuning uses class-duty defaults.
+  exc306_moenskaet_timed:
+    id: 230910
+    pool: exc306_moenskaet_timed
+    script: ''
+    attributes:
+      private_area_name: SimpleContentExc30601
+      is_ambient: false
+      allegiance: 0
+
+  # Scripted duty membership and ally allegiance; tuning uses class-duty defaults.
+  exc306_moenskaet_victory:
+    id: 230911
+    pool: exc306_moenskaet_victory
+    script: ''
+    attributes:
+      private_area_name: SimpleContentExc30602
+      is_ambient: false
+      allegiance: 0
+
+  # Scripted duty membership and ally allegiance; tuning uses class-duty defaults.
+  exc306_right_hand:
+    id: 230912
+    pool: exc306_right_hand
+    script: ''
+    attributes:
+      private_area_name: SimpleContentExc30602
+      is_ambient: false
+      allegiance: 0
+
+  # Scripted duty membership and ally allegiance; tuning uses class-duty defaults.
+  exc306_left_hand:
+    id: 230913
+    pool: exc306_left_hand
+    script: ''
+    attributes:
+      private_area_name: SimpleContentExc30602
+      is_ambient: false
+      allegiance: 0
+
+spawns:
+  # A line 6 yalms ahead of the deck entry, facing it.
+  230000:
+    template: pgl300_kraken_deckhand
+    at: [-421.000, 41.200, 452.000, 3.142]
+    level: [28, 28]
+    unique_id: Pgl300_Kraken_Deckhand_1
+  230001:
+    template: pgl300_kraken_deckhand
+    at: [-419.000, 41.200, 452.000, 3.142]
+    level: [28, 28]
+    unique_id: Pgl300_Kraken_Deckhand_2
+  230002:
+    template: pgl300_kraken_deckhand
+    at: [-417.000, 41.200, 452.000, 3.142]
+    level: [28, 28]
+    unique_id: Pgl300_Kraken_Deckhand_3
+  230003:
+    template: pgl300_kraken_deckhand
+    at: [-415.000, 41.200, 452.000, 3.142]
+    level: [28, 28]
+    unique_id: Pgl300_Kraken_Deckhand_4
+  230004:
+    template: pgl300_kraken_deckhand
+    at: [-413.000, 41.200, 452.000, 3.142]
+    level: [28, 28]
+    unique_id: Pgl300_Kraken_Deckhand_5
+  # Placements, facing and levels use a minimal class-duty layout.
+  230910:
+    template: exc306_moenskaet_timed
+    at: [-773.199, 7.350, 386.500, 3.142]
+    level: [34, 34]
+    unique_id: Exc306_Moenskaet_Timed
+    roams: false
+    member: 110
+
+  230911:
+    template: exc306_moenskaet_victory
+    at: [-773.199, 7.350, 386.500, 3.142]
+    level: [34, 34]
+    unique_id: Exc306_Moenskaet_Victory
+    roams: false
+    member: 111
+
+  230912:
+    template: exc306_right_hand
+    at: [-773.199, 7.350, 388.500, 3.142]
+    level: [34, 34]
+    unique_id: Exc306_Right_Hand
+    roams: false
+    member: 112
+
+  230913:
+    template: exc306_left_hand
+    at: [-773.199, 7.350, 384.500, 3.142]
+    level: [34, 34]
+    unique_id: Exc306_Left_Hand
+    roams: false
+    member: 113

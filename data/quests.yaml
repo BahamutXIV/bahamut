@@ -1,0 +1,6610 @@
+quests:
+  '110001':
+    id: 110001
+    actor_name: Man0l0
+    display_name: Shapeless Melody
+    is_placeholder: false
+    level: 1
+    kind: main_scenario
+    level_req: 1
+    eligibility: {type: all}
+  '110002':
+    id: 110002
+    actor_name: Man0l1
+    display_name: Treasures of the Main
+    is_placeholder: false
+    level: 1
+    kind: main_scenario
+    level_req: 1
+    eligibility: {type: all}
+  '110003':
+    id: 110003
+    actor_name: Man1l0
+    display_name: Legends Adrift
+    is_placeholder: false
+    level: 8
+    kind: main_scenario
+    level_req: 8
+    eligibility: {type: all}
+  '110004':
+    id: 110004
+    actor_name: Man2l0
+    display_name: Never the Twain Shall Meet
+    is_placeholder: false
+    level: 13
+    kind: main_scenario
+    level_req: 13
+    eligibility: {type: all}
+  '110005':
+    id: 110005
+    actor_name: Man0g0
+    display_name: Sundered Skies
+    is_placeholder: false
+    level: 1
+    kind: main_scenario
+    level_req: 1
+    eligibility: {type: all}
+  '110006':
+    id: 110006
+    actor_name: Man0g1
+    display_name: Souls Gone Wild
+    is_placeholder: false
+    level: 1
+    kind: main_scenario
+    level_req: 1
+    eligibility: {type: all}
+  '110007':
+    id: 110007
+    actor_name: Man1g0
+    display_name: Whispers in the Wood
+    is_placeholder: false
+    level: 8
+    kind: main_scenario
+    level_req: 8
+    eligibility: {type: all}
+  '110008':
+    id: 110008
+    actor_name: Man2g0
+    display_name: Beckon of the Elementals
+    is_placeholder: false
+    level: 13
+    kind: main_scenario
+    level_req: 13
+    eligibility: {type: all}
+  '110009':
+    id: 110009
+    actor_name: Man0u0
+    display_name: Flowers for All
+    is_placeholder: false
+    level: 1
+    kind: main_scenario
+    level_req: 1
+    eligibility: {type: all}
+  '110010':
+    id: 110010
+    actor_name: Man0u1
+    display_name: Court in the Sands
+    is_placeholder: false
+    level: 1
+    kind: main_scenario
+    level_req: 1
+    eligibility: {type: all}
+  '110011':
+    id: 110011
+    actor_name: Man1u0
+    display_name: Golden Sacrifices
+    is_placeholder: false
+    level: 8
+    kind: main_scenario
+    level_req: 8
+    eligibility: {type: all}
+  '110012':
+    id: 110012
+    actor_name: Man2u0
+    display_name: Calamity Cometh
+    is_placeholder: false
+    level: 13
+    kind: main_scenario
+    level_req: 13
+    eligibility: {type: all}
+  '110013':
+    id: 110013
+    actor_name: Man200
+    display_name: Fade to White
+    is_placeholder: false
+    level: 18
+    kind: main_scenario
+    level_req: 18
+    eligibility: {type: all}
+  '110014':
+    id: 110014
+    actor_name: Man206
+    display_name: Together We Stand
+    is_placeholder: false
+    level: 22
+    kind: main_scenario
+    level_req: 22
+    eligibility: {type: all}
+  '110015':
+    id: 110015
+    actor_name: Man300
+    display_name: Toll of the Warden
+    is_placeholder: false
+    level: 30
+    kind: main_scenario
+    level_req: 30
+    eligibility: {type: all}
+  '110016':
+    id: 110016
+    actor_name: Man304
+    display_name: Forever Taken
+    is_placeholder: false
+    level: 34
+    kind: main_scenario
+    level_req: 34
+    eligibility: {type: all}
+  '110017':
+    id: 110017
+    actor_name: Man308
+    display_name: Lord Errant
+    is_placeholder: false
+    level: 38
+    kind: main_scenario
+    level_req: 38
+    eligibility: {type: all}
+  '110018':
+    id: 110018
+    actor_name: Man402
+    display_name: Of Men They Sing
+    is_placeholder: false
+    level: 42
+    kind: main_scenario
+    level_req: 42
+    eligibility: {type: all}
+  '110019':
+    id: 110019
+    actor_name: Man406
+    display_name: Futures Perfect
+    is_placeholder: false
+    level: 46
+    kind: main_scenario
+    level_req: 46
+    eligibility: {type: all}
+  '110020':
+    id: 110020
+    actor_name: Man502
+    display_name: ''
+    is_placeholder: true
+    level: 52
+    kind: main_scenario
+    level_req: 52
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110021':
+    id: 110021
+    actor_name: Man504
+    display_name: ''
+    is_placeholder: true
+    level: 54
+    kind: main_scenario
+    level_req: 54
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110060':
+    id: 110060
+    actor_name: Pgl200
+    display_name: The House Always Wins
+    is_placeholder: false
+    level: 20
+    kind: class_pugilist
+    level_req: 20
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110061':
+    id: 110061
+    actor_name: Pgl300
+    display_name: Here There Be Pirates
+    is_placeholder: false
+    level: 30
+    kind: class_pugilist
+    level_req: 30
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110062':
+    id: 110062
+    actor_name: Pgl306
+    display_name: Two Sides to Every Chip
+    is_placeholder: false
+    level: 36
+    kind: class_pugilist
+    level_req: 36
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110063':
+    id: 110063
+    actor_name: Pgl400
+    display_name: ''
+    is_placeholder: true
+    level: 40
+    kind: class_pugilist
+    level_req: 40
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110080':
+    id: 110080
+    actor_name: Gla200
+    display_name: All Bark and No Bite
+    is_placeholder: false
+    level: 20
+    kind: class_gladiator
+    level_req: 20
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110081':
+    id: 110081
+    actor_name: Gla300
+    display_name: Unalienable Rights
+    is_placeholder: false
+    level: 30
+    kind: class_gladiator
+    level_req: 30
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110082':
+    id: 110082
+    actor_name: Gla306
+    display_name: Thrill of the Fight
+    is_placeholder: false
+    level: 36
+    kind: class_gladiator
+    level_req: 36
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110083':
+    id: 110083
+    actor_name: Gla400
+    display_name: ''
+    is_placeholder: true
+    level: 40
+    kind: class_gladiator
+    level_req: 40
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110100':
+    id: 110100
+    actor_name: Exc200
+    display_name: Bloody Baptism
+    is_placeholder: false
+    level: 20
+    kind: class_marauder
+    level_req: 20
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110101':
+    id: 110101
+    actor_name: Exc300
+    display_name: Two-man Crew
+    is_placeholder: false
+    level: 30
+    kind: class_marauder
+    level_req: 30
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110102':
+    id: 110102
+    actor_name: Exc306
+    display_name: Captain's Orders
+    is_placeholder: false
+    level: 36
+    kind: class_marauder
+    level_req: 36
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110103':
+    id: 110103
+    actor_name: Exc400
+    display_name: ''
+    is_placeholder: true
+    level: 40
+    kind: class_marauder
+    level_req: 40
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110104':
+    id: 110104
+    actor_name: Exc500
+    display_name: ''
+    is_placeholder: true
+    level: 50
+    kind: class_marauder
+    level_req: 50
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110105':
+    id: 110105
+    actor_name: Exc506
+    display_name: ''
+    is_placeholder: true
+    level: 56
+    kind: class_marauder
+    level_req: 56
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110140':
+    id: 110140
+    actor_name: Trl0l1
+    display_name: Getting Started
+    is_placeholder: false
+    level: 20
+    kind: trial
+    level_req: 20
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110141':
+    id: 110141
+    actor_name: Trl0g1
+    display_name: Getting Started
+    is_placeholder: false
+    level: 30
+    kind: trial
+    level_req: 30
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110142':
+    id: 110142
+    actor_name: Trl0u1
+    display_name: Getting Started
+    is_placeholder: false
+    level: 36
+    kind: trial
+    level_req: 36
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110143':
+    id: 110143
+    actor_name: Trl0l2
+    display_name: ''
+    is_placeholder: true
+    level: 20
+    kind: trial
+    level_req: 20
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110144':
+    id: 110144
+    actor_name: Trl0l3
+    display_name: Selecting a Different Path Companion
+    is_placeholder: false
+    level: 50
+    kind: trial
+    level_req: 50
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110145':
+    id: 110145
+    actor_name: Trl0l4
+    display_name: ''
+    is_placeholder: true
+    level: 56
+    kind: trial
+    level_req: 56
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110160':
+    id: 110160
+    actor_name: Arc200
+    display_name: Filling the Quiver
+    is_placeholder: false
+    level: 20
+    kind: class_archer
+    level_req: 20
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110161':
+    id: 110161
+    actor_name: Arc300
+    display_name: The Foreboding Forest
+    is_placeholder: false
+    level: 30
+    kind: class_archer
+    level_req: 30
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110162':
+    id: 110162
+    actor_name: Arc306
+    display_name: There Can Be Only One
+    is_placeholder: false
+    level: 36
+    kind: class_archer
+    level_req: 36
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110163':
+    id: 110163
+    actor_name: Arc400
+    display_name: ''
+    is_placeholder: true
+    level: 40
+    kind: class_archer
+    level_req: 40
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110164':
+    id: 110164
+    actor_name: Arc500
+    display_name: ''
+    is_placeholder: true
+    level: 50
+    kind: class_archer
+    level_req: 50
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110165':
+    id: 110165
+    actor_name: Arc506
+    display_name: ''
+    is_placeholder: true
+    level: 56
+    kind: class_archer
+    level_req: 56
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110180':
+    id: 110180
+    actor_name: Lnc200
+    display_name: A Wailing Welcome
+    is_placeholder: false
+    level: 20
+    kind: class_lancer
+    level_req: 20
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110181':
+    id: 110181
+    actor_name: Lnc300
+    display_name: Culture Shock
+    is_placeholder: false
+    level: 30
+    kind: class_lancer
+    level_req: 30
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110182':
+    id: 110182
+    actor_name: Lnc306
+    display_name: Necessary Evils
+    is_placeholder: false
+    level: 36
+    kind: class_lancer
+    level_req: 36
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110183':
+    id: 110183
+    actor_name: Lnc400
+    display_name: ''
+    is_placeholder: true
+    level: 40
+    kind: class_lancer
+    level_req: 40
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110184':
+    id: 110184
+    actor_name: Lnc500
+    display_name: ''
+    is_placeholder: true
+    level: 50
+    kind: class_lancer
+    level_req: 50
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110185':
+    id: 110185
+    actor_name: Lnc506
+    display_name: ''
+    is_placeholder: true
+    level: 56
+    kind: class_lancer
+    level_req: 56
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110240':
+    id: 110240
+    actor_name: Thm200
+    display_name: The Big Payback
+    is_placeholder: false
+    level: 20
+    kind: class_thaumaturge
+    level_req: 20
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110241':
+    id: 110241
+    actor_name: Thm300
+    display_name: Revelry in Rivalry
+    is_placeholder: false
+    level: 30
+    kind: class_thaumaturge
+    level_req: 30
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110242':
+    id: 110242
+    actor_name: Thm306
+    display_name: Law and the Order
+    is_placeholder: false
+    level: 36
+    kind: class_thaumaturge
+    level_req: 36
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110243':
+    id: 110243
+    actor_name: Thm400
+    display_name: ''
+    is_placeholder: true
+    level: 40
+    kind: class_thaumaturge
+    level_req: 40
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110260':
+    id: 110260
+    actor_name: Cnj200
+    display_name: Dendrological Duties
+    is_placeholder: false
+    level: 20
+    kind: class_conjurer
+    level_req: 20
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110261':
+    id: 110261
+    actor_name: Cnj300
+    display_name: '"Good Knight, Sweet Dreams"'
+    is_placeholder: false
+    level: 30
+    kind: class_conjurer
+    level_req: 30
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110262':
+    id: 110262
+    actor_name: Cnj306
+    display_name: The Call of Nature
+    is_placeholder: false
+    level: 36
+    kind: class_conjurer
+    level_req: 36
+    eligibility: {type: discipline, discipline: war_or_magic, raw_text: 戦闘系スキル}
+  '110263':
+    id: 110263
+    actor_name: Cnj400
+    display_name: ''
+    is_placeholder: true
+    level: 40
+    kind: class_conjurer
+    level_req: 40
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110264':
+    id: 110264
+    actor_name: Cnj500
+    display_name: ''
+    is_placeholder: true
+    level: 50
+    kind: class_conjurer
+    level_req: 50
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110265':
+    id: 110265
+    actor_name: Cnj506
+    display_name: ''
+    is_placeholder: true
+    level: 56
+    kind: class_conjurer
+    level_req: 56
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110280':
+    id: 110280
+    actor_name: Acn200
+    display_name: ''
+    is_placeholder: true
+    level: 20
+    kind: class_arcanist
+    level_req: 20
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110281':
+    id: 110281
+    actor_name: Acn300
+    display_name: ''
+    is_placeholder: true
+    level: 30
+    kind: class_arcanist
+    level_req: 30
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110282':
+    id: 110282
+    actor_name: Acn306
+    display_name: ''
+    is_placeholder: true
+    level: 36
+    kind: class_arcanist
+    level_req: 36
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110283':
+    id: 110283
+    actor_name: Acn400
+    display_name: ''
+    is_placeholder: true
+    level: 40
+    kind: class_arcanist
+    level_req: 40
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110284':
+    id: 110284
+    actor_name: Acn500
+    display_name: ''
+    is_placeholder: true
+    level: 50
+    kind: class_arcanist
+    level_req: 50
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110285':
+    id: 110285
+    actor_name: Acn506
+    display_name: ''
+    is_placeholder: true
+    level: 56
+    kind: class_arcanist
+    level_req: 56
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110300':
+    id: 110300
+    actor_name: Wdk200
+    display_name: The Mouths of Babes
+    is_placeholder: false
+    level: 20
+    kind: class_carpenter
+    level_req: 20
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110301':
+    id: 110301
+    actor_name: Wdk300
+    display_name: Hide and Seek Shenanigans
+    is_placeholder: false
+    level: 30
+    kind: class_carpenter
+    level_req: 30
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110302':
+    id: 110302
+    actor_name: Wdk306
+    display_name: Spanning the Spectrum
+    is_placeholder: false
+    level: 36
+    kind: class_carpenter
+    level_req: 36
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110303':
+    id: 110303
+    actor_name: Wdk400
+    display_name: ''
+    is_placeholder: true
+    level: 40
+    kind: class_carpenter
+    level_req: 40
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110304':
+    id: 110304
+    actor_name: Wdk500
+    display_name: ''
+    is_placeholder: true
+    level: 50
+    kind: class_carpenter
+    level_req: 50
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110305':
+    id: 110305
+    actor_name: Wdk506
+    display_name: ''
+    is_placeholder: true
+    level: 56
+    kind: class_carpenter
+    level_req: 56
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110320':
+    id: 110320
+    actor_name: Bsm200
+    display_name: An Ear for Quality
+    is_placeholder: false
+    level: 20
+    kind: class_blacksmith
+    level_req: 20
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110321':
+    id: 110321
+    actor_name: Bsm300
+    display_name: Song of the Sirens
+    is_placeholder: false
+    level: 30
+    kind: class_blacksmith
+    level_req: 30
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110322':
+    id: 110322
+    actor_name: Bsm306
+    display_name: The Sound of Silence
+    is_placeholder: false
+    level: 36
+    kind: class_blacksmith
+    level_req: 36
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110323':
+    id: 110323
+    actor_name: Bsm400
+    display_name: ''
+    is_placeholder: true
+    level: 40
+    kind: class_blacksmith
+    level_req: 40
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110324':
+    id: 110324
+    actor_name: Bsm500
+    display_name: ''
+    is_placeholder: true
+    level: 50
+    kind: class_blacksmith
+    level_req: 50
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110325':
+    id: 110325
+    actor_name: Bsm506
+    display_name: ''
+    is_placeholder: true
+    level: 56
+    kind: class_blacksmith
+    level_req: 56
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110360':
+    id: 110360
+    actor_name: Gld200
+    display_name: She Walks in Beauty
+    is_placeholder: false
+    level: 20
+    kind: class_goldsmith
+    level_req: 20
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110361':
+    id: 110361
+    actor_name: Gld300
+    display_name: F'lhaminn's Flower
+    is_placeholder: false
+    level: 30
+    kind: class_goldsmith
+    level_req: 30
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110362':
+    id: 110362
+    actor_name: Gld306
+    display_name: Struck Through the Heart
+    is_placeholder: false
+    level: 36
+    kind: class_goldsmith
+    level_req: 36
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110363':
+    id: 110363
+    actor_name: Gld400
+    display_name: ''
+    is_placeholder: true
+    level: 40
+    kind: class_goldsmith
+    level_req: 40
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110364':
+    id: 110364
+    actor_name: Gld500
+    display_name: ''
+    is_placeholder: true
+    level: 50
+    kind: class_goldsmith
+    level_req: 50
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110365':
+    id: 110365
+    actor_name: Gld506
+    display_name: ''
+    is_placeholder: true
+    level: 56
+    kind: class_goldsmith
+    level_req: 56
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110380':
+    id: 110380
+    actor_name: Tan200
+    display_name: The Silent Partners
+    is_placeholder: false
+    level: 20
+    kind: class_leatherworker
+    level_req: 20
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110381':
+    id: 110381
+    actor_name: Tan300
+    display_name: Design Imposters
+    is_placeholder: false
+    level: 30
+    kind: class_leatherworker
+    level_req: 30
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110382':
+    id: 110382
+    actor_name: Tan306
+    display_name: Head of the Class
+    is_placeholder: false
+    level: 36
+    kind: class_leatherworker
+    level_req: 36
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110383':
+    id: 110383
+    actor_name: Tan400
+    display_name: ''
+    is_placeholder: true
+    level: 40
+    kind: class_leatherworker
+    level_req: 40
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110384':
+    id: 110384
+    actor_name: Tan500
+    display_name: ''
+    is_placeholder: true
+    level: 50
+    kind: class_leatherworker
+    level_req: 50
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110385':
+    id: 110385
+    actor_name: Tan506
+    display_name: ''
+    is_placeholder: true
+    level: 56
+    kind: class_leatherworker
+    level_req: 56
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110400':
+    id: 110400
+    actor_name: Wvr200
+    display_name: Hoodwinked
+    is_placeholder: false
+    level: 20
+    kind: class_weaver
+    level_req: 20
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110401':
+    id: 110401
+    actor_name: Wvr300
+    display_name: Dance the Night Away
+    is_placeholder: false
+    level: 30
+    kind: class_weaver
+    level_req: 30
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110402':
+    id: 110402
+    actor_name: Wvr306
+    display_name: A Fruitful Murder
+    is_placeholder: false
+    level: 36
+    kind: class_weaver
+    level_req: 36
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110403':
+    id: 110403
+    actor_name: Wvr400
+    display_name: ''
+    is_placeholder: true
+    level: 40
+    kind: class_weaver
+    level_req: 40
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110404':
+    id: 110404
+    actor_name: Wvr500
+    display_name: ''
+    is_placeholder: true
+    level: 50
+    kind: class_weaver
+    level_req: 50
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110405':
+    id: 110405
+    actor_name: Wvr506
+    display_name: ''
+    is_placeholder: true
+    level: 56
+    kind: class_weaver
+    level_req: 56
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110420':
+    id: 110420
+    actor_name: Alc200
+    display_name: '"Sleep, Cousin of Death"'
+    is_placeholder: false
+    level: 20
+    kind: class_alchemist
+    level_req: 20
+    eligibility: {type: discipline, discipline: hand, raw_text: 戦闘系スキル}
+  '110421':
+    id: 110421
+    actor_name: Alc300
+    display_name: The Boy and the Dragon Gay
+    is_placeholder: false
+    level: 30
+    kind: class_alchemist
+    level_req: 30
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110422':
+    id: 110422
+    actor_name: Alc306
+    display_name: '"Dream On, Dream Away"'
+    is_placeholder: false
+    level: 36
+    kind: class_alchemist
+    level_req: 36
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110423':
+    id: 110423
+    actor_name: Alc400
+    display_name: ''
+    is_placeholder: true
+    level: 40
+    kind: class_alchemist
+    level_req: 40
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110424':
+    id: 110424
+    actor_name: Alc500
+    display_name: ''
+    is_placeholder: true
+    level: 50
+    kind: class_alchemist
+    level_req: 50
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110425':
+    id: 110425
+    actor_name: Alc506
+    display_name: ''
+    is_placeholder: true
+    level: 56
+    kind: class_alchemist
+    level_req: 56
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110440':
+    id: 110440
+    actor_name: Cul200
+    display_name: Showdown
+    is_placeholder: false
+    level: 20
+    kind: class_culinarian
+    level_req: 20
+    eligibility: {type: discipline, discipline: hand, raw_text: 戦闘系スキル}
+  '110441':
+    id: 110441
+    actor_name: Cul300
+    display_name: Mystery of the Gastronome Gone Home
+    is_placeholder: false
+    level: 30
+    kind: class_culinarian
+    level_req: 30
+    eligibility: {type: discipline, discipline: hand, raw_text: 戦闘系スキル}
+  '110442':
+    id: 110442
+    actor_name: Cul306
+    display_name: Something in the Soup
+    is_placeholder: false
+    level: 36
+    kind: class_culinarian
+    level_req: 36
+    eligibility: {type: discipline, discipline: hand, raw_text: 戦闘系スキル}
+  '110443':
+    id: 110443
+    actor_name: Cul400
+    display_name: ''
+    is_placeholder: true
+    level: 40
+    kind: class_culinarian
+    level_req: 40
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110444':
+    id: 110444
+    actor_name: Cul500
+    display_name: ''
+    is_placeholder: true
+    level: 50
+    kind: class_culinarian
+    level_req: 50
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110445':
+    id: 110445
+    actor_name: Cul506
+    display_name: ''
+    is_placeholder: true
+    level: 56
+    kind: class_culinarian
+    level_req: 56
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110460':
+    id: 110460
+    actor_name: Min200
+    display_name: A Piece of History
+    is_placeholder: false
+    level: 20
+    kind: class_miner
+    level_req: 20
+    eligibility: {type: discipline, discipline: land, raw_text: 戦闘系スキル}
+  '110461':
+    id: 110461
+    actor_name: Min300
+    display_name: Little Saboteurs
+    is_placeholder: false
+    level: 30
+    kind: class_miner
+    level_req: 30
+    eligibility: {type: discipline, discipline: land, raw_text: 戦闘系スキル}
+  '110462':
+    id: 110462
+    actor_name: Min306
+    display_name: Runaway Little Girl
+    is_placeholder: false
+    level: 36
+    kind: class_miner
+    level_req: 36
+    eligibility: {type: discipline, discipline: land, raw_text: 戦闘系スキル}
+  '110463':
+    id: 110463
+    actor_name: Min400
+    display_name: ''
+    is_placeholder: true
+    level: 40
+    kind: class_miner
+    level_req: 40
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110464':
+    id: 110464
+    actor_name: Min500
+    display_name: ''
+    is_placeholder: true
+    level: 50
+    kind: class_miner
+    level_req: 50
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110465':
+    id: 110465
+    actor_name: Min506
+    display_name: ''
+    is_placeholder: true
+    level: 56
+    kind: class_miner
+    level_req: 56
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110480':
+    id: 110480
+    actor_name: Hrv200
+    display_name: Gridanian Roots
+    is_placeholder: false
+    level: 20
+    kind: class_botanist
+    level_req: 20
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110481':
+    id: 110481
+    actor_name: Hrv300
+    display_name: The Grass is Always Greener
+    is_placeholder: false
+    level: 30
+    kind: class_botanist
+    level_req: 30
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110482':
+    id: 110482
+    actor_name: Hrv306
+    display_name: A Moogle Bouquet
+    is_placeholder: false
+    level: 36
+    kind: class_botanist
+    level_req: 36
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110483':
+    id: 110483
+    actor_name: Hrv400
+    display_name: ''
+    is_placeholder: true
+    level: 40
+    kind: class_botanist
+    level_req: 40
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110484':
+    id: 110484
+    actor_name: Hrv500
+    display_name: ''
+    is_placeholder: true
+    level: 50
+    kind: class_botanist
+    level_req: 50
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110485':
+    id: 110485
+    actor_name: Hrv506
+    display_name: ''
+    is_placeholder: true
+    level: 56
+    kind: class_botanist
+    level_req: 56
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110500':
+    id: 110500
+    actor_name: Fsh200
+    display_name: To Fight a Fishback
+    is_placeholder: false
+    level: 20
+    kind: class_fisher
+    level_req: 20
+    eligibility: {type: discipline, discipline: land, raw_text: 戦闘系スキル}
+  '110501':
+    id: 110501
+    actor_name: Fsh300
+    display_name: The Beast of the Barrel
+    is_placeholder: false
+    level: 30
+    kind: class_fisher
+    level_req: 30
+    eligibility: {type: discipline, discipline: land, raw_text: 戦闘系スキル}
+  '110502':
+    id: 110502
+    actor_name: Fsh306
+    display_name: Polishing the Mast
+    is_placeholder: false
+    level: 36
+    kind: class_fisher
+    level_req: 36
+    eligibility: {type: discipline, discipline: land, raw_text: 戦闘系スキル}
+  '110503':
+    id: 110503
+    actor_name: Fsh400
+    display_name: ''
+    is_placeholder: true
+    level: 40
+    kind: class_fisher
+    level_req: 40
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110504':
+    id: 110504
+    actor_name: Fsh500
+    display_name: ''
+    is_placeholder: true
+    level: 50
+    kind: class_fisher
+    level_req: 50
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110505':
+    id: 110505
+    actor_name: Fsh506
+    display_name: ''
+    is_placeholder: true
+    level: 56
+    kind: class_fisher
+    level_req: 56
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110540':
+    id: 110540
+    actor_name: Dftsea
+    display_name: Small Talk
+    is_placeholder: false
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110541':
+    id: 110541
+    actor_name: Dftfst
+    display_name: Small Talk
+    is_placeholder: false
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110542':
+    id: 110542
+    actor_name: Dftroc
+    display_name: Small Talk
+    is_placeholder: false
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110543':
+    id: 110543
+    actor_name: Dftwil
+    display_name: Small Talk
+    is_placeholder: false
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110544':
+    id: 110544
+    actor_name: Dftsrt
+    display_name: Small Talk
+    is_placeholder: false
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110545':
+    id: 110545
+    actor_name: Dftlak
+    display_name: Small Talk
+    is_placeholder: false
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110600':
+    id: 110600
+    actor_name: Etc0l1
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110601':
+    id: 110601
+    actor_name: Etc0l2
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110602':
+    id: 110602
+    actor_name: Etc0l3
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110603':
+    id: 110603
+    actor_name: Etc0l4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110604':
+    id: 110604
+    actor_name: Etc0l5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110605':
+    id: 110605
+    actor_name: Etc0l6
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110606':
+    id: 110606
+    actor_name: Etc0l7
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110607':
+    id: 110607
+    actor_name: Etc0l8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110608':
+    id: 110608
+    actor_name: Etc0l9
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110609':
+    id: 110609
+    actor_name: Etc0g1
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110610':
+    id: 110610
+    actor_name: Etc0g2
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110611':
+    id: 110611
+    actor_name: Etc0g3
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110612':
+    id: 110612
+    actor_name: Etc0g4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110613':
+    id: 110613
+    actor_name: Etc0g5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110614':
+    id: 110614
+    actor_name: Etc0g6
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110615':
+    id: 110615
+    actor_name: Etc0g7
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110616':
+    id: 110616
+    actor_name: Etc0g8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110617':
+    id: 110617
+    actor_name: Etc0g9
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110618':
+    id: 110618
+    actor_name: Etc0u1
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110619':
+    id: 110619
+    actor_name: Etc0u2
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110620':
+    id: 110620
+    actor_name: Etc0u3
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110621':
+    id: 110621
+    actor_name: Etc0u4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110622':
+    id: 110622
+    actor_name: Etc0u5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110623':
+    id: 110623
+    actor_name: Etc0u6
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110624':
+    id: 110624
+    actor_name: Etc0u7
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110625':
+    id: 110625
+    actor_name: Etc0u8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110626':
+    id: 110626
+    actor_name: Etc0u9
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110627':
+    id: 110627
+    actor_name: Sum6a0
+    display_name: '"Ifrit Bleeds, We Can Kill It"'
+    is_placeholder: false
+    level: 45
+    kind: trial
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110628':
+    id: 110628
+    actor_name: Sum7l0
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110629':
+    id: 110629
+    actor_name: Sum7t0
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110630':
+    id: 110630
+    actor_name: Sum8a0
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110631':
+    id: 110631
+    actor_name: Sum8l0
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110632':
+    id: 110632
+    actor_name: Sum8t0
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110633':
+    id: 110633
+    actor_name: Etc1l0
+    display_name: Assessing the Damage
+    is_placeholder: false
+    level: 20
+    kind: side
+    level_req: 20
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110634':
+    id: 110634
+    actor_name: Etc1l1
+    display_name: Bridging the Gap
+    is_placeholder: false
+    level: 10
+    kind: side
+    level_req: 10
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110635':
+    id: 110635
+    actor_name: Etc1l2
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110636':
+    id: 110636
+    actor_name: Etc1l3
+    display_name: Revenge on the Reavers
+    is_placeholder: false
+    level: 45
+    kind: side
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110637':
+    id: 110637
+    actor_name: Etc1l4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110638':
+    id: 110638
+    actor_name: Etc1l5
+    display_name: Till Death Do Us Part
+    is_placeholder: false
+    level: 20
+    kind: side
+    level_req: 20
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110639':
+    id: 110639
+    actor_name: Etc1l6
+    display_name: Beryl Overboard
+    is_placeholder: false
+    level: 20
+    kind: side
+    level_req: 20
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110640':
+    id: 110640
+    actor_name: Etc1l7
+    display_name: Have You Seen My Son
+    is_placeholder: false
+    level: 30
+    kind: side
+    level_req: 30
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110641':
+    id: 110641
+    actor_name: Etc1l8
+    display_name: Food for Thought
+    is_placeholder: false
+    level: 20
+    kind: side
+    level_req: 20
+    eligibility: {type: all}
+  '110642':
+    id: 110642
+    actor_name: Etc1l9
+    display_name: Seashells by the Seashore
+    is_placeholder: false
+    level: 20
+    kind: side
+    level_req: 20
+    eligibility: {type: all}
+  '110643':
+    id: 110643
+    actor_name: Etc2l0
+    display_name: Fishing for Answers
+    is_placeholder: false
+    level: 25
+    kind: side
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110644':
+    id: 110644
+    actor_name: Etc2l1
+    display_name: Moonstruck
+    is_placeholder: false
+    level: 20
+    kind: side
+    level_req: 20
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110645':
+    id: 110645
+    actor_name: Etc2l2
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 1
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110646':
+    id: 110646
+    actor_name: Etc2l3
+    display_name: A Misty Past
+    is_placeholder: false
+    level: 17
+    kind: side
+    level_req: 17
+    eligibility: {type: all}
+  '110647':
+    id: 110647
+    actor_name: Etc2l4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110648':
+    id: 110648
+    actor_name: Etc2l5
+    display_name: Carving a Name
+    is_placeholder: false
+    level: 47
+    kind: side
+    level_req: 47
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110649':
+    id: 110649
+    actor_name: Etc2l6
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110650':
+    id: 110650
+    actor_name: Etc2l7
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110651':
+    id: 110651
+    actor_name: Etc2l8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110652':
+    id: 110652
+    actor_name: Etc2l9
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110653':
+    id: 110653
+    actor_name: Etc3l0
+    display_name: The Tug of the Whorl
+    is_placeholder: false
+    level: 5
+    kind: side
+    level_req: 5
+    eligibility: {type: all}
+  '110654':
+    id: 110654
+    actor_name: Etc1g0
+    display_name: Proceed with Caution
+    is_placeholder: false
+    level: 10
+    kind: side
+    level_req: 10
+    eligibility: {type: all}
+  '110655':
+    id: 110655
+    actor_name: Etc1g1
+    display_name: Playing with Fire
+    is_placeholder: false
+    level: 15
+    kind: side
+    level_req: 15
+    eligibility: {type: all}
+  '110656':
+    id: 110656
+    actor_name: Etc1g2
+    display_name: A Well-Balanced Diet
+    is_placeholder: false
+    level: 25
+    kind: side
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110657':
+    id: 110657
+    actor_name: Etc1g3
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110658':
+    id: 110658
+    actor_name: Etc1g4
+    display_name: The Penultimate Prank
+    is_placeholder: false
+    level: 30
+    kind: side
+    level_req: 30
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110659':
+    id: 110659
+    actor_name: Etc1g5
+    display_name: The Search for Sicksa
+    is_placeholder: false
+    level: 10
+    kind: side
+    level_req: 10
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110660':
+    id: 110660
+    actor_name: Etc1g6
+    display_name: The Ultimate Prank
+    is_placeholder: false
+    level: 35
+    kind: side
+    level_req: 35
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110661':
+    id: 110661
+    actor_name: Etc1g7
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110662':
+    id: 110662
+    actor_name: Etc1g8
+    display_name: Say it with Wolf Tails
+    is_placeholder: false
+    level: 30
+    kind: side
+    level_req: 30
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110663':
+    id: 110663
+    actor_name: Etc1g9
+    display_name: Embarrassing Excerpts
+    is_placeholder: false
+    level: 30
+    kind: side
+    level_req: 30
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110664':
+    id: 110664
+    actor_name: Etc2g0
+    display_name: A Forbidden Love
+    is_placeholder: false
+    level: 30
+    kind: side
+    level_req: 30
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110665':
+    id: 110665
+    actor_name: Etc2g1
+    display_name: Last Respects
+    is_placeholder: false
+    level: 40
+    kind: side
+    level_req: 40
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110666':
+    id: 110666
+    actor_name: Etc2g2
+    display_name: Stone Deaf
+    is_placeholder: false
+    level: 18
+    kind: side
+    level_req: 18
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110667':
+    id: 110667
+    actor_name: Etc2g3
+    display_name: Hunting the Hunters
+    is_placeholder: false
+    level: 24
+    kind: side
+    level_req: 24
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110668':
+    id: 110668
+    actor_name: Etc2g4
+    display_name: To Deskunk A Beer
+    is_placeholder: false
+    level: 31
+    kind: side
+    level_req: 31
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110669':
+    id: 110669
+    actor_name: Etc2g5
+    display_name: Losing One's Thread
+    is_placeholder: false
+    level: 25
+    kind: side
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110670':
+    id: 110670
+    actor_name: Etc2g6
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110671':
+    id: 110671
+    actor_name: Etc2g7
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110672':
+    id: 110672
+    actor_name: Etc2g8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110673':
+    id: 110673
+    actor_name: Etc2g9
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110674':
+    id: 110674
+    actor_name: Etc3g0
+    display_name: Seeing the Seers
+    is_placeholder: false
+    level: 5
+    kind: side
+    level_req: 5
+    eligibility: {type: all}
+  '110675':
+    id: 110675
+    actor_name: Etc1u0
+    display_name: A Knock in the Night
+    is_placeholder: false
+    level: 35
+    kind: side
+    level_req: 35
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110676':
+    id: 110676
+    actor_name: Etc1u1
+    display_name: Sleepless in Eorzea
+    is_placeholder: false
+    level: 10
+    kind: side
+    level_req: 10
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110677':
+    id: 110677
+    actor_name: Etc1u2
+    display_name: Dressed to Be Killed
+    is_placeholder: false
+    level: 45
+    kind: side
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110678':
+    id: 110678
+    actor_name: Etc1u3
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110679':
+    id: 110679
+    actor_name: Etc1u4
+    display_name: The Customer Comes First
+    is_placeholder: false
+    level: 30
+    kind: side
+    level_req: 30
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110680':
+    id: 110680
+    actor_name: Etc1u5
+    display_name: An Inconvenient Dodo
+    is_placeholder: false
+    level: 15
+    kind: side
+    level_req: 15
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110681':
+    id: 110681
+    actor_name: Etc1u6
+    display_name: Besmitten and Besmirched
+    is_placeholder: false
+    level: 15
+    kind: side
+    level_req: 15
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110682':
+    id: 110682
+    actor_name: Etc1u7
+    display_name: Clasping to Hope
+    is_placeholder: false
+    level: 34
+    kind: side
+    level_req: 34
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110683':
+    id: 110683
+    actor_name: Etc1u8
+    display_name: Traumaturgy
+    is_placeholder: false
+    level: 36
+    kind: side
+    level_req: 36
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110684':
+    id: 110684
+    actor_name: Etc1u9
+    display_name: Best Flower Ever
+    is_placeholder: false
+    level: 10
+    kind: side
+    level_req: 10
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110685':
+    id: 110685
+    actor_name: Etc2u0
+    display_name: The Unheard Horizon
+    is_placeholder: false
+    level: 20
+    kind: side
+    level_req: 20
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110686':
+    id: 110686
+    actor_name: Etc2u1
+    display_name: Freedom Isn't Free
+    is_placeholder: false
+    level: 32
+    kind: side
+    level_req: 32
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110687':
+    id: 110687
+    actor_name: Etc2u2
+    display_name: Ore for an Ore
+    is_placeholder: false
+    level: 28
+    kind: side
+    level_req: 28
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110688':
+    id: 110688
+    actor_name: Etc2u3
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110689':
+    id: 110689
+    actor_name: Etc2u4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110690':
+    id: 110690
+    actor_name: Etc2u5
+    display_name: No Other Dodo Will Do
+    is_placeholder: false
+    level: 15
+    kind: side
+    level_req: 15
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110691':
+    id: 110691
+    actor_name: Etc2u6
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110692':
+    id: 110692
+    actor_name: Etc2u7
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110693':
+    id: 110693
+    actor_name: Etc2u8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110694':
+    id: 110694
+    actor_name: Etc2u9
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110695':
+    id: 110695
+    actor_name: Etc3u0
+    display_name: A Call to Arms
+    is_placeholder: false
+    level: 5
+    kind: side
+    level_req: 5
+    eligibility: {type: all}
+  '110696':
+    id: 110696
+    actor_name: Etc1i0
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110697':
+    id: 110697
+    actor_name: Etc1i1
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110698':
+    id: 110698
+    actor_name: Etc1i2
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110699':
+    id: 110699
+    actor_name: Etc1i3
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110700':
+    id: 110700
+    actor_name: Etc1i4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110701':
+    id: 110701
+    actor_name: Etc1i5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110702':
+    id: 110702
+    actor_name: Etc1i6
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110703':
+    id: 110703
+    actor_name: Etc1i7
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110704':
+    id: 110704
+    actor_name: Etc1i8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110705':
+    id: 110705
+    actor_name: Etc1i9
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110706':
+    id: 110706
+    actor_name: Etc2i0
+    display_name: Counting Sheep
+    is_placeholder: false
+    level: 25
+    kind: side
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110707':
+    id: 110707
+    actor_name: Etc2i1
+    display_name: A Hypocritical Oath
+    is_placeholder: false
+    level: 25
+    kind: side
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110708':
+    id: 110708
+    actor_name: Etc2i2
+    display_name: Blood Price
+    is_placeholder: false
+    level: 45
+    kind: side
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110709':
+    id: 110709
+    actor_name: Etc2i3
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110710':
+    id: 110710
+    actor_name: Etc2i4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110711':
+    id: 110711
+    actor_name: Etc2i5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110712':
+    id: 110712
+    actor_name: Etc2i6
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110713':
+    id: 110713
+    actor_name: Etc2i7
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110714':
+    id: 110714
+    actor_name: Etc2i8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110715':
+    id: 110715
+    actor_name: Etc2i9
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110716':
+    id: 110716
+    actor_name: Etc3i0
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110717':
+    id: 110717
+    actor_name: Etc3i1
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110718':
+    id: 110718
+    actor_name: Etc3i2
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110719':
+    id: 110719
+    actor_name: Etc3i3
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110720':
+    id: 110720
+    actor_name: Etc3i4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110721':
+    id: 110721
+    actor_name: Etc3i5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110722':
+    id: 110722
+    actor_name: Etc3i6
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110723':
+    id: 110723
+    actor_name: Etc3i7
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110724':
+    id: 110724
+    actor_name: Etc3i8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110725':
+    id: 110725
+    actor_name: Etc3i9
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110726':
+    id: 110726
+    actor_name: Etc3u1
+    display_name: Quid Pro Quo
+    is_placeholder: false
+    level: 15
+    kind: side
+    level_req: 15
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110727':
+    id: 110727
+    actor_name: Etc3u2
+    display_name: There Might Be Blood
+    is_placeholder: false
+    level: 21
+    kind: side
+    level_req: 21
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110728':
+    id: 110728
+    actor_name: Etc3u3
+    display_name: Cutthroat Prices
+    is_placeholder: false
+    level: 15
+    kind: side
+    level_req: 15
+    eligibility: {type: all}
+  '110729':
+    id: 110729
+    actor_name: Etc3u4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110730':
+    id: 110730
+    actor_name: Etc3u5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110731':
+    id: 110731
+    actor_name: Etc3u6
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110732':
+    id: 110732
+    actor_name: Etc3u7
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110733':
+    id: 110733
+    actor_name: Etc3u8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110734':
+    id: 110734
+    actor_name: Etc3u9
+    display_name: Monster of Maw Most Massive
+    is_placeholder: false
+    level: 45
+    kind: side
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110735':
+    id: 110735
+    actor_name: Etc3g1
+    display_name: Scrubbing the Soul
+    is_placeholder: false
+    level: 15
+    kind: side
+    level_req: 15
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110736':
+    id: 110736
+    actor_name: Etc3g2
+    display_name: Disorganized Crime
+    is_placeholder: false
+    level: 21
+    kind: side
+    level_req: 21
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110737':
+    id: 110737
+    actor_name: Etc3g3
+    display_name: A Slippery Stone
+    is_placeholder: false
+    level: 15
+    kind: side
+    level_req: 15
+    eligibility: {type: all}
+  '110738':
+    id: 110738
+    actor_name: Etc3g4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110739':
+    id: 110739
+    actor_name: Etc3g5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110740':
+    id: 110740
+    actor_name: Etc3g6
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110741':
+    id: 110741
+    actor_name: Etc3g7
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110742':
+    id: 110742
+    actor_name: Etc3g8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110743':
+    id: 110743
+    actor_name: Etc3g9
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110744':
+    id: 110744
+    actor_name: Etc3l1
+    display_name: Winds of Change
+    is_placeholder: false
+    level: 15
+    kind: side
+    level_req: 15
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110745':
+    id: 110745
+    actor_name: Etc3l2
+    display_name: Shot Through the Heart
+    is_placeholder: false
+    level: 21
+    kind: side
+    level_req: 21
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110746':
+    id: 110746
+    actor_name: Etc3l3
+    display_name: What a Pirate Wants
+    is_placeholder: false
+    level: 15
+    kind: side
+    level_req: 15
+    eligibility: {type: all}
+  '110747':
+    id: 110747
+    actor_name: Etc3l4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110748':
+    id: 110748
+    actor_name: Etc3l5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110749':
+    id: 110749
+    actor_name: Etc3l6
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110750':
+    id: 110750
+    actor_name: Etc3l7
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110751':
+    id: 110751
+    actor_name: Etc3l8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110752':
+    id: 110752
+    actor_name: Etc3l9
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110753':
+    id: 110753
+    actor_name: Wld0u1
+    display_name: Of Archons and Muses
+    is_placeholder: false
+    level: 10
+    kind: side
+    level_req: 10
+    eligibility: {type: all}
+  '110754':
+    id: 110754
+    actor_name: Wld0u2
+    display_name: Sanguine Studies
+    is_placeholder: false
+    level: 27
+    kind: side
+    level_req: 27
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110755':
+    id: 110755
+    actor_name: Wld0u3
+    display_name: Secrets Unearthed
+    is_placeholder: false
+    level: 17
+    kind: side
+    level_req: 17
+    eligibility: {type: all}
+  '110756':
+    id: 110756
+    actor_name: Wld0u4
+    display_name: Rustproof
+    is_placeholder: false
+    level: 28
+    kind: side
+    level_req: 28
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110757':
+    id: 110757
+    actor_name: Wld0u5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110758':
+    id: 110758
+    actor_name: Wld0u6
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110759':
+    id: 110759
+    actor_name: Wld0u7
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110760':
+    id: 110760
+    actor_name: Wld0u8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110761':
+    id: 110761
+    actor_name: Wld0u9
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110762':
+    id: 110762
+    actor_name: Wld0g1
+    display_name: In the Name of Science
+    is_placeholder: false
+    level: 10
+    kind: side
+    level_req: 10
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110763':
+    id: 110763
+    actor_name: Wld0g2
+    display_name: Hearing Confession
+    is_placeholder: false
+    level: 10
+    kind: side
+    level_req: 10
+    eligibility: {type: all}
+  '110764':
+    id: 110764
+    actor_name: Wld0g3
+    display_name: A Bitter Oil to Swallow
+    is_placeholder: false
+    level: 17
+    kind: side
+    level_req: 17
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110765':
+    id: 110765
+    actor_name: Wld0g4
+    display_name: Spores on the Brain
+    is_placeholder: false
+    level: 11
+    kind: side
+    level_req: 11
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110766':
+    id: 110766
+    actor_name: Wld0g5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110767':
+    id: 110767
+    actor_name: Wld0g6
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110768':
+    id: 110768
+    actor_name: Wld0g7
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110769':
+    id: 110769
+    actor_name: Wld0g8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110770':
+    id: 110770
+    actor_name: Wld0g9
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110771':
+    id: 110771
+    actor_name: Wld0l1
+    display_name: Trading Tongueflaps
+    is_placeholder: false
+    level: 5
+    kind: side
+    level_req: 5
+    eligibility: {type: all}
+  '110772':
+    id: 110772
+    actor_name: Wld0l2
+    display_name: Letting Out Orion's Belt
+    is_placeholder: false
+    level: 10
+    kind: side
+    level_req: 10
+    eligibility: {type: all}
+  '110773':
+    id: 110773
+    actor_name: Wld0l3
+    display_name: Sour Grapes
+    is_placeholder: false
+    level: 17
+    kind: side
+    level_req: 17
+    eligibility: {type: all}
+  '110774':
+    id: 110774
+    actor_name: Wld0l4
+    display_name: Sniffing Out a Profit
+    is_placeholder: false
+    level: 37
+    kind: side
+    level_req: 37
+    eligibility: {type: all}
+  '110775':
+    id: 110775
+    actor_name: Wld0l5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110776':
+    id: 110776
+    actor_name: Wld0l6
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110777':
+    id: 110777
+    actor_name: Wld0l7
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110778':
+    id: 110778
+    actor_name: Wld0l8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110779':
+    id: 110779
+    actor_name: Wld0l9
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110780':
+    id: 110780
+    actor_name: Wld0i1
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110781':
+    id: 110781
+    actor_name: Wld0i2
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110782':
+    id: 110782
+    actor_name: Wld0i3
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110783':
+    id: 110783
+    actor_name: Wld0i4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110784':
+    id: 110784
+    actor_name: Wld0i5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110785':
+    id: 110785
+    actor_name: Wld0i6
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110786':
+    id: 110786
+    actor_name: Wld0i7
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110787':
+    id: 110787
+    actor_name: Wld0i8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110788':
+    id: 110788
+    actor_name: Wld0i9
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110789':
+    id: 110789
+    actor_name: Spl0u1
+    display_name: The Dreamer's Gospel (Ul'dah)
+    is_placeholder: false
+    level: 5
+    kind: seasonal_hatching_tide
+    level_req: 5
+    eligibility: {type: all}
+  '110790':
+    id: 110790
+    actor_name: Spl0u2
+    display_name: The Dreamer's Dilemma (Ul'dah)
+    is_placeholder: false
+    level: 5
+    kind: seasonal_hatching_tide
+    level_req: 5
+    eligibility: {type: all}
+  '110791':
+    id: 110791
+    actor_name: Spl0u3
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110792':
+    id: 110792
+    actor_name: Spl0u4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110793':
+    id: 110793
+    actor_name: Spl0u5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110794':
+    id: 110794
+    actor_name: Spl0g1
+    display_name: The Dreamer's Gospel (Gridania)
+    is_placeholder: false
+    level: 5
+    kind: seasonal_hatching_tide
+    level_req: 5
+    eligibility: {type: all}
+  '110795':
+    id: 110795
+    actor_name: Spl0g2
+    display_name: The Dreamer's Dilemma (Gridania)
+    is_placeholder: false
+    level: 5
+    kind: seasonal_hatching_tide
+    level_req: 5
+    eligibility: {type: all}
+  '110796':
+    id: 110796
+    actor_name: Spl0g3
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110797':
+    id: 110797
+    actor_name: Spl0g4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110798':
+    id: 110798
+    actor_name: Spl0g5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110799':
+    id: 110799
+    actor_name: Spl0i1
+    display_name: The Heat Is On
+    is_placeholder: false
+    level: 1
+    kind: seasonal_moonfire_faire
+    level_req: 1
+    eligibility: {type: all}
+  '110800':
+    id: 110800
+    actor_name: Spl0i2
+    display_name: Impish Impositions
+    is_placeholder: false
+    level: 1
+    kind: seasonal_all_saints_wake
+    level_req: 1
+    eligibility: {type: all}
+  '110801':
+    id: 110801
+    actor_name: Spl0i3
+    display_name: Winter Is Not Coming
+    is_placeholder: false
+    level: 1
+    kind: seasonal_starlight_celebration
+    level_req: 1
+    eligibility: {type: all}
+  '110802':
+    id: 110802
+    actor_name: Spl0i4
+    display_name: Gone with the Snow
+    is_placeholder: false
+    level: 1
+    kind: seasonal_heavensturn
+    level_req: 1
+    eligibility: {type: all}
+  '110803':
+    id: 110803
+    actor_name: Spl0i5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110804':
+    id: 110804
+    actor_name: Spl0l1
+    display_name: The Dreamer's Gospel (Limsa Lominsa)
+    is_placeholder: false
+    level: 5
+    kind: seasonal_hatching_tide
+    level_req: 5
+    eligibility: {type: all}
+  '110805':
+    id: 110805
+    actor_name: Spl0l2
+    display_name: The Dreamer's Dilemma (Limsa Lominsa)
+    is_placeholder: false
+    level: 5
+    kind: seasonal_hatching_tide
+    level_req: 5
+    eligibility: {type: all}
+  '110806':
+    id: 110806
+    actor_name: Spl0l3
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110807':
+    id: 110807
+    actor_name: Spl0l4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110808':
+    id: 110808
+    actor_name: Spl0l5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110809':
+    id: 110809
+    actor_name: Noc000
+    display_name: Guild Tasks
+    is_placeholder: false
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110810':
+    id: 110810
+    actor_name: Etc303
+    display_name: Call of Booty
+    is_placeholder: false
+    level: 15
+    kind: side
+    level_req: 15
+    eligibility: {type: all}
+  '110811':
+    id: 110811
+    actor_name: Etc101
+    display_name: Risky Business
+    is_placeholder: false
+    level: 18
+    kind: side
+    level_req: 18
+    eligibility: {type: all}
+  '110812':
+    id: 110812
+    actor_name: Etc102
+    display_name: Forging the Spirit
+    is_placeholder: false
+    level: 18
+    kind: side
+    level_req: 18
+    eligibility: {type: all}
+  '110813':
+    id: 110813
+    actor_name: Etc103
+    display_name: Joining the Spirit
+    is_placeholder: false
+    level: 18
+    kind: side
+    level_req: 18
+    eligibility: {type: discipline, discipline: land}
+  '110814':
+    id: 110814
+    actor_name: Etc104
+    display_name: Waking the Spirit
+    is_placeholder: false
+    level: 18
+    kind: side
+    level_req: 18
+    eligibility:
+      type: discipline
+      discipline: hand
+      excluding_class_ids: [36]
+  '110815':
+    id: 110815
+    actor_name: Etc105
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110816':
+    id: 110816
+    actor_name: Sum6m0
+    display_name: A Feast of Fools
+    is_placeholder: false
+    level: 45
+    kind: trial
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110817':
+    id: 110817
+    actor_name: Noc001
+    display_name: Provisioning & Supply Missions
+    is_placeholder: false
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110818':
+    id: 110818
+    actor_name: Etc200
+    display_name: A Light in the Dark
+    is_placeholder: false
+    level: 45
+    kind: side
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110819':
+    id: 110819
+    actor_name: Etc201
+    display_name: What Glitters Always Isn't Gold
+    is_placeholder: false
+    level: 45
+    kind: side
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110820':
+    id: 110820
+    actor_name: Etc202
+    display_name: ''
+    is_placeholder: true
+    level: 1
+    kind: unknown
+    level_req: 1
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110821':
+    id: 110821
+    actor_name: Etc202
+    display_name: the Thousand Maws of Toto-Rak
+    is_placeholder: false
+    level: 1
+    kind: unknown
+    level_req: 1
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110822':
+    id: 110822
+    actor_name: Etc202
+    display_name: Dzemael Darkhold
+    is_placeholder: false
+    level: 1
+    kind: unknown
+    level_req: 1
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110823':
+    id: 110823
+    actor_name: Etc202
+    display_name: Aurum Vale
+    is_placeholder: false
+    level: 1
+    kind: unknown
+    level_req: 1
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110824':
+    id: 110824
+    actor_name: Etc202
+    display_name: Cutter's Cry
+    is_placeholder: false
+    level: 1
+    kind: unknown
+    level_req: 1
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110828':
+    id: 110828
+    actor_name: Etc5g0
+    display_name: Waste Not Want Not
+    is_placeholder: false
+    level: 1
+    kind: side
+    level_req: 1
+    eligibility: {type: all}
+  '110829':
+    id: 110829
+    actor_name: Etc5g1
+    display_name: In Plain Sight
+    is_placeholder: false
+    level: 15
+    kind: side
+    level_req: 15
+    eligibility: {type: all}
+  '110838':
+    id: 110838
+    actor_name: Etc5l0
+    display_name: The Ink Thief
+    is_placeholder: false
+    level: 1
+    kind: side
+    level_req: 1
+    eligibility: {type: all}
+  '110839':
+    id: 110839
+    actor_name: Etc5l1
+    display_name: Private Eyes
+    is_placeholder: false
+    level: 15
+    kind: side
+    level_req: 15
+    eligibility: {type: all}
+  '110840':
+    id: 110840
+    actor_name: Etc5l2
+    display_name: Mysteries of the Red Moon
+    is_placeholder: false
+    level: 20
+    kind: side
+    level_req: 20
+    eligibility: {type: all}
+  '110841':
+    id: 110841
+    actor_name: Etc5l3
+    display_name: Prophecy Inspection
+    is_placeholder: false
+    level: 20
+    kind: side
+    level_req: 20
+    eligibility: {type: all}
+  '110848':
+    id: 110848
+    actor_name: Etc5u0
+    display_name: Ring of Deceit
+    is_placeholder: false
+    level: 1
+    kind: side
+    level_req: 1
+    eligibility: {type: all}
+  '110849':
+    id: 110849
+    actor_name: Etc5u1
+    display_name: The Usual Suspect
+    is_placeholder: false
+    level: 15
+    kind: side
+    level_req: 15
+    eligibility: {type: all}
+  '110850':
+    id: 110850
+    actor_name: Etc5u2
+    display_name: ''
+    is_placeholder: true
+    level: 1
+    kind: unknown
+    level_req: 1
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110851':
+    id: 110851
+    actor_name: Etc5u3
+    display_name: ''
+    is_placeholder: true
+    level: 1
+    kind: unknown
+    level_req: 1
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '110858':
+    id: 110858
+    actor_name: Spl000
+    display_name: Seasonal Event
+    is_placeholder: false
+    level: 1
+    kind: unknown
+    level_req: 1
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110859':
+    id: 110859
+    actor_name: Spl101
+    display_name: Scrambled Eggs
+    is_placeholder: false
+    level: 1
+    kind: seasonal_hatching_tide
+    level_req: 1
+    eligibility: {type: all}
+  '110860':
+    id: 110860
+    actor_name: Spl102
+    display_name: Bombard Backlash
+    is_placeholder: false
+    level: 1
+    kind: seasonal_moonfire_faire
+    level_req: 1
+    eligibility: {type: all}
+  '110861':
+    id: 110861
+    actor_name: Spl103
+    display_name: Seasonal Event (All City-states)
+    is_placeholder: false
+    level: 1
+    kind: unknown
+    level_req: 1
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110862':
+    id: 110862
+    actor_name: Noc002
+    display_name: Hamlet Defense
+    is_placeholder: false
+    level: 1
+    kind: unknown
+    level_req: 1
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110863':
+    id: 110863
+    actor_name: Noc003
+    display_name: Class is in Session
+    is_placeholder: false
+    level: 1
+    kind: unknown
+    level_req: 1
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110867':
+    id: 110867
+    actor_name: Sum6g0
+    display_name: Taming the Tempest
+    is_placeholder: false
+    level: 45
+    kind: trial
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110868':
+    id: 110868
+    actor_name: Etc106
+    display_name: A Relic Reborn
+    is_placeholder: false
+    level: 50
+    kind: side
+    level_req: 50
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110869':
+    id: 110869
+    actor_name: Etc304
+    display_name: Living on a Prayer
+    is_placeholder: false
+    level: 45
+    kind: trial
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '110870':
+    id: 110870
+    actor_name: Sum6w0
+    display_name: '"The Raven, Nevermore"'
+    is_placeholder: false
+    level: 45
+    kind: trial
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111201':
+    id: 111201
+    actor_name: War0j1
+    display_name: Pride and Duty (Will Take You from the Mountain)
+    is_placeholder: false
+    level: 15
+    kind: job_warrior
+    level_req: 30
+    eligibility: {type: class, class_id: 4, secondary_class_id: 3, raw_text: 'Marauder, level 30 & Gladiator'}
+  '111202':
+    id: 111202
+    actor_name: War0j2
+    display_name: Embracing the Beast
+    is_placeholder: false
+    level: 15
+    kind: job_warrior
+    level_req: 35
+    eligibility: {type: class, class_id: 4, secondary_class_id: 3, raw_text: 'Warrior, Level 35 & Gladiator'}
+  '111203':
+    id: 111203
+    actor_name: War0j3
+    display_name: Curious Gorge Goes to the Bazaar
+    is_placeholder: false
+    level: 15
+    kind: job_warrior
+    level_req: 40
+    eligibility: {type: class, class_id: 4, secondary_class_id: 3, raw_text: 'Warrior, Level 40 & Gladiator'}
+  '111204':
+    id: 111204
+    actor_name: War0j4
+    display_name: Looking the Part
+    is_placeholder: false
+    level: 15
+    kind: job_warrior
+    level_req: 45
+    eligibility: {type: class, class_id: 4, secondary_class_id: 3, raw_text: 'Warrior, Level 45 & Gladiator'}
+  '111205':
+    id: 111205
+    actor_name: War0j5
+    display_name: Proof is in the Pudding
+    is_placeholder: false
+    level: 15
+    kind: job_warrior
+    level_req: 45
+    eligibility: {type: class, class_id: 4, secondary_class_id: 3, raw_text: 'Warrior, Level 45 & Gladiator'}
+  '111206':
+    id: 111206
+    actor_name: War0j6
+    display_name: How to Quit You
+    is_placeholder: false
+    level: 15
+    kind: job_warrior
+    level_req: 50
+    eligibility: {type: class, class_id: 4, secondary_class_id: 3, raw_text: 'Warrior, Level 50 & Gladiator'}
+  '111221':
+    id: 111221
+    actor_name: Mnk0j1
+    display_name: Brother from Another Mother
+    is_placeholder: false
+    level: 15
+    kind: job_monk
+    level_req: 30
+    eligibility: {type: class, class_id: 2, secondary_class_id: 8, raw_text: 'Pugilist, Level 30 & Lancer'}
+  '111222':
+    id: 111222
+    actor_name: Mnk0j2
+    display_name: Insulted Intelligence
+    is_placeholder: false
+    level: 15
+    kind: job_monk
+    level_req: 35
+    eligibility: {type: class, class_id: 2, secondary_class_id: 8, raw_text: 'Monk, Level 35 & Lancer'}
+  '111223':
+    id: 111223
+    actor_name: Mnk0j3
+    display_name: The Pursuit of Power
+    is_placeholder: false
+    level: 15
+    kind: job_monk
+    level_req: 40
+    eligibility: {type: class, class_id: 2, secondary_class_id: 8, raw_text: 'Monk, Level 40 & Lancer'}
+  '111224':
+    id: 111224
+    actor_name: Mnk0j4
+    display_name: Good Vibrations
+    is_placeholder: false
+    level: 15
+    kind: job_monk
+    level_req: 45
+    eligibility: {type: class, class_id: 2, secondary_class_id: 8, raw_text: 'Monk, Level 45 & Lancer'}
+  '111225':
+    id: 111225
+    actor_name: Mnk0j5
+    display_name: Five Easy Pieces
+    is_placeholder: false
+    level: 15
+    kind: job_monk
+    level_req: 45
+    eligibility: {type: class, class_id: 2, secondary_class_id: 8, raw_text: 'Monk, Level 45 & Lancer'}
+  '111226':
+    id: 111226
+    actor_name: Mnk0j6
+    display_name: Return of the King...of Ruin
+    is_placeholder: false
+    level: 15
+    kind: job_monk
+    level_req: 50
+    eligibility: {type: class, class_id: 2, secondary_class_id: 8, raw_text: 'Monk, Level 50 & Lancer'}
+  '111241':
+    id: 111241
+    actor_name: Whm0j1
+    display_name: Seeds of Initiative
+    is_placeholder: false
+    level: 15
+    kind: job_white_mage
+    level_req: 30
+    eligibility: {type: class, class_id: 23, secondary_class_id: 3, raw_text: 'Conjurer, Level 30 & Gladiator'}
+  '111242':
+    id: 111242
+    actor_name: Whm0j2
+    display_name: When Sheep Attack
+    is_placeholder: false
+    level: 15
+    kind: job_white_mage
+    level_req: 35
+    eligibility: {type: class, class_id: 23, secondary_class_id: 3, raw_text: 'White Mage, Level 35 & Gladiator'}
+  '111243':
+    id: 111243
+    actor_name: Whm0j3
+    display_name: Lost in Rage
+    is_placeholder: false
+    level: 15
+    kind: job_white_mage
+    level_req: 40
+    eligibility: {type: class, class_id: 23, secondary_class_id: 3, raw_text: 'White Mage, Level 40 & Gladiator'}
+  '111244':
+    id: 111244
+    actor_name: Whm0j4
+    display_name: The Wheel of Disaster
+    is_placeholder: false
+    level: 15
+    kind: job_white_mage
+    level_req: 45
+    eligibility: {type: class, class_id: 23, secondary_class_id: 3, raw_text: 'White Mage, Level 45 & Gladiator'}
+  '111245':
+    id: 111245
+    actor_name: Whm0j5
+    display_name: In Search of Succor
+    is_placeholder: false
+    level: 15
+    kind: job_white_mage
+    level_req: 45
+    eligibility: {type: class, class_id: 23, secondary_class_id: 3, raw_text: 'White Mage, Level 45 & Gladiator'}
+  '111246':
+    id: 111246
+    actor_name: Whm0j6
+    display_name: The Chorus of Cataclysm
+    is_placeholder: false
+    level: 15
+    kind: job_white_mage
+    level_req: 50
+    eligibility: {type: class, class_id: 23, secondary_class_id: 3, raw_text: 'White Mage, Level 50 & Gladiator'}
+  '111261':
+    id: 111261
+    actor_name: Blm0j1
+    display_name: Hearing Voices
+    is_placeholder: false
+    level: 15
+    kind: job_black_mage
+    level_req: 30
+    eligibility: {type: class, class_id: 22, secondary_class_id: 2, raw_text: 'Thaumaturge, Level 30 & Pugilist'}
+  '111262':
+    id: 111262
+    actor_name: Blm0j2
+    display_name: A Time to Kill
+    is_placeholder: false
+    level: 15
+    kind: job_black_mage
+    level_req: 35
+    eligibility: {type: class, class_id: 22, secondary_class_id: 2, raw_text: 'Black Mage, Level 35 & Pugilist'}
+  '111263':
+    id: 111263
+    actor_name: Blm0j3
+    display_name: International Relations
+    is_placeholder: false
+    level: 15
+    kind: job_black_mage
+    level_req: 40
+    eligibility: {type: class, class_id: 22, secondary_class_id: 2, raw_text: 'Black Mage, Level 40 & Pugilist'}
+  '111264':
+    id: 111264
+    actor_name: Blm0j4
+    display_name: The Voidgate Breathes Gloomy
+    is_placeholder: false
+    level: 15
+    kind: job_black_mage
+    level_req: 45
+    eligibility: {type: class, class_id: 22, secondary_class_id: 2, raw_text: 'Black Mage, Level 45 & Pugilist'}
+  '111265':
+    id: 111265
+    actor_name: Blm0j5
+    display_name: Gearing Up
+    is_placeholder: false
+    level: 15
+    kind: job_black_mage
+    level_req: 45
+    eligibility: {type: class, class_id: 22, secondary_class_id: 2, raw_text: 'Black Mage, Level 45 & Pugilist'}
+  '111266':
+    id: 111266
+    actor_name: Blm0j6
+    display_name: Always Bet on Black
+    is_placeholder: false
+    level: 15
+    kind: job_black_mage
+    level_req: 50
+    eligibility: {type: class, class_id: 22, secondary_class_id: 2, raw_text: 'Black Mage, Level 50 & Pugilist'}
+  '111281':
+    id: 111281
+    actor_name: Pld0j1
+    display_name: Paladin's Pledge
+    is_placeholder: false
+    level: 15
+    kind: job_paladin
+    level_req: 30
+    eligibility: {type: class, class_id: 3, secondary_class_id: 23, raw_text: 'Gladiator, Level 30 & Conjurer'}
+  '111282':
+    id: 111282
+    actor_name: Pld0j2
+    display_name: Honor Lost
+    is_placeholder: false
+    level: 15
+    kind: job_paladin
+    level_req: 35
+    eligibility: {type: class, class_id: 3, secondary_class_id: 23, raw_text: 'Paladin, Level 35 & Conjurer'}
+  '111283':
+    id: 111283
+    actor_name: Pld0j3
+    display_name: Power Struggles
+    is_placeholder: false
+    level: 15
+    kind: job_paladin
+    level_req: 40
+    eligibility: {type: class, class_id: 3, secondary_class_id: 23, raw_text: 'Paladin, Level 40 & Conjurer'}
+  '111284':
+    id: 111284
+    actor_name: Pld0j4
+    display_name: Poisoned Hearts
+    is_placeholder: false
+    level: 15
+    kind: job_paladin
+    level_req: 45
+    eligibility: {type: class, class_id: 3, secondary_class_id: 23, raw_text: 'Paladin, Level 45 & Conjurer'}
+  '111285':
+    id: 111285
+    actor_name: Pld0j5
+    display_name: Parley on High Ground
+    is_placeholder: false
+    level: 15
+    kind: job_paladin
+    level_req: 45
+    eligibility: {type: class, class_id: 3, secondary_class_id: 23, raw_text: 'Paladin, Level 45 & Conjurer'}
+  '111286':
+    id: 111286
+    actor_name: Pld0j6
+    display_name: Keeping the Oath
+    is_placeholder: false
+    level: 15
+    kind: job_paladin
+    level_req: 50
+    eligibility: {type: class, class_id: 3, secondary_class_id: 23, raw_text: 'Paladin, Level 50 & Conjurer'}
+  '111301':
+    id: 111301
+    actor_name: Brd0j1
+    display_name: A Song of Bards and Bowmen
+    is_placeholder: false
+    level: 15
+    kind: job_bard
+    level_req: 30
+    eligibility: {type: class, class_id: 7, secondary_class_id: 23, raw_text: 'Archer, Level 30 & Conjurer'}
+  '111302':
+    id: 111302
+    actor_name: Brd0j2
+    display_name: The Archer's Anthem
+    is_placeholder: false
+    level: 15
+    kind: job_bard
+    level_req: 35
+    eligibility: {type: class, class_id: 7, secondary_class_id: 23, raw_text: 'Bard, Level 35 & Conjurer'}
+  '111303':
+    id: 111303
+    actor_name: Brd0j3
+    display_name: Bard's-Eye View
+    is_placeholder: false
+    level: 15
+    kind: job_bard
+    level_req: 40
+    eligibility: {type: class, class_id: 7, secondary_class_id: 23, raw_text: 'Bard, Level 40 & Conjurer'}
+  '111304':
+    id: 111304
+    actor_name: Brd0j4
+    display_name: Doing It the Bard Way
+    is_placeholder: false
+    level: 15
+    kind: job_bard
+    level_req: 45
+    eligibility: {type: class, class_id: 7, secondary_class_id: 23, raw_text: 'Bard, Level 45 & Conjurer'}
+  '111305':
+    id: 111305
+    actor_name: Brd0j5
+    display_name: Pieces of the Past
+    is_placeholder: false
+    level: 15
+    kind: job_bard
+    level_req: 45
+    eligibility: {type: class, class_id: 7, secondary_class_id: 23, raw_text: 'Bard, Level 45 & Conjurer'}
+  '111306':
+    id: 111306
+    actor_name: Brd0j6
+    display_name: Requiem for the Fallen
+    is_placeholder: false
+    level: 15
+    kind: job_bard
+    level_req: 50
+    eligibility: {type: class, class_id: 7, secondary_class_id: 23, raw_text: 'Bard, Level 50 & Conjurer'}
+  '111321':
+    id: 111321
+    actor_name: Drg0j1
+    display_name: Eye of the Dragon
+    is_placeholder: false
+    level: 15
+    kind: job_dragoon
+    level_req: 30
+    eligibility: {type: class, class_id: 8, secondary_class_id: 2, raw_text: 'Lancer, Level 30 & Pugilist'}
+  '111322':
+    id: 111322
+    actor_name: Drg0j2
+    display_name: Lance of Fury
+    is_placeholder: false
+    level: 15
+    kind: job_dragoon
+    level_req: 35
+    eligibility: {type: class, class_id: 8, secondary_class_id: 2, raw_text: 'Dragoon, Level 35 & Pugilist'}
+  '111323':
+    id: 111323
+    actor_name: Drg0j3
+    display_name: Unfading Scars
+    is_placeholder: false
+    level: 15
+    kind: job_dragoon
+    level_req: 40
+    eligibility: {type: class, class_id: 8, secondary_class_id: 2, raw_text: 'Dragoon, Level 40 & Pugilist'}
+  '111324':
+    id: 111324
+    actor_name: Drg0j4
+    display_name: Double Dragoon
+    is_placeholder: false
+    level: 15
+    kind: job_dragoon
+    level_req: 45
+    eligibility: {type: class, class_id: 8, secondary_class_id: 2, raw_text: 'Dragoon, Level 45 & Pugilist'}
+  '111325':
+    id: 111325
+    actor_name: Drg0j5
+    display_name: Fatal Seduction
+    is_placeholder: false
+    level: 15
+    kind: job_dragoon
+    level_req: 45
+    eligibility: {type: class, class_id: 8, secondary_class_id: 2, raw_text: 'Dragoon, Level 45 & Pugilist'}
+  '111326':
+    id: 111326
+    actor_name: Drg0j6
+    display_name: Into the Dragon's Maw
+    is_placeholder: false
+    level: 15
+    kind: job_dragoon
+    level_req: 50
+    eligibility: {type: class, class_id: 8, secondary_class_id: 2, raw_text: 'Dragoon, Level 50 & Pugilist'}
+  '111401':
+    id: 111401
+    actor_name: Com0l1
+    display_name: The Price of Integrity
+    is_placeholder: false
+    level: 22
+    kind: grand_company_maelstrom
+    level_req: 22
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111402':
+    id: 111402
+    actor_name: Com0l2
+    display_name: Testing the Waters
+    is_placeholder: false
+    level: 22
+    kind: grand_company_maelstrom
+    level_req: 22
+    eligibility: {type: all}
+  '111403':
+    id: 111403
+    actor_name: Com0l3
+    display_name: Seals for the Whorl
+    is_placeholder: false
+    level: 22
+    kind: grand_company_maelstrom
+    level_req: 22
+    eligibility: {type: all}
+  '111404':
+    id: 111404
+    actor_name: Com0l4
+    display_name: Engineering Victory
+    is_placeholder: false
+    level: 22
+    kind: grand_company_maelstrom
+    level_req: 22
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111405':
+    id: 111405
+    actor_name: Com0l5
+    display_name: An Officer and a Wise Man
+    is_placeholder: false
+    level: 25
+    kind: grand_company_maelstrom
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111406':
+    id: 111406
+    actor_name: Com0l6
+    display_name: Ceruleum Shock
+    is_placeholder: false
+    level: 25
+    kind: grand_company_maelstrom
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111407':
+    id: 111407
+    actor_name: Com0l7
+    display_name: Till Sea Swallows All
+    is_placeholder: false
+    level: 25
+    kind: grand_company_maelstrom
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111408':
+    id: 111408
+    actor_name: Com0l8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_maelstrom
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111409':
+    id: 111409
+    actor_name: Com0l9
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_maelstrom
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111410':
+    id: 111410
+    actor_name: Com5l0
+    display_name: Imperial Devices (Limsa Lominsa)
+    is_placeholder: false
+    level: 25
+    kind: grand_company_maelstrom
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111411':
+    id: 111411
+    actor_name: Com5l1
+    display_name: Into the Dark (Limsa Lominsa)
+    is_placeholder: false
+    level: 45
+    kind: grand_company_maelstrom
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111412':
+    id: 111412
+    actor_name: Com5l2
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_maelstrom
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111413':
+    id: 111413
+    actor_name: Com5l3
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_maelstrom
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111414':
+    id: 111414
+    actor_name: Com5l4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_maelstrom
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111415':
+    id: 111415
+    actor_name: Com5l5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_maelstrom
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111416':
+    id: 111416
+    actor_name: Gcl101
+    display_name: It Kills with Fire (Limsa Lominsa)
+    is_placeholder: false
+    level: 30
+    kind: grand_company_maelstrom
+    level_req: 30
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111417':
+    id: 111417
+    actor_name: Gcl301
+    display_name: The Cove
+    is_placeholder: false
+    level: 25
+    kind: grand_company_maelstrom
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111418':
+    id: 111418
+    actor_name: Gcl302
+    display_name: Saving the Stead Instead
+    is_placeholder: false
+    level: 25
+    kind: grand_company_maelstrom
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111419':
+    id: 111419
+    actor_name: Gcl303
+    display_name: It's a Piece of Cake to Bake a Poison Cake
+    is_placeholder: false
+    level: 40
+    kind: grand_company_maelstrom
+    level_req: 40
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111420':
+    id: 111420
+    actor_name: Gcl304
+    display_name: Kobold and the Beautiful
+    is_placeholder: false
+    level: 45
+    kind: grand_company_maelstrom
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111421':
+    id: 111421
+    actor_name: Gcl501
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_maelstrom
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111422':
+    id: 111422
+    actor_name: Gcl502
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_maelstrom
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111423':
+    id: 111423
+    actor_name: Gcl601
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_maelstrom
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111424':
+    id: 111424
+    actor_name: Gcl602
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_maelstrom
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111425':
+    id: 111425
+    actor_name: Gcl603
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_maelstrom
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111426':
+    id: 111426
+    actor_name: Gcl305
+    display_name: Oil Crisis
+    is_placeholder: false
+    level: 50
+    kind: grand_company_maelstrom
+    level_req: 50
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111427':
+    id: 111427
+    actor_name: Gcl102
+    display_name: Alive
+    is_placeholder: false
+    level: 40
+    kind: grand_company_maelstrom
+    level_req: 40
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111428':
+    id: 111428
+    actor_name: Gcl701
+    display_name: The Weakest Link
+    is_placeholder: false
+    level: 45
+    kind: grand_company_maelstrom
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111429':
+    id: 111429
+    actor_name: Gcl103
+    display_name: Deus ex Machina
+    is_placeholder: false
+    level: 45
+    kind: grand_company_maelstrom
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111430':
+    id: 111430
+    actor_name: Gcl104
+    display_name: In for Garuda Wakening (Limsa Lominsa)
+    is_placeholder: false
+    level: 45
+    kind: grand_company_maelstrom
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111431':
+    id: 111431
+    actor_name: Gcl105
+    display_name: Don't Hate the Messenger (Limsa Lominsa)
+    is_placeholder: false
+    level: 45
+    kind: grand_company_maelstrom
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111432':
+    id: 111432
+    actor_name: Gcl106
+    display_name: United We Stand (Limsa Lominsa)
+    is_placeholder: false
+    level: 45
+    kind: grand_company_maelstrom
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111433':
+    id: 111433
+    actor_name: Gcl107
+    display_name: To Kill a Raven (Limsa Lominsa)
+    is_placeholder: false
+    level: 45
+    kind: grand_company_maelstrom
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111434':
+    id: 111434
+    actor_name: Gcl702
+    display_name: '"Patrol, Interrupted"'
+    is_placeholder: false
+    level: 50
+    kind: grand_company_maelstrom
+    level_req: 50
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111601':
+    id: 111601
+    actor_name: Com0g1
+    display_name: Breaking the Seals
+    is_placeholder: false
+    level: 22
+    kind: grand_company_twin_adder
+    level_req: 22
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111602':
+    id: 111602
+    actor_name: Com0g2
+    display_name: Why Did It Have to Be Snakes
+    is_placeholder: false
+    level: 22
+    kind: grand_company_twin_adder
+    level_req: 22
+    eligibility: {type: all}
+  '111603':
+    id: 111603
+    actor_name: Com0g3
+    display_name: Adder's Nest Egg
+    is_placeholder: false
+    level: 22
+    kind: grand_company_twin_adder
+    level_req: 22
+    eligibility: {type: all}
+  '111604':
+    id: 111604
+    actor_name: Com0g4
+    display_name: The Mail Must Get Through
+    is_placeholder: false
+    level: 22
+    kind: grand_company_twin_adder
+    level_req: 22
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111605':
+    id: 111605
+    actor_name: Com0g5
+    display_name: Their Finest Hour
+    is_placeholder: false
+    level: 25
+    kind: grand_company_twin_adder
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111606':
+    id: 111606
+    actor_name: Com0g6
+    display_name: Appetite for Destruction
+    is_placeholder: false
+    level: 25
+    kind: grand_company_twin_adder
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111607':
+    id: 111607
+    actor_name: Com0g7
+    display_name: '"Serenity, Purity, Sanctity"'
+    is_placeholder: false
+    level: 25
+    kind: grand_company_twin_adder
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111608':
+    id: 111608
+    actor_name: Com0g8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_twin_adder
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111609':
+    id: 111609
+    actor_name: Com0g9
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_twin_adder
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111610':
+    id: 111610
+    actor_name: Com5g0
+    display_name: Imperial Devices (Gridania)
+    is_placeholder: false
+    level: 25
+    kind: grand_company_twin_adder
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111611':
+    id: 111611
+    actor_name: Com5g1
+    display_name: Into the Dark (Gridania)
+    is_placeholder: false
+    level: 45
+    kind: grand_company_twin_adder
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111612':
+    id: 111612
+    actor_name: Com5g2
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_twin_adder
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111613':
+    id: 111613
+    actor_name: Com5g3
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_twin_adder
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111614':
+    id: 111614
+    actor_name: Com5g4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_twin_adder
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111615':
+    id: 111615
+    actor_name: Com5g5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_twin_adder
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111616':
+    id: 111616
+    actor_name: Gcg101
+    display_name: It Kills with Fire (Gridania)
+    is_placeholder: false
+    level: 30
+    kind: grand_company_twin_adder
+    level_req: 30
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111617':
+    id: 111617
+    actor_name: Gcg301
+    display_name: Eternal Recurrence
+    is_placeholder: false
+    level: 25
+    kind: grand_company_twin_adder
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111618':
+    id: 111618
+    actor_name: Gcg302
+    display_name: The Pen Is Mightier Than the Spear
+    is_placeholder: false
+    level: 25
+    kind: grand_company_twin_adder
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111619':
+    id: 111619
+    actor_name: Gcg303
+    display_name: Woes of the Botanist
+    is_placeholder: false
+    level: 40
+    kind: grand_company_twin_adder
+    level_req: 40
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111620':
+    id: 111620
+    actor_name: Gcg304
+    display_name: Gone with the Wind
+    is_placeholder: false
+    level: 45
+    kind: grand_company_twin_adder
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111621':
+    id: 111621
+    actor_name: Gcg501
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_twin_adder
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111622':
+    id: 111622
+    actor_name: Gcg502
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_twin_adder
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111623':
+    id: 111623
+    actor_name: Gcg601
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_twin_adder
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111624':
+    id: 111624
+    actor_name: Gcg602
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_twin_adder
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111625':
+    id: 111625
+    actor_name: Gcg603
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_twin_adder
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111626':
+    id: 111626
+    actor_name: Gcg305
+    display_name: A Taste for Death
+    is_placeholder: false
+    level: 50
+    kind: grand_company_twin_adder
+    level_req: 50
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111627':
+    id: 111627
+    actor_name: Gcg102
+    display_name: Two Vans are Better than One
+    is_placeholder: false
+    level: 40
+    kind: grand_company_twin_adder
+    level_req: 40
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111628':
+    id: 111628
+    actor_name: Gcg701
+    display_name: You Don't Have the Rite
+    is_placeholder: false
+    level: 45
+    kind: grand_company_twin_adder
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111629':
+    id: 111629
+    actor_name: Gcg103
+    display_name: Shadow of the Raven
+    is_placeholder: false
+    level: 45
+    kind: grand_company_twin_adder
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111630':
+    id: 111630
+    actor_name: Gcg104
+    display_name: In for Garuda Wakening (Gridania)
+    is_placeholder: false
+    level: 45
+    kind: grand_company_twin_adder
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111631':
+    id: 111631
+    actor_name: Gcg105
+    display_name: Don't Hate the Messenger (Gridania)
+    is_placeholder: false
+    level: 45
+    kind: grand_company_twin_adder
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111632':
+    id: 111632
+    actor_name: Gcg106
+    display_name: United We Stand (Gridania)
+    is_placeholder: false
+    level: 45
+    kind: grand_company_twin_adder
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111633':
+    id: 111633
+    actor_name: Gcg107
+    display_name: To Kill a Raven (Gridania)
+    is_placeholder: false
+    level: 45
+    kind: grand_company_twin_adder
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111634':
+    id: 111634
+    actor_name: Gcg702
+    display_name: Cure for the Common Pox
+    is_placeholder: false
+    level: 50
+    kind: grand_company_twin_adder
+    level_req: 50
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111801':
+    id: 111801
+    actor_name: Com0u1
+    display_name: Career Opportunities
+    is_placeholder: false
+    level: 22
+    kind: grand_company_immortal_flames
+    level_req: 22
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111802':
+    id: 111802
+    actor_name: Com0u2
+    display_name: Kindling a Flame
+    is_placeholder: false
+    level: 22
+    kind: grand_company_immortal_flames
+    level_req: 22
+    eligibility: {type: all}
+  '111803':
+    id: 111803
+    actor_name: Com0u3
+    display_name: Burning a Hole in One's Pocket
+    is_placeholder: false
+    level: 22
+    kind: grand_company_immortal_flames
+    level_req: 22
+    eligibility: {type: all}
+  '111804':
+    id: 111804
+    actor_name: Com0u4
+    display_name: Arms Race
+    is_placeholder: false
+    level: 22
+    kind: grand_company_immortal_flames
+    level_req: 22
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111805':
+    id: 111805
+    actor_name: Com0u5
+    display_name: Burning Man
+    is_placeholder: false
+    level: 25
+    kind: grand_company_immortal_flames
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111806':
+    id: 111806
+    actor_name: Com0u6
+    display_name: Know Your Enemy
+    is_placeholder: false
+    level: 25
+    kind: grand_company_immortal_flames
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111807':
+    id: 111807
+    actor_name: Com0u7
+    display_name: By Fire Reborn
+    is_placeholder: false
+    level: 25
+    kind: grand_company_immortal_flames
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111808':
+    id: 111808
+    actor_name: Com0u8
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_immortal_flames
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111809':
+    id: 111809
+    actor_name: Com0u9
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_immortal_flames
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111810':
+    id: 111810
+    actor_name: Com5u0
+    display_name: Imperial Devices (Ul'dah)
+    is_placeholder: false
+    level: 25
+    kind: grand_company_immortal_flames
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111811':
+    id: 111811
+    actor_name: Com5u1
+    display_name: Into the Dark (Ul'dah)
+    is_placeholder: false
+    level: 45
+    kind: grand_company_immortal_flames
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111812':
+    id: 111812
+    actor_name: Com5u2
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_immortal_flames
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111813':
+    id: 111813
+    actor_name: Com5u3
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_immortal_flames
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111814':
+    id: 111814
+    actor_name: Com5u4
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_immortal_flames
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111815':
+    id: 111815
+    actor_name: Com5u5
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_immortal_flames
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111816':
+    id: 111816
+    actor_name: Gcu101
+    display_name: It Kills with Fire (Ul'dah)
+    is_placeholder: false
+    level: 30
+    kind: grand_company_immortal_flames
+    level_req: 30
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111817':
+    id: 111817
+    actor_name: Gcu301
+    display_name: Prying Eyes
+    is_placeholder: false
+    level: 25
+    kind: grand_company_immortal_flames
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111818':
+    id: 111818
+    actor_name: Gcu302
+    display_name: Different Strokes
+    is_placeholder: false
+    level: 25
+    kind: grand_company_immortal_flames
+    level_req: 25
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111819':
+    id: 111819
+    actor_name: Gcu303
+    display_name: A Weaver and a Mummer
+    is_placeholder: false
+    level: 40
+    kind: grand_company_immortal_flames
+    level_req: 40
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111820':
+    id: 111820
+    actor_name: Gcu304
+    display_name: When Alchemists Cry
+    is_placeholder: false
+    level: 45
+    kind: grand_company_immortal_flames
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111821':
+    id: 111821
+    actor_name: Gcu501
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_immortal_flames
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111822':
+    id: 111822
+    actor_name: Gcu502
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_immortal_flames
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111823':
+    id: 111823
+    actor_name: Gcu601
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_immortal_flames
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111824':
+    id: 111824
+    actor_name: Gcu602
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_immortal_flames
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111825':
+    id: 111825
+    actor_name: Gcu603
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: grand_company_immortal_flames
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '111826':
+    id: 111826
+    actor_name: Gcu305
+    display_name: Challenge Accepted
+    is_placeholder: false
+    level: 50
+    kind: grand_company_immortal_flames
+    level_req: 50
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111827':
+    id: 111827
+    actor_name: Gcu102
+    display_name: '"Like Father, Like Son"'
+    is_placeholder: false
+    level: 40
+    kind: grand_company_immortal_flames
+    level_req: 40
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111828':
+    id: 111828
+    actor_name: Gcu701
+    display_name: '"Gore a Lizard, Hurry"'
+    is_placeholder: false
+    level: 45
+    kind: grand_company_immortal_flames
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111829':
+    id: 111829
+    actor_name: Gcu103
+    display_name: Careless Whispers
+    is_placeholder: false
+    level: 45
+    kind: grand_company_immortal_flames
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111830':
+    id: 111830
+    actor_name: Gcu104
+    display_name: In for Garuda Wakening (Ul'dah)
+    is_placeholder: false
+    level: 45
+    kind: grand_company_immortal_flames
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111831':
+    id: 111831
+    actor_name: Gcu105
+    display_name: Don't Hate the Messenger (Ul'dah)
+    is_placeholder: false
+    level: 45
+    kind: grand_company_immortal_flames
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111832':
+    id: 111832
+    actor_name: Gcu106
+    display_name: United We Stand (Ul'dah)
+    is_placeholder: false
+    level: 45
+    kind: grand_company_immortal_flames
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111833':
+    id: 111833
+    actor_name: Gcu107
+    display_name: To Kill a Raven (Ul'dah)
+    is_placeholder: false
+    level: 45
+    kind: grand_company_immortal_flames
+    level_req: 45
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '111834':
+    id: 111834
+    actor_name: Gcu702
+    display_name: '"Mess with the Goat, Get the Horns"'
+    is_placeholder: false
+    level: 50
+    kind: grand_company_immortal_flames
+    level_req: 50
+    eligibility: {type: discipline, discipline: war_or_magic}
+  '120001':
+    id: 120001
+    actor_name: PgConv
+    display_name: The Collector
+    is_placeholder: false
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120002':
+    id: 120002
+    actor_name: PgConv
+    display_name: Readying the Rose
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120003':
+    id: 120003
+    actor_name: PgConv
+    display_name: Tools of the Trade
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120004':
+    id: 120004
+    actor_name: PgConv
+    display_name: All Out of Ingots
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120005':
+    id: 120005
+    actor_name: PgConv
+    display_name: Baderon's New Sword
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120006':
+    id: 120006
+    actor_name: PgConv
+    display_name: Baderon's New Clothes
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120007':
+    id: 120007
+    actor_name: PgConv
+    display_name: Baderon's New Counter
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120008':
+    id: 120008
+    actor_name: PgConv
+    display_name: Baderon's New Shoes
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120009':
+    id: 120009
+    actor_name: PgConv
+    display_name: Baderon's New Barbuts
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120010':
+    id: 120010
+    actor_name: PgConv
+    display_name: Baderon's New Bands
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120011':
+    id: 120011
+    actor_name: PgConv
+    display_name: Baderon's New Soles
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120012':
+    id: 120012
+    actor_name: PgConv
+    display_name: Baderon's New Breakfast
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120013':
+    id: 120013
+    actor_name: PgConv
+    display_name: Got Ingots
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120014':
+    id: 120014
+    actor_name: PgConv
+    display_name: Ship Shape
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120015':
+    id: 120015
+    actor_name: PgConv
+    display_name: A Want of Weapons
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120016':
+    id: 120016
+    actor_name: PgConv
+    display_name: The Mad Hatter
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120017':
+    id: 120017
+    actor_name: PgConv
+    display_name: The Mad Fisher
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120018':
+    id: 120018
+    actor_name: PgConv
+    display_name: The Mad Tanner
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120019':
+    id: 120019
+    actor_name: PgConv
+    display_name: Seeing Sallets to the See
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120020':
+    id: 120020
+    actor_name: PgConv
+    display_name: A Step Ahead
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120021':
+    id: 120021
+    actor_name: PgConv
+    display_name: Mailed Sailors
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120022':
+    id: 120022
+    actor_name: PgConv
+    display_name: 2 x 2 Eyes
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120023':
+    id: 120023
+    actor_name: PgConv
+    display_name: A Sticky Situation
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120024':
+    id: 120024
+    actor_name: PgConv
+    display_name: Tall, Cool One
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120025':
+    id: 120025
+    actor_name: PgConv
+    display_name: The Captain's Cravings
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120026':
+    id: 120026
+    actor_name: PgConv
+    display_name: A Feast Fit for an Admiral
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120027':
+    id: 120027
+    actor_name: PgConv
+    display_name: ''
+    is_placeholder: true
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120028':
+    id: 120028
+    actor_name: PgConv
+    display_name: ''
+    is_placeholder: true
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120029':
+    id: 120029
+    actor_name: PgConv
+    display_name: ''
+    is_placeholder: true
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120030':
+    id: 120030
+    actor_name: PgConv
+    display_name: ''
+    is_placeholder: true
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120031':
+    id: 120031
+    actor_name: PgConv
+    display_name: ''
+    is_placeholder: true
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120032':
+    id: 120032
+    actor_name: PgConv
+    display_name: ''
+    is_placeholder: true
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120033':
+    id: 120033
+    actor_name: PgConv
+    display_name: ''
+    is_placeholder: true
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120034':
+    id: 120034
+    actor_name: PgConv
+    display_name: ''
+    is_placeholder: true
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120035':
+    id: 120035
+    actor_name: PgAeth
+    display_name: Skull Valley Delivery
+    is_placeholder: false
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120036':
+    id: 120036
+    actor_name: PgAeth
+    display_name: Running Rings
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120037':
+    id: 120037
+    actor_name: PgAeth
+    display_name: Supper at the Skull
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120038':
+    id: 120038
+    actor_name: PgAeth
+    display_name: Wear and Tear
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120039':
+    id: 120039
+    actor_name: PgAeth
+    display_name: Building Bridges
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120040':
+    id: 120040
+    actor_name: PgAeth
+    display_name: Under Foot
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120041':
+    id: 120041
+    actor_name: PgAeth
+    display_name: Going Brandanas
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120042':
+    id: 120042
+    actor_name: PgAeth
+    display_name: Feeding the Trainees
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120043':
+    id: 120043
+    actor_name: PgAeth
+    display_name: Fruits of a Vintner's Whinings
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120044':
+    id: 120044
+    actor_name: PgAeth
+    display_name: Watching the Shore
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120045':
+    id: 120045
+    actor_name: PgAeth
+    display_name: The Last Supper
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120046':
+    id: 120046
+    actor_name: PgAeth
+    display_name: Outfitting the Shore
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120047':
+    id: 120047
+    actor_name: PgAeth
+    display_name: High Stakes
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120048':
+    id: 120048
+    actor_name: PgAeth
+    display_name: Shoeing the Shore
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120049':
+    id: 120049
+    actor_name: PgAeth
+    display_name: Brand New Brands
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120050':
+    id: 120050
+    actor_name: PgAeth
+    display_name: Suffering Soldiers
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120051':
+    id: 120051
+    actor_name: PgAeth
+    display_name: Premiums Paid
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120052':
+    id: 120052
+    actor_name: PgAeth
+    display_name: Watching the Knoll
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120053':
+    id: 120053
+    actor_name: PgAeth
+    display_name: A Meal to Remember
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120054':
+    id: 120054
+    actor_name: PgAeth
+    display_name: ''
+    is_placeholder: true
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120055':
+    id: 120055
+    actor_name: PgAeth
+    display_name: ''
+    is_placeholder: true
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120056':
+    id: 120056
+    actor_name: PgAeth
+    display_name: ''
+    is_placeholder: true
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120057':
+    id: 120057
+    actor_name: PgAeth
+    display_name: ''
+    is_placeholder: true
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120058':
+    id: 120058
+    actor_name: PgAeth
+    display_name: ''
+    is_placeholder: true
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120059':
+    id: 120059
+    actor_name: PgAeth
+    display_name: Training and Trading
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120060':
+    id: 120060
+    actor_name: PgAeth
+    display_name: Training and Tailoring
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120061':
+    id: 120061
+    actor_name: PgAeth
+    display_name: Training and Trees
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120062':
+    id: 120062
+    actor_name: PgAeth
+    display_name: Training and Tanning
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120063':
+    id: 120063
+    actor_name: PgAeth
+    display_name: Rings Around the Rock
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120064':
+    id: 120064
+    actor_name: PgAeth
+    display_name: Staves to Fashion
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120065':
+    id: 120065
+    actor_name: PgAeth
+    display_name: Training and Eating
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120066':
+    id: 120066
+    actor_name: PgAeth
+    display_name: Just Desserts
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120067':
+    id: 120067
+    actor_name: PgAeth
+    display_name: Waiting on Weapons
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120068':
+    id: 120068
+    actor_name: PgAeth
+    display_name: Dead Ringers
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120069':
+    id: 120069
+    actor_name: PgAeth
+    display_name: A Job Well Done
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120201':
+    id: 120201
+    actor_name: PgConv
+    display_name: A Mother's Metallurgy
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120202':
+    id: 120202
+    actor_name: PgConv
+    display_name: A Mother's Frippery
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120203':
+    id: 120203
+    actor_name: PgConv
+    display_name: A Mother's Carpentry
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120204':
+    id: 120204
+    actor_name: PgConv
+    display_name: A Mother's Booties
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120205':
+    id: 120205
+    actor_name: PgConv
+    display_name: A Mother's Foundry
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120206':
+    id: 120206
+    actor_name: PgConv
+    display_name: A Mother's Jewelry
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120207':
+    id: 120207
+    actor_name: PgConv
+    display_name: A Mother's Delicacies
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120208':
+    id: 120208
+    actor_name: PgConv
+    display_name: A Mother's Muselix
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120209':
+    id: 120209
+    actor_name: PgConv
+    display_name: It's All in the File
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120210':
+    id: 120210
+    actor_name: PgConv
+    display_name: Quelling Bloody Rumors
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120211':
+    id: 120211
+    actor_name: PgConv
+    display_name: Shields for the Masses
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120212':
+    id: 120212
+    actor_name: PgConv
+    display_name: Canes for the Citizens
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120213':
+    id: 120213
+    actor_name: PgConv
+    display_name: High Tension
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120214':
+    id: 120214
+    actor_name: PgConv
+    display_name: Strapped for Straps
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120215':
+    id: 120215
+    actor_name: PgConv
+    display_name: Fire and Hide
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120216':
+    id: 120216
+    actor_name: PgConv
+    display_name: Choke Hold
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120217':
+    id: 120217
+    actor_name: PgConv
+    display_name: Tending to Tendons
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120218':
+    id: 120218
+    actor_name: PgConv
+    display_name: The Band's Bands
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120219':
+    id: 120219
+    actor_name: PgConv
+    display_name: Mixing It Up
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120220':
+    id: 120220
+    actor_name: PgConv
+    display_name: Better Baker's Bounty
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120221':
+    id: 120221
+    actor_name: PgAeth
+    display_name: Training in Bentbranch
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120222':
+    id: 120222
+    actor_name: PgAeth
+    display_name: Clearing Bentbranch
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120223':
+    id: 120223
+    actor_name: PgAeth
+    display_name: Bowing to Pressure
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120224':
+    id: 120224
+    actor_name: PgAeth
+    display_name: Work of Friction
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120225':
+    id: 120225
+    actor_name: PgAeth
+    display_name: A Little Rusty
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120226':
+    id: 120226
+    actor_name: PgAeth
+    display_name: Dusting the Knuckles
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120227':
+    id: 120227
+    actor_name: PgAeth
+    display_name: Keeping It Green
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120228':
+    id: 120228
+    actor_name: PgAeth
+    display_name: On a Full Belly
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120229':
+    id: 120229
+    actor_name: PgAeth
+    display_name: Pole Positioning
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120230':
+    id: 120230
+    actor_name: PgAeth
+    display_name: Hungry Like the Wolves
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120231':
+    id: 120231
+    actor_name: PgAeth
+    display_name: Re-crating the Scene
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120232':
+    id: 120232
+    actor_name: PgAeth
+    display_name: Clearing Nine Ivies
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120233':
+    id: 120233
+    actor_name: PgAeth
+    display_name: Springripple Rising
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120234':
+    id: 120234
+    actor_name: PgAeth
+    display_name: In Arm's Reach
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120235':
+    id: 120235
+    actor_name: PgAeth
+    display_name: Arboreal Alchemy
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120236':
+    id: 120236
+    actor_name: PgAeth
+    display_name: A Well-Deserved Dinner
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120237':
+    id: 120237
+    actor_name: PgAeth
+    display_name: Driving up the Wall
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120238':
+    id: 120238
+    actor_name: PgAeth
+    display_name: Back in the Harness
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120239':
+    id: 120239
+    actor_name: PgAeth
+    display_name: Training in Emerald Moss
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120240':
+    id: 120240
+    actor_name: PgAeth
+    display_name: Clearing Emerald Moss
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120241':
+    id: 120241
+    actor_name: PgAeth
+    display_name: In Sod We Rust
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120242':
+    id: 120242
+    actor_name: PgAeth
+    display_name: Knuckling Down
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120243':
+    id: 120243
+    actor_name: PgAeth
+    display_name: Growing Strains
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120244':
+    id: 120244
+    actor_name: PgAeth
+    display_name: Seafood Smorgasbord
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120245':
+    id: 120245
+    actor_name: PgAeth
+    display_name: Restocking the Stockade
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120246':
+    id: 120246
+    actor_name: PgAeth
+    display_name: Morbol Measures
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120247':
+    id: 120247
+    actor_name: PgAeth
+    display_name: Plinks Aplenty
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120248':
+    id: 120248
+    actor_name: PgAeth
+    display_name: Harnessing Help
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120401':
+    id: 120401
+    actor_name: PgConv
+    display_name: Momodi's Dancing Daggers
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120402':
+    id: 120402
+    actor_name: PgConv
+    display_name: Momodi's Budget Breeches
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120403':
+    id: 120403
+    actor_name: PgConv
+    display_name: Momodi's Sturdy Supports
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120404':
+    id: 120404
+    actor_name: PgConv
+    display_name: Momodi's Slashed Shoes
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120405':
+    id: 120405
+    actor_name: PgConv
+    display_name: Momodi's Sturdy Suits
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120406':
+    id: 120406
+    actor_name: PgConv
+    display_name: Momodi's Radiant Rings
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120407':
+    id: 120407
+    actor_name: PgConv
+    display_name: Momodi's Condiment Conundrum
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120408':
+    id: 120408
+    actor_name: PgConv
+    display_name: Momodi's Breakfast Bread
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120409':
+    id: 120409
+    actor_name: PgConv
+    display_name: Pointy Props
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120410':
+    id: 120410
+    actor_name: PgConv
+    display_name: Just for Kecks
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120411':
+    id: 120411
+    actor_name: PgConv
+    display_name: Pants Make the Man
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120412':
+    id: 120412
+    actor_name: PgConv
+    display_name: Holes in Their Defense
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120413':
+    id: 120413
+    actor_name: PgConv
+    display_name: The Walk of Death
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120414':
+    id: 120414
+    actor_name: PgConv
+    display_name: Showing Some Leg
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120415':
+    id: 120415
+    actor_name: PgConv
+    display_name: Battered and Bent
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120416':
+    id: 120416
+    actor_name: PgConv
+    display_name: A Scarcity of Scepters
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120417':
+    id: 120417
+    actor_name: PgConv
+    display_name: Pleasure and Pain
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120418':
+    id: 120418
+    actor_name: PgConv
+    display_name: In the Sultana's Wake
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120419':
+    id: 120419
+    actor_name: PgConv
+    display_name: Exports of Import
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120420':
+    id: 120420
+    actor_name: PgConv
+    display_name: Fertile Lies
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120421':
+    id: 120421
+    actor_name: PgConv
+    display_name: A Blind Fool
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120422':
+    id: 120422
+    actor_name: PgConv
+    display_name: Finger Food
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120423':
+    id: 120423
+    actor_name: PgAeth
+    display_name: Hammering the Point
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120424':
+    id: 120424
+    actor_name: PgAeth
+    display_name: Hanging by a Thread
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120425':
+    id: 120425
+    actor_name: PgAeth
+    display_name: Pointed Ambitions
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120426':
+    id: 120426
+    actor_name: PgAeth
+    display_name: World-weary Souls
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120427':
+    id: 120427
+    actor_name: PgAeth
+    display_name: Arming the Unarmed
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120428':
+    id: 120428
+    actor_name: PgAeth
+    display_name: A Shining Example
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120429':
+    id: 120429
+    actor_name: PgAeth
+    display_name: Saint Allene's Fire
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120430':
+    id: 120430
+    actor_name: PgAeth
+    display_name: Irrational Behavior
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120431':
+    id: 120431
+    actor_name: PgAeth
+    display_name: Treating Steel
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120432':
+    id: 120432
+    actor_name: PgAeth
+    display_name: A Drybone Induction
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120433':
+    id: 120433
+    actor_name: PgAeth
+    display_name: Exposed to the Elements
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120434':
+    id: 120434
+    actor_name: PgAeth
+    display_name: Molten Metal
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120435':
+    id: 120435
+    actor_name: PgAeth
+    display_name: Off With Their Heads
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120436':
+    id: 120436
+    actor_name: PgAeth
+    display_name: Camp Drybone Cares
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120437':
+    id: 120437
+    actor_name: PgAeth
+    display_name: Provisioning Drybone
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120438':
+    id: 120438
+    actor_name: PgAeth
+    display_name: Tender Victuals
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120439':
+    id: 120439
+    actor_name: PgAeth
+    display_name: Blue in the Eye
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120440':
+    id: 120440
+    actor_name: PgAeth
+    display_name: A Horizon Promotion
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120441':
+    id: 120441
+    actor_name: PgAeth
+    display_name: Busier Than the Blades
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120442':
+    id: 120442
+    actor_name: PgAeth
+    display_name: Looking to the Horizon
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120443':
+    id: 120443
+    actor_name: PgAeth
+    display_name: Act of Pure Weevil
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120444':
+    id: 120444
+    actor_name: PgAeth
+    display_name: I Would Walk 500 Malms
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120445':
+    id: 120445
+    actor_name: PgAeth
+    display_name: Buckling Under
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120446':
+    id: 120446
+    actor_name: PgAeth
+    display_name: Some Like It Wet
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120447':
+    id: 120447
+    actor_name: PgAeth
+    display_name: Preserving the Region
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120448':
+    id: 120448
+    actor_name: PgAeth
+    display_name: A Bluefog Induction
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120449':
+    id: 120449
+    actor_name: PgAeth
+    display_name: A Spot in the Shade
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120450':
+    id: 120450
+    actor_name: PgAeth
+    display_name: Provisioning Broken Water
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120451':
+    id: 120451
+    actor_name: PgAeth
+    display_name: A Broken Water Promotion
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '120452':
+    id: 120452
+    actor_name: PgAeth
+    display_name: Fire on the Water
+    is_placeholder: false
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '121026':
+    id: 121026
+    actor_name: PgAcce
+    display_name: ''
+    is_placeholder: true
+    level: 10
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '121027':
+    id: 121027
+    actor_name: PgHarvestPointEncounter
+    display_name: From the Cracks
+    is_placeholder: false
+    level: null
+    kind: unknown
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180001':
+    id: 180001
+    actor_name: Scetesttxt
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180002':
+    id: 180002
+    actor_name: Testscenariob
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180003':
+    id: 180003
+    actor_name: Testscenarioc
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180004':
+    id: 180004
+    actor_name: Testscenariod
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180005':
+    id: 180005
+    actor_name: Scealphaa
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180006':
+    id: 180006
+    actor_name: Scecuttest
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180007':
+    id: 180007
+    actor_name: Dftalphaa
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180008':
+    id: 180008
+    actor_name: Scedummy01
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180009':
+    id: 180009
+    actor_name: Scedummy02
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180010':
+    id: 180010
+    actor_name: Scedummy03
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180011':
+    id: 180011
+    actor_name: Scedummy04
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180012':
+    id: 180012
+    actor_name: Scedummy05
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180013':
+    id: 180013
+    actor_name: Scedummy06
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180014':
+    id: 180014
+    actor_name: Scedummy07
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180015':
+    id: 180015
+    actor_name: Scedummy08
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180016':
+    id: 180016
+    actor_name: Scedummy09
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180017':
+    id: 180017
+    actor_name: Scedummy10
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180018':
+    id: 180018
+    actor_name: Scedummy11
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180019':
+    id: 180019
+    actor_name: Scedummy12
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180020':
+    id: 180020
+    actor_name: Scedummy13
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180021':
+    id: 180021
+    actor_name: Scedummy14
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180022':
+    id: 180022
+    actor_name: Scedummy15
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180023':
+    id: 180023
+    actor_name: Scedummy16
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180024':
+    id: 180024
+    actor_name: Scedummy17
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180025':
+    id: 180025
+    actor_name: Scedummy18
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180026':
+    id: 180026
+    actor_name: Scedummy19
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180027':
+    id: 180027
+    actor_name: Scedummy20
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180028':
+    id: 180028
+    actor_name: Scedummy21
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180029':
+    id: 180029
+    actor_name: Scedummy22
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180030':
+    id: 180030
+    actor_name: Scedummy23
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180031':
+    id: 180031
+    actor_name: Scedummy24
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180032':
+    id: 180032
+    actor_name: Scedummy25
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180033':
+    id: 180033
+    actor_name: Scedummy26
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180034':
+    id: 180034
+    actor_name: Scedummy27
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180035':
+    id: 180035
+    actor_name: Scedummy28
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180036':
+    id: 180036
+    actor_name: Scedummy29
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180037':
+    id: 180037
+    actor_name: Scedummy30
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180038':
+    id: 180038
+    actor_name: Scedummy31
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}
+  '180039':
+    id: 180039
+    actor_name: Scedummy32
+    display_name: ''
+    is_placeholder: true
+    level: null
+    kind: dev_debris
+    level_req: 10
+    eligibility: {type: unclassified, raw_text: 戦闘系スキル}

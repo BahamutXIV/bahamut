@@ -1,0 +1,24 @@
+-- Generated from {{ source_glob }} by python -m tools.codegen. Do not edit.
+DROP TABLE IF EXISTS `zone_entrances`;
+CREATE TABLE IF NOT EXISTS `zone_entrances` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `zone_id` int(10) unsigned NOT NULL,
+  `private_area_name` varchar(32) DEFAULT NULL,
+  `spawn_type` tinyint(3) unsigned NOT NULL DEFAULT 0,
+  `spawn_x` float NOT NULL,
+  `spawn_y` float NOT NULL,
+  `spawn_z` float NOT NULL,
+  `spawn_rotation` float NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+{% for line in constants %}
+{{ line }}
+{% endfor %}
+
+{% for row in rows %}
+{% for line in row.comment_lines %}
+{{ line }}
+{% endfor %}
+INSERT INTO `zone_entrances` VALUES ({{ row.sql_values | join(", ") }});
+{% endfor %}

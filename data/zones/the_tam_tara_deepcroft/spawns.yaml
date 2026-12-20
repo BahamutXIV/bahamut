@@ -1,0 +1,261 @@
+spawns:
+  - id: 2924
+    actor_class_id: 1280083
+    unique_id: 'Tamtaradeeprcroft_Aetherytegate_Exit'
+    zone_id: 158
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 314.801
+    position_y: -36.200
+    position_z: -167.843
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2931
+    actor_class_id: 5900015
+    unique_id: 'Tam_Tara_Deepcroft_Door_3598'
+    zone_id: 158
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 82.486
+    position_y: -35.890
+    position_z: -136.393
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 312
+      map_obj_instance: 3598
+      opening_active_target: 0
+  - id: 2932
+    actor_class_id: 1500043
+    unique_id: 'Tam_Tara_Battlewarden'
+    zone_id: 158
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 307.500
+    position_y: -35.000
+    position_z: -176.000
+    rotation: 0.750
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2945
+    actor_class_id: 5900015
+    unique_id: 'Tam_Tara_Deepcroft_Door_3599'
+    zone_id: 158
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 144.102
+    position_y: -35.890
+    position_z: -131.444
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 312
+      map_obj_instance: 3599
+      opening_active_target: 0
+  - id: 2946
+    actor_class_id: 5900015
+    unique_id: 'Tam_Tara_Deepcroft_Door_3600'
+    zone_id: 158
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 92.862
+    position_y: -35.890
+    position_z: -15.898
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 312
+      map_obj_instance: 3600
+      opening_active_target: 0
+  - id: 2947
+    actor_class_id: 5900015
+    unique_id: 'Tam_Tara_Deepcroft_Door_3601'
+    zone_id: 158
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 167.740
+    position_y: -34.890
+    position_z: -48.898
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 312
+      map_obj_instance: 3601
+      opening_active_target: 0
+  - id: 2948
+    actor_class_id: 5900015
+    unique_id: 'Tam_Tara_Deepcroft_Door_3602'
+    zone_id: 158
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 207.883
+    position_y: -35.890
+    position_z: -35.144
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 312
+      map_obj_instance: 3602
+      opening_active_target: 0
+  - id: 2949
+    actor_class_id: 5900015
+    unique_id: 'Tam_Tara_Deepcroft_Door_3603'
+    zone_id: 158
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 303.937
+    position_y: -35.890
+    position_z: -188.645
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 312
+      map_obj_instance: 3603
+      opening_active_target: 0
+  - id: 2950
+    actor_class_id: 5900015
+    unique_id: 'Tam_Tara_Deepcroft_Door_3604'
+    zone_id: 158
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 341.147
+    position_y: -38.889
+    position_z: -142.963
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 312
+      map_obj_instance: 3604
+      opening_active_target: 0
+  - id: 2951
+    actor_class_id: 5900015
+    unique_id: 'Tam_Tara_Deepcroft_Door_3605'
+    zone_id: 158
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 400.000
+    position_y: -43.890
+    position_z: -31.690
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 312
+      map_obj_instance: 3605
+      opening_active_target: 0
+  - id: 2952
+    actor_class_id: 5900015
+    unique_id: 'Tam_Tara_Deepcroft_Door_3606'
+    zone_id: 158
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 176.023
+    position_y: -55.890
+    position_z: -163.488
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 312
+      map_obj_instance: 3606
+      opening_active_target: 0
+  - id: 2953
+    actor_class_id: 5900015
+    unique_id: 'Tam_Tara_Deepcroft_Door_3607'
+    zone_id: 158
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 160.041
+    position_y: -55.890
+    position_z: -48.111
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 312
+      map_obj_instance: 3607
+      opening_active_target: 0
+  - id: 2954
+    actor_class_id: 5900015
+    unique_id: 'Tam_Tara_Deepcroft_Door_3608'
+    zone_id: 158
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 176.012
+    position_y: -55.890
+    position_z: -29.063
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 312
+      map_obj_instance: 3608
+      opening_active_target: 0
+  - id: 2955
+    actor_class_id: 5900015
+    unique_id: 'Tam_Tara_Deepcroft_Door_3609'
+    zone_id: 158
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 271.955
+    position_y: -63.890
+    position_z: -125.587
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 312
+      map_obj_instance: 3609
+      opening_active_target: 0
+  - id: 2956
+    actor_class_id: 5900015
+    unique_id: 'Tam_Tara_Deepcroft_Door_3649'
+    zone_id: 158
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 272.075
+    position_y: -6.890
+    position_z: -264.150
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 312
+      map_obj_instance: 3649
+      opening_active_target: 0

@@ -1,0 +1,15 @@
+{% import "lua_tables.j2" as lua %}
+-----------------------------------
+-- {{ title }}
+-- GENERATED from {{ origin }}; names pinned in {{ sources | join(" and ") }}. Do not edit.
+-----------------------------------
+
+bahamut = bahamut or {}
+
+{{ lua.table(primary) }}
+{{ lua.tables(tables) }}
+bahamut.emoteData = {
+{% for row in rows %}
+    [{{ row.id }}] = {animId = {{ row.anim_id }}, descId = {{ row.desc_id }}},
+{% endfor %}
+}

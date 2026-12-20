@@ -1,0 +1,29 @@
+guildleve_id: 11601
+objective_mode: kill_all
+content_area_name: SimpleContentGL11601
+# Catalog display target 3205702 (naked mole) uses actor class 2205702
+# (MoleMoleStandard), the class of that name, as a calibration.
+target_actor_classes: [2205702]
+markers:
+  # Bahamut-authored encounter centers around the Camp Black Brush position.
+  - index: 0
+    zone_id: 170
+    x: -69.888
+    y: 184.095
+    z: -462.865
+    radius: 15.0
+    anchor_battle_npc_id: 61601003
+  - index: 1
+    zone_id: 170
+    x: -59.888
+    y: 184.095
+    z: -462.865
+    radius: 15.0
+    anchor_battle_npc_id: 61601004
+  - index: 2
+    zone_id: 170
+    x: -64.888
+    y: 184.095
+    z: -457.865
+    radius: 15.0
+    anchor_battle_npc_id: 61601005

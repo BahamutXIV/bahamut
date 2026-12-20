@@ -1,0 +1,37 @@
+guildleve_id: 10852
+objective_mode: kill_all
+content_area_name: SimpleContentGL10852
+kill_objective_codes: [10031]
+# Catalog mob display IDs use actor classes of the same name, a calibration.
+target_actor_classes_by_aim:
+  - [2205401]
+  - [2205401]
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [60852000, 60852001, 60852002]
+  - [60852003, 60852004, 60852005, 60852006, 60852007]
+  - []
+  - []
+markers:
+  - index: 0
+    zone_id: 128
+    x: 577.470
+    y: 54.520
+    z: -1.200
+    radius: 15.0
+    anchor_battle_npc_id: 60852008
+  - index: 1
+    zone_id: 128
+    x: 587.470
+    y: 54.520
+    z: -1.200
+    radius: 15.0
+    anchor_battle_npc_id: 60852009
+  - index: 2
+    zone_id: 128
+    x: 582.470
+    y: 54.520
+    z: 3.800
+    radius: 15.0
+    anchor_battle_npc_id: 60852010

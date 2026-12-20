@@ -1,0 +1,40 @@
+guildleve_id: 1020
+objective_mode: kill_all
+kill_objective_codes: [12001]
+content_area_name: SimpleContentGL1020
+faction:
+  id: 1
+  credit_reward: 10
+# Catalog mob display IDs 3110702, 3110703 map to the actor classes with the same number plus 100000 (Arges, Brontes).
+target_actor_classes_by_aim:
+  - [2210701]
+  - [2210702]
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [64020000]
+  - [64020001]
+  - []
+  - []
+markers:
+  - index: 0
+    zone_id: 135
+    x: -501.838
+    y: 70.041
+    z: -2324.509
+    radius: 15.0
+    anchor_battle_npc_id: 64020002
+  - index: 1
+    zone_id: 135
+    x: 1.544
+    y: 62.500
+    z: -2239.507
+    radius: 15.0
+    anchor_battle_npc_id: 64020003
+  - index: 2
+    zone_id: 135
+    x: -496.838
+    y: 70.041
+    z: -2319.509
+    radius: 15.0
+    anchor_battle_npc_id: 64020004

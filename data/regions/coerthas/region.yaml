@@ -1,0 +1,20 @@
+# weather_pool is the fallback pool generated into sql/region_weather_pool.sql;
+# the weather rotation comes from weather_rotation.yaml. The place-name list is
+# reference only and never decides zone or weather membership.
+region: 102
+name: Coerthas
+class_path_patterns:
+  - /Area/Zone/ZoneMasterRocR0
+reference_place_names: ["Coerthas Central Highlands", "Coerthas Central Lowlands", "Coerthas Eastern Highlands", "Coerthas Eastern Lowlands", "Coerthas Western Highlands", "Dzemael Darkhold", "The Aurum Vale"]
+weather_pool:
+  - 8001
+  - 8002
+  - 8003
+  - 8004
+  - 8006
+  - 8007
+  - 8028
+  - 8030
+  - 8031
+  - 8032
+  - 8065

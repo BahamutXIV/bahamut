@@ -1,0 +1,391 @@
+spawns:
+  - id: 778
+    actor_class_id: 1280064
+    unique_id: 'Camp_Emeraldmoss_Aetheryte'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1052.000
+    position_y: 20.000
+    position_z: -1760.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 787
+    actor_class_id: 1280073
+    unique_id: 'Treespeak_Aetherytegate'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -885.977
+    position_y: 34.565
+    position_z: -2187.336
+    rotation: -0.523
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 788
+    actor_class_id: 1280074
+    unique_id: 'Aldersprings_Aetherytegate'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1567.000
+    position_y: 17.000
+    position_z: -2593.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 789
+    actor_class_id: 1280075
+    unique_id: 'Lasthold_Aetherytegate'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -801.000
+    position_y: 32.000
+    position_z: -2792.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 796
+    actor_class_id: 1280082
+    unique_id: 'Muntuycellars_Aetherytegate'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -689.000
+    position_y: -15.000
+    position_z: -2065.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 981
+    actor_class_id: 1000671
+    unique_id: 'Miraudont'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1047.550
+    position_y: 20.600
+    position_z: -1744.680
+    rotation: -0.380
+    actor_state: 0
+    animation_id: 1056
+    custom_display_name: null
+  - id: 983
+    actor_class_id: 1500096
+    unique_id: 'Bubunakka'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1046.800
+    position_y: 20.390
+    position_z: -1768.750
+    rotation: -0.780
+    actor_state: 0
+    animation_id: 1041
+    custom_display_name: null
+  - id: 984
+    actor_class_id: 1600121
+    unique_id: 'Maenne'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1049.490
+    position_y: 20.350
+    position_z: -1771.810
+    rotation: -1.070
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 985
+    actor_class_id: 1500261
+    unique_id: 'Emanuel'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1046.890
+    position_y: 20.500
+    position_z: -1773.950
+    rotation: -1.540
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 986
+    actor_class_id: 1500070
+    unique_id: 'Rdyunbu'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1045.870
+    position_y: 20.510
+    position_z: -1771.250
+    rotation: -0.760
+    actor_state: 0
+    animation_id: 1017
+    custom_display_name: null
+  - id: 2126
+    actor_class_id: 1001339
+    unique_id: 'Proscen'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -589.930
+    position_y: 2.200
+    position_z: -2435.780
+    rotation: -1.440
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2127
+    actor_class_id: 1001827
+    unique_id: 'Waldomar'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -547.076
+    position_y: 4.000
+    position_z: -2463.830
+    rotation: -1.850
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2128
+    actor_class_id: 1001340
+    unique_id: 'Tanguistl'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -613.753
+    position_y: 4.026
+    position_z: -2458.770
+    rotation: 1.264
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2129
+    actor_class_id: 1001345
+    unique_id: 'Eadbert'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -674.727
+    position_y: 4.072
+    position_z: -2498.260
+    rotation: -0.651
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2130
+    actor_class_id: 1001344
+    unique_id: 'Drystan'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -672.574
+    position_y: 4.120
+    position_z: -2492.200
+    rotation: -2.380
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2832
+    actor_class_id: 1001341
+    unique_id: 'Comoere'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -600.000
+    position_y: 4.800
+    position_z: -2487.000
+    rotation: -0.730
+    actor_state: 0
+    animation_id: 1031
+    custom_display_name: null
+  - id: 2833
+    actor_class_id: 1500342
+    unique_id: 'Militia_Captain_Rontremont'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -601.500
+    position_y: 4.470
+    position_z: -2484.000
+    rotation: -1.500
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2834
+    actor_class_id: 1500320
+    unique_id: 'Militia_Quartermaster_Dhebipolaali'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -599.470
+    position_y: 4.800
+    position_z: -2483.300
+    rotation: -1.500
+    actor_state: 0
+    animation_id: 1015
+    custom_display_name: null
+  - id: 2835
+    actor_class_id: 1500431
+    unique_id: 'Oscarlet'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -600.700
+    position_y: 4.040
+    position_z: -2476.000
+    rotation: -0.900
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2904
+    actor_class_id: 1500036
+    unique_id: 'Emerald_Moss_Battlewarden'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1042.000
+    position_y: 20.600
+    position_z: -1760.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2906
+    actor_class_id: 1500040
+    unique_id: 'Treespeak_Battlewarden'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -880.943
+    position_y: 32.694
+    position_z: -2184.196
+    rotation: -0.471
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2911
+    actor_class_id: 1500275
+    unique_id: 'Terremiaux'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -615.500
+    position_y: 4.030
+    position_z: -2463.400
+    rotation: 1.260
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3085
+    actor_class_id: 1001835
+    unique_id: 'Serpent_Commander_Vorsaile'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -750.000
+    position_y: 15.000
+    position_z: -2200.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3150
+    actor_class_id: 1090196
+    unique_id: 'Etc1g1_Extinguished_Hearth_1'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1538.210
+    position_y: 32.100
+    position_z: -1759.280
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3238
+    actor_class_id: 1090008
+    unique_id: 'Com0g4_Battle_Entry'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -636.610
+    position_y: 18.129
+    position_z: -2031.650
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111604
+  # quest-route placement shown only to holders of quest 110160 (Arc200).
+  - id: 3327
+    actor_class_id: 1090008
+    unique_id: 'Arc200_Fence_Trigger'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1067.160
+    position_y: 20.293
+    position_z: -1764.700
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110160
+  # quest-route placement shown only to holders of quest 110261 (Cnj300).
+  - id: 3336
+    actor_class_id: 1000505
+    unique_id: 'Cnj300_Morys_Forest_Border'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1602.120
+    position_y: 32.600
+    position_z: -1854.220
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110261
+  # quest-route placement shown only to holders of quest 110161 (Arc300).
+  - id: 3402
+    actor_class_id: 1090008
+    unique_id: 'Arc300_Ambush_Entry'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1602.120
+    position_y: 32.600
+    position_z: -1854.220
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110161
+  - id: 3403
+    actor_class_id: 1000587
+    unique_id: 'Arc300_Keelty_Aftermath'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1588.560
+    position_y: 31.300
+    position_z: -1913.510
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110161

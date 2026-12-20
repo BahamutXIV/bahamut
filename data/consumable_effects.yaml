@@ -1,0 +1,1706 @@
+schema_version: 1
+identity_domains: {item_id: Stable 1.23b client item catalog ID., client_parameter_id: Stable client text-parameter ID; runtime modifiers map separately., status_effect_id: Stable 1.23b client status-effect ID.}
+evidence:
+  class: CALIBRATION
+  repository: https://github.com/XIVLegacy/xivl-captures
+  study: studies/elemen-consumable-effects
+  effect_values: [derived/food-effects.csv, derived/medicine-effects.csv]
+  hq_multiplier: 'xivl-client-data:docs/hq-food-magic-critical.md (equipment sheet column 78; a row value replaces the rules default; medicine is an extrapolation)'
+  client_timing_verdict: derived/evidence-map.md
+  note: Effect magnitudes come from the eLeMeN 1.x tables. Item IDs, names, duration, and recast are client-crosschecked; nine conflicting remedy recasts use the client values.
+rules: {medicated_marker_seconds: 60, food_experience_bonus_percent: 3, hq_effect_multiplier_percent: 110, hq_duration_multiplier_percent: 110}
+attribute_medicine_families:
+- {status_effect_id: 300005, duration_seconds: 60, primary_modifier: 7, secondary_modifier: 24, primary_cap: 40, secondary_cap: 80}
+- {status_effect_id: 300007, duration_seconds: 30, primary_modifier: 3, secondary_modifier: 17, primary_cap: 40, secondary_cap: 125}
+- {status_effect_id: 300008, duration_seconds: 60, primary_modifier: 4, secondary_modifier: 18, primary_cap: 40, secondary_cap: 125}
+- {status_effect_id: 300010, duration_seconds: 30, primary_modifier: 6, secondary_modifier: 23, primary_cap: 40, secondary_cap: 80}
+- {status_effect_id: 300011, duration_seconds: 60, primary_modifier: 8, secondary_modifier: 28, primary_cap: 40, secondary_cap: 80}
+- {status_effect_id: 300014, duration_seconds: 600, primary_modifier: 0, secondary_modifier: null, primary_cap: 300, secondary_cap: 0}
+- {status_effect_id: 300015, duration_seconds: 40, primary_modifier: 17, secondary_modifier: 23, primary_cap: 90, secondary_cap: 60}
+summary: {item_profiles: 173, effects: 538}
+items:
+- item_id: 3010001
+  name: Meat Miq'abob
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 11, magnitude_flat: null, cap_amount: 22}
+  - {kind: attribute_bonus, client_parameter_id: 15009, magnitude_percent: 5, magnitude_flat: null, cap_amount: 4}
+- item_id: 3010002
+  name: Aldgoat Steak
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 9, magnitude_flat: null, cap_amount: 30}
+  - {kind: attribute_bonus, client_parameter_id: 15004, magnitude_percent: 4, magnitude_flat: null, cap_amount: 5}
+- item_id: 3010003
+  name: Boiled Egg
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15001, magnitude_percent: 15, magnitude_flat: null, cap_amount: 30}
+- item_id: 3010004
+  name: Dodo Omelette
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15001, magnitude_percent: 13, magnitude_flat: null, cap_amount: 45}
+  - {kind: attribute_bonus, client_parameter_id: 15005, magnitude_percent: null, magnitude_flat: 2, cap_amount: null}
+- item_id: 3010005
+  name: Cottage Cheese
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15030, magnitude_percent: 18, magnitude_flat: null, cap_amount: 8}
+  - {kind: attribute_bonus, client_parameter_id: 15035, magnitude_percent: 18, magnitude_flat: null, cap_amount: 8}
+- item_id: 3010006
+  name: Marmot Steak
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 13, magnitude_flat: null, cap_amount: 15}
+  - {kind: attribute_bonus, client_parameter_id: 15004, magnitude_percent: 7, magnitude_flat: null, cap_amount: 3}
+- item_id: 3010007
+  name: Rabbit Pie
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 11, magnitude_flat: null, cap_amount: 24}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 5, magnitude_flat: null, cap_amount: 4}
+- item_id: 3010008
+  name: Jerked Beef
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 7, magnitude_flat: null, cap_amount: 51}
+  - {kind: attribute_bonus, client_parameter_id: 15009, magnitude_percent: 3, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010009
+  name: Grilled Dodo
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 11, magnitude_flat: null, cap_amount: 22}
+  - {kind: attribute_bonus, client_parameter_id: 15009, magnitude_percent: 5, magnitude_flat: null, cap_amount: 4}
+- item_id: 3010010
+  name: Shepherd's Pie
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 9, magnitude_flat: null, cap_amount: 32}
+  - {kind: attribute_bonus, client_parameter_id: 15022, magnitude_percent: null, magnitude_flat: 10, cap_amount: null}
+- item_id: 3010011
+  name: Smoked Raptor
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 8, magnitude_flat: null, cap_amount: 41}
+  - {kind: attribute_bonus, client_parameter_id: 15004, magnitude_percent: 3, magnitude_flat: null, cap_amount: 6}
+- item_id: 3010012
+  name: Deviled Eggs
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15001, magnitude_percent: 6, magnitude_flat: null, cap_amount: 180}
+- item_id: 3010013
+  name: Roast Dodo
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 9, magnitude_flat: null, cap_amount: 33}
+- item_id: 3010014
+  name: Mole Loaf
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 11, magnitude_flat: null, cap_amount: 24}
+  - {kind: attribute_bonus, client_parameter_id: 15004, magnitude_percent: 5, magnitude_flat: null, cap_amount: 4}
+- item_id: 3010015
+  name: Blue Cheese
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15030, magnitude_percent: 16, magnitude_flat: null, cap_amount: 10}
+  - {kind: attribute_bonus, client_parameter_id: 15035, magnitude_percent: 16, magnitude_flat: null, cap_amount: 10}
+- item_id: 3010016
+  name: Mustard Eggs
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15001, magnitude_percent: 10, magnitude_flat: null, cap_amount: 70}
+- item_id: 3010017
+  name: Eft Steak
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 7, magnitude_flat: null, cap_amount: 51}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 3, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010018
+  name: Cream Cheese
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15030, magnitude_percent: 14, magnitude_flat: null, cap_amount: 12}
+  - {kind: attribute_bonus, client_parameter_id: 15035, magnitude_percent: 14, magnitude_flat: null, cap_amount: 12}
+- item_id: 3010019
+  name: Rolanberry Cheese
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15030, magnitude_percent: 12, magnitude_flat: null, cap_amount: 15}
+  - {kind: attribute_bonus, client_parameter_id: 15035, magnitude_percent: 11, magnitude_flat: null, cap_amount: 15}
+- item_id: 3010020
+  name: Apkallu Omelette
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15001, magnitude_percent: 5, magnitude_flat: null, cap_amount: 220}
+- item_id: 3010021
+  name: Scrambled Eggs
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15001, magnitude_percent: 7, magnitude_flat: null, cap_amount: 130}
+- item_id: 3010022
+  name: Fried Egg
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15001, magnitude_percent: 8, magnitude_flat: null, cap_amount: 90}
+- item_id: 3010023
+  name: Trapper's Quiche
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15001, magnitude_percent: 5, magnitude_flat: null, cap_amount: 230}
+- item_id: 3010101
+  name: Grilled Carp
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 13, magnitude_flat: null, cap_amount: 7}
+  - {kind: attribute_bonus, client_parameter_id: 15032, magnitude_percent: 10, magnitude_flat: null, cap_amount: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15005, magnitude_percent: 7, magnitude_flat: null, cap_amount: 3}
+- item_id: 3010102
+  name: Salt Cod
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 13, magnitude_flat: null, cap_amount: 7}
+  - {kind: attribute_bonus, client_parameter_id: 15032, magnitude_percent: 10, magnitude_flat: null, cap_amount: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15008, magnitude_percent: 7, magnitude_flat: null, cap_amount: 3}
+- item_id: 3010103
+  name: Boiled Crayfish
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 13, magnitude_flat: null, cap_amount: 7}
+  - {kind: attribute_bonus, client_parameter_id: 15032, magnitude_percent: 10, magnitude_flat: null, cap_amount: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15009, magnitude_percent: 7, magnitude_flat: null, cap_amount: 3}
+- item_id: 3010104
+  name: Raw Oyster
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 11, magnitude_flat: null, cap_amount: 11}
+  - {kind: attribute_bonus, client_parameter_id: 15032, magnitude_percent: 10, magnitude_flat: null, cap_amount: 5}
+  - {kind: attribute_bonus, client_parameter_id: 15006, magnitude_percent: 5, magnitude_flat: null, cap_amount: 4}
+- item_id: 3010105
+  name: Grilled Trout
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 13, magnitude_flat: null, cap_amount: 7}
+  - {kind: attribute_bonus, client_parameter_id: 15032, magnitude_percent: 10, magnitude_flat: null, cap_amount: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 7, magnitude_flat: null, cap_amount: 3}
+- item_id: 3010106
+  name: Salmon Meuniere
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 11, magnitude_flat: null, cap_amount: 11}
+  - {kind: attribute_bonus, client_parameter_id: 15032, magnitude_percent: 10, magnitude_flat: null, cap_amount: 5}
+  - {kind: attribute_bonus, client_parameter_id: 15009, magnitude_percent: 5, magnitude_flat: null, cap_amount: 4}
+- item_id: 3010107
+  name: Tuna Miq'abob
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 8, magnitude_flat: null, cap_amount: 24}
+  - {kind: attribute_bonus, client_parameter_id: 15032, magnitude_percent: 9, magnitude_flat: null, cap_amount: 9}
+  - {kind: attribute_bonus, client_parameter_id: 15004, magnitude_percent: 3, magnitude_flat: null, cap_amount: 6}
+- item_id: 3010108
+  name: Eel Pie
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 11, magnitude_flat: null, cap_amount: 12}
+  - {kind: attribute_bonus, client_parameter_id: 15032, magnitude_percent: 10, magnitude_flat: null, cap_amount: 5}
+  - {kind: attribute_bonus, client_parameter_id: 15004, magnitude_percent: 5, magnitude_flat: null, cap_amount: 4}
+- item_id: 3010109
+  name: Salt Cod Puffs
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 7, magnitude_flat: null, cap_amount: 34}
+  - {kind: attribute_bonus, client_parameter_id: 15032, magnitude_percent: 8, magnitude_flat: null, cap_amount: 11}
+  - {kind: attribute_bonus, client_parameter_id: 15006, magnitude_percent: 3, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010110
+  name: Stuffed Cabbage
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 7, magnitude_flat: null, cap_amount: 34}
+  - {kind: attribute_bonus, client_parameter_id: 15032, magnitude_percent: 8, magnitude_flat: null, cap_amount: 11}
+  - {kind: attribute_bonus, client_parameter_id: 15009, magnitude_percent: 3, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010111
+  name: Lava Toad Legs
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 7, magnitude_flat: null, cap_amount: 34}
+  - {kind: attribute_bonus, client_parameter_id: 15032, magnitude_percent: 8, magnitude_flat: null, cap_amount: 11}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 3, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010112
+  name: Tree Toad Legs
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 13, magnitude_flat: null, cap_amount: 8}
+  - {kind: attribute_bonus, client_parameter_id: 15032, magnitude_percent: 10, magnitude_flat: null, cap_amount: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15004, magnitude_percent: 7, magnitude_flat: null, cap_amount: 3}
+- item_id: 3010113
+  name: Baked Sole
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 9, magnitude_flat: null, cap_amount: 15}
+  - {kind: attribute_bonus, client_parameter_id: 15032, magnitude_percent: 9, magnitude_flat: null, cap_amount: 7}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 4, magnitude_flat: null, cap_amount: 5}
+- item_id: 3010114
+  name: Braised Pipira
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 13, magnitude_flat: null, cap_amount: 7}
+  - {kind: attribute_bonus, client_parameter_id: 15032, magnitude_percent: 10, magnitude_flat: null, cap_amount: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15006, magnitude_percent: 7, magnitude_flat: null, cap_amount: 3}
+- item_id: 3010115
+  name: Boiled Bream
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 9, magnitude_flat: null, cap_amount: 17}
+  - {kind: attribute_bonus, client_parameter_id: 15032, magnitude_percent: 9, magnitude_flat: null, cap_amount: 7}
+  - {kind: attribute_bonus, client_parameter_id: 15020, magnitude_percent: null, magnitude_flat: 10, cap_amount: null}
+- item_id: 3010118
+  name: Mugwort Carp
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 8, magnitude_flat: null, cap_amount: 23}
+  - {kind: attribute_bonus, client_parameter_id: 15032, magnitude_percent: 9, magnitude_flat: null, cap_amount: 9}
+  - {kind: attribute_bonus, client_parameter_id: 15001, magnitude_percent: null, magnitude_flat: 10, cap_amount: null}
+- item_id: 3010201
+  name: Flatbread
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15019, magnitude_percent: 13, magnitude_flat: null, cap_amount: 15}
+  - {kind: attribute_bonus, client_parameter_id: 15005, magnitude_percent: 7, magnitude_flat: null, cap_amount: 3}
+- item_id: 3010202
+  name: Frumenty
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15029, magnitude_percent: 12, magnitude_flat: null, cap_amount: 10}
+  - {kind: attribute_bonus, client_parameter_id: 15034, magnitude_percent: 20, magnitude_flat: null, cap_amount: 5}
+  - {kind: attribute_bonus, client_parameter_id: 15009, magnitude_percent: 7, magnitude_flat: null, cap_amount: 3}
+- item_id: 3010203
+  name: Honey Muffin
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15019, magnitude_percent: 11, magnitude_flat: null, cap_amount: 22}
+  - {kind: attribute_bonus, client_parameter_id: 15006, magnitude_percent: 5, magnitude_flat: null, cap_amount: 4}
+- item_id: 3010204
+  name: La Noscean Toast
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15019, magnitude_percent: 7, magnitude_flat: null, cap_amount: 51}
+  - {kind: attribute_bonus, client_parameter_id: 15005, magnitude_percent: 3, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010205
+  name: Acorn Cookie
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15019, magnitude_percent: 8, magnitude_flat: null, cap_amount: 41}
+  - {kind: attribute_bonus, client_parameter_id: 15005, magnitude_percent: 3, magnitude_flat: null, cap_amount: 6}
+- item_id: 3010206
+  name: Dark Pretzel
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15019, magnitude_percent: 9, magnitude_flat: null, cap_amount: 30}
+  - {kind: attribute_bonus, client_parameter_id: 15005, magnitude_percent: 4, magnitude_flat: null, cap_amount: 5}
+- item_id: 3010207
+  name: Cornbread
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15019, magnitude_percent: 9, magnitude_flat: null, cap_amount: 32}
+  - {kind: attribute_bonus, client_parameter_id: 15006, magnitude_percent: 4, magnitude_flat: null, cap_amount: 5}
+- item_id: 3010208
+  name: Knight's Bread
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15019, magnitude_percent: 8, magnitude_flat: null, cap_amount: 41}
+  - {kind: attribute_bonus, client_parameter_id: 15006, magnitude_percent: 3, magnitude_flat: null, cap_amount: 6}
+- item_id: 3010209
+  name: Walnut Bread
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15019, magnitude_percent: 11, magnitude_flat: null, cap_amount: 22}
+  - {kind: attribute_bonus, client_parameter_id: 15005, magnitude_percent: 5, magnitude_flat: null, cap_amount: 4}
+- item_id: 3010210
+  name: Lentils & Chestnuts
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15029, magnitude_percent: 10, magnitude_flat: null, cap_amount: 15}
+  - {kind: attribute_bonus, client_parameter_id: 15034, magnitude_percent: 18, magnitude_flat: null, cap_amount: 7}
+  - {kind: attribute_bonus, client_parameter_id: 15009, magnitude_percent: 5, magnitude_flat: null, cap_amount: 4}
+- item_id: 3010211
+  name: Finger Sandwich
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15019, magnitude_percent: 7, magnitude_flat: null, cap_amount: 53}
+  - {kind: attribute_bonus, client_parameter_id: 15006, magnitude_percent: 3, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010301
+  name: Spinach Saute
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15017, magnitude_percent: 8, magnitude_flat: null, cap_amount: 20}
+  - {kind: attribute_bonus, client_parameter_id: 15033, magnitude_percent: 16, magnitude_flat: null, cap_amount: 10}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 4, magnitude_flat: null, cap_amount: 5}
+- item_id: 3010302
+  name: Jack-o'-lantern
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15017, magnitude_percent: 12, magnitude_flat: null, cap_amount: 10}
+  - {kind: attribute_bonus, client_parameter_id: 15033, magnitude_percent: 20, magnitude_flat: null, cap_amount: 5}
+  - {kind: attribute_bonus, client_parameter_id: 15005, magnitude_percent: 7, magnitude_flat: null, cap_amount: 3}
+- item_id: 3010303
+  name: Landtrap Salad
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15017, magnitude_percent: 6, magnitude_flat: null, cap_amount: 31}
+  - {kind: attribute_bonus, client_parameter_id: 15033, magnitude_percent: 12, magnitude_flat: null, cap_amount: 15}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 3, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010304
+  name: Blood Currant Tart
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 7, magnitude_flat: null, cap_amount: 24}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 3, magnitude_flat: null, cap_amount: 6}
+- item_id: 3010305
+  name: Parsnip Salad
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15017, magnitude_percent: 10, magnitude_flat: null, cap_amount: 17}
+  - {kind: attribute_bonus, client_parameter_id: 15033, magnitude_percent: 18, magnitude_flat: null, cap_amount: 7}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 5, magnitude_flat: null, cap_amount: 4}
+- item_id: 3010306
+  name: Sauerkraut
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15017, magnitude_percent: 7, magnitude_flat: null, cap_amount: 25}
+  - {kind: attribute_bonus, client_parameter_id: 15033, magnitude_percent: 14, magnitude_flat: null, cap_amount: 13}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 3, magnitude_flat: null, cap_amount: 6}
+- item_id: 3010307
+  name: Dzemael Gratin
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15029, magnitude_percent: 6, magnitude_flat: null, cap_amount: 31}
+  - {kind: attribute_bonus, client_parameter_id: 15034, magnitude_percent: 12, magnitude_flat: null, cap_amount: 15}
+  - {kind: attribute_bonus, client_parameter_id: 15008, magnitude_percent: 3, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010308
+  name: Tomato Pie
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15017, magnitude_percent: 6, magnitude_flat: null, cap_amount: 33}
+  - {kind: attribute_bonus, client_parameter_id: 15033, magnitude_percent: 12, magnitude_flat: null, cap_amount: 16}
+  - {kind: attribute_bonus, client_parameter_id: 15005, magnitude_percent: 3, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010309
+  name: Roasted Nopales
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15017, magnitude_percent: 10, magnitude_flat: null, cap_amount: 15}
+  - {kind: attribute_bonus, client_parameter_id: 15033, magnitude_percent: 18, magnitude_flat: null, cap_amount: 7}
+  - {kind: attribute_bonus, client_parameter_id: 15005, magnitude_percent: 5, magnitude_flat: null, cap_amount: 4}
+- item_id: 3010310
+  name: Alligator Salad
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15017, magnitude_percent: 8, magnitude_flat: null, cap_amount: 22}
+  - {kind: attribute_bonus, client_parameter_id: 15033, magnitude_percent: 16, magnitude_flat: null, cap_amount: 11}
+  - {kind: attribute_bonus, client_parameter_id: 15005, magnitude_percent: 4, magnitude_flat: null, cap_amount: 5}
+- item_id: 3010311
+  name: Stuffed Artichoke
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15017, magnitude_percent: 7, magnitude_flat: null, cap_amount: 28}
+  - {kind: attribute_bonus, client_parameter_id: 15033, magnitude_percent: 14, magnitude_flat: null, cap_amount: 12}
+  - {kind: attribute_bonus, client_parameter_id: 15005, magnitude_percent: 3, magnitude_flat: null, cap_amount: 6}
+- item_id: 3010312
+  name: Forest Miq'abob
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15028, magnitude_percent: 9, magnitude_flat: null, cap_amount: 16}
+  - {kind: attribute_bonus, client_parameter_id: 15008, magnitude_percent: 4, magnitude_flat: null, cap_amount: 5}
+- item_id: 3010313
+  name: Button Mushroom Saute
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15028, magnitude_percent: 7, magnitude_flat: null, cap_amount: 32}
+  - {kind: attribute_bonus, client_parameter_id: 15008, magnitude_percent: 3, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010314
+  name: Raptor Stew
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15028, magnitude_percent: 8, magnitude_flat: null, cap_amount: 23}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 3, magnitude_flat: null, cap_amount: 6}
+- item_id: 3010315
+  name: Chicken and Mushrooms
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15028, magnitude_percent: 11, magnitude_flat: null, cap_amount: 11}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 5, magnitude_flat: null, cap_amount: 4}
+- item_id: 3010316
+  name: Chanterelle Saute
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15028, magnitude_percent: 13, magnitude_flat: null, cap_amount: 7}
+  - {kind: attribute_bonus, client_parameter_id: 15008, magnitude_percent: 7, magnitude_flat: null, cap_amount: 3}
+- item_id: 3010317
+  name: Buttons in a Blanket
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15028, magnitude_percent: 7, magnitude_flat: null, cap_amount: 34}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 3, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010401
+  name: Apple Tart
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 10, magnitude_flat: null, cap_amount: 10}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 5, magnitude_flat: null, cap_amount: 4}
+- item_id: 3010402
+  name: Ginger Cookie
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 8, magnitude_flat: null, cap_amount: 17}
+  - {kind: attribute_bonus, client_parameter_id: 15008, magnitude_percent: 4, magnitude_flat: null, cap_amount: 5}
+- item_id: 3010403
+  name: Dried Prunes
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 8, magnitude_flat: null, cap_amount: 15}
+  - {kind: attribute_bonus, client_parameter_id: 15038, magnitude_percent: null, magnitude_flat: 5, cap_amount: null}
+- item_id: 3010404
+  name: Raisins
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 12, magnitude_flat: null, cap_amount: 6}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 7, magnitude_flat: null, cap_amount: 3}
+- item_id: 3010405
+  name: Crumpet
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 8, magnitude_flat: null, cap_amount: 17}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 4, magnitude_flat: null, cap_amount: 5}
+- item_id: 3010406
+  name: Pastry Fish
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 6, magnitude_flat: null, cap_amount: 33}
+  - {kind: attribute_bonus, client_parameter_id: 15008, magnitude_percent: 3, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010407
+  name: Crowned Cake
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 6, magnitude_flat: null, cap_amount: 34}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 3, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010408
+  name: Princess Pudding
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 12, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010409
+  name: Starlight Log
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 7, magnitude_flat: null, cap_amount: 24}
+- item_id: 3010410
+  name: Snowflake Peak
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 10, magnitude_flat: null, cap_amount: 10}
+- item_id: 3010411
+  name: Ore Fruitcake
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 12, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010412
+  name: Bubble Chocolate
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 10, magnitude_flat: null, cap_amount: 9}
+  - {kind: attribute_bonus, client_parameter_id: 15008, magnitude_percent: 5, magnitude_flat: null, cap_amount: 4}
+- item_id: 3010413
+  name: Pearl Chocolate
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 10, magnitude_flat: null, cap_amount: 9}
+  - {kind: attribute_bonus, client_parameter_id: 15038, magnitude_percent: null, magnitude_flat: 5, cap_amount: null}
+- item_id: 3010414
+  name: Heart Chocolate
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 10, magnitude_flat: null, cap_amount: 10}
+- item_id: 3010415
+  name: White Chocolate
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 10, magnitude_flat: null, cap_amount: 10}
+- item_id: 3010416
+  name: Sweet Rice Cake
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 10, magnitude_flat: null, cap_amount: 10}
+- item_id: 3010417
+  name: Pumpkin Cookie
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 12, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010418
+  name: Consecrated Chocolate
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 10, magnitude_flat: null, cap_amount: 10}
+- item_id: 3010419
+  name: Mizzenmast Biscuit
+  family: food
+  hq_effect_multiplier_percent: 100
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15019, magnitude_percent: 13, magnitude_flat: null, cap_amount: 20}
+- item_id: 3010420
+  name: Roost Biscuit
+  family: food
+  hq_effect_multiplier_percent: 100
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15019, magnitude_percent: 13, magnitude_flat: null, cap_amount: 20}
+- item_id: 3010421
+  name: Hourglass Biscuit
+  family: food
+  hq_effect_multiplier_percent: 100
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15019, magnitude_percent: 13, magnitude_flat: null, cap_amount: 20}
+- item_id: 3010501
+  name: Pea Soup
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15029, magnitude_percent: 8, magnitude_flat: null, cap_amount: 20}
+  - {kind: attribute_bonus, client_parameter_id: 15034, magnitude_percent: 16, magnitude_flat: null, cap_amount: 10}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 4, magnitude_flat: null, cap_amount: 5}
+- item_id: 3010502
+  name: Stone Soup
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15029, magnitude_percent: 8, magnitude_flat: null, cap_amount: 20}
+  - {kind: attribute_bonus, client_parameter_id: 15034, magnitude_percent: 16, magnitude_flat: null, cap_amount: 10}
+  - {kind: attribute_bonus, client_parameter_id: 15009, magnitude_percent: 4, magnitude_flat: null, cap_amount: 5}
+- item_id: 3010503
+  name: Beef Stew
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15029, magnitude_percent: 6, magnitude_flat: null, cap_amount: 32}
+  - {kind: attribute_bonus, client_parameter_id: 15034, magnitude_percent: 12, magnitude_flat: null, cap_amount: 15}
+  - {kind: attribute_bonus, client_parameter_id: 15001, magnitude_percent: null, magnitude_flat: 15, cap_amount: null}
+- item_id: 3010504
+  name: Cawl Cennin
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15029, magnitude_percent: 7, magnitude_flat: null, cap_amount: 25}
+  - {kind: attribute_bonus, client_parameter_id: 15034, magnitude_percent: 14, magnitude_flat: null, cap_amount: 12}
+  - {kind: attribute_bonus, client_parameter_id: 15009, magnitude_percent: 3, magnitude_flat: null, cap_amount: 6}
+- item_id: 3010505
+  name: Ratatouille
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15029, magnitude_percent: 7, magnitude_flat: null, cap_amount: 25}
+  - {kind: attribute_bonus, client_parameter_id: 15034, magnitude_percent: 14, magnitude_flat: null, cap_amount: 12}
+  - {kind: attribute_bonus, client_parameter_id: 15001, magnitude_percent: null, magnitude_flat: 15, cap_amount: null}
+- item_id: 3010506
+  name: Mutton Stew
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15029, magnitude_percent: 12, magnitude_flat: null, cap_amount: 10}
+  - {kind: attribute_bonus, client_parameter_id: 15034, magnitude_percent: 20, magnitude_flat: null, cap_amount: 5}
+  - {kind: attribute_bonus, client_parameter_id: 15008, magnitude_percent: 7, magnitude_flat: null, cap_amount: 3}
+- item_id: 3010507
+  name: Fish Soup
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15029, magnitude_percent: 6, magnitude_flat: null, cap_amount: 31}
+  - {kind: attribute_bonus, client_parameter_id: 15034, magnitude_percent: 12, magnitude_flat: null, cap_amount: 15}
+  - {kind: attribute_bonus, client_parameter_id: 15009, magnitude_percent: 3, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010508
+  name: Bouillabaisse
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15029, magnitude_percent: 6, magnitude_flat: null, cap_amount: 31}
+  - {kind: attribute_bonus, client_parameter_id: 15034, magnitude_percent: 12, magnitude_flat: null, cap_amount: 15}
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 3, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010509
+  name: Zoni
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15029, magnitude_percent: 12, magnitude_flat: null, cap_amount: 11}
+  - {kind: attribute_bonus, client_parameter_id: 15034, magnitude_percent: 20, magnitude_flat: null, cap_amount: 5}
+- item_id: 3010510
+  name: Orobon Stew
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15029, magnitude_percent: 8, magnitude_flat: null, cap_amount: 22}
+  - {kind: attribute_bonus, client_parameter_id: 15034, magnitude_percent: 16, magnitude_flat: null, cap_amount: 10}
+  - {kind: attribute_bonus, client_parameter_id: 15008, magnitude_percent: 4, magnitude_flat: null, cap_amount: 5}
+- item_id: 3010603
+  name: Aldgoat Milk
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15030, magnitude_percent: 20, magnitude_flat: null, cap_amount: 5}
+  - {kind: attribute_bonus, client_parameter_id: 15035, magnitude_percent: 20, magnitude_flat: null, cap_amount: 5}
+- item_id: 3010604
+  name: Buffalo Milk
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15030, magnitude_percent: 18, magnitude_flat: null, cap_amount: 7}
+  - {kind: attribute_bonus, client_parameter_id: 15035, magnitude_percent: 18, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010605
+  name: Orange Juice
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15002, magnitude_percent: 15, magnitude_flat: null, cap_amount: 30}
+  - {kind: attribute_bonus, client_parameter_id: 15031, magnitude_percent: 20, magnitude_flat: null, cap_amount: 5}
+- item_id: 3010606
+  name: Pineapple Juice
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15002, magnitude_percent: 5, magnitude_flat: null, cap_amount: 190}
+  - {kind: attribute_bonus, client_parameter_id: 15031, magnitude_percent: 12, magnitude_flat: null, cap_amount: 15}
+- item_id: 3010607
+  name: Apple Juice
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15002, magnitude_percent: 7, magnitude_flat: null, cap_amount: 120}
+  - {kind: attribute_bonus, client_parameter_id: 15031, magnitude_percent: 14, magnitude_flat: null, cap_amount: 12}
+- item_id: 3010608
+  name: Mulled Tea
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15002, magnitude_percent: 6, magnitude_flat: null, cap_amount: 160}
+  - {kind: attribute_bonus, client_parameter_id: 15031, magnitude_percent: 12, magnitude_flat: null, cap_amount: 16}
+  - {kind: attribute_bonus, client_parameter_id: 15009, magnitude_percent: null, magnitude_flat: 3, cap_amount: null}
+- item_id: 3010609
+  name: Mineral Water
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+- item_id: 3010610
+  name: Chamomile Tea
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15002, magnitude_percent: 8, magnitude_flat: null, cap_amount: 80}
+  - {kind: attribute_bonus, client_parameter_id: 15031, magnitude_percent: 16, magnitude_flat: null, cap_amount: 10}
+- item_id: 3010611
+  name: Grape Juice
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15002, magnitude_percent: 10, magnitude_flat: null, cap_amount: 50}
+  - {kind: attribute_bonus, client_parameter_id: 15031, magnitude_percent: 18, magnitude_flat: null, cap_amount: 7}
+- item_id: 3010612
+  name: Rolanberry Lassi
+  family: food
+  recast_seconds: 5
+  duration_seconds: 1800
+  effects:
+  - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
+  - {kind: experience_bonus, magnitude_percent: 3}
+  - {kind: attribute_bonus, client_parameter_id: 15030, magnitude_percent: 11, magnitude_flat: null, cap_amount: 15}
+  - {kind: attribute_bonus, client_parameter_id: 15035, magnitude_percent: 12, magnitude_flat: null, cap_amount: 15}
+- item_id: 3020001
+  name: Potion
+  family: medicine
+  recast_seconds: 70
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16001, magnitude_percent: 40, magnitude_flat: null, cap_amount: 100}
+- item_id: 3020002
+  name: Hi-potion
+  family: medicine
+  recast_seconds: 80
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16001, magnitude_percent: 30, magnitude_flat: null, cap_amount: 300}
+- item_id: 3020003
+  name: Mega-potion
+  family: medicine
+  recast_seconds: 90
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16001, magnitude_percent: 20, magnitude_flat: null, cap_amount: 600}
+- item_id: 3020006
+  name: Fire Potion
+  family: medicine
+  recast_seconds: 45
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16001, magnitude_percent: 40, magnitude_flat: null, cap_amount: 50}
+- item_id: 3020007
+  name: Water Potion
+  family: medicine
+  recast_seconds: 45
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16001, magnitude_percent: 40, magnitude_flat: null, cap_amount: 50}
+- item_id: 3020008
+  name: Wind Potion
+  family: medicine
+  recast_seconds: 45
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16001, magnitude_percent: 40, magnitude_flat: null, cap_amount: 50}
+- item_id: 3020009
+  name: Earth Potion
+  family: medicine
+  recast_seconds: 45
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16001, magnitude_percent: 40, magnitude_flat: null, cap_amount: 50}
+- item_id: 3020010
+  name: Lightning Potion
+  family: medicine
+  recast_seconds: 45
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16001, magnitude_percent: 40, magnitude_flat: null, cap_amount: 50}
+- item_id: 3020011
+  name: Ice Potion
+  family: medicine
+  recast_seconds: 45
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16001, magnitude_percent: 40, magnitude_flat: null, cap_amount: 50}
+- item_id: 3020101
+  name: Ether
+  family: medicine
+  recast_seconds: 240
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16002, magnitude_percent: 40, magnitude_flat: null, cap_amount: 100}
+- item_id: 3020102
+  name: Hi-ether
+  family: medicine
+  recast_seconds: 270
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16002, magnitude_percent: 30, magnitude_flat: null, cap_amount: 300}
+- item_id: 3020103
+  name: Mega-ether
+  family: medicine
+  recast_seconds: 300
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16002, magnitude_percent: 20, magnitude_flat: null, cap_amount: 600}
+- item_id: 3020105
+  name: Fire Ether
+  family: medicine
+  recast_seconds: 300
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16002, magnitude_percent: 30, magnitude_flat: null, cap_amount: 50}
+- item_id: 3020106
+  name: Water Ether
+  family: medicine
+  recast_seconds: 300
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16002, magnitude_percent: 30, magnitude_flat: null, cap_amount: 50}
+- item_id: 3020107
+  name: Wind Ether
+  family: medicine
+  recast_seconds: 300
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16002, magnitude_percent: 30, magnitude_flat: null, cap_amount: 50}
+- item_id: 3020108
+  name: Earth Ether
+  family: medicine
+  recast_seconds: 300
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16002, magnitude_percent: 30, magnitude_flat: null, cap_amount: 50}
+- item_id: 3020109
+  name: Lightning Ether
+  family: medicine
+  recast_seconds: 300
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16002, magnitude_percent: 30, magnitude_flat: null, cap_amount: 50}
+- item_id: 3020110
+  name: Ice Ether
+  family: medicine
+  recast_seconds: 300
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16002, magnitude_percent: 30, magnitude_flat: null, cap_amount: 50}
+- item_id: 3020201
+  name: Elixir
+  family: medicine
+  recast_seconds: 450
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16001, magnitude_percent: 50, magnitude_flat: null, cap_amount: 2000}
+  - {kind: resource_recovery, client_parameter_id: 16002, magnitude_percent: 30, magnitude_flat: null, cap_amount: 1050}
+- item_id: 3020202
+  name: Dusken Draught
+  family: medicine
+  recast_seconds: 210
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16001, magnitude_percent: 50, magnitude_flat: null, cap_amount: 2000}
+- item_id: 3020203
+  name: Kiss of the Morning Meadow
+  family: medicine
+  recast_seconds: 270
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16002, magnitude_percent: 30, magnitude_flat: null, cap_amount: 1050}
+- item_id: 3020204
+  name: Onyx Tears
+  family: medicine
+  recast_seconds: 270
+  duration_seconds: 0
+  use_family: resource
+  effects:
+  - {kind: resource_recovery, client_parameter_id: 16001, magnitude_percent: 20, magnitude_flat: null, cap_amount: 850}
+  - {kind: resource_recovery, client_parameter_id: 16002, magnitude_percent: 20, magnitude_flat: null, cap_amount: 600}
+- item_id: 3020301
+  name: Blinding Potion
+  family: medicine
+  hq_effect_multiplier_percent: 150
+  recast_seconds: 120
+  duration_seconds: 10
+  use_family: harmful
+  effects:
+  - {kind: apply_status, status_effect_id: 223007, duration_seconds: 10}
+- item_id: 3020302
+  name: Silencing Potion
+  family: medicine
+  hq_effect_multiplier_percent: 150
+  recast_seconds: 120
+  duration_seconds: 10
+  use_family: harmful
+  effects:
+  - {kind: apply_status, status_effect_id: 223006, duration_seconds: 10}
+- item_id: 3020303
+  name: Sleeping Potion
+  family: medicine
+  hq_effect_multiplier_percent: 150
+  recast_seconds: 120
+  duration_seconds: 10
+  use_family: harmful
+  effects:
+  - {kind: apply_status, status_effect_id: 228001, duration_seconds: 10}
+- item_id: 3020304
+  name: Paralyzing Potion
+  family: medicine
+  hq_effect_multiplier_percent: 150
+  recast_seconds: 120
+  duration_seconds: 10
+  use_family: harmful
+  effects:
+  - {kind: apply_status, status_effect_id: 223005, duration_seconds: 10}
+- item_id: 3020305
+  name: Maddening Potion
+  family: medicine
+  recast_seconds: 240
+  duration_seconds: 60
+  use_family: enmity
+  effects:
+  - {kind: apply_status, status_effect_id: 223087, duration_seconds: 60, client_parameter_id: 15052, magnitude_percent: null, magnitude_flat: 100, cap_amount: null}
+- item_id: 3020306
+  name: Poisoning Potion
+  family: medicine
+  hq_effect_multiplier_percent: 150
+  recast_seconds: 120
+  duration_seconds: 20
+  use_family: harmful
+  effects:
+  - {kind: apply_status, status_effect_id: 223011, duration_seconds: 20, magnitude_flat: 1}
+- item_id: 3020307
+  name: Smothering Potion
+  family: medicine
+  hq_effect_multiplier_percent: 150
+  recast_seconds: 120
+  duration_seconds: 10
+  use_family: harmful
+  effects:
+  - {kind: apply_status, status_effect_id: 223006, duration_seconds: 10}
+  - {kind: apply_status, status_effect_id: 223011, duration_seconds: 10, magnitude_flat: 1}
+- item_id: 3020308
+  name: Disabling Potion
+  family: medicine
+  hq_effect_multiplier_percent: 150
+  recast_seconds: 120
+  duration_seconds: 10
+  use_family: harmful
+  effects:
+  - {kind: apply_status, status_effect_id: 223005, duration_seconds: 10}
+  - {kind: apply_status, status_effect_id: 223011, duration_seconds: 10, magnitude_flat: 1}
+- item_id: 3020401
+  name: Eye Drops
+  family: medicine
+  hq_effect_multiplier_percent: 100
+  recast_seconds: 270
+  duration_seconds: 0
+  use_family: cleanse
+  effects:
+  - {kind: remove_status, status_effect_id: 223007, duration_seconds: null}
+- item_id: 3020402
+  name: Throat Drops
+  family: medicine
+  hq_effect_multiplier_percent: 100
+  recast_seconds: 240
+  duration_seconds: 0
+  use_family: cleanse
+  effects:
+  - {kind: remove_status, status_effect_id: 223006, duration_seconds: null}
+- item_id: 3020403
+  name: Dawn Drops
+  family: medicine
+  hq_effect_multiplier_percent: 100
+  recast_seconds: 210
+  duration_seconds: 0
+  use_family: cleanse
+  effects:
+  - {kind: remove_status, status_effect_id: 228001, duration_seconds: null}
+- item_id: 3020404
+  name: Spine Drops
+  family: medicine
+  hq_effect_multiplier_percent: 100
+  recast_seconds: 240
+  duration_seconds: 0
+  use_family: cleanse
+  effects:
+  - {kind: remove_status, status_effect_id: 223005, duration_seconds: null}
+- item_id: 3020405
+  name: Nerve Drops
+  family: medicine
+  recast_seconds: 240
+  duration_seconds: 60
+  use_family: enmity
+  effects:
+  - {kind: apply_status, status_effect_id: 223192, duration_seconds: 60, client_parameter_id: 15052, magnitude_percent: null, magnitude_flat: -80, cap_amount: null}
+- item_id: 3020406
+  name: Blood Drops
+  family: medicine
+  hq_effect_multiplier_percent: 100
+  recast_seconds: 180
+  duration_seconds: 0
+  use_family: cleanse
+  effects:
+  - {kind: remove_status, status_effect_id: 223011, duration_seconds: null}
+- item_id: 3020407
+  name: Lung Drops
+  family: medicine
+  hq_effect_multiplier_percent: 100
+  recast_seconds: 240
+  duration_seconds: 0
+  use_family: cleanse
+  effects:
+  - {kind: remove_status, status_effect_id: 223006, duration_seconds: null}
+  - {kind: remove_status, status_effect_id: 223011, duration_seconds: null}
+- item_id: 3020408
+  name: Heart Drops
+  family: medicine
+  hq_effect_multiplier_percent: 100
+  recast_seconds: 240
+  duration_seconds: 0
+  use_family: cleanse
+  effects:
+  - {kind: remove_status, status_effect_id: 223005, duration_seconds: null}
+  - {kind: remove_status, status_effect_id: 223011, duration_seconds: null}
+- item_id: 3020409
+  name: Gold Needle
+  family: medicine
+  hq_effect_multiplier_percent: 100
+  recast_seconds: 240
+  duration_seconds: 0
+  use_family: cleanse
+  effects:
+  - {kind: remove_status, status_effect_id: 223004, duration_seconds: null}
+- item_id: 3020411
+  name: Company-issue Expectorant
+  family: medicine
+  hq_effect_multiplier_percent: 100
+  recast_seconds: 5
+  duration_seconds: 0
+  use_family: none
+  effects:
+  # The item value is read as the success chance; no retail rate is
+  # established: sql/item.sql effect_magnitude, xivl-client-data:docs/chance-raise-rate.md.
+  - {kind: raise, qualifier: chance_based, success_chance: 0.6}
+- item_id: 3020412
+  name: Company-issue Tonic
+  family: medicine
+  hq_effect_multiplier_percent: 100
+  recast_seconds: 5
+  duration_seconds: 0
+  use_family: tonic
+  effects:
+  - {kind: raise, qualifier: standard}
+- item_id: 3020501
+  name: Ironhide Unguent
+  family: medicine
+  hq_effect_multiplier_percent: 100
+  recast_seconds: 600
+  duration_seconds: 300
+  use_family: protect
+  effects:
+  - {kind: apply_status, status_effect_id: 223129, duration_seconds: 300, magnitude_flat: 45}
+- item_id: 3020502
+  name: Ironwill Unguent
+  family: medicine
+  hq_effect_multiplier_percent: 100
+  recast_seconds: 600
+  duration_seconds: 300
+  use_family: protect
+  effects:
+  - {kind: apply_status, status_effect_id: 223130, duration_seconds: 300, magnitude_flat: 45}
+- item_id: 3020511
+  name: Muscle Restorative
+  family: medicine
+  recast_seconds: 900
+  duration_seconds: 600
+  use_family: attribute
+  attribute_family_status_id: 300014
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15001, magnitude_percent: 5, magnitude_flat: null, cap_amount: 250}
+- item_id: 3020512
+  name: Potion of Strength
+  family: medicine
+  recast_seconds: 220
+  duration_seconds: 30
+  use_family: attribute
+  attribute_family_status_id: 300007
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15004, magnitude_percent: 22, magnitude_flat: null, cap_amount: 20}
+  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 26, magnitude_flat: null, cap_amount: 45}
+- item_id: 3020513
+  name: Hi-potion of Strength
+  family: medicine
+  recast_seconds: 230
+  duration_seconds: 30
+  use_family: attribute
+  attribute_family_status_id: 300007
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15004, magnitude_percent: 18, magnitude_flat: null, cap_amount: 30}
+  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 22, magnitude_flat: null, cap_amount: 90}
+- item_id: 3020514
+  name: Mega-potion of Strength
+  family: medicine
+  recast_seconds: 240
+  duration_seconds: 30
+  use_family: attribute
+  attribute_family_status_id: 300007
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15004, magnitude_percent: 14, magnitude_flat: null, cap_amount: 40}
+  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 18, magnitude_flat: null, cap_amount: 125}
+- item_id: 3020515
+  name: Potion of Vitality
+  family: medicine
+  recast_seconds: 220
+  duration_seconds: 60
+  use_family: attribute
+  attribute_family_status_id: 300008
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15005, magnitude_percent: 22, magnitude_flat: null, cap_amount: 20}
+  - {kind: attribute_bonus, client_parameter_id: 15019, magnitude_percent: 26, magnitude_flat: null, cap_amount: 45}
+- item_id: 3020516
+  name: Hi-potion of Vitality
+  family: medicine
+  recast_seconds: 230
+  duration_seconds: 60
+  use_family: attribute
+  attribute_family_status_id: 300008
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15005, magnitude_percent: 18, magnitude_flat: null, cap_amount: 30}
+  - {kind: attribute_bonus, client_parameter_id: 15019, magnitude_percent: 22, magnitude_flat: null, cap_amount: 90}
+- item_id: 3020517
+  name: Mega-potion of Vitality
+  family: medicine
+  recast_seconds: 240
+  duration_seconds: 60
+  use_family: attribute
+  attribute_family_status_id: 300008
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15005, magnitude_percent: 14, magnitude_flat: null, cap_amount: 40}
+  - {kind: attribute_bonus, client_parameter_id: 15019, magnitude_percent: 18, magnitude_flat: null, cap_amount: 125}
+- item_id: 3020518
+  name: Potion of Dexterity
+  family: medicine
+  recast_seconds: 220
+  duration_seconds: 40
+  use_family: none
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15006, magnitude_percent: 22, magnitude_flat: null, cap_amount: 20}
+  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 24, magnitude_flat: null, cap_amount: 40}
+- item_id: 3020519
+  name: Hi-potion of Dexterity
+  family: medicine
+  recast_seconds: 230
+  duration_seconds: 40
+  use_family: none
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15006, magnitude_percent: 18, magnitude_flat: null, cap_amount: 30}
+  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 20, magnitude_flat: null, cap_amount: 60}
+- item_id: 3020520
+  name: Mega-potion of Dexterity
+  family: medicine
+  recast_seconds: 240
+  duration_seconds: 40
+  use_family: none
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15006, magnitude_percent: 14, magnitude_flat: null, cap_amount: 40}
+  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 16, magnitude_flat: null, cap_amount: 80}
+- item_id: 3020521
+  name: Potion of Intelligence
+  family: medicine
+  recast_seconds: 220
+  duration_seconds: 30
+  use_family: attribute
+  attribute_family_status_id: 300010
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 22, magnitude_flat: null, cap_amount: 20}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 24, magnitude_flat: null, cap_amount: 40}
+- item_id: 3020522
+  name: Hi-potion of Intelligence
+  family: medicine
+  recast_seconds: 230
+  duration_seconds: 30
+  use_family: attribute
+  attribute_family_status_id: 300010
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 18, magnitude_flat: null, cap_amount: 30}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 20, magnitude_flat: null, cap_amount: 60}
+- item_id: 3020523
+  name: Mega-potion of Intelligence
+  family: medicine
+  recast_seconds: 240
+  duration_seconds: 30
+  use_family: attribute
+  attribute_family_status_id: 300010
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15007, magnitude_percent: 14, magnitude_flat: null, cap_amount: 40}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 16, magnitude_flat: null, cap_amount: 80}
+- item_id: 3020524
+  name: Potion of Mind
+  family: medicine
+  recast_seconds: 220
+  duration_seconds: 60
+  use_family: attribute
+  attribute_family_status_id: 300005
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15008, magnitude_percent: 22, magnitude_flat: null, cap_amount: 20}
+  - {kind: attribute_bonus, client_parameter_id: 15025, magnitude_percent: 24, magnitude_flat: null, cap_amount: 40}
+- item_id: 3020525
+  name: Hi-potion of Mind
+  family: medicine
+  recast_seconds: 230
+  duration_seconds: 60
+  use_family: attribute
+  attribute_family_status_id: 300005
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15008, magnitude_percent: 18, magnitude_flat: null, cap_amount: 30}
+  - {kind: attribute_bonus, client_parameter_id: 15025, magnitude_percent: 20, magnitude_flat: null, cap_amount: 60}
+- item_id: 3020526
+  name: Mega-potion of Mind
+  family: medicine
+  recast_seconds: 240
+  duration_seconds: 60
+  use_family: attribute
+  attribute_family_status_id: 300005
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15008, magnitude_percent: 14, magnitude_flat: null, cap_amount: 40}
+  - {kind: attribute_bonus, client_parameter_id: 15025, magnitude_percent: 16, magnitude_flat: null, cap_amount: 80}
+- item_id: 3020527
+  name: Potion of Piety
+  family: medicine
+  recast_seconds: 220
+  duration_seconds: 60
+  use_family: attribute
+  attribute_family_status_id: 300011
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15009, magnitude_percent: 22, magnitude_flat: null, cap_amount: 20}
+  - {kind: attribute_bonus, client_parameter_id: 15029, magnitude_percent: 24, magnitude_flat: null, cap_amount: 40}
+- item_id: 3020528
+  name: Hi-potion of Piety
+  family: medicine
+  recast_seconds: 230
+  duration_seconds: 60
+  use_family: attribute
+  attribute_family_status_id: 300011
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15009, magnitude_percent: 18, magnitude_flat: null, cap_amount: 30}
+  - {kind: attribute_bonus, client_parameter_id: 15029, magnitude_percent: 20, magnitude_flat: null, cap_amount: 60}
+- item_id: 3020529
+  name: Mega-potion of Piety
+  family: medicine
+  recast_seconds: 240
+  duration_seconds: 60
+  use_family: attribute
+  attribute_family_status_id: 300011
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15009, magnitude_percent: 14, magnitude_flat: null, cap_amount: 40}
+  - {kind: attribute_bonus, client_parameter_id: 15029, magnitude_percent: 16, magnitude_flat: null, cap_amount: 80}
+- item_id: 3020536
+  name: Giant's Drink
+  family: medicine
+  recast_seconds: 600
+  duration_seconds: 600
+  use_family: attribute
+  attribute_family_status_id: 300014
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15001, magnitude_percent: 6, magnitude_flat: null, cap_amount: 300}
+- item_id: 3020537
+  name: Over-aspected Crystal
+  family: medicine
+  hq_effect_multiplier_percent: 100
+  recast_seconds: 230
+  duration_seconds: 40
+  use_family: attribute
+  attribute_family_status_id: 300015
+  effects:
+  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 22, magnitude_flat: null, cap_amount: 90}
+  - {kind: attribute_bonus, client_parameter_id: 15024, magnitude_percent: 20, magnitude_flat: null, cap_amount: 60}
+- item_id: 3020538
+  name: Lunar Curtain
+  family: medicine
+  hq_effect_multiplier_percent: 100
+  recast_seconds: 1800
+  duration_seconds: 15
+  use_family: none
+  effects:
+  - {kind: apply_status, status_effect_id: 223273, duration_seconds: 15}

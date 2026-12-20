@@ -1,0 +1,25 @@
+aetheryte_landings:
+  - id: 1280064
+    place: 'Camp Emerald Moss'
+    position_x: -1052.000
+    position_y: 20.000
+    position_z: -1760.000
+    rotation: 0.000
+  - id: 1280073
+    place: 'Treespeak'
+    position_x: -883.769
+    position_y: 34.688
+    position_z: -2187.450
+    rotation: 0.000
+  - id: 1280074
+    place: 'Alder Springs'
+    position_x: -1567.000
+    position_y: 16.100
+    position_z: -2593.000
+    rotation: 0.000
+  - id: 1280075
+    place: 'Lasthold'
+    position_x: -800.277
+    position_y: 32.000
+    position_z: -2785.400
+    rotation: 0.000

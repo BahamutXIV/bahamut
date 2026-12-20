@@ -1,0 +1,3413 @@
+templates:
+  dusty_mongrel_1306:
+    id: 173000
+    pool: dusty_mongrel_1306
+    script: bnpc_1306
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 1.75}
+        - {item: WIND_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 1}
+        - {item: PRICKLY_PINEAPPLE, quantity: 1, chance: 5}
+        - {item: WOLF_FANG, quantity: 1, chance: 5}
+        - {item: HYENA_FANG, quantity: 1, chance: 3}
+        - {item: WOLF_HIDE, quantity: 1, chance: 5}
+        - {item: WOLF_FUR, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  diremite_1307:
+    id: 173001
+    pool: diremite_1307
+    script: bnpc_1307
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 3.5}
+        - {item: ICE_SHARD, quantity: 1, chance: 1.75}
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 1}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+        - {item: DIREMITE_WEB, quantity: 1, chance: 6}
+        - {item: DIREMITE_SINEW, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  fallen_captain_1308:
+    id: 173002
+    pool: fallen_captain_1308
+    script: bnpc_1308
+    loot:
+      drops:
+        - {item: ICE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 1.75}
+        - {item: WATER_SHARD, quantity: 1, chance: 3.5}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 1}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 1}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: BRONZE_ARROW, quantity: 1, chance: 5}
+        - {item: IRON_PLATE, quantity: 1, chance: 5}
+        - {item: IRON_CHAIN, quantity: 1, chance: 5}
+        - {item: BONE_CHIP, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  fallen_pikeman_1310:
+    id: 173004
+    pool: fallen_pikeman_1310
+    script: bnpc_1310
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: IRON_PLATE, quantity: 1, chance: 5}
+        - {item: IRON_CHAIN, quantity: 1, chance: 5}
+        - {item: BONE_CHIP, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  goblin_bouncer_1311:
+    id: 173005
+    pool: goblin_bouncer_1311
+    script: bnpc_1311
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: GOBLIN_GLADIUS, quantity: 1, chance: 1}
+        - {item: RAGSTONE_WHETSTONE, quantity: 1, chance: 5}
+        - {item: GOBLIN_MASK, quantity: 1, chance: 2}
+        - {item: BRASS_GOBCOG, quantity: 1, chance: 5}
+        - {item: BROKEN_GOBLIN_GLADIUS, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  flamedrake_1312:
+    id: 173006
+    pool: flamedrake_1312
+    script: bnpc_1312
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.125}
+        - {item: DRAKE_SCALES, quantity: 1, chance: 5}
+        - {item: PEISTE_SKIN, quantity: 1, chance: 4}
+        - {item: DRAKE_SKIN, quantity: 1, chance: 3}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  goblin_bouncer_1313:
+    id: 173007
+    pool: goblin_bouncer_1313
+    script: bnpc_1313
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.125}
+        - {item: GOBLIN_GLADIUS, quantity: 1, chance: 1}
+        - {item: RAGSTONE_WHETSTONE, quantity: 1, chance: 5}
+        - {item: GOBLIN_MASK, quantity: 1, chance: 2}
+        - {item: BRASS_GOBCOG, quantity: 1, chance: 5}
+        - {item: BROKEN_GOBLIN_GLADIUS, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  fallen_captain_1309:
+    id: 173003
+    pool: fallen_captain_1309
+    script: bnpc_1309
+    loot:
+      drops:
+        - {item: ICE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 1.75}
+        - {item: WATER_SHARD, quantity: 1, chance: 3.5}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 1}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 1}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: BRONZE_ARROW, quantity: 1, chance: 5}
+        - {item: IRON_PLATE, quantity: 1, chance: 5}
+        - {item: IRON_CHAIN, quantity: 1, chance: 5}
+        - {item: BONE_CHIP, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  headrip_ogre_1314:
+    id: 173008
+    pool: headrip_ogre_1314
+    script: bnpc_1314
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: SMOOTHED_STONE, quantity: 1, chance: 4}
+        - {item: SOILED_FEMUR, quantity: 1, chance: 5}
+        - {item: OGRE_HORN, quantity: 1, chance: 3}
+        - {item: SILVER_ARROWHEADS, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ravenous_billygoat_1315:
+    id: 173009
+    pool: ravenous_billygoat_1315
+    script: bnpc_1315
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 3.5}
+        - {item: ICE_SHARD, quantity: 1, chance: 1.75}
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 1}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.125}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: ALDGOAT_MILK, quantity: 1, chance: 5}
+        - {item: ALDGOAT_CHUCK, quantity: 1, chance: 3}
+        - {item: THANALAN_TEA_LEAVES, quantity: 1, chance: 5}
+        - {item: ALDGOAT_HORN, quantity: 1, chance: 4}
+        - {item: ALDGOAT_SKIN, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  scout_vulture_1316:
+    id: 173010
+    pool: scout_vulture_1316
+    script: bnpc_1316
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: CHICKEN_BREAST, quantity: 1, chance: 5}
+        - {item: EFT_TAIL, quantity: 1, chance: 5}
+        - {item: COPPER_ORE, quantity: 1, chance: 5}
+        - {item: ZINC_ORE, quantity: 1, chance: 5}
+        - {item: SILVER_ORE, quantity: 1, chance: 5}
+        - {item: OBSIDIAN, quantity: 1, chance: 5}
+        - {item: VULTURE_FEATHER, quantity: 1, chance: 5}
+        - {item: YEW_BRANCH, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  basilisk_1317:
+    id: 173011
+    pool: basilisk_1317
+    script: bnpc_1317
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.125}
+        - {item: BASILISK_EGG, quantity: 1, chance: 1}
+        - {item: BASILISK_SKIN, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  cockatrice_1318:
+    id: 173012
+    pool: cockatrice_1318
+    script: bnpc_1318
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 3.5}
+        - {item: WATER_SHARD, quantity: 1, chance: 1.75}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 1}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 0.125}
+        - {item: COCKATRICE_FLETCHINGS, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  qiqirn_scrambler_1319:
+    id: 173013
+    pool: qiqirn_scrambler_1319
+    script: bnpc_1319
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 3.5}
+        - {item: ICE_SHARD, quantity: 1, chance: 1.75}
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 1}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.125}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: QUQUROON_DOOM_DIE, quantity: 1, chance: 5}
+        - {item: GAGAROON_LUCK_DIE, quantity: 1, chance: 5}
+        - {item: PEPEROON_FATE_DIE, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  smolenkos_1320:
+    id: 173014
+    pool: smolenkos_1320
+    script: bnpc_1320
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 3.5}
+        - {item: ICE_SHARD, quantity: 1, chance: 1.75}
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 1}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+        - {item: MARBLED_EYE, quantity: 1, chance: 4}
+        - {item: AHRIMAN_WING, quantity: 1, chance: 3}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  spinesnap_ogre_1321:
+    id: 173015
+    pool: spinesnap_ogre_1321
+    script: bnpc_1321
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: SOILED_FEMUR, quantity: 1, chance: 5}
+        - {item: OGRE_HORN, quantity: 1, chance: 3}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  antling_digger_1322:
+    id: 173016
+    pool: antling_digger_1322
+    script: bnpc_1322
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 3.5}
+        - {item: ICE_SHARD, quantity: 1, chance: 1.75}
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 1}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  sabotender_1323:
+    id: 173017
+    pool: sabotender_1323
+    script: bnpc_1323
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 1.75}
+        - {item: WIND_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 1}
+        - {item: CACTUAR_NEEDLE, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  snurble_1324:
+    id: 173018
+    pool: snurble_1324
+    script: bnpc_1324
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 1.75}
+        - {item: WIND_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 1}
+        - {item: CHANTERELLE, quantity: 1, chance: 5}
+        - {item: SNURBLE_FLY, quantity: 1, chance: 3}
+        - {item: STRAW, quantity: 1, chance: 5}
+        - {item: SNURBLE_TUFTS, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  sphene_doblyn_1325:
+    id: 173019
+    pool: sphene_doblyn_1325
+    script: bnpc_1325
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 3.5}
+        - {item: ICE_SHARD, quantity: 1, chance: 1.75}
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 1}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+        - {item: RAW_SPHENE, quantity: 1, chance: 5}
+        - {item: SPHENE, quantity: 1, chance: 3}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+spawns:
+  173128:
+    template: dusty_mongrel_1306
+    at: [-174.144, 280.609, -2053.620, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Dusty_Mongrel_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173129:
+    template: dusty_mongrel_1306
+    at: [-194.143, 280.657, -2069.170, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Dusty_Mongrel_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173130:
+    template: dusty_mongrel_1306
+    at: [-140.923, 279.043, -2195.870, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Dusty_Mongrel_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173131:
+    template: dusty_mongrel_1306
+    at: [-133.755, 280.617, -2217.420, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Dusty_Mongrel_173_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173132:
+    template: dusty_mongrel_1306
+    at: [-148.219, 276.836, -2220.030, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Dusty_Mongrel_173_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173133:
+    template: dusty_mongrel_1306
+    at: [-126.393, 279.666, -2230.990, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Dusty_Mongrel_173_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173134:
+    template: dusty_mongrel_1306
+    at: [-104.463, 279.572, -2228.320, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Dusty_Mongrel_173_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173135:
+    template: dusty_mongrel_1306
+    at: [-75.882, 279.689, -2242.130, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Dusty_Mongrel_173_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173136:
+    template: dusty_mongrel_1306
+    at: [-49.316, 280.018, -2239.970, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Dusty_Mongrel_173_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173137:
+    template: dusty_mongrel_1306
+    at: [-54.233, 283.110, -2256.150, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Dusty_Mongrel_173_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173138:
+    template: dusty_mongrel_1306
+    at: [-34.405, 279.845, -2236.230, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Dusty_Mongrel_173_11
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173139:
+    template: dusty_mongrel_1306
+    at: [-7.509, 279.720, -2237.740, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Dusty_Mongrel_173_12
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173140:
+    template: dusty_mongrel_1306
+    at: [-10.565, 276.537, -2217.670, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Dusty_Mongrel_173_13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173141:
+    template: dusty_mongrel_1306
+    at: [4.322, 280.122, -2179.350, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Dusty_Mongrel_173_14
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173142:
+    template: dusty_mongrel_1306
+    at: [-4.519, 279.906, -2171.190, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Dusty_Mongrel_173_15
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173143:
+    template: dusty_mongrel_1306
+    at: [2.334, 279.684, -2164.360, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Dusty_Mongrel_173_16
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173144:
+    template: diremite_1307
+    at: [-212.966, 259.765, -2261.520, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173145:
+    template: diremite_1307
+    at: [-228.997, 266.088, -2264.430, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173146:
+    template: diremite_1307
+    at: [-235.664, 279.997, -2294.490, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173147:
+    template: diremite_1307
+    at: [-213.334, 280.657, -2307.230, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173148:
+    template: diremite_1307
+    at: [-187.914, 280.020, -2301.000, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173149:
+    template: diremite_1307
+    at: [-203.173, 280.083, -2327.810, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173150:
+    template: diremite_1307
+    at: [-219.876, 278.005, -2348.260, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173151:
+    template: diremite_1307
+    at: [-215.278, 280.657, -2371.340, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173152:
+    template: diremite_1307
+    at: [-189.665, 279.656, -2358.290, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173153:
+    template: diremite_1307
+    at: [-250.392, 279.871, -2369.020, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173154:
+    template: diremite_1307
+    at: [-248.310, 280.876, -2331.490, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_11
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173155:
+    template: fallen_captain_1308
+    at: [-159.494, 281.321, -2485.720, 0.000]
+    level:
+    - 39
+    - 41
+    unique_id: Fallen_Captain_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173156:
+    template: fallen_captain_1308
+    at: [-152.410, 282.208, -2477.540, 0.000]
+    level:
+    - 39
+    - 41
+    unique_id: Fallen_Captain_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173157:
+    template: fallen_pikeman_1310
+    at: [-154.885, 282.443, -2468.400, 0.000]
+    level:
+    - 39
+    - 41
+    unique_id: Fallen_Pikeman_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173158:
+    template: fallen_pikeman_1310
+    at: [-170.869, 284.338, -2475.870, 0.000]
+    level:
+    - 39
+    - 41
+    unique_id: Fallen_Pikeman_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173159:
+    template: fallen_captain_1308
+    at: [-189.036, 288.197, -2462.650, 0.000]
+    level:
+    - 39
+    - 41
+    unique_id: Fallen_Captain_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173160:
+    template: fallen_pikeman_1310
+    at: [-222.644, 277.282, -2405.160, 0.000]
+    level:
+    - 39
+    - 41
+    unique_id: Fallen_Pikeman_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173161:
+    template: diremite_1307
+    at: [-269.390, 279.828, -2368.360, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_12
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173162:
+    template: diremite_1307
+    at: [-304.783, 279.976, -2385.640, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173163:
+    template: diremite_1307
+    at: [-319.720, 280.000, -2428.500, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_14
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173164:
+    template: diremite_1307
+    at: [-338.663, 285.336, -2430.310, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_15
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173165:
+    template: diremite_1307
+    at: [-351.539, 279.798, -2366.420, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_16
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173166:
+    template: diremite_1307
+    at: [-365.662, 285.190, -2383.220, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_17
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173167:
+    template: diremite_1307
+    at: [-371.576, 286.380, -2392.140, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_18
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173168:
+    template: diremite_1307
+    at: [-386.873, 280.000, -2369.550, 0.000]
+    level:
+    - 43
+    - 45
+    unique_id: Diremite_173_19
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173169:
+    template: goblin_bouncer_1311
+    at: [-440.332, 311.714, -2488.310, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Goblin_Bouncer_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173170:
+    template: flamedrake_1312
+    at: [-442.480, 311.920, -2464.580, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Flamedrake_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173171:
+    template: goblin_bouncer_1311
+    at: [-446.224, 311.692, -2444.000, 0.000]
+    level:
+    - 55
+    - 55
+    unique_id: Goblin_Bouncer_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173172:
+    template: flamedrake_1312
+    at: [-432.660, 312.366, -2439.730, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Flamedrake_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173173:
+    template: flamedrake_1312
+    at: [-455.461, 311.801, -2434.520, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Flamedrake_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173174:
+    template: flamedrake_1312
+    at: [-482.806, 310.574, -2420.010, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Flamedrake_173_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173175:
+    template: flamedrake_1312
+    at: [-502.912, 310.916, -2381.520, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Flamedrake_173_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173176:
+    template: goblin_bouncer_1313
+    at: [-517.296, 311.904, -2368.950, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Goblin_Bouncer_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173177:
+    template: flamedrake_1312
+    at: [-516.028, 311.375, -2356.010, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Flamedrake_173_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173178:
+    template: flamedrake_1312
+    at: [-523.936, 310.632, -2403.640, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Flamedrake_173_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173179:
+    template: flamedrake_1312
+    at: [-520.519, 310.417, -2415.150, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Flamedrake_173_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173180:
+    template: flamedrake_1312
+    at: [-547.906, 311.871, -2432.250, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Flamedrake_173_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173181:
+    template: fallen_pikeman_1310
+    at: [-489.222, 298.318, -2585.820, 0.000]
+    level:
+    - 39
+    - 41
+    unique_id: Fallen_Pikeman_173_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173182:
+    template: fallen_captain_1309
+    at: [-482.662, 297.483, -2574.550, 0.000]
+    level:
+    - 39
+    - 41
+    unique_id: Fallen_Captain_Aggressive_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173183:
+    template: fallen_captain_1309
+    at: [-480.740, 297.347, -2568.830, 0.000]
+    level:
+    - 39
+    - 41
+    unique_id: Fallen_Captain_Aggressive_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173184:
+    template: fallen_pikeman_1310
+    at: [-477.376, 300.308, -2581.830, 0.000]
+    level:
+    - 39
+    - 41
+    unique_id: Fallen_Pikeman_173_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173185:
+    template: fallen_captain_1309
+    at: [-452.730, 304.115, -2594.070, 0.000]
+    level:
+    - 39
+    - 41
+    unique_id: Fallen_Captain_Aggressive_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173186:
+    template: fallen_captain_1309
+    at: [-413.625, 309.392, -2533.800, 0.000]
+    level:
+    - 39
+    - 41
+    unique_id: Fallen_Captain_Aggressive_173_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173187:
+    template: headrip_ogre_1314
+    at: [-319.901, 280.657, -2540.000, 0.000]
+    level:
+    - 55
+    - 57
+    unique_id: Headrip_Ogre_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173188:
+    template: headrip_ogre_1314
+    at: [-291.128, 288.822, -2611.670, 0.000]
+    level:
+    - 55
+    - 57
+    unique_id: Headrip_Ogre_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173189:
+    template: headrip_ogre_1314
+    at: [-240.664, 293.687, -2667.620, 0.000]
+    level:
+    - 55
+    - 57
+    unique_id: Headrip_Ogre_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173190:
+    template: headrip_ogre_1314
+    at: [-231.332, 287.456, -2705.210, 0.000]
+    level:
+    - 55
+    - 57
+    unique_id: Headrip_Ogre_173_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173191:
+    template: headrip_ogre_1314
+    at: [-203.787, 272.536, -2763.780, 0.000]
+    level:
+    - 55
+    - 57
+    unique_id: Headrip_Ogre_173_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173192:
+    template: headrip_ogre_1314
+    at: [-145.949, 291.104, -2688.560, 0.000]
+    level:
+    - 55
+    - 57
+    unique_id: Headrip_Ogre_173_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173193:
+    template: headrip_ogre_1314
+    at: [-189.993, 291.272, -2644.220, 0.000]
+    level:
+    - 55
+    - 57
+    unique_id: Headrip_Ogre_173_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173194:
+    template: ravenous_billygoat_1315
+    at: [-62.336, 248.657, -2005.550, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173195:
+    template: ravenous_billygoat_1315
+    at: [-29.300, 247.841, -2045.330, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173196:
+    template: scout_vulture_1316
+    at: [-23.150, 244.703, -2078.830, 0.000]
+    level:
+    - 33
+    - 37
+    unique_id: Scout_Vulture_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173197:
+    template: ravenous_billygoat_1315
+    at: [6.872, 247.900, -2077.040, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173198:
+    template: ravenous_billygoat_1315
+    at: [6.275, 248.367, -2118.630, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173199:
+    template: ravenous_billygoat_1315
+    at: [64.735, 248.000, -2110.330, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173200:
+    template: scout_vulture_1316
+    at: [23.039, 246.312, -2025.740, 0.000]
+    level:
+    - 33
+    - 37
+    unique_id: Scout_Vulture_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173201:
+    template: scout_vulture_1316
+    at: [40.653, 244.582, -1950.590, 0.000]
+    level:
+    - 33
+    - 37
+    unique_id: Scout_Vulture_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173202:
+    template: ravenous_billygoat_1315
+    at: [68.493, 247.443, -1932.440, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173203:
+    template: ravenous_billygoat_1315
+    at: [82.439, 249.423, -1910.760, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173204:
+    template: scout_vulture_1316
+    at: [104.528, 248.429, -1836.800, 0.000]
+    level:
+    - 33
+    - 37
+    unique_id: Scout_Vulture_173_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173205:
+    template: scout_vulture_1316
+    at: [164.813, 248.628, -1822.550, 0.000]
+    level:
+    - 33
+    - 37
+    unique_id: Scout_Vulture_173_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173206:
+    template: scout_vulture_1316
+    at: [235.958, 242.338, -1829.220, 0.000]
+    level:
+    - 33
+    - 37
+    unique_id: Scout_Vulture_173_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173207:
+    template: scout_vulture_1316
+    at: [221.241, 244.397, -1835.890, 0.000]
+    level:
+    - 33
+    - 37
+    unique_id: Scout_Vulture_173_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173208:
+    template: scout_vulture_1316
+    at: [225.359, 241.622, -1850.180, 0.000]
+    level:
+    - 33
+    - 37
+    unique_id: Scout_Vulture_173_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173209:
+    template: scout_vulture_1316
+    at: [99.323, 247.869, -1918.810, 0.000]
+    level:
+    - 33
+    - 37
+    unique_id: Scout_Vulture_173_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173210:
+    template: ravenous_billygoat_1315
+    at: [108.466, 245.490, -1947.460, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173211:
+    template: ravenous_billygoat_1315
+    at: [133.837, 247.893, -1952.940, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173212:
+    template: ravenous_billygoat_1315
+    at: [136.175, 248.877, -1921.400, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173213:
+    template: ravenous_billygoat_1315
+    at: [155.675, 248.755, -1970.850, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_11
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173214:
+    template: ravenous_billygoat_1315
+    at: [208.353, 253.581, -1997.190, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_12
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173215:
+    template: ravenous_billygoat_1315
+    at: [253.935, 255.620, -2012.230, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173216:
+    template: basilisk_1317
+    at: [273.029, 261.811, -2019.000, 0.000]
+    level:
+    - 34
+    - 35
+    unique_id: Basilisk_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173217:
+    template: ravenous_billygoat_1315
+    at: [295.610, 257.076, -2059.050, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_14
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173218:
+    template: basilisk_1317
+    at: [279.030, 260.874, -2102.050, 0.000]
+    level:
+    - 34
+    - 35
+    unique_id: Basilisk_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173219:
+    template: ravenous_billygoat_1315
+    at: [241.897, 256.753, -2065.740, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_15
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173220:
+    template: ravenous_billygoat_1315
+    at: [219.098, 255.702, -2048.510, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_16
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173221:
+    template: ravenous_billygoat_1315
+    at: [291.304, 259.118, -2136.300, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_17
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173222:
+    template: basilisk_1317
+    at: [333.734, 255.611, -2150.960, 0.000]
+    level:
+    - 34
+    - 35
+    unique_id: Basilisk_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173223:
+    template: ravenous_billygoat_1315
+    at: [490.611, 257.240, -2124.020, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_18
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173224:
+    template: ravenous_billygoat_1315
+    at: [469.059, 261.480, -2087.940, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_19
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173225:
+    template: ravenous_billygoat_1315
+    at: [388.100, 243.215, -2069.360, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_20
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173226:
+    template: ravenous_billygoat_1315
+    at: [532.049, 261.651, -2150.760, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_21
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173227:
+    template: ravenous_billygoat_1315
+    at: [553.197, 271.071, -2216.660, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_22
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173228:
+    template: ravenous_billygoat_1315
+    at: [531.186, 276.762, -2266.460, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_23
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173229:
+    template: ravenous_billygoat_1315
+    at: [532.510, 273.254, -2255.080, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_24
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173230:
+    template: basilisk_1317
+    at: [450.739, 264.000, -2301.320, 0.000]
+    level:
+    - 34
+    - 35
+    unique_id: Basilisk_173_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173231:
+    template: basilisk_1317
+    at: [468.119, 272.661, -2221.450, 0.000]
+    level:
+    - 34
+    - 35
+    unique_id: Basilisk_173_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173232:
+    template: ravenous_billygoat_1315
+    at: [422.062, 264.377, -2304.000, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_25
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173233:
+    template: ravenous_billygoat_1315
+    at: [360.266, 264.657, -2304.020, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_26
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173234:
+    template: ravenous_billygoat_1315
+    at: [362.900, 265.395, -2293.060, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_27
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173235:
+    template: basilisk_1317
+    at: [319.836, 264.657, -2344.200, 0.000]
+    level:
+    - 34
+    - 35
+    unique_id: Basilisk_173_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173236:
+    template: ravenous_billygoat_1315
+    at: [326.995, 264.526, -2361.680, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_28
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173237:
+    template: cockatrice_1318
+    at: [450.838, 264.000, -2369.350, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173238:
+    template: cockatrice_1318
+    at: [443.982, 263.845, -2398.060, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173239:
+    template: cockatrice_1318
+    at: [449.646, 264.000, -2434.540, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173240:
+    template: cockatrice_1318
+    at: [481.029, 263.799, -2432.060, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173241:
+    template: cockatrice_1318
+    at: [528.631, 262.742, -2455.980, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173242:
+    template: cockatrice_1318
+    at: [517.233, 264.530, -2475.050, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173243:
+    template: cockatrice_1318
+    at: [542.125, 263.912, -2492.040, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173244:
+    template: cockatrice_1318
+    at: [571.133, 263.700, -2487.110, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173245:
+    template: cockatrice_1318
+    at: [563.110, 265.042, -2475.570, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173246:
+    template: cockatrice_1318
+    at: [595.215, 264.749, -2452.920, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173247:
+    template: cockatrice_1318
+    at: [570.082, 263.908, -2435.100, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_11
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173248:
+    template: cockatrice_1318
+    at: [513.449, 264.294, -2512.770, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_12
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173249:
+    template: cockatrice_1318
+    at: [524.446, 264.707, -2546.310, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173250:
+    template: cockatrice_1318
+    at: [579.001, 263.639, -2547.910, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_14
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173251:
+    template: cockatrice_1318
+    at: [575.867, 264.329, -2512.980, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_15
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173252:
+    template: qiqirn_scrambler_1319
+    at: [428.593, 273.229, -2417.580, 0.000]
+    level:
+    - 38
+    - 40
+    unique_id: Qiqirn_Scrambler_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173253:
+    template: qiqirn_scrambler_1319
+    at: [421.704, 285.688, -2388.060, 0.000]
+    level:
+    - 38
+    - 40
+    unique_id: Qiqirn_Scrambler_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173254:
+    template: qiqirn_scrambler_1319
+    at: [388.208, 296.288, -2394.390, 0.000]
+    level:
+    - 38
+    - 40
+    unique_id: Qiqirn_Scrambler_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173255:
+    template: qiqirn_scrambler_1319
+    at: [354.749, 292.785, -2409.420, 0.000]
+    level:
+    - 38
+    - 40
+    unique_id: Qiqirn_Scrambler_173_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173256:
+    template: qiqirn_scrambler_1319
+    at: [336.497, 296.308, -2432.670, 0.000]
+    level:
+    - 38
+    - 40
+    unique_id: Qiqirn_Scrambler_173_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173257:
+    template: qiqirn_scrambler_1319
+    at: [320.769, 296.000, -2430.600, 0.000]
+    level:
+    - 38
+    - 40
+    unique_id: Qiqirn_Scrambler_173_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173258:
+    template: qiqirn_scrambler_1319
+    at: [318.451, 296.657, -2475.880, 0.000]
+    level:
+    - 38
+    - 40
+    unique_id: Qiqirn_Scrambler_173_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173259:
+    template: qiqirn_scrambler_1319
+    at: [331.969, 295.726, -2491.340, 0.000]
+    level:
+    - 38
+    - 40
+    unique_id: Qiqirn_Scrambler_173_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173260:
+    template: qiqirn_scrambler_1319
+    at: [328.225, 296.432, -2478.420, 0.000]
+    level:
+    - 38
+    - 40
+    unique_id: Qiqirn_Scrambler_173_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173261:
+    template: qiqirn_scrambler_1319
+    at: [379.238, 295.686, -2488.820, 0.000]
+    level:
+    - 38
+    - 40
+    unique_id: Qiqirn_Scrambler_173_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173262:
+    template: qiqirn_scrambler_1319
+    at: [447.718, 296.000, -2492.120, 0.000]
+    level:
+    - 38
+    - 40
+    unique_id: Qiqirn_Scrambler_173_11
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173263:
+    template: qiqirn_scrambler_1319
+    at: [473.619, 290.274, -2456.660, 0.000]
+    level:
+    - 38
+    - 40
+    unique_id: Qiqirn_Scrambler_173_12
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173264:
+    template: qiqirn_scrambler_1319
+    at: [491.115, 293.887, -2392.640, 0.000]
+    level:
+    - 38
+    - 40
+    unique_id: Qiqirn_Scrambler_173_13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173265:
+    template: qiqirn_scrambler_1319
+    at: [518.400, 295.702, -2381.250, 0.000]
+    level:
+    - 38
+    - 40
+    unique_id: Qiqirn_Scrambler_173_14
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173266:
+    template: qiqirn_scrambler_1319
+    at: [509.685, 296.000, -2370.570, 0.000]
+    level:
+    - 38
+    - 40
+    unique_id: Qiqirn_Scrambler_173_15
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173267:
+    template: smolenkos_1320
+    at: [-453.316, 280.685, -2262.660, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Smolenkos_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173268:
+    template: smolenkos_1320
+    at: [-451.396, 280.657, -2283.110, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Smolenkos_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173269:
+    template: smolenkos_1320
+    at: [-498.855, 280.059, -2298.260, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Smolenkos_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173270:
+    template: smolenkos_1320
+    at: [-574.356, 280.657, -2347.990, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Smolenkos_173_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173271:
+    template: smolenkos_1320
+    at: [-598.707, 280.511, -2360.630, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Smolenkos_173_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173272:
+    template: smolenkos_1320
+    at: [-641.308, 279.674, -2423.120, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Smolenkos_173_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173273:
+    template: smolenkos_1320
+    at: [-739.430, 279.859, -2368.470, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Smolenkos_173_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173274:
+    template: smolenkos_1320
+    at: [-711.015, 280.217, -2342.580, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Smolenkos_173_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173275:
+    template: smolenkos_1320
+    at: [-855.341, 280.657, -2364.660, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Smolenkos_173_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173276:
+    template: smolenkos_1320
+    at: [-907.296, 281.524, -2345.430, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Smolenkos_173_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173277:
+    template: spinesnap_ogre_1321
+    at: [-926.403, 279.817, -2304.220, 0.000]
+    level:
+    - 48
+    - 53
+    unique_id: Spinesnap_Ogre_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173278:
+    template: smolenkos_1320
+    at: [-946.989, 279.870, -2300.480, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Smolenkos_173_11
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173279:
+    template: spinesnap_ogre_1321
+    at: [-950.760, 281.539, -2274.690, 0.000]
+    level:
+    - 48
+    - 53
+    unique_id: Spinesnap_Ogre_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173280:
+    template: smolenkos_1320
+    at: [-950.271, 279.655, -2236.910, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Smolenkos_173_12
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173281:
+    template: spinesnap_ogre_1321
+    at: [-994.048, 279.824, -2238.020, 0.000]
+    level:
+    - 48
+    - 53
+    unique_id: Spinesnap_Ogre_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173282:
+    template: spinesnap_ogre_1321
+    at: [-1053.570, 288.538, -2185.250, 0.000]
+    level:
+    - 48
+    - 53
+    unique_id: Spinesnap_Ogre_173_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173283:
+    template: smolenkos_1320
+    at: [-1043.260, 304.523, -2131.570, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Smolenkos_173_13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173284:
+    template: smolenkos_1320
+    at: [-1061.320, 292.972, -2079.700, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Smolenkos_173_14
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173285:
+    template: spinesnap_ogre_1321
+    at: [-1040.830, 294.087, -2028.230, 0.000]
+    level:
+    - 48
+    - 53
+    unique_id: Spinesnap_Ogre_173_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173286:
+    template: smolenkos_1320
+    at: [-1069.970, 288.939, -2002.160, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Smolenkos_173_15
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173287:
+    template: smolenkos_1320
+    at: [-1105.570, 289.760, -2030.190, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Smolenkos_173_16
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173288:
+    template: spinesnap_ogre_1321
+    at: [-1129.450, 303.640, -2131.680, 0.000]
+    level:
+    - 48
+    - 53
+    unique_id: Spinesnap_Ogre_173_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173289:
+    template: smolenkos_1320
+    at: [-1126.520, 291.311, -2184.830, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Smolenkos_173_17
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173290:
+    template: antling_digger_1322
+    at: [-951.424, 280.701, -1894.570, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173291:
+    template: antling_digger_1322
+    at: [-929.600, 281.202, -1886.080, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173292:
+    template: antling_digger_1322
+    at: [-901.113, 279.912, -1855.980, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173293:
+    template: antling_digger_1322
+    at: [-884.828, 280.160, -1885.430, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173294:
+    template: antling_digger_1322
+    at: [-911.577, 278.235, -1900.320, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173295:
+    template: antling_digger_1322
+    at: [-932.249, 280.834, -1904.440, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173296:
+    template: antling_digger_1322
+    at: [-957.419, 280.917, -1928.440, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173297:
+    template: antling_digger_1322
+    at: [-860.033, 280.034, -1861.650, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173298:
+    template: antling_digger_1322
+    at: [-805.961, 280.339, -1856.010, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173299:
+    template: antling_digger_1322
+    at: [-741.237, 283.834, -1870.930, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173300:
+    template: antling_digger_1322
+    at: [-713.748, 280.581, -1893.240, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_11
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173301:
+    template: antling_digger_1322
+    at: [-701.910, 280.157, -1968.850, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_12
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173302:
+    template: antling_digger_1322
+    at: [-674.152, 279.344, -1978.150, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173303:
+    template: antling_digger_1322
+    at: [-746.839, 296.010, -1912.130, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_14
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173304:
+    template: antling_digger_1322
+    at: [-790.104, 301.967, -1925.810, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_15
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173305:
+    template: antling_digger_1322
+    at: [-809.723, 311.908, -1973.850, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_16
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173306:
+    template: antling_digger_1322
+    at: [-847.180, 310.035, -1964.330, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_17
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173307:
+    template: antling_digger_1322
+    at: [-866.504, 309.821, -1966.830, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_18
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173308:
+    template: antling_digger_1322
+    at: [-828.918, 312.497, -2023.160, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Antling_Digger_173_19
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173309:
+    template: ravenous_billygoat_1315
+    at: [-638.837, 279.675, -1736.350, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_29
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173310:
+    template: ravenous_billygoat_1315
+    at: [-674.184, 279.828, -1726.730, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_30
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173311:
+    template: ravenous_billygoat_1315
+    at: [-701.398, 279.863, -1699.100, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_31
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173312:
+    template: ravenous_billygoat_1315
+    at: [-758.307, 279.320, -1714.620, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_32
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173313:
+    template: ravenous_billygoat_1315
+    at: [-767.142, 279.927, -1658.950, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_33
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173314:
+    template: ravenous_billygoat_1315
+    at: [-755.260, 278.052, -1617.410, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_34
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173315:
+    template: ravenous_billygoat_1315
+    at: [-777.331, 279.991, -1625.970, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_35
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173316:
+    template: ravenous_billygoat_1315
+    at: [-767.134, 279.783, -1567.810, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_36
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173317:
+    template: ravenous_billygoat_1315
+    at: [-747.551, 277.704, -1556.660, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_37
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173318:
+    template: ravenous_billygoat_1315
+    at: [-687.638, 279.293, -1484.620, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_38
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173319:
+    template: ravenous_billygoat_1315
+    at: [-648.949, 279.666, -1473.360, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_39
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173320:
+    template: ravenous_billygoat_1315
+    at: [-709.966, 280.313, -1478.140, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_40
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173321:
+    template: ravenous_billygoat_1315
+    at: [-648.692, 266.630, -1522.400, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_41
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173322:
+    template: ravenous_billygoat_1315
+    at: [-608.181, 250.158, -1583.660, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_42
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173323:
+    template: ravenous_billygoat_1315
+    at: [-657.885, 248.462, -1598.290, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_43
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173324:
+    template: ravenous_billygoat_1315
+    at: [-581.771, 247.992, -1630.020, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_44
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173325:
+    template: ravenous_billygoat_1315
+    at: [-593.250, 252.899, -1661.890, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_45
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173326:
+    template: ravenous_billygoat_1315
+    at: [-568.434, 247.903, -1721.680, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_46
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173327:
+    template: ravenous_billygoat_1315
+    at: [-421.561, 248.279, -1728.370, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_47
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173328:
+    template: ravenous_billygoat_1315
+    at: [-374.780, 248.785, -1715.080, 0.000]
+    level:
+    - 32
+    - 35
+    unique_id: Ravenous_Billygoat_173_48
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173329:
+    template: cockatrice_1318
+    at: [-243.519, 247.981, -1349.240, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_16
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173330:
+    template: cockatrice_1318
+    at: [-210.878, 248.578, -1340.930, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_17
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173331:
+    template: cockatrice_1318
+    at: [-212.126, 248.519, -1356.730, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_18
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173332:
+    template: cockatrice_1318
+    at: [-206.769, 250.372, -1392.510, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_19
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173333:
+    template: cockatrice_1318
+    at: [-191.653, 248.000, -1408.430, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_20
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173334:
+    template: cockatrice_1318
+    at: [-199.229, 248.692, -1422.530, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_21
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173335:
+    template: cockatrice_1318
+    at: [-187.781, 248.000, -1470.860, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_22
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173336:
+    template: cockatrice_1318
+    at: [-136.420, 247.652, -1466.060, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_23
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173337:
+    template: cockatrice_1318
+    at: [-132.311, 247.939, -1444.010, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_24
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173338:
+    template: cockatrice_1318
+    at: [-109.495, 248.839, -1423.980, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_25
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173339:
+    template: cockatrice_1318
+    at: [-64.870, 248.234, -1424.240, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_26
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173340:
+    template: cockatrice_1318
+    at: [-78.231, 248.026, -1468.170, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_27
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173341:
+    template: cockatrice_1318
+    at: [-96.807, 247.816, -1469.870, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_28
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173342:
+    template: cockatrice_1318
+    at: [-11.805, 247.650, -1471.510, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_29
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173343:
+    template: cockatrice_1318
+    at: [-0.900, 247.947, -1413.220, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_30
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173344:
+    template: cockatrice_1318
+    at: [65.317, 248.657, -1494.080, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_31
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173345:
+    template: cockatrice_1318
+    at: [71.991, 247.780, -1532.680, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_32
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173346:
+    template: cockatrice_1318
+    at: [105.695, 247.284, -1549.780, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_33
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173347:
+    template: cockatrice_1318
+    at: [145.298, 248.165, -1486.130, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_34
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173348:
+    template: cockatrice_1318
+    at: [182.702, 247.691, -1476.000, 0.000]
+    level:
+    - 35
+    - 38
+    unique_id: Cockatrice_173_35
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173349:
+    template: sabotender_1323
+    at: [287.073, 256.406, -1589.400, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Sabotender_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173350:
+    template: sabotender_1323
+    at: [309.701, 260.663, -1637.050, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Sabotender_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173351:
+    template: sabotender_1323
+    at: [341.516, 262.153, -1645.830, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Sabotender_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173352:
+    template: snurble_1324
+    at: [386.895, 255.416, -1630.130, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Snurble_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173353:
+    template: sabotender_1323
+    at: [382.552, 259.046, -1616.570, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Sabotender_173_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173354:
+    template: sabotender_1323
+    at: [363.193, 258.399, -1606.440, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Sabotender_173_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173355:
+    template: sabotender_1323
+    at: [332.284, 256.524, -1587.670, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Sabotender_173_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173356:
+    template: snurble_1324
+    at: [317.310, 259.125, -1554.460, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Snurble_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173357:
+    template: sabotender_1323
+    at: [288.714, 256.108, -1583.580, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Sabotender_173_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173358:
+    template: sabotender_1323
+    at: [284.174, 255.854, -1596.780, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Sabotender_173_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173359:
+    template: sabotender_1323
+    at: [309.782, 256.576, -1610.780, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Sabotender_173_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173360:
+    template: snurble_1324
+    at: [384.131, 255.735, -1701.700, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Snurble_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173361:
+    template: sabotender_1323
+    at: [299.514, 248.675, -1728.340, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Sabotender_173_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173362:
+    template: snurble_1324
+    at: [259.876, 248.000, -1727.310, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Snurble_173_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173363:
+    template: snurble_1324
+    at: [238.856, 252.411, -1724.870, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Snurble_173_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173364:
+    template: sabotender_1323
+    at: [256.519, 247.952, -1787.400, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Sabotender_173_11
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173365:
+    template: snurble_1324
+    at: [327.668, 256.530, -1820.170, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Snurble_173_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173366:
+    template: sabotender_1323
+    at: [292.450, 259.700, -1881.610, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Sabotender_173_12
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173367:
+    template: sabotender_1323
+    at: [324.375, 256.534, -1893.880, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Sabotender_173_13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173368:
+    template: sabotender_1323
+    at: [290.597, 255.683, -1923.900, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Sabotender_173_14
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173369:
+    template: sabotender_1323
+    at: [252.160, 255.446, -1951.770, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Sabotender_173_15
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173370:
+    template: snurble_1324
+    at: [189.764, 248.000, -1984.260, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Snurble_173_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173371:
+    template: sabotender_1323
+    at: [152.452, 249.136, -1966.410, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Sabotender_173_16
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173372:
+    template: snurble_1324
+    at: [119.011, 247.585, -1947.250, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Snurble_173_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173373:
+    template: sabotender_1323
+    at: [54.762, 247.587, -1925.950, 0.000]
+    level:
+    - 65
+    - 70
+    unique_id: Sabotender_173_17
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173374:
+    template: sphene_doblyn_1325
+    at: [-94.973, 254.799, -1947.290, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173375:
+    template: sphene_doblyn_1325
+    at: [-57.323, 247.505, -1975.210, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173376:
+    template: sphene_doblyn_1325
+    at: [-62.158, 248.361, -2001.370, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173377:
+    template: sphene_doblyn_1325
+    at: [-48.863, 246.624, -2024.850, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173378:
+    template: sphene_doblyn_1325
+    at: [-30.081, 247.180, -2038.290, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173379:
+    template: sphene_doblyn_1325
+    at: [-23.619, 245.899, -2065.260, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173380:
+    template: sphene_doblyn_1325
+    at: [20.667, 245.898, -2094.840, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173381:
+    template: sphene_doblyn_1325
+    at: [-81.073, 247.832, -1910.000, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173382:
+    template: sphene_doblyn_1325
+    at: [-77.413, 248.369, -1882.980, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173383:
+    template: sphene_doblyn_1325
+    at: [-105.281, 249.534, -1863.590, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173384:
+    template: sphene_doblyn_1325
+    at: [-124.153, 247.808, -1889.300, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_11
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173385:
+    template: sphene_doblyn_1325
+    at: [-172.554, 248.742, -1871.890, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_12
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173386:
+    template: sphene_doblyn_1325
+    at: [-193.921, 247.843, -1885.280, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173387:
+    template: sphene_doblyn_1325
+    at: [-254.485, 248.000, -1917.910, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_14
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173388:
+    template: sphene_doblyn_1325
+    at: [-256.216, 247.828, -1826.120, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_15
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173389:
+    template: sphene_doblyn_1325
+    at: [-250.616, 248.065, -1789.850, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_16
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173390:
+    template: sphene_doblyn_1325
+    at: [-260.015, 248.490, -1746.370, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_17
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173391:
+    template: sphene_doblyn_1325
+    at: [-251.330, 248.136, -1661.460, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_18
+    slot_key: ''
+    link_group: ''
+    roams: true
+  173392:
+    template: sphene_doblyn_1325
+    at: [-288.314, 249.517, -1615.850, 0.000]
+    level:
+    - 50
+    - 54
+    unique_id: Sphene_Doblyn_173_19
+    slot_key: ''
+    link_group: ''
+    roams: true

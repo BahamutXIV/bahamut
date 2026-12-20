@@ -1,0 +1,25 @@
+aetheryte_landings:
+  - id: 1280034
+    place: 'Camp Horizon'
+    position_x: -1313.910
+    position_y: 56.023
+    position_z: -145.597
+    rotation: 0.000
+  - id: 1280042
+    place: 'Nophica''s Wells'
+    position_x: -864.991
+    position_y: 88.840
+    position_z: 375.180
+    rotation: 0.000
+  - id: 1280043
+    place: 'Footfalls'
+    position_x: -1653.000
+    position_y: 24.500
+    position_z: -469.000
+    rotation: 0.000
+  - id: 1280044
+    place: 'Scorpion Keep'
+    position_x: -1220.380
+    position_y: 69.854
+    position_z: 194.365
+    rotation: 0.000

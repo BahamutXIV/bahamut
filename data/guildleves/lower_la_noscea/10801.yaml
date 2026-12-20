@@ -1,0 +1,29 @@
+guildleve_id: 10801
+objective_mode: kill_all
+content_area_name: SimpleContentGL10801
+# Catalog display target 3204001 (plague rat) uses actor class 2204001
+# (LemmingStandard), the class of that name, as a calibration.
+target_actor_classes: [2204001]
+markers:
+  # Bahamut-authored encounter centers around the Camp Bearded Rock position.
+  - index: 0
+    zone_id: 128
+    x: 44.906
+    y: 43.487
+    z: 74.174
+    radius: 15.0
+    anchor_battle_npc_id: 60801003
+  - index: 1
+    zone_id: 128
+    x: 54.906
+    y: 43.487
+    z: 74.174
+    radius: 15.0
+    anchor_battle_npc_id: 60801004
+  - index: 2
+    zone_id: 128
+    x: 49.906
+    y: 43.487
+    z: 79.174
+    radius: 15.0
+    anchor_battle_npc_id: 60801005

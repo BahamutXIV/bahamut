@@ -1,0 +1,29 @@
+guildleve_id: 12426
+objective_mode: kill_all
+content_area_name: SimpleContentGL12426
+# Catalog display target 3205702 (Naked Mole) uses actor class 2205702
+# (MoleMoleStandard), the class of that name, as a calibration.
+target_actor_classes: [2205702]
+markers:
+  # Bahamut-authored encounter centers near Camp Bentbranch.
+  - index: 0
+    zone_id: 150
+    x: 164.010
+    y: 4.069
+    z: -26.049
+    radius: 15.0
+    anchor_battle_npc_id: 62426006
+  - index: 1
+    zone_id: 150
+    x: 174.010
+    y: 4.069
+    z: -26.049
+    radius: 15.0
+    anchor_battle_npc_id: 62426007
+  - index: 2
+    zone_id: 150
+    x: 169.010
+    y: 4.069
+    z: -21.049
+    radius: 15.0
+    anchor_battle_npc_id: 62426008

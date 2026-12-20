@@ -1,0 +1,54 @@
+guildleve_id: 1011
+objective_mode: kill_for_items
+content_area_name: SimpleContentGL1011
+faction:
+  id: 1
+  credit_reward: 10
+# Actor classes carry the catalog display IDs; summoned and ambient members belong to no aim.
+target_actor_classes_by_aim:
+  - [2202201]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [64011000, 64011001, 64011002, 64011003, 64011004, 64011005, 64011006, 64011007, 64011008, 64011009, 64011010, 64011011, 64011012, 64011013, 64011014, 64011015, 64011016, 64011017, 64011018, 64011019, 64011020, 64011021]
+  - []
+  - []
+  - []
+drops:
+  - {aim_slot: 0, chance: 65, min: 1, max: 1}
+stages:
+  - [64011000, 64011001]
+  - [64011002, 64011003]
+  - [64011004, 64011005]
+  - [64011006, 64011007]
+  - [64011008, 64011009]
+  - [64011010, 64011011]
+  - [64011012, 64011013]
+  - [64011014, 64011015]
+  - [64011016, 64011017]
+  - [64011018, 64011019]
+  - [64011020, 64011021]
+stage_markers: [0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1]
+markers:
+  - index: 0
+    zone_id: 174
+    x: 1562.485
+    y: 303.239
+    z: 810.756
+    radius: 15.0
+    anchor_battle_npc_id: 64011022
+  - index: 1
+    zone_id: 174
+    x: 1927.181
+    y: 295.666
+    z: 838.806
+    radius: 15.0
+    anchor_battle_npc_id: 64011023
+  - index: 2
+    zone_id: 174
+    x: 1337.335
+    y: 312.052
+    z: 991.183
+    radius: 15.0
+    anchor_battle_npc_id: 64011024

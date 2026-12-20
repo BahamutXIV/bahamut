@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: "no C++ name exists and no research record names these members"
+  lua:
+    table: bahamut.battleParam
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/battle_param.lua
+      title: Battle Parameters
+
+lua_only:
+  NAMEPLATE_SHOWN: 0
+  TARGETABLE: 1
+  NAMEPLATE_SHOWN2: 3

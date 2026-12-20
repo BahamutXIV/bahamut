@@ -1,0 +1,8 @@
+private_areas:
+  - id: 10
+    class_path: '/Area/PrivateArea/PrivateAreaMasterBranch'
+    private_area_name: 'PrivateAreaMasterMarket'
+    private_area_type: 102
+    day_music: 48
+    night_music: 48
+    battle_music: 48

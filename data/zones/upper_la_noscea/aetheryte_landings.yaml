@@ -1,0 +1,25 @@
+aetheryte_landings:
+  - id: 1280006
+    place: 'Camp Iron Lake'
+    position_x: -278.181
+    position_y: 77.630
+    position_z: -2260.790
+    rotation: 0.000
+  - id: 1280015
+    place: 'Zelma''s Run'
+    position_x: -123.315
+    position_y: 60.061
+    position_z: -1438.800
+    rotation: 0.000
+  - id: 1280016
+    place: 'Bronze Lake'
+    position_x: -320.322
+    position_y: 52.835
+    position_z: -1823.680
+    rotation: 0.000
+  - id: 1280017
+    place: 'Oakwood'
+    position_x: -894.000
+    position_y: 41.200
+    position_z: -2188.000
+    rotation: 0.000

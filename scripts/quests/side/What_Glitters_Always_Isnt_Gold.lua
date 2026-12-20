@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: What Glitters Always Isn't Gold
+-- Quest ID: 110819
+-- Quest Actor: Etc201
+-- Wiki: https://bahamut.miraheze.org/wiki/What_Glitters_Always_Isn't_Gold
+-----------------------------------

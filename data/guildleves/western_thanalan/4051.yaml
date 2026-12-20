@@ -1,0 +1,34 @@
+guildleve_id: 4051
+objective_mode: gather_items
+content_area_name: SimpleContentGL4051
+gathering_sources:
+  - catalog_point_id: 826
+    actor_class_id: 1200052
+    aim_slot: 0
+    x: -893.002
+    y: 57.597
+    z: 70.501
+    radius: 4
+    grade_by_difficulty: [3, 4, 5, 6, 7]
+markers:
+  - index: 0
+    zone_id: 172
+    x: -893.002
+    y: 57.597
+    z: 70.501
+    radius: 4.0
+    anchor_battle_npc_id: 54051011
+  - index: 1
+    zone_id: 172
+    x: -885.002
+    y: 57.597
+    z: 70.501
+    radius: 4.0
+    anchor_battle_npc_id: 54051012
+  - index: 2
+    zone_id: 172
+    x: -893.002
+    y: 57.597
+    z: 78.501
+    radius: 4.0
+    anchor_battle_npc_id: 54051013

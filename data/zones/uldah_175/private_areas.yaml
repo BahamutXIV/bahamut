@@ -1,0 +1,22 @@
+private_areas:
+  - id: 8
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 3
+    day_music: 66
+    night_music: 0
+    battle_music: 0
+  - id: 9
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 4
+    day_music: 40
+    night_music: 0
+    battle_music: 0
+  - id: 38
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 0
+    day_music: 40
+    night_music: 0
+    battle_music: 0

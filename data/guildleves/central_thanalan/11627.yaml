@@ -1,0 +1,29 @@
+guildleve_id: 11627
+objective_mode: kill_all
+content_area_name: SimpleContentGL11627
+# Catalog display target 3206201 (Spriggan) uses actor class 2206201
+# (SpriteStandard), the class of that name, as a calibration.
+target_actor_classes: [2206201]
+markers:
+  # Bahamut-authored encounter centers near Camp Black Brush.
+  - index: 0
+    zone_id: 170
+    x: -20.572
+    y: 196.365
+    z: -473.377
+    radius: 15.0
+    anchor_battle_npc_id: 61627006
+  - index: 1
+    zone_id: 170
+    x: -10.572
+    y: 196.365
+    z: -473.377
+    radius: 15.0
+    anchor_battle_npc_id: 61627007
+  - index: 2
+    zone_id: 170
+    x: -15.572
+    y: 196.365
+    z: -468.377
+    radius: 15.0
+    anchor_battle_npc_id: 61627008

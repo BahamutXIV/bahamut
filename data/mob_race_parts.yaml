@@ -1,0 +1,31 @@
+# Breakable parts per mob_race_id (sql/mob_races.sql). Only the races the Lodestone
+# lists as having incapacitation parts break; every other race has the body only.
+# Source: xivl-captures:studies/lodestone-manual/derived/tables/incapacitation-monster-parts.csv
+# Layout: <race id>: {<part index>: <xtx_text_partsName row>}. The body (part 1) is
+# implicit in every entry and has no break row.
+# Parts: 2 right arm, 3 left arm, 4 legs, 5 head, 6 other right, 7 other left,
+# 8 other outer. Masks 0x04/0x02/0x01 select lanes 6/7/8 and the client resources
+# support Other Right/Left/Outer there (xivl-decomp:docs/actor/battle-npc-body-parts.md).
+# The name row is the text parameter of the 30303 damage row and the 30112 break row.
+# The client prints whatever row the server sends, so each row is the monster-group
+# row of xtx_text_partsName whose name matches the Lodestone part name. Captures show
+# maw 45, horns 42 and mandibles 46. Where the sheet repeats a name (tail 84, 87, 93),
+# the first monster row is used.
+races:
+  1004: {5: 41} # Hippogryph head
+  1005: {5: 41, 4: 32} # Opo-opo head, legs
+  1006: {5: 41} # Gnat head
+  1009: {4: 32} # Cactuar (Sabotender) legs
+  1011: {8: 82} # Giant crab shell
+  1013: {6: 58, 7: 71} # Salamander right and left wart clusters
+  1014: {5: 41} # Wolf head
+  1015: {5: 41} # Boar head
+  1017: {5: 43, 8: 84} # Ahriman eye and tail
+  1019: {5: 44} # Wight skull
+  1021: {8: 85} # Coblyn ore cluster
+  1023: {5: 42} # Aldgoat horns
+  1026: {5: 41} # Imp head
+  1027: {5: 45} # Flytrap maw
+  1030: {5: 46} # Antling mandibles
+  1036: {5: 41, 4: 32} # Dodo head, legs
+  1076: {8: 82} # Giant crab shell

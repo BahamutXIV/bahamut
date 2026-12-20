@@ -1,0 +1,5 @@
+-----------------------------------
+-- Quest: The Boy and the Dragon Gay
+-- Quest ID: 110421
+-- Quest Actor: Alc300
+-----------------------------------

@@ -1,0 +1,25 @@
+aetheryte_landings:
+  - id: 1280092
+    place: 'Camp Dragonhead'
+    position_x: 216.000
+    position_y: 302.100
+    position_z: -258.000
+    rotation: 0.000
+  - id: 1280097
+    place: 'Boulder Downs'
+    position_x: -517.000
+    position_y: 207.900
+    position_z: 543.000
+    rotation: 0.000
+  - id: 1280098
+    place: 'Prominence Point'
+    position_x: 190.000
+    position_y: 367.400
+    position_z: -662.000
+    rotation: 0.000
+  - id: 1280099
+    place: 'Feathergorge'
+    position_x: 960.000
+    position_y: 287.400
+    position_z: -22.000
+    rotation: 0.000

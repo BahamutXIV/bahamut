@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: Forging the Spirit
+-- Quest ID: 110812
+-- Quest Actor: Etc102
+-- Wiki: https://bahamut.miraheze.org/wiki/Forging_the_Spirit
+-----------------------------------

@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: Carving a Name
+-- Quest ID: 110648
+-- Quest Actor: Etc2l5
+-- Wiki: https://bahamut.miraheze.org/wiki/Carving_a_Name
+-----------------------------------

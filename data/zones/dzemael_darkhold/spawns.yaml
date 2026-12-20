@@ -1,0 +1,197 @@
+spawns:
+  - id: 901
+    actor_class_id: 5900015
+    unique_id: 'Rocdun1_Door_Chocobostables'
+    zone_id: 231
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 63.990
+    position_y: 181.250
+    position_z: 192.013
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 211
+      map_obj_instance: 1406
+      opening_active_target: 0
+  - id: 902
+    actor_class_id: 5900015
+    unique_id: 'Rocdun1_Door_Thegullet'
+    zone_id: 231
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 128.173
+    position_y: 181.250
+    position_z: 192.190
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 211
+      map_obj_instance: 1408
+      opening_active_target: 0
+  - id: 903
+    actor_class_id: 5900015
+    unique_id: 'Rocdun1_Door_Grandhall'
+    zone_id: 231
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 79.976
+    position_y: 181.250
+    position_z: 144.041
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 211
+      map_obj_instance: 1409
+      opening_active_target: 0
+  - id: 904
+    actor_class_id: 5900016
+    unique_id: 'Rocdun1_Barrier_Grandhall'
+    zone_id: 231
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 65.725
+    position_y: 180.859
+    position_z: 81.098
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 211
+      map_obj_instance: 1486
+      opening_active_target: 0
+  - id: 905
+    actor_class_id: 5900016
+    unique_id: 'Rocdun1_Barrier_Feastinghall'
+    zone_id: 231
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -95.198
+    position_y: 164.884
+    position_z: -13.873
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 211
+      map_obj_instance: 1493
+      opening_active_target: 0
+  - id: 906
+    actor_class_id: 5900016
+    unique_id: 'Rocdun1_Barrier_Knightsquarters'
+    zone_id: 231
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -0.544
+    position_y: 172.854
+    position_z: -109.665
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 211
+      map_obj_instance: 1494
+      opening_active_target: 0
+  - id: 907
+    actor_class_id: 5900016
+    unique_id: 'Rocdun1_Barrier_Captainsquarters'
+    zone_id: 231
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -32.564
+    position_y: 172.795
+    position_z: -77.364
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 211
+      map_obj_instance: 1495
+      opening_active_target: 0
+  - id: 908
+    actor_class_id: 5900016
+    unique_id: 'Rocdun1_Barrier_Granary'
+    zone_id: 231
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -74.020
+    position_y: 172.187
+    position_z: -48.423
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 211
+      map_obj_instance: 1496
+      opening_active_target: 0
+  - id: 3187
+    actor_class_id: 5900015
+    unique_id: 'Rocdun1_Door_1410'
+    zone_id: 231
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 32.000
+    position_y: 184.000
+    position_z: 64.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3188
+    actor_class_id: 5900015
+    unique_id: 'Rocdun1_Door_1411'
+    zone_id: 231
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 64.000
+    position_y: 184.000
+    position_z: 0.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3189
+    actor_class_id: 5900015
+    unique_id: 'Rocdun1_Door_1412'
+    zone_id: 231
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 16.000
+    position_y: 184.000
+    position_z: -48.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3190
+    actor_class_id: 5900015
+    unique_id: 'Rocdun1_Door_1418'
+    zone_id: 231
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -32.000
+    position_y: 180.000
+    position_z: 127.810
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

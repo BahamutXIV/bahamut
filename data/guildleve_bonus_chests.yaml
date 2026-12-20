@@ -1,0 +1,335 @@
+# Completion chest odds, tiers, placement, lifetime and rewards. Client class:
+# xivl-client-scripts:lua/registry.json,
+# chara/npc/object/guildlevebonustreasurebox (eventTalkStep0).
+actor_class_id: 1200161
+lifetime_seconds: 180
+opened_lifetime_milliseconds: 11200
+anchor_offset: 1.5
+spawn_chance_percent: 25
+# A run with more players adds 5 percent per player beyond the first, up to 15.
+party_bonus_percent: 5
+party_bonus_max_percent: 15
+class_types: [1, 2, 4]
+faction_id_ranges: [[1001, 1020], [1101, 1119], [1201, 1214]]
+faction_common_weight: 25
+tiers:
+  # Gold, blue plated, blue. Integer ratios preserve the gil floors.
+  - {weight: 15, gil_numerator: 500, gil_denominator: 12, item_chance_percent: 100}
+  - {weight: 25, gil_numerator: 400, gil_denominator: 12, item_chance_percent: 10}
+  - {weight: 35, gil_numerator: 300, gil_denominator: 13, item_chance_percent: 0}
+faction_tier: {gil_numerator: 400, gil_denominator: 12, item_chance_percent: 100}
+pools:
+  - minimum_level: 1
+    items: [8012410, 9010054, 9040056, 10003011, 10005001, 10007101, 10100013, 10100017]
+    faction_items: [8012410, 9010054, 9040056, 10003011, 10005001, 10007101, 10100013, 10100017]
+    faction_common_count: 6
+  - minimum_level: 20
+    items: [8010523, 8010910, 8011016, 10003013, 10005005, 10007116, 10100014, 10100018, 10100022]
+    faction_items: [8010523, 8010910, 8011016, 8050503, 10003013, 10005005, 10007116, 10100014, 10100018, 10100022, 10100026, 10100030, 10100034]
+    faction_common_count: 7
+  - minimum_level: 35
+    items: [8010115, 8010526, 8010620, 10003015, 10005025, 10007127, 10100015, 10100019, 10100023]
+    faction_items: [8010115, 8010526, 8010620, 10003015, 10005025, 10007127, 10100015, 10100019, 10100023, 10100027, 10100031, 10100035]
+    faction_common_count: 6
+# per-leve gil and item candidates from surviving community averages, not a retail table.
+leve_gil_overrides:
+  - guildleve_id: 1004
+    gil_min: 3100
+    gil_max: 3100
+  - guildleve_id: 1103
+    gil_min: 4499
+    gil_max: 4499
+  - guildleve_id: 4235
+    gil_min: 416
+    gil_max: 416
+  - guildleve_id: 10863
+    gil_min: 676
+    gil_max: 676
+  - guildleve_id: 10868
+    gil_min: 472
+    gil_max: 472
+  - guildleve_id: 10906
+    gil_min: 556
+    gil_max: 556
+    items:
+      - {item: 3010407, quantity: 1}
+  - guildleve_id: 11641
+    gil_min: 374
+    gil_max: 374
+  - guildleve_id: 11661
+    gil_min: 756
+    gil_max: 756
+    items:
+      - {item: 10004105, quantity: 1}
+      - {item: 8032221, quantity: 1}
+  - guildleve_id: 11687
+    gil_min: 705
+    gil_max: 705
+  - guildleve_id: 11702
+    gil_min: 1036
+    gil_max: 1036
+    items:
+      - {item: 10007018, quantity: 1}
+  - guildleve_id: 11721
+    gil_min: 1058
+    gil_max: 1252
+    items:
+      - {item: 10001117, quantity: 1}
+  - guildleve_id: 11722
+    gil_min: 1139
+    gil_max: 1139
+    items:
+      - {item: 8031825, quantity: 1}
+  - guildleve_id: 12228
+    gil_min: 1627
+    gil_max: 1627
+  - guildleve_id: 12467
+    gil_min: 708
+    gil_max: 708
+    items:
+      - {item: 1000009, quantity: 1}
+      - {item: 10013003, quantity: 1}
+  - guildleve_id: 12484
+    gil_min: 504
+    gil_max: 504
+  - guildleve_id: 12508
+    gil_min: 3083
+    gil_max: 3083
+  - guildleve_id: 12521
+    gil_min: 1647
+    gil_max: 1647
+    items:
+      - {item: 1000018, quantity: 1}
+      - {item: 1000015, quantity: 1}
+  - guildleve_id: 12523
+    gil_min: 540
+    gil_max: 540
+# Faction chest weights are server policy. Recovered outcomes carry no retail odds.
+faction_pools:
+  - guildleve_id: 1001
+    entries:
+      - {item: 8030033, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 8080348, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 8}
+  - guildleve_id: 1002
+    entries:
+      - {item: 4100706, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 9}
+  - guildleve_id: 1003
+    entries:
+      - {item: 8030033, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 8080348, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 8}
+  - guildleve_id: 1004
+    entries:
+      - {item: 8031604, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 8030033, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 8012101, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 7}
+  - guildleve_id: 1005
+    entries:
+      - {item: 8050940, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 8030033, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 4100706, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 8080512, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 6}
+  - guildleve_id: 1006
+    entries:
+      - {item: 8080512, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 8010225, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 8012101, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 4100706, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 8080348, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 5}
+  - guildleve_id: 1007
+    entries:
+      - {item: 8011902, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 9}
+  - guildleve_id: 1008
+    entries:
+      - {item: 8011902, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 4080404, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 8}
+  - guildleve_id: 1009
+    entries:
+      - {item: 8031605, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 8091101, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 8}
+  - guildleve_id: 1010
+    entries:
+      - {item: 4040402, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 4100103, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 8}
+  - guildleve_id: 1011
+    entries:
+      - {item: 10004230, min_quantity: 1, max_quantity: 1, weight: 13}
+      - {item: 10004240, min_quantity: 1, max_quantity: 1, weight: 13}
+      - {item: 10004236, min_quantity: 1, max_quantity: 1, weight: 13}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 21}
+  - guildleve_id: 1013
+    entries:
+      - {item: 10004235, min_quantity: 1, max_quantity: 1, weight: 78}
+      - {item: 1000009, min_quantity: 4, max_quantity: 4, weight: 7}
+      - {item: 1000010, min_quantity: 4, max_quantity: 4, weight: 7}
+      - {item: 1000011, min_quantity: 4, max_quantity: 4, weight: 7}
+      - {item: 1000012, min_quantity: 4, max_quantity: 4, weight: 7}
+      - {item: 1000013, min_quantity: 4, max_quantity: 4, weight: 7}
+      - {item: 1000014, min_quantity: 4, max_quantity: 4, weight: 7}
+  - guildleve_id: 1014
+    entries:
+      - {item: 10004232, min_quantity: 1, max_quantity: 1, weight: 13}
+      - {item: 10004241, min_quantity: 1, max_quantity: 1, weight: 13}
+      - {item: 10004233, min_quantity: 1, max_quantity: 1, weight: 13}
+      - {item: 10004238, min_quantity: 1, max_quantity: 1, weight: 13}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 28}
+  - guildleve_id: 1016
+    entries:
+      - {item: 10004233, min_quantity: 1, max_quantity: 1, weight: 13}
+      - {item: 10004241, min_quantity: 1, max_quantity: 1, weight: 13}
+      - {item: 10004232, min_quantity: 1, max_quantity: 1, weight: 13}
+      - {item: 10004238, min_quantity: 1, max_quantity: 1, weight: 13}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 28}
+  - guildleve_id: 1020
+    entries:
+      - {item: 8051519, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 9}
+  - guildleve_id: 1101
+    entries:
+      - {item: 8030033, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 8080348, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 8}
+  - guildleve_id: 1102
+    entries:
+      - {item: 8030033, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 8050940, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 8080348, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 3010002, min_quantity: 2, max_quantity: 2, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 6}
+  - guildleve_id: 1103
+    entries:
+      - {item: 8030033, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 4100706, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 8}
+  - guildleve_id: 1104
+    entries:
+      - {item: 9050012, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 9050005, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 9050013, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 7}
+  - guildleve_id: 1105
+    entries:
+      - {item: 9050014, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 9050011, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 9050009, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 7}
+  - guildleve_id: 1106
+    entries:
+      - {item: 9050008, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 9050010, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 9050007, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 7}
+  - guildleve_id: 1107
+    entries:
+      - {item: 8091101, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 8032218, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 5020303, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 7}
+  - guildleve_id: 1108
+    entries:
+      - {item: 4080404, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 9}
+  - guildleve_id: 1109
+    entries:
+      - {item: 8010546, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 8030246, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 7}
+      - {item: 8011902, min_quantity: 1, max_quantity: 1, weight: 1}
+  - guildleve_id: 1110
+    entries:
+      - {item: 8070023, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 8080019, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 8}
+  - guildleve_id: 1111
+    entries:
+      - {item: 8010009, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 9}
+  - guildleve_id: 1113
+    entries:
+      - {item: 10004234, min_quantity: 1, max_quantity: 1, weight: 13}
+      - {item: 10004237, min_quantity: 1, max_quantity: 1, weight: 13}
+      - {item: 10004239, min_quantity: 1, max_quantity: 1, weight: 13}
+      - {item: 10004231, min_quantity: 1, max_quantity: 1, weight: 13}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 28}
+  - guildleve_id: 1118
+    entries:
+      - {item: 8032832, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 9}
+  - guildleve_id: 1119
+    entries:
+      - {item: 8032833, min_quantity: 1, max_quantity: 1, weight: 1}
+      - {item: 8050503, min_quantity: 1, max_quantity: 1, weight: 4}
+      - {item: 8031516, min_quantity: 1, max_quantity: 1, weight: 4}
+      - {item: 0, min_quantity: 1, max_quantity: 1, weight: 1}
+# Captured bonus chest positions, one per leve; other leves place the chest
+# beside the player who finished the run.
+chest_positions:
+  - {guildleve_id: 10822, x: -73.059, y: 54.056, z: 1.665, rotation: 0.000}
+  - {guildleve_id: 10824, x: -8.088, y: 54.159, z: -192.963, rotation: 0.000}
+  - {guildleve_id: 10825, x: -149.870, y: 26.216, z: -106.514, rotation: 0.000}
+  - {guildleve_id: 10826, x: -149.870, y: 26.216, z: -106.514, rotation: 0.000}
+  - {guildleve_id: 10828, x: 109.298, y: 43.221, z: -18.490, rotation: 0.000}
+  - {guildleve_id: 10861, x: 1503.875, y: 44.140, z: -1097.277, rotation: -1.604}
+  - {guildleve_id: 10862, x: 1280.746, y: 54.500, z: -1021.810, rotation: -1.367}
+  - {guildleve_id: 10863, x: 1146.280, y: 46.116, z: -753.401, rotation: 3.049}
+  - {guildleve_id: 10864, x: 753.580, y: 47.403, z: -791.951, rotation: 2.957}
+  - {guildleve_id: 10865, x: 939.516, y: 25.719, z: -1121.253, rotation: 1.615}
+  - {guildleve_id: 10866, x: 1302.997, y: 53.661, z: -1006.152, rotation: 0.104}
+  - {guildleve_id: 10867, x: 1211.882, y: 45.812, z: -1040.805, rotation: -0.321}
+  - {guildleve_id: 10868, x: 1171.790, y: 44.260, z: -627.358, rotation: 2.563}
+  - {guildleve_id: 10881, x: -1081.944, y: 46.376, z: -894.745, rotation: 0.000}
+  - {guildleve_id: 10882, x: -1198.650, y: 47.840, z: -988.639, rotation: 0.000}
+  - {guildleve_id: 10883, x: -1206.742, y: 49.897, z: -993.203, rotation: 0.000}
+  - {guildleve_id: 10884, x: -1180.424, y: 35.474, z: -737.873, rotation: 0.000}
+  - {guildleve_id: 10885, x: -1145.768, y: 44.831, z: -806.934, rotation: 0.000}
+  - {guildleve_id: 10886, x: -1073.380, y: 54.206, z: -958.738, rotation: 0.000}
+  - {guildleve_id: 10888, x: -944.716, y: 47.205, z: -676.613, rotation: 0.000}
+  - {guildleve_id: 11621, x: -12.019, y: 214.808, z: -370.120, rotation: 0.000}
+  - {guildleve_id: 11622, x: 167.706, y: 187.141, z: -520.779, rotation: 0.000}
+  - {guildleve_id: 11623, x: -154.181, y: 182.462, z: -596.967, rotation: 0.000}
+  - {guildleve_id: 11624, x: 4.157, y: 197.052, z: -549.981, rotation: 0.000}
+  - {guildleve_id: 11625, x: -105.640, y: 184.934, z: -460.977, rotation: 0.000}
+  - {guildleve_id: 11626, x: -134.725, y: 183.746, z: -574.305, rotation: 0.000}
+  - {guildleve_id: 11627, x: -49.223, y: 188.191, z: -469.748, rotation: 0.000}
+  - {guildleve_id: 11628, x: 141.912, y: 192.011, z: -529.278, rotation: 0.000}
+  - {guildleve_id: 11641, x: 1275.910, y: 295.916, z: -715.617, rotation: 0.000}
+  - {guildleve_id: 11642, x: 1080.779, y: 248.624, z: -702.837, rotation: 0.000}
+  - {guildleve_id: 11644, x: 1344.969, y: 264.446, z: -473.283, rotation: 0.000}
+  - {guildleve_id: 11646, x: 1195.025, y: 268.459, z: -555.494, rotation: 0.000}
+  - {guildleve_id: 11647, x: 1277.332, y: 268.724, z: -474.963, rotation: 0.000}
+  - {guildleve_id: 11648, x: 1278.071, y: 296.187, z: -714.165, rotation: 0.000}
+  - {guildleve_id: 11661, x: -1327.860, y: 57.004, z: -381.963, rotation: 0.673}
+  - {guildleve_id: 11662, x: -1566.564, y: 60.898, z: -312.635, rotation: 1.100}
+  - {guildleve_id: 11663, x: -1437.233, y: 49.462, z: -127.129, rotation: 0.786}
+  - {guildleve_id: 11664, x: -1448.125, y: 44.271, z: -72.630, rotation: -2.499}
+  - {guildleve_id: 11665, x: -1206.643, y: 86.591, z: -335.573, rotation: 2.833}
+  - {guildleve_id: 11666, x: -1535.840, y: 56.000, z: -254.532, rotation: 0.998}
+  - {guildleve_id: 12421, x: 409.660, y: 2.209, z: -433.240, rotation: 0.000}
+  - {guildleve_id: 12422, x: 493.856, y: 15.557, z: -124.481, rotation: 0.000}
+  - {guildleve_id: 12423, x: 154.785, y: 4.628, z: -49.291, rotation: 0.000}
+  - {guildleve_id: 12424, x: 337.147, y: 5.603, z: -175.241, rotation: 0.000}
+  - {guildleve_id: 12425, x: 358.993, y: 4.149, z: -164.291, rotation: 0.000}
+  - {guildleve_id: 12426, x: 157.291, y: 4.921, z: -53.422, rotation: 0.000}
+  - {guildleve_id: 12427, x: 368.701, y: 4.734, z: -153.103, rotation: 0.000}
+  - {guildleve_id: 12428, x: 153.705, y: 4.531, z: -46.619, rotation: 0.000}
+  - {guildleve_id: 12441, x: -1373.102, y: 32.166, z: -1788.802, rotation: 0.000}
+  - {guildleve_id: 12442, x: -1125.967, y: 20.577, z: -1966.726, rotation: 0.000}
+  - {guildleve_id: 12443, x: -1122.411, y: 20.000, z: -1953.574, rotation: 0.000}
+  - {guildleve_id: 12445, x: -1473.375, y: 31.472, z: -1714.853, rotation: 0.000}
+  - {guildleve_id: 12446, x: -1185.950, y: 20.079, z: -1730.513, rotation: 0.000}
+  - {guildleve_id: 12447, x: -1418.983, y: 31.608, z: -1806.994, rotation: 0.000}
+  - {guildleve_id: 12448, x: -1471.374, y: 31.333, z: -1687.507, rotation: 0.000}
+  - {guildleve_id: 12463, x: 718.336, y: -0.427, z: 1247.952, rotation: 0.322}
+  - {guildleve_id: 12464, x: 731.334, y: -0.500, z: 1226.298, rotation: 1.254}
+  - {guildleve_id: 12465, x: 890.056, y: -12.167, z: 1093.224, rotation: 1.678}
+  - {guildleve_id: 12466, x: 742.675, y: -0.033, z: 1233.649, rotation: -1.681}
+  - {guildleve_id: 12467, x: 1107.196, y: -0.269, z: 1149.574, rotation: -1.525}

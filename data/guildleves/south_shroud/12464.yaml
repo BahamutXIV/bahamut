@@ -1,0 +1,34 @@
+guildleve_id: 12464
+objective_mode: kill_for_items
+content_area_name: SimpleContentGL12464
+  # Aim 1: display target 3205303 Bee Cloud mapped to CrowdBeeStandard actor class 2205303 for Bahamut calibration.
+target_actor_classes: [2205303]
+target_battle_npc_ids_by_aim:
+  - [62464000, 62464001, 62464002, 62464003, 62464004, 62464005, 62464006, 62464007, 62464008, 62464009, 62464010, 62464011, 62464012, 62464013, 62464014, 62464015, 62464016, 62464017, 62464018, 62464019, 62464020, 62464021, 62464022, 62464023, 62464024, 62464025, 62464026, 62464027, 62464028, 62464029, 62464030, 62464031]
+  - []
+  - []
+  - []
+drops:
+  - {aim_slot: 0, chance: 85, min: 1, max: 1}
+markers:
+  - index: 0
+    zone_id: 154
+    x: 729.000
+    y: -12.000
+    z: 1120.000
+    radius: 15.0
+    anchor_battle_npc_id: 62464032
+  - index: 1
+    zone_id: 154
+    x: 745.000
+    y: -12.000
+    z: 1120.000
+    radius: 15.0
+    anchor_battle_npc_id: 62464033
+  - index: 2
+    zone_id: 154
+    x: 737.000
+    y: -12.000
+    z: 1133.000
+    radius: 15.0
+    anchor_battle_npc_id: 62464034

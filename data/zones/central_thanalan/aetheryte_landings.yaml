@@ -1,0 +1,19 @@
+aetheryte_landings:
+  - id: 1280032
+    place: 'Camp Black Brush'
+    position_x: 33.000
+    position_y: 200.100
+    position_z: -482.000
+    rotation: 0.000
+  - id: 1280037
+    place: 'Cactus Basin'
+    position_x: 639.000
+    position_y: 183.900
+    position_z: 122.000
+    rotation: 0.000
+  - id: 1280038
+    place: 'Four Sisters'
+    position_x: 539.000
+    position_y: 215.800
+    position_z: -14.000
+    rotation: 0.000

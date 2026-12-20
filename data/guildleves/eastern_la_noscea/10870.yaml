@@ -1,0 +1,37 @@
+guildleve_id: 10870
+objective_mode: kill_all
+content_area_name: SimpleContentGL10870
+kill_objective_codes: [10041]
+# Catalog mob display IDs use explicit Bahamut model-family calibrations.
+target_actor_classes_by_aim:
+  - [2102601]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [60870000]
+  - []
+  - []
+  - []
+markers:
+  - index: 0
+    zone_id: 130
+    x: 1118.290
+    y: 45.700
+    z: -928.690
+    radius: 15.0
+    anchor_battle_npc_id: 60870001
+  - index: 1
+    zone_id: 130
+    x: 1128.290
+    y: 45.700
+    z: -928.690
+    radius: 15.0
+    anchor_battle_npc_id: 60870002
+  - index: 2
+    zone_id: 130
+    x: 1123.290
+    y: 45.700
+    z: -923.690
+    radius: 15.0
+    anchor_battle_npc_id: 60870003

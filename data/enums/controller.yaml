@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: "no client sheet; server vocabulary used by scripts/globals/widgets.lua; pin manifest is the source"
+  lua:
+    table: bahamut.controller
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/controller.lua
+      title: Tutorial Controller
+
+values:
+  KEYBOARD: 1
+  GAMEPAD: 2

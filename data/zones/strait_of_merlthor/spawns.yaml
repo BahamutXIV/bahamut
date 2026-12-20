@@ -1,0 +1,135 @@
+spawns:
+  - id: 729
+    actor_class_id: 5900013
+    unique_id: 'Ferry_Route_Thantonoscea'
+    zone_id: 200
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 0.000
+    position_y: 10.000
+    position_z: -128.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 5144
+      map_obj_instance: 201
+      opening_active_target: 0
+  - id: 730
+    actor_class_id: 5900014
+    unique_id: 'Ferry_Route_Nosceatothan'
+    zone_id: 200
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 0.000
+    position_y: 10.000
+    position_z: 128.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 5145
+      map_obj_instance: 252
+      opening_active_target: 0
+  - id: 889
+    actor_class_id: 1001291
+    unique_id: 'Ferry_Man_Thantonocea'
+    zone_id: 200
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -14.520
+    position_y: 12.409
+    position_z: 127.997
+    rotation: -1.570
+    actor_state: 0
+    animation_id: 2072
+    custom_display_name: null
+  - id: 890
+    actor_class_id: 1001291
+    unique_id: 'Ferry_Man_Noceatothan'
+    zone_id: 200
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 14.520
+    position_y: 12.409
+    position_z: -127.997
+    rotation: 1.570
+    actor_state: 0
+    animation_id: 2072
+    custom_display_name: null
+  - id: 926
+    actor_class_id: 5900010
+    unique_id: 'Ferry_Door1_Thantonoscea'
+    zone_id: 200
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -10.242
+    position_y: 7.750
+    position_z: 133.405
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 5143
+      map_obj_instance: 323
+      opening_active_target: 0
+  - id: 927
+    actor_class_id: 5900012
+    unique_id: 'Ferry_Door2_Thantonoscea'
+    zone_id: 200
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 4.066
+    position_y: 4.760
+    position_z: 133.573
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 5143
+      map_obj_instance: 326
+      opening_active_target: 0
+  - id: 928
+    actor_class_id: 5900010
+    unique_id: 'Ferry_Door1_Nosceatothan'
+    zone_id: 200
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 10.211
+    position_y: 7.750
+    position_z: -133.430
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 5142
+      map_obj_instance: 323
+      opening_active_target: 0
+  - id: 929
+    actor_class_id: 5900012
+    unique_id: 'Ferry_Door2_Nosceatothan'
+    zone_id: 200
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -4.066
+    position_y: 4.760
+    position_z: -133.573
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 5142
+      map_obj_instance: 326
+      opening_active_target: 0

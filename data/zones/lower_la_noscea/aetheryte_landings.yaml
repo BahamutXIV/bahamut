@@ -1,0 +1,25 @@
+aetheryte_landings:
+  - id: 1280002
+    place: 'Camp Bearded Rock'
+    position_x: 29.970
+    position_y: 45.830
+    position_z: -35.470
+    rotation: 0.000
+  - id: 1280007
+    place: 'Cedarwood'
+    position_x: 582.470
+    position_y: 54.520
+    position_z: -1.200
+    rotation: 0.000
+  - id: 1280008
+    place: 'Widow Cliffs'
+    position_x: 962.836
+    position_y: 46.507
+    position_z: 832.206
+    rotation: 0.000
+  - id: 1280009
+    place: 'Moraby Bay'
+    position_x: 318.000
+    position_y: 24.500
+    position_z: 581.000
+    rotation: 0.000

@@ -1,0 +1,40 @@
+spawns:
+  - id: 533
+    actor_class_id: 1000009
+    unique_id: 'Yda'
+    zone_id: 166
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 353.370
+    position_y: 3.880
+    position_z: -698.980
+    rotation: -2.600
+    actor_state: 0
+    animation_id: 1007
+    custom_display_name: null
+  - id: 534
+    actor_class_id: 1000010
+    unique_id: 'Papalymo'
+    zone_id: 166
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 353.370
+    position_y: 3.750
+    position_z: -703.090
+    rotation: -2.600
+    actor_state: 0
+    animation_id: 1000
+    custom_display_name: null
+  - id: 535
+    actor_class_id: 1090384
+    unique_id: 'Openingstoper_Gridania'
+    zone_id: 166
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 356.090
+    position_y: 3.740
+    position_z: -701.620
+    rotation: -1.410
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

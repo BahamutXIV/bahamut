@@ -1,0 +1,136 @@
+# Equipment parameter projection
+
+Evidence:
+
+- client formulas (xivl-client-scripts:docs/equipment-parameter-formulas.md)
+- capture correlation (xivl-captures:studies/equipment-property-correlation/derived/evidence-map.md)
+- capture census (xivl-captures:studies/equipment-property-correlation/derived/evidence-map.md)
+- client subsystem record (xivl-client-structs:manifests/equipment_subsystem.json)
+- equipment column roles (xivl-client-data:docs/item-equipment-columns.md)
+- parameter names (xivl-captures:studies/gamerescape-tables/derived/client-column-map.csv)
+- Defense consumers (xivl-client-scripts:docs/general-parameter-18-consumers.md)
+
+Bahamut exposes the supported retail client display arithmetic through
+`bahamut.equipmentParameters`. Its display helpers preserve recovered client
+arithmetic. Its separate `calculateWornBonuses` policy applies a bounded raw
+additive subset to player stats. This server policy is not a recovered retail
+server formula.
+
+## Server application
+
+The production catalog loads item level, dedicated armor Defense, and the six
+worn append pairs at equipment columns 79-90 (`param_bonus_type/value5..10`).
+Condition, special, and HQ pairs do not contribute. Supported client parameter IDs live in
+[`bahamut.equipmentParameter`](../../scripts/enum/equipment.lua).
+
+Only owned, identity-matched active equipment contributes, once per item
+instance. The normal full-effect subset accepts quality 0 or 1, main and sub
+quality at most 1, no materia, full catalog condition, and zero spiritbind and
+unknown modifier fields. Items above the current class level or with a
+nonzero main skill other than the current class contribute nothing. This is a
+conservative contribution policy. It does not change equipment eligibility.
+
+Totals rebuild from current item instances after equipment, class, job, level,
+allocation, and login changes, including starter reload. Attribute bonuses
+enter the existing derived calculations first. Direct resource and rating
+bonuses follow. Live changes preserve HP and MP fractions once against the
+final maxima. Session hydration retains saved pools and clamps them against
+the completed maxima. Resource calculations remain wide through direct
+bonuses and the [status layers](actor-resources.md#hp-and-mp), then final
+HP/MP maxima clamp to the source signed 16-bit upper bound of 32767.
+The attribute curve, class profiles, HP and MP curves, and rounding contract
+are documented in [Actor resources](actor-resources.md).
+Defense is copied to battle state and `generalParameter[18]`. Accuracy and
+Evasion use indices 15 and 16. Attack starts from the rounded
+`ATTACK_BASE(level)` in [Actor resources](actor-resources.md#expected-stats),
+then adds gear. Crit rating accumulates from gear alone. Attack magic potency
+starts from `4.8 * level + INT / 4`, rounded half up before gear is added.
+Combat retains the gear and consumable bonus separately, including its own
+Brink of Death scaling. Healing magic potency and magic accuracy start from
+`4.8 * level + MND / 4`, magic
+evasion from `4.8 * level + PIE / 4`, each rounded half up before gear is
+added. Enhancing magic potency starts from `4.8 * level + VIT / 4`, and
+enfeebling magic potency from `4.8 * level + PIE / 4`, rounded half up.
+Status layers apply to the projected ratings. Attack uses display index 17,
+and attack, healing, enhancing, and enfeebling magic potencies use indices
+23-26. Magic accuracy and magic evasion use indices 27 and 28. Crit rating
+feeds battle state without a window display slot.
+Unequip publishes explicit zero ratings where
+appropriate. No derived snapshot is persisted or stored in actor modifiers.
+Existing combat consumers receive these ratings, including Defense in the
+current mitigation calculation. Its constants and formula remain
+unchanged.
+
+Lua owns the overridable contribution policy. C++ owns catalog access,
+instance validation, runtime calculation, persistence boundaries, and wire
+updates. Offensive formula application, HQ, scaling, growth, compatibility
+penalties, materia, condition-dependent effects, and other parameter families
+remain outside this subset.
+
+## Applied arithmetic
+
+`calculateLevelAdjust(skillLevel, itemLevel)` returns 1 when the item level is
+nil or does not exceed the skill level. Otherwise it caps
+`itemLevel - skillLevel` at 7 and selects the exact factor from this table:
+
+| Item level | Gap 1 | Gap 2 | Gap 3 | Gap 4 | Gap 5 | Gap 6 | Gap 7+ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 31+ | 0.7 | 0.6 | 0.5 | 0.4 | 0.3 | 0.2 | 0.1 |
+| 11-30 | 0.9 | 0.8 | 0.7 | 0.6 | 0.5 | 0.4 | 0.3 |
+| 10 or lower | 0.9 | 0.85 | 0.8 | 0.75 | 0.7 | 0.6 | 0.5 |
+
+For normal items, main quality zero normalizes to 1 and any other value is
+preserved. The first sub-quality value controls its normalization: zero returns
+`(1, 1, 1)`, otherwise all three values are preserved. Non-normal items return
+`-1` or `(-1, -1, -1)` respectively.
+
+The equipment combiner accepts eight ordered ID/value pairs corresponding to
+sheet columns 75-90. It is empty outside catalog IDs 3,900,000 through
+9,999,999. Within that range it:
+
+1. emits the base pair at columns 75/76 when its ID is not -1.
+2. appends the quality pair at columns 77/78 when normalized main quality is
+   greater than 1, without filtering or coalescing it.
+3. visits the six append pairs at columns 79-90 in order, skips ID -1, and adds
+   a repeated ID to the first existing value for that ID.
+4. leaves all values unrounded, unsorted, and unclamped.
+
+Parameter lookup returns the first matching combined value or zero. An
+input with fewer than eight pairs is unknown and returns no projection rather
+than supplying defaults.
+
+The pure display combiner accepts explicitly ordered pairs independently of
+the server contribution policy.
+
+## Evidence limits
+
+The item grow/base/compatibility groups at columns 49-60 are not present in
+Bahamut's item table, and neither the grow-selector domain nor grow lookup is
+resolved. Bahamut therefore does not implement the grow ratio, its 1.0/0.7
+weights, or the compatibility multiplier.
+
+The recovered HQ helper gates on a name index with unknown ownership and passes an unknown
+third operand to `max`. Bahamut does not select a final HQ value. The supported
+candidates remain `base + 1` and `ceil(base * multiplier)`, with observed
+multipliers 1.03 and 1.05, until the missing operand and ownership of the name index
+are resolved.
+
+The four studied gear captures do not authorize a general actor-stat mapping:
+
+- body item `0x007A88D7`: equipment slot 10 to item slot 140, only after the change.
+- helm item `0x007A3F58`: equipment slot 8 to item slot 113, with
+  `generalParameter[18]` changing from 141 to 161 and the old link missing.
+- soul change: no item or link carrier, so no projection.
+- weapon item `0x003D7E3D`: equipment slot 0 to item slot 79, only after the change.
+
+The Defense consumer chain names `generalParameter[18]`, but does not establish
+how the retail server constructed it. These gear captures do not recover a
+general equipment scaling or player HP formula. Wrapped `0x0137` uses
+`source_actor_id` to select the property subject on the synchronous zone route.
+`destination_actor_id` is unused there.
+
+The census counts 5,625 nearby `0x018F`-`0x0191` packets, but excludes them as
+equipment-transition carriers. Their client manager path does not establish
+modifier, batch, equipment, or server-emission semantics. Bahamut therefore
+keeps the three opcodes neutral and emits no packets from that family for item
+packages or gear changes.

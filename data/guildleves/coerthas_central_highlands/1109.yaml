@@ -1,0 +1,35 @@
+guildleve_id: 1109
+objective_mode: kill_all
+kill_objective_codes: [12002]
+content_area_name: SimpleContentGL1109
+faction:
+  id: 2
+  credit_reward: 10
+# Catalog mob display IDs 3280146, 3203101 map to the actor classes with the same number minus 1000000 (Toadsquatter Femomo, dreamtoad).
+target_actor_classes_by_aim:
+  - [2280147]
+  - [2203101]
+  - []
+  - []
+markers:
+  - index: 0
+    zone_id: 143
+    x: 161.560
+    y: 264.080
+    z: 149.590
+    radius: 15.0
+    anchor_battle_npc_id: 64109008
+  - index: 1
+    zone_id: 143
+    x: 171.560
+    y: 264.080
+    z: 149.590
+    radius: 15.0
+    anchor_battle_npc_id: 64109009
+  - index: 2
+    zone_id: 143
+    x: 166.560
+    y: 264.080
+    z: 154.590
+    radius: 15.0
+    anchor_battle_npc_id: 64109010

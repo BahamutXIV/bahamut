@@ -1,0 +1,11 @@
+seamless_bounds:
+  - id: 31
+    comment: |-
+      Dungeon and cave entrances. Boxes and bands are a calibration.
+      The bands keep terrain stacked above or below an entrance from firing the
+      flip.
+    region_id: 104
+    zone2_id: 178
+    zone1_bounding_box: {x1: -720.000, z1: -110.000, x2: -692.300, z2: -80.000, height_min: 102.000, height_max: 118.000}
+    zone2_bounding_box: {x1: -692.300, z1: -110.000, x2: -660.000, z2: -80.000, height_min: 102.000, height_max: 118.000}
+    merge_bounding_box: {x1: -705.000, z1: -100.000, x2: -675.000, z2: -85.000, height_min: 102.000, height_max: 118.000}

@@ -1,0 +1,29 @@
+guildleve_id: 11625
+objective_mode: kill_all
+content_area_name: SimpleContentGL11625
+# Catalog display target 3205307 (Midge Cloud) uses actor class 2205307
+# (CrowdMosquitoStandard), the class of that name, as a calibration.
+target_actor_classes: [2205307]
+markers:
+  # Bahamut-authored encounter centers near Camp Black Brush.
+  - index: 0
+    zone_id: 170
+    x: -120.551
+    y: 184.000
+    z: -460.616
+    radius: 15.0
+    anchor_battle_npc_id: 61625006
+  - index: 1
+    zone_id: 170
+    x: -110.551
+    y: 184.000
+    z: -460.616
+    radius: 15.0
+    anchor_battle_npc_id: 61625007
+  - index: 2
+    zone_id: 170
+    x: -115.551
+    y: 184.000
+    z: -455.616
+    radius: 15.0
+    anchor_battle_npc_id: 61625008

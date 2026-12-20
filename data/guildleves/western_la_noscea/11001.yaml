@@ -1,0 +1,38 @@
+# Catalog mob display 3203502 uses local Gargoyle -> Ahriman family actor class 2101701. Catalog level remains 100; encounter_level 50 is
+# an explicit Bahamut-authored cap.
+guildleve_id: 11001
+objective_mode: kill_all
+content_area_name: SimpleContentGL11001
+encounter_level: 50
+target_actor_classes_by_aim:
+  - [2101701]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [61001000, 61001001, 61001002, 61001003, 61001004, 61001005]
+  - []
+  - []
+  - []
+markers:
+  - index: 0
+    zone_id: 129
+    x: -644.000
+    y: 48.800
+    z: -1290.000
+    radius: 15.0
+    anchor_battle_npc_id: 61001006
+  - index: 1
+    zone_id: 129
+    x: -628.000
+    y: 48.800
+    z: -1290.000
+    radius: 15.0
+    anchor_battle_npc_id: 61001007
+  - index: 2
+    zone_id: 129
+    x: -636.000
+    y: 48.800
+    z: -1279.000
+    radius: 15.0
+    anchor_battle_npc_id: 61001008

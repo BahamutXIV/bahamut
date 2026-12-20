@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: data/emotes.yaml
+  rows: data/emotes.yaml
+  lua:
+    table: bahamut.emote
+  targets:
+    - template: emote.lua.j2
+      output: scripts/enum/emote.lua
+      title: Emotes and Motions
+
+values:
+  SURPRISED: 101
+  ANGRY: 102
+  FURIOUS: 103
+  BLUSH: 104
+  BOW: 105
+  CHEER: 106
+  CLAP: 107
+  BECKON: 108
+  COMFORT: 109
+  CRY: 110
+  DANCE: 111
+  DOUBT: 112
+  DOZE: 113
+  FUME: 114
+  GOODBYE: 115
+  WAVE: 116
+  HUH: 117
+  JOY: 118
+  KNEEL: 119
+  CHUCKLE: 120
+  LAUGH: 121
+  LOOKOUT: 122
+  ME: 123
+  "NO": 124
+  DENY: 125
+  PANIC: 126
+  POINT: 127
+  POKE: 128
+  CONGRATULATE: 129
+  PSYCH: 130
+  SALUTE: 131
+  SHOCKED: 132
+  SHRUG: 133
+  RALLY: 134
+  SOOTHE: 135
+  STAGGER: 136
+  STRETCH: 137
+  SULK: 138
+  THINK: 139
+  UPSET: 140
+  WELCOME: 141
+  "YES": 142
+  THUMBS_UP: 143
+  EXAMINE_SELF: 144
+  POSE: 145
+  STORM_SALUTE: 146
+  SERPENT_SALUTE: 147
+  FLAME_SALUTE: 148
+  BLOW_KISS: 149
+  GROVEL: 151
+  HAPPY: 152
+  DISAPPOINTED: 153
+  AIR_QUOTES: 154
+  PRAY: 155
+  FIRE_DANCE: 156
+
+# The motion pins name the same rows by animation id.
+tables:
+  - lua:
+      table: bahamut.motion
+      order: declared
+    from: motion
+    row_value: anim_id

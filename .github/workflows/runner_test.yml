@@ -1,0 +1,224 @@
+name: Runner Test
+
+on:
+  workflow_call:
+    inputs:
+      runner:
+        description: 'JSON array of hosted runner labels.'
+        required: true
+        type: string
+      build_type:
+        description: 'CMake build type.'
+        required: false
+        type: string
+        default: Debug
+      source_sha:
+        description: 'Commit built by the parent workflow.'
+        required: false
+        type: string
+        default: ''
+      artifact_run_id:
+        description: 'Builds run containing the artifact. Empty means this run.'
+        required: false
+        type: string
+        default: ''
+
+jobs:
+  Runner_Test:
+    name: Test
+    runs-on: ${{ fromJSON(inputs.runner) }}
+    timeout-minutes: 120
+    permissions:
+      actions: read
+      checks: write
+      contents: read
+      statuses: write
+    env:
+      BAHAMUT_NETWORK_SQL_HOST: 127.0.0.1
+      BAHAMUT_NETWORK_SQL_PORT: 3306
+      BAHAMUT_NETWORK_SQL_LOGIN: bahamut_ci
+      BAHAMUT_NETWORK_SQL_PASSWORD: ''
+      BAHAMUT_NETWORK_SQL_DATABASE: bahamut_test
+      BAHAMUT_TEST_SOURCE_SHA: ${{ inputs.source_sha || github.sha }}
+      BAHAMUT_TEST_BUILD_TYPE: ${{ inputs.build_type }}
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.source_sha }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+
+      - name: Require hosted native runner
+        shell: python
+        run: |
+          import os
+          if os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted":
+              raise RuntimeError("native test provisioning requires a GitHub-hosted runner")
+
+      - name: Download build artifact
+        if: inputs.artifact_run_id == ''
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ format('bahamut_{0}_{1}_{2}', runner.os, inputs.build_type, env.BAHAMUT_TEST_SOURCE_SHA) }}
+          path: build
+
+      - name: Download build artifact from Builds
+        if: inputs.artifact_run_id != ''
+        uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.artifact_run_id }}
+          name: ${{ format('bahamut_{0}_{1}_{2}', runner.os, inputs.build_type, inputs.source_sha) }}
+          path: build
+
+      - name: Set up MariaDB
+        uses: ankane/setup-mariadb@v1
+        with:
+          user: bahamut_ci
+
+      - name: Set up MSVC environment
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Locate Connector/C (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $connector = Split-Path (Split-Path (Get-Command mariadb).Source -Parent) -Parent
+          $headers = @("$connector/include/mysql.h", "$connector/include/mariadb/mysql.h")
+          $libraries = @("$connector/lib/mariadbclient.lib", "$connector/lib/mariadb/mariadbclient.lib")
+          if (-not ($headers | Where-Object { Test-Path $_ -PathType Leaf }) -or
+              -not ($libraries | Where-Object { Test-Path $_ -PathType Leaf })) {
+              throw "MariaDB installation has no Connector/C headers or static library: $connector"
+          }
+          Add-Content -Path $env:GITHUB_ENV -Value "MARIADB_CC_INSTALL_DIR=$connector"
+
+      - name: Install native dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake libssl-dev libluajit-5.1-dev libmariadb-dev libzmq3-dev zlib1g-dev
+          mariadb_config --cc_version
+
+      - name: Install native dependencies (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          brew install --quiet cmake luajit openssl@3 mariadb-connector-c zeromq
+          connector="$(brew --prefix mariadb-connector-c)"
+          echo "MARIADB_CONFIG=$connector/bin/mariadb_config" >> "$GITHUB_ENV"
+          "$connector/bin/mariadb_config" --cc_version
+
+      - name: Install Python dependencies
+        run: python -m pip install --disable-pip-version-check --quiet -r tools/requirements.txt
+
+      # Artifact downloads reset Unix mode bits, including the owned stack children.
+      - name: Prepare native executables
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+
+          config = os.environ["BAHAMUT_TEST_BUILD_TYPE"]
+          suffix = ".exe" if os.name == "nt" else ""
+          for name in ("bahamut_auth", "bahamut_lobby", "bahamut_world", "bahamut_map", "bahamut_test", "bahamut_unit_test"):
+              candidates = (Path("build/bin") / config / (name + suffix), Path("build/bin") / (name + suffix))
+              executable = next((path for path in candidates if path.is_file()), None)
+              if executable is None:
+                  raise RuntimeError(f"missing native executable: {name}")
+              if os.name != "nt":
+                  executable.chmod(executable.stat().st_mode | 0o111)
+
+      - name: Prepare dedicated database
+        id: native_database
+        run: python -m tools.ci.native_test_db prepare --state "${{ runner.temp }}/bahamut-native-test-db.json"
+
+      - name: Initialize database
+        run: python tools/dbtool.py setup --if-empty
+
+      # sql/ is the migration target shape, so every migration must answer
+      # "nothing to do" on a freshly seeded database.
+      - name: Check migrations against the seeded schema
+        run: python tools/dbtool.py check
+
+      - name: Run CTest
+        id: ctest
+        continue-on-error: true
+        run: ctest --test-dir build -C ${{ inputs.build_type }} -E '^bahamut_test$' --output-on-failure --no-tests=error
+
+      # The presets use Ninja's build/bin layout; multi-config artifacts put
+      # executables under build/bin/<config>.
+      - name: Run bahamut_test
+        id: bahamut_test
+        continue-on-error: true
+        shell: pwsh
+        env:
+          BUILD_TYPE: ${{ inputs.build_type }}
+          BAHAMUT_TEST_SKIP_NATIVE: ''
+          BAHAMUT_TEST_NATIVE_FILTER: ''
+        run: |
+          $candidates = @(
+            "build/bin/$env:BUILD_TYPE/bahamut_test.exe",
+            "build/bin/bahamut_test.exe",
+            "build/bin/$env:BUILD_TYPE/bahamut_test",
+            "build/bin/bahamut_test"
+          )
+          $exe = $candidates | Where-Object { Test-Path $_ -PathType Leaf } | Select-Object -First 1
+          if (-not $exe) {
+            throw "bahamut_test binary not found; looked in: $($candidates -join ', ')"
+          }
+          & "./$exe" --keep-going --retry 5 --output tests.ctrf.json
+          exit $LASTEXITCODE
+
+      # continue-on-error: a fork pull request token is read-only, so the
+      # check and annotation writes fail there; the tests decide the result.
+      - name: Publish test report
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: ctrf-io/github-test-reporter@c2e2997afb89a9a515d83121ce7499e272630446 # v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          report-path: ./tests.ctrf.json
+          github-report: true
+          summary: true
+          pull-request: false
+          status-check: true
+          status-check-name: bahamut_test-${{ runner.os }}-${{ inputs.build_type }}
+          annotate: true
+          upload-artifact: true
+          artifact-name: bahamut-test-ctrf-${{ runner.os }}-${{ inputs.build_type }}-${{ env.BAHAMUT_TEST_SOURCE_SHA }}
+
+      - name: Startup checks
+        id: startup_checks
+        if: ${{ !cancelled() && steps.ctest.outcome == 'success' && steps.bahamut_test.outcome == 'success' }}
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 10
+          max_attempts: 3
+          command: python -m tools.ci.startup_checks --config ${{ inputs.build_type }}
+
+      - name: Remove dedicated database
+        if: ${{ always() }}
+        run: python -m tools.ci.native_test_db cleanup --state "${{ runner.temp }}/bahamut-native-test-db.json"
+
+      - name: Retain native logs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: bahamut-native-logs-${{ runner.os }}-${{ inputs.build_type }}-${{ env.BAHAMUT_TEST_SOURCE_SHA }}
+          path: |
+            logs/*-server.log
+            logs/bahamut_headless_client.log
+            build/Testing/Temporary/LastTest.log
+          if-no-files-found: ignore
+
+      - name: Fail on test errors
+        if: ${{ !cancelled() && (steps.ctest.outcome == 'failure' || steps.bahamut_test.outcome == 'failure' || steps.startup_checks.outcome == 'failure') }}
+        run: exit 1

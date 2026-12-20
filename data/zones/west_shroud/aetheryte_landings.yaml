@@ -1,0 +1,25 @@
+aetheryte_landings:
+  - id: 1280065
+    place: 'Camp Crimson Bark'
+    position_x: -1566.035
+    position_y: -11.890
+    position_z: -550.510
+    rotation: 0.000
+  - id: 1280076
+    place: 'Lichenweed'
+    position_x: -1908.000
+    position_y: 0.300
+    position_z: -1042.000
+    rotation: 0.000
+  - id: 1280077
+    place: 'Murmur Rills'
+    position_x: -2158.000
+    position_y: -46.100
+    position_z: -166.000
+    rotation: 0.000
+  - id: 1280078
+    place: 'Turning Leaf'
+    position_x: -1333.000
+    position_y: -14.200
+    position_z: 324.000
+    rotation: 0.000

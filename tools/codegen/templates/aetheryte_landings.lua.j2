@@ -1,0 +1,19 @@
+-----------------------------------
+-- Aetheryte Landings
+-- GENERATED from {{ source_glob }}. Do not edit.
+-----------------------------------
+
+bahamut = bahamut or {}
+bahamut.aetheryte = bahamut.aetheryte or {}
+
+bahamut.aetheryte.teleportPositions =
+{
+{% set entries = [] %}
+{% for row in rows %}
+{% set _ = entries.append("    [" ~ row.values.id ~ "] = { " ~ row.values.position_x ~ ", " ~ row.values.position_y ~ ", " ~ row.values.position_z ~ ", " ~ row.values.rotation ~ ", " ~ row.raw.zone_id ~ " },") %}
+{% endfor %}
+{% set width = entries | map("length") | max %}
+{% for row in rows %}
+{{ entries[loop.index0].ljust(width) }} -- {{ row.values.place }}
+{% endfor %}
+}

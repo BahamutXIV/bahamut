@@ -1,0 +1,17 @@
+zone_lines:
+  - id: 5
+    comment: |-
+      Each Grand Company office leaves to its city through a loading-screen line.
+      Source boxes, height bands, rotations and spreads are bahamut placement, not
+      client collision data, and stay CALIBRATION-pending a live walk. Every box
+      sits 2 yalms past the office entry landing (160, 0, -155) so an arrival does
+      not fire it, and each landing is the city destination the market ward exit
+      uses. Source and destination zones sit in different regions.
+    source_bounding_box: {x1: 154.000, z1: -153.000, x2: 166.000, z2: -143.000, height_min: -2.000, height_max: 3.000}
+    destination_zone_id: 175
+    spawn_type: 15
+    destination_x: -210.000
+    destination_y: 190.000
+    destination_z: 25.000
+    destination_rotation: 0.650
+    destination_lateral_spread: 2.000

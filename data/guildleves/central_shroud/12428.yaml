@@ -1,0 +1,29 @@
+guildleve_id: 12428
+objective_mode: kill_all
+content_area_name: SimpleContentGL12428
+# Catalog display target 3205301 (Bee Cloud) uses actor class 2205301
+# (CrowdBeeStandard), the class of that name, as a calibration.
+target_actor_classes: [2205301]
+markers:
+  # Bahamut-authored encounter centers near Camp Bentbranch.
+  - index: 0
+    zone_id: 150
+    x: 138.589
+    y: 4.926
+    z: -27.736
+    radius: 15.0
+    anchor_battle_npc_id: 62428006
+  - index: 1
+    zone_id: 150
+    x: 148.589
+    y: 4.926
+    z: -27.736
+    radius: 15.0
+    anchor_battle_npc_id: 62428007
+  - index: 2
+    zone_id: 150
+    x: 143.589
+    y: 4.926
+    z: -22.736
+    radius: 15.0
+    anchor_battle_npc_id: 62428008

@@ -1,0 +1,5 @@
+-----------------------------------
+-- Quest: Hide and Seek Shenanigans
+-- Quest ID: 110301
+-- Quest Actor: Wdk300
+-----------------------------------

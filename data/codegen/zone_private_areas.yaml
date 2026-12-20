@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schemas/codegen/_seed.schema.json
+
+meta:
+  targets:
+    - template: zone_private_areas.sql.j2
+      output: sql/zone_private_areas.sql
+  seed:
+    file: private_areas.yaml
+    list: private_areas
+    columns:
+      - {name: id, kind: int}
+      - {name: parent_zone_id, owner: true}
+      - {name: class_path, kind: str}
+      - {name: private_area_name, kind: str}
+      - {name: private_area_type, kind: int}
+      - {name: day_music, kind: int}
+      - {name: night_music, kind: int}
+      - {name: battle_music, kind: int}
+    constants: {manifest: data/enums/zone.yaml, prefix: '@ZONE_', pad: 18}

@@ -1,0 +1,70 @@
+guildleve_id: 13027
+objective_mode: kill_for_items
+content_area_name: SimpleContentGL13027
+# Actor classes carry the catalog display IDs; point, supply and defense members belong to no aim.
+target_actor_classes_by_aim:
+  - []
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - []
+  - []
+  - []
+  - []
+adds:
+  - ids: [63027011, 63027012]
+    on: aim
+    aim_slot: 0
+    hold_completion: true
+points:
+  - x: -839.491
+    y: -15.850
+    z: -2031.993
+    trigger: examine
+    chance: 65
+    credit: 0
+    trap_ids: [63027003, 63027004]
+  - x: -817.927
+    y: -36.362
+    z: -2210.079
+    trigger: examine
+    chance: 65
+    credit: 0
+    trap_ids: [63027005, 63027006]
+  - x: -1000.795
+    y: -16.098
+    z: -2130.073
+    trigger: examine
+    chance: 65
+    credit: 0
+    trap_ids: [63027007, 63027008]
+  - x: -829.531
+    y: -15.943
+    z: -2029.851
+    trigger: examine
+    chance: 65
+    credit: 0
+    trap_ids: [63027009, 63027010]
+markers:
+  - index: 0
+    zone_id: 157
+    x: -839.491
+    y: -15.850
+    z: -2031.993
+    radius: 15.0
+    anchor_battle_npc_id: 63027000
+  - index: 1
+    zone_id: 157
+    x: -817.927
+    y: -36.362
+    z: -2210.079
+    radius: 15.0
+    anchor_battle_npc_id: 63027001
+  - index: 2
+    zone_id: 157
+    x: -1000.795
+    y: -16.098
+    z: -2130.073
+    radius: 15.0
+    anchor_battle_npc_id: 63027002

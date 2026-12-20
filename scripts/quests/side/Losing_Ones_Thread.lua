@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: Losing One's Thread
+-- Quest ID: 110669
+-- Quest Actor: Etc2g5
+-- Wiki: https://bahamut.miraheze.org/wiki/Losing_One's_Thread
+-----------------------------------

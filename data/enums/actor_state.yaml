@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: "src/common/protocol/game/s2c/0x0134_set_actor_state.h kSetActorState constants"
+  native:
+    header: src/common/protocol/game/s2c/0x0134_set_actor_state.h
+    constants: kSetActorState
+  lua:
+    table: bahamut.actorState
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/actor_state.lua
+      title: Actor States
+
+values:
+  PASSIVE: Passive
+  DEAD1: Dead
+  ACTIVE: Active
+  DEAD2: Dead2
+  SITTING_ONOBJ: SittingObject
+  SITTING_ONFLOOR: SittingFloor
+  MOUNTED: Mounted

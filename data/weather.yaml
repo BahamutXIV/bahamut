@@ -1,0 +1,31 @@
+source: canonical weather manifest; the weather packet constants and region pools derive from it; names and zone pools corroborated by xivl-captures:studies/elemen-zone-guide/derived/weather.csv and xivl-captures:studies/elemen-playguide/derived/weather-legend.csv
+entries:
+- {id: 8001, name: CLEAR}
+- {id: 8002, name: FAIR}
+- {id: 8003, name: CLOUDY}
+- {id: 8004, name: FOGGY}
+- {id: 8005, name: WINDY}
+- {id: 8006, name: BLUSTERY}
+- {id: 8007, name: RAINY}
+- {id: 8008, name: SHOWERY}
+- {id: 8009, name: THUNDERY}
+- {id: 8010, name: STORMY}
+- {id: 8011, name: DUSTY}
+- {id: 8012, name: SANDY}
+- {id: 8013, name: HOT}
+- {id: 8014, name: BLISTERING}
+- {id: 8015, name: SNOWY}
+- {id: 8016, name: WINTRY}
+- {id: 8017, name: GLOOMY}
+- {id: 8027, name: SEASONAL}
+- {id: 8028, name: PRIMAL}
+- {id: 8029, name: SEASONAL_FIREWORKS}
+- {id: 8030, name: DALAMUD}
+- {id: 8031, name: AURORA}
+- {id: 8032, name: DALAMUD_THUNDER}
+- {id: 8065, name: DAY}
+- {id: 8066, name: TWILIGHT}
+- {id: 8067, name: UNKNOWN_8067}
+- {id: 8068, name: UNKNOWN_8068}
+- {id: 8069, name: UNKNOWN_8069}
+- {id: 8081, name: UNKNOWN_8081}

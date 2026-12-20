@@ -1,0 +1,20 @@
+id: 207
+region_id: 103
+zone_name: 'fst0Field03a'
+place_name: 'North Shroud'
+server_ip: '127.0.0.1'
+server_port: 1989
+class_path: '/Area/Zone/ZoneMasterFstF0'
+# Music follows the secondary crosswalk
+# xivl-captures:studies/classic-music-reference/derived/music-crosswalk.csv; no primary
+# capture binds these tracks to this zone. Night
+# repeats day; phased fights use their first-phase battle track.
+day_music: 57
+night_music: 57
+battle_music: 13
+is_isolated: 0
+is_inn: 0
+can_ride_chocobo: 0
+can_stealth: 0
+is_instance_raid: 0
+load_nav_mesh: 1

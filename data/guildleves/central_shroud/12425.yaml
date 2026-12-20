@@ -1,0 +1,33 @@
+guildleve_id: 12425
+objective_mode: kill_all
+content_area_name: SimpleContentGL12425
+# Three Spriggans and three Evenfall Fireflies use the classes
+# of those names.
+target_actor_classes_by_aim:
+  - [2206201]
+  - [2205801]
+  - []
+  - []
+markers:
+  # Bahamut-authored encounter centers near Camp Bentbranch.
+  - index: 0
+    zone_id: 150
+    x: 347.076
+    y: 4.099
+    z: -160.747
+    radius: 15.0
+    anchor_battle_npc_id: 62425006
+  - index: 1
+    zone_id: 150
+    x: 357.076
+    y: 4.099
+    z: -160.747
+    radius: 15.0
+    anchor_battle_npc_id: 62425007
+  - index: 2
+    zone_id: 150
+    x: 352.076
+    y: 4.099
+    z: -155.747
+    radius: 15.0
+    anchor_battle_npc_id: 62425008

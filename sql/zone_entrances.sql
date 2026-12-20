@@ -1,0 +1,45 @@
+-- Generated from data/zones/*/entrances.yaml by python -m tools.codegen. Do not edit.
+DROP TABLE IF EXISTS `zone_entrances`;
+CREATE TABLE IF NOT EXISTS `zone_entrances` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `zone_id` int(10) unsigned NOT NULL,
+  `private_area_name` varchar(32) DEFAULT NULL,
+  `spawn_type` tinyint(3) unsigned NOT NULL DEFAULT 0,
+  `spawn_x` float NOT NULL,
+  `spawn_y` float NOT NULL,
+  `spawn_z` float NOT NULL,
+  `spawn_rotation` float NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+SET @ZONE_LOWER_LA_NOSCEA    = 128;
+SET @ZONE_LIMSA_LOMINSA      = 133;
+SET @ZONE_CENTRAL_SHROUD     = 150;
+SET @ZONE_GRIDANIA           = 155;
+SET @ZONE_CENTRAL_SHROUD_166 = 166;
+SET @ZONE_CENTRAL_THANALAN   = 170;
+SET @ZONE_ULDAH              = 175;
+SET @ZONE_ULDAH_184          = 184;
+SET @ZONE_RHOTANO_SEA_193    = 193;
+SET @ZONE_LIMSA_LOMINSA_230  = 230;
+SET @ZONE_INN_ROOM           = 244;
+
+INSERT INTO `zone_entrances` VALUES (1, @ZONE_GRIDANIA, NULL, 15, 58.920, 4.000, -1219.070, 0.520);
+INSERT INTO `zone_entrances` VALUES (2, @ZONE_LIMSA_LOMINSA, NULL, 15, -444.266, 39.518, 191.000, 1.900);
+INSERT INTO `zone_entrances` VALUES (3, @ZONE_ULDAH, NULL, 15, -110.157, 202.000, 171.345, 0.000);
+INSERT INTO `zone_entrances` VALUES (4, @ZONE_RHOTANO_SEA_193, NULL, 15, 0.016, 10.350, -36.910, 0.025);
+INSERT INTO `zone_entrances` VALUES (5, @ZONE_CENTRAL_SHROUD_166, NULL, 15, 356.090, 3.740, -701.620, -1.400);
+INSERT INTO `zone_entrances` VALUES (6, @ZONE_ULDAH_184, NULL, 15, 5.364, 196.000, 133.656, -2.849);
+INSERT INTO `zone_entrances` VALUES (7, @ZONE_LOWER_LA_NOSCEA, NULL, 15, -8.480, 45.360, 139.500, 2.020);
+INSERT INTO `zone_entrances` VALUES (8, @ZONE_LIMSA_LOMINSA_230, 'PrivateAreaMasterPast', 15, -838.100, 6.000, 231.940, 1.100);
+INSERT INTO `zone_entrances` VALUES (9, @ZONE_RHOTANO_SEA_193, NULL, 16, -5.000, 16.350, 6.000, 0.500);
+INSERT INTO `zone_entrances` VALUES (10, @ZONE_CENTRAL_SHROUD_166, NULL, 16, 356.090, 3.740, -701.620, -1.400);
+INSERT INTO `zone_entrances` VALUES (11, @ZONE_INN_ROOM, NULL, 15, 0.048, 0.000, -5.737, 0.000);
+INSERT INTO `zone_entrances` VALUES (12, @ZONE_INN_ROOM, NULL, 15, -160.048, 0.000, -165.737, 0.000);
+INSERT INTO `zone_entrances` VALUES (13, @ZONE_INN_ROOM, NULL, 15, 160.048, 0.000, 154.263, 0.000);
+INSERT INTO `zone_entrances` VALUES (14, @ZONE_CENTRAL_SHROUD, NULL, 15, 333.271, 5.889, -943.275, 0.794);
+INSERT INTO `zone_entrances` VALUES (15, @ZONE_LIMSA_LOMINSA, NULL, 15, -8.062, 45.429, 139.364, 2.955);
+INSERT INTO `zone_entrances` VALUES (16, @ZONE_CENTRAL_THANALAN, NULL, 15, -27.015, 181.798, -79.720, 2.513);
+INSERT INTO `zone_entrances` VALUES (17, @ZONE_ULDAH_184, NULL, 16, -24.340, 192.000, 34.220, 0.780);
+INSERT INTO `zone_entrances` VALUES (18, @ZONE_ULDAH_184, NULL, 15, -24.340, 192.000, 34.220, 0.780);
+INSERT INTO `zone_entrances` VALUES (19, @ZONE_ULDAH_184, NULL, 15, -22.000, 196.000, 87.000, 1.800);

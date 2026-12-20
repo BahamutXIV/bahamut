@@ -1,0 +1,34 @@
+guildleve_id: 3601
+objective_mode: gather_points
+content_area_name: SimpleContentGL3601
+gathering_sources:
+  - catalog_point_id: 2326
+    actor_class_id: 1200057
+    aim_slot: 3
+    x: -288.234
+    y: 19.193
+    z: -82.129
+    radius: 4
+    grade_by_difficulty: [1, 2, 3, 4, 5]
+markers:
+  - index: 0
+    zone_id: 128
+    x: -288.234
+    y: 19.193
+    z: -82.129
+    radius: 4.0
+    anchor_battle_npc_id: 53601011
+  - index: 1
+    zone_id: 128
+    x: -280.234
+    y: 19.193
+    z: -82.129
+    radius: 4.0
+    anchor_battle_npc_id: 53601012
+  - index: 2
+    zone_id: 128
+    x: -288.234
+    y: 19.193
+    z: -74.129
+    radius: 4.0
+    anchor_battle_npc_id: 53601013

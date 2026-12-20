@@ -1,0 +1,25 @@
+# Retain tracked inputs so Git can detect a dirty source tree. The Docker
+# preset selects Linux libraries from /usr. Keep metadata and local state out.
+.git
+build/
+build-*/
+cmake-build-*/
+out/
+logs/**
+!logs/.gitkeep
+db-backups/
+sql/backups/
+**/*.o
+**/*.obj
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Local ignored settings must never leak into an image; env vars carry the
+# per-deployment database overrides instead.
+settings/*.lua
+modules/init.local.txt
+.env
+.env.*
+!.env.example

@@ -1,0 +1,25 @@
+aetheryte_landings:
+  - id: 1280003
+    place: 'Camp Skull Valley'
+    position_x: -991.880
+    position_y: 61.710
+    position_z: -1120.790
+    rotation: 0.000
+  - id: 1280004
+    place: 'Camp Bald Knoll'
+    position_x: -1883.470
+    position_y: 53.770
+    position_z: -1372.680
+    rotation: 0.000
+  - id: 1280010
+    place: 'Woad Whisper Canyon'
+    position_x: -636.000
+    position_y: 48.800
+    position_z: -1287.000
+    rotation: 0.000
+  - id: 1280011
+    place: 'Isles of Umbra'
+    position_x: -2016.720
+    position_y: 60.055
+    position_z: -766.962
+    rotation: 0.000

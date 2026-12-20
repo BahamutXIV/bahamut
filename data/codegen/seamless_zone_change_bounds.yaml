@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schemas/codegen/_seed.schema.json
+
+meta:
+  targets:
+    - template: seamless_zone_change_bounds.sql.j2
+      output: sql/seamless_zone_change_bounds.sql
+  seed:
+    file: seamless_bounds.yaml
+    list: seamless_bounds
+    columns:
+      - {name: id, kind: int}
+      - {name: region_id, kind: int}
+      - {name: zone1_id, owner: true}
+      - {name: zone2_id, kind: int}
+      - {name: zone1_bounding_box_x1, kind: float, path: zone1_bounding_box.x1}
+      - {name: zone1_bounding_box_z1, kind: float, path: zone1_bounding_box.z1}
+      - {name: zone1_bounding_box_x2, kind: float, path: zone1_bounding_box.x2}
+      - {name: zone1_bounding_box_z2, kind: float, path: zone1_bounding_box.z2}
+      - {name: zone2_bounding_box_x1, kind: float, path: zone2_bounding_box.x1}
+      - {name: zone2_bounding_box_z1, kind: float, path: zone2_bounding_box.z1}
+      - {name: zone2_bounding_box_x2, kind: float, path: zone2_bounding_box.x2}
+      - {name: zone2_bounding_box_z2, kind: float, path: zone2_bounding_box.z2}
+      - {name: merge_bounding_box_x1, kind: float, path: merge_bounding_box.x1}
+      - {name: merge_bounding_box_z1, kind: float, path: merge_bounding_box.z1}
+      - {name: merge_bounding_box_x2, kind: float, path: merge_bounding_box.x2}
+      - {name: merge_bounding_box_z2, kind: float, path: merge_bounding_box.z2}
+      - {name: zone1_bounding_box_height_min, kind: float_or_null, path: zone1_bounding_box.height_min}
+      - {name: zone1_bounding_box_height_max, kind: float_or_null, path: zone1_bounding_box.height_max}
+      - {name: zone2_bounding_box_height_min, kind: float_or_null, path: zone2_bounding_box.height_min}
+      - {name: zone2_bounding_box_height_max, kind: float_or_null, path: zone2_bounding_box.height_max}
+      - {name: merge_bounding_box_height_min, kind: float_or_null, path: merge_bounding_box.height_min}
+      - {name: merge_bounding_box_height_max, kind: float_or_null, path: merge_bounding_box.height_max}

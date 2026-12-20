@@ -1,0 +1,27 @@
+target_sources(bahamut_map_core
+    PRIVATE
+        achievement_data.cpp
+        actor_event_conditions.cpp
+        actor_event_conditions_json.cpp
+        actor_name.cpp
+        actor_status_update.cpp
+        appearance_packing.cpp
+        character_persistence.cpp
+        character_state.cpp
+        player_init.cpp
+        player_registry.cpp
+        player_spawn.cpp
+        quest_apply.cpp
+        quest_broadcast.cpp
+        quest_enpc_registry.cpp
+        quest_state.cpp
+        static_actors.cpp
+        status_effect.cpp
+        status_effect_catalog.cpp
+        character_session_owner.cpp
+        status_effect_container.cpp
+        system_actor_spawn.cpp
+        updatable_registry.cpp
+)
+
+add_subdirectory(script)

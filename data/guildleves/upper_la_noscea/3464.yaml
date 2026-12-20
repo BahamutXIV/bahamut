@@ -1,0 +1,34 @@
+guildleve_id: 3464
+objective_mode: gather_points
+content_area_name: SimpleContentGL3464
+gathering_sources:
+  - catalog_point_id: 2950
+    actor_class_id: 1200054
+    aim_slot: 3
+    x: -278.181
+    y: 77.63
+    z: -2260.79
+    radius: 4
+    grade_by_difficulty: [4, 5, 6, 7, 8]
+markers:
+  - index: 0
+    zone_id: 135
+    x: -278.181
+    y: 77.63
+    z: -2260.79
+    radius: 4.0
+    anchor_battle_npc_id: 53464011
+  - index: 1
+    zone_id: 135
+    x: -270.181
+    y: 77.63
+    z: -2260.79
+    radius: 4.0
+    anchor_battle_npc_id: 53464012
+  - index: 2
+    zone_id: 135
+    x: -278.181
+    y: 77.63
+    z: -2252.79
+    radius: 4.0
+    anchor_battle_npc_id: 53464013

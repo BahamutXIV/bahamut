@@ -1,0 +1,34 @@
+guildleve_id: 4416
+objective_mode: gather_points
+content_area_name: SimpleContentGL4416
+gathering_sources:
+  - catalog_point_id: 1251
+    actor_class_id: 1200057
+    aim_slot: 3
+    x: 1030.394
+    y: 250.55
+    z: -264.527
+    radius: 4
+    grade_by_difficulty: [1, 2, 3, 4, 5]
+markers:
+  - index: 0
+    zone_id: 171
+    x: 1030.394
+    y: 250.55
+    z: -264.527
+    radius: 4.0
+    anchor_battle_npc_id: 54416011
+  - index: 1
+    zone_id: 171
+    x: 1038.394
+    y: 250.55
+    z: -264.527
+    radius: 4.0
+    anchor_battle_npc_id: 54416012
+  - index: 2
+    zone_id: 171
+    x: 1030.394
+    y: 250.55
+    z: -256.527
+    radius: 4.0
+    anchor_battle_npc_id: 54416013

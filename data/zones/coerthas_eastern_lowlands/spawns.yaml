@@ -1,0 +1,387 @@
+spawns:
+  - id: 802
+    actor_class_id: 1280094
+    unique_id: 'Camp_Glory_Aetheryte'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1501.030
+    position_y: 206.002
+    position_z: 768.135
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 811
+    actor_class_id: 1280103
+    unique_id: 'Weepingvale_Aetherytegate'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1383.000
+    position_y: 232.000
+    position_z: 422.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 812
+    actor_class_id: 1280104
+    unique_id: 'Clearwater_Aetherytegate'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 2160.000
+    position_y: 143.000
+    position_z: 622.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2140
+    actor_class_id: 1001358
+    unique_id: 'Patrick'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 2627.580
+    position_y: 174.745
+    position_z: 1392.850
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2141
+    actor_class_id: 1001574
+    unique_id: 'Arscelin'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 2625.000
+    position_y: 174.724
+    position_z: 1329.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 1149
+    custom_display_name: null
+  - id: 2346
+    actor_class_id: 1500080
+    unique_id: 'Momoroto'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1493.340
+    position_y: 206.000
+    position_z: 769.397
+    rotation: 2.465
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2347
+    actor_class_id: 1500106
+    unique_id: 'Jijiri'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1493.960
+    position_y: 206.000
+    position_z: 766.755
+    rotation: 2.363
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2348
+    actor_class_id: 1500246
+    unique_id: 'Seghuie'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1490.480
+    position_y: 206.000
+    position_z: 761.932
+    rotation: 1.643
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2349
+    actor_class_id: 1600130
+    unique_id: 'Folcard'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1490.570
+    position_y: 206.000
+    position_z: 759.379
+    rotation: 1.643
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2370
+    actor_class_id: 1000667
+    unique_id: 'Bubudoga'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 2608.850
+    position_y: 179.110
+    position_z: 1371.110
+    rotation: 1.067
+    actor_state: 0
+    animation_id: 2031
+    custom_display_name: null
+  - id: 2371
+    actor_class_id: 1001356
+    unique_id: 'Janlenoux'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 2555.740
+    position_y: 175.830
+    position_z: 1306.520
+    rotation: 2.230
+    actor_state: 0
+    animation_id: 1016
+    custom_display_name: null
+  - id: 2372
+    actor_class_id: 1001355
+    unique_id: 'Amianne'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 2577.990
+    position_y: 178.631
+    position_z: 1310.570
+    rotation: -1.420
+    actor_state: 0
+    animation_id: 1016
+    custom_display_name: null
+  - id: 2373
+    actor_class_id: 1001357
+    unique_id: 'Fyrloug'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 2575.330
+    position_y: 173.971
+    position_z: 1345.220
+    rotation: 0.687
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2374
+    actor_class_id: 1001360
+    unique_id: 'Odeve'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 2466.990
+    position_y: 182.413
+    position_z: 1216.540
+    rotation: -2.226
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2375
+    actor_class_id: 1001361
+    unique_id: 'Emerissel'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 2462.360
+    position_y: 182.174
+    position_z: 1221.160
+    rotation: -2.308
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2376
+    actor_class_id: 1001359
+    unique_id: 'Elde'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 2518.830
+    position_y: 174.200
+    position_z: 1288.000
+    rotation: 2.821
+    actor_state: 0
+    animation_id: 1002
+    custom_display_name: null
+  - id: 2377
+    actor_class_id: 1001354
+    unique_id: 'Widigast'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 2524.490
+    position_y: 173.532
+    position_z: 1257.070
+    rotation: 2.890
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2378
+    actor_class_id: 1001159
+    unique_id: 'Wowotazi'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1690.890
+    position_y: 203.264
+    position_z: 273.406
+    rotation: -0.608
+    actor_state: 0
+    animation_id: 1017
+    custom_display_name: null
+  - id: 2913
+    actor_class_id: 1500277
+    unique_id: 'Nedrick_Ironheart'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 2604.800
+    position_y: 176.000
+    position_z: 1320.400
+    rotation: -0.700
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3230
+    actor_class_id: 1060011
+    unique_id: 'Gc_1060011'
+    zone_id: 145
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 1
+    position_x: 1335.984
+    position_y: 227.415
+    position_z: 1336.345
+    rotation: 0.789
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111404
+  # quest-route placement shown only to holders of quest 110261 (Cnj300).
+  - id: 3335
+    actor_class_id: 1000573
+    unique_id: 'Newly_Outfitted_Knight'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 2567.162
+    position_y: 175.709
+    position_z: 1309.727
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110261
+  # quest-route placement shown only to holders of quest 110161 (Arc300).
+  - id: 3399
+    actor_class_id: 1090008
+    unique_id: 'Arc300_Owls_Nest'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 2463.370
+    position_y: 182.300
+    position_z: 1217.620
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110161
+  - id: 3400
+    actor_class_id: 1000586
+    unique_id: 'Arc300_Vairemont'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 2565.750
+    position_y: 175.500
+    position_z: 1319.580
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110161
+  - id: 3401
+    actor_class_id: 1000587
+    unique_id: 'Arc300_Keelty_Owls_Nest'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 2566.690
+    position_y: 175.700
+    position_z: 1313.250
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110161
+  # Com0l4 X/Z for 3432 is quest marker 11150304 (xivl-client-data:docs/quest-marker-rows.md).
+  # Its Y is the zone 145 collision floor. 3433-3435 are read off the instance minimaps (f2fn4Qff5os 9:57, ku0GMNMwvhs
+  # 7:31, BgDBvne06_s 7:32), and 3435 centres the instance ring, so 3230, the cast and the landing at 3432 stand inside
+  # the fence's caution circle.
+  - id: 3432
+    actor_class_id: 1090008
+    unique_id: 'Com0l4_Glade_Entry'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1350.380
+    position_y: 221.919
+    position_z: 1351.410
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111404
+  - id: 3433
+    actor_class_id: 1001578
+    unique_id: 'Com0l4_Nymiene'
+    zone_id: 145
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 1
+    position_x: 1329.200
+    position_y: 227.415
+    position_z: 1344.800
+    rotation: -0.785
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111404
+  - id: 3434
+    actor_class_id: 1001579
+    unique_id: 'Com0l4_Aergfloh'
+    zone_id: 145
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 1
+    position_x: 1343.200
+    position_y: 221.590
+    position_z: 1349.600
+    rotation: 1.096
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111404
+  - id: 3435
+    actor_class_id: 1290002
+    unique_id: 'Com0l4_Glade_Privarea_Exit'
+    zone_id: 145
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 1
+    position_x: 1338.000
+    position_y: 227.415
+    position_z: 1342.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

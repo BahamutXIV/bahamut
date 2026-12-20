@@ -1,0 +1,36 @@
+private_areas:
+  - id: 26
+    class_path: '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent'
+    private_area_name: 'SimpleContentMan0u102'
+    private_area_type: 1
+    day_music: 68
+    night_music: 68
+    battle_music: 25
+  - id: 27
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 4
+    day_music: 68
+    night_music: 68
+    battle_music: 25
+  - id: 39
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 0
+    day_music: 40
+    night_music: 0
+    battle_music: 0
+  - id: 51
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 5
+    day_music: 9
+    night_music: 0
+    battle_music: 0
+  - id: 66
+    class_path: '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent'
+    private_area_name: 'SimpleContentMan2u001'
+    private_area_type: 1
+    day_music: 68
+    night_music: 68
+    battle_music: 25

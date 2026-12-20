@@ -1,0 +1,34 @@
+guildleve_id: 5232
+objective_mode: gather_points
+content_area_name: SimpleContentGL5232
+gathering_sources:
+  - catalog_point_id: 2960
+    actor_class_id: 1200057
+    aim_slot: 3
+    x: 1702
+    y: 20
+    z: -862
+    radius: 4
+    grade_by_difficulty: [4, 5, 6, 7, 8]
+markers:
+  - index: 0
+    zone_id: 151
+    x: 1702
+    y: 20
+    z: -862
+    radius: 4.0
+    anchor_battle_npc_id: 55232011
+  - index: 1
+    zone_id: 151
+    x: 1710
+    y: 20
+    z: -862
+    radius: 4.0
+    anchor_battle_npc_id: 55232012
+  - index: 2
+    zone_id: 151
+    x: 1702
+    y: 20
+    z: -854
+    radius: 4.0
+    anchor_battle_npc_id: 55232013

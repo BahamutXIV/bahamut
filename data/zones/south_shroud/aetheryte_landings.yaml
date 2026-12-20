@@ -1,0 +1,25 @@
+aetheryte_landings:
+  - id: 1280066
+    place: 'Camp Tranquil'
+    position_x: 734.000
+    position_y: -12.000
+    position_z: 1126.000
+    rotation: 0.000
+  - id: 1280079
+    place: 'Silent Arbor'
+    position_x: 991.000
+    position_y: -11.800
+    position_z: 600.000
+    rotation: 0.000
+  - id: 1280080
+    place: 'Longroot'
+    position_x: 1126.000
+    position_y: -0.100
+    position_z: 1440.000
+    rotation: 0.000
+  - id: 1280081
+    place: 'Snakemolt'
+    position_x: 189.000
+    position_y: 0.100
+    position_z: 1337.000
+    rotation: 0.000

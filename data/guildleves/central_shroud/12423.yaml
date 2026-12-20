@@ -1,0 +1,32 @@
+guildleve_id: 12423
+objective_mode: kill_for_items
+content_area_name: SimpleContentGL12423
+  # Aim 1: display target 3205801 Evenfall Firefly mapped to FireflyNormalStandard actor class 2205801 for Bahamut calibration.
+target_actor_classes: [2205801]
+target_battle_npc_ids_by_aim:
+  - [62423000, 62423001, 62423002]
+  - []
+  - []
+  - []
+markers:
+  - index: 0
+    zone_id: 150
+    x: 277.000
+    y: 4.000
+    z: -545.928
+    radius: 15.0
+    anchor_battle_npc_id: 62423003
+  - index: 1
+    zone_id: 150
+    x: 293.000
+    y: 4.000
+    z: -545.928
+    radius: 15.0
+    anchor_battle_npc_id: 62423004
+  - index: 2
+    zone_id: 150
+    x: 285.000
+    y: 4.000
+    z: -532.928
+    radius: 15.0
+    anchor_battle_npc_id: 62423005

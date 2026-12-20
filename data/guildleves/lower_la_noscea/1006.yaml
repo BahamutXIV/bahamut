@@ -1,0 +1,39 @@
+guildleve_id: 1006
+objective_mode: kill_for_items
+content_area_name: SimpleContentGL1006
+faction:
+  id: 1
+  credit_reward: 10
+# Catalog mob display IDs 3280203 map to the actor classes with the same number minus 1000000.
+target_actor_classes_by_aim:
+  - [2280203]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [64006000, 64006001, 64006002, 64006003, 64006004]
+  - []
+  - []
+  - []
+markers:
+  - index: 0
+    zone_id: 128
+    x: 663.970
+    y: 60.190
+    z: 129.090
+    radius: 15.0
+    anchor_battle_npc_id: 64006005
+  - index: 1
+    zone_id: 128
+    x: 673.970
+    y: 60.190
+    z: 129.090
+    radius: 15.0
+    anchor_battle_npc_id: 64006006
+  - index: 2
+    zone_id: 128
+    x: 668.970
+    y: 60.190
+    z: 134.090
+    radius: 15.0
+    anchor_battle_npc_id: 64006007

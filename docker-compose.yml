@@ -1,0 +1,170 @@
+# BahamutXIV local stack: MariaDB, the four services and a one-shot database
+# seed. Usage is in docker/README.md. Services and tools read
+# BAHAMUT_NETWORK_SQL_* from .env over settings/default/network.lua.
+
+x-service-build: &service-build
+  context: .
+  dockerfile: docker/Dockerfile
+  additional_contexts:
+    bahamut-git-dir: ${BAHAMUT_DOCKER_GIT_DIR:-.git}
+    bahamut-git-common-dir: ${BAHAMUT_DOCKER_GIT_COMMON_DIR:-.git}
+
+x-db-env: &db-env
+  BAHAMUT_NETWORK_SQL_HOST: mariadb
+  BAHAMUT_NETWORK_SQL_PORT: "3306"
+  BAHAMUT_NETWORK_SQL_LOGIN: bahamutadmin
+  BAHAMUT_NETWORK_SQL_PASSWORD: ${BAHAMUT_NETWORK_SQL_PASSWORD:-bahamut}
+  BAHAMUT_NETWORK_SQL_DATABASE: bahamutdb
+
+# Service environment: the database vars plus a bind host of 0.0.0.0 so each
+# service listens on all interfaces inside its container and the published
+# port is reachable (the tracked default binds loopback only).
+x-service-env: &service-env
+  <<: *db-env
+  BAHAMUT_BIND_HOST: "0.0.0.0"
+  # Unset values leave the tracked defaults in control. Compose forwards only
+  # the names listed here; images exclude settings/*.lua.
+  BAHAMUT_MAIN_SERVER_NAME:
+  BAHAMUT_MAIN_SERVER_MESSAGE:
+  BAHAMUT_LOBBY_NEW_CHARACTER_GM_LEVEL_5:
+  BAHAMUT_MAIN_UNENDING_JOURNEY_UNLOCKED:
+
+services:
+  mariadb:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: ${BAHAMUT_DB_ROOT_PASSWORD:-bahamut-root}
+      MARIADB_ROOT_HOST: localhost
+      MARIADB_DATABASE: bahamutdb
+      MARIADB_USER: bahamutadmin
+      MARIADB_PASSWORD: ${BAHAMUT_NETWORK_SQL_PASSWORD:-bahamut}
+    ports:
+      - "127.0.0.1:${BAHAMUT_DB_BIND:-3306}:3306"
+    volumes:
+      - bahamut-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+
+  # Seeds an empty database and exits 0 for an existing schema. A partial
+  # schema fails with remediation instead of leaving the stack half-started.
+  db-init:
+    build:
+      <<: *service-build
+      target: tools
+    environment:
+      <<: *db-env
+      # Stream Python stdout live so the seed shows per-file progress instead
+      # of buffering silently (no TTY under compose) and looking hung.
+      PYTHONUNBUFFERED: "1"
+    command: ["python3", "tools/dbtool.py", "setup", "--if-empty"]
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    restart: "no"
+
+  # On-demand database tooling (dbtool.py, mariadb-client). Not started by
+  # `docker compose up`; invoked via `docker compose run --rm tools ...`.
+  tools:
+    build:
+      <<: *service-build
+      target: tools
+    environment:
+      <<: *db-env
+    profiles: ["tools"]
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+  auth:
+    build:
+      <<: *service-build
+      target: auth
+    environment:
+      <<: *service-env
+    ports:
+      - "8080:8080"
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  lobby:
+    build:
+      <<: *service-build
+      target: lobby
+    environment:
+      <<: *service-env
+    ports:
+      - "54994:54994"
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+      auth:
+        condition: service_started
+    restart: unless-stopped
+
+  world:
+    build:
+      <<: *service-build
+      target: world
+    environment:
+      <<: *service-env
+      # The world ROUTER binds all interfaces so the map dealer can reach it.
+      # Do not override BAHAMUT_MAP_HOST: the zones seed 127.0.0.1:1989 is a
+      # routing token, and a hostname fails the numeric parse and drops sends.
+      BAHAMUT_NETWORK_ZMQ_IP: "0.0.0.0"
+    ports:
+      - "54992:54992"
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  map:
+    build:
+      <<: *service-build
+      target: map
+    environment:
+      <<: *service-env
+      # The map DEALER dials the world's zmq router by compose service name;
+      # libzmq resolves it on every reconnect, so container restarts re-home.
+      BAHAMUT_NETWORK_ZMQ_IP: world
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+      # Map resolves the world host name once at startup.
+      world:
+        condition: service_started
+    restart: unless-stopped
+
+  # Startup checks use one container to run and tear down all four binaries.
+  # Keep it open for `docker compose exec`; plain `docker compose up` does not start it.
+  test-server:
+    build:
+      <<: *service-build
+      target: test-server
+    environment:
+      <<: *service-env
+      PYTHONUNBUFFERED: "1"
+    profiles: ["test"]
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+
+volumes:
+  bahamut-db-data:

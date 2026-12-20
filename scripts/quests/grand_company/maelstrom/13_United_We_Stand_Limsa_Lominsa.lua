@@ -1,0 +1,5 @@
+-----------------------------------
+-- Quest: United We Stand (Limsa Lominsa)
+-- Quest ID: 111432
+-- Quest Actor: Gcl106
+-----------------------------------

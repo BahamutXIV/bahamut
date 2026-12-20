@@ -1,0 +1,40 @@
+guildleve_id: 1014
+objective_mode: kill_all
+kill_objective_codes: [12001]
+content_area_name: SimpleContentGL1014
+faction:
+  id: 1
+  credit_reward: 10
+# Catalog mob display IDs use explicit Bahamut actor-class calibrations.
+target_actor_classes_by_aim:
+  - [2201405]
+  - [2201406]
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [64014000, 64014003, 64014006]
+  - [64014001, 64014002, 64014004, 64014005, 64014007, 64014008]
+  - []
+  - []
+markers:
+  - index: 0
+    zone_id: 152
+    x: -1108.235
+    y: 21.165
+    z: -2198.592
+    radius: 15.0
+    anchor_battle_npc_id: 64014009
+  - index: 1
+    zone_id: 152
+    x: -918.285
+    y: 5.250
+    z: -2474.761
+    radius: 15.0
+    anchor_battle_npc_id: 64014010
+  - index: 2
+    zone_id: 152
+    x: -1227.027
+    y: 22.154
+    z: -2105.486
+    radius: 15.0
+    anchor_battle_npc_id: 64014011

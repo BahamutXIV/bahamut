@@ -1,0 +1,25 @@
+# weather_pool is the fallback pool generated into sql/region_weather_pool.sql;
+# the weather rotation comes from weather_rotation.yaml. The place-name list is
+# reference only and never decides zone or weather membership.
+region: 103
+name: Black_Shroud
+class_path_patterns:
+  - /Area/Zone/ZoneMasterFstF0
+reference_place_names: ["Central Shroud", "East Shroud", "Gridania", "North Shroud", "South Shroud", "The Thousand Maws of Toto-Rak"]
+weather_pool:
+  - 8001
+  - 8002
+  - 8003
+  - 8004
+  - 8007
+  - 8010
+  - 8027
+  - 8028
+  - 8029
+  - 8030
+  - 8031
+  - 8032
+  - 8065
+  - 8066
+  - 8067
+  - 8068

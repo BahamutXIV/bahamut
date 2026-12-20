@@ -1,0 +1,51 @@
+guildleve_id: 12226
+objective_mode: kill_all
+kill_objective_codes: [10041]
+content_area_name: SimpleContentGL12226
+# Actor classes carry the catalog display IDs; point, supply and defense members belong to no aim.
+target_actor_classes_by_aim:
+  - [2202604]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [62226000, 62226001, 62226002]
+  - []
+  - []
+  - []
+reveal:
+  real_pairs: 2
+  pairs:
+    - decoys: [62226006]
+      revealed: [62226000]
+    - decoys: [62226007]
+      revealed: [62226001]
+    - decoys: [62226008]
+      revealed: [62226002]
+# Supply members, charge maximum and respawn follow the encounter.
+supply:
+  ids: [62226009, 62226010]
+  maximum: 6
+  command: 40002
+markers:
+  - index: 0
+    zone_id: 176
+    x: 47.834
+    y: 167.704
+    z: -1505.742
+    radius: 15.0
+    anchor_battle_npc_id: 62226003
+  - index: 1
+    zone_id: 176
+    x: 52.563
+    y: 168.449
+    z: -1486.963
+    radius: 15.0
+    anchor_battle_npc_id: 62226004
+  - index: 2
+    zone_id: 176
+    x: 86.338
+    y: 167.825
+    z: -1269.368
+    radius: 15.0
+    anchor_battle_npc_id: 62226005

@@ -1,0 +1,637 @@
+templates:
+  # Garuda (Normal), In for Garuda Wakening: Lv44 and 15,000 HP, between the
+  # journal's Lv40 and the quest's Lv45 [DESIGN]. Plumes Lv42 with 600 HP.
+  gcl104_garuda:
+    id: 239000
+    pool: garuda
+    script: garuda
+    attributes:
+      private_area_name: SimpleContentGcLesserGaruda
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 15000
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  gcl104_monolith_1:
+    id: 239001
+    pool: garuda_monolith_1
+    script: garuda_monolith_1
+    attributes:
+      private_area_name: SimpleContentGcLesserGaruda
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  gcl104_monolith_2:
+    id: 239002
+    pool: garuda_monolith_2
+    script: garuda_monolith_2
+    attributes:
+      private_area_name: SimpleContentGcLesserGaruda
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  gcl104_monolith_3:
+    id: 239003
+    pool: garuda_monolith_3
+    script: garuda_monolith_3
+    attributes:
+      private_area_name: SimpleContentGcLesserGaruda
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  gcl104_monolith_4:
+    id: 239004
+    pool: garuda_monolith_4
+    script: garuda_monolith_4
+    attributes:
+      private_area_name: SimpleContentGcLesserGaruda
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  gcl104_razor_plume:
+    id: 239005
+    pool: garuda_razor_plume
+    script: garuda_razor_plume
+    attributes:
+      private_area_name: SimpleContentGcLesserGaruda
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 600
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  gcl104_typhoon:
+    id: 239006
+    pool: garuda_typhoon
+    script: garuda_typhoon
+    attributes:
+      private_area_name: SimpleContentGcLesserGaruda
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+
+  # Garuda (Hard), Taming the Tempest: Lv55 at the HP cap [DESIGN]. Plumes 300 HP
+  # [web: far under the old 1,100]; Suparna 9,000 and Chirada 6,000 [web].
+  sum6g0_garuda:
+    id: 239010
+    pool: garuda
+    script: garuda
+    attributes:
+      private_area_name: instanceRaidNormalGaruda
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 32767
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  sum6g0_monolith_1:
+    id: 239011
+    pool: garuda_monolith_1
+    script: garuda_monolith_1
+    attributes:
+      private_area_name: instanceRaidNormalGaruda
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  sum6g0_monolith_2:
+    id: 239012
+    pool: garuda_monolith_2
+    script: garuda_monolith_2
+    attributes:
+      private_area_name: instanceRaidNormalGaruda
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  sum6g0_monolith_3:
+    id: 239013
+    pool: garuda_monolith_3
+    script: garuda_monolith_3
+    attributes:
+      private_area_name: instanceRaidNormalGaruda
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  sum6g0_monolith_4:
+    id: 239014
+    pool: garuda_monolith_4
+    script: garuda_monolith_4
+    attributes:
+      private_area_name: instanceRaidNormalGaruda
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  sum6g0_razor_plume:
+    id: 239015
+    pool: garuda_razor_plume
+    script: garuda_razor_plume
+    attributes:
+      private_area_name: instanceRaidNormalGaruda
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 300
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  sum6g0_satin_plume:
+    id: 239016
+    pool: garuda_satin_plume
+    script: garuda_satin_plume
+    attributes:
+      private_area_name: instanceRaidNormalGaruda
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 2500
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  sum6g0_suparna:
+    id: 239017
+    pool: garuda_suparna
+    script: garuda_suparna
+    attributes:
+      private_area_name: instanceRaidNormalGaruda
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 9000
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  sum6g0_chirada:
+    id: 239018
+    pool: garuda_chirada
+    script: garuda_chirada
+    attributes:
+      private_area_name: instanceRaidNormalGaruda
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 6000
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  sum6g0_typhoon:
+    id: 239019
+    pool: garuda_typhoon
+    script: garuda_typhoon
+    attributes:
+      private_area_name: instanceRaidNormalGaruda
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+
+# The arena centre is (1504.000, 302.000, -256.000), the centre of the ring collider
+# sgrp_r0f0_grd_ring_h. Garuda waits by the east edge facing the party, as the 1.23b
+# Hard video shows; the monoliths stand on the zone's colliders sgrp_grd_obj1/obj2/obj3.
+# Plumes, wind columns and the adds wait on the centre until the content moves them.
+spawns:
+  239000:
+    template: gcl104_garuda
+    at: [1523.690, 301.840, -256.650, -1.503]
+    level: [44, 44]
+    unique_id: Gcl104_Garuda
+  239001:
+    template: gcl104_monolith_1
+    at: [1510.400, 302.000, -261.800, 0.000]
+    level: [44, 44]
+    unique_id: Gcl104_Monolith_1
+  239002:
+    template: gcl104_monolith_2
+    at: [1499.100, 302.000, -251.100, 0.000]
+    level: [44, 44]
+    unique_id: Gcl104_Monolith_2
+  239003:
+    template: gcl104_monolith_3
+    at: [1497.600, 302.000, -262.500, 0.000]
+    level: [44, 44]
+    unique_id: Gcl104_Monolith_3
+  239004:
+    template: gcl104_monolith_4
+    at: [1511.900, 302.000, -249.400, 0.000]
+    level: [44, 44]
+    unique_id: Gcl104_Monolith_4
+  239005:
+    template: gcl104_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [42, 42]
+    unique_id: Gcl104_Razor_Plume_1
+  239006:
+    template: gcl104_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [42, 42]
+    unique_id: Gcl104_Razor_Plume_2
+  239007:
+    template: gcl104_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [42, 42]
+    unique_id: Gcl104_Razor_Plume_3
+  239008:
+    template: gcl104_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [42, 42]
+    unique_id: Gcl104_Razor_Plume_4
+  239009:
+    template: gcl104_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [42, 42]
+    unique_id: Gcl104_Razor_Plume_5
+  239010:
+    template: gcl104_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [42, 42]
+    unique_id: Gcl104_Razor_Plume_6
+  239011:
+    template: gcl104_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [42, 42]
+    unique_id: Gcl104_Razor_Plume_7
+  239012:
+    template: gcl104_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [42, 42]
+    unique_id: Gcl104_Razor_Plume_8
+  239013:
+    template: gcl104_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [42, 42]
+    unique_id: Gcl104_Razor_Plume_9
+  239014:
+    template: gcl104_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [42, 42]
+    unique_id: Gcl104_Razor_Plume_10
+  239015:
+    template: gcl104_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [42, 42]
+    unique_id: Gcl104_Razor_Plume_11
+  239016:
+    template: gcl104_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [42, 42]
+    unique_id: Gcl104_Razor_Plume_12
+  239017:
+    template: gcl104_typhoon
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [44, 44]
+    unique_id: Gcl104_Garuda_Typhoon_1
+  239020:
+    template: sum6g0_garuda
+    at: [1523.690, 301.840, -256.650, -1.503]
+    level: [55, 55]
+    unique_id: Sum6g0_Garuda
+  239021:
+    template: sum6g0_monolith_1
+    at: [1510.400, 302.000, -261.800, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Monolith_1
+  239022:
+    template: sum6g0_monolith_2
+    at: [1499.100, 302.000, -251.100, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Monolith_2
+  239023:
+    template: sum6g0_monolith_3
+    at: [1497.600, 302.000, -262.500, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Monolith_3
+  239024:
+    template: sum6g0_monolith_4
+    at: [1511.900, 302.000, -249.400, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Monolith_4
+  239025:
+    template: sum6g0_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Razor_Plume_1
+  239026:
+    template: sum6g0_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Razor_Plume_2
+  239027:
+    template: sum6g0_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Razor_Plume_3
+  239028:
+    template: sum6g0_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Razor_Plume_4
+  239029:
+    template: sum6g0_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Razor_Plume_5
+  239030:
+    template: sum6g0_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Razor_Plume_6
+  239031:
+    template: sum6g0_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Razor_Plume_7
+  239032:
+    template: sum6g0_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Razor_Plume_8
+  239033:
+    template: sum6g0_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Razor_Plume_9
+  239034:
+    template: sum6g0_razor_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Razor_Plume_10
+  239035:
+    template: sum6g0_typhoon
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Garuda_Typhoon_1
+  239036:
+    template: sum6g0_typhoon
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Garuda_Typhoon_2
+  239037:
+    template: sum6g0_typhoon
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Garuda_Typhoon_3
+  239038:
+    template: sum6g0_typhoon
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Garuda_Typhoon_4
+  239039:
+    template: sum6g0_satin_plume
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Satin_Plume
+  239040:
+    template: sum6g0_suparna
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Suparna
+  239041:
+    template: sum6g0_chirada
+    at: [1504.000, 302.000, -256.000, 0.000]
+    level: [55, 55]
+    unique_id: Sum6g0_Chirada

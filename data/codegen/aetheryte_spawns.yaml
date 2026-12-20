@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schemas/codegen/_seed.schema.json
+
+meta:
+  targets:
+    - template: aetheryte_spawns.sql.j2
+      output: sql/aetheryte_spawns.sql
+    - template: aetheryte_landings.lua.j2
+      output: scripts/data/aetheryte_landings.lua
+  seed:
+    file: aetheryte_landings.yaml
+    list: aetheryte_landings
+    columns:
+      - {name: id, kind: int}
+      - {name: place, kind: label}
+      - {name: position_x, kind: float}
+      - {name: position_y, kind: float}
+      - {name: position_z, kind: float}
+      - {name: rotation, kind: float}
+      - {name: zone_id, owner: true}
+    constants: {manifest: data/enums/zone.yaml, prefix: '@ZONE_', pad: fit}

@@ -1,0 +1,40 @@
+guildleve_id: 10883
+objective_mode: kill_for_items
+content_area_name: SimpleContentGL10883
+  # Aim 1: display target 3200101 Scalepuk mapped to WinglizardStandard actor class 2200101 for Bahamut calibration.
+  # Aim 2: display target 3204102 Wingrat mapped to BatNormalStandard actor class 2204102 for Bahamut calibration.
+target_actor_classes_by_aim:
+  - [2200101]
+  - [2204102]
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [60883000, 60883001]
+  - [60883002, 60883003]
+  - []
+  - []
+drops:
+  - {aim_slot: 0, chance: 100, min: 1, max: 1}
+  - {aim_slot: 1, chance: 100, min: 1, max: 1}
+markers:
+  - index: 0
+    zone_id: 129
+    x: -996.880
+    y: 61.710
+    z: -1122.790
+    radius: 15.0
+    anchor_battle_npc_id: 60883004
+  - index: 1
+    zone_id: 129
+    x: -980.880
+    y: 61.710
+    z: -1122.790
+    radius: 15.0
+    anchor_battle_npc_id: 60883005
+  - index: 2
+    zone_id: 129
+    x: -988.880
+    y: 61.710
+    z: -1109.790
+    radius: 15.0
+    anchor_battle_npc_id: 60883006

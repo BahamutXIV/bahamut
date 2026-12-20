@@ -1,0 +1,8 @@
+private_areas:
+  - id: 92
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 1
+    day_music: 55
+    night_music: 0
+    battle_music: 0

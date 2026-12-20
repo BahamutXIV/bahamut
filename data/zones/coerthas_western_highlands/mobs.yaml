@@ -1,0 +1,5248 @@
+templates:
+  gall_gnat_39100:
+    id: 148000
+    pool: gall_gnat_39100
+    script: bnpc_39100
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 1}
+        - {item: GNAT_WING, quantity: 1, chance: 5}
+        - {item: GNAT_FLETCHINGS, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  hippogryph_39101:
+    id: 148001
+    pool: hippogryph_39101
+    script: bnpc_39101
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 1.75}
+        - {item: WIND_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 1}
+        - {item: HIPPOGRYPH_TALON, quantity: 1, chance: 5}
+        - {item: HIPPOGRYPH_SKIN, quantity: 1, chance: 3}
+        - {item: HIPPOGRYPH_SINEW, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  inferno_drake_39102:
+    id: 148002
+    pool: inferno_drake_39102
+    script: bnpc_39102
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: DRAKE_SCALES, quantity: 1, chance: 5}
+        - {item: PEISTE_SKIN, quantity: 1, chance: 4}
+        - {item: DRAKE_SKIN, quantity: 1, chance: 3}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  napalm_39103:
+    id: 148003
+    pool: napalm_39103
+    script: bnpc_39103
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: BOMB_ARM, quantity: 1, chance: 4}
+        - {item: BOMB_ASH, quantity: 1, chance: 6}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  puroboros_39104:
+    id: 148004
+    pool: puroboros_39104
+    script: bnpc_39104
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: BOMB_ARM, quantity: 1, chance: 4}
+        - {item: BOMB_ASH, quantity: 1, chance: 6}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  razorback_39105:
+    id: 148005
+    pool: razorback_39105
+    script: bnpc_39105
+    loot:
+      drops:
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+        - {item: HOG_HIDE, quantity: 1, chance: 5}
+        - {item: BOAR_HIDE, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  scarred_kalong_39106:
+    id: 148006
+    pool: scarred_kalong_39106
+    script: bnpc_39106
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 3.5}
+        - {item: WATER_SHARD, quantity: 1, chance: 1.75}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 1}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: CROW_FLY, quantity: 1, chance: 5}
+        - {item: OBSIDIAN, quantity: 1, chance: 5}
+        - {item: COTTON_BOLL, quantity: 1, chance: 5}
+        - {item: BAT_FANG, quantity: 1, chance: 4}
+        - {item: BAT_WING, quantity: 1, chance: 5}
+        - {item: BRONZE_ARROWHEADS, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  toxic_toad_39107:
+    id: 148007
+    pool: toxic_toad_39107
+    script: bnpc_39107
+    loot:
+      drops:
+        - {item: ICE_SHARD, quantity: 1, chance: 3.5}
+        - {item: WIND_SHARD, quantity: 1, chance: 1.75}
+        - {item: WATER_SHARD, quantity: 1, chance: 7}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 1}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+        - {item: WILDFOWL_FEATHER, quantity: 1, chance: 5}
+        - {item: GIGANTOAD_SKIN, quantity: 1, chance: 5}
+        - {item: MUDDY_WATER, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  smolenkos_39108:
+    id: 148008
+    pool: smolenkos_39108
+    script: bnpc_39108
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 3.5}
+        - {item: ICE_SHARD, quantity: 1, chance: 1.75}
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 1}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+        - {item: MARBLED_EYE, quantity: 1, chance: 4}
+        - {item: AHRIMAN_WING, quantity: 1, chance: 3}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  spinesnap_ogre_39109:
+    id: 148009
+    pool: spinesnap_ogre_39109
+    script: bnpc_39109
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: SOILED_FEMUR, quantity: 1, chance: 5}
+        - {item: OGRE_HORN, quantity: 1, chance: 3}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  velociraptor_39110:
+    id: 148010
+    pool: velociraptor_39110
+    script: bnpc_39110
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: RAPTOR_SHANK, quantity: 1, chance: 2}
+        - {item: RAPTOR_TALON, quantity: 1, chance: 4}
+        - {item: RAPTOR_SKIN, quantity: 1, chance: 4}
+        - {item: RAPTOR_SINEW, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  wild_hog_39111:
+    id: 148011
+    pool: wild_hog_39111
+    script: bnpc_39111
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: BLACK_TRUFFLE, quantity: 1, chance: 5}
+        - {item: HOG_HIDE, quantity: 1, chance: 5}
+        - {item: BOAR_HIDE, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  goblin_freesword_39112:
+    id: 148012
+    pool: goblin_freesword_39112
+    script: bnpc_39112
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: ACORN_COOKIE, quantity: 1, chance: 5}
+        - {item: GOBLIN_GLADIUS, quantity: 1, chance: 1}
+        - {item: MUDSTONE, quantity: 1, chance: 5}
+        - {item: GOBLIN_MASK, quantity: 1, chance: 2}
+        - {item: BRASS_GOBCOG, quantity: 1, chance: 5}
+        - {item: BROKEN_GOBLIN_GLADIUS, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  redhorn_ogre_39113:
+    id: 148013
+    pool: redhorn_ogre_39113
+    script: bnpc_39113
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: SMOOTHED_STONE, quantity: 1, chance: 4}
+        - {item: SOILED_FEMUR, quantity: 1, chance: 5}
+        - {item: OGRE_HORN, quantity: 1, chance: 3}
+        - {item: SILVER_ARROWHEADS, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  bandit_spearman_39114:
+    id: 148014
+    pool: bandit_spearman_39114
+    script: bnpc_39114
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: SOUR_RED, quantity: 1, chance: 5}
+        - {item: WILD_ONION, quantity: 1, chance: 5}
+        - {item: ALA_MHIGAN_MUSTARD, quantity: 1, chance: 5}
+        - {item: BUFFALO_HIDE, quantity: 1, chance: 5}
+        - {item: OAK_CHIPS, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+
+  guildleve_1017_aim1_calibration:
+    id: 16010171
+    pool: guildleve_calibration_2206432
+    script: bnpc_1219
+    attributes:
+      private_area_name: SimpleContentGL1017
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_1017_aim2_calibration:
+    id: 16010172
+    pool: guildleve_calibration_2206433
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL1017
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_1017_aim3_calibration:
+    id: 16010173
+    pool: guildleve_calibration_2206434
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL1017
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_1017_aim4_calibration:
+    id: 16010174
+    pool: guildleve_calibration_2206435
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL1017
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_1017_circle_anchor:
+    id: 18001017
+    pool: ring
+    script: ''
+    attributes:
+      private_area_name: SimpleContentGL1017
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+spawns:
+  148128:
+    template: gall_gnat_39100
+    at: [-1882.420, 275.468, 313.812, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_069eb8451c5aa81eda0bff1e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148129:
+    template: gall_gnat_39100
+    at: [-1695.210, 249.994, 239.357, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_8ec6564b9cb5aaebea07bdc6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148130:
+    template: gall_gnat_39100
+    at: [-1842.260, 301.709, 481.466, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_047ac6f3d2832d003b8ad6ce
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148131:
+    template: gall_gnat_39100
+    at: [-1830.840, 251.645, 141.490, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_c1e2c2d54ccae9bd737fc417
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148132:
+    template: gall_gnat_39100
+    at: [-1970.250, 272.049, 203.484, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_a2e8123e62ffd15abce75669
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148133:
+    template: gall_gnat_39100
+    at: [-1732.180, 274.870, 364.887, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_0a97f76c89b16b770c62d310
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148134:
+    template: gall_gnat_39100
+    at: [-1939.460, 297.732, 413.720, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_0ed0efd1914c2faec34315c2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148135:
+    template: gall_gnat_39100
+    at: [-1790.960, 269.126, 271.959, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_5e0716230ecf7fe9ac9b1cc8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148136:
+    template: gall_gnat_39100
+    at: [-1879.070, 258.194, 217.125, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_f3cd09b7ae547729311b4557
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148137:
+    template: gall_gnat_39100
+    at: [-1941.910, 280.622, 275.582, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_a896a199f1aeb65457188988
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148138:
+    template: gall_gnat_39100
+    at: [-1719.070, 287.315, 300.568, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_f3aec663eb29b6c8eb9f4b61
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148139:
+    template: gall_gnat_39100
+    at: [-1777.490, 251.182, 178.309, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_f130119c8c40f6101a601ba8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148140:
+    template: gall_gnat_39100
+    at: [-1931.860, 286.174, 355.119, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_17a4e2f7049a7bbfcaae3160
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148141:
+    template: gall_gnat_39100
+    at: [-1885.720, 285.886, 389.156, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_cf1acc065f490e79a24bfbe9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148142:
+    template: gall_gnat_39100
+    at: [-1754.970, 254.939, 231.479, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_9506b366422b6abe5bce69ad
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148143:
+    template: gall_gnat_39100
+    at: [-1837.550, 268.236, 269.767, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_22522d65282622acdf65c2e7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148144:
+    template: hippogryph_39101
+    at: [-2457.590, 268.559, -360.493, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_419383132b512ac6abe0cd6c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148145:
+    template: hippogryph_39101
+    at: [-2476.280, 257.450, -576.974, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_f8b6591f81690e8e67d90b95
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148146:
+    template: hippogryph_39101
+    at: [-2301.980, 303.394, -472.628, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_5dcabdfebc542fd65c2eb180
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148147:
+    template: hippogryph_39101
+    at: [-2382.780, 254.948, -541.165, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_4e186200733b86014d79f062
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148148:
+    template: hippogryph_39101
+    at: [-2496.450, 256.547, -278.673, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_27bad681d9dd8099e1e5ea2a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148149:
+    template: hippogryph_39101
+    at: [-2295.970, 285.781, -384.786, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_fc92e53a48868158ddcb1572
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148150:
+    template: hippogryph_39101
+    at: [-2355.790, 275.099, -475.730, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_006a1d1b9d7700706061725b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148151:
+    template: hippogryph_39101
+    at: [-2326.680, 287.174, -430.243, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_425f0f55c0eb8f320368fdc2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148152:
+    template: hippogryph_39101
+    at: [-2289.400, 297.103, -441.412, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_f6c8ed71175ad1cdb9eacf20
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148153:
+    template: hippogryph_39101
+    at: [-2325.920, 296.749, -495.904, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_6481a400f4020f31ea6a2060
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148154:
+    template: hippogryph_39101
+    at: [-2342.320, 284.152, -454.779, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_86ecf68c157840205d45e57b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148155:
+    template: inferno_drake_39102
+    at: [-2554.870, 257.405, -465.986, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_96237929ca0e2a397322474e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148156:
+    template: inferno_drake_39102
+    at: [-2686.090, 256.000, -609.201, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_bf9dee755fb6312497bc0975
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148157:
+    template: inferno_drake_39102
+    at: [-2497.470, 260.235, -624.269, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_a68bb02683ce8bd6692b9632
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148158:
+    template: inferno_drake_39102
+    at: [-2438.080, 253.107, -447.392, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_1624240887189806716c230f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148159:
+    template: inferno_drake_39102
+    at: [-2442.390, 255.298, -543.538, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_d612ee3b3f7ef4ff5271dc66
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148160:
+    template: inferno_drake_39102
+    at: [-2591.340, 268.931, -598.969, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_383a67d63648f9db81f6751c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148161:
+    template: inferno_drake_39102
+    at: [-2509.630, 254.826, -552.016, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_d87cf109fa4668912e0b7431
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148162:
+    template: inferno_drake_39102
+    at: [-2650.330, 252.604, -568.440, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_e3d9f416a1f4649ec053d2d4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148163:
+    template: inferno_drake_39102
+    at: [-2663.910, 264.262, -624.806, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_a3935a25c74cafa102ebc583
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148164:
+    template: napalm_39103
+    at: [-1838.500, 376.752, -509.651, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_9554f12acc06a9d117d95889
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148165:
+    template: napalm_39103
+    at: [-1867.400, 303.716, -231.591, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_8b85ab75ea35782b9d1ef77e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148166:
+    template: napalm_39103
+    at: [-1835.330, 359.123, -567.674, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_23d2f18baa970eef18541cef
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148167:
+    template: napalm_39103
+    at: [-1894.540, 302.876, -252.744, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_07c2462b19e2f6d7f01c7329
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148168:
+    template: napalm_39103
+    at: [-1848.450, 316.979, -258.367, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_6bbf833c9ba289a07c32c7f6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148169:
+    template: puroboros_39104
+    at: [-2558.860, 273.852, -617.605, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_c81b6363c6463ee6295e64cf
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148170:
+    template: puroboros_39104
+    at: [-2729.370, 257.641, -640.152, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_c7bc8714178fe491bdaa8af6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148171:
+    template: puroboros_39104
+    at: [-2416.080, 254.860, -545.174, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_03714bd3410ccabf0d11503e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148172:
+    template: puroboros_39104
+    at: [-2625.410, 252.713, -525.711, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_6db590b4ee5ffc925d539147
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148173:
+    template: puroboros_39104
+    at: [-2647.220, 268.248, -613.338, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_0bf5426b98a1915ec276be79
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148174:
+    template: puroboros_39104
+    at: [-2537.830, 254.090, -537.846, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_bb7f06078ea877aa21a1629f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148175:
+    template: puroboros_39104
+    at: [-2477.940, 260.856, -602.808, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_519089b603a9ed28d796b226
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148176:
+    template: puroboros_39104
+    at: [-2458.670, 261.117, -570.205, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_c284800444702ed9e405dfb5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148177:
+    template: puroboros_39104
+    at: [-2667.630, 254.295, -589.778, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_ff850f6f63bede7136f138bb
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148178:
+    template: puroboros_39104
+    at: [-2712.590, 253.274, -617.468, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_bf5c28dc7228f71f5ea8e011
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148179:
+    template: razorback_39105
+    at: [-2062.390, 365.814, -867.256, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_35a01d96e97c2900f0a4ad75
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148180:
+    template: razorback_39105
+    at: [-2235.310, 347.770, -966.412, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_e4109879d713d2dbdb3e2018
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148181:
+    template: razorback_39105
+    at: [-1993.960, 304.914, -1047.790, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_8e8bb9b140d8badbc4543311
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148182:
+    template: razorback_39105
+    at: [-1906.810, 362.920, -789.853, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_85c6b779c351af2be9520677
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148183:
+    template: razorback_39105
+    at: [-1947.850, 353.954, -922.627, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_2ce7665fad8576774e052c21
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148184:
+    template: razorback_39105
+    at: [-2128.880, 199.760, -1026.660, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_b575776041b2765ddb7199d8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148185:
+    template: razorback_39105
+    at: [-2019.110, 368.590, -759.130, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_c5f00f8ede54a2a436ef0a9f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148186:
+    template: razorback_39105
+    at: [-1892.490, 285.359, -866.825, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_7fe9f9ab104742e272dbc367
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148187:
+    template: razorback_39105
+    at: [-2015.430, 371.947, -952.753, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_853b6dcf6e5c5932f7ac94d5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148188:
+    template: razorback_39105
+    at: [-2106.970, 351.458, -809.606, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_eed14c6b6d0cec33a6325b5b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148189:
+    template: razorback_39105
+    at: [-2185.910, 351.314, -932.852, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_27ce893464893d9f5c6b5fa7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148190:
+    template: razorback_39105
+    at: [-1954.310, 373.567, -824.263, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_fa6f0b5ff8769fc6525aa8ac
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148191:
+    template: razorback_39105
+    at: [-2117.460, 357.557, -884.968, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_9586b9aa429d3d6294a2df19
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148192:
+    template: razorback_39105
+    at: [-2051.140, 367.629, -806.481, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_d816d8c849796820d8b6204b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148193:
+    template: razorback_39105
+    at: [-1978.660, 366.236, -876.081, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_43cc6d81aa1ce526832a9156
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148194:
+    template: razorback_39105
+    at: [-1949.190, 289.211, -970.501, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_dd4b27aa1f5b5de9b486f289
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148195:
+    template: scarred_kalong_39106
+    at: [-1756.340, 315.798, 606.319, 0.000]
+    level:
+    - 46
+    - 50
+    unique_id: Map_025d6512f3a83b9f62d65738
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148196:
+    template: scarred_kalong_39106
+    at: [-1868.640, 276.470, 425.981, 0.000]
+    level:
+    - 46
+    - 50
+    unique_id: Map_9744011acd32884b6d8d36a6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148197:
+    template: scarred_kalong_39106
+    at: [-1584.930, 329.747, 714.153, 0.000]
+    level:
+    - 46
+    - 50
+    unique_id: Map_b121f55a59d14d03fd1fd8b2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148198:
+    template: scarred_kalong_39106
+    at: [-1788.630, 288.492, 485.796, 0.000]
+    level:
+    - 46
+    - 50
+    unique_id: Map_c3765aeb382029e9b511caed
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148199:
+    template: scarred_kalong_39106
+    at: [-1844.520, 291.796, 515.573, 0.000]
+    level:
+    - 46
+    - 50
+    unique_id: Map_06692e5b7f4b7f5b297b1d3d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148200:
+    template: scarred_kalong_39106
+    at: [-1771.260, 280.346, 429.956, 0.000]
+    level:
+    - 46
+    - 50
+    unique_id: Map_4f3d82597aea699100dceaa2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148201:
+    template: scarred_kalong_39106
+    at: [-1792.740, 308.573, 561.193, 0.000]
+    level:
+    - 46
+    - 50
+    unique_id: Map_b08494a608d88a99bea3a07c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148202:
+    template: scarred_kalong_39106
+    at: [-1883.780, 312.970, 479.418, 0.000]
+    level:
+    - 46
+    - 50
+    unique_id: Map_8449245835b577fd12a487a7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148203:
+    template: toxic_toad_39107
+    at: [-1763.250, 317.308, 624.887, 0.000]
+    level:
+    - 45
+    - 54
+    unique_id: Map_69b7f0afc3f9c5b0f3e6a99a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148204:
+    template: toxic_toad_39107
+    at: [-1774.060, 276.133, 402.211, 0.000]
+    level:
+    - 45
+    - 54
+    unique_id: Map_a151ef039fad7f3334022149
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148205:
+    template: toxic_toad_39107
+    at: [-1877.460, 303.752, 500.998, 0.000]
+    level:
+    - 45
+    - 54
+    unique_id: Map_514dbab2de9deee4dc0c6dee
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148206:
+    template: toxic_toad_39107
+    at: [-1829.420, 299.330, 563.120, 0.000]
+    level:
+    - 45
+    - 54
+    unique_id: Map_4e141373abff1ffdce28f2db
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148207:
+    template: toxic_toad_39107
+    at: [-1838.640, 282.080, 446.788, 0.000]
+    level:
+    - 45
+    - 54
+    unique_id: Map_64467a8e160c35d2c4ac0023
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148208:
+    template: toxic_toad_39107
+    at: [-1825.290, 291.911, 501.748, 0.000]
+    level:
+    - 45
+    - 54
+    unique_id: Map_b165c1a08c0dcb1c19bc5969
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148209:
+    template: toxic_toad_39107
+    at: [-1779.350, 281.180, 448.297, 0.000]
+    level:
+    - 45
+    - 54
+    unique_id: Map_c9168c123e677cfa4b2ba197
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148210:
+    template: toxic_toad_39107
+    at: [-1857.920, 300.579, 468.459, 0.000]
+    level:
+    - 45
+    - 54
+    unique_id: Map_744ae463f674a56802b49048
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148211:
+    template: toxic_toad_39107
+    at: [-1867.510, 283.560, 444.539, 0.000]
+    level:
+    - 45
+    - 54
+    unique_id: Map_a88007154171a619b67fefd3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148212:
+    template: smolenkos_39108
+    at: [-1961.760, 355.591, -590.163, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_12ad8934bbe7cb5d469827e3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148213:
+    template: smolenkos_39108
+    at: [-2071.470, 350.127, -736.436, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_4703041da10c7a3ba5df0fb5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148214:
+    template: smolenkos_39108
+    at: [-1884.160, 361.353, -755.608, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_d2bd9471471138e00777b097
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148215:
+    template: smolenkos_39108
+    at: [-2043.730, 338.247, -434.879, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_5ba6beb8dd4537186d5ff0f3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148216:
+    template: smolenkos_39108
+    at: [-1858.000, 374.278, -522.592, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_0292734b017824c4535209c4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148217:
+    template: smolenkos_39108
+    at: [-1854.290, 365.812, -632.251, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_ac318026dd490df76b8bbada
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148218:
+    template: smolenkos_39108
+    at: [-1977.880, 367.769, -737.546, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_52f24647c41dbdafce78652c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148219:
+    template: smolenkos_39108
+    at: [-2057.520, 362.246, -645.104, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_ef03ec3650ad508ff6e47dec
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148220:
+    template: smolenkos_39108
+    at: [-1981.960, 351.515, -491.405, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_0fad56f13b83553499121252
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148221:
+    template: smolenkos_39108
+    at: [-1809.750, 369.873, -685.708, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_305f1b919c4b8efebf783a72
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148222:
+    template: smolenkos_39108
+    at: [-2048.410, 360.362, -506.481, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_7b025cb483f5e695337d1fa5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148223:
+    template: smolenkos_39108
+    at: [-1877.710, 366.304, -690.999, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_2520fa0bd75f592fd609ad3a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148224:
+    template: smolenkos_39108
+    at: [-1913.570, 355.206, -531.918, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_1ef8bed2aff7814a88b59cdd
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148225:
+    template: smolenkos_39108
+    at: [-1989.780, 349.945, -636.575, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_8d892acdf05523be766ac935
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148226:
+    template: smolenkos_39108
+    at: [-1862.170, 364.840, -579.284, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_4e320ead1a1a599cf65abf6b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148227:
+    template: smolenkos_39108
+    at: [-1841.520, 372.628, -723.382, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_35ec4c4a3f7f640f4e89b398
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148228:
+    template: spinesnap_ogre_39109
+    at: [-2095.030, 348.445, -396.783, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_724957ac976f5a7ba395c3ab
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148229:
+    template: spinesnap_ogre_39109
+    at: [-1970.470, 304.969, -239.258, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_6bf50b7517135ef1f3e27a8d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148230:
+    template: spinesnap_ogre_39109
+    at: [-1968.990, 353.245, -531.547, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_9c518e69f3ac66d79f916d41
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148231:
+    template: spinesnap_ogre_39109
+    at: [-2129.290, 292.127, -237.804, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_719c661986ba81dc4becdc5b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148232:
+    template: spinesnap_ogre_39109
+    at: [-2229.980, 290.343, -337.645, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_6c76dc1a0fed44392439a433
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148233:
+    template: spinesnap_ogre_39109
+    at: [-1968.520, 330.000, -379.235, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_b6ffe28be8f54dc1d2cd53d2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148234:
+    template: spinesnap_ogre_39109
+    at: [-2067.820, 360.991, -495.864, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_b02b6869811d50436109f8bf
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148235:
+    template: spinesnap_ogre_39109
+    at: [-2043.780, 309.203, -306.245, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_ab540daa5f608dc54fb5f300
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148236:
+    template: spinesnap_ogre_39109
+    at: [-1968.260, 350.184, -455.001, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_bbb391b6c4e7e5d66c1b749f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148237:
+    template: spinesnap_ogre_39109
+    at: [-2168.350, 345.429, -392.963, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_c02000a2169adcfb4e0a5305
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148238:
+    template: spinesnap_ogre_39109
+    at: [-2111.600, 290.028, -298.283, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_0eb91acb31bd63e1479e0b75
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148239:
+    template: spinesnap_ogre_39109
+    at: [-2033.480, 304.167, -245.455, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_909e2b3ab073fc474cc99046
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148240:
+    template: spinesnap_ogre_39109
+    at: [-2200.760, 285.966, -286.315, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_837f76ef2085481b9bb402e3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148241:
+    template: spinesnap_ogre_39109
+    at: [-2025.840, 357.027, -499.166, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_fae037fd65b9913ae2a2ba24
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148242:
+    template: spinesnap_ogre_39109
+    at: [-1997.460, 333.336, -405.417, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_0a22240a5d47079540e10c86
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148243:
+    template: spinesnap_ogre_39109
+    at: [-2056.870, 301.021, -272.667, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_9a6828dfa0a4e4976f6da0fe
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148244:
+    template: velociraptor_39110
+    at: [-2992.470, 259.263, -261.197, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_bb467610ec5f23a8892cb18a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148245:
+    template: velociraptor_39110
+    at: [-2817.500, 262.680, -201.436, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_e44260894d4bb2367217e894
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148246:
+    template: velociraptor_39110
+    at: [-3001.340, 254.468, -431.206, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_c2a90c60d5357ab86268fae8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148247:
+    template: velociraptor_39110
+    at: [-3043.440, 261.671, -129.794, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_7d149476613813fbfaddfcf8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148248:
+    template: velociraptor_39110
+    at: [-3122.340, 267.119, -313.873, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_5c4de51495d06a410b98a5b1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148249:
+    template: velociraptor_39110
+    at: [-2928.940, 265.708, -144.388, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_e64cc7f7a5c622295e37676f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148250:
+    template: velociraptor_39110
+    at: [-2911.370, 253.902, -230.429, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_e88ffa3c3ed3939ec5cfd4e2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148251:
+    template: velociraptor_39110
+    at: [-2989.150, 257.956, -345.755, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_170867f20dc0a4db9d7ab754
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148252:
+    template: velociraptor_39110
+    at: [-3107.190, 265.992, -235.746, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_12727f7f5781c4fd8e136fe5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148253:
+    template: velociraptor_39110
+    at: [-3051.150, 257.790, -338.042, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_35678fa1be2e4037b288d031
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148254:
+    template: velociraptor_39110
+    at: [-2987.950, 254.297, -159.118, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_924d3868639b8b5cd8150636
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148255:
+    template: velociraptor_39110
+    at: [-3023.740, 276.169, -218.806, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_2f14fa10900de35a9714f493
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148256:
+    template: velociraptor_39110
+    at: [-2943.800, 253.061, -192.833, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_7c4136ea4e11e58f10f1388a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148257:
+    template: velociraptor_39110
+    at: [-3011.770, 255.715, -302.541, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_1b471a5d964ac917afa96ced
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148258:
+    template: velociraptor_39110
+    at: [-3031.510, 266.089, -174.912, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_4839bac10cb66862239f594c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148259:
+    template: velociraptor_39110
+    at: [-2951.410, 258.706, -244.816, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_9ea94fa99ceeae5dd86a94ef
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148260:
+    template: wild_hog_39111
+    at: [-2071.080, 286.402, 216.582, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_6be99dde1404bf4519874c0c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148261:
+    template: wild_hog_39111
+    at: [-1894.980, 264.552, 143.571, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_31b6a7d9431b644edf0a65e9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148262:
+    template: wild_hog_39111
+    at: [-1940.390, 283.622, 337.792, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_06f00e8e41b2aad628edaee2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148263:
+    template: wild_hog_39111
+    at: [-2097.200, 281.627, 49.838, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_ed092414c969286577dfb24d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148264:
+    template: wild_hog_39111
+    at: [-1933.130, 272.084, 244.013, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_6ad4dd99b64554328c312b03
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148265:
+    template: wild_hog_39111
+    at: [-2102.750, 292.430, 305.123, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_0ba000aa5e076997018c64e7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148266:
+    template: wild_hog_39111
+    at: [-2129.660, 283.078, 124.833, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_a8a3b1edc4c2b5f3a1573faf
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148267:
+    template: wild_hog_39111
+    at: [-2013.650, 278.793, 192.124, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_6f1c5906ff5679f1a0130ed5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148268:
+    template: wild_hog_39111
+    at: [-1907.030, 263.708, 194.688, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_874b7a7be8d67b8643f00ded
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148269:
+    template: wild_hog_39111
+    at: [-2114.850, 286.883, 174.134, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_f4396ebe5431ed73c7747b51
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148270:
+    template: wild_hog_39111
+    at: [-1939.760, 283.844, 296.250, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_3bd47166a856b8bafa480595
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148271:
+    template: wild_hog_39111
+    at: [-2079.630, 275.670, 83.945, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_c8189eafa6e0a896fe42be01
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148272:
+    template: wild_hog_39111
+    at: [-1924.720, 269.971, 121.203, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_930867083fb497c79c4544ff
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148273:
+    template: wild_hog_39111
+    at: [-2088.030, 287.499, 192.565, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_79fd0f146fd715845f05c106
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148274:
+    template: wild_hog_39111
+    at: [-1892.700, 260.782, 172.749, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_088c6a2b12d25b7752271fbc
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148275:
+    template: goblin_freesword_39112
+    at: [-1861.500, 255.054, 111.112, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_175bdb3705cf233b77249517
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148276:
+    template: goblin_freesword_39112
+    at: [-1810.480, 284.570, -38.626, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_7275aba53f4cd56f7230b3a7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148277:
+    template: goblin_freesword_39112
+    at: [-2009.270, 284.471, 151.280, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_2494a5843c6e5b506801bb79
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148278:
+    template: goblin_freesword_39112
+    at: [-1755.780, 252.063, 208.446, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_92855442482ba99b7e88b355
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148279:
+    template: goblin_freesword_39112
+    at: [-1913.130, 268.321, 214.235, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_16571dcb63ad360316b9902b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148280:
+    template: goblin_freesword_39112
+    at: [-1825.830, 259.021, 247.391, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_9ce3e291c44011753ae08c26
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148281:
+    template: goblin_freesword_39112
+    at: [-1936.490, 270.855, 100.848, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_45d282ea2e0cbc0ed1df4be4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148282:
+    template: goblin_freesword_39112
+    at: [-1805.220, 252.141, 157.226, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_ca39492b333f1b3058b2c63e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148283:
+    template: goblin_freesword_39112
+    at: [-1868.830, 256.029, 168.710, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_75a469e99b9a41cff12af73e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148284:
+    template: goblin_freesword_39112
+    at: [-1858.150, 253.265, 214.328, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_063dae4a5c3d7886bcd1dfa1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148285:
+    template: goblin_freesword_39112
+    at: [-1894.650, 259.927, 79.514, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_0ac30205c81963415e987b3e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148286:
+    template: goblin_freesword_39112
+    at: [-1910.350, 268.981, 166.315, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_f0d7ef6f28e6d01288c2fe3d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148287:
+    template: goblin_freesword_39112
+    at: [-1778.260, 284.926, -12.648, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_9c25738a98b5d05e5b4e6687
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148288:
+    template: goblin_freesword_39112
+    at: [-1812.330, 252.851, 197.109, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_da56c3b786c5bf831e49677c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148289:
+    template: redhorn_ogre_39113
+    at: [-2066.460, 273.775, 20.447, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_fe7228dba14760b8776460bd
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148290:
+    template: redhorn_ogre_39113
+    at: [-1991.420, 287.522, -146.817, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_ffee57908f1cf000bb9b9063
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148291:
+    template: redhorn_ogre_39113
+    at: [-1953.050, 280.057, 129.448, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_4e9f82328b3507a50b5e9bd6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148292:
+    template: redhorn_ogre_39113
+    at: [-2132.290, 284.313, 157.318, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_85ac494dc96ec1d859b13962
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148293:
+    template: redhorn_ogre_39113
+    at: [-2120.100, 304.730, -111.691, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_fdc54b943b3660b4c8a9556e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148294:
+    template: redhorn_ogre_39113
+    at: [-2187.440, 287.286, 29.559, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_6cca16454b85f84e248b5748
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148295:
+    template: redhorn_ogre_39113
+    at: [-2045.610, 272.000, 97.404, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_a874bbb3a396fb5219596c55
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148296:
+    template: redhorn_ogre_39113
+    at: [-2121.720, 289.872, -30.821, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_1c96e78005d7b1718d7a861e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148297:
+    template: redhorn_ogre_39113
+    at: [-2118.340, 284.355, 85.326, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_54f4aaa37eb5195b024463d3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148298:
+    template: redhorn_ogre_39113
+    at: [-2064.420, 289.779, -158.451, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_3e9a5a5922e9147e23f2d2fe
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148299:
+    template: redhorn_ogre_39113
+    at: [-2013.810, 275.012, -23.578, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_ded4e7b1a82c40a10dd8e6c3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148300:
+    template: redhorn_ogre_39113
+    at: [-2042.860, 287.865, -98.812, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_ab8fd9a9631241b18faf3ba6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148301:
+    template: redhorn_ogre_39113
+    at: [-2142.090, 286.066, 22.320, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_4fe9fdbe3ea81aa5d203b714
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148302:
+    template: redhorn_ogre_39113
+    at: [-2084.370, 293.968, -127.709, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_3c40ad0d922b777921409dda
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148303:
+    template: redhorn_ogre_39113
+    at: [-2143.810, 281.478, 111.573, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_652dc0857ddc4e4acb6a955b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148304:
+    template: redhorn_ogre_39113
+    at: [-2015.330, 287.503, -121.162, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_adb72ba6b1df6955a47f588a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148305:
+    template: bandit_spearman_39114
+    at: [-2108.440, 285.207, 195.311, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_c011152c916a8ef2506c771c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148306:
+    template: bandit_spearman_39114
+    at: [-1918.320, 303.772, 411.328, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_06fb4276ca676776d568f68d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148307:
+    template: bandit_spearman_39114
+    at: [-1936.190, 282.982, 317.124, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_6d93cb115f6f89f6accf7cd0
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148308:
+    template: bandit_spearman_39114
+    at: [-1913.170, 287.604, 359.534, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_ad9b1668789dc5520d9d6b84
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148309:
+    template: bandit_spearman_39114
+    at: [-1942.450, 284.288, 383.007, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_d47ba042e0e3047cbdd14854
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148310:
+    template: bandit_spearman_39114
+    at: [-1895.680, 280.651, 332.142, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_0ba09dead06ae87cbe44271b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148311:
+    template: inferno_drake_39102
+    at: [-1869.850, 319.522, -1130.660, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_fef497085237514dd2ec3c91
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148312:
+    template: inferno_drake_39102
+    at: [-1731.350, 302.236, -1013.080, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_daad943afa5afc9e9118051c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148313:
+    template: inferno_drake_39102
+    at: [-1961.130, 291.550, -1012.990, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_6d7b79899c0049aebbe7307d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148314:
+    template: inferno_drake_39102
+    at: [-2000.470, 331.750, -1147.620, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_8d132e3acd39943bb86d56f7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148315:
+    template: inferno_drake_39102
+    at: [-1753.050, 301.721, -1127.680, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_0aa757618641e547e60dc631
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148316:
+    template: inferno_drake_39102
+    at: [-1820.430, 293.962, -972.780, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_103bb2df9c9b9bce1c17e967
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148317:
+    template: inferno_drake_39102
+    at: [-1800.310, 304.206, -1190.120, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_ebccb8736dbe6cbded7611e7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148318:
+    template: inferno_drake_39102
+    at: [-1793.890, 288.087, -1061.400, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_ae61ff88a59232915c4f1b28
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148319:
+    template: inferno_drake_39102
+    at: [-1939.420, 312.633, -1102.230, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_05db52c3576ba24653e227ce
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148320:
+    template: inferno_drake_39102
+    at: [-2001.970, 313.726, -1084.640, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_95377b5e525132e4b7d63312
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148321:
+    template: inferno_drake_39102
+    at: [-1707.370, 305.200, -1088.580, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_104e7c895c7c014389f586c7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148322:
+    template: inferno_drake_39102
+    at: [-1857.980, 319.852, -1190.480, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_dc2eaa2ca3fa5f447d904e18
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148323:
+    template: inferno_drake_39102
+    at: [-1740.690, 301.856, -1058.110, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_a4b3d27cd373582caee6212b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148324:
+    template: inferno_drake_39102
+    at: [-1792.110, 285.966, -1016.720, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_b05c302d4decb753f854080f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148325:
+    template: smolenkos_39108
+    at: [-1761.430, 276.335, -918.149, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_a5faa2bc8515edb55c092823
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148326:
+    template: smolenkos_39108
+    at: [-1793.350, 362.726, -752.668, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_85fefa60f25faea03f853ee0
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148327:
+    template: smolenkos_39108
+    at: [-1906.410, 286.970, -904.752, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_98b8bf40063aece3777b5187
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148328:
+    template: smolenkos_39108
+    at: [-1870.930, 291.790, -801.666, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_15539da991c85cc542acf5a1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148329:
+    template: smolenkos_39108
+    at: [-1700.160, 311.565, -984.529, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_35df8e13e0dc05ef8d67fa22
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148330:
+    template: smolenkos_39108
+    at: [-1836.490, 284.188, -920.847, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_1c23b33780f953b4b06b07ae
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148331:
+    template: smolenkos_39108
+    at: [-1701.060, 296.692, -923.279, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_9b9f5b1a5f05dbc85a1820ed
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148332:
+    template: smolenkos_39108
+    at: [-1816.830, 285.930, -798.613, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_8e8aee9aef5b6126162be39f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148333:
+    template: smolenkos_39108
+    at: [-1732.550, 291.505, -954.277, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_bdefd131f9a0f1994d80346a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148334:
+    template: smolenkos_39108
+    at: [-1801.130, 273.917, -942.505, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_7fc8804a0e643a14335c2891
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148335:
+    template: smolenkos_39108
+    at: [-1803.300, 274.339, -904.444, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_af31ef1aa0cdcdd849beec6f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148336:
+    template: smolenkos_39108
+    at: [-1893.720, 288.082, -937.911, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_97904bb3d78ffeb1d37078cb
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148337:
+    template: smolenkos_39108
+    at: [-1764.940, 281.822, -956.365, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_d29e4ee2075d37fa24ace38e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148338:
+    template: smolenkos_39108
+    at: [-1830.060, 357.398, -769.206, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_ba4b4c86facf10ad3a661119
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148339:
+    template: razorback_39105
+    at: [-1988.820, 289.147, -988.502, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_6e3492fc49b72545b8b09e72
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148340:
+    template: razorback_39105
+    at: [-1959.300, 319.803, -1131.410, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_f714a062882fc259bb77d722
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148341:
+    template: razorback_39105
+    at: [-1928.940, 289.879, -861.408, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_faf3731a3ed75c2244e929dc
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148342:
+    template: razorback_39105
+    at: [-2017.520, 366.276, -871.290, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_4ca520daa3e3a8198f0a190b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148343:
+    template: razorback_39105
+    at: [-1936.050, 289.695, -1058.050, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_8017ddb8b2d92ce7a0961df6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148344:
+    template: razorback_39105
+    at: [-1982.760, 362.430, -945.812, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_3b08a7b2b9b91ca16729a5d2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148345:
+    template: razorback_39105
+    at: [-1968.360, 303.634, -1075.830, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_6b1a046a6299bb38d93bce55
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148346:
+    template: razorback_39105
+    at: [-2000.440, 370.730, -901.794, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_2f9c30ef519f66934c0c2e65
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148347:
+    template: napalm_39103
+    at: [-1773.130, 360.076, -700.193, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_7a2a2f75719c74308cc48e2c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148348:
+    template: napalm_39103
+    at: [-1881.980, 366.990, -650.077, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_390fd9b548471159608aca9c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148349:
+    template: napalm_39103
+    at: [-1768.330, 360.034, -732.329, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_b8deedb5a1ca545672018f60
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148350:
+    template: hippogryph_39101
+    at: [-2753.570, 350.393, -1395.560, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_a873fedfdac26539bf2e2ecf
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148351:
+    template: hippogryph_39101
+    at: [-2669.020, 352.915, -1234.820, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_0aacf4305b9f9dbb4b9506f0
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148352:
+    template: hippogryph_39101
+    at: [-2893.080, 379.954, -1283.540, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_f053b9ad7a101daef598b69c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148353:
+    template: hippogryph_39101
+    at: [-2909.560, 367.619, -1463.830, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_26d8c880d7fdb60f8379da7b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148354:
+    template: hippogryph_39101
+    at: [-2806.900, 359.433, -1519.950, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_c8d235a461baa6db72736d2f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148355:
+    template: hippogryph_39101
+    at: [-2777.960, 364.798, -1269.640, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_05714d7c7799d0ad029bdfde
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148356:
+    template: hippogryph_39101
+    at: [-2673.260, 360.790, -1336.920, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_d71e7650eaf635064300b52a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148357:
+    template: hippogryph_39101
+    at: [-2870.160, 353.905, -1374.680, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_baeb59bd616a5a89a9e24d93
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148358:
+    template: hippogryph_39101
+    at: [-2762.520, 356.257, -1460.480, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_c49f7e5602056da2bd62e3e1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148359:
+    template: hippogryph_39101
+    at: [-2756.060, 365.020, -1330.020, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_5bff2e498ca9336fe182fbf2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148360:
+    template: hippogryph_39101
+    at: [-2734.500, 352.234, -1228.620, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_d83ddedf35d21db1d2ef752f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148361:
+    template: hippogryph_39101
+    at: [-2682.380, 350.005, -1284.970, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_41dcef2218004d5dfeaf3e0f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148362:
+    template: hippogryph_39101
+    at: [-2704.700, 364.919, -1381.670, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_a16db34dd6f996da6a48484b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148363:
+    template: hippogryph_39101
+    at: [-2853.400, 371.224, -1327.780, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_232d0c194cb5747bf278cf1d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148364:
+    template: razorback_39105
+    at: [-2575.470, 350.953, -1179.100, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_98263636623ed50c2698a492
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148365:
+    template: razorback_39105
+    at: [-2405.360, 344.824, -1114.080, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_a068bc14e091d55ea98fa75e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148366:
+    template: razorback_39105
+    at: [-2736.830, 353.584, -1190.890, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_a51b958efb833bb72cfe7dbf
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148367:
+    template: razorback_39105
+    at: [-2652.940, 354.032, -1263.770, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_20260b9fed83441fabb8a33e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148368:
+    template: razorback_39105
+    at: [-2429.730, 343.660, -1208.630, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_d814d381c8dfa56a82b85fae
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148369:
+    template: razorback_39105
+    at: [-2497.650, 344.837, -1092.770, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_a30fd2691b6a51a349139153
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148370:
+    template: razorback_39105
+    at: [-2655.800, 362.512, -1166.070, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_e4ccad541a9e11068c542ac2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148371:
+    template: razorback_39105
+    at: [-2509.180, 336.163, -1160.570, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_70c2abe17e66b03242c30cf6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148372:
+    template: razorback_39105
+    at: [-2447.150, 339.845, -1058.500, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_e43f8a74896032db038d1d4b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148373:
+    template: razorback_39105
+    at: [-2458.780, 335.022, -1133.450, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_b1483df91f026464b8863f94
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148374:
+    template: razorback_39105
+    at: [-2599.390, 359.554, -1248.450, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_02f494fd43eec9b8ec46ae16
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148375:
+    template: razorback_39105
+    at: [-2703.780, 351.243, -1241.510, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_6879f09269d2cb704e1ad8ce
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148376:
+    template: razorback_39105
+    at: [-2530.540, 349.661, -1202.120, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_dd40a2ed67895645028c1e9a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148377:
+    template: razorback_39105
+    at: [-2650.090, 357.183, -1206.510, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_cb6a9138e86a210530187008
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148378:
+    template: redhorn_ogre_39113
+    at: [-2309.490, 345.564, -1018.800, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_ae5cb0bed9388c90ec8c72bf
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148379:
+    template: redhorn_ogre_39113
+    at: [-2458.490, 333.598, -1185.470, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_d09d8cb2b13759894bb20477
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148380:
+    template: redhorn_ogre_39113
+    at: [-2227.920, 359.669, -1011.300, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_aadf4085b4d555b572ef4c65
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148381:
+    template: redhorn_ogre_39113
+    at: [-2303.190, 334.214, -949.726, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_107a48c8471b377edbe2eddc
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148382:
+    template: redhorn_ogre_39113
+    at: [-2424.960, 337.465, -1171.660, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_9754f9ca618f5ab048d3347d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148383:
+    template: velociraptor_39110
+    at: [-2926.460, 265.898, -45.734, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_dfec87bed75173973591eccc
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148384:
+    template: velociraptor_39110
+    at: [-2710.520, 278.914, -156.137, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_852047c9bf981d2229064503
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148385:
+    template: velociraptor_39110
+    at: [-2845.480, 274.487, 59.307, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_b9cdc72a3f11f5830b78a1cb
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148386:
+    template: velociraptor_39110
+    at: [-3023.230, 260.044, -53.215, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_8aa84bb30f19244c2d5c41f3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148387:
+    template: velociraptor_39110
+    at: [-2782.330, 268.524, -209.669, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_30cec280f6ccff848de37667
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148388:
+    template: velociraptor_39110
+    at: [-2903.960, 268.035, 46.802, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_7db7bdc0356c3ea9f0ba9683
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148389:
+    template: velociraptor_39110
+    at: [-2864.290, 265.459, 12.034, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_ed81261d514240ca717c4ccd
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148390:
+    template: velociraptor_39110
+    at: [-2913.530, 261.564, 1.589, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_16e0dabfa039fc1605e7a77a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148391:
+    template: velociraptor_39110
+    at: [-2714.240, 296.963, -113.054, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_5d637aad758c135e9d59ca33
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148392:
+    template: velociraptor_39110
+    at: [-2952.400, 257.564, -23.444, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_7cb66c3aef0bef8ce2a2acfe
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148393:
+    template: hippogryph_39101
+    at: [-2680.170, 267.811, -184.219, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_afb13c5b5525717aa41dff06
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148394:
+    template: hippogryph_39101
+    at: [-2570.670, 269.933, -51.053, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_481289ec7222879523ff818c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148395:
+    template: hippogryph_39101
+    at: [-2731.240, 254.299, -293.032, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_5078cb3871210c8070ad0ba3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148396:
+    template: hippogryph_39101
+    at: [-2563.640, 271.790, -164.890, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_d2d3699b3a41d47ac1f1c61f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148397:
+    template: hippogryph_39101
+    at: [-2668.070, 285.636, -85.021, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_af44fe52ae484966adb33789
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148398:
+    template: hippogryph_39101
+    at: [-2729.250, 267.497, -232.395, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_ffeb487bd85bcc613c7442e2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148399:
+    template: hippogryph_39101
+    at: [-2597.120, 269.494, -94.147, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_e34ddba6be20b1900e5ae389
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148400:
+    template: hippogryph_39101
+    at: [-2600.500, 258.335, -145.157, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_a7f1cdf64ce81a3b44558a8b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148401:
+    template: hippogryph_39101
+    at: [-2692.290, 255.356, -278.456, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_c4fd034041c5113ab2f34791
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148402:
+    template: hippogryph_39101
+    at: [-2630.180, 280.191, -72.011, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_e6b1ccd3cd42c1a42cadf340
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148403:
+    template: hippogryph_39101
+    at: [-2608.160, 273.568, -44.177, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_41e7c95f7926f6b8af3e2aef
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148404:
+    template: velociraptor_39110
+    at: [-3225.810, 249.149, -595.977, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_4cf3d4655ffd213e3f160c5c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148405:
+    template: velociraptor_39110
+    at: [-3365.840, 285.081, -728.169, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_e71ef3dc1a0740586efd5185
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148406:
+    template: velociraptor_39110
+    at: [-3175.010, 254.779, -461.700, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_62a767835be56a5fc6c6e333
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148407:
+    template: velociraptor_39110
+    at: [-3245.900, 263.349, -688.501, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_5f972bc9a0ba06dd754e3665
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148408:
+    template: velociraptor_39110
+    at: [-3326.250, 266.787, -655.615, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_e7a9fa3090d03f32be683396
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148409:
+    template: velociraptor_39110
+    at: [-3167.980, 254.901, -534.633, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_c786cc6ddd6a42826f0b775b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148410:
+    template: velociraptor_39110
+    at: [-3209.680, 253.280, -507.814, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_1817290809972eb24cfe77e1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148411:
+    template: velociraptor_39110
+    at: [-3289.440, 265.965, -689.741, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_561882f764989128df6a28b8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148412:
+    template: velociraptor_39110
+    at: [-3203.640, 255.276, -554.221, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_fa0da451eaabc83d28cc1830
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148413:
+    template: velociraptor_39110
+    at: [-3338.940, 280.686, -693.716, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_7449242576482fac9a05e218
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148414:
+    template: inferno_drake_39102
+    at: [-2480.480, 272.408, -193.475, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_00a4ceb0aff62aeb8d4fce70
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148415:
+    template: goblin_freesword_39112
+    at: [-2167.520, 288.292, -292.482, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_1901ec2c80dbe207c45a1372
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148416:
+    template: goblin_freesword_39112
+    at: [-2121.150, 305.727, -160.468, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_c0d3fdb9f9adee08a91c7b93
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148417:
+    template: goblin_freesword_39112
+    at: [-2272.300, 285.111, -355.183, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_11a3bb2665e4b25b30c39973
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148418:
+    template: goblin_freesword_39112
+    at: [-2128.850, 348.662, -396.898, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_a4ed3c6e5811ff708007ed20
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148419:
+    template: goblin_freesword_39112
+    at: [-2078.480, 298.384, -302.668, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_b584154843cf53525f413917
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148420:
+    template: goblin_freesword_39112
+    at: [-2251.430, 288.916, -293.086, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_9eb71f697f557ed285756dc2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148421:
+    template: goblin_freesword_39112
+    at: [-2099.690, 289.216, -215.120, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_e289f8cbeb848315fe18e44b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148422:
+    template: goblin_freesword_39112
+    at: [-2111.680, 286.133, -264.574, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_fd024f7a40b658b5128eb9b0
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148423:
+    template: goblin_freesword_39112
+    at: [-2127.590, 298.934, -194.813, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_d98710b3de6b1a7cb1141a88
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148424:
+    template: goblin_freesword_39112
+    at: [-2249.610, 296.812, -378.923, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_11280c0edf8ec6a26b0d1798
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148425:
+    template: hippogryph_39101
+    at: [-2464.590, 254.992, -405.498, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_c0bd39f755ee032746b4bedc
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148426:
+    template: hippogryph_39101
+    at: [-2557.090, 257.947, -270.978, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_c8e7ec500a02956ddb6c1dfb
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148427:
+    template: hippogryph_39101
+    at: [-2342.310, 276.500, -343.298, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_922bf22d53922f5c1c2ee858
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148428:
+    template: hippogryph_39101
+    at: [-2436.650, 271.845, -290.665, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_54c2eee78bcb26fdc6ca4c2d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148429:
+    template: hippogryph_39101
+    at: [-2386.780, 265.759, -458.807, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_64038067857df63b0b03c300
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148430:
+    template: hippogryph_39101
+    at: [-2606.720, 254.215, -326.288, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_14c3bfb5980b980aec175701
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148431:
+    template: hippogryph_39101
+    at: [-2405.820, 260.168, -392.156, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_f58785563f1571f773445807
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148432:
+    template: hippogryph_39101
+    at: [-2413.720, 272.180, -335.145, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_7446fd942dfe7e6285c8d341
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148433:
+    template: hippogryph_39101
+    at: [-2378.190, 269.902, -368.872, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_d619c5f6bfc03f7e27557110
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148434:
+    template: hippogryph_39101
+    at: [-2400.590, 277.773, -290.202, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_a4a9b69b7d9b3d83492d4ce1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148435:
+    template: hippogryph_39101
+    at: [-2577.290, 253.763, -298.579, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_d32cd48595f36264e5f08d3c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148436:
+    template: hippogryph_39101
+    at: [-2410.550, 258.672, -425.271, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_6458a2ee3f29b7ce57678c9d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148437:
+    template: hippogryph_39101
+    at: [-2378.480, 273.200, -336.608, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_88d37f473832b3911b645a07
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148438:
+    template: hippogryph_39101
+    at: [-2691.510, 253.092, -318.807, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_56bd7af5aa52bee276bd82b5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148439:
+    template: hippogryph_39101
+    at: [-2732.200, 252.007, -425.779, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_e842b7a1a0d048af907f4b6c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148440:
+    template: hippogryph_39101
+    at: [-2637.570, 254.740, -240.606, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_bf508803fe066cfefbd8c22f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148441:
+    template: hippogryph_39101
+    at: [-2736.970, 253.995, -363.044, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_a707dbfe0f917a660f0ae9bd
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148442:
+    template: hippogryph_39101
+    at: [-2685.440, 252.287, -371.973, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_cd647ca8027f270d3c99cff5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148443:
+    template: hippogryph_39101
+    at: [-2607.490, 254.838, -282.782, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_920d2a064a129269044d6b76
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148444:
+    template: hippogryph_39101
+    at: [-2757.050, 254.622, -404.488, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_d0928e76184a18bbc4e8ab05
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148445:
+    template: hippogryph_39101
+    at: [-2275.800, 296.895, -314.833, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_e20cf36dd97094a93eeabb88
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148446:
+    template: hippogryph_39101
+    at: [-2341.690, 297.158, -273.912, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_419204f3c6d36929ecdf8ba8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148447:
+    template: hippogryph_39101
+    at: [-2311.760, 302.363, -296.941, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_124c552c3d50cffa6f7fd8d7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148448:
+    template: hippogryph_39101
+    at: [-2888.630, 250.310, -323.945, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_c8b3f7f5e52e8ea68bdbaf22
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148449:
+    template: hippogryph_39101
+    at: [-2997.480, 255.599, -379.938, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_9c3f8b6d5646a7c4223fa1c2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148450:
+    template: hippogryph_39101
+    at: [-2956.870, 269.294, -279.491, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_720c20862043ef0251cceafd
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148451:
+    template: hippogryph_39101
+    at: [-2959.300, 265.889, -324.129, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_618edecfe3690d691a02e840
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148452:
+    template: hippogryph_39101
+    at: [-2917.440, 268.558, -292.436, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_bf3600e5253b12878c25161c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148453:
+    template: smolenkos_39108
+    at: [-1633.750, 282.804, -778.124, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_26c6a70e9c8b1bd558fbd11d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148454:
+    template: smolenkos_39108
+    at: [-1685.540, 285.420, -678.257, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_d3638a5b4881aa548e6492cf
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148455:
+    template: smolenkos_39108
+    at: [-1708.160, 286.881, -758.062, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_ba6784825418873d3d71f9a4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148456:
+    template: smolenkos_39108
+    at: [-1827.420, 286.983, -854.744, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_7f52855e181d57fbdb68abde
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148457:
+    template: smolenkos_39108
+    at: [-1725.470, 285.053, -703.153, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_2fa77b8f67adaee5774750e9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148458:
+    template: smolenkos_39108
+    at: [-1655.580, 287.073, -739.649, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_d9be06c1d2bc7fe69c46fdb4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148459:
+    template: smolenkos_39108
+    at: [-1671.220, 285.382, -773.612, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_6feebca0358c16c893fb7822
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148460:
+    template: smolenkos_39108
+    at: [-1856.110, 285.208, -835.209, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_1f23f148dfddf47a4a3379cc
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148461:
+    template: smolenkos_39108
+    at: [-1664.840, 285.455, -708.930, 0.000]
+    level:
+    - 75
+    - 84
+    unique_id: Map_73d88f1605ad8de5d4b00285
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148462:
+    template: inferno_drake_39102
+    at: [-1463.770, 285.206, -589.949, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_02fb2a3f8e70a9b95305abb8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148463:
+    template: inferno_drake_39102
+    at: [-1618.350, 306.249, -562.723, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_d83b5f00e6bfb7328e614f79
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148464:
+    template: inferno_drake_39102
+    at: [-1470.790, 299.519, -695.495, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_140834f9b52b4e65f39eeef4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148465:
+    template: inferno_drake_39102
+    at: [-1587.150, 289.093, -662.325, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_fa19a25b8bf19fdcd44f10b8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148466:
+    template: inferno_drake_39102
+    at: [-1575.090, 285.994, -740.527, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_164c16e8569d7b5455967a47
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148467:
+    template: inferno_drake_39102
+    at: [-1663.320, 303.703, -613.604, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_d848bd0b6d4410f7cad8f28a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148468:
+    template: inferno_drake_39102
+    at: [-1488.870, 291.943, -634.221, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_6c85ed12cd1ea8d51bc17806
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148469:
+    template: inferno_drake_39102
+    at: [-1637.470, 287.026, -662.357, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_a423e94b20e2dfc1c5add62c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148470:
+    template: inferno_drake_39102
+    at: [-1613.330, 287.101, -738.556, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_aae6b40eeb9610ac4df3dbda
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148471:
+    template: inferno_drake_39102
+    at: [-1600.900, 302.827, -591.758, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_bd97e7e3403b88e11aa6a61f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148472:
+    template: inferno_drake_39102
+    at: [-1497.110, 292.416, -594.821, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_dc86211591afb503a89c7b98
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148473:
+    template: inferno_drake_39102
+    at: [-1468.720, 302.801, -662.367, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_39bd94e89f7b7f05c3025d29
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148474:
+    template: inferno_drake_39102
+    at: [-1599.010, 286.284, -692.318, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_aa25d74a8b8be7dd0ffcffdc
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148475:
+    template: napalm_39103
+    at: [-1700.760, 335.486, -468.451, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_cbb355926fcc9d89c93edccb
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148476:
+    template: napalm_39103
+    at: [-1544.500, 314.079, -497.173, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_32a3f76f398f13ec6a8be2bf
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148477:
+    template: napalm_39103
+    at: [-1705.600, 306.935, -546.378, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_51a5f39e420a8d441c97e6c4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148478:
+    template: napalm_39103
+    at: [-1485.020, 287.601, -530.698, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_d339dd03535676534acb0459
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148479:
+    template: napalm_39103
+    at: [-1641.780, 330.732, -486.140, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_06bf2ff58665901c81c29598
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148480:
+    template: napalm_39103
+    at: [-1560.270, 291.477, -546.077, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_9de6783549122fe16579d44b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148481:
+    template: napalm_39103
+    at: [-1590.160, 318.091, -488.232, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_893f73e123a763457a499564
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148482:
+    template: napalm_39103
+    at: [-1519.000, 286.732, -544.487, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_65659e53bba45d3a6b9b39b1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148483:
+    template: napalm_39103
+    at: [-1634.580, 315.285, -521.509, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_ebdacf55d574c8a304d16b56
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148484:
+    template: napalm_39103
+    at: [-1458.390, 286.042, -555.493, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_5ccc9b6828286884886043de
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148485:
+    template: spinesnap_ogre_39109
+    at: [-1743.570, 286.893, -605.390, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_939669e20d9a670955b6b852
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148486:
+    template: spinesnap_ogre_39109
+    at: [-1773.420, 293.700, -531.871, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_ac2453b9f1f5ea8a03b23853
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148487:
+    template: spinesnap_ogre_39109
+    at: [-1752.010, 345.800, -467.872, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_258c47f203a3ae17f278f80e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148488:
+    template: spinesnap_ogre_39109
+    at: [-1792.270, 290.235, -619.015, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_86972efd926a3a5e3b2e9c34
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148489:
+    template: spinesnap_ogre_39109
+    at: [-1701.870, 293.876, -593.075, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_fc40db124695a1851df4faa3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148490:
+    template: spinesnap_ogre_39109
+    at: [-1748.810, 298.983, -563.815, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_d1ce3f88bcdff60cd45b42c1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148491:
+    template: spinesnap_ogre_39109
+    at: [-1794.790, 285.518, -580.867, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_869ba74a32065007f0ba2fa6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148492:
+    template: spinesnap_ogre_39109
+    at: [-1736.600, 309.468, -521.781, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_deb3cc44b8e27f3837c3b040
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148493:
+    template: wild_hog_39111
+    at: [-1894.850, 270.000, -119.009, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_1b45537162ee6732ca757c5e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148494:
+    template: wild_hog_39111
+    at: [-1905.610, 256.079, -25.295, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_f6112c0d94ee6ef5d52e91d9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148495:
+    template: wild_hog_39111
+    at: [-1978.850, 285.706, -115.295, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_6a3d2cfa7c04e581223f6649
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148496:
+    template: wild_hog_39111
+    at: [-1909.280, 272.353, -172.690, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_2d0ea5a527b045fdda23d40c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148497:
+    template: wild_hog_39111
+    at: [-1945.580, 264.211, -55.501, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_0ba481002ece70995f913872
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148498:
+    template: wild_hog_39111
+    at: [-1937.190, 273.337, -104.763, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_174bf4fea22a775a115448e4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148499:
+    template: goblin_freesword_39112
+    at: [-1665.510, 241.232, 108.839, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_c955aa7c55e07a457b61720e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148500:
+    template: goblin_freesword_39112
+    at: [-1834.540, 253.929, 35.635, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_575453f4995c02a3b592d81a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148501:
+    template: goblin_freesword_39112
+    at: [-1641.910, 248.103, 215.033, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_33642df2f2891fe0695b2589
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148502:
+    template: goblin_freesword_39112
+    at: [-1767.340, 252.774, 104.965, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_8affa5666d4cdd191719fccf
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148503:
+    template: goblin_freesword_39112
+    at: [-1669.370, 254.711, 168.833, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_10a3adbcd8e32300faf8ecfa
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148504:
+    template: goblin_freesword_39112
+    at: [-1741.940, 251.379, 132.242, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_b74641f729b9ae0d453ab477
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148505:
+    template: goblin_freesword_39112
+    at: [-1646.490, 255.441, 141.203, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_ef425b1c36968fc1380d2efc
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148506:
+    template: goblin_freesword_39112
+    at: [-1696.820, 245.878, 117.737, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_e9bdfe66a8ededb7a54d097e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148507:
+    template: gall_gnat_39100
+    at: [-1846.300, 270.883, 303.425, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_89ee2c9f231a4f3ba704fef1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148508:
+    template: gall_gnat_39100
+    at: [-1764.590, 277.847, 312.008, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_dc65dc56ab9fd13f60bbfa96
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148509:
+    template: gall_gnat_39100
+    at: [-1851.870, 271.691, 358.448, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_ae304495ec929212ce8e8c65
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148510:
+    template: gall_gnat_39100
+    at: [-1793.390, 272.000, 349.492, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_b9e10acf46a38b1d5c6cc8e7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148511:
+    template: gall_gnat_39100
+    at: [-1805.010, 269.316, 312.175, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_f36e2ade648f0f43ca0126a3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148512:
+    template: scarred_kalong_39106
+    at: [-1766.080, 317.946, 581.064, 0.000]
+    level:
+    - 46
+    - 50
+    unique_id: Map_236c8d8c60672cf6b0c17697
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148513:
+    template: scarred_kalong_39106
+    at: [-1767.550, 317.685, 650.734, 0.000]
+    level:
+    - 46
+    - 50
+    unique_id: Map_d780925567c2f5b6b756cf3d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148514:
+    template: bandit_spearman_39114
+    at: [-2050.590, 287.280, 299.767, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_8eef791565c7186e96fc97ea
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148515:
+    template: bandit_spearman_39114
+    at: [-2244.270, 303.443, 224.703, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_c9f63d7c61972a838dc9b8dc
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148516:
+    template: bandit_spearman_39114
+    at: [-2059.670, 297.378, 435.613, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_15c442d02e0036d637638d53
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148517:
+    template: bandit_spearman_39114
+    at: [-2137.100, 284.112, 210.468, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_591588db955de6148f33b0b6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148518:
+    template: bandit_spearman_39114
+    at: [-2025.300, 287.643, 369.563, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_09eba203c7b88ac50fcbeb16
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148519:
+    template: bandit_spearman_39114
+    at: [-2103.280, 286.181, 265.671, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_27079ce6df3da72d2a99e58d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148520:
+    template: bandit_spearman_39114
+    at: [-2196.260, 281.837, 199.375, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_0c486877bb67427d05832c5c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148521:
+    template: bandit_spearman_39114
+    at: [-2070.500, 294.618, 348.877, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_60413bfee44821a2eb1816fe
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148522:
+    template: bandit_spearman_39114
+    at: [-2067.690, 303.886, 392.970, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_cbd3bdde23217b7e484cdd95
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148523:
+    template: bandit_spearman_39114
+    at: [-2207.440, 298.047, 239.384, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_db384203b49a45fb5579ceed
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148524:
+    template: bandit_spearman_39114
+    at: [-2032.140, 298.323, 409.040, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_ff3e460a3dc847c9d3f2fbfc
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148525:
+    template: bandit_spearman_39114
+    at: [-2132.430, 287.498, 244.501, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_8ecfbc716c870afb64dad218
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148526:
+    template: spinesnap_ogre_39109
+    at: [-2272.030, 296.845, -275.766, 0.000]
+    level:
+    - 80
+    - 84
+    unique_id: Map_4c7625333203aa03a81936bb
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148527:
+    template: goblin_freesword_39112
+    at: [-2226.300, 287.456, -283.405, 0.000]
+    level:
+    - 40
+    - 49
+    unique_id: Map_079f3ee148aba3bcd95304c0
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148528:
+    template: puroboros_39104
+    at: [-2298.370, 314.470, -509.172, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_638053adb38d00f23dcaf096
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148529:
+    template: inferno_drake_39102
+    at: [-2443.970, 269.353, -332.689, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_41ec3c6e650438047aa200cd
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148530:
+    template: inferno_drake_39102
+    at: [-2575.980, 270.350, -76.901, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_55bc0e7ea7c76ac8c9335001
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148531:
+    template: inferno_drake_39102
+    at: [-2529.620, 269.628, -215.458, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_2b84d284807b1778777eb8e5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148532:
+    template: inferno_drake_39102
+    at: [-2617.130, 256.341, -166.333, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_9fdfe856000f623026464112
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148533:
+    template: inferno_drake_39102
+    at: [-2367.000, 292.270, -271.721, 0.000]
+    level:
+    - 75
+    - 79
+    unique_id: Map_692080a86c61a717f5a9c262
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148534:
+    template: velociraptor_39110
+    at: [-3025.230, 255.995, -336.481, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_fe221f2818aa2d6ae6ff6fdc
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148535:
+    template: velociraptor_39110
+    at: [-2567.020, 269.147, -189.630, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_df68c996efaba73fd2d28e29
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148536:
+    template: velociraptor_39110
+    at: [-3307.220, 268.215, -671.146, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_a368bc6545e6006f01a4480b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148537:
+    template: velociraptor_39110
+    at: [-2877.140, 261.636, 51.134, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_f7457681d8f42546f668da5d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148538:
+    template: velociraptor_39110
+    at: [-3100.220, 265.299, -96.944, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_d81c00c7ab1213750ae9c5c1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148539:
+    template: velociraptor_39110
+    at: [-2805.180, 256.894, -226.330, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_ec3104ef0144c07deddcaccb
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148540:
+    template: velociraptor_39110
+    at: [-3158.450, 252.356, -429.394, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_1e3007baa0625c5b63c319a7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148541:
+    template: velociraptor_39110
+    at: [-2952.160, 255.814, -156.735, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_b4e6b87bde9be7f9ea2f7180
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148542:
+    template: velociraptor_39110
+    at: [-3028.870, 254.036, -473.998, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_f17efb970769b2224a32cf3a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148543:
+    template: velociraptor_39110
+    at: [-2683.400, 272.207, -149.726, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_fadbae34324bf8b410a228af
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148544:
+    template: velociraptor_39110
+    at: [-3019.250, 265.208, -8.213, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_4ee26820a7c0df5cd408b053
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148545:
+    template: velociraptor_39110
+    at: [-2926.080, 266.318, -269.793, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_5a614d20cdb50294be0f162c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148546:
+    template: velociraptor_39110
+    at: [-3036.050, 281.253, -242.088, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_22519db3f52db2003a06ce60
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148547:
+    template: velociraptor_39110
+    at: [-3117.460, 255.829, -345.318, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_81d2969b40e4e8bfe91ea276
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148548:
+    template: velociraptor_39110
+    at: [-3073.620, 255.961, -411.616, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_5c47bd4ee5f27ecd5f49df39
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148549:
+    template: velociraptor_39110
+    at: [-2634.110, 272.719, -95.929, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_1fc095e4f22131c920640ffb
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148550:
+    template: velociraptor_39110
+    at: [-2724.630, 271.742, -206.351, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_d21f8894809e2f7a8e195373
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148551:
+    template: velociraptor_39110
+    at: [-2868.670, 257.083, -238.991, 0.000]
+    level:
+    - 47
+    - 49
+    unique_id: Map_3f6df3c607ec2cd109adfa6d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148552:
+    template: hippogryph_39101
+    at: [-2511.330, 268.387, -235.035, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_80affde084a3df74988c803f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148553:
+    template: hippogryph_39101
+    at: [-3148.460, 252.733, -405.959, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_bd4709f558aab83465d1b738
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148554:
+    template: hippogryph_39101
+    at: [-2229.880, 295.262, -364.597, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_160f9d9e5f94fef68ef1701c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148555:
+    template: hippogryph_39101
+    at: [-2893.480, 260.171, -252.701, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_6a5e4273dcbdeeac39f24293
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148556:
+    template: hippogryph_39101
+    at: [-2706.410, 273.352, -188.054, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_66268db9fc78bdaaa04554ea
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148557:
+    template: hippogryph_39101
+    at: [-2393.890, 280.655, -317.312, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_22358b8f5a9cfb33cfc4cf7b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148558:
+    template: hippogryph_39101
+    at: [-3027.760, 254.000, -448.166, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_d85ba7441a4cd42ee386de5b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148559:
+    template: hippogryph_39101
+    at: [-2987.410, 257.897, -309.599, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_5ff5dd0a7a4caaddf303dba0
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148560:
+    template: hippogryph_39101
+    at: [-2601.070, 258.553, -184.590, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_e36bf58af3977d7216f27be1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148561:
+    template: hippogryph_39101
+    at: [-3064.420, 255.181, -360.532, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_a4a36d8b4a243aabb7332f0b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148562:
+    template: hippogryph_39101
+    at: [-2501.710, 273.192, -146.647, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_43a88ff308e3962cd449c690
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148563:
+    template: hippogryph_39101
+    at: [-2652.140, 272.002, -113.341, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_60861f0be09832ed364ff757
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148564:
+    template: hippogryph_39101
+    at: [-2971.100, 260.178, -223.346, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_a71d445b36e935caea46188f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148565:
+    template: hippogryph_39101
+    at: [-2470.810, 259.642, -304.171, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_189adc63ecfbd71cc9811f4f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148566:
+    template: hippogryph_39101
+    at: [-3103.630, 261.728, -464.357, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_07ce7ff6311af2db82c9240e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148567:
+    template: hippogryph_39101
+    at: [-2762.370, 270.586, -227.684, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_5d3b0d5d789dd67d6f81058b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148568:
+    template: hippogryph_39101
+    at: [-3145.850, 258.414, -337.692, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_29107ea3ffbf87a77293e480
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148569:
+    template: hippogryph_39101
+    at: [-2542.830, 271.010, -181.857, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_3af14f72202810a543e45a0a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148570:
+    template: hippogryph_39101
+    at: [-3097.190, 254.283, -401.740, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_46311e04b52d426a83d105bc
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148571:
+    template: hippogryph_39101
+    at: [-2469.630, 267.458, -254.993, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_1152ed8b1af462e789cba3eb
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148572:
+    template: hippogryph_39101
+    at: [-2640.000, 258.341, -153.872, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_2772e8c27b252f6fc6e8446f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148573:
+    template: hippogryph_39101
+    at: [-3073.530, 254.266, -436.797, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_1cf3a5e293c1b957b911dbef
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148574:
+    template: hippogryph_39101
+    at: [-3125.290, 253.515, -372.388, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_c07628a146819ee55e261603
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148575:
+    template: hippogryph_39101
+    at: [-3126.740, 258.008, -434.094, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_20802850c155ff4c5be197d6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148576:
+    template: hippogryph_39101
+    at: [-2507.070, 270.460, -179.280, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_db86e2b44614caa9969a14b2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148577:
+    template: hippogryph_39101
+    at: [-3096.400, 253.943, -360.884, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_4a17f9775e9bb7fb2b869872
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148578:
+    template: hippogryph_39101
+    at: [-3054.400, 253.271, -461.456, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_319ab0172ad4c8b60355047f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148579:
+    template: hippogryph_39101
+    at: [-3083.270, 257.002, -485.254, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_f8699b625f30bd0e6d3f7c43
+    slot_key: ''
+    link_group: ''
+    roams: true
+  148580:
+    template: hippogryph_39101
+    at: [-3123.480, 253.877, -401.508, 0.000]
+    level:
+    - 70
+    - 74
+    unique_id: Map_6e2f0c6ad98f0f52085aec00
+    slot_key: ''
+    link_group: ''
+    roams: true
+
+  64017000:
+    template: guildleve_1017_aim1_calibration
+    at: [-1981.570, 307.420, -238.470, 0.000]
+    level: [50, 50]
+    unique_id: guildleve_1017_aim1_unit1
+    roams: false
+  64017001:
+    template: guildleve_1017_aim2_calibration
+    at: [-1974.570, 307.420, -238.470, 0.000]
+    level: [50, 50]
+    unique_id: guildleve_1017_aim2_unit1
+    roams: false
+  64017002:
+    template: guildleve_1017_aim3_calibration
+    at: [-1985.070, 307.420, -232.408, 0.000]
+    level: [50, 50]
+    unique_id: guildleve_1017_aim3_unit1
+    roams: false
+  64017003:
+    template: guildleve_1017_aim4_calibration
+    at: [-1985.070, 307.420, -244.532, 0.000]
+    level: [50, 50]
+    unique_id: guildleve_1017_aim4_unit1
+    roams: false
+  64017004:
+    template: guildleve_1017_circle_anchor
+    at: [-1986.570, 307.420, -238.470, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_1017_circle_0
+    roams: false
+  64017005:
+    template: guildleve_1017_circle_anchor
+    at: [-1976.570, 307.420, -238.470, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_1017_circle_1
+    roams: false
+  64017006:
+    template: guildleve_1017_circle_anchor
+    at: [-1981.570, 307.420, -233.470, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_1017_circle_2
+    roams: false

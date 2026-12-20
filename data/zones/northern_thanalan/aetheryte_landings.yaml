@@ -1,0 +1,25 @@
+aetheryte_landings:
+  - id: 1280035
+    place: 'Camp Bluefog'
+    position_x: -165.816
+    position_y: 280.002
+    position_z: -1698.450
+    rotation: 0.000
+  - id: 1280045
+    place: 'Hidden Gorge'
+    position_x: -635.000
+    position_y: 280.000
+    position_z: -1797.000
+    rotation: 0.000
+  - id: 1280046
+    place: 'Sea of Spires'
+    position_x: 447.000
+    position_y: 259.100
+    position_z: -2158.000
+    rotation: 0.000
+  - id: 1280047
+    place: 'Cutter''s Pass'
+    position_x: -710.000
+    position_y: 280.400
+    position_z: -2212.000
+    rotation: 0.000

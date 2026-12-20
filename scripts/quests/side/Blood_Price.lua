@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: Blood Price
+-- Quest ID: 110708
+-- Quest Actor: Etc2i2
+-- Wiki: https://bahamut.miraheze.org/wiki/Blood_Price
+-----------------------------------

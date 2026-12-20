@@ -1,0 +1,118 @@
+# xivl-client-data:manifests/tables.json, materia.csv columns 0-3 and 42-79.
+# The six absent normal families use calibrated host flags.
+#
+# host_flags names the 1-based position that MateriaConversionHostFlag
+# (src/map/map_runtime.cpp) returns for an item family; hosts packs each
+# row's names into bit (position - 1) of the 64-bit host mask.
+
+host_flags:
+  HEAD_ARMOR: 1
+  BODY_ARMOR: 2
+  HAND_ARMOR: 3
+  LEG_ARMOR: 4
+  FOOT_ARMOR: 5
+  WAIST_ARMOR: 6
+  FISTS: 7
+  SWORD: 8
+  AXE: 9
+  SPEAR: 10
+  BOW: 11
+  SHIELD: 12
+  WAND: 13
+  CANE: 14
+  SCEPTER: 15
+  STAFF: 16
+  CRP_MAIN_HAND: 17
+  BSM_MAIN_HAND: 18
+  ARM_MAIN_HAND: 19
+  GSM_MAIN_HAND: 20
+  LTW_MAIN_HAND: 21
+  WVR_MAIN_HAND: 22
+  ALC_MAIN_HAND: 23
+  CUL_MAIN_HAND: 24
+  MIN_MAIN_HAND: 25
+  BTN_MAIN_HAND: 26
+  FSH_MAIN_HAND: 27
+  CRP_OFF_HAND: 28
+  BSM_OFF_HAND: 29
+  ARM_OFF_HAND: 30
+  GSM_OFF_HAND: 31
+  LTW_OFF_HAND: 32
+  WVR_OFF_HAND: 33
+  ALC_OFF_HAND: 34
+  CUL_OFF_HAND: 35
+  MIN_OFF_HAND: 36
+  BTN_OFF_HAND: 37
+  FSH_OFF_HAND: 38
+
+rows:
+  - { row: 1, item_materia_row: 1, tier_items: [10100001, 10100002, 10100003, 10100004], hosts: [BODY_ARMOR, HAND_ARMOR, LEG_ARMOR, FOOT_ARMOR, WAIST_ARMOR, SHIELD] }
+  - { row: 2, item_materia_row: 2, tier_items: [10100005, 10100006, 10100007, 10100008], hosts: [HEAD_ARMOR, BODY_ARMOR, LEG_ARMOR, WAIST_ARMOR, FISTS, BOW, WAND, SCEPTER] }
+  - { row: 3, item_materia_row: 3, tier_items: [10100009, 10100010, 10100011, 10100012], hosts: [LEG_ARMOR, SHIELD] }
+  - { row: 4, item_materia_row: 4, tier_items: [10100013, 10100014, 10100015, 10100016], hosts: [HAND_ARMOR, FISTS, SWORD, AXE, SPEAR, BSM_MAIN_HAND, ARM_MAIN_HAND, BTN_MAIN_HAND] }
+  - { row: 5, item_materia_row: 5, tier_items: [10100017, 10100018, 10100019, 10100020], hosts: [BODY_ARMOR, SWORD, AXE, BOW, WAND, CANE, CRP_MAIN_HAND, ARM_MAIN_HAND, LTW_MAIN_HAND, MIN_MAIN_HAND] }
+  - { row: 6, item_materia_row: 6, tier_items: [10100021, 10100022, 10100023, 10100024], hosts: [HAND_ARMOR, FISTS, SWORD, AXE, SPEAR, BOW, CRP_MAIN_HAND, GSM_MAIN_HAND, WVR_MAIN_HAND, FSH_MAIN_HAND] }
+  - { row: 7, item_materia_row: 7, tier_items: [10100025, 10100026, 10100027, 10100028], hosts: [HEAD_ARMOR, FISTS, SCEPTER, STAFF, GSM_MAIN_HAND, LTW_MAIN_HAND, ALC_MAIN_HAND, BTN_MAIN_HAND] }
+  - { row: 8, item_materia_row: 8, tier_items: [10100029, 10100030, 10100031, 10100032], hosts: [HEAD_ARMOR, SWORD, BOW, WAND, CANE, SCEPTER, STAFF, BSM_MAIN_HAND, WVR_MAIN_HAND, CUL_MAIN_HAND, MIN_MAIN_HAND] }
+  - { row: 9, item_materia_row: 9, tier_items: [10100033, 10100034, 10100035, 10100036], hosts: [BODY_ARMOR, SPEAR, BOW, WAND, CANE, SCEPTER, STAFF, ALC_MAIN_HAND, CUL_MAIN_HAND, FSH_MAIN_HAND] }
+  - { row: 10, item_materia_row: 10, tier_items: [10100037, 10100038, 10100039, 10100040], hosts: [LEG_ARMOR] }
+  - { row: 11, item_materia_row: 11, tier_items: [10100041, 10100042, 10100043, 10100044], hosts: [LEG_ARMOR] }
+  - { row: 12, item_materia_row: 12, tier_items: [10100045, 10100046, 10100047, 10100048], hosts: [LEG_ARMOR] }
+  - { row: 13, item_materia_row: 13, tier_items: [10100049, 10100050, 10100051, 10100052], hosts: [LEG_ARMOR] }
+  - { row: 14, item_materia_row: 14, tier_items: [10100053, 10100054, 10100055, 10100056], hosts: [LEG_ARMOR] }
+  - { row: 15, item_materia_row: 15, tier_items: [10100057, 10100058, 10100059, 10100060], hosts: [LEG_ARMOR] }
+  - { row: 16, item_materia_row: 16, tier_items: [10100061, 10100062, 10100063, 10100064], hosts: [FOOT_ARMOR, FISTS, CANE, STAFF] }
+  - { row: 17, item_materia_row: 17, tier_items: [10100065, 10100066, 10100067, 10100068], hosts: [FOOT_ARMOR, FISTS, CANE, STAFF] }
+  - { row: 18, item_materia_row: 18, tier_items: [10100069, 10100070, 10100071, 10100072], hosts: [FOOT_ARMOR, FISTS, CANE, STAFF] }
+  - { row: 19, item_materia_row: 19, tier_items: [10100073, 10100074, 10100075, 10100076], hosts: [FOOT_ARMOR, FISTS, CANE, STAFF] }
+  - { row: 20, item_materia_row: 20, tier_items: [10100077, 10100078, 10100079, 10100080], hosts: [FOOT_ARMOR, FISTS, CANE, STAFF] }
+  - { row: 21, item_materia_row: 21, tier_items: [10100081, 10100082, 10100083, 10100084], hosts: [FOOT_ARMOR, FISTS, CANE, STAFF] }
+  - { row: 22, item_materia_row: 22, tier_items: [10100085, 10100086, 10100087, 10100088], hosts: [BODY_ARMOR, WAIST_ARMOR, SHIELD, CRP_OFF_HAND, BSM_OFF_HAND, ARM_OFF_HAND, GSM_OFF_HAND, LTW_OFF_HAND, WVR_OFF_HAND, ALC_OFF_HAND, CUL_OFF_HAND, MIN_OFF_HAND, BTN_OFF_HAND, FSH_OFF_HAND] }
+  - { row: 23, item_materia_row: 23, tier_items: [10100089, 10100090, 10100091, 10100092], hosts: [BODY_ARMOR, WAIST_ARMOR, SHIELD, CRP_OFF_HAND, BSM_OFF_HAND, ARM_OFF_HAND, GSM_OFF_HAND, LTW_OFF_HAND, WVR_OFF_HAND, ALC_OFF_HAND, CUL_OFF_HAND, MIN_OFF_HAND, BTN_OFF_HAND, FSH_OFF_HAND] }
+  - { row: 24, item_materia_row: 24, tier_items: [10100093, 10100094, 10100095, 10100096], hosts: [BODY_ARMOR, WAIST_ARMOR, SHIELD, CRP_OFF_HAND, BSM_OFF_HAND, ARM_OFF_HAND, GSM_OFF_HAND, LTW_OFF_HAND, WVR_OFF_HAND, ALC_OFF_HAND, CUL_OFF_HAND, MIN_OFF_HAND, BTN_OFF_HAND, FSH_OFF_HAND] }
+  - { row: 25, item_materia_row: 25, tier_items: [10100097, 10100098, 10100099, 10100100], hosts: [BODY_ARMOR, WAIST_ARMOR, SHIELD, CRP_OFF_HAND, BSM_OFF_HAND, ARM_OFF_HAND, GSM_OFF_HAND, LTW_OFF_HAND, WVR_OFF_HAND, ALC_OFF_HAND, CUL_OFF_HAND, MIN_OFF_HAND, BTN_OFF_HAND, FSH_OFF_HAND] }
+  - { row: 26, item_materia_row: 26, tier_items: [10100101, 10100102, 10100103, 10100104], hosts: [BODY_ARMOR, WAIST_ARMOR, SHIELD, CRP_OFF_HAND, BSM_OFF_HAND, ARM_OFF_HAND, GSM_OFF_HAND, LTW_OFF_HAND, WVR_OFF_HAND, ALC_OFF_HAND, CUL_OFF_HAND, MIN_OFF_HAND, BTN_OFF_HAND, FSH_OFF_HAND] }
+  - { row: 27, item_materia_row: 27, tier_items: [10100105, 10100106, 10100107, 10100108], hosts: [BODY_ARMOR, WAIST_ARMOR, SHIELD, CRP_OFF_HAND, BSM_OFF_HAND, ARM_OFF_HAND, GSM_OFF_HAND, LTW_OFF_HAND, WVR_OFF_HAND, ALC_OFF_HAND, CUL_OFF_HAND, MIN_OFF_HAND, BTN_OFF_HAND, FSH_OFF_HAND] }
+  - { row: 28, item_materia_row: 28, tier_items: [10100109, 10100110, 10100111, 10100112], hosts: [HAND_ARMOR, AXE, SPEAR] }
+  - { row: 29, item_materia_row: 29, tier_items: [10100113, 10100114, 10100115, 10100116], hosts: [HAND_ARMOR, FISTS, SWORD, AXE, SPEAR, BOW] }
+  - { row: 30, item_materia_row: 30, tier_items: [10100117, 10100118, 10100119, 10100120], hosts: [FOOT_ARMOR, CANE, STAFF] }
+  - { row: 31, item_materia_row: 31, tier_items: [10100121, 10100122, 10100123, 10100124], hosts: [HEAD_ARMOR, WAND, SCEPTER] }
+  - { row: 32, item_materia_row: 32, tier_items: [10100125, 10100126, 10100127, 10100128], hosts: [LEG_ARMOR] }
+  - { row: 33, item_materia_row: 33, tier_items: [10100129, 10100130, 10100131, 10100132], hosts: [BODY_ARMOR, AXE, SPEAR, BOW] }
+  - { row: 34, item_materia_row: 56, tier_items: [10100133, 10100134, 10100135, 10100136], hosts: [HAND_ARMOR, FOOT_ARMOR] }
+  - { row: 35, item_materia_row: 35, tier_items: [10100137, 10100138, 10100139, 10100140], hosts: [HAND_ARMOR, CANE, STAFF] }
+  - { row: 36, item_materia_row: 36, tier_items: [10100141, 10100142, 10100143, 10100144], hosts: [HAND_ARMOR, SWORD, AXE, SPEAR, CANE, STAFF] }
+  - { row: 37, item_materia_row: 37, tier_items: [10100145, 10100146, 10100147, 10100148], hosts: [MIN_MAIN_HAND, BTN_MAIN_HAND, FSH_MAIN_HAND] }
+  - { row: 38, item_materia_row: 38, tier_items: [10100149, 10100150, 10100151, 10100152], hosts: [MIN_MAIN_HAND, BTN_MAIN_HAND, FSH_MAIN_HAND] }
+  - { row: 39, item_materia_row: 39, tier_items: [10100153, 10100154, 10100155, 10100156], hosts: [MIN_MAIN_HAND, BTN_MAIN_HAND, FSH_MAIN_HAND] }
+  - { row: 40, item_materia_row: 40, tier_items: [10100157, 10100158, 10100159, 10100160], hosts: [CRP_MAIN_HAND, BSM_MAIN_HAND, ARM_MAIN_HAND, GSM_MAIN_HAND, LTW_MAIN_HAND, WVR_MAIN_HAND, ALC_MAIN_HAND, CUL_MAIN_HAND] }
+  - { row: 41, item_materia_row: 41, tier_items: [10100161, 10100162, 10100163, 10100164], hosts: [CRP_MAIN_HAND, BSM_MAIN_HAND, ARM_MAIN_HAND, GSM_MAIN_HAND, LTW_MAIN_HAND, WVR_MAIN_HAND, ALC_MAIN_HAND, CUL_MAIN_HAND] }
+  - { row: 42, item_materia_row: 42, tier_items: [10100165, 10100166, 10100167, 10100168], hosts: [CRP_MAIN_HAND, BSM_MAIN_HAND, ARM_MAIN_HAND, GSM_MAIN_HAND, LTW_MAIN_HAND, WVR_MAIN_HAND, ALC_MAIN_HAND, CUL_MAIN_HAND] }
+  - { row: 43, item_materia_row: 43, tier_items: [10100169, 10100170, 10100171, 10100172], hosts: [BODY_ARMOR, FOOT_ARMOR] }
+  - { row: 44, item_materia_row: 44, tier_items: [10100173, 10100174, 10100175, 10100176], hosts: [HEAD_ARMOR, FOOT_ARMOR] }
+  - { row: 45, item_materia_row: 45, tier_items: [10100177, 10100178, 10100179, 10100180], hosts: [BODY_ARMOR, SHIELD] }
+  - { row: 47, item_materia_row: 47, tier_items: [10100185, 10100186, 10100187, 10100188], hosts: [FOOT_ARMOR] }
+  - { row: 48, item_materia_row: 48, tier_items: [10100189, 10100190, 10100191, 10100192], hosts: [HAND_ARMOR] }
+  - { row: 49, item_materia_row: 49, tier_items: [10100193, 10100194, 10100195, 10100196], hosts: [HAND_ARMOR] }
+  - { row: 50, item_materia_row: 50, tier_items: [10100197, 10100198, 10100199, 10100200], hosts: [HEAD_ARMOR] }
+  - { row: 51, item_materia_row: 51, tier_items: [10100201, 10100202, 10100203, 10100204], hosts: [HEAD_ARMOR] }
+  - { row: 52, item_materia_row: 52, tier_items: [10100205, 10100206, 10100207, 10100208], hosts: [LEG_ARMOR] }
+  - { row: 53, item_materia_row: 53, tier_items: [10100209, 10100210, 10100211, 10100212], hosts: [LEG_ARMOR] }
+  - { row: 54, item_materia_row: 54, tier_items: [10100213, 10100214, 10100215, 10100216], hosts: [LEG_ARMOR] }
+  - { row: 55, item_materia_row: 55, tier_items: [10100217, 10100218, 10100219, 10100220], hosts: [FOOT_ARMOR] }
+  - { row: 56, item_materia_row: 56, tier_items: [10100221, 10100222, 10100223, 10100224], hosts: [FOOT_ARMOR] }
+  - { row: 58, item_materia_row: 56, tier_items: [10100229, 10100230, 10100231, 10100232], hosts: [HAND_ARMOR, FOOT_ARMOR] }
+  - { row: 59, item_materia_row: 56, tier_items: [10100233, 10100234, 10100235, 10100236], hosts: [HAND_ARMOR, FOOT_ARMOR] }
+  - { row: 60, item_materia_row: 56, tier_items: [10100237, 10100238, 10100239, 10100240], hosts: [HAND_ARMOR, FOOT_ARMOR] }
+  - { row: 61, item_materia_row: 61, tier_items: [10100241, 10100242, 10100243, 10100244], hosts: [WAIST_ARMOR, SWORD, AXE] }
+  - { row: 62, item_materia_row: 62, tier_items: [10100245, 10100246, 10100247, 10100248], hosts: [WAIST_ARMOR, WAND, SCEPTER] }
+  - { row: 65, item_materia_row: 56, tier_items: [10100257, 10100258, 10100259, 10100260], hosts: [HAND_ARMOR, FOOT_ARMOR] }
+  - { row: 66, item_materia_row: 56, tier_items: [10100261, 10100262, 10100263, 10100264], hosts: [HAND_ARMOR, FOOT_ARMOR] }
+  - { row: 68, item_materia_row: 68, tier_items: [10100269, 10100270, 10100271, 10100272], hosts: [HEAD_ARMOR, WAND, SCEPTER] }
+  - { row: 82, item_materia_row: 82, tier_items: [10100325, 10100326, 10100327, 10100328], hosts: [WAIST_ARMOR] }
+  - { row: 83, item_materia_row: 83, tier_items: [10100329, 10100330, 10100331, 10100332], hosts: [WAIST_ARMOR] }
+  - { row: 84, item_materia_row: 84, tier_items: [10100333, 10100334, 10100335, 10100336], hosts: [FOOT_ARMOR] }
+  - { row: 85, item_materia_row: 85, tier_items: [10100337, 10100338, 10100339, 10100340], hosts: [HEAD_ARMOR] }
+  - { row: 86, item_materia_row: 86, tier_items: [10100341, 10100342, 10100343, 10100344], hosts: [HAND_ARMOR] }
+  - { row: 87, item_materia_row: 87, tier_items: [10100345, 10100346, 10100347, 10100348], hosts: [HAND_ARMOR] }
+  - { row: 88, item_materia_row: 88, tier_items: [10100349, 10100350, 10100351, 10100352], hosts: [HAND_ARMOR] }

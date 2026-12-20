@@ -1,0 +1,60 @@
+guildleve_id: 11724
+objective_mode: kill_all
+content_area_name: SimpleContentGL11724
+kill_objective_codes: [10031]
+# Catalog mob display IDs use actor classes of the same name, a calibration.
+target_actor_classes_by_aim:
+  - [2200602]
+  - [2200602]
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [61724000, 61724001, 61724002, 61724003, 61724004, 61724005]
+  - [61724006, 61724007]
+  - []
+  - []
+aim_includes_earlier: true
+stages:
+  - [61724000, 61724001, 61724002, 61724003, 61724004, 61724005]
+  - [61724006, 61724007]
+stage_markers: [2, 1]
+runner:
+  battle_npc_id: 61724000
+  flee_at: 5
+  path:
+    - {x: 1683.045, y: 296.001, z: 988.136}
+    - {x: 1679.597, y: 296.012, z: 993.783}
+    - {x: 1678.905, y: 296.032, z: 998.546}
+    - {x: 1683.696, y: 296.007, z: 1004.122}
+    - {x: 1690.757, y: 296.012, z: 1004.935}
+    - {x: 1697.589, y: 296.021, z: 1005.723}
+    - {x: 1703.705, y: 296.050, z: 1010.485}
+    - {x: 1707.222, y: 296.121, z: 1015.335}
+    - {x: 1706.227, y: 296.498, z: 1022.221}
+    - {x: 1700.234, y: 296.061, z: 1022.435}
+    - {x: 1694.308, y: 295.816, z: 1024.184}
+    - {x: 1689.600, y: 296.349, z: 1027.224}
+  stage: 1
+  marker: 1
+markers:
+  - index: 0
+    zone_id: 174
+    x: 1683.045
+    y: 296.001
+    z: 988.136
+    radius: 15.0
+    anchor_battle_npc_id: 61724008
+  - index: 1
+    zone_id: 174
+    x: 1689.600
+    y: 296.349
+    z: 1027.224
+    radius: 15.0
+    anchor_battle_npc_id: 61724009
+  - index: 2
+    zone_id: 174
+    x: 1688.045
+    y: 296.001
+    z: 993.136
+    radius: 15.0
+    anchor_battle_npc_id: 61724010

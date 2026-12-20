@@ -1,0 +1,29 @@
+guildleve_id: 11621
+objective_mode: kill_all
+content_area_name: SimpleContentGL11621
+# Catalog display target 3204008 (Nutbiter Marmot) uses actor class 2204008
+# (NuteaterStandard), the class of that name, as a calibration.
+target_actor_classes: [2204008]
+markers:
+  # Bahamut-authored encounter centers near Camp Black Brush.
+  - index: 0
+    zone_id: 170
+    x: 3.026
+    y: 216.139
+    z: -390.741
+    radius: 15.0
+    anchor_battle_npc_id: 61621006
+  - index: 1
+    zone_id: 170
+    x: 13.026
+    y: 216.139
+    z: -390.741
+    radius: 15.0
+    anchor_battle_npc_id: 61621007
+  - index: 2
+    zone_id: 170
+    x: 8.026
+    y: 216.139
+    z: -385.741
+    radius: 15.0
+    anchor_battle_npc_id: 61621008

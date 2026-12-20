@@ -1,0 +1,42 @@
+# Source zone 1 placements. Zone 1 has no zones row, so no zone directory can
+# hold them and the native actor lookup skips them.
+spawns:
+  - id: 1
+    actor_class_id: 2104001
+    unique_id: 'Wharf_Rat'
+    zone_id: 1
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -84.628
+    position_y: 54.497
+    position_z: -3.520
+    rotation: 2.491
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2
+    actor_class_id: 2105701
+    unique_id: 'Sewer_Mole'
+    zone_id: 1
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -148.265
+    position_y: 25.623
+    position_z: -130.560
+    rotation: 0.930
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3
+    actor_class_id: 2105701
+    unique_id: 'Sewer_Mole'
+    zone_id: 1
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -143.877
+    position_y: 32.978
+    position_z: -104.431
+    rotation: -2.156
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

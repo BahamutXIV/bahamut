@@ -1,0 +1,11 @@
+---@meta
+-----------------------------------
+-- Spec: Instance and Content Callbacks
+-- Bahamut returned-table contracts for instance/content scripts.
+-----------------------------------
+
+---@class BahamutContentScript
+---@field onCreate fun(starterPlayer: BahamutPlayer, contentArea: BahamutContentArea, director: BahamutDirector)
+---@field onDestroy fun(player: BahamutPlayer, area: BahamutContentArea, director: BahamutDirector)
+---@field onUpdate fun(starterPlayer: BahamutPlayer, contentArea: BahamutContentArea)
+---@field onAbort fun(player: BahamutPlayer, contentArea: BahamutContentArea, director: BahamutDirector)

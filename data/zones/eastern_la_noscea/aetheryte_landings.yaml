@@ -1,0 +1,25 @@
+aetheryte_landings:
+  - id: 1280005
+    place: 'Camp Bloodshore'
+    position_x: 1123.290
+    position_y: 45.700
+    position_z: -928.690
+    rotation: 0.000
+  - id: 1280012
+    place: 'Tiger Helm Island'
+    position_x: 1628.000
+    position_y: 60.300
+    position_z: -449.000
+    rotation: 0.000
+  - id: 1280013
+    place: 'South Bloodshore'
+    position_x: 1522.000
+    position_y: 1.700
+    position_z: -669.000
+    rotation: 0.000
+  - id: 1280014
+    place: 'Agelyss Wise'
+    position_x: 1410.000
+    position_y: 53.300
+    position_z: -1650.000
+    rotation: 0.000

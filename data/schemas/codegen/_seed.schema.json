@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "_seed.schema.json",
+  "title": "Bahamut per-zone seed descriptor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targets", "seed"],
+      "properties": {
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["template", "output"],
+            "properties": {
+              "template": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*\\.(sql|lua)\\.j2$"
+              },
+              "output": {
+                "type": "string",
+                "pattern": "^(sql/[a-z][a-z0-9_]*\\.sql|scripts/data/[a-z][a-z0-9_]*\\.lua)$"
+              }
+            }
+          }
+        },
+        "seed": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["file", "columns"],
+          "properties": {
+            "file": {
+              "description": "Record file read from every data/zones/<dir>.",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*\\.yaml$"
+            },
+            "list": {
+              "description": "Top-level key holding the record list; absent when the whole document is one row.",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "columns": {
+              "description": "Columns in render order; a label column is read but left out of sql_values.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["name", "owner"],
+                    "properties": {
+                      "name": {"$ref": "#/$defs/name"},
+                      "owner": {
+                        "description": "Filled from the id in the directory's zone.yaml.",
+                        "const": true
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["name", "kind"],
+                    "properties": {
+                      "name": {"$ref": "#/$defs/name"},
+                      "kind": {
+                        "enum": [
+                          "int",
+                          "float",
+                          "float_or_null",
+                          "str",
+                          "str_or_null",
+                          "label"
+                        ]
+                      },
+                      "path": {
+                        "description": "Key, or <mapping>.<key> for a nested mapping; defaults to name.",
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)?$"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "constants": {
+              "description": "Owner zones render as SET constants named from this pin manifest.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["manifest", "prefix", "pad"],
+              "properties": {
+                "manifest": {
+                  "type": "string",
+                  "pattern": "^data/enums/[a-z][a-z0-9_]*\\.yaml$"
+                },
+                "prefix": {
+                  "type": "string",
+                  "pattern": "^@[A-Z][A-Z0-9_]*_$"
+                },
+                "pad": {
+                  "description": "Name width of the SET block, or fit for the longest name used.",
+                  "oneOf": [
+                    {"type": "integer", "minimum": 0},
+                    {"const": "fit"}
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    }
+  }
+}

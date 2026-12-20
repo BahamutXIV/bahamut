@@ -1,0 +1,25 @@
+aetheryte_landings:
+  - id: 1280062
+    place: 'Camp Bentbranch'
+    position_x: 288.000
+    position_y: 4.000
+    position_z: -543.928
+    rotation: 0.000
+  - id: 1280067
+    place: 'Humblehearth'
+    position_x: -94.070
+    position_y: 4.000
+    position_z: -543.160
+    rotation: 0.000
+  - id: 1280068
+    place: 'Sorrel Haven'
+    position_x: -285.000
+    position_y: -21.800
+    position_z: -46.000
+    rotation: 0.000
+  - id: 1280069
+    place: 'Five Hangs'
+    position_x: 636.000
+    position_y: 16.200
+    position_z: -324.000
+    rotation: 0.000

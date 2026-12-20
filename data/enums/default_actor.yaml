@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: "client default-actor name strings as used by scripts/zones/Gridania/DefaultActions.lua:7; pin manifest is the source"
+  lua:
+    table: bahamut.defaultActor
+    order: declared
+    strings: true
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/default_actor.lua
+      title: Default Actors
+
+values:
+  COERTHAS: 'DftRoc'
+  GRIDANIA: 'DftFst'
+  LIMSA: 'DftSea'
+  MOR_DHONA: 'DftLak'
+  ULDAH: 'DftWil'

@@ -1,0 +1,16 @@
+id: 266
+region_id: 105
+zone_name: 'lak0Field01a'
+place_name: 'Mor Dhona'
+server_ip: '127.0.0.1'
+server_port: 1989
+class_path: '/Area/Zone/ZoneMasterLakL0'
+day_music: 49
+night_music: 49
+battle_music: 11
+is_isolated: 0
+is_inn: 0
+can_ride_chocobo: 0
+can_stealth: 0
+is_instance_raid: 0
+load_nav_mesh: 0

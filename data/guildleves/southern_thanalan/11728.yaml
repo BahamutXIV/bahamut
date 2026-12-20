@@ -1,0 +1,78 @@
+guildleve_id: 11728
+objective_mode: kill_all
+kill_objective_codes: [10081]
+content_area_name: SimpleContentGL11728
+# Actor classes carry the catalog display IDs; point, supply and defense members belong to no aim.
+target_actor_classes_by_aim:
+  - [2201414]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [61728000, 61728001]
+  - []
+  - []
+  - []
+adds:
+  - ids: [61728000, 61728001]
+    on: health
+    watch: 61728009
+    hp_at_most: 99
+points:
+  - x: 1429.220
+    y: 304.882
+    z: 564.589
+    trigger: proximity
+    radius: 3.0
+    ids: [61728005]
+  - x: 1532.195
+    y: 295.832
+    z: 1144.372
+    trigger: proximity
+    radius: 3.0
+    ids: [61728006]
+    after: 0
+  - x: 1262.927
+    y: 280.216
+    z: 1398.497
+    trigger: proximity
+    radius: 3.0
+    ids: [61728007]
+    after: 1
+  - x: 1429.220
+    y: 304.882
+    z: 564.589
+    trigger: proximity
+    radius: 3.0
+    ids: [61728008]
+    after: 2
+  - x: 1532.195
+    y: 295.832
+    z: 1144.372
+    trigger: proximity
+    radius: 3.0
+    ids: [61728009]
+    after: 3
+    protect: true
+markers:
+  - index: 0
+    zone_id: 174
+    x: 1429.220
+    y: 304.882
+    z: 564.589
+    radius: 15.0
+    anchor_battle_npc_id: 61728002
+  - index: 1
+    zone_id: 174
+    x: 1532.195
+    y: 295.832
+    z: 1144.372
+    radius: 15.0
+    anchor_battle_npc_id: 61728003
+  - index: 2
+    zone_id: 174
+    x: 1262.927
+    y: 280.216
+    z: 1398.497
+    radius: 15.0
+    anchor_battle_npc_id: 61728004

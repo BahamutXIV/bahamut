@@ -1,0 +1,25 @@
+aetheryte_landings:
+  - id: 1280036
+    place: 'Camp Broken Water'
+    position_x: 1687.640
+    position_y: 296.002
+    position_z: 992.283
+    rotation: 0.000
+  - id: 1280048
+    place: 'Red Labyrinth'
+    position_x: 1797.000
+    position_y: 248.000
+    position_z: 1856.000
+    rotation: 0.000
+  - id: 1280049
+    place: 'Burnt Lizard Creek'
+    position_x: 1185.000
+    position_y: 279.800
+    position_z: 1407.000
+    rotation: 0.000
+  - id: 1280050
+    place: 'Zanr''ak'
+    position_x: 2416.000
+    position_y: 248.300
+    position_z: 1535.000
+    rotation: 0.000

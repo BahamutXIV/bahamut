@@ -1,0 +1,5 @@
+-----------------------------------
+-- Quest: The Dreamer's Gospel (Gridania)
+-- Quest ID: 110794
+-- Quest Actor: Spl0g1
+-----------------------------------

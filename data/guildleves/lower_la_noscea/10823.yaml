@@ -1,0 +1,40 @@
+guildleve_id: 10823
+objective_mode: kill_for_items
+content_area_name: SimpleContentGL10823
+# Catalog aim 1 requires three Plague Rat Teeth (12000042) from three
+# leve-owned Plague Rats (catalog mob 3204001; local actor class 2204001).
+target_actor_classes_by_aim:
+  - [2204001]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [60823000, 60823001, 60823002]
+  - []
+  - []
+  - []
+drops:
+  - {aim_slot: 0, chance: 70, min: 1, max: 1}
+markers:
+  # Bahamut-authored circles near Camp Bearded Rock.
+  - index: 0
+    zone_id: 128
+    x: 27.970
+    y: 45.830
+    z: -35.470
+    radius: 15.0
+    anchor_battle_npc_id: 60823003
+  - index: 1
+    zone_id: 128
+    x: 31.970
+    y: 45.830
+    z: -35.470
+    radius: 15.0
+    anchor_battle_npc_id: 60823004
+  - index: 2
+    zone_id: 128
+    x: 29.970
+    y: 45.830
+    z: -39.470
+    radius: 15.0
+    anchor_battle_npc_id: 60823005

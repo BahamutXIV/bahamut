@@ -1,0 +1,5 @@
+-----------------------------------
+-- Quest: Into the Dark (Limsa Lominsa)
+-- Quest ID: 111411
+-- Quest Actor: Com5l1
+-----------------------------------

@@ -1,0 +1,7 @@
+seamless_bounds:
+  - id: 38
+    region_id: 104
+    zone2_id: 176
+    zone1_bounding_box: {x1: 75.000, z1: -1074.780, x2: 120.000, z2: -1035.000, height_min: 160.000, height_max: 176.000}
+    zone2_bounding_box: {x1: 75.000, z1: -1120.000, x2: 120.000, z2: -1074.780, height_min: 160.000, height_max: 176.000}
+    merge_bounding_box: {x1: 70.000, z1: -1115.000, x2: 125.000, z2: -1040.000, height_min: 160.000, height_max: 176.000}

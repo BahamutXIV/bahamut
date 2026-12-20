@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: Seashells by the Seashore
+-- Quest ID: 110642
+-- Quest Actor: Etc1l9
+-- Wiki: https://bahamut.miraheze.org/wiki/Seashells_by_the_Seashore
+-----------------------------------

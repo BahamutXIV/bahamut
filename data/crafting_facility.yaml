@@ -1,0 +1,21 @@
+# Crafting facility providers: actor class id -> the class whose facility the
+# actor sells. "any" providers sell tier 1 for every class. Class keys are
+# data/enums/class_name.yaml names; ids are checked against sql/actor_class.sql.
+
+tier_prices: [200, 400, 1000]
+
+providers:
+  - { actor_class: 1600017, class: CRP }  # salesman
+  - { actor_class: 1001458, class: BSM }  # salesman
+  - { actor_class: 1000163, class: ARM }  # salesman
+  - { actor_class: 1600040, class: GSM }  # salesman
+  - { actor_class: 1600018, class: LTW }  # salesman
+  - { actor_class: 1600041, class: WVR }  # salesman
+  - { actor_class: 1600039, class: ALC }  # salesman
+  - { actor_class: 1000159, class: CUL }  # salesman
+  - { actor_class: 1000613, class: any }  # submaster
+  - { actor_class: 1500094, class: any }  # submaster
+  - { actor_class: 1500099, class: any }  # submaster
+  - { actor_class: 1500114, class: any }  # repairer
+  - { actor_class: 1500115, class: any }  # repairer
+  - { actor_class: 1500116, class: any }  # repairer

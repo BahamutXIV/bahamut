@@ -1,0 +1,42 @@
+# Registry-image overlay for deployed hosts. Always used as:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.deploy.yml ...
+#
+# so an operator's local docker-compose.override.yml is never auto-loaded.
+# BAHAMUT_IMAGE_TAG comes from the managed block deploy.sh maintains in .env.
+# Image names pin the bahamutxiv owner; a fork publishing under another owner
+# must edit them.
+#
+# Service logs are bind mounted from logs/ in the deploy directory so they
+# survive container recreation. deploy.sh archives them on every deploy.
+
+services:
+  mariadb:
+    # Database access on deployed hosts stays inside the Compose network.
+    ports: !reset []
+
+  auth:
+    image: ghcr.io/bahamutxiv/bahamut-auth:${BAHAMUT_IMAGE_TAG:-latest}
+    volumes:
+      - ./logs:/app/logs
+
+  lobby:
+    image: ghcr.io/bahamutxiv/bahamut-lobby:${BAHAMUT_IMAGE_TAG:-latest}
+    volumes:
+      - ./logs:/app/logs
+
+  world:
+    image: ghcr.io/bahamutxiv/bahamut-world:${BAHAMUT_IMAGE_TAG:-latest}
+    volumes:
+      - ./logs:/app/logs
+
+  map:
+    image: ghcr.io/bahamutxiv/bahamut-map:${BAHAMUT_IMAGE_TAG:-latest}
+    volumes:
+      - ./logs:/app/logs
+
+  db-init:
+    image: ghcr.io/bahamutxiv/bahamut-tools:${BAHAMUT_IMAGE_TAG:-latest}
+
+  tools:
+    image: ghcr.io/bahamutxiv/bahamut-tools:${BAHAMUT_IMAGE_TAG:-latest}

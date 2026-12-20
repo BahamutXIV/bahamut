@@ -1,0 +1,37 @@
+-- Generated from {{ source_glob }} by python -m tools.codegen. Do not edit.
+-- Same-region boxes that flip the active zone in place. A box spans x and
+-- world z; the height columns bound world y. NULL height columns mean the box
+-- has no height band. A band needs both bounds, as in `zone_lines`.
+DROP TABLE IF EXISTS `seamless_zone_change_bounds`;
+CREATE TABLE IF NOT EXISTS `seamless_zone_change_bounds` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `region_id` int(10) unsigned NOT NULL,
+  `zone1_id` int(10) unsigned NOT NULL,
+  `zone2_id` int(10) unsigned NOT NULL,
+  `zone1_bounding_box_x1` float NOT NULL,
+  `zone1_bounding_box_z1` float NOT NULL,
+  `zone1_bounding_box_x2` float NOT NULL,
+  `zone1_bounding_box_z2` float NOT NULL,
+  `zone2_bounding_box_x1` float NOT NULL,
+  `zone2_bounding_box_z1` float NOT NULL,
+  `zone2_bounding_box_x2` float NOT NULL,
+  `zone2_bounding_box_z2` float NOT NULL,
+  `merge_bounding_box_x1` float NOT NULL,
+  `merge_bounding_box_z1` float NOT NULL,
+  `merge_bounding_box_x2` float NOT NULL,
+  `merge_bounding_box_z2` float NOT NULL,
+  `zone1_bounding_box_height_min` float DEFAULT NULL,
+  `zone1_bounding_box_height_max` float DEFAULT NULL,
+  `zone2_bounding_box_height_min` float DEFAULT NULL,
+  `zone2_bounding_box_height_max` float DEFAULT NULL,
+  `merge_bounding_box_height_min` float DEFAULT NULL,
+  `merge_bounding_box_height_max` float DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+{% for row in rows %}
+{% for line in row.comment_lines %}
+{{ line }}
+{% endfor %}
+INSERT INTO `seamless_zone_change_bounds` VALUES ({{ row.sql_values | join(", ") }});
+{% endfor %}

@@ -1,0 +1,14 @@
+# Source: xivl-decomp:docs/resource/region-weather-resource-rows.md, roc_r0 membership.
+# Source: xivl-captures:studies/elemen-zone-guide/derived/weather.csv, Coerthas roster.
+# weather17 has no established numeric ID.
+# Weights and deterministic selection are server policy.
+region: 102
+field_zones: [143, 144, 145, 147, 148]
+city_zones: []
+weather:
+  - { id: 8002, weight: 40 }
+  - { id: 8003, weight: 20 }
+  - { id: 8004, weight: 15 }
+  - { id: 8006, weight: 15 }
+  - { id: 8007, weight: 10 }
+links: []

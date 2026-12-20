@@ -1,0 +1,68 @@
+templates:
+  emerick:
+    id: 192000
+    pool: emerick
+    script: emerick
+    attributes:
+      private_area_name: SimpleContentMan2l001
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 1500
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  merodaulyn:
+    id: 192001
+    pool: merodaulyn
+    script: merodaulyn
+    attributes:
+      private_area_name: SimpleContentMan2l001
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 1500
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+spawns:
+  192000:
+    template: emerick
+    at: [1823.832, 16.352, 1841.809, 0.004]
+    level:
+    - 13
+    - 13
+    unique_id: Emerick
+    roams: true
+  192001:
+    template: merodaulyn
+    at: [1823.838, 16.352, 1843.863, -3.137]
+    level:
+    - 13
+    - 13
+    unique_id: Merodaulyn
+    roams: true

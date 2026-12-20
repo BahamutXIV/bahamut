@@ -1,0 +1,16 @@
+id: 269
+region_id: 101
+zone_name: null
+place_name: 'Locke''s Lie'
+server_ip: '127.0.0.1'
+server_port: 1989
+class_path: ''
+day_music: 0
+night_music: 0
+battle_music: 0
+is_isolated: 0
+is_inn: 0
+can_ride_chocobo: 0
+can_stealth: 0
+is_instance_raid: 0
+load_nav_mesh: 0

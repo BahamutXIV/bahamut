@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schemas/codegen/_seed.schema.json
+
+meta:
+  targets:
+    - template: zones.sql.j2
+      output: sql/zones.sql
+  seed:
+    file: zone.yaml
+    columns:
+      - {name: id, kind: int}
+      - {name: region_id, kind: int}
+      - {name: zone_name, kind: str_or_null}
+      - {name: place_name, kind: str}
+      - {name: server_ip, kind: str}
+      - {name: server_port, kind: int}
+      - {name: class_path, kind: str}
+      - {name: day_music, kind: int}
+      - {name: night_music, kind: int}
+      - {name: battle_music, kind: int}
+      - {name: is_isolated, kind: int}
+      - {name: is_inn, kind: int}
+      - {name: can_ride_chocobo, kind: int}
+      - {name: can_stealth, kind: int}
+      - {name: is_instance_raid, kind: int}
+      - {name: load_nav_mesh, kind: int}

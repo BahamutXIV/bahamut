@@ -1,0 +1,31 @@
+guildleve_id: 2
+objective_mode: kill_all
+content_area_name: SimpleContentGL2
+# Catalog display targets 3204006 use the listed local actor-class model families.
+target_actor_classes_by_aim:
+  - [2204006]
+  - []
+  - []
+  - []
+markers:
+  - index: 0
+    zone_id: 128
+    x: 24.970
+    y: 45.830
+    z: -35.470
+    radius: 15.0
+    anchor_battle_npc_id: 50002009
+  - index: 1
+    zone_id: 128
+    x: 34.970
+    y: 45.830
+    z: -35.470
+    radius: 15.0
+    anchor_battle_npc_id: 50002010
+  - index: 2
+    zone_id: 128
+    x: 29.970
+    y: 45.830
+    z: -30.470
+    radius: 15.0
+    anchor_battle_npc_id: 50002011

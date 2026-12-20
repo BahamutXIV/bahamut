@@ -1,0 +1,16 @@
+id: 244
+region_id: 209
+zone_name: 'prv0Inn01'
+place_name: 'Inn Room'
+server_ip: '127.0.0.1'
+server_port: 1989
+class_path: '/Area/Zone/ZoneMasterPrvI0'
+day_music: 61
+night_music: 61
+battle_music: 0
+is_isolated: 0
+is_inn: 1
+can_ride_chocobo: 0
+can_stealth: 0
+is_instance_raid: 0
+load_nav_mesh: 0

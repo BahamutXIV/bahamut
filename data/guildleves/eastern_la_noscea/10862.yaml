@@ -1,0 +1,42 @@
+guildleve_id: 10862
+objective_mode: kill_all
+content_area_name: SimpleContentGL10862
+kill_objective_codes: [10012]
+# Catalog mob display IDs use actor classes of the same name, a calibration.
+target_actor_classes_by_aim:
+  - [2203902]
+  - [2205602]
+  - [2205304]
+  - [2203903]
+target_battle_npc_ids_by_aim:
+  - [60862000, 60862001, 60862002]
+  - [60862003, 60862004, 60862005]
+  - [60862006, 60862007, 60862008]
+  - [60862009, 60862010]
+# The ladybugs arrive once the opening three packs are cleared.
+stages:
+  - [60862000, 60862001, 60862002, 60862003, 60862004, 60862005, 60862006, 60862007, 60862008]
+  - [60862009, 60862010]
+stage_markers: [1, 2]
+markers:
+  - index: 0
+    zone_id: 130
+    x: 1272.694
+    y: 54.339
+    z: -1017.770
+    radius: 15.0
+    anchor_battle_npc_id: 60862011
+  - index: 1
+    zone_id: 130
+    x: 1229.420
+    y: 50.030
+    z: -1075.316
+    radius: 15.0
+    anchor_battle_npc_id: 60862012
+  - index: 2
+    zone_id: 130
+    x: 1228.950
+    y: 52.887
+    z: -1144.096
+    radius: 15.0
+    anchor_battle_npc_id: 60862013

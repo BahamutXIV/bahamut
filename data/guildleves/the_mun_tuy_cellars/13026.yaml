@@ -1,0 +1,46 @@
+guildleve_id: 13026
+objective_mode: kill_all
+content_area_name: SimpleContentGL13026
+kill_objective_codes: [10041]
+# Catalog mob display IDs use actor classes of the same name, a calibration.
+target_actor_classes_by_aim:
+  - [2202604]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [63026000, 63026001, 63026002]
+  - []
+  - []
+  - []
+reveal:
+  real_pairs: 2
+  pairs:
+    - decoys: [63026006]
+      revealed: [63026000]
+    - decoys: [63026007]
+      revealed: [63026001]
+    - decoys: [63026008]
+      revealed: [63026002]
+markers:
+  - index: 0
+    zone_id: 157
+    x: -701.191
+    y: 10.436
+    z: -1964.291
+    radius: 15.0
+    anchor_battle_npc_id: 63026003
+  - index: 1
+    zone_id: 157
+    x: -822.858
+    y: -23.518
+    z: -2096.186
+    radius: 15.0
+    anchor_battle_npc_id: 63026004
+  - index: 2
+    zone_id: 157
+    x: -972.641
+    y: -19.704
+    z: -2091.683
+    radius: 15.0
+    anchor_battle_npc_id: 63026005

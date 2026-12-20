@@ -1,0 +1,14 @@
+# weather_pool is the fallback pool generated into sql/region_weather_pool.sql;
+# the weather rotation comes from weather_rotation.yaml. The place-name list is
+# reference only and never decides zone or weather membership.
+region: 111
+name: Rhotano_Sea_Battle_0
+class_path_patterns:
+  - /Area/Zone/ZoneMasterBattleOcnO0
+reference_place_names: ["Rhotano Sea"]
+needs_verification: true
+verification_note: "Only 1 zone in this region (ocn0Battle02). Distinct from region 112 (ocn1Battle*) - unclear what semantic differs"
+weather_pool:
+  - 8010
+  - 8065
+  - 8066

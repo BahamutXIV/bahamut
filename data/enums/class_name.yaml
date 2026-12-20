@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+#
+# This family's shape extends the normal NAME: id pin map with two
+# sidecar sections the generic schema does not model: fullNames (the
+# client-evidenced display text) and jobs (job abbreviation -> the base
+# class abbreviation it upgrades from). No client sheet carries the
+# 3-letter abbreviation codes, so those stay the pinned identity; only
+# fullNames is cross-checked against a client sheet.
+
+meta:
+  source: >-
+    abbreviation codes are hand-authored (no client sheet carries them);
+    fullNames cross-checked against csv/xtx_text_jobName.csv (English
+    class/job name, col 2); membership is scripts/commands/client/EquipCommand.lua
+    and scripts/commands/gm/setjob.lua (only the classes/jobs the client
+    actually offers; xtx_text_jobName.csv also lists unused ids 1,5,6,9-14,
+    20,21,24,28,37,38,42-58, deliberately excluded)
+  lua:
+    table: bahamut.className
+
+values:
+  PUG: 2
+  GLA: 3
+  MRD: 4
+  ARC: 7
+  LNC: 8
+  THM: 22
+  CNJ: 23
+  CRP: 29
+  BSM: 30
+  ARM: 31
+  GSM: 32
+  LTW: 33
+  WVR: 34
+  ALC: 35
+  CUL: 36
+  MIN: 39
+  BTN: 40
+  FSH: 41
+  MNK: 15
+  PLD: 16
+  WAR: 17
+  BRD: 18
+  DRG: 19
+  BLM: 26
+  WHM: 27
+
+fullNames:
+  PUG: Pugilist
+  GLA: Gladiator
+  MRD: Marauder
+  ARC: Archer
+  LNC: Lancer
+  THM: Thaumaturge
+  CNJ: Conjurer
+  CRP: Carpenter
+  BSM: Blacksmith
+  ARM: Armorer
+  GSM: Goldsmith
+  LTW: Leatherworker
+  WVR: Weaver
+  ALC: Alchemist
+  CUL: Culinarian
+  MIN: Miner
+  BTN: Botanist
+  FSH: Fisher
+  MNK: Monk
+  PLD: Paladin
+  WAR: Warrior
+  BRD: Bard
+  DRG: Dragoon
+  BLM: Black Mage
+  WHM: White Mage
+
+# Job abbreviation -> the base class abbreviation it upgrades from.
+jobs:
+  MNK: PUG
+  PLD: GLA
+  WAR: MRD
+  BRD: ARC
+  DRG: LNC
+  BLM: THM
+  WHM: CNJ

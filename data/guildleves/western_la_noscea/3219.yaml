@@ -1,0 +1,34 @@
+guildleve_id: 3219
+objective_mode: gather_items
+content_area_name: SimpleContentGL3219
+gathering_sources:
+  - catalog_point_id: 2392
+    actor_class_id: 1200052
+    aim_slot: 0
+    x: -1102.521
+    y: 59.384
+    z: -1101.946
+    radius: 4
+    grade_by_difficulty: [1, 2, 3, 4, 5]
+markers:
+  - index: 0
+    zone_id: 129
+    x: -1102.521
+    y: 59.384
+    z: -1101.946
+    radius: 4.0
+    anchor_battle_npc_id: 53219011
+  - index: 1
+    zone_id: 129
+    x: -1094.521
+    y: 59.384
+    z: -1101.946
+    radius: 4.0
+    anchor_battle_npc_id: 53219012
+  - index: 2
+    zone_id: 129
+    x: -1102.521
+    y: 59.384
+    z: -1093.946
+    radius: 4.0
+    anchor_battle_npc_id: 53219013

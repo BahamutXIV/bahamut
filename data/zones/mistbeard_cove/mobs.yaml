@@ -1,0 +1,3814 @@
+templates:
+  anemone_39416:
+    id: 131000
+    pool: anemone_39416
+    script: bnpc_39416
+    loot:
+      drops:
+        - {item: ICE_SHARD, quantity: 1, chance: 3.5}
+        - {item: WIND_SHARD, quantity: 1, chance: 1.75}
+        - {item: WATER_SHARD, quantity: 1, chance: 7}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 1}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.125}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: JELLYFISH_UMBRELLA, quantity: 1, chance: 5}
+        - {item: FINGER_SHRIMP, quantity: 1, chance: 5}
+        - {item: UNCULTURED_PEARL, quantity: 1, chance: 5}
+        - {item: SUNRISE_TELLIN, quantity: 1, chance: 5}
+        - {item: BLACKLIP_OYSTER, quantity: 1, chance: 5}
+        - {item: JELLYFISH_HUMOURS, quantity: 1, chance: 5}
+        - {item: JELLYFISH_CNIDA, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  bigmouth_orobon_39417:
+    id: 131001
+    pool: bigmouth_orobon_39417
+    script: bnpc_39417
+    loot:
+      drops:
+        - {item: WATER_SHARD, quantity: 1, chance: 7}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+        - {item: OROBON_LIVER, quantity: 1, chance: 5}
+        - {item: BLACK_SOLE, quantity: 1, chance: 5}
+        - {item: BLUE_CORAL, quantity: 1, chance: 5}
+        - {item: RED_CORAL, quantity: 1, chance: 5}
+        - {item: SCALLOP_SHELL, quantity: 1, chance: 5}
+        - {item: MITER_SHELL, quantity: 1, chance: 5}
+        - {item: HAWKSBILL_SHELL, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  blind_eft_39418:
+    id: 131002
+    pool: blind_eft_39418
+    script: bnpc_39418
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: EFT_TAIL, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  floating_eye_39419:
+    id: 131003
+    pool: floating_eye_39419
+    script: bnpc_39419
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 3.5}
+        - {item: ICE_SHARD, quantity: 1, chance: 1.75}
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 1}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+        - {item: MARBLED_EYE, quantity: 1, chance: 4}
+        - {item: CHOCOBO_FEATHER, quantity: 1, chance: 5}
+        - {item: AHRIMAN_WING, quantity: 1, chance: 3}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  gall_gnat_39420:
+    id: 131004
+    pool: gall_gnat_39420
+    script: bnpc_39420
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 1}
+        - {item: GNAT_WING, quantity: 1, chance: 5}
+        - {item: GNAT_FLETCHINGS, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  hedgemole_39421:
+    id: 131005
+    pool: hedgemole_39421
+    script: bnpc_39421
+    loot:
+      drops:
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+        - {item: MOLE_MEAT, quantity: 1, chance: 3}
+        - {item: HEDGEMOLE_SPINE, quantity: 1, chance: 3}
+        - {item: MOLE_SINEW, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  maidenbug_39422:
+    id: 131006
+    pool: maidenbug_39422
+    script: bnpc_39422
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 9}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: MOKO_GRASS, quantity: 1, chance: 5}
+        - {item: COTTON_BOLL, quantity: 1, chance: 5}
+        - {item: FLAX, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  mistbeard_buccaneer_39423:
+    id: 131007
+    pool: mistbeard_buccaneer_39423
+    script: bnpc_39423
+    loot:
+      drops:
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+        - {item: FAERIE_APPLE, quantity: 1, chance: 5}
+        - {item: BLACK_PEPPER, quantity: 1, chance: 5}
+        - {item: ALA_MHIGAN_MUSTARD, quantity: 1, chance: 5}
+        - {item: HAWKSBILL_SHELL, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  plain_pudding_39424:
+    id: 131008
+    pool: plain_pudding_39424
+    script: bnpc_39424
+    loot:
+      drops:
+        - {item: ICE_SHARD, quantity: 1, chance: 3.5}
+        - {item: WIND_SHARD, quantity: 1, chance: 1.75}
+        - {item: WATER_SHARD, quantity: 1, chance: 7}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 1}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+        - {item: PUDDING_FLESH, quantity: 1, chance: 5}
+        - {item: KUKURU_BEAN, quantity: 1, chance: 5}
+        - {item: SILVER_DUST, quantity: 1, chance: 5}
+        - {item: COAL_TAR, quantity: 1, chance: 5}
+        - {item: GOLD_STAINSAND, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  qiqirn_poacher_39425:
+    id: 131009
+    pool: qiqirn_poacher_39425
+    script: bnpc_39425
+    loot:
+      drops:
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+        - {item: COCK_FEATHER, quantity: 1, chance: 5}
+        - {item: GAGAROON_LUCK_DIE, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  revenant_39426:
+    id: 131010
+    pool: revenant_39426
+    script: bnpc_39426
+    loot:
+      drops:
+        - {item: ICE_SHARD, quantity: 1, chance: 7}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: BLACK_SOLE, quantity: 1, chance: 5}
+        - {item: UNDYED_CANVAS, quantity: 1, chance: 5}
+        - {item: UNDYED_VELVETEEN, quantity: 1, chance: 5}
+        - {item: CANVAS_FENT, quantity: 1, chance: 5}
+        - {item: VELVETEEN_FENT, quantity: 1, chance: 5}
+        - {item: COTTON_YARN, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  rock_crab_39427:
+    id: 131011
+    pool: rock_crab_39427
+    script: bnpc_39427
+    loot:
+      drops:
+        - {item: WATER_SHARD, quantity: 1, chance: 7}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+        - {item: MEGALOCRAB_LEG, quantity: 1, chance: 3}
+        - {item: MALM_KELP, quantity: 1, chance: 5}
+        - {item: GREEN_MEGALOCRAB_SHELL, quantity: 1, chance: 5}
+        - {item: CRAB_OIL, quantity: 1, chance: 2}
+        - {item: GREEN_STAINSAND, quantity: 1, chance: 5}
+        - {item: BLUE_STAINSAND, quantity: 1, chance: 5}
+        - {item: SILVER_FISH_HOOK, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  rotting_corpse_39428:
+    id: 131012
+    pool: rotting_corpse_39428
+    script: bnpc_39428
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: BRONZE_ARROW, quantity: 1, chance: 5}
+        - {item: IRON_ARROW, quantity: 1, chance: 5}
+        - {item: CROW_FLY, quantity: 1, chance: 5}
+        - {item: SILVER_ORE, quantity: 1, chance: 5}
+        - {item: OBSIDIAN, quantity: 1, chance: 5}
+        - {item: IRON_PLATE, quantity: 1, chance: 5}
+        - {item: IRON_CHAIN, quantity: 1, chance: 5}
+        - {item: BRASS_PLATE, quantity: 1, chance: 5}
+        - {item: COTTON_BOLL, quantity: 1, chance: 5}
+        - {item: FLAX, quantity: 1, chance: 5}
+        - {item: BONE_CHIP, quantity: 1, chance: 5}
+        - {item: RED_CORAL, quantity: 1, chance: 5}
+        - {item: BAT_FANG, quantity: 1, chance: 5}
+        - {item: BAT_WING, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  screaming_kalong_39429:
+    id: 131013
+    pool: screaming_kalong_39429
+    script: bnpc_39429
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 1}
+        - {item: EFT_TAIL, quantity: 1, chance: 5}
+        - {item: CROW_FLY, quantity: 1, chance: 5}
+        - {item: COTTON_BOLL, quantity: 1, chance: 5}
+        - {item: CHOCOBO_FEATHER, quantity: 1, chance: 5}
+        - {item: BLUE_YARZON_LEG, quantity: 1, chance: 5}
+        - {item: BAT_FANG, quantity: 1, chance: 4}
+        - {item: DORMOUSE_PELT, quantity: 1, chance: 5}
+        - {item: BAT_WING, quantity: 1, chance: 5}
+        - {item: AHRIMAN_WING, quantity: 1, chance: 5}
+        - {item: BRONZE_ARROWHEADS, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  sea_hare_39430:
+    id: 131014
+    pool: sea_hare_39430
+    script: bnpc_39430
+    loot:
+      drops:
+        - {item: WATER_SHARD, quantity: 1, chance: 7}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+        - {item: ALLAGAN_SNAIL, quantity: 1, chance: 3}
+        - {item: THYME, quantity: 1, chance: 5}
+        - {item: BLUE_CORAL, quantity: 1, chance: 5}
+        - {item: RED_CORAL, quantity: 1, chance: 5}
+        - {item: MUDDY_WATER, quantity: 1, chance: 5}
+        - {item: ACIDIC_SECRETIONS, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  smoke_bomb_39431:
+    id: 131015
+    pool: smoke_bomb_39431
+    script: bnpc_39431
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: BOMB_ARM, quantity: 1, chance: 4}
+        - {item: BOMB_ASH, quantity: 1, chance: 6}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  wight_warrior_39433:
+    id: 131016
+    pool: wight_warrior_39433
+    script: bnpc_39433
+    loot:
+      drops:
+        - {item: ICE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 1.75}
+        - {item: WATER_SHARD, quantity: 1, chance: 3.5}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 1}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.125}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: SKULL_EYEPATCH_BLACK, quantity: 1, chance: 5}
+        - {item: STEEL_INGOT, quantity: 1, chance: 5}
+        - {item: BRONZE_CHAIN, quantity: 1, chance: 5}
+        - {item: BONE_CHIP, quantity: 1, chance: 5}
+        - {item: SOILED_FEMUR, quantity: 1, chance: 5}
+        - {item: SILVER_GOBLET, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  wild_jackal_39434:
+    id: 131017
+    pool: wild_jackal_39434
+    script: bnpc_39434
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 1.75}
+        - {item: WIND_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 1}
+        - {item: PRICKLY_PINEAPPLE, quantity: 1, chance: 5}
+        - {item: WOLF_FANG, quantity: 1, chance: 4}
+        - {item: HYENA_FANG, quantity: 1, chance: 3}
+        - {item: WOLF_HIDE, quantity: 1, chance: 3}
+        - {item: WOLF_FUR, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  yarzon_scavenger_39435:
+    id: 131018
+    pool: yarzon_scavenger_39435
+    script: bnpc_39435
+    loot:
+      drops:
+        - {item: ICE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 1.75}
+        - {item: WATER_SHARD, quantity: 1, chance: 3.5}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 1}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.125}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: ROTHLYT_OYSTER, quantity: 1, chance: 5}
+        - {item: YELLOW_YARZON_LEG, quantity: 1, chance: 5}
+        - {item: BLUE_YARZON_LEG, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+
+  guildleve_1115_aim1_calibration:
+    id: 16011151
+    pool: guildleve_calibration_2203408
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL1115
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_1115_aim2_calibration:
+    id: 16011152
+    pool: guildleve_calibration_2203406
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL1115
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_1115_circle_anchor:
+    id: 18001115
+    pool: ring
+    script: ''
+    attributes:
+      private_area_name: SimpleContentGL1115
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11441_aim1_dodo_calibration:
+    id: 40025145
+    pool: guildleve_11441_dodo_calibration
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL11441
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11441_circle_anchor:
+    id: 40025146
+    pool: ring
+    script: ''
+    attributes:
+      private_area_name: SimpleContentGL11441
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11442_aim1_dodo_calibration:
+    id: 40025147
+    pool: guildleve_11442_dodo_calibration
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL11442
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11442_circle_anchor:
+    id: 40025148
+    pool: ring
+    script: ''
+    attributes:
+      private_area_name: SimpleContentGL11442
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11443_aim1_dodo_calibration:
+    id: 40025149
+    pool: guildleve_11443_dodo_calibration
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL11443
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11443_circle_anchor:
+    id: 40025150
+    pool: ring
+    script: ''
+    attributes:
+      private_area_name: SimpleContentGL11443
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11444_aim1_dodo_calibration:
+    id: 40025151
+    pool: guildleve_11444_dodo_calibration
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL11444
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11444_circle_anchor:
+    id: 40025152
+    pool: ring
+    script: ''
+    attributes:
+      private_area_name: SimpleContentGL11444
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11445_aim1_dodo_calibration:
+    id: 40025153
+    pool: guildleve_11445_dodo_calibration
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL11445
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11445_circle_anchor:
+    id: 40025154
+    pool: ring
+    script: ''
+    attributes:
+      private_area_name: SimpleContentGL11445
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11446_aim1_dodo_calibration:
+    id: 40025155
+    pool: guildleve_11446_dodo_calibration
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL11446
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11446_circle_anchor:
+    id: 40025156
+    pool: ring
+    script: ''
+    attributes:
+      private_area_name: SimpleContentGL11446
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11447_aim1_dodo_calibration:
+    id: 40025157
+    pool: guildleve_11447_dodo_calibration
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL11447
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11447_circle_anchor:
+    id: 40025158
+    pool: ring
+    script: ''
+    attributes:
+      private_area_name: SimpleContentGL11447
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11448_aim1_dodo_calibration:
+    id: 40025159
+    pool: guildleve_11448_dodo_calibration
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL11448
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11448_circle_anchor:
+    id: 40025160
+    pool: ring
+    script: ''
+    attributes:
+      private_area_name: SimpleContentGL11448
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11449_aim1_dodo_calibration:
+    id: 40025161
+    pool: guildleve_11449_dodo_calibration
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL11449
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11449_circle_anchor:
+    id: 40025162
+    pool: ring
+    script: ''
+    attributes:
+      private_area_name: SimpleContentGL11449
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11450_aim1_dodo_calibration:
+    id: 40025163
+    pool: guildleve_11450_dodo_calibration
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL11450
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11450_circle_anchor:
+    id: 40025164
+    pool: ring
+    script: ''
+    attributes:
+      private_area_name: SimpleContentGL11450
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11451_aim1_dodo_calibration:
+    id: 40025165
+    pool: guildleve_11451_dodo_calibration
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL11451
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11451_circle_anchor:
+    id: 40025166
+    pool: ring
+    script: ''
+    attributes:
+      private_area_name: SimpleContentGL11451
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11452_aim1_dodo_calibration:
+    id: 40025167
+    pool: guildleve_11452_dodo_calibration
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL11452
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11452_circle_anchor:
+    id: 40025168
+    pool: ring
+    script: ''
+    attributes:
+      private_area_name: SimpleContentGL11452
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11453_aim1_dodo_calibration:
+    id: 40025169
+    pool: guildleve_11453_dodo_calibration
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL11453
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11453_circle_anchor:
+    id: 40025170
+    pool: ring
+    script: ''
+    attributes:
+      private_area_name: SimpleContentGL11453
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11454_aim1_dodo_calibration:
+    id: 40025171
+    pool: guildleve_11454_dodo_calibration
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL11454
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11454_circle_anchor:
+    id: 40025172
+    pool: ring
+    script: ''
+    attributes:
+      private_area_name: SimpleContentGL11454
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11455_aim1_dodo_calibration:
+    id: 40025173
+    pool: guildleve_11455_dodo_calibration
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL11455
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11455_circle_anchor:
+    id: 40025174
+    pool: ring
+    script: ''
+    attributes:
+      private_area_name: SimpleContentGL11455
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+spawns:
+  131128:
+    template: anemone_39416
+    at: [-1950.000, -20.000, -1616.000, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_5d8a5ca363856c8c8db84950
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131129:
+    template: anemone_39416
+    at: [-1938.140, -19.005, -1681.030, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_f9702fac8829529f969d3048
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131130:
+    template: anemone_39416
+    at: [-1997.920, -20.492, -1575.250, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_ad72ed660263dc2af8206a3d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131131:
+    template: anemone_39416
+    at: [-1825.290, -19.515, -1565.060, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_7a419dd1fec6645b6d3903d0
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131132:
+    template: anemone_39416
+    at: [-1822.000, -19.862, -1648.550, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_feb64bcc741787225d41ee66
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131133:
+    template: bigmouth_orobon_39417
+    at: [-1810.160, -23.841, -1530.110, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_130b4e855b074be5739c3af6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131134:
+    template: bigmouth_orobon_39417
+    at: [-2004.420, -21.542, -1606.220, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_977dfb738b788485599e26aa
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131135:
+    template: bigmouth_orobon_39417
+    at: [-1964.880, -21.161, -1549.360, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_37fb0e3317d0ef4efba05887
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131136:
+    template: bigmouth_orobon_39417
+    at: [-1935.410, -21.380, -1591.570, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_4db11d16e20d5c6c327f1bbd
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131137:
+    template: blind_eft_39418
+    at: [-1385.020, -17.562, -1713.320, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_1a40b662297e0bd399af11c5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131138:
+    template: blind_eft_39418
+    at: [-1483.670, -20.007, -1596.210, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_f34ad92797cd1fa29a513b4e
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131139:
+    template: blind_eft_39418
+    at: [-1423.590, -17.335, -1748.780, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_f01f5a6ea681b9970107ebe6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131140:
+    template: blind_eft_39418
+    at: [-1527.400, -23.447, -1626.070, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_fad942392517085d17478e7d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131141:
+    template: blind_eft_39418
+    at: [-1601.110, -20.475, -1650.740, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_4042669768c7e84b68a919ac
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131142:
+    template: blind_eft_39418
+    at: [-1563.840, -17.871, -1648.520, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_4014ef7f9e525477b79d83b4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131143:
+    template: blind_eft_39418
+    at: [-1511.240, -19.506, -1679.090, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_27a06c01306a34d3384f5dc0
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131144:
+    template: blind_eft_39418
+    at: [-1459.730, -18.621, -1644.450, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_b49c4be839a98a2424b4c105
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131145:
+    template: blind_eft_39418
+    at: [-1517.800, -19.072, -1651.620, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_30c12d70ab85a8dd29630743
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131146:
+    template: blind_eft_39418
+    at: [-1550.620, -19.599, -1693.990, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_d2b82f133dfd42cb4a8ca788
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131147:
+    template: blind_eft_39418
+    at: [-1488.390, -20.471, -1629.660, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_38525f9445b407a2e90c3762
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131148:
+    template: floating_eye_39419
+    at: [-1482.740, -18.799, -1520.660, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_10358dd94e90deddff9f1d3f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131149:
+    template: floating_eye_39419
+    at: [-1624.820, -18.919, -1518.900, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_7e00c29bd3d8ea5acafc6f22
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131150:
+    template: floating_eye_39419
+    at: [-1491.310, -18.249, -1486.170, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_10f31cc9620915f0d7a98e61
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131151:
+    template: floating_eye_39419
+    at: [-1514.410, -18.176, -1491.360, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_ec5aed94d75ca6c9ce34d597
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131152:
+    template: floating_eye_39419
+    at: [-1486.820, -24.454, -1559.320, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_6007f93e04a36ffe8c7ce494
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131153:
+    template: floating_eye_39419
+    at: [-1579.710, -19.683, -1538.790, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_7a655b4c5f92e25458d8677b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131154:
+    template: floating_eye_39419
+    at: [-1520.240, -27.511, -1604.700, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_a0d3a03ddae33a2db06498b6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131155:
+    template: gall_gnat_39420
+    at: [-1539.100, -19.752, -1675.600, 0.000]
+    level:
+    - 48
+    - 49
+    unique_id: Map_27dae028749ce2e88fdf1253
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131156:
+    template: gall_gnat_39420
+    at: [-1456.950, -19.520, -1670.170, 0.000]
+    level:
+    - 48
+    - 49
+    unique_id: Map_759c5a692bf3b5c4bcaf5bc8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131157:
+    template: gall_gnat_39420
+    at: [-1491.870, -19.700, -1699.610, 0.000]
+    level:
+    - 48
+    - 49
+    unique_id: Map_dd3fe489f617bef5fd86feed
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131158:
+    template: gall_gnat_39420
+    at: [-1464.020, -19.918, -1719.850, 0.000]
+    level:
+    - 48
+    - 49
+    unique_id: Map_22872bc76100843cf0d57180
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131159:
+    template: gall_gnat_39420
+    at: [-1430.410, -18.871, -1772.780, 0.000]
+    level:
+    - 48
+    - 49
+    unique_id: Map_42a0b8e75e5719c60b8a12d6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131160:
+    template: hedgemole_39421
+    at: [-1648.630, -19.875, -1567.780, 0.000]
+    level:
+    - 46
+    - 49
+    unique_id: Map_637049ba186893ed35be3f93
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131161:
+    template: hedgemole_39421
+    at: [-1578.780, -17.641, -1615.130, 0.000]
+    level:
+    - 46
+    - 49
+    unique_id: Map_fd5826c8e89f07da4b3711e5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131162:
+    template: hedgemole_39421
+    at: [-1576.940, -17.355, -1515.610, 0.000]
+    level:
+    - 46
+    - 49
+    unique_id: Map_e7f842130d1715322c392608
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131163:
+    template: hedgemole_39421
+    at: [-1521.440, -27.675, -1513.490, 0.000]
+    level:
+    - 46
+    - 49
+    unique_id: Map_22949fd334f2e8c0130ed64a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131164:
+    template: hedgemole_39421
+    at: [-1499.560, -20.406, -1613.790, 0.000]
+    level:
+    - 46
+    - 49
+    unique_id: Map_e86bfc2af270249ea2f79e07
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131165:
+    template: hedgemole_39421
+    at: [-1549.740, -27.327, -1576.750, 0.000]
+    level:
+    - 46
+    - 49
+    unique_id: Map_edd446c22e4886546a97dd33
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131166:
+    template: hedgemole_39421
+    at: [-1528.570, -27.618, -1554.120, 0.000]
+    level:
+    - 46
+    - 49
+    unique_id: Map_66e8616ac01cc809b8eb7f0d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131167:
+    template: maidenbug_39422
+    at: [-1841.820, -17.950, -1645.690, 0.000]
+    level:
+    - 28
+    - 30
+    unique_id: Map_6415ed3908e8281e9bb1be76
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131168:
+    template: maidenbug_39422
+    at: [-1850.860, -21.590, -1584.180, 0.000]
+    level:
+    - 28
+    - 30
+    unique_id: Map_f2dbffb187ea42e015880828
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131169:
+    template: maidenbug_39422
+    at: [-1947.990, -23.893, -1575.470, 0.000]
+    level:
+    - 28
+    - 30
+    unique_id: Map_27fde79bd4b56188aa7da835
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131170:
+    template: maidenbug_39422
+    at: [-1978.160, -19.005, -1691.510, 0.000]
+    level:
+    - 28
+    - 30
+    unique_id: Map_208f540dc7ceecfd24f82e85
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131171:
+    template: mistbeard_buccaneer_39423
+    at: [-1927.280, -35.875, -1497.750, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_a9fbb82d4c19febdf7abda20
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131172:
+    template: mistbeard_buccaneer_39423
+    at: [-1840.930, -23.576, -1552.470, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_55d587ef377a917226b3002f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131173:
+    template: mistbeard_buccaneer_39423
+    at: [-1832.450, -22.308, -1517.730, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_b562edfceade14d42bb44231
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131174:
+    template: mistbeard_buccaneer_39423
+    at: [-1475.440, -17.790, -1745.460, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_798f1d05a6ecff270122c4b9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131175:
+    template: mistbeard_buccaneer_39423
+    at: [-1389.130, -16.870, -1675.920, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_24a644c226a8ff27a76ff266
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131176:
+    template: mistbeard_buccaneer_39423
+    at: [-1420.120, -19.918, -1715.410, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_e1e9ed62c0e5a59744c52be4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131177:
+    template: mistbeard_buccaneer_39423
+    at: [-1486.050, -18.198, -1676.190, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_17b6be916645a0a6488af118
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131178:
+    template: mistbeard_buccaneer_39423
+    at: [-1482.350, -19.918, -1716.170, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_1f7d5a038eff8a7796fd0b13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131179:
+    template: mistbeard_buccaneer_39423
+    at: [-1453.230, -19.259, -1493.840, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_5442791f6083cb4ffd0244fe
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131180:
+    template: mistbeard_buccaneer_39423
+    at: [-1462.180, -18.951, -1583.400, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_4f11df06c4f921bfd2012fb1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131181:
+    template: plain_pudding_39424
+    at: [-1715.370, -27.615, -1682.980, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_d5d32d6512f4969d37459be0
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131182:
+    template: plain_pudding_39424
+    at: [-1731.600, -20.160, -1552.060, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_175d94a809b2c3de4a51c6c8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131183:
+    template: plain_pudding_39424
+    at: [-1692.690, -19.410, -1576.480, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_4dc4da5db4f01c9528d029ad
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131184:
+    template: plain_pudding_39424
+    at: [-1750.490, -19.230, -1582.960, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_1f541f908e9594b8be35e12a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131185:
+    template: plain_pudding_39424
+    at: [-1742.650, -20.550, -1628.810, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_e7577c42cbeb37f503c54cf9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131186:
+    template: plain_pudding_39424
+    at: [-1787.220, -12.544, -1615.550, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_50f5777ef31403e564699912
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131187:
+    template: plain_pudding_39424
+    at: [-1804.480, -18.399, -1678.330, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_c5df103638d6f7dd4e542236
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131188:
+    template: qiqirn_poacher_39425
+    at: [-1628.090, -20.030, -1681.020, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_7844e2b39a252eaf149f2384
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131189:
+    template: qiqirn_poacher_39425
+    at: [-1629.880, -19.797, -1616.040, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_7de22288b79c1692702e4883
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131190:
+    template: qiqirn_poacher_39425
+    at: [-1705.550, -19.489, -1637.540, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_c685f8687f526240a79c736f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131191:
+    template: qiqirn_poacher_39425
+    at: [-1683.240, -19.234, -1646.380, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_1b92a0486653444bb68a9061
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131192:
+    template: qiqirn_poacher_39425
+    at: [-1657.830, -19.848, -1616.320, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_0e9000fea52997559047065d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131193:
+    template: qiqirn_poacher_39425
+    at: [-1683.020, -20.473, -1695.110, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_00e144173ecba6728be5daa4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131194:
+    template: revenant_39426
+    at: [-1882.530, -20.173, -1582.740, 0.000]
+    level:
+    - 35
+    - 39
+    unique_id: Map_d0145d760d75d6e1e92bb607
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131195:
+    template: revenant_39426
+    at: [-1901.270, -19.915, -1532.010, 0.000]
+    level:
+    - 35
+    - 39
+    unique_id: Map_a129f74a48572c90fc747f6f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131196:
+    template: revenant_39426
+    at: [-1805.410, -21.755, -1560.040, 0.000]
+    level:
+    - 35
+    - 39
+    unique_id: Map_3e47445de37ed46c234a8a22
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131197:
+    template: revenant_39426
+    at: [-1806.020, -19.953, -1506.100, 0.000]
+    level:
+    - 35
+    - 39
+    unique_id: Map_274acbd9314cf86cd4c1f0e5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131198:
+    template: rock_crab_39427
+    at: [-1998.820, -20.314, -1545.660, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_59093e5f098f48b1b997cee2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131199:
+    template: rock_crab_39427
+    at: [-1969.260, -19.005, -1674.880, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_04783a1a2938d07e76cd60e6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131200:
+    template: rock_crab_39427
+    at: [-1808.970, -19.241, -1624.360, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_e3023ba56decc52172988bc9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131201:
+    template: rock_crab_39427
+    at: [-1790.320, -23.893, -1543.520, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_de55566d337f0235eafae3de
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131202:
+    template: rotting_corpse_39428
+    at: [-1678.810, -24.226, -1911.540, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Map_0cf525a0a635e4d271e25452
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131203:
+    template: rotting_corpse_39428
+    at: [-1713.810, -27.918, -1872.000, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Map_5516e7cfa29e3ac568ab52c7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131204:
+    template: rotting_corpse_39428
+    at: [-1714.410, -26.950, -1905.580, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Map_48669b6acc476f52f13102c6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131205:
+    template: rotting_corpse_39428
+    at: [-1725.340, -25.428, -1805.220, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Map_34637a9f53686a1c1613c96b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131206:
+    template: screaming_kalong_39429
+    at: [-1763.110, -19.973, -1742.520, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_4caa28608d704976bc485b0f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131207:
+    template: screaming_kalong_39429
+    at: [-1671.610, -19.195, -1711.440, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_2d0df150779e6241c4c56aec
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131208:
+    template: screaming_kalong_39429
+    at: [-1712.950, -23.673, -1722.230, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_4fc9cc83ca3bc0fb67255717
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131209:
+    template: screaming_kalong_39429
+    at: [-1614.300, -20.533, -1664.590, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_27ac243c4867225525803063
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131210:
+    template: screaming_kalong_39429
+    at: [-1418.300, -15.717, -1493.300, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_a1c8ce373e3c96440fffc2ff
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131211:
+    template: screaming_kalong_39429
+    at: [-1527.930, -27.271, -1586.290, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_caa7b2de38e8c4c79cac93bb
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131212:
+    template: screaming_kalong_39429
+    at: [-1456.500, -20.410, -1531.930, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_895a0d48c22e161df358f0a9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131213:
+    template: screaming_kalong_39429
+    at: [-1520.540, -27.875, -1536.720, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_959ff9e4026ba28afe550335
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131214:
+    template: sea_hare_39430
+    at: [-1703.180, -1.461, -1455.590, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_c7208a84551e739fc4d87218
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131215:
+    template: sea_hare_39430
+    at: [-1802.870, -16.123, -1483.690, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_755e0622df73be9a1b76cb19
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131216:
+    template: sea_hare_39430
+    at: [-1716.390, -19.481, -1499.070, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_2175b632b1a96665ca5f44af
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131217:
+    template: sea_hare_39430
+    at: [-1676.970, -2.620, -1460.310, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_b9489b1984d5ff49110bdeb1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131218:
+    template: sea_hare_39430
+    at: [-1771.510, -21.739, -1545.030, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_d1d3432720b93a998f85ff4d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131219:
+    template: sea_hare_39430
+    at: [-1794.480, -21.494, -1520.600, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_42553aeee6dfa8951173852d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131220:
+    template: smoke_bomb_39431
+    at: [-1764.010, -19.107, -1615.990, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_f37cd1d755ed7526f89e8054
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131221:
+    template: smoke_bomb_39431
+    at: [-1777.100, -19.875, -1567.740, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_fceeaf6dbc3fce2802037765
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131222:
+    template: smoke_bomb_39431
+    at: [-1748.320, -19.918, -1687.400, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_977f79f8fa6298d1f57ee091
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131223:
+    template: smoke_bomb_39431
+    at: [-1710.490, -19.782, -1592.240, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_bb1ad207944ae300ef70132d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131224:
+    template: wight_warrior_39433
+    at: [-1780.670, -18.826, -1679.570, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_86bc3ddd8b89465e636d264c
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131225:
+    template: wight_warrior_39433
+    at: [-1811.530, -25.439, -1775.070, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_5fbe97db700267da95391244
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131226:
+    template: wight_warrior_39433
+    at: [-1677.780, -20.241, -1671.160, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_72585b1621d03aac54bee740
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131227:
+    template: wight_warrior_39433
+    at: [-1773.860, -27.573, -1784.670, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_e9a72d49cbb27ee84d0fc1ac
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131228:
+    template: wight_warrior_39433
+    at: [-1744.800, -18.975, -1714.910, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_9933c4c00f318d2f307ca4f1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131229:
+    template: wight_warrior_39433
+    at: [-1739.250, -18.709, -1741.730, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_a776c31df12dc57e8bfcf349
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131230:
+    template: wight_warrior_39433
+    at: [-1714.500, -27.596, -1702.680, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_6ee6292a852dbefa7e282775
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131231:
+    template: wight_warrior_39433
+    at: [-1780.790, -23.859, -1746.580, 0.000]
+    level:
+    - 45
+    - 49
+    unique_id: Map_2fef9ba036b0683a0e6def1b
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131232:
+    template: wild_jackal_39434
+    at: [-2041.490, -19.213, -1647.740, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Map_409fb3dbe26e6c390d926580
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131233:
+    template: wild_jackal_39434
+    at: [-1838.470, -18.685, -1611.620, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Map_ce6d5ad48102923c0ebc9852
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131234:
+    template: wild_jackal_39434
+    at: [-1904.700, -19.599, -1582.370, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Map_03c5ce10d788248355c3186a
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131235:
+    template: wild_jackal_39434
+    at: [-1991.700, -21.710, -1619.030, 0.000]
+    level:
+    - 45
+    - 48
+    unique_id: Map_449ef99b93fe93ae5eb2a5cf
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131236:
+    template: yarzon_scavenger_39435
+    at: [-1590.550, -27.242, -1742.590, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_c1986a20ae029d8a7c056eb1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131237:
+    template: yarzon_scavenger_39435
+    at: [-1555.090, -24.022, -1716.370, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_a3d41d172e565d67fe7c8aaa
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131238:
+    template: yarzon_scavenger_39435
+    at: [-1603.570, -27.214, -1710.390, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_a5fb34ef688740735cdf025f
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131239:
+    template: yarzon_scavenger_39435
+    at: [-1619.530, -23.860, -1736.850, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_2d1198443b8f1a57ad3fa2b1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131240:
+    template: yarzon_scavenger_39435
+    at: [-1549.240, -26.978, -1556.400, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_ea087e0f3b92c1d40659279d
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131241:
+    template: yarzon_scavenger_39435
+    at: [-1675.830, -6.274, -1488.140, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_b2be1e496eed4e2aca00edde
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131242:
+    template: yarzon_scavenger_39435
+    at: [-1551.330, -20.491, -1501.430, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_5d77403fe23e309e047750ff
+    slot_key: ''
+    link_group: ''
+    roams: true
+  131243:
+    template: yarzon_scavenger_39435
+    at: [-1652.270, -19.476, -1514.450, 0.000]
+    level:
+    - 40
+    - 44
+    unique_id: Map_fa84ff3c635cca1cb1277c7f
+    slot_key: ''
+    link_group: ''
+    roams: true
+
+  64115000:
+    template: guildleve_1115_aim1_calibration
+    at: [-1950.014, -23.893, -1588.553, 0.000]
+    level: [50, 50]
+    unique_id: guildleve_1115_aim1_unit1
+    roams: false
+  64115001:
+    template: guildleve_1115_aim1_calibration
+    at: [-1950.318, -23.893, -1595.277, 0.000]
+    level: [50, 50]
+    unique_id: guildleve_1115_aim1_unit2
+    roams: false
+  64115002:
+    template: guildleve_1115_aim1_calibration
+    at: [-1949.268, -23.893, -1581.477, 0.000]
+    level: [50, 50]
+    unique_id: guildleve_1115_aim1_unit3
+    roams: false
+  # CALIBRATION: leve 1115 aim 2 rows sit on the leve markers (navmesh-screened, not retail placements). Adjust after a live walk.
+  64115003:
+    template: guildleve_1115_aim2_calibration
+    at: [-1943.151, -23.841, -1583.398, 0.000]
+    level: [50, 50]
+    unique_id: guildleve_1115_aim2_unit1
+    roams: false
+  64115004:
+    template: guildleve_1115_circle_anchor
+    at: [-1950.014, -23.893, -1588.553, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_1115_circle_0
+    roams: false
+  64115005:
+    template: guildleve_1115_circle_anchor
+    at: [-1940.014, -23.893, -1588.553, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_1115_circle_1
+    roams: false
+  64115006:
+    template: guildleve_1115_circle_anchor
+    at: [-1945.014, -23.893, -1583.553, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_1115_circle_2
+    roams: false
+  61441000:
+    template: guildleve_11441_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1530.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11441_aim1_unit1
+    roams: false
+  61441001:
+    template: guildleve_11441_aim1_dodo_calibration
+    at: [-1692.500, -19.802, -1528.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11441_aim1_unit2
+    roams: false
+  61441002:
+    template: guildleve_11441_aim1_dodo_calibration
+    at: [-1696.500, -19.802, -1528.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11441_aim1_unit3
+    roams: false
+  61441003:
+    template: guildleve_11441_aim1_dodo_calibration
+    at: [-1698.500, -19.802, -1532.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11441_aim1_unit4
+    roams: false
+  61441004:
+    template: guildleve_11441_aim1_dodo_calibration
+    at: [-1691.500, -19.802, -1526.333, 4.800]
+    level: [40, 40]
+    unique_id: guildleve_11441_aim1_unit5
+    roams: false
+  61441005:
+    template: guildleve_11441_aim1_dodo_calibration
+    at: [-1697.500, -19.802, -1526.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11441_aim1_unit6
+    roams: false
+  61441006:
+    template: guildleve_11441_aim1_dodo_calibration
+    at: [-1688.500, -19.743, -1530.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11441_aim1_unit7
+    roams: false
+  61441007:
+    template: guildleve_11441_aim1_dodo_calibration
+    at: [-1700.500, -19.802, -1530.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11441_aim1_unit8
+    roams: false
+  61441008:
+    template: guildleve_11441_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1525.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11441_aim1_unit9
+    roams: false
+  61441009:
+    template: guildleve_11441_circle_anchor
+    at: [-1698.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11441_circle_0
+    roams: false
+  61441010:
+    template: guildleve_11441_circle_anchor
+    at: [-1690.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11441_circle_1
+    roams: false
+  61441011:
+    template: guildleve_11441_circle_anchor
+    at: [-1694.500, -19.900, -1529.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11441_circle_2
+    roams: false
+  61442000:
+    template: guildleve_11442_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1530.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11442_aim1_unit1
+    roams: false
+  61442001:
+    template: guildleve_11442_aim1_dodo_calibration
+    at: [-1692.500, -19.802, -1528.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11442_aim1_unit2
+    roams: false
+  61442002:
+    template: guildleve_11442_aim1_dodo_calibration
+    at: [-1696.500, -19.802, -1528.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11442_aim1_unit3
+    roams: false
+  61442003:
+    template: guildleve_11442_aim1_dodo_calibration
+    at: [-1698.500, -19.802, -1532.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11442_aim1_unit4
+    roams: false
+  61442004:
+    template: guildleve_11442_aim1_dodo_calibration
+    at: [-1691.500, -19.802, -1526.333, 4.800]
+    level: [40, 40]
+    unique_id: guildleve_11442_aim1_unit5
+    roams: false
+  61442005:
+    template: guildleve_11442_aim1_dodo_calibration
+    at: [-1697.500, -19.802, -1526.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11442_aim1_unit6
+    roams: false
+  61442006:
+    template: guildleve_11442_aim1_dodo_calibration
+    at: [-1688.500, -19.743, -1530.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11442_aim1_unit7
+    roams: false
+  61442007:
+    template: guildleve_11442_aim1_dodo_calibration
+    at: [-1700.500, -19.802, -1530.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11442_aim1_unit8
+    roams: false
+  61442008:
+    template: guildleve_11442_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1525.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11442_aim1_unit9
+    roams: false
+  61442009:
+    template: guildleve_11442_circle_anchor
+    at: [-1698.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11442_circle_0
+    roams: false
+  61442010:
+    template: guildleve_11442_circle_anchor
+    at: [-1690.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11442_circle_1
+    roams: false
+  61442011:
+    template: guildleve_11442_circle_anchor
+    at: [-1694.500, -19.900, -1529.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11442_circle_2
+    roams: false
+  61443000:
+    template: guildleve_11443_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1530.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11443_aim1_unit1
+    roams: false
+  61443001:
+    template: guildleve_11443_aim1_dodo_calibration
+    at: [-1692.500, -19.802, -1528.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11443_aim1_unit2
+    roams: false
+  61443002:
+    template: guildleve_11443_aim1_dodo_calibration
+    at: [-1696.500, -19.802, -1528.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11443_aim1_unit3
+    roams: false
+  61443003:
+    template: guildleve_11443_aim1_dodo_calibration
+    at: [-1698.500, -19.802, -1532.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11443_aim1_unit4
+    roams: false
+  61443004:
+    template: guildleve_11443_aim1_dodo_calibration
+    at: [-1691.500, -19.802, -1526.333, 4.800]
+    level: [40, 40]
+    unique_id: guildleve_11443_aim1_unit5
+    roams: false
+  61443005:
+    template: guildleve_11443_aim1_dodo_calibration
+    at: [-1697.500, -19.802, -1526.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11443_aim1_unit6
+    roams: false
+  61443006:
+    template: guildleve_11443_aim1_dodo_calibration
+    at: [-1688.500, -19.743, -1530.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11443_aim1_unit7
+    roams: false
+  61443007:
+    template: guildleve_11443_aim1_dodo_calibration
+    at: [-1700.500, -19.802, -1530.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11443_aim1_unit8
+    roams: false
+  61443008:
+    template: guildleve_11443_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1525.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11443_aim1_unit9
+    roams: false
+  61443009:
+    template: guildleve_11443_circle_anchor
+    at: [-1698.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11443_circle_0
+    roams: false
+  61443010:
+    template: guildleve_11443_circle_anchor
+    at: [-1690.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11443_circle_1
+    roams: false
+  61443011:
+    template: guildleve_11443_circle_anchor
+    at: [-1694.500, -19.900, -1529.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11443_circle_2
+    roams: false
+  61444000:
+    template: guildleve_11444_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1530.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11444_aim1_unit1
+    roams: false
+  61444001:
+    template: guildleve_11444_aim1_dodo_calibration
+    at: [-1692.500, -19.802, -1528.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11444_aim1_unit2
+    roams: false
+  61444002:
+    template: guildleve_11444_aim1_dodo_calibration
+    at: [-1696.500, -19.802, -1528.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11444_aim1_unit3
+    roams: false
+  61444003:
+    template: guildleve_11444_aim1_dodo_calibration
+    at: [-1698.500, -19.802, -1532.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11444_aim1_unit4
+    roams: false
+  61444004:
+    template: guildleve_11444_aim1_dodo_calibration
+    at: [-1691.500, -19.802, -1526.333, 4.800]
+    level: [40, 40]
+    unique_id: guildleve_11444_aim1_unit5
+    roams: false
+  61444005:
+    template: guildleve_11444_aim1_dodo_calibration
+    at: [-1697.500, -19.802, -1526.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11444_aim1_unit6
+    roams: false
+  61444006:
+    template: guildleve_11444_aim1_dodo_calibration
+    at: [-1688.500, -19.743, -1530.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11444_aim1_unit7
+    roams: false
+  61444007:
+    template: guildleve_11444_aim1_dodo_calibration
+    at: [-1700.500, -19.802, -1530.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11444_aim1_unit8
+    roams: false
+  61444008:
+    template: guildleve_11444_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1525.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11444_aim1_unit9
+    roams: false
+  61444009:
+    template: guildleve_11444_circle_anchor
+    at: [-1698.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11444_circle_0
+    roams: false
+  61444010:
+    template: guildleve_11444_circle_anchor
+    at: [-1690.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11444_circle_1
+    roams: false
+  61444011:
+    template: guildleve_11444_circle_anchor
+    at: [-1694.500, -19.900, -1529.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11444_circle_2
+    roams: false
+  61445000:
+    template: guildleve_11445_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1530.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11445_aim1_unit1
+    roams: false
+  61445001:
+    template: guildleve_11445_aim1_dodo_calibration
+    at: [-1692.500, -19.802, -1528.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11445_aim1_unit2
+    roams: false
+  61445002:
+    template: guildleve_11445_aim1_dodo_calibration
+    at: [-1696.500, -19.802, -1528.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11445_aim1_unit3
+    roams: false
+  61445003:
+    template: guildleve_11445_aim1_dodo_calibration
+    at: [-1698.500, -19.802, -1532.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11445_aim1_unit4
+    roams: false
+  61445004:
+    template: guildleve_11445_aim1_dodo_calibration
+    at: [-1691.500, -19.802, -1526.333, 4.800]
+    level: [40, 40]
+    unique_id: guildleve_11445_aim1_unit5
+    roams: false
+  61445005:
+    template: guildleve_11445_aim1_dodo_calibration
+    at: [-1697.500, -19.802, -1526.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11445_aim1_unit6
+    roams: false
+  61445006:
+    template: guildleve_11445_aim1_dodo_calibration
+    at: [-1688.500, -19.743, -1530.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11445_aim1_unit7
+    roams: false
+  61445007:
+    template: guildleve_11445_aim1_dodo_calibration
+    at: [-1700.500, -19.802, -1530.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11445_aim1_unit8
+    roams: false
+  61445008:
+    template: guildleve_11445_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1525.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11445_aim1_unit9
+    roams: false
+  61445009:
+    template: guildleve_11445_circle_anchor
+    at: [-1698.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11445_circle_0
+    roams: false
+  61445010:
+    template: guildleve_11445_circle_anchor
+    at: [-1690.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11445_circle_1
+    roams: false
+  61445011:
+    template: guildleve_11445_circle_anchor
+    at: [-1694.500, -19.900, -1529.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11445_circle_2
+    roams: false
+  61446000:
+    template: guildleve_11446_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1530.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11446_aim1_unit1
+    roams: false
+  61446001:
+    template: guildleve_11446_aim1_dodo_calibration
+    at: [-1692.500, -19.802, -1528.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11446_aim1_unit2
+    roams: false
+  61446002:
+    template: guildleve_11446_aim1_dodo_calibration
+    at: [-1696.500, -19.802, -1528.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11446_aim1_unit3
+    roams: false
+  61446003:
+    template: guildleve_11446_aim1_dodo_calibration
+    at: [-1698.500, -19.802, -1532.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11446_aim1_unit4
+    roams: false
+  61446004:
+    template: guildleve_11446_aim1_dodo_calibration
+    at: [-1691.500, -19.802, -1526.333, 4.800]
+    level: [40, 40]
+    unique_id: guildleve_11446_aim1_unit5
+    roams: false
+  61446005:
+    template: guildleve_11446_aim1_dodo_calibration
+    at: [-1697.500, -19.802, -1526.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11446_aim1_unit6
+    roams: false
+  61446006:
+    template: guildleve_11446_aim1_dodo_calibration
+    at: [-1688.500, -19.743, -1530.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11446_aim1_unit7
+    roams: false
+  61446007:
+    template: guildleve_11446_aim1_dodo_calibration
+    at: [-1700.500, -19.802, -1530.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11446_aim1_unit8
+    roams: false
+  61446008:
+    template: guildleve_11446_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1525.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11446_aim1_unit9
+    roams: false
+  61446009:
+    template: guildleve_11446_circle_anchor
+    at: [-1698.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11446_circle_0
+    roams: false
+  61446010:
+    template: guildleve_11446_circle_anchor
+    at: [-1690.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11446_circle_1
+    roams: false
+  61446011:
+    template: guildleve_11446_circle_anchor
+    at: [-1694.500, -19.900, -1529.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11446_circle_2
+    roams: false
+  61447000:
+    template: guildleve_11447_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1530.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11447_aim1_unit1
+    roams: false
+  61447001:
+    template: guildleve_11447_aim1_dodo_calibration
+    at: [-1692.500, -19.802, -1528.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11447_aim1_unit2
+    roams: false
+  61447002:
+    template: guildleve_11447_aim1_dodo_calibration
+    at: [-1696.500, -19.802, -1528.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11447_aim1_unit3
+    roams: false
+  61447003:
+    template: guildleve_11447_aim1_dodo_calibration
+    at: [-1698.500, -19.802, -1532.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11447_aim1_unit4
+    roams: false
+  61447004:
+    template: guildleve_11447_aim1_dodo_calibration
+    at: [-1691.500, -19.802, -1526.333, 4.800]
+    level: [40, 40]
+    unique_id: guildleve_11447_aim1_unit5
+    roams: false
+  61447005:
+    template: guildleve_11447_aim1_dodo_calibration
+    at: [-1697.500, -19.802, -1526.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11447_aim1_unit6
+    roams: false
+  61447006:
+    template: guildleve_11447_aim1_dodo_calibration
+    at: [-1688.500, -19.743, -1530.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11447_aim1_unit7
+    roams: false
+  61447007:
+    template: guildleve_11447_aim1_dodo_calibration
+    at: [-1700.500, -19.802, -1530.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11447_aim1_unit8
+    roams: false
+  61447008:
+    template: guildleve_11447_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1525.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11447_aim1_unit9
+    roams: false
+  61447009:
+    template: guildleve_11447_circle_anchor
+    at: [-1698.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11447_circle_0
+    roams: false
+  61447010:
+    template: guildleve_11447_circle_anchor
+    at: [-1690.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11447_circle_1
+    roams: false
+  61447011:
+    template: guildleve_11447_circle_anchor
+    at: [-1694.500, -19.900, -1529.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11447_circle_2
+    roams: false
+  61448000:
+    template: guildleve_11448_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1530.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11448_aim1_unit1
+    roams: false
+  61448001:
+    template: guildleve_11448_aim1_dodo_calibration
+    at: [-1692.500, -19.802, -1528.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11448_aim1_unit2
+    roams: false
+  61448002:
+    template: guildleve_11448_aim1_dodo_calibration
+    at: [-1696.500, -19.802, -1528.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11448_aim1_unit3
+    roams: false
+  61448003:
+    template: guildleve_11448_aim1_dodo_calibration
+    at: [-1698.500, -19.802, -1532.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11448_aim1_unit4
+    roams: false
+  61448004:
+    template: guildleve_11448_aim1_dodo_calibration
+    at: [-1691.500, -19.802, -1526.333, 4.800]
+    level: [40, 40]
+    unique_id: guildleve_11448_aim1_unit5
+    roams: false
+  61448005:
+    template: guildleve_11448_aim1_dodo_calibration
+    at: [-1697.500, -19.802, -1526.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11448_aim1_unit6
+    roams: false
+  61448006:
+    template: guildleve_11448_aim1_dodo_calibration
+    at: [-1688.500, -19.743, -1530.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11448_aim1_unit7
+    roams: false
+  61448007:
+    template: guildleve_11448_aim1_dodo_calibration
+    at: [-1700.500, -19.802, -1530.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11448_aim1_unit8
+    roams: false
+  61448008:
+    template: guildleve_11448_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1525.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11448_aim1_unit9
+    roams: false
+  61448009:
+    template: guildleve_11448_circle_anchor
+    at: [-1698.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11448_circle_0
+    roams: false
+  61448010:
+    template: guildleve_11448_circle_anchor
+    at: [-1690.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11448_circle_1
+    roams: false
+  61448011:
+    template: guildleve_11448_circle_anchor
+    at: [-1694.500, -19.900, -1529.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11448_circle_2
+    roams: false
+  61449000:
+    template: guildleve_11449_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1530.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11449_aim1_unit1
+    roams: false
+  61449001:
+    template: guildleve_11449_aim1_dodo_calibration
+    at: [-1692.500, -19.802, -1528.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11449_aim1_unit2
+    roams: false
+  61449002:
+    template: guildleve_11449_aim1_dodo_calibration
+    at: [-1696.500, -19.802, -1528.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11449_aim1_unit3
+    roams: false
+  61449003:
+    template: guildleve_11449_aim1_dodo_calibration
+    at: [-1698.500, -19.802, -1532.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11449_aim1_unit4
+    roams: false
+  61449004:
+    template: guildleve_11449_aim1_dodo_calibration
+    at: [-1691.500, -19.802, -1526.333, 4.800]
+    level: [40, 40]
+    unique_id: guildleve_11449_aim1_unit5
+    roams: false
+  61449005:
+    template: guildleve_11449_aim1_dodo_calibration
+    at: [-1697.500, -19.802, -1526.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11449_aim1_unit6
+    roams: false
+  61449006:
+    template: guildleve_11449_aim1_dodo_calibration
+    at: [-1688.500, -19.743, -1530.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11449_aim1_unit7
+    roams: false
+  61449007:
+    template: guildleve_11449_aim1_dodo_calibration
+    at: [-1700.500, -19.802, -1530.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11449_aim1_unit8
+    roams: false
+  61449008:
+    template: guildleve_11449_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1525.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11449_aim1_unit9
+    roams: false
+  61449009:
+    template: guildleve_11449_circle_anchor
+    at: [-1698.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11449_circle_0
+    roams: false
+  61449010:
+    template: guildleve_11449_circle_anchor
+    at: [-1690.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11449_circle_1
+    roams: false
+  61449011:
+    template: guildleve_11449_circle_anchor
+    at: [-1694.500, -19.900, -1529.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11449_circle_2
+    roams: false
+  61450000:
+    template: guildleve_11450_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1530.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11450_aim1_unit1
+    roams: false
+  61450001:
+    template: guildleve_11450_aim1_dodo_calibration
+    at: [-1692.500, -19.802, -1528.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11450_aim1_unit2
+    roams: false
+  61450002:
+    template: guildleve_11450_aim1_dodo_calibration
+    at: [-1696.500, -19.802, -1528.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11450_aim1_unit3
+    roams: false
+  61450003:
+    template: guildleve_11450_aim1_dodo_calibration
+    at: [-1698.500, -19.802, -1532.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11450_aim1_unit4
+    roams: false
+  61450004:
+    template: guildleve_11450_aim1_dodo_calibration
+    at: [-1691.500, -19.802, -1526.333, 4.800]
+    level: [40, 40]
+    unique_id: guildleve_11450_aim1_unit5
+    roams: false
+  61450005:
+    template: guildleve_11450_aim1_dodo_calibration
+    at: [-1697.500, -19.802, -1526.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11450_aim1_unit6
+    roams: false
+  61450006:
+    template: guildleve_11450_aim1_dodo_calibration
+    at: [-1688.500, -19.743, -1530.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11450_aim1_unit7
+    roams: false
+  61450007:
+    template: guildleve_11450_aim1_dodo_calibration
+    at: [-1700.500, -19.802, -1530.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11450_aim1_unit8
+    roams: false
+  61450008:
+    template: guildleve_11450_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1525.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11450_aim1_unit9
+    roams: false
+  61450009:
+    template: guildleve_11450_circle_anchor
+    at: [-1698.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11450_circle_0
+    roams: false
+  61450010:
+    template: guildleve_11450_circle_anchor
+    at: [-1690.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11450_circle_1
+    roams: false
+  61450011:
+    template: guildleve_11450_circle_anchor
+    at: [-1694.500, -19.900, -1529.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11450_circle_2
+    roams: false
+  61451000:
+    template: guildleve_11451_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1530.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11451_aim1_unit1
+    roams: false
+  61451001:
+    template: guildleve_11451_aim1_dodo_calibration
+    at: [-1692.500, -19.802, -1528.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11451_aim1_unit2
+    roams: false
+  61451002:
+    template: guildleve_11451_aim1_dodo_calibration
+    at: [-1696.500, -19.802, -1528.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11451_aim1_unit3
+    roams: false
+  61451003:
+    template: guildleve_11451_aim1_dodo_calibration
+    at: [-1698.500, -19.802, -1532.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11451_aim1_unit4
+    roams: false
+  61451004:
+    template: guildleve_11451_aim1_dodo_calibration
+    at: [-1691.500, -19.802, -1526.333, 4.800]
+    level: [40, 40]
+    unique_id: guildleve_11451_aim1_unit5
+    roams: false
+  61451005:
+    template: guildleve_11451_aim1_dodo_calibration
+    at: [-1697.500, -19.802, -1526.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11451_aim1_unit6
+    roams: false
+  61451006:
+    template: guildleve_11451_aim1_dodo_calibration
+    at: [-1688.500, -19.743, -1530.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11451_aim1_unit7
+    roams: false
+  61451007:
+    template: guildleve_11451_aim1_dodo_calibration
+    at: [-1700.500, -19.802, -1530.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11451_aim1_unit8
+    roams: false
+  61451008:
+    template: guildleve_11451_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1525.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11451_aim1_unit9
+    roams: false
+  61451009:
+    template: guildleve_11451_circle_anchor
+    at: [-1698.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11451_circle_0
+    roams: false
+  61451010:
+    template: guildleve_11451_circle_anchor
+    at: [-1690.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11451_circle_1
+    roams: false
+  61451011:
+    template: guildleve_11451_circle_anchor
+    at: [-1694.500, -19.900, -1529.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11451_circle_2
+    roams: false
+  61452000:
+    template: guildleve_11452_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1530.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11452_aim1_unit1
+    roams: false
+  61452001:
+    template: guildleve_11452_aim1_dodo_calibration
+    at: [-1692.500, -19.802, -1528.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11452_aim1_unit2
+    roams: false
+  61452002:
+    template: guildleve_11452_aim1_dodo_calibration
+    at: [-1696.500, -19.802, -1528.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11452_aim1_unit3
+    roams: false
+  61452003:
+    template: guildleve_11452_aim1_dodo_calibration
+    at: [-1698.500, -19.802, -1532.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11452_aim1_unit4
+    roams: false
+  61452004:
+    template: guildleve_11452_aim1_dodo_calibration
+    at: [-1691.500, -19.802, -1526.333, 4.800]
+    level: [40, 40]
+    unique_id: guildleve_11452_aim1_unit5
+    roams: false
+  61452005:
+    template: guildleve_11452_aim1_dodo_calibration
+    at: [-1697.500, -19.802, -1526.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11452_aim1_unit6
+    roams: false
+  61452006:
+    template: guildleve_11452_aim1_dodo_calibration
+    at: [-1688.500, -19.743, -1530.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11452_aim1_unit7
+    roams: false
+  61452007:
+    template: guildleve_11452_aim1_dodo_calibration
+    at: [-1700.500, -19.802, -1530.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11452_aim1_unit8
+    roams: false
+  61452008:
+    template: guildleve_11452_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1525.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11452_aim1_unit9
+    roams: false
+  61452009:
+    template: guildleve_11452_circle_anchor
+    at: [-1698.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11452_circle_0
+    roams: false
+  61452010:
+    template: guildleve_11452_circle_anchor
+    at: [-1690.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11452_circle_1
+    roams: false
+  61452011:
+    template: guildleve_11452_circle_anchor
+    at: [-1694.500, -19.900, -1529.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11452_circle_2
+    roams: false
+  61453000:
+    template: guildleve_11453_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1530.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11453_aim1_unit1
+    roams: false
+  61453001:
+    template: guildleve_11453_aim1_dodo_calibration
+    at: [-1692.500, -19.802, -1528.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11453_aim1_unit2
+    roams: false
+  61453002:
+    template: guildleve_11453_aim1_dodo_calibration
+    at: [-1696.500, -19.802, -1528.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11453_aim1_unit3
+    roams: false
+  61453003:
+    template: guildleve_11453_aim1_dodo_calibration
+    at: [-1698.500, -19.802, -1532.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11453_aim1_unit4
+    roams: false
+  61453004:
+    template: guildleve_11453_aim1_dodo_calibration
+    at: [-1691.500, -19.802, -1526.333, 4.800]
+    level: [40, 40]
+    unique_id: guildleve_11453_aim1_unit5
+    roams: false
+  61453005:
+    template: guildleve_11453_aim1_dodo_calibration
+    at: [-1697.500, -19.802, -1526.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11453_aim1_unit6
+    roams: false
+  61453006:
+    template: guildleve_11453_aim1_dodo_calibration
+    at: [-1688.500, -19.743, -1530.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11453_aim1_unit7
+    roams: false
+  61453007:
+    template: guildleve_11453_aim1_dodo_calibration
+    at: [-1700.500, -19.802, -1530.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11453_aim1_unit8
+    roams: false
+  61453008:
+    template: guildleve_11453_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1525.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11453_aim1_unit9
+    roams: false
+  61453009:
+    template: guildleve_11453_circle_anchor
+    at: [-1698.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11453_circle_0
+    roams: false
+  61453010:
+    template: guildleve_11453_circle_anchor
+    at: [-1690.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11453_circle_1
+    roams: false
+  61453011:
+    template: guildleve_11453_circle_anchor
+    at: [-1694.500, -19.900, -1529.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11453_circle_2
+    roams: false
+  61454000:
+    template: guildleve_11454_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1530.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11454_aim1_unit1
+    roams: false
+  61454001:
+    template: guildleve_11454_aim1_dodo_calibration
+    at: [-1692.500, -19.802, -1528.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11454_aim1_unit2
+    roams: false
+  61454002:
+    template: guildleve_11454_aim1_dodo_calibration
+    at: [-1696.500, -19.802, -1528.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11454_aim1_unit3
+    roams: false
+  61454003:
+    template: guildleve_11454_aim1_dodo_calibration
+    at: [-1698.500, -19.802, -1532.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11454_aim1_unit4
+    roams: false
+  61454004:
+    template: guildleve_11454_aim1_dodo_calibration
+    at: [-1691.500, -19.802, -1526.333, 4.800]
+    level: [40, 40]
+    unique_id: guildleve_11454_aim1_unit5
+    roams: false
+  61454005:
+    template: guildleve_11454_aim1_dodo_calibration
+    at: [-1697.500, -19.802, -1526.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11454_aim1_unit6
+    roams: false
+  61454006:
+    template: guildleve_11454_aim1_dodo_calibration
+    at: [-1688.500, -19.743, -1530.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11454_aim1_unit7
+    roams: false
+  61454007:
+    template: guildleve_11454_aim1_dodo_calibration
+    at: [-1700.500, -19.802, -1530.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11454_aim1_unit8
+    roams: false
+  61454008:
+    template: guildleve_11454_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1525.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11454_aim1_unit9
+    roams: false
+  61454009:
+    template: guildleve_11454_circle_anchor
+    at: [-1698.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11454_circle_0
+    roams: false
+  61454010:
+    template: guildleve_11454_circle_anchor
+    at: [-1690.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11454_circle_1
+    roams: false
+  61454011:
+    template: guildleve_11454_circle_anchor
+    at: [-1694.500, -19.900, -1529.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11454_circle_2
+    roams: false
+  61455000:
+    template: guildleve_11455_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1530.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11455_aim1_unit1
+    roams: false
+  61455001:
+    template: guildleve_11455_aim1_dodo_calibration
+    at: [-1692.500, -19.802, -1528.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11455_aim1_unit2
+    roams: false
+  61455002:
+    template: guildleve_11455_aim1_dodo_calibration
+    at: [-1696.500, -19.802, -1528.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11455_aim1_unit3
+    roams: false
+  61455003:
+    template: guildleve_11455_aim1_dodo_calibration
+    at: [-1698.500, -19.802, -1532.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11455_aim1_unit4
+    roams: false
+  61455004:
+    template: guildleve_11455_aim1_dodo_calibration
+    at: [-1691.500, -19.802, -1526.333, 4.800]
+    level: [40, 40]
+    unique_id: guildleve_11455_aim1_unit5
+    roams: false
+  61455005:
+    template: guildleve_11455_aim1_dodo_calibration
+    at: [-1697.500, -19.802, -1526.333, 0.000]
+    level: [40, 40]
+    unique_id: guildleve_11455_aim1_unit6
+    roams: false
+  61455006:
+    template: guildleve_11455_aim1_dodo_calibration
+    at: [-1688.500, -19.743, -1530.333, 1.200]
+    level: [40, 40]
+    unique_id: guildleve_11455_aim1_unit7
+    roams: false
+  61455007:
+    template: guildleve_11455_aim1_dodo_calibration
+    at: [-1700.500, -19.802, -1530.333, 2.400]
+    level: [40, 40]
+    unique_id: guildleve_11455_aim1_unit8
+    roams: false
+  61455008:
+    template: guildleve_11455_aim1_dodo_calibration
+    at: [-1694.500, -19.802, -1525.333, 3.600]
+    level: [40, 40]
+    unique_id: guildleve_11455_aim1_unit9
+    roams: false
+  61455009:
+    template: guildleve_11455_circle_anchor
+    at: [-1698.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11455_circle_0
+    roams: false
+  61455010:
+    template: guildleve_11455_circle_anchor
+    at: [-1690.500, -19.900, -1534.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11455_circle_1
+    roams: false
+  61455011:
+    template: guildleve_11455_circle_anchor
+    at: [-1694.500, -19.900, -1529.000, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_11455_circle_2
+    roams: false

@@ -1,0 +1,35 @@
+guildleve_id: 1004
+objective_mode: kill_all
+kill_objective_codes: [12001]
+content_area_name: SimpleContentGL1004
+faction:
+  id: 1
+  credit_reward: 10
+# Catalog mob display IDs 3206601 map to the actor classes with the same number minus 1000000.
+target_actor_classes_by_aim:
+  - [2206601]
+  - []
+  - []
+  - []
+markers:
+  - index: 0
+    zone_id: 128
+    x: 633.240
+    y: 42.180
+    z: -157.130
+    radius: 15.0
+    anchor_battle_npc_id: 64004012
+  - index: 1
+    zone_id: 128
+    x: 643.240
+    y: 42.180
+    z: -157.130
+    radius: 15.0
+    anchor_battle_npc_id: 64004013
+  - index: 2
+    zone_id: 128
+    x: 638.240
+    y: 42.180
+    z: -152.130
+    radius: 15.0
+    anchor_battle_npc_id: 64004014

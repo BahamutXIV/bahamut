@@ -1,0 +1,5 @@
+-----------------------------------
+-- Quest: Don't Hate the Messenger (Limsa Lominsa)
+-- Quest ID: 111431
+-- Quest Actor: Gcl105
+-----------------------------------

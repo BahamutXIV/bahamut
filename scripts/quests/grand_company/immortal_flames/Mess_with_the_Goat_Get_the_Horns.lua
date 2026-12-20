@@ -1,0 +1,5 @@
+-----------------------------------
+-- Quest: Mess with the Goat, Get the Horns
+-- Quest ID: 111834
+-- Quest Actor: Gcu702
+-----------------------------------

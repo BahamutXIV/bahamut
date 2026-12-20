@@ -1,0 +1,330 @@
+# Skirmish roster (scripts/data/skirmishes.lua). Classes, HP, fronts and
+# placements are calibrated for Locke's Lie; a front spread over several points
+# stands each shared point's members 5 yalms apart.
+templates:
+  skirmish_akoman:
+    id: 236000
+    pool: skirmish_2201707
+    script: skirmish_akoman
+    attributes:
+      private_area_name: SkirmishLockesLie
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 26000
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  skirmish_akomans_daewa:
+    id: 236001
+    pool: skirmish_2201708
+    script: skirmish_akomans_daewa
+    attributes:
+      private_area_name: SkirmishLockesLie
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 12000
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  skirmish_aetherbound_slave:
+    id: 236002
+    pool: skirmish_2202505
+    script: skirmish_aetherbound_slave
+    attributes:
+      private_area_name: SkirmishLockesLie
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 30000
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  skirmish_eurylochus:
+    id: 236003
+    pool: skirmish_2201507
+    script: skirmish_eurylochus
+    attributes:
+      private_area_name: SkirmishLockesLie
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 24000
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  skirmish_princess_of_pestilence:
+    id: 236004
+    pool: skirmish_2200611
+    script: skirmish_princess_of_pestilence
+    attributes:
+      private_area_name: SkirmishLockesLie
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 24000
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  skirmish_cactuar_jaques:
+    id: 236005
+    pool: skirmish_2200907
+    script: skirmish_cactuar_jaques
+    attributes:
+      private_area_name: SkirmishLockesLie
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 24000
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  skirmish_elder_longhorn:
+    id: 236006
+    pool: skirmish_2202310
+    script: skirmish_elder_longhorn
+    attributes:
+      private_area_name: SkirmishLockesLie
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 26000
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  skirmish_longhorn_billygoat:
+    id: 236007
+    pool: skirmish_2202311
+    script: skirmish_longhorn_billygoat
+    attributes:
+      private_area_name: SkirmishLockesLie
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 12000
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  skirmish_longhorn_nannygoat:
+    id: 236008
+    pool: skirmish_2202312
+    script: skirmish_longhorn_nannygoat
+    attributes:
+      private_area_name: SkirmishLockesLie
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 12000
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  skirmish_great_elm:
+    id: 236009
+    pool: skirmish_2202805
+    script: skirmish_great_elm
+    attributes:
+      private_area_name: SkirmishLockesLie
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 32767
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+spawns:
+  236000:
+    template: skirmish_akoman
+    at: [1112.302, 0.474, 1092.817, 2.351]
+    level: [55, 55]
+    unique_id: Skirmish_Akoman
+  236001:
+    template: skirmish_akomans_daewa
+    at: [1115.820, 0.474, 1096.371, 2.351]
+    level: [55, 55]
+    unique_id: Skirmish_Akomans_Daewa_1
+  236002:
+    template: skirmish_akomans_daewa
+    at: [1060.708, 0.579, 1099.448, 0.117]
+    level: [55, 55]
+    unique_id: Skirmish_Akomans_Daewa_2
+  236003:
+    template: skirmish_akomans_daewa
+    at: [1055.742, 0.579, 1100.032, 0.117]
+    level: [55, 55]
+    unique_id: Skirmish_Akomans_Daewa_3
+  236004:
+    template: skirmish_akomans_daewa
+    at: [1088.946, 0.058, 1105.387, -1.522]
+    level: [55, 55]
+    unique_id: Skirmish_Akomans_Daewa_4
+  236005:
+    template: skirmish_aetherbound_slave
+    at: [977.812, 0.446, 1070.278, -2.850]
+    level: [55, 55]
+    unique_id: Skirmish_Aetherbound_Slave
+  236006:
+    template: skirmish_eurylochus
+    at: [1055.067, 0.385, 964.432, -0.602]
+    level: [55, 55]
+    unique_id: Skirmish_Eurylochus
+  236007:
+    template: skirmish_princess_of_pestilence
+    at: [1050.945, 0.385, 961.600, -0.602]
+    level: [55, 55]
+    unique_id: Skirmish_Princess_Of_Pestilence
+  236008:
+    template: skirmish_cactuar_jaques
+    at: [1127.727, 0.846, 1039.583, 3.051]
+    level: [55, 55]
+    unique_id: Skirmish_Cactuar_Jaques
+  236009:
+    template: skirmish_elder_longhorn
+    at: [1006.346, 1.126, 1010.357, -0.598]
+    level: [55, 55]
+    unique_id: Skirmish_Elder_Longhorn
+  236010:
+    template: skirmish_longhorn_billygoat
+    at: [1002.214, 1.126, 1007.543, -0.598]
+    level: [55, 55]
+    unique_id: Skirmish_Longhorn_Billygoat_1
+  236011:
+    template: skirmish_longhorn_billygoat
+    at: [988.711, 1.471, 1028.607, 2.651]
+    level: [55, 55]
+    unique_id: Skirmish_Longhorn_Billygoat_2
+  236012:
+    template: skirmish_longhorn_nannygoat
+    at: [993.121, 1.471, 1030.963, 2.651]
+    level: [55, 55]
+    unique_id: Skirmish_Longhorn_Nannygoat_1
+  236013:
+    template: skirmish_longhorn_nannygoat
+    at: [1019.286, 0.670, 1012.389, -3.126]
+    level: [55, 55]
+    unique_id: Skirmish_Longhorn_Nannygoat_2
+  236014:
+    template: skirmish_great_elm
+    at: [1019.286, 0.670, 1012.389, -3.126]
+    level: [55, 55]
+    unique_id: Skirmish_Great_Elm

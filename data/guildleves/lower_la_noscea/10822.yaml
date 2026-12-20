@@ -1,0 +1,39 @@
+guildleve_id: 10822
+objective_mode: kill_all
+content_area_name: SimpleContentGL10822
+# Catalog display target 3206002 (Raging Ram) uses actor class 2206002
+# (SheepNormalStandard), the class of that name, as a calibration.
+target_actor_classes: [2206002]
+target_battle_npc_ids_by_aim:
+  - [60822000, 60822001, 60822002, 60822003, 60822004]
+  - []
+  - []
+  - []
+# Stage membership follows the catalog aims and the retail objective text.
+stages:
+  - [60822000, 60822001]
+  - [60822002, 60822003, 60822004]
+stage_markers: [0, 1]
+markers:
+  # Bahamut-authored encounter centers near Camp Bearded Rock.
+  - index: 0
+    zone_id: 128
+    x: -159.664
+    y: 60.453
+    z: 37.521
+    radius: 15.0
+    anchor_battle_npc_id: 60822005
+  - index: 1
+    zone_id: 128
+    x: -79.835
+    y: 53.309
+    z: 18.115
+    radius: 15.0
+    anchor_battle_npc_id: 60822006
+  - index: 2
+    zone_id: 128
+    x: -154.664
+    y: 60.453
+    z: 42.521
+    radius: 15.0
+    anchor_battle_npc_id: 60822007

@@ -1,0 +1,6 @@
+# Ruff lint for tools/ and the src/test Python tests: pyflakes (F) and
+# pycodestyle errors (E). E501 is off because `ruff format` owns wrapping.
+
+[lint]
+select = ["E", "F"]
+ignore = ["E501"]

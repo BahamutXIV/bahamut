@@ -1,0 +1,61 @@
+guildleve_id: 11709
+objective_mode: kill_all
+kill_objective_codes: [10071]
+content_area_name: SimpleContentGL11709
+# Actor classes carry the catalog display IDs; point, supply and defense members belong to no aim.
+target_actor_classes_by_aim:
+  - [2205607]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [61709000, 61709001, 61709002, 61709003, 61709004, 61709005, 61709006, 61709007, 61709008]
+  - []
+  - []
+  - []
+points:
+  - x: 1095.514
+    y: 248.267
+    z: -270.389
+    trigger: examine
+    chance: 50
+    ids: [61709000, 61709001, 61709002]
+    trap_ids: [61709012]
+  - x: 1264.211
+    y: 256.809
+    z: -182.886
+    trigger: examine
+    chance: 50
+    ids: [61709003, 61709004, 61709005]
+    trap_ids: [61709013]
+    after: 0
+  - x: 1121.053
+    y: 251.457
+    z: -51.079
+    trigger: examine
+    chance: 50
+    ids: [61709006, 61709007, 61709008]
+    trap_ids: [61709014]
+    after: 1
+markers:
+  - index: 0
+    zone_id: 171
+    x: 1095.514
+    y: 248.267
+    z: -270.389
+    radius: 15.0
+    anchor_battle_npc_id: 61709009
+  - index: 1
+    zone_id: 171
+    x: 1264.211
+    y: 256.809
+    z: -182.886
+    radius: 15.0
+    anchor_battle_npc_id: 61709010
+  - index: 2
+    zone_id: 171
+    x: 1121.053
+    y: 251.457
+    z: -51.079
+    radius: 15.0
+    anchor_battle_npc_id: 61709011

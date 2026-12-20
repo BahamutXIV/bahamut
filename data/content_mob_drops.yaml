@@ -1,0 +1,1845 @@
+# Kill drops for mobs a Behest or a guildleve spawns, keyed by actor class.
+# Such a mob rolls its class row when its own placement carries no loot.
+# No retail evidence covers these drops. A species that drops items as a field
+# mob repeats that field list; the others carry an element shard, crystal and
+# cluster by monster family plus family materials. A class that took over a leve
+# aim with neither keeps the list of the class it replaced. `chance` is a
+# percent, as in the zone loot lists.
+classes:
+  2100101:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: PUK_EGG, quantity: 1, chance: 1}
+    - {item: PUK_WING, quantity: 1, chance: 5}
+  2100104:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: PUK_EGG, quantity: 1, chance: 1}
+    - {item: PUK_WING, quantity: 1, chance: 5}
+  2100105:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: PUK_EGG, quantity: 1, chance: 1}
+    - {item: PUK_WING, quantity: 1, chance: 5}
+  2100301:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2100401:
+    - {item: FIRE_SHARD, quantity: 1, chance: 1.75}
+    - {item: WIND_SHARD, quantity: 1, chance: 3.5}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 1}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: HIPPOGRYPH_TALON, quantity: 1, chance: 4}
+    - {item: HIPPOGRYPH_SKIN, quantity: 1, chance: 3}
+    - {item: HIPPOGRYPH_SINEW, quantity: 1, chance: 4}
+  2100502:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: GRIDANIAN_CHESTNUT, quantity: 1, chance: 5}
+    - {item: GALAGO_MINT, quantity: 1, chance: 5}
+  2100503:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: GRIDANIAN_CHESTNUT, quantity: 1, chance: 5}
+    - {item: GALAGO_MINT, quantity: 1, chance: 5}
+  2100516:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: GRIDANIAN_CHESTNUT, quantity: 1, chance: 5}
+    - {item: GALAGO_MINT, quantity: 1, chance: 5}
+  2100601:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2100602:
+    - {item: FIRE_SHARD, quantity: 1, chance: 1.75}
+    - {item: WIND_SHARD, quantity: 1, chance: 3.5}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 1}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 1}
+    - {item: CHICKEN_BREAST, quantity: 1, chance: 5}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: CROW_FEATHER, quantity: 1, chance: 5}
+    - {item: GNAT_WING, quantity: 1, chance: 5}
+    - {item: BONE_CHIP, quantity: 1, chance: 5}
+    - {item: GNAT_FLETCHINGS, quantity: 1, chance: 4}
+  2100701:
+    - {item: FIRE_SHARD, quantity: 1, chance: 7}
+    - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: MUDSTONE, quantity: 1, chance: 3}
+    - {item: BASILISK_EGG, quantity: 1, chance: 1}
+    - {item: BASILISK_SKIN, quantity: 1, chance: 4}
+    - {item: PEISTE_SKIN, quantity: 1, chance: 4}
+  2100901:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2101307:
+    - {item: ICE_SHARD, quantity: 1, chance: 3.5}
+    - {item: WIND_SHARD, quantity: 1, chance: 1.75}
+    - {item: WATER_SHARD, quantity: 1, chance: 7}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 1}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+    - {item: EFT_TAIL, quantity: 1, chance: 4}
+  2101403:
+    - {item: EARTH_SHARD, quantity: 1, chance: 9}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: WOLF_FANG, quantity: 1, chance: 4}
+    - {item: WOLF_HIDE, quantity: 1, chance: 3}
+    - {item: WOLF_FUR, quantity: 1, chance: 4}
+  2101404:
+    - {item: FIRE_SHARD, quantity: 1, chance: 1.75}
+    - {item: WIND_SHARD, quantity: 1, chance: 3.5}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 1}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: BLOOD_CURRANTS, quantity: 1, chance: 5}
+    - {item: WOLF_FANG, quantity: 1, chance: 5}
+    - {item: HYENA_FANG, quantity: 1, chance: 3}
+    - {item: WOLF_HIDE, quantity: 1, chance: 5}
+    - {item: WOLF_FUR, quantity: 1, chance: 4}
+  2101409:
+    - {item: FIRE_SHARD, quantity: 1, chance: 1.75}
+    - {item: WIND_SHARD, quantity: 1, chance: 3.5}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 1}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 1}
+    - {item: PRICKLY_PINEAPPLE, quantity: 1, chance: 5}
+    - {item: WOLF_FANG, quantity: 1, chance: 5}
+    - {item: HYENA_FANG, quantity: 1, chance: 3}
+    - {item: WOLF_HIDE, quantity: 1, chance: 5}
+    - {item: WOLF_FUR, quantity: 1, chance: 4}
+  2101501:
+    - {item: FIRE_SHARD, quantity: 1, chance: 7}
+    - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: HOG_HIDE, quantity: 1, chance: 5}
+    - {item: BOAR_HIDE, quantity: 1, chance: 4}
+    - {item: BLACK_TRUFFLE, quantity: 1, chance: 5}
+  2101601:
+    - {item: FIRE_SHARD, quantity: 1, chance: 7}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: BOMB_ARM, quantity: 1, chance: 4}
+    - {item: BOMB_ASH, quantity: 1, chance: 6}
+  2101701:
+    - {item: FIRE_SHARD, quantity: 1, chance: 3.5}
+    - {item: ICE_SHARD, quantity: 1, chance: 1.75}
+    - {item: EARTH_SHARD, quantity: 1, chance: 7}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 1}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+    - {item: MARBLED_EYE, quantity: 1, chance: 4}
+    - {item: CHOCOBO_FEATHER, quantity: 1, chance: 5}
+    - {item: AHRIMAN_WING, quantity: 1, chance: 3}
+  2101901:
+    - {item: ICE_SHARD, quantity: 1, chance: 9}
+    - {item: EARTH_SHARD, quantity: 1, chance: 2.25}
+    - {item: WATER_SHARD, quantity: 1, chance: 4.5}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 1}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: ALDGOAT_CHUCK, quantity: 1, chance: 5}
+    - {item: CHOCOBO_FLY, quantity: 1, chance: 5}
+    - {item: SKULL_EYEPATCH_BLACK, quantity: 1, chance: 5}
+    - {item: BRONZE_CHAIN, quantity: 1, chance: 5}
+    - {item: EYE_OF_WATER, quantity: 1, chance: 5}
+    - {item: RADIANT_WATER_MORAINE, quantity: 1, chance: 5}
+    - {item: COTTON_BOLL, quantity: 1, chance: 5}
+    - {item: COCK_FEATHER, quantity: 1, chance: 5}
+    - {item: DODO_FEATHER, quantity: 1, chance: 5}
+    - {item: CROW_FEATHER, quantity: 1, chance: 5}
+    - {item: GNAT_WING, quantity: 1, chance: 5}
+    - {item: BONE_CHIP, quantity: 1, chance: 5}
+    - {item: SOILED_FEMUR, quantity: 1, chance: 5}
+    - {item: BAT_FANG, quantity: 1, chance: 5}
+    - {item: PUK_WING, quantity: 1, chance: 5}
+    - {item: SILVER_GOBLET, quantity: 1, chance: 5}
+  2102003:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2102007:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2102101:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2102105:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2102127:
+    - {item: FIRE_SHARD, quantity: 1, chance: 6}
+    - {item: ICE_SHARD, quantity: 1, chance: 3}
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 1}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.0625}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: TIN_ORE, quantity: 1, chance: 5}
+    - {item: COPPER_ORE, quantity: 1, chance: 5}
+  2102301:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2102302:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2102304:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2102601:
+    - {item: ICE_SHARD, quantity: 1, chance: 9}
+    - {item: EARTH_SHARD, quantity: 1, chance: 2.25}
+    - {item: WATER_SHARD, quantity: 1, chance: 4.5}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 1}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.0625}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: CINDERFOOT_OLIVE, quantity: 1, chance: 5}
+    - {item: CROW_FEATHER, quantity: 1, chance: 5}
+    - {item: BONE_CHIP, quantity: 1, chance: 5}
+    - {item: VITRIOL, quantity: 1, chance: 5}
+    - {item: IMP_WING, quantity: 1, chance: 5}
+  2102605:
+    - {item: ICE_SHARD, quantity: 1, chance: 7}
+    - {item: EARTH_SHARD, quantity: 1, chance: 1.75}
+    - {item: WATER_SHARD, quantity: 1, chance: 3.5}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 1}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 1}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: BLACK_PEPPER, quantity: 1, chance: 5}
+    - {item: WILDFOWL_FEATHER, quantity: 1, chance: 5}
+    - {item: CHOCOBO_FEATHER, quantity: 1, chance: 5}
+    - {item: DISABLING_POWDER, quantity: 1, chance: 4}
+    - {item: IMP_WING, quantity: 1, chance: 5}
+  2102701:
+    - {item: WIND_SHARD, quantity: 1, chance: 7}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 3.5}
+    - {item: WATER_SHARD, quantity: 1, chance: 1.75}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 1}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: COTTON_BOLL, quantity: 1, chance: 5}
+    - {item: FLAX, quantity: 1, chance: 5}
+    - {item: DODO_SKIN, quantity: 1, chance: 5}
+    - {item: GROWTH_FORMULA_ALPHA, quantity: 1, chance: 5}
+    - {item: RED_LANDTRAP_LEAF, quantity: 1, chance: 5}
+  2102705:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: COTTON_BOLL, quantity: 1, chance: 5}
+    - {item: FLAX, quantity: 1, chance: 5}
+    - {item: GROWTH_FORMULA_ALPHA, quantity: 1, chance: 5}
+  2103101:
+    - {item: ICE_SHARD, quantity: 1, chance: 4.5}
+    - {item: WIND_SHARD, quantity: 1, chance: 2.25}
+    - {item: WATER_SHARD, quantity: 1, chance: 9}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 1}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.0625}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WILDFOWL_FEATHER, quantity: 1, chance: 5}
+    - {item: GIGANTOAD_SKIN, quantity: 1, chance: 5}
+    - {item: MUDDY_WATER, quantity: 1, chance: 5}
+  2103401:
+    - {item: ICE_SHARD, quantity: 1, chance: 3.5}
+    - {item: WIND_SHARD, quantity: 1, chance: 1.75}
+    - {item: WATER_SHARD, quantity: 1, chance: 7}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 1}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+    - {item: PUDDING_FLESH, quantity: 1, chance: 5}
+    - {item: KUKURU_BEAN, quantity: 1, chance: 5}
+    - {item: SILVER_DUST, quantity: 1, chance: 5}
+    - {item: COAL_TAR, quantity: 1, chance: 5}
+    - {item: GOLD_STAINSAND, quantity: 1, chance: 4}
+  2103901:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2103903:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2104001:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: RAT_PELT, quantity: 1, chance: 5}
+    - {item: RAT_FUR, quantity: 1, chance: 5}
+  2104006:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: RAT_PELT, quantity: 1, chance: 5}
+    - {item: RAT_FUR, quantity: 1, chance: 5}
+  2104007:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: RAT_PELT, quantity: 1, chance: 5}
+    - {item: RAT_FUR, quantity: 1, chance: 5}
+  2104009:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: RAT_PELT, quantity: 1, chance: 5}
+    - {item: RAT_FUR, quantity: 1, chance: 5}
+  2104013:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: RAT_PELT, quantity: 1, chance: 5}
+    - {item: RAT_FUR, quantity: 1, chance: 5}
+  2104015:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: RAT_PELT, quantity: 1, chance: 5}
+    - {item: RAT_FUR, quantity: 1, chance: 5}
+  2104102:
+    - {item: WIND_SHARD, quantity: 1, chance: 9}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 4.5}
+    - {item: WATER_SHARD, quantity: 1, chance: 2.25}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 1}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.0625}
+    - {item: CHOCOBO_FLY, quantity: 1, chance: 5}
+    - {item: COTTON_BOLL, quantity: 1, chance: 5}
+    - {item: BAT_FANG, quantity: 1, chance: 4}
+    - {item: BAT_WING, quantity: 1, chance: 5}
+    - {item: BRONZE_ARROWHEADS, quantity: 1, chance: 5}
+  2104201:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: ALLAGAN_SNAIL, quantity: 1, chance: 3}
+  2104302:
+    - {item: ICE_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_SHARD, quantity: 1, chance: 3}
+    - {item: WATER_SHARD, quantity: 1, chance: 6}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 1}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.0625}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: MOLE_MEAT, quantity: 1, chance: 5}
+    - {item: POTION_OF_STRENGTH, quantity: 1, chance: 10}
+    - {item: UNDYED_HEMPEN_CLOTH, quantity: 1, chance: 15}
+    - {item: UNDYED_COTTON_CLOTH, quantity: 1, chance: 10}
+    - {item: HEMPEN_FENT, quantity: 1, chance: 5}
+    - {item: COTTON_FENT, quantity: 1, chance: 5}
+    - {item: HEMPEN_YARN, quantity: 1, chance: 20}
+    - {item: FORMIC_ACID, quantity: 1, chance: 5}
+  2104501:
+    - {item: ICE_SHARD, quantity: 1, chance: 4.5}
+    - {item: WIND_SHARD, quantity: 1, chance: 2.25}
+    - {item: WATER_SHARD, quantity: 1, chance: 9}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 1}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: OROBON_LIVER, quantity: 1, chance: 5}
+    - {item: SCALLOP_SHELL, quantity: 1, chance: 5}
+    - {item: MITER_SHELL, quantity: 1, chance: 5}
+    - {item: HAWKSBILL_SHELL, quantity: 1, chance: 5}
+  2104505:
+    - {item: WATER_SHARD, quantity: 1, chance: 7}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: OROBON_LIVER, quantity: 1, chance: 5}
+    - {item: JELLYFISH_UMBRELLA, quantity: 1, chance: 5}
+    - {item: BLACK_SOLE, quantity: 1, chance: 5}
+    - {item: BLUE_CORAL, quantity: 1, chance: 5}
+    - {item: SCALLOP_SHELL, quantity: 1, chance: 5}
+    - {item: MITER_SHELL, quantity: 1, chance: 5}
+    - {item: HAWKSBILL_SHELL, quantity: 1, chance: 5}
+  2104601:
+    - {item: EYE_OF_FIRE, quantity: 1, chance: 5}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 5}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 5}
+    - {item: FIRE_MORAINE, quantity: 1, chance: 5}
+    - {item: FIRE_SHARD, quantity: 1, chance: 5}
+    - {item: RADIANT_FIRE_MORAINE, quantity: 1, chance: 5}
+  2104901:
+    - {item: FIRE_SHARD, quantity: 1, chance: 7}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+    - {item: EYE_OF_EARTH, quantity: 1, chance: 5}
+    - {item: EARTH_MORAINE, quantity: 1, chance: 5}
+    - {item: RADIANT_EARTH_MORAINE, quantity: 1, chance: 5}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 5}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 5}
+    - {item: EARTH_SHARD, quantity: 1, chance: 5}
+  2105101:
+    - {item: WATER_SHARD, quantity: 1, chance: 9}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.5}
+  2105301:
+    - {item: WIND_SHARD, quantity: 1, chance: 7}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 3.5}
+    - {item: WATER_SHARD, quantity: 1, chance: 1.75}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 1}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: JELLYFISH_UMBRELLA, quantity: 1, chance: 5}
+    - {item: UNCULTURED_PEARL, quantity: 1, chance: 5}
+    - {item: SUNRISE_TELLIN, quantity: 1, chance: 5}
+    - {item: BLACKLIP_OYSTER, quantity: 1, chance: 5}
+    - {item: BEEHIVE_CHIP, quantity: 1, chance: 5}
+    - {item: BEESWAX, quantity: 1, chance: 5}
+    - {item: JELLYFISH_CNIDA, quantity: 1, chance: 5}
+    - {item: BEE_BASKET, quantity: 1, chance: 5}
+  2105307:
+    - {item: WIND_SHARD, quantity: 1, chance: 9}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: HONEY, quantity: 1, chance: 5}
+    - {item: SYRPHID_BASKET, quantity: 1, chance: 5}
+    - {item: MOKO_GRASS, quantity: 1, chance: 5}
+    - {item: COTTON_BOLL, quantity: 1, chance: 5}
+  2105401:
+    - {item: ICE_SHARD, quantity: 1, chance: 4.5}
+    - {item: WIND_SHARD, quantity: 1, chance: 2.25}
+    - {item: WATER_SHARD, quantity: 1, chance: 9}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 1}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.0625}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: JELLYFISH_UMBRELLA, quantity: 1, chance: 5}
+    - {item: FINGER_SHRIMP, quantity: 1, chance: 5}
+    - {item: SCALLOP_SHELL, quantity: 1, chance: 5}
+    - {item: JELLYFISH_HUMOURS, quantity: 1, chance: 5}
+    - {item: JELLYFISH_CNIDA, quantity: 1, chance: 5}
+  2105403:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: JELLYFISH_UMBRELLA, quantity: 1, chance: 5}
+    - {item: JELLYFISH_HUMOURS, quantity: 1, chance: 5}
+    - {item: JELLYFISH_CNIDA, quantity: 1, chance: 5}
+  2105404:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: JELLYFISH_UMBRELLA, quantity: 1, chance: 5}
+    - {item: JELLYFISH_HUMOURS, quantity: 1, chance: 5}
+    - {item: JELLYFISH_CNIDA, quantity: 1, chance: 5}
+  2105507:
+    - {item: ICE_SHARD, quantity: 1, chance: 7}
+    - {item: EARTH_SHARD, quantity: 1, chance: 1.75}
+    - {item: WATER_SHARD, quantity: 1, chance: 3.5}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 1}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 1}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: ROTHLYT_OYSTER, quantity: 1, chance: 5}
+    - {item: YELLOW_YARZON_LEG, quantity: 1, chance: 5}
+    - {item: BLUE_YARZON_LEG, quantity: 1, chance: 4}
+  2105601:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_SHARD, quantity: 1, chance: 6}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 3}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.0625}
+    - {item: MOKO_GRASS, quantity: 1, chance: 5}
+    - {item: SILEX, quantity: 1, chance: 5}
+    - {item: FINE_SAND, quantity: 1, chance: 5}
+    - {item: BEASTKIN_BLOOD, quantity: 1, chance: 5}
+    - {item: SPOKEN_BLOOD, quantity: 1, chance: 5}
+  2105605:
+    - {item: EARTH_SHARD, quantity: 1, chance: 9}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: COTTON_BOLL, quantity: 1, chance: 5}
+    - {item: FINE_SAND, quantity: 1, chance: 5}
+    - {item: SCALEKIN_BLOOD, quantity: 1, chance: 5}
+    - {item: SPOKEN_BLOOD, quantity: 1, chance: 5}
+  2105701:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: MOLE_MEAT, quantity: 1, chance: 3}
+    - {item: HEDGEMOLE_SPINE, quantity: 1, chance: 3}
+    - {item: MOLE_SINEW, quantity: 1, chance: 5}
+  2105702:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: MOLE_MEAT, quantity: 1, chance: 3}
+    - {item: HEDGEMOLE_SPINE, quantity: 1, chance: 3}
+    - {item: MOLE_SINEW, quantity: 1, chance: 5}
+  2105705:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: MOLE_MEAT, quantity: 1, chance: 3}
+    - {item: HEDGEMOLE_SPINE, quantity: 1, chance: 3}
+    - {item: MOLE_SINEW, quantity: 1, chance: 5}
+  2105706:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: MOLE_MEAT, quantity: 1, chance: 3}
+    - {item: HEDGEMOLE_SPINE, quantity: 1, chance: 3}
+    - {item: MOLE_SINEW, quantity: 1, chance: 5}
+  2105717:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: MOLE_MEAT, quantity: 1, chance: 3}
+    - {item: HEDGEMOLE_SPINE, quantity: 1, chance: 3}
+    - {item: MOLE_SINEW, quantity: 1, chance: 5}
+  2105801:
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 12}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+  2105901:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: SHRIEKSHROOM, quantity: 1, chance: 5}
+    - {item: BUFFALO_BEANS, quantity: 1, chance: 5}
+    - {item: KUKURU_BEAN, quantity: 1, chance: 3}
+    - {item: COTTON_BOLL, quantity: 1, chance: 8}
+  2106002:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2106009:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2106201:
+    - {item: FIRE_SHARD, quantity: 1, chance: 3}
+    - {item: WIND_SHARD, quantity: 1, chance: 6}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 1}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.0625}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: TIN_ORE, quantity: 1, chance: 5}
+    - {item: COPPER_ORE, quantity: 1, chance: 5}
+    - {item: SILVER_ORE, quantity: 1, chance: 5}
+    - {item: OBSIDIAN, quantity: 1, chance: 5}
+    - {item: ALUMEN, quantity: 1, chance: 5}
+  2106214:
+    - {item: FIRE_SHARD, quantity: 1, chance: 3}
+    - {item: WIND_SHARD, quantity: 1, chance: 6}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 1}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.0625}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+  2107604:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+  2107607:
+    - {item: ICE_SHARD, quantity: 1, chance: 3.5}
+    - {item: WIND_SHARD, quantity: 1, chance: 1.75}
+    - {item: WATER_SHARD, quantity: 1, chance: 7}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 1}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+    - {item: MEGALOCRAB_LEG, quantity: 1, chance: 3}
+    - {item: ROTHLYT_OYSTER, quantity: 1, chance: 5}
+    - {item: GREEN_MEGALOCRAB_SHELL, quantity: 1, chance: 5}
+    - {item: SEA_SAND, quantity: 1, chance: 5}
+    - {item: CRAB_OIL, quantity: 1, chance: 2}
+    - {item: BROWN_STAINSAND, quantity: 1, chance: 5}
+    - {item: RED_STAINSAND, quantity: 1, chance: 5}
+  2109901:
+    - {item: FIREPOT, quantity: 1, chance: 5}
+    - {item: OBSIDIAN, quantity: 1, chance: 5}
+  2109902:
+    - {item: WATER_SHARD, quantity: 1, chance: 9}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.5}
+  2200101:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: PUK_EGG, quantity: 1, chance: 1}
+    - {item: PUK_WING, quantity: 1, chance: 5}
+  2200103:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: PUK_EGG, quantity: 1, chance: 1}
+    - {item: PUK_WING, quantity: 1, chance: 5}
+  2200104:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: PUK_EGG, quantity: 1, chance: 1}
+    - {item: PUK_WING, quantity: 1, chance: 5}
+  2200105:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: PUK_EGG, quantity: 1, chance: 1}
+    - {item: PUK_WING, quantity: 1, chance: 5}
+  2200106:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: PUK_EGG, quantity: 1, chance: 1}
+    - {item: PUK_WING, quantity: 1, chance: 5}
+  2200107:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: PUK_EGG, quantity: 1, chance: 1}
+    - {item: PUK_WING, quantity: 1, chance: 5}
+  2200112:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: PUK_EGG, quantity: 1, chance: 1}
+    - {item: PUK_WING, quantity: 1, chance: 5}
+  2200301:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2200302:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2200401:
+    - {item: FIRE_SHARD, quantity: 1, chance: 1.75}
+    - {item: WIND_SHARD, quantity: 1, chance: 3.5}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 1}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: HIPPOGRYPH_TALON, quantity: 1, chance: 4}
+    - {item: HIPPOGRYPH_SKIN, quantity: 1, chance: 3}
+    - {item: HIPPOGRYPH_SINEW, quantity: 1, chance: 4}
+  2200501:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: GRIDANIAN_CHESTNUT, quantity: 1, chance: 5}
+    - {item: GALAGO_MINT, quantity: 1, chance: 5}
+  2200502:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: GRIDANIAN_CHESTNUT, quantity: 1, chance: 5}
+    - {item: GALAGO_MINT, quantity: 1, chance: 5}
+  2200503:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: GRIDANIAN_CHESTNUT, quantity: 1, chance: 5}
+    - {item: GALAGO_MINT, quantity: 1, chance: 5}
+  2200504:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: GRIDANIAN_CHESTNUT, quantity: 1, chance: 5}
+    - {item: GALAGO_MINT, quantity: 1, chance: 5}
+  2200601:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2200602:
+    - {item: FIRE_SHARD, quantity: 1, chance: 1.75}
+    - {item: WIND_SHARD, quantity: 1, chance: 3.5}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 1}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 1}
+    - {item: GNAT_WING, quantity: 1, chance: 5}
+    - {item: BONE_CHIP, quantity: 1, chance: 5}
+    - {item: GNAT_FLETCHINGS, quantity: 1, chance: 4}
+  2200603:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2200701:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2200702:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2200801:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+  2200901:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2201301:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2201302:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2201303:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2201307:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2201401:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WOLF_FANG, quantity: 1, chance: 4}
+    - {item: WOLF_HIDE, quantity: 1, chance: 3}
+    - {item: WOLF_FUR, quantity: 1, chance: 4}
+  2201402:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WOLF_FANG, quantity: 1, chance: 4}
+    - {item: WOLF_HIDE, quantity: 1, chance: 3}
+    - {item: WOLF_FUR, quantity: 1, chance: 4}
+  2201403:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WOLF_FANG, quantity: 1, chance: 4}
+    - {item: WOLF_HIDE, quantity: 1, chance: 3}
+    - {item: WOLF_FUR, quantity: 1, chance: 4}
+  2201404:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WOLF_FANG, quantity: 1, chance: 4}
+    - {item: WOLF_HIDE, quantity: 1, chance: 3}
+    - {item: WOLF_FUR, quantity: 1, chance: 4}
+  2201405:
+    - {item: FIRE_SHARD, quantity: 1, chance: 1.75}
+    - {item: WIND_SHARD, quantity: 1, chance: 3.5}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 1}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 1}
+    - {item: WOLF_FANG, quantity: 1, chance: 4}
+    - {item: HYENA_FANG, quantity: 1, chance: 3}
+    - {item: WOLF_HIDE, quantity: 1, chance: 3}
+    - {item: WOLF_FUR, quantity: 1, chance: 4}
+  2201413:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WOLF_FANG, quantity: 1, chance: 4}
+    - {item: WOLF_HIDE, quantity: 1, chance: 3}
+    - {item: WOLF_FUR, quantity: 1, chance: 4}
+  2201414:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WOLF_FANG, quantity: 1, chance: 4}
+    - {item: WOLF_HIDE, quantity: 1, chance: 3}
+    - {item: WOLF_FUR, quantity: 1, chance: 4}
+  2201419:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WOLF_FANG, quantity: 1, chance: 4}
+    - {item: WOLF_HIDE, quantity: 1, chance: 3}
+    - {item: WOLF_FUR, quantity: 1, chance: 4}
+  2201430:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WOLF_FANG, quantity: 1, chance: 4}
+    - {item: WOLF_HIDE, quantity: 1, chance: 3}
+    - {item: WOLF_FUR, quantity: 1, chance: 4}
+  2201501:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2201601:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2201602:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2201701:
+    - {item: ICE_SHARD, quantity: 1, chance: 12}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+  2201704:
+    - {item: FIRE_SHARD, quantity: 1, chance: 3.5}
+    - {item: ICE_SHARD, quantity: 1, chance: 1.75}
+    - {item: EARTH_SHARD, quantity: 1, chance: 7}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 1}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+    - {item: MARBLED_EYE, quantity: 1, chance: 4}
+    - {item: CHOCOBO_FEATHER, quantity: 1, chance: 5}
+    - {item: AHRIMAN_WING, quantity: 1, chance: 3}
+  2201803:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2201901:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2202001:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2202002:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2202003:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2202004:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2202101:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2202102:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2202105:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2202201:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2202202:
+    - {item: FIRE_SHARD, quantity: 1, chance: 7}
+    - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: PEISTE_SKIN, quantity: 1, chance: 4}
+    - {item: DRAKE_SKIN, quantity: 1, chance: 3}
+  2202205:
+    - {item: FIRE_SHARD, quantity: 1, chance: 7}
+    - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: PEISTE_SKIN, quantity: 1, chance: 4}
+    - {item: DRAKE_SKIN, quantity: 1, chance: 3}
+  2202209:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2202301:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2202302:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2202304:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2202305:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2202504:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2202601:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: IMP_WING, quantity: 1, chance: 5}
+  2202603:
+    - {item: ICE_SHARD, quantity: 1, chance: 12}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: IMP_WING, quantity: 1, chance: 5}
+  2202604:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: IMP_WING, quantity: 1, chance: 5}
+  2202605:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: IMP_WING, quantity: 1, chance: 5}
+  2202608:
+    - {item: ICE_SHARD, quantity: 1, chance: 7}
+    - {item: EARTH_SHARD, quantity: 1, chance: 1.75}
+    - {item: WATER_SHARD, quantity: 1, chance: 3.5}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 1}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 1}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: BLACK_PEPPER, quantity: 1, chance: 5}
+    - {item: WILDFOWL_FEATHER, quantity: 1, chance: 5}
+    - {item: CHOCOBO_FEATHER, quantity: 1, chance: 5}
+    - {item: DISABLING_POWDER, quantity: 1, chance: 4}
+    - {item: IMP_WING, quantity: 1, chance: 5}
+  2202701:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: COTTON_BOLL, quantity: 1, chance: 5}
+    - {item: FLAX, quantity: 1, chance: 5}
+    - {item: GROWTH_FORMULA_ALPHA, quantity: 1, chance: 5}
+  2202702:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: COTTON_BOLL, quantity: 1, chance: 5}
+    - {item: FLAX, quantity: 1, chance: 5}
+    - {item: GROWTH_FORMULA_ALPHA, quantity: 1, chance: 5}
+  2202705:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: COTTON_BOLL, quantity: 1, chance: 5}
+    - {item: FLAX, quantity: 1, chance: 5}
+    - {item: GROWTH_FORMULA_ALPHA, quantity: 1, chance: 5}
+  2202706:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: COTTON_BOLL, quantity: 1, chance: 5}
+    - {item: FLAX, quantity: 1, chance: 5}
+    - {item: GROWTH_FORMULA_ALPHA, quantity: 1, chance: 5}
+  2202707:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: COTTON_BOLL, quantity: 1, chance: 5}
+    - {item: FLAX, quantity: 1, chance: 5}
+    - {item: GROWTH_FORMULA_ALPHA, quantity: 1, chance: 5}
+  2203001:
+    - {item: FIRE_SHARD, quantity: 1, chance: 3.5}
+    - {item: ICE_SHARD, quantity: 1, chance: 1.75}
+    - {item: EARTH_SHARD, quantity: 1, chance: 7}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 1}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+    - {item: OGRE_PUMPKIN, quantity: 1, chance: 5}
+    - {item: FORMIC_ACID, quantity: 1, chance: 5}
+  2203101:
+    - {item: ICE_SHARD, quantity: 1, chance: 3.5}
+    - {item: WIND_SHARD, quantity: 1, chance: 1.75}
+    - {item: WATER_SHARD, quantity: 1, chance: 7}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 1}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+    - {item: WILDFOWL_FEATHER, quantity: 1, chance: 5}
+    - {item: GIGANTOAD_SKIN, quantity: 1, chance: 5}
+    - {item: MUDDY_WATER, quantity: 1, chance: 5}
+  2203104:
+    - {item: ICE_SHARD, quantity: 1, chance: 3.5}
+    - {item: WIND_SHARD, quantity: 1, chance: 1.75}
+    - {item: WATER_SHARD, quantity: 1, chance: 7}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 1}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+    - {item: WILDFOWL_FEATHER, quantity: 1, chance: 5}
+    - {item: GIGANTOAD_SKIN, quantity: 1, chance: 5}
+    - {item: MUDDY_WATER, quantity: 1, chance: 5}
+  2203203:
+    - {item: ICE_SHARD, quantity: 1, chance: 12}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+  2203302:
+    - {item: EARTH_SHARD, quantity: 1, chance: 7}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+    - {item: GOOBBUE_SKIN, quantity: 1, chance: 4}
+  2203407:
+    - {item: ICE_SHARD, quantity: 1, chance: 12}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+  2203408:
+    - {item: ICE_SHARD, quantity: 1, chance: 12}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+  2203504:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2203505:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2203901:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2203902:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2203903:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2203904:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2204001:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: RAT_PELT, quantity: 1, chance: 5}
+    - {item: RAT_FUR, quantity: 1, chance: 5}
+  2204002:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: RAT_PELT, quantity: 1, chance: 5}
+    - {item: RAT_FUR, quantity: 1, chance: 5}
+  2204006:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: RAT_PELT, quantity: 1, chance: 5}
+    - {item: RAT_FUR, quantity: 1, chance: 5}
+  2204007:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: RAT_PELT, quantity: 1, chance: 5}
+    - {item: RAT_FUR, quantity: 1, chance: 5}
+  2204008:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: RAT_PELT, quantity: 1, chance: 5}
+    - {item: RAT_FUR, quantity: 1, chance: 5}
+  2204009:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: RAT_PELT, quantity: 1, chance: 5}
+    - {item: RAT_FUR, quantity: 1, chance: 5}
+  2204012:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: RAT_PELT, quantity: 1, chance: 5}
+    - {item: RAT_FUR, quantity: 1, chance: 5}
+  2204013:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: RAT_PELT, quantity: 1, chance: 5}
+    - {item: RAT_FUR, quantity: 1, chance: 5}
+  2204015:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: RAT_PELT, quantity: 1, chance: 5}
+    - {item: RAT_FUR, quantity: 1, chance: 5}
+  2204021:
+    - {item: FIRE_SHARD, quantity: 1, chance: 3.5}
+    - {item: ICE_SHARD, quantity: 1, chance: 1.75}
+    - {item: EARTH_SHARD, quantity: 1, chance: 7}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 1}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+    - {item: DORMOUSE_PELT, quantity: 1, chance: 5}
+    - {item: DORMOUSE_FUR, quantity: 1, chance: 5}
+  2204101:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: BAT_FANG, quantity: 1, chance: 4}
+    - {item: RAT_PELT, quantity: 1, chance: 5}
+    - {item: RAT_FUR, quantity: 1, chance: 5}
+    - {item: BAT_WING, quantity: 1, chance: 5}
+  2204102:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: BAT_FANG, quantity: 1, chance: 4}
+    - {item: RAT_PELT, quantity: 1, chance: 5}
+    - {item: RAT_FUR, quantity: 1, chance: 5}
+    - {item: BAT_WING, quantity: 1, chance: 5}
+  2204104:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: BAT_FANG, quantity: 1, chance: 4}
+    - {item: BAT_WING, quantity: 1, chance: 5}
+  2204202:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: ALLAGAN_SNAIL, quantity: 1, chance: 3}
+  2204203:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: ALLAGAN_SNAIL, quantity: 1, chance: 3}
+  2204204:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: ALLAGAN_SNAIL, quantity: 1, chance: 3}
+  2204210:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: ALLAGAN_SNAIL, quantity: 1, chance: 3}
+  2204301:
+    - {item: ICE_SHARD, quantity: 1, chance: 12}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: UNDYED_HEMPEN_CLOTH, quantity: 1, chance: 15}
+    - {item: HEMPEN_YARN, quantity: 1, chance: 20}
+    - {item: FORMIC_ACID, quantity: 1, chance: 5}
+  2204305:
+    - {item: ICE_SHARD, quantity: 1, chance: 12}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: UNDYED_HEMPEN_CLOTH, quantity: 1, chance: 15}
+    - {item: HEMPEN_YARN, quantity: 1, chance: 20}
+    - {item: FORMIC_ACID, quantity: 1, chance: 5}
+  2204501:
+    - {item: ICE_SHARD, quantity: 1, chance: 4.5}
+    - {item: WIND_SHARD, quantity: 1, chance: 2.25}
+    - {item: WATER_SHARD, quantity: 1, chance: 9}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 1}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: OROBON_LIVER, quantity: 1, chance: 5}
+    - {item: SCALLOP_SHELL, quantity: 1, chance: 5}
+    - {item: MITER_SHELL, quantity: 1, chance: 5}
+    - {item: HAWKSBILL_SHELL, quantity: 1, chance: 5}
+  2204502:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+  2204504:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+  2204601:
+    - {item: ICE_SHARD, quantity: 1, chance: 12}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+  2204701:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+  2204801:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2204802:
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 12}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+  2204901:
+    - {item: ICE_SHARD, quantity: 1, chance: 12}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+  2204902:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2205001:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+  2205002:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2205005:
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 12}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+  2205101:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2205301:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: BEEHIVE_CHIP, quantity: 1, chance: 5}
+    - {item: BEESWAX, quantity: 1, chance: 5}
+    - {item: BEE_BASKET, quantity: 1, chance: 5}
+  2205302:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: BEEHIVE_CHIP, quantity: 1, chance: 5}
+    - {item: BEESWAX, quantity: 1, chance: 5}
+    - {item: BEE_BASKET, quantity: 1, chance: 5}
+  2205303:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: BEEHIVE_CHIP, quantity: 1, chance: 5}
+    - {item: BEESWAX, quantity: 1, chance: 5}
+    - {item: BEE_BASKET, quantity: 1, chance: 5}
+  2205304:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: SYRPHID_BASKET, quantity: 1, chance: 5}
+  2205306:
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 12}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: SYRPHID_BASKET, quantity: 1, chance: 5}
+  2205307:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: MIDGE_BASKET, quantity: 1, chance: 5}
+  2205308:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: MIDGE_BASKET, quantity: 1, chance: 5}
+  2205401:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: JELLYFISH_UMBRELLA, quantity: 1, chance: 5}
+    - {item: JELLYFISH_HUMOURS, quantity: 1, chance: 5}
+    - {item: JELLYFISH_CNIDA, quantity: 1, chance: 5}
+  2205402:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: JELLYFISH_UMBRELLA, quantity: 1, chance: 5}
+    - {item: JELLYFISH_HUMOURS, quantity: 1, chance: 5}
+    - {item: JELLYFISH_CNIDA, quantity: 1, chance: 5}
+  2205404:
+    - {item: ICE_SHARD, quantity: 1, chance: 3.5}
+    - {item: WIND_SHARD, quantity: 1, chance: 1.75}
+    - {item: WATER_SHARD, quantity: 1, chance: 7}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 1}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+    - {item: JELLYFISH_UMBRELLA, quantity: 1, chance: 5}
+    - {item: FINGER_SHRIMP, quantity: 1, chance: 5}
+    - {item: UNCULTURED_PEARL, quantity: 1, chance: 5}
+    - {item: SUNRISE_TELLIN, quantity: 1, chance: 5}
+    - {item: BLACKLIP_OYSTER, quantity: 1, chance: 5}
+    - {item: JELLYFISH_HUMOURS, quantity: 1, chance: 5}
+    - {item: JELLYFISH_CNIDA, quantity: 1, chance: 5}
+  2205501:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: YELLOW_YARZON_LEG, quantity: 1, chance: 5}
+  2205507:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: YELLOW_YARZON_LEG, quantity: 1, chance: 5}
+  2205509:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: YELLOW_YARZON_LEG, quantity: 1, chance: 5}
+  2205601:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: MOKO_GRASS, quantity: 1, chance: 5}
+    - {item: SILEX, quantity: 1, chance: 5}
+    - {item: FINE_SAND, quantity: 1, chance: 5}
+    - {item: BEASTKIN_BLOOD, quantity: 1, chance: 5}
+    - {item: SPOKEN_BLOOD, quantity: 1, chance: 5}
+  2205602:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: MOKO_GRASS, quantity: 1, chance: 5}
+    - {item: SILEX, quantity: 1, chance: 5}
+    - {item: FINE_SAND, quantity: 1, chance: 5}
+    - {item: BEASTKIN_BLOOD, quantity: 1, chance: 5}
+    - {item: SPOKEN_BLOOD, quantity: 1, chance: 5}
+  2205606:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: MOKO_GRASS, quantity: 1, chance: 5}
+    - {item: SILEX, quantity: 1, chance: 5}
+    - {item: FINE_SAND, quantity: 1, chance: 5}
+    - {item: BEASTKIN_BLOOD, quantity: 1, chance: 5}
+    - {item: SPOKEN_BLOOD, quantity: 1, chance: 5}
+  2205607:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: MOKO_GRASS, quantity: 1, chance: 5}
+    - {item: SILEX, quantity: 1, chance: 5}
+    - {item: FINE_SAND, quantity: 1, chance: 5}
+    - {item: BEASTKIN_BLOOD, quantity: 1, chance: 5}
+    - {item: SPOKEN_BLOOD, quantity: 1, chance: 5}
+  2205701:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: MOLE_MEAT, quantity: 1, chance: 3}
+    - {item: RAT_TAIL, quantity: 1, chance: 5}
+    - {item: HEDGEMOLE_SPINE, quantity: 1, chance: 3}
+    - {item: RAT_PELT, quantity: 1, chance: 5}
+    - {item: RAT_FUR, quantity: 1, chance: 5}
+    - {item: MOLE_SINEW, quantity: 1, chance: 5}
+  2205702:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: MOLE_MEAT, quantity: 1, chance: 3}
+    - {item: HEDGEMOLE_SPINE, quantity: 1, chance: 3}
+    - {item: MOLE_SINEW, quantity: 1, chance: 5}
+  2205704:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: MOLE_MEAT, quantity: 1, chance: 3}
+    - {item: HEDGEMOLE_SPINE, quantity: 1, chance: 3}
+    - {item: MOLE_SINEW, quantity: 1, chance: 5}
+  2205705:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: MOLE_MEAT, quantity: 1, chance: 3}
+    - {item: HEDGEMOLE_SPINE, quantity: 1, chance: 3}
+    - {item: MOLE_SINEW, quantity: 1, chance: 5}
+  2205706:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: MOLE_MEAT, quantity: 1, chance: 3}
+    - {item: HEDGEMOLE_SPINE, quantity: 1, chance: 3}
+    - {item: MOLE_SINEW, quantity: 1, chance: 5}
+  2205710:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: MOLE_MEAT, quantity: 1, chance: 3}
+    - {item: HEDGEMOLE_SPINE, quantity: 1, chance: 3}
+    - {item: MOLE_SINEW, quantity: 1, chance: 5}
+  2205801:
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 12}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+  2205803:
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 12}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+  2205901:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: SHRIEKSHROOM, quantity: 1, chance: 5}
+    - {item: BUFFALO_BEANS, quantity: 1, chance: 5}
+    - {item: KUKURU_BEAN, quantity: 1, chance: 3}
+    - {item: COTTON_BOLL, quantity: 1, chance: 8}
+  2205902:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: SHRIEKSHROOM, quantity: 1, chance: 5}
+    - {item: BUFFALO_BEANS, quantity: 1, chance: 5}
+    - {item: KUKURU_BEAN, quantity: 1, chance: 3}
+    - {item: COTTON_BOLL, quantity: 1, chance: 8}
+  2206002:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2206004:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2206007:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2206009:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2206010:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2206011:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2206201:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2206202:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2206209:
+    - {item: FIRE_SHARD, quantity: 1, chance: 3}
+    - {item: WIND_SHARD, quantity: 1, chance: 6}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 1}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.0625}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: TIN_ORE, quantity: 1, chance: 5}
+    - {item: COPPER_ORE, quantity: 1, chance: 5}
+    - {item: SILVER_ORE, quantity: 1, chance: 5}
+    - {item: OBSIDIAN, quantity: 1, chance: 5}
+    - {item: ALUMEN, quantity: 1, chance: 5}
+  2206301:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2206401:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: IXALI_WILLOWKNOT, quantity: 1, chance: 5}
+    - {item: IXALI_MAPLEKNOT, quantity: 1, chance: 5}
+    - {item: IXALI_EBONKNOT, quantity: 1, chance: 5}
+  2206402:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: IXALI_WILLOWKNOT, quantity: 1, chance: 5}
+    - {item: IXALI_MAPLEKNOT, quantity: 1, chance: 5}
+    - {item: IXALI_EBONKNOT, quantity: 1, chance: 5}
+  2206403:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: IXALI_WILLOWKNOT, quantity: 1, chance: 5}
+    - {item: IXALI_MAPLEKNOT, quantity: 1, chance: 5}
+    - {item: IXALI_EBONKNOT, quantity: 1, chance: 5}
+  2206432:
+    - {item: WIND_SHARD, quantity: 1, chance: 9}
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 4.5}
+    - {item: WATER_SHARD, quantity: 1, chance: 2.25}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 1}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.125}
+    - {item: IXALI_WILLOWKNOT, quantity: 1, chance: 5}
+    - {item: IXALI_MAPLEKNOT, quantity: 1, chance: 5}
+    - {item: IXALI_EBONKNOT, quantity: 1, chance: 5}
+  2206433:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: IXALI_WILLOWKNOT, quantity: 1, chance: 5}
+    - {item: IXALI_MAPLEKNOT, quantity: 1, chance: 5}
+    - {item: IXALI_EBONKNOT, quantity: 1, chance: 5}
+  2206434:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: IXALI_WILLOWKNOT, quantity: 1, chance: 5}
+    - {item: IXALI_MAPLEKNOT, quantity: 1, chance: 5}
+    - {item: IXALI_EBONKNOT, quantity: 1, chance: 5}
+  2206435:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: IXALI_WILLOWKNOT, quantity: 1, chance: 5}
+    - {item: IXALI_MAPLEKNOT, quantity: 1, chance: 5}
+    - {item: IXALI_EBONKNOT, quantity: 1, chance: 5}
+  2206501:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2206505:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2206506:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2206507:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2206509:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2206513:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2206514:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2206515:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2206542:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2206543:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2206601:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2206623:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2206624:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2206625:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2206701:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2206702:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2206703:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2206704:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2207601:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+  2207603:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+  2207604:
+    - {item: ICE_SHARD, quantity: 1, chance: 3.5}
+    - {item: WIND_SHARD, quantity: 1, chance: 1.75}
+    - {item: WATER_SHARD, quantity: 1, chance: 7}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 1}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 0.5}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.5}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+    - {item: MEGALOCRAB_LEG, quantity: 1, chance: 3}
+    - {item: MALM_KELP, quantity: 1, chance: 5}
+    - {item: GREEN_MEGALOCRAB_SHELL, quantity: 1, chance: 5}
+    - {item: CRAB_OIL, quantity: 1, chance: 2}
+    - {item: GREEN_STAINSAND, quantity: 1, chance: 5}
+    - {item: BLUE_STAINSAND, quantity: 1, chance: 5}
+    - {item: SILVER_FISH_HOOK, quantity: 1, chance: 5}
+  2207606:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+  2209003:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+  2209004:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2209901:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2209902:
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 12}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+  2210001:
+    - {item: ICE_SHARD, quantity: 1, chance: 12}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+  2280101:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2280105:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+  2280107:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2280108:
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 12}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+  2280109:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+  2280110:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2280111:
+    - {item: ICE_SHARD, quantity: 1, chance: 12}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+  2280114:
+    - {item: FIRE_SHARD, quantity: 1, chance: 7}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+    - {item: UNDYED_VELVETEEN, quantity: 1, chance: 3}
+    - {item: COTTON_YARN, quantity: 1, chance: 5}
+  2280117:
+    - {item: ICE_SHARD, quantity: 1, chance: 12}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+  2280120:
+    - {item: ICE_SHARD, quantity: 1, chance: 7}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 1}
+    - {item: UNDYED_VELVETEEN, quantity: 1, chance: 3}
+    - {item: COTTON_YARN, quantity: 1, chance: 5}
+    - {item: BUFFALO_LEATHER, quantity: 1, chance: 5}
+  2280121:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+  2280122:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2280125:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2280131:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2280132:
+    - {item: LIGHTNING_SHARD, quantity: 1, chance: 12}
+    - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+    - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+  2280133:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+  2280194:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  2280195:
+    - {item: ICE_SHARD, quantity: 1, chance: 12}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+  2280203:
+    - {item: EARTH_SHARD, quantity: 1, chance: 12}
+    - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+    - {item: EARTH_CLUSTER, quantity: 1, chance: 0.25}
+  2280207:
+    - {item: ICE_SHARD, quantity: 1, chance: 12}
+    - {item: ICE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+  2280211:
+    - {item: WATER_SHARD, quantity: 1, chance: 12}
+    - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+  2289044:
+    - {item: FIRE_SHARD, quantity: 1, chance: 12}
+    - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+    - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+  9111237:
+    - {item: WIND_SHARD, quantity: 1, chance: 12}
+    - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+    - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}

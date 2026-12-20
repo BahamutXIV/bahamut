@@ -1,0 +1,9 @@
+{% import "lua_tables.j2" as lua %}
+-----------------------------------
+-- {{ title }}
+-- GENERATED from {{ origin }}; names pinned in {{ source }}. Do not edit.
+-----------------------------------
+
+{{ "bahamut".ljust(primary.name | length) }} = bahamut or {}
+{{ primary.name }} = {{ primary.name }} or {}
+{{ lua.tables(tables) -}}

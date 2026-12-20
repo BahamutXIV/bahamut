@@ -1,0 +1,40 @@
+{% set cap = (fields | selectattr("path", "equalto", primary.name ~ ".promotionCap") | selectattr("value", "number") | first).value %}
+{% set steps = (fields | selectattr("path", "equalto", primary.name ~ ".promotion") | selectattr("entries") | first).entries %}
+{% set seals = (fields | selectattr("path", "equalto", primary.name ~ ".rankSealCap") | selectattr("entries") | first).entries %}
+#pragma once
+
+// GENERATED from {{ source }}. Do not edit.
+#include <array>
+#include <cstdint>
+
+namespace bahamut::map
+{
+
+inline constexpr {{ underlying }} kGrandCompanyPromotionCap = {{ cap }}U;
+
+struct GrandCompanyPromotionStep
+{
+    {{ underlying }} rank;
+    {{ underlying }} nextRank;
+    {{ underlying }} sealCost;
+};
+
+struct GrandCompanyRankSealCap
+{
+    {{ underlying }} rank;
+    {{ underlying }} sealCap;
+};
+
+inline constexpr std::array<GrandCompanyPromotionStep, {{ steps | length }}> kGrandCompanyPromotionSteps = {{ '{{' }}
+{% for step in steps %}
+    { {{ step.key[1:-1] }}U, {{ step.value.nextRank }}U, {{ step.value.sealCost }}U },
+{% endfor %}
+{{ '}};' }}
+
+inline constexpr std::array<GrandCompanyRankSealCap, {{ seals | length }}> kGrandCompanyRankSealCaps = {{ '{{' }}
+{% for seal in seals %}
+    { {{ seal.key[1:-1] }}U, {{ seal.value }}U },
+{% endfor %}
+{{ '}};' }}
+
+} // namespace bahamut::map

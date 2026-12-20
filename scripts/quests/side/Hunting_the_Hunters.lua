@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: Hunting the Hunters
+-- Quest ID: 110667
+-- Quest Actor: Etc2g3
+-- Wiki: https://bahamut.miraheze.org/wiki/Hunting_the_Hunters
+-----------------------------------

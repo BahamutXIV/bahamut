@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: >-
+    equipmentSlot and equipmentParameter are pinned here; appearanceSlot binds
+    the CharacterAppearanceSlot enumerators of src/map/actor/character_state.h.
+    The slot domains differ: MAIN_HAND is 0 in equipmentSlot and 5 in
+    appearanceSlot; pin manifest is the source
+  lua:
+    table: bahamut.equipmentSlot
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/equipment.lua
+      title: Equipment
+
+values:
+  MAIN_HAND: 0
+  OFF_HAND: 1
+  THROWING_WEAPON: 4
+  PACK: 5
+  POUCH: 6
+  HEAD: 8
+  UNDERSHIRT: 9
+  BODY: 10
+  UNDERGARMENT: 11
+  LEGS: 12
+  HANDS: 13
+  FEET: 14
+  WAIST: 15
+  NECK: 16
+  EARS: 17
+  WRIST: 19
+  RIGHT_FINGER: 21
+  LEFT_FINGER: 22
+
+tables:
+  - lua:
+      table: bahamut.equipmentParameter
+    values:
+      HP: 15001
+      MP: 15002
+      STRENGTH: 15004
+      VITALITY: 15005
+      DEXTERITY: 15006
+      INTELLIGENCE: 15007
+      MIND: 15008
+      PIETY: 15009
+      ACCURACY: 15016
+      EVASION: 15017
+      ATTACK_POWER: 15018
+      DEFENSE: 15019
+      CRITICAL_HIT_RATING: 15020
+      ATTACK_MAGIC_POTENCY: 15024
+      HEALING_MAGIC_POTENCY: 15025
+      MAGIC_ACCURACY: 15028
+      MAGIC_EVASION: 15029
+  - lua:
+      table: bahamut.appearanceSlot
+    native:
+      header: src/map/actor/character_state.h
+      enum: CharacterAppearanceSlot
+    values:
+      SIZE: Size
+      COLOR_INFO: ColorInfo
+      FACE_INFO: FaceInfo
+      HIGHLIGHT_HAIR: HighlightHair
+      VOICE: Voice
+      MAIN_HAND: MainHand
+      OFF_HAND: OffHand
+      SP_MAIN_HAND: SpMainHand
+      SP_OFF_HAND: SpOffHand
+      THROWING: Throwing
+      PACK: Pack
+      POUCH: Pouch
+      HEAD_GEAR: HeadGear
+      BODY_GEAR: BodyGear
+      LEGS_GEAR: LegsGear
+      HANDS_GEAR: HandsGear
+      FEET_GEAR: FeetGear
+      WAIST_GEAR: WaistGear
+      NECK_GEAR: NeckGear
+      LEFT_EAR: LeftEar
+      RIGHT_EAR: RightEar
+      RIGHT_WRIST: RightWrist
+      LEFT_WRIST: LeftWrist
+      RIGHT_RING_FINGER: RightRingFinger
+      LEFT_RING_FINGER: LeftRingFinger
+      RIGHT_INDEX_FINGER: RightIndexFinger
+      LEFT_INDEX_FINGER: LeftIndexFinger
+      UNKNOWN: Unknown

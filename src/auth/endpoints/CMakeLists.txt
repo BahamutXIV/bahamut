@@ -1,0 +1,9 @@
+target_sources(bahamut_auth_core
+    PRIVATE
+        accounts_post.cpp
+        admin_reset_lockout.cpp
+        healthz.cpp
+        session_current.cpp
+        sessions_post.cpp
+        sessions_post_response.cpp
+)

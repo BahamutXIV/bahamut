@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: A Relic Reborn
+-- Quest ID: 110868
+-- Quest Actor: Etc106
+-- Wiki: https://bahamut.miraheze.org/wiki/A_Relic_Reborn
+-----------------------------------

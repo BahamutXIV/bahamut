@@ -1,0 +1,878 @@
+templates:
+  path_companion:
+    id: 240000
+    pool: path_companion
+    script: path_companion
+    attributes:
+      # hp 2400 is an ally calibration; retail Bowl runs show the
+      # companion fighting beside the player but do not establish its health value.
+      private_area_name: SimpleContentMan30803
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 2400
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  tempered_captive_1:
+    id: 240001
+    pool: tempered_captive_1
+    script: tempered_captive_1
+    attributes:
+      private_area_name: SimpleContentMan30803
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  tempered_captive_2:
+    id: 240002
+    pool: tempered_captive_2
+    script: tempered_captive_2
+    attributes:
+      private_area_name: SimpleContentMan30803
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  tempered_captive_3:
+    id: 240003
+    pool: tempered_captive_3
+    script: tempered_captive_3
+    attributes:
+      private_area_name: SimpleContentMan30803
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  amaljaa_lancer:
+    id: 240004
+    pool: amaljaa_lancer
+    script: amaljaa_lancer
+    attributes:
+      private_area_name: SimpleContentMan30803
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  amaljaa_archer:
+    id: 240005
+    pool: amaljaa_archer
+    script: amaljaa_archer
+    attributes:
+      private_area_name: SimpleContentMan30803
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  amaljaa_augur:
+    id: 240006
+    pool: amaljaa_augur
+    script: amaljaa_augur
+    attributes:
+      private_area_name: SimpleContentMan30803
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+
+  # Ifrit (Normal), It Kills with Fire. HP is a sizing for a party of four at about
+  # level 25 (no capture of this version exists); the nail keeps its own pool HP share.
+  ifrit_normal:
+    id: 240007
+    pool: ifrit_normal
+    script: ifrit_normal
+    attributes:
+      private_area_name: SimpleContentGcLesserIfrit
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 7500
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ifrit_dummy:
+    id: 240008
+    pool: ifrit_dummy
+    script: ifrit_dummy
+    attributes:
+      private_area_name: SimpleContentGcLesserIfrit
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ifrit_anchor:
+    id: 240009
+    pool: ifrit_anchor
+    script: ifrit_anchor
+    attributes:
+      private_area_name: SimpleContentGcLesserIfrit
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 700
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ifrit_image:
+    id: 240010
+    pool: ifrit_image
+    script: ifrit_image
+    attributes:
+      private_area_name: SimpleContentGcLesserIfrit
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ifrit_hotair:
+    id: 240011
+    pool: ifrit_hotair
+    script: ifrit_hotair
+    attributes:
+      private_area_name: SimpleContentGcLesserIfrit
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+
+  # Ifrit (Hard), the retail fight: Ifrit 32,000 HP (least squares of his per-mille
+  # drops) and nails at their 2857 real HP (ifrit_fight.xiv).
+  ifrit_hard:
+    id: 240012
+    pool: ifrit_normal
+    script: ifrit_normal
+    attributes:
+      private_area_name: instanceRaidNormalIfrit
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 32000
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ifrit_hard_dummy:
+    id: 240013
+    pool: ifrit_dummy
+    script: ifrit_dummy
+    attributes:
+      private_area_name: instanceRaidNormalIfrit
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ifrit_hard_anchor:
+    id: 240014
+    pool: ifrit_anchor
+    script: ifrit_anchor
+    attributes:
+      private_area_name: instanceRaidNormalIfrit
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 2857
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ifrit_hard_image:
+    id: 240015
+    pool: ifrit_image
+    script: ifrit_image
+    attributes:
+      private_area_name: instanceRaidNormalIfrit
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ifrit_hard_hotair:
+    id: 240016
+    pool: ifrit_hotair
+    script: ifrit_hotair
+    attributes:
+      private_area_name: instanceRaidNormalIfrit
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  # Ifrit (Extreme). No capture exists: HP at the charaWork cap with damage taken
+  # down in the content, nails sized for three phases [DESIGN].
+  ifrit_extreme:
+    id: 240017
+    pool: ifrit_normal
+    script: ifrit_normal
+    attributes:
+      private_area_name: instanceRaidHyperIfrit
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 32767
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ifrit_extreme_dummy:
+    id: 240018
+    pool: ifrit_dummy
+    script: ifrit_dummy
+    attributes:
+      private_area_name: instanceRaidHyperIfrit
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ifrit_extreme_anchor:
+    id: 240019
+    pool: ifrit_anchor
+    script: ifrit_anchor
+    attributes:
+      private_area_name: instanceRaidHyperIfrit
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 3800
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ifrit_extreme_image:
+    id: 240020
+    pool: ifrit_image
+    script: ifrit_image
+    attributes:
+      private_area_name: instanceRaidHyperIfrit
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+
+# Every point is a calibration around the arena centre (2534.000, 249.500, 2214.000);
+# rotations face the centre. The man30860 Amalj'aa record stands at 2535.898, 249.642, 2219.305
+# (xivl-decomp:docs/resource/man308-scene-actor-records.md).
+spawns:
+  240000:
+    template: path_companion
+    custom_display_name: Path Companion
+    at: [2531.500, 249.400, 2212.000, -1.758]
+    level: [38, 38]
+    unique_id: Path_Companion
+  240001:
+    template: tempered_captive_1
+    at: [2526.000, 249.500, 2222.000, 2.356]
+    level: [38, 38]
+    unique_id: Man308_Tempered_Captive_1
+  240002:
+    template: tempered_captive_2
+    at: [2534.000, 249.500, 2225.000, 3.142]
+    level: [38, 38]
+    unique_id: Man308_Tempered_Captive_2
+  240003:
+    template: tempered_captive_3
+    at: [2542.000, 249.500, 2222.000, -2.356]
+    level: [38, 38]
+    unique_id: Man308_Tempered_Captive_3
+  240004:
+    template: amaljaa_lancer
+    at: [2529.000, 249.500, 2231.000, 2.856]
+    level: [38, 38]
+    unique_id: Man308_Amaljaa_Lancer_1
+  240005:
+    template: amaljaa_lancer
+    at: [2539.000, 249.500, 2231.000, -2.856]
+    level: [38, 38]
+    unique_id: Man308_Amaljaa_Lancer_2
+  240006:
+    template: amaljaa_archer
+    at: [2534.000, 249.500, 2236.000, 3.142]
+    level: [38, 38]
+    unique_id: Man308_Amaljaa_Archer_1
+  240007:
+    template: amaljaa_augur
+    at: [2534.000, 249.500, 2238.500, 3.142]
+    level: [38, 38]
+    unique_id: Man308_Amaljaa_Augur_1
+  # Ifrit's arena, centre (2526.600, 248.340, 2208.060); Ifrit and the nails stand where
+  # retail spawns them and face the centre (enter_ifrit.xiv, ifrit_fight.xiv). The markers and
+  # images wait on Ifrit until the content moves them.
+  240008:
+    template: ifrit_normal
+    at: [2542.400, 248.500, 2213.500, -1.902]
+    level: [27, 27]
+    unique_id: Gcl101_Ifrit
+  240009:
+    template: ifrit_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [27, 27]
+    unique_id: Gcl101_Ifrit_Dummy_1
+  240010:
+    template: ifrit_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [27, 27]
+    unique_id: Gcl101_Ifrit_Dummy_2
+  240011:
+    template: ifrit_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [27, 27]
+    unique_id: Gcl101_Ifrit_Dummy_3
+  240012:
+    template: ifrit_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [27, 27]
+    unique_id: Gcl101_Ifrit_Dummy_4
+  240013:
+    template: ifrit_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [27, 27]
+    unique_id: Gcl101_Ifrit_Dummy_5
+  240014:
+    template: ifrit_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [27, 27]
+    unique_id: Gcl101_Ifrit_Dummy_6
+  240015:
+    template: ifrit_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [27, 27]
+    unique_id: Gcl101_Ifrit_Dummy_7
+  240016:
+    template: ifrit_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [27, 27]
+    unique_id: Gcl101_Ifrit_Dummy_8
+  240017:
+    template: ifrit_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [27, 27]
+    unique_id: Gcl101_Ifrit_Dummy_9
+  240018:
+    template: ifrit_anchor
+    at: [2527.200, 249.340, 2197.060, -0.054]
+    level: [27, 27]
+    unique_id: Gcl101_Infernal_Nail_1
+  240019:
+    template: ifrit_anchor
+    at: [2526.800, 249.520, 2219.160, -3.124]
+    level: [27, 27]
+    unique_id: Gcl101_Infernal_Nail_2
+  240020:
+    template: ifrit_image
+    at: [2542.400, 248.500, 2213.500, -1.902]
+    level: [27, 27]
+    unique_id: Gcl101_Ifrit_Image_1
+  240021:
+    template: ifrit_image
+    at: [2542.400, 248.500, 2213.500, -1.902]
+    level: [27, 27]
+    unique_id: Gcl101_Ifrit_Image_2
+  240022:
+    template: ifrit_hotair
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [27, 27]
+    unique_id: Gcl101_Ifrit_Hot_Air
+  # Ifrit (Hard) and Ifrit (Extreme): the same arena and placements as the Normal
+  # fight, with all four of retail's nails.
+  240023:
+    template: ifrit_hard
+    at: [2542.400, 248.500, 2213.500, -1.902]
+    level: [58, 58]
+    unique_id: Sum6a0_Ifrit
+  240024:
+    template: ifrit_hard_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Sum6a0_Ifrit_Dummy_1
+  240025:
+    template: ifrit_hard_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Sum6a0_Ifrit_Dummy_2
+  240026:
+    template: ifrit_hard_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Sum6a0_Ifrit_Dummy_3
+  240027:
+    template: ifrit_hard_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Sum6a0_Ifrit_Dummy_4
+  240028:
+    template: ifrit_hard_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Sum6a0_Ifrit_Dummy_5
+  240029:
+    template: ifrit_hard_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Sum6a0_Ifrit_Dummy_6
+  240030:
+    template: ifrit_hard_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Sum6a0_Ifrit_Dummy_7
+  240031:
+    template: ifrit_hard_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Sum6a0_Ifrit_Dummy_8
+  240032:
+    template: ifrit_hard_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Sum6a0_Ifrit_Dummy_9
+  240033:
+    template: ifrit_hard_anchor
+    at: [2527.200, 249.340, 2197.060, -0.054]
+    level: [58, 58]
+    unique_id: Sum6a0_Infernal_Nail_1
+  240034:
+    template: ifrit_hard_anchor
+    at: [2526.800, 249.520, 2219.160, -3.124]
+    level: [58, 58]
+    unique_id: Sum6a0_Infernal_Nail_2
+  240035:
+    template: ifrit_hard_anchor
+    at: [2515.100, 247.950, 2206.060, 1.397]
+    level: [58, 58]
+    unique_id: Sum6a0_Infernal_Nail_3
+  240036:
+    template: ifrit_hard_anchor
+    at: [2539.900, 249.220, 2206.260, -1.705]
+    level: [58, 58]
+    unique_id: Sum6a0_Infernal_Nail_4
+  240037:
+    template: ifrit_hard_image
+    at: [2542.400, 248.500, 2213.500, -1.902]
+    level: [58, 58]
+    unique_id: Sum6a0_Ifrit_Image_1
+  240038:
+    template: ifrit_hard_image
+    at: [2542.400, 248.500, 2213.500, -1.902]
+    level: [58, 58]
+    unique_id: Sum6a0_Ifrit_Image_2
+  240039:
+    template: ifrit_hard_image
+    at: [2542.400, 248.500, 2213.500, -1.902]
+    level: [58, 58]
+    unique_id: Sum6a0_Ifrit_Image_3
+  240040:
+    template: ifrit_hard_hotair
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Sum6a0_Ifrit_Hot_Air
+  240041:
+    template: ifrit_extreme
+    at: [2542.400, 248.500, 2213.500, -1.902]
+    level: [58, 58]
+    unique_id: Hyper_Ifrit
+  240042:
+    template: ifrit_extreme_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Hyper_Ifrit_Dummy_1
+  240043:
+    template: ifrit_extreme_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Hyper_Ifrit_Dummy_2
+  240044:
+    template: ifrit_extreme_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Hyper_Ifrit_Dummy_3
+  240045:
+    template: ifrit_extreme_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Hyper_Ifrit_Dummy_4
+  240046:
+    template: ifrit_extreme_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Hyper_Ifrit_Dummy_5
+  240047:
+    template: ifrit_extreme_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Hyper_Ifrit_Dummy_6
+  240048:
+    template: ifrit_extreme_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Hyper_Ifrit_Dummy_7
+  240049:
+    template: ifrit_extreme_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Hyper_Ifrit_Dummy_8
+  240050:
+    template: ifrit_extreme_dummy
+    at: [2542.400, 248.500, 2213.500, 0.000]
+    level: [58, 58]
+    unique_id: Hyper_Ifrit_Dummy_9
+  240051:
+    template: ifrit_extreme_anchor
+    at: [2527.200, 249.340, 2197.060, -0.054]
+    level: [58, 58]
+    unique_id: Hyper_Infernal_Nail_1
+  240052:
+    template: ifrit_extreme_anchor
+    at: [2526.800, 249.520, 2219.160, -3.124]
+    level: [58, 58]
+    unique_id: Hyper_Infernal_Nail_2
+  240053:
+    template: ifrit_extreme_anchor
+    at: [2515.100, 247.950, 2206.060, 1.397]
+    level: [58, 58]
+    unique_id: Hyper_Infernal_Nail_3
+  240054:
+    template: ifrit_extreme_anchor
+    at: [2539.900, 249.220, 2206.260, -1.705]
+    level: [58, 58]
+    unique_id: Hyper_Infernal_Nail_4
+  240055:
+    template: ifrit_extreme_image
+    at: [2542.400, 248.500, 2213.500, -1.902]
+    level: [58, 58]
+    unique_id: Hyper_Ifrit_Image_1
+  240056:
+    template: ifrit_extreme_image
+    at: [2542.400, 248.500, 2213.500, -1.902]
+    level: [58, 58]
+    unique_id: Hyper_Ifrit_Image_2
+  240057:
+    template: ifrit_extreme_image
+    at: [2542.400, 248.500, 2213.500, -1.902]
+    level: [58, 58]
+    unique_id: Hyper_Ifrit_Image_3
+  # Extreme's outer ring of nails, 17 m out between retail's four [DESIGN].
+  240058:
+    template: ifrit_extreme_anchor
+    at: [2542.310, 249.560, 2214.570, -1.964]
+    level: [58, 58]
+    unique_id: Hyper_Infernal_Nail_5
+  240059:
+    template: ifrit_extreme_anchor
+    at: [2533.110, 250.070, 2223.770, -2.749]
+    level: [58, 58]
+    unique_id: Hyper_Infernal_Nail_6
+  240060:
+    template: ifrit_extreme_anchor
+    at: [2520.090, 248.630, 2223.770, 2.749]
+    level: [58, 58]
+    unique_id: Hyper_Infernal_Nail_7
+  240061:
+    template: ifrit_extreme_anchor
+    at: [2510.890, 248.240, 2214.570, 1.964]
+    level: [58, 58]
+    unique_id: Hyper_Infernal_Nail_8
+  240062:
+    template: ifrit_extreme_anchor
+    at: [2510.890, 248.170, 2201.550, 1.178]
+    level: [58, 58]
+    unique_id: Hyper_Infernal_Nail_9
+  240063:
+    template: ifrit_extreme_anchor
+    at: [2520.090, 248.590, 2192.350, 0.393]
+    level: [58, 58]
+    unique_id: Hyper_Infernal_Nail_10
+  240064:
+    template: ifrit_extreme_anchor
+    at: [2533.110, 250.150, 2192.350, -0.393]
+    level: [58, 58]
+    unique_id: Hyper_Infernal_Nail_11
+  240065:
+    template: ifrit_extreme_anchor
+    at: [2542.310, 249.870, 2201.550, -1.178]
+    level: [58, 58]
+    unique_id: Hyper_Infernal_Nail_12

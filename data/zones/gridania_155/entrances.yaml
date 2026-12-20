@@ -1,0 +1,8 @@
+entrances:
+  - id: 1
+    private_area_name: null
+    spawn_type: 15
+    spawn_x: 58.920
+    spawn_y: 4.000
+    spawn_z: -1219.070
+    spawn_rotation: 0.520

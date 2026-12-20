@@ -1,0 +1,49 @@
+# Display mob 3000009 is the leve dodo, actor class 9111237. Private target roster and coordinates are authored for this leve.
+guildleve_id: 12434
+# Dummy client row, no wiki or retail entry: held back.
+held_back: true
+camp_override: 1280062
+objective_mode: kill_all
+content_area_name: SimpleContentGL12434
+kill_objective_codes:
+- 0
+target_actor_classes_by_aim:
+- - 9111237
+- []
+- []
+- []
+target_battle_npc_ids_by_aim:
+- - 62434000
+  - 62434001
+  - 62434002
+  - 62434003
+  - 62434004
+  - 62434005
+  - 62434006
+  - 62434007
+  - 62434008
+- []
+- []
+- []
+markers:
+- index: 0
+  zone_id: 150
+  x: 435.186
+  y: 4.743
+  z: -486.318
+  radius: 15.0
+  anchor_battle_npc_id: 62434009
+- index: 1
+  zone_id: 150
+  x: 407.818
+  y: 3.781
+  z: -470.175
+  radius: 15.0
+  anchor_battle_npc_id: 62434010
+- index: 2
+  zone_id: 150
+  x: 384.965
+  y: 5.911
+  z: -418.086
+  radius: 15.0
+  anchor_battle_npc_id: 62434011

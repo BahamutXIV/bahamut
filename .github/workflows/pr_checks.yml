@@ -1,0 +1,99 @@
+name: PR Checks
+
+on:
+  pull_request:
+    branches: [main, develop]
+    types: [opened, synchronize, reopened, edited]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  Sanity_Checks:
+    name: Sanity Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+
+      # Only the lint tools in tools/requirements-dev.txt and the codegen
+      # check's readers. The runtime requirements in tools/requirements.txt
+      # stay out: the mariadb connector ships no Linux wheels, so on this
+      # runner pip would compile it against a MariaDB Connector/C that is not
+      # installed. Versions match the ones the tree is formatted with.
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check pyyaml jinja2 jsonschema -r tools/requirements-dev.txt
+
+      - name: Install Lua formatter
+        run: python -m tools.format_lua install
+
+      - name: Run checks
+        env:
+          BAHAMUT_PR_TITLE: ${{ github.event.pull_request.title }}
+        run: python -m tools.ci.sanity_checks origin/${{ github.event.pull_request.base.ref }}
+
+  Build:
+    name: Build ${{ matrix.platform }} Debug
+    needs: Sanity_Checks
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Windows
+            runner: '["windows-latest"]'
+          - platform: Linux
+            runner: '["ubuntu-latest"]'
+          - platform: macOS
+            runner: '["macos-latest"]'
+    uses: ./.github/workflows/runner_build.yml
+    with:
+      runner: ${{ matrix.runner }}
+      build_type: Debug
+      upload_artifact: true
+
+  # Compiles every target with the example module listed, so a change that
+  # breaks module sources or module tests fails here. Runs no tests.
+  Modules_Build:
+    name: Modules Build
+    needs: Sanity_Checks
+    uses: ./.github/workflows/runner_build.yml
+    with:
+      runner: '["ubuntu-latest"]'
+      build_type: Debug
+      upload_artifact: false
+      enable_example_module: true
+
+  Test:
+    name: Test ${{ matrix.platform }} Debug
+    needs: Build
+    if: ${{ !cancelled() && needs.Build.result == 'success' }}
+    permissions:
+      actions: read
+      checks: write
+      contents: read
+      statuses: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Windows
+            runner: '["windows-latest"]'
+          - platform: Linux
+            runner: '["ubuntu-latest"]'
+          - platform: macOS
+            runner: '["macos-latest"]'
+    uses: ./.github/workflows/runner_test.yml
+    with:
+      runner: ${{ matrix.runner }}
+      build_type: Debug

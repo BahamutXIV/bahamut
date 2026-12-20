@@ -1,0 +1,83 @@
+name: CodeQL Analysis
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 12 * * *'
+
+permissions:
+  actions: read
+  contents: read
+  security-events: write
+
+jobs:
+  Analyze:
+    name: ${{ format('Analyze {0}', matrix.language) }}
+    if: ${{ github.repository_owner == 'BahamutXIV' }}
+    # The C++ leg is the genuine MSVC leg; Python stays on the default hosted
+    # Ubuntu image.
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: cpp
+            runner: windows-latest
+          - language: python
+            runner: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      # First run on a given host downloads the CodeQL bundle into the runner
+      # tool cache; later runs reuse it. The cmake step below uses the default
+      # multi-config VS generator, which finds MSVC without msvc-dev-cmd.
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          config-file: ./.github/codeql/codeql-config.yml
+
+      - name: Set up Python
+        if: matrix.language == 'cpp'
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+
+      - name: Install Python build dependencies
+        if: matrix.language == 'cpp'
+        run: python -m pip install --disable-pip-version-check --quiet pyyaml jinja2 jsonschema
+
+      - name: Configure C++ build
+        if: matrix.language == 'cpp'
+        run: cmake --preset default "-DPython3_EXECUTABLE=$env:pythonLocation\python.exe"
+
+      - name: Build C++
+        if: matrix.language == 'cpp'
+        run: cmake --build --preset default
+
+      - name: Analyze repository
+        uses: github/codeql-action/analyze@v4
+        with:
+          upload: false
+          output: sarif-results
+
+      # Findings in the vendored ext/ tree and the generated build/ tree are
+      # not actionable here.
+      - name: Filter vendored paths from SARIF
+        uses: zbazztian/filter-sarif@30183a0a595e8a890f1624ebba3788ce5b58711b # master, no version tags
+        with:
+          patterns: |
+            -ext/**/*
+            -build/**/*
+          input: sarif-results/${{ matrix.language }}.sarif
+          output: sarif-results/${{ matrix.language }}.sarif
+
+      - name: Upload SARIF
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: sarif-results/${{ matrix.language }}.sarif
+          # Distinct category per matrix leg so one language's results do not
+          # replace the other's on the same commit.
+          category: ${{ matrix.language }}

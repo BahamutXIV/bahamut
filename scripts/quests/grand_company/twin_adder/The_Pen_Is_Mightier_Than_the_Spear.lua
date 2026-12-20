@@ -1,0 +1,5 @@
+-----------------------------------
+-- Quest: The Pen Is Mightier Than the Spear
+-- Quest ID: 111618
+-- Quest Actor: Gcg302
+-----------------------------------

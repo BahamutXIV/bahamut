@@ -1,0 +1,49 @@
+guildleve_id: 1119
+objective_mode: kill_all
+kill_objective_codes: [12012]
+content_area_name: SimpleContentGL1119
+faction:
+  id: 2
+  credit_reward: 10
+# Actor classes carry the catalog display IDs; summoned and ambient members belong to no aim.
+target_actor_classes_by_aim:
+  - [2209003]
+  - [2209004]
+  - []
+  - [2290097]
+target_battle_npc_ids_by_aim:
+  - [64119000]
+  - [64119001]
+  - []
+  - [64119002]
+adds:
+  - ids: [64119001]
+    on: health
+    watch: 64119000
+    hp_at_most: 50
+    on_death: true
+# Ally placement is calibration on recorded ground.
+allies:
+  - battle_npc_id: 64119002
+markers:
+  - index: 0
+    zone_id: 128
+    x: -39.407
+    y: 51.840
+    z: -244.362
+    radius: 15.0
+    anchor_battle_npc_id: 64119003
+  - index: 1
+    zone_id: 128
+    x: -29.407
+    y: 51.840
+    z: -244.362
+    radius: 15.0
+    anchor_battle_npc_id: 64119004
+  - index: 2
+    zone_id: 128
+    x: -34.407
+    y: 51.840
+    z: -239.362
+    radius: 15.0
+    anchor_battle_npc_id: 64119005

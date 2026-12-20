@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: Waking the Spirit
+-- Quest ID: 110814
+-- Quest Actor: Etc104
+-- Wiki: https://bahamut.miraheze.org/wiki/Waking_the_Spirit
+-----------------------------------

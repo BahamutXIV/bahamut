@@ -1,0 +1,117 @@
+spawns:
+  - id: 910
+    actor_class_id: 5900016
+    unique_id: 'Rocdun4_Barrier_Goldenpools_Sout'
+    zone_id: 245
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -686.923
+    position_y: 171.343
+    position_z: 1359.910
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 214
+      map_obj_instance: 1479
+      opening_active_target: 0
+  - id: 911
+    actor_class_id: 5900016
+    unique_id: 'Rocdun4_Barrier_Goldenpools_Nort'
+    zone_id: 245
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -733.348
+    position_y: 171.920
+    position_z: 1230.880
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 214
+      map_obj_instance: 1480
+      opening_active_target: 0
+  - id: 912
+    actor_class_id: 5900016
+    unique_id: 'Rocdun4_Barrier_Minerstare'
+    zone_id: 245
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -996.740
+    position_y: 196.244
+    position_z: 1391.070
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 214
+      map_obj_instance: 1481
+      opening_active_target: 0
+  - id: 913
+    actor_class_id: 5900016
+    unique_id: 'Rocdun4_Barrier_Coincnterschest'
+    zone_id: 245
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1083.280
+    position_y: 193.835
+    position_z: 1264.690
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 214
+      map_obj_instance: 1482
+      opening_active_target: 0
+  - id: 914
+    actor_class_id: 5900016
+    unique_id: 'Rocdun4_Barrier_Map3enter'
+    zone_id: 245
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1163.000
+    position_y: 188.093
+    position_z: 1167.110
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 3
+      map_obj_layout: 214
+      map_obj_instance: 1483
+      opening_active_target: 0
+  - id: 3191
+    actor_class_id: 5900015
+    unique_id: 'Aurum_Vale_Door_1292'
+    zone_id: 245
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -736.000
+    position_y: 184.000
+    position_z: 1440.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3192
+    actor_class_id: 5900015
+    unique_id: 'Aurum_Vale_Door_1293'
+    zone_id: 245
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -816.000
+    position_y: 184.000
+    position_z: 1456.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

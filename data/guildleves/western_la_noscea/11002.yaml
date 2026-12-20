@@ -1,0 +1,39 @@
+# Catalog mob display IDs use actor classes of the same name or a family stand-in, a calibration.
+# Catalog level remains 100; encounter_level 50 is an explicit Bahamut-authored cap.
+guildleve_id: 11002
+objective_mode: kill_all
+content_area_name: SimpleContentGL11002
+encounter_level: 50
+kill_objective_codes: [10021]
+target_actor_classes_by_aim:
+  - [2103401]
+  - [2101701]
+  - [2200602]
+  - [2201307]
+target_battle_npc_ids_by_aim:
+  - [61002000]
+  - [61002001]
+  - [61002002]
+  - [61002003]
+markers:
+  - index: 0
+    zone_id: 129
+    x: -644.000
+    y: 48.800
+    z: -1290.000
+    radius: 15.0
+    anchor_battle_npc_id: 61002004
+  - index: 1
+    zone_id: 129
+    x: -628.000
+    y: 48.800
+    z: -1290.000
+    radius: 15.0
+    anchor_battle_npc_id: 61002005
+  - index: 2
+    zone_id: 129
+    x: -636.000
+    y: 48.800
+    z: -1279.000
+    radius: 15.0
+    anchor_battle_npc_id: 61002006

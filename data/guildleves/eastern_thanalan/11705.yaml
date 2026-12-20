@@ -1,0 +1,49 @@
+guildleve_id: 11705
+objective_mode: kill_all
+content_area_name: SimpleContentGL11705
+kill_objective_codes: [10041]
+# Catalog mob display IDs use actor classes of the same name, a calibration.
+target_actor_classes_by_aim:
+  - [2202605]
+  - []
+  - [2204802]
+  - []
+target_battle_npc_ids_by_aim:
+  - [61705000, 61705002, 61705004, 61705006]
+  - []
+  - [61705001, 61705003, 61705005, 61705007]
+  - []
+reveal:
+  real_pairs: 2
+  pairs:
+    - decoys: [61705011, 61705012]
+      revealed: [61705000, 61705001]
+    - decoys: [61705013, 61705014]
+      revealed: [61705002, 61705003]
+    - decoys: [61705015, 61705016]
+      revealed: [61705004, 61705005]
+    - decoys: [61705017, 61705018]
+      revealed: [61705006, 61705007]
+# The circles spread over the candidate groups.
+markers:
+  - index: 0
+    zone_id: 171
+    x: 1548.800
+    y: 256.380
+    z: -1.954
+    radius: 15.0
+    anchor_battle_npc_id: 61705008
+  - index: 1
+    zone_id: 171
+    x: 1299.362
+    y: 259.544
+    z: -76.093
+    radius: 15.0
+    anchor_battle_npc_id: 61705009
+  - index: 2
+    zone_id: 171
+    x: 1526.473
+    y: 256.409
+    z: -7.006
+    radius: 15.0
+    anchor_battle_npc_id: 61705010

@@ -1,0 +1,43 @@
+{% macro row(member, width, format) -%}
+{{ member.name.ljust(width) }} = {{ member.value | lua_value(format) }},{{ " -- " ~ member.comment if member.comment else "" }}
+{%- endmacro %}
+
+{% macro table(t) -%}
+{% set width = (t.members + t.lua_only) | map(attribute="name") | map("length") | max %}
+{% for line in t.comment_lines %}
+{{ ("-- " ~ line) | trim }}
+{% endfor %}
+---@enum {{ t.name }}
+{{ t.name }} =
+{
+{% for member in t.members %}
+    {{ row(member, width, t.value_format) }}
+{% endfor %}
+{% if t.lua_only %}
+    -- Lua-only: no C++ name; wire meaning unresolved.
+{% for member in t.lua_only %}
+    {{ row(member, width, t.value_format) }}
+{% endfor %}
+{% endif %}
+}
+{%- endmacro %}
+
+{% macro field(f) -%}
+{% if f.entries %}
+{{ f.path }} =
+{
+{% for entry in f.entries %}
+    {{ entry.key }} = {{ entry.value | lua_literal }},{{ " -- " ~ entry.comment if entry.comment else "" }}
+{% endfor %}
+}
+{%- else %}
+{{ f.path }} = {{ f.value | lua_literal }}{{ " -- " ~ f.comment if f.comment else "" }}
+{%- endif %}
+{%- endmacro %}
+
+{% macro tables(ts) -%}
+{% for t in ts %}
+
+{{ table(t) }}
+{% endfor %}
+{%- endmacro %}

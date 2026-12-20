@@ -1,0 +1,68 @@
+guildleve_id: 10929
+objective_mode: kill_all
+kill_objective_codes: [10071]
+content_area_name: SimpleContentGL10929
+# Actor classes carry the catalog display IDs; point, supply and defense members belong to no aim.
+target_actor_classes_by_aim:
+  - [2203101]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [60929000, 60929001, 60929002]
+  - []
+  - []
+  - []
+points:
+  - x: -571.122
+    y: 70.346
+    z: -2422.551
+    trigger: examine
+    chance: 50
+    ids: [60929000]
+    trap_ids: [60929006]
+    needs_supply: true
+  - x: -436.726
+    y: 72.780
+    z: -2509.269
+    trigger: examine
+    chance: 50
+    ids: [60929001]
+    trap_ids: [60929007]
+    after: 0
+    needs_supply: true
+  - x: -411.335
+    y: 73.794
+    z: -2311.637
+    trigger: examine
+    chance: 50
+    ids: [60929002]
+    trap_ids: [60929008]
+    after: 1
+    needs_supply: true
+# Supply members, charge maximum and respawn follow the encounter.
+supply:
+  ids: [60929009, 60929010, 60929011]
+  maximum: 1
+markers:
+  - index: 0
+    zone_id: 135
+    x: -571.122
+    y: 70.346
+    z: -2422.551
+    radius: 15.0
+    anchor_battle_npc_id: 60929003
+  - index: 1
+    zone_id: 135
+    x: -436.726
+    y: 72.780
+    z: -2509.269
+    radius: 15.0
+    anchor_battle_npc_id: 60929004
+  - index: 2
+    zone_id: 135
+    x: -411.335
+    y: 73.794
+    z: -2311.637
+    radius: 15.0
+    anchor_battle_npc_id: 60929005

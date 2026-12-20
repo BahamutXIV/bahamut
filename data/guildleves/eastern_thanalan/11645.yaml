@@ -1,0 +1,70 @@
+guildleve_id: 11645
+objective_mode: kill_all
+content_area_name: SimpleContentGL11645
+kill_objective_codes: [10031]
+# Catalog mob display IDs use actor classes of the same name, a calibration.
+target_actor_classes_by_aim:
+  - [2206202]
+  - [2206202]
+  - [2206202]
+  - []
+target_battle_npc_ids_by_aim:
+  - [61645000, 61645001, 61645002, 61645003]
+  - [61645004, 61645005]
+  - [61645010, 61645011]
+  - []
+aim_includes_earlier: true
+# Stage membership follows the catalog aims and the retail objective text.
+stages:
+  - [61645000, 61645001, 61645002, 61645003]
+  - [61645004, 61645005]
+  - [61645010, 61645011]
+stage_markers: [0, 1, 2]
+runner:
+  battle_npc_id: 61645003
+  flee_at: 3
+  path:
+    - {x: 1137.149, y: 263.372, z: -630.389}
+    - {x: 1143.187, y: 263.978, z: -630.803}
+    - {x: 1145.667, y: 264.157, z: -630.807}
+    - {x: 1146.140, y: 264.082, z: -629.119}
+    - {x: 1151.931, y: 264.125, z: -628.054}
+    - {x: 1157.112, y: 264.060, z: -625.416}
+    - {x: 1162.572, y: 262.248, z: -621.716}
+    - {x: 1167.103, y: 261.015, z: -617.782}
+    - {x: 1171.655, y: 261.342, z: -613.787}
+    - {x: 1176.356, y: 263.141, z: -609.968}
+    - {x: 1180.802, y: 264.403, z: -606.469}
+    - {x: 1181.711, y: 264.399, z: -604.784}
+    - {x: 1183.458, y: 264.253, z: -600.094}
+    - {x: 1183.085, y: 264.075, z: -597.994}
+    - {x: 1181.852, y: 264.267, z: -602.224}
+    - {x: 1180.408, y: 264.182, z: -602.491}
+    - {x: 1177.895, y: 263.931, z: -601.672}
+    - {x: 1178.258, y: 263.799, z: -599.255}
+    - {x: 1182.024, y: 263.828, z: -595.962}
+    - {x: 1187.289, y: 264.080, z: -593.106}
+  stage: 1
+  marker: 1
+markers:
+  - index: 0
+    zone_id: 171
+    x: 1137.149
+    y: 263.372
+    z: -630.389
+    radius: 15.0
+    anchor_battle_npc_id: 61645018
+  - index: 1
+    zone_id: 171
+    x: 1179.017
+    y: 263.828
+    z: -606.543
+    radius: 15.0
+    anchor_battle_npc_id: 61645019
+  - index: 2
+    zone_id: 171
+    x: 1187.135
+    y: 263.783
+    z: -592.912
+    radius: 15.0
+    anchor_battle_npc_id: 61645020

@@ -1,0 +1,490 @@
+spawns:
+  - id: 776
+    actor_class_id: 1280062
+    unique_id: 'Camp_Bentbranch_Aetheryte'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 288.000
+    position_y: 4.000
+    position_z: -543.928
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 781
+    actor_class_id: 1280067
+    unique_id: 'Humblehearth_Aetherytegate'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -94.070
+    position_y: 4.000
+    position_z: -543.160
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 782
+    actor_class_id: 1280068
+    unique_id: 'Sorrelhaven_Aetherytegate'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -285.000
+    position_y: -21.000
+    position_z: -46.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 783
+    actor_class_id: 1280069
+    unique_id: 'Fivehangs_Aetherytegate'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 636.000
+    position_y: 17.000
+    position_z: -324.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 797
+    actor_class_id: 1280083
+    unique_id: 'Tamtaradeeprcroft_Aetherytegate'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 313.000
+    position_y: -35.000
+    position_z: -171.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1097
+    actor_class_id: 1090203
+    unique_id: 'Man0g1_S065_Escort_End_Trigger'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -723.526
+    position_y: 21.898
+    position_z: -1083.017
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1098
+    actor_class_id: 1090204
+    unique_id: 'Man0g1_Stump_Exit_Trig'
+    zone_id: 150
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 1
+    position_x: -756.770
+    position_y: 22.770
+    position_z: -1092.330
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1099
+    actor_class_id: 1090205
+    unique_id: 'Man0g1_S071_Stump_Exit_Trigger'
+    zone_id: 150
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 1
+    position_x: -761.730
+    position_y: 22.916
+    position_z: -1089.964
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1123
+    actor_class_id: 1090173
+    unique_id: 'Man1g0_Stump_Trig'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -647.727
+    position_y: 22.629
+    position_z: -1097.815
+    rotation: -2.641
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1124
+    actor_class_id: 1090174
+    unique_id: 'Man1g0_Stump_Echo_Trig'
+    zone_id: 150
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 13
+    position_x: -634.800
+    position_y: 22.000
+    position_z: -1071.210
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2710
+    actor_class_id: 1090202
+    unique_id: 'Man0g1_Gate_Trig'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -194.730
+    position_y: 3.500
+    position_z: -1021.330
+    rotation: -1.642
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2728
+    actor_class_id: 1290004
+    unique_id: 'Man0g1_Seq070_Privatearea_Exit'
+    zone_id: 150
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 1
+    position_x: -796.481
+    position_y: 20.000
+    position_z: -1061.186
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2731
+    actor_class_id: 1290003
+    unique_id: 'Man1g0_Seq035_Privatearea_Exit'
+    zone_id: 150
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 2
+    position_x: -633.662
+    position_y: 20.952
+    position_z: -1075.982
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2839
+    actor_class_id: 1000670
+    unique_id: 'Pepeli'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 311.000
+    position_y: 4.500
+    position_z: -573.200
+    rotation: 2.200
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2840
+    actor_class_id: 1500068
+    unique_id: 'Manine'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 277.000
+    position_y: 4.600
+    position_z: -556.700
+    rotation: 0.100
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2841
+    actor_class_id: 1600061
+    unique_id: 'Gerraldieux'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 292.800
+    position_y: 5.170
+    position_z: -519.600
+    rotation: 3.100
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2842
+    actor_class_id: 1500258
+    unique_id: 'Garthrite'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 290.000
+    position_y: 5.100
+    position_z: -519.600
+    rotation: 3.100
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2843
+    actor_class_id: 1500094
+    unique_id: 'Ayled'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 275.600
+    position_y: 4.600
+    position_z: -532.100
+    rotation: 1.500
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2844
+    actor_class_id: 1000669
+    unique_id: 'Jajajbygo'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 311.600
+    position_y: 4.500
+    position_z: -520.000
+    rotation: 1.220
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2902
+    actor_class_id: 1500034
+    unique_id: 'Bentbranch_Battlewarden'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 298.000
+    position_y: 4.000
+    position_z: -543.928
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2905
+    actor_class_id: 1500039
+    unique_id: 'Humblehearth_Battlewarden'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -86.070
+    position_y: 4.000
+    position_z: -543.160
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3147
+    actor_class_id: 1090193
+    unique_id: 'Etc1g0_Watcher_1'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 390.000
+    position_y: 5.000
+    position_z: -532.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3148
+    actor_class_id: 1090194
+    unique_id: 'Etc1g0_Watcher_2'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 55.000
+    position_y: 20.500
+    position_z: -709.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3149
+    actor_class_id: 1090195
+    unique_id: 'Etc1g0_Watcher_3'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -193.780
+    position_y: 3.600
+    position_z: -995.770
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3151
+    actor_class_id: 1090197
+    unique_id: 'Etc1g1_Extinguished_Hearth_2'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -448.000
+    position_y: 6.107
+    position_z: -460.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3152
+    actor_class_id: 1090198
+    unique_id: 'Etc1g1_Extinguished_Hearth_3'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -192.830
+    position_y: 3.800
+    position_z: -628.220
+    rotation: -3.110
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3194
+    actor_class_id: 1090215
+    unique_id: 'Etc2g4_Sourleaf_Objective'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -568.000
+    position_y: 3.800
+    position_z: -813.840
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3291
+    actor_class_id: 1290002
+    unique_id: 'Man1g0_Stump_Privatearea_Exit'
+    zone_id: 150
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 13
+    position_x: -642.680
+    position_y: 21.800
+    position_z: -1090.140
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3299
+    actor_class_id: 1090203
+    unique_id: 'Man0g1_Stump_Trig'
+    zone_id: 150
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 0
+    position_x: -790.000
+    position_y: 21.000
+    position_z: -1060.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110006
+  # quest-route placement shown only to holders of quest 110181 (Lnc300).
+  - id: 3329
+    actor_class_id: 1090008
+    unique_id: 'Lnc300_Caravan_Trigger'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 379.700
+    position_y: 6.188
+    position_z: -14.300
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110181
+  # quest-route placement shown only to holders of quest 110182 (Lnc306).
+  - id: 3331
+    actor_class_id: 1090008
+    unique_id: 'Lnc306_Caravan_Trigger'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 394.230
+    position_y: 5.455
+    position_z: -782.400
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110182
+  - id: 3332
+    actor_class_id: 1000403
+    unique_id: 'Lnc306_Brazen_Broker'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 299.320
+    position_y: 4.346
+    position_z: -539.690
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110182
+  # quest-route placement shown only to holders of quest 110261 (Cnj300).
+  - id: 3333
+    actor_class_id: 1000505
+    unique_id: 'Cnj300_Morys_Lifemend'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -792.368
+    position_y: 20.346
+    position_z: -1065.936
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110261
+  - id: 3334
+    actor_class_id: 1090008
+    unique_id: 'Cnj300_Amberscale_Trigger'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -543.790
+    position_y: 5.000
+    position_z: -511.350
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110261
+  # quest-route placement shown only to holders of quest 110162 (Arc306).
+  - id: 3404
+    actor_class_id: 1090008
+    unique_id: 'Arc306_Keelty_Search'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -412.370
+    position_y: 6.100
+    position_z: -445.510
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110162
+  # quest-route placement shown only to holders of quest 110262 (Cnj306).
+  - id: 3421
+    actor_class_id: 1090008
+    unique_id: 'Cnj306_Wolf_Entry'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -580.000
+    position_y: 5.000
+    position_z: -444.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110262

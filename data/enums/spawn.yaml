@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: "src/common/protocol/game/s2c/0x00ce_set_actor_position.h kSetActorPositionSpawnType constants; the Lua-only members have no C++ name and no research record names them"
+  native:
+    header: src/common/protocol/game/s2c/0x00ce_set_actor_position.h
+    constants: kSetActorPositionSpawnType
+  lua:
+    table: bahamut.spawn
+    value_format: hex
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/spawn.lua
+      title: Spawn Types
+
+values:
+  NO_ANIM1: FadeIn
+  PLAYER_WAKE: PlayerWake
+  ANIM1: WarpDuty
+  RETAINER: Warp2
+  POPMOB: Warp3
+  UKN1: WarpYellow
+  WARP_DUTY2: WarpDuty2
+  UKN2: WarpLight
+
+lua_only:
+  NO_ANIM: 0x0F
+  LOADING2: 0x10
+  INSTANCE_ERROR: 0x12
+  CHOCOBO_GET: 0x13
+  CHOCOBO_RENTAL: 0x14
+  CUTTER_SANDS: 0x17
+  NIGHTMARE: 0x18

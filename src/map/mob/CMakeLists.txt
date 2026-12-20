@@ -1,0 +1,12 @@
+target_sources(bahamut_map_core
+    PRIVATE
+        ambient_mobs.cpp
+        enmity_container.cpp
+        loot.cpp
+        party_loot.cpp
+        mob_behavior.cpp
+        mob_registry.cpp
+        mob_skill_list.cpp
+        mob_spell_list.cpp
+        mob_state_machine.cpp
+)

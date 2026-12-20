@@ -1,0 +1,24 @@
+{% import "lua_tables.j2" as lua %}
+-----------------------------------
+-- {{ title }}
+-- GENERATED from {{ origin }}; names pinned in {{ source }}. Do not edit.
+-----------------------------------
+
+bahamut = bahamut or {}
+
+{{ primary.name }} =
+{
+{% for group in path_tables | sort(attribute="name", case_sensitive=true) %}
+{% if not loop.first %}
+
+{% endif %}
+    -- sheet: {{ (rows | selectattr("group", "equalto", group.name) | first).sheet }}
+    {{ group.name }} =
+    {
+{% set width = group.members | map(attribute="name") | map("length") | max %}
+{% for member in group.members %}
+        {{ lua.row(member, width, "decimal") }}
+{% endfor %}
+    },
+{% endfor %}
+}

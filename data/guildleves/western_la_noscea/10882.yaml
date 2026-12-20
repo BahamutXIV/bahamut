@@ -1,0 +1,42 @@
+guildleve_id: 10882
+objective_mode: kill_all
+content_area_name: SimpleContentGL10882
+kill_objective_codes: [10012]
+# Catalog mob display IDs use actor classes of the same name, a calibration.
+target_actor_classes_by_aim:
+  - [2200101]
+  - [2202701]
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [60882000, 60882001, 60882002, 60882003]
+  - [60882004, 60882005, 60882006, 60882007]
+  - []
+  - []
+# Stage membership follows the catalog aims and the retail objective text.
+stages:
+  - [60882000, 60882001, 60882002, 60882003]
+  - [60882004, 60882005, 60882006, 60882007]
+stage_markers: [0, 1]
+markers:
+  - index: 0
+    zone_id: 129
+    x: -1178.746
+    y: 41.779
+    z: -993.674
+    radius: 15.0
+    anchor_battle_npc_id: 60882008
+  - index: 1
+    zone_id: 129
+    x: -1121.607
+    y: 24.837
+    z: -1048.474
+    radius: 15.0
+    anchor_battle_npc_id: 60882009
+  - index: 2
+    zone_id: 129
+    x: -1173.746
+    y: 41.779
+    z: -988.674
+    radius: 15.0
+    anchor_battle_npc_id: 60882010

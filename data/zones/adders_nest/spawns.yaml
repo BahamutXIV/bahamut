@@ -1,0 +1,79 @@
+spawns:
+  - id: 2809
+    actor_class_id: 1500203
+    unique_id: 'Serpent_Haurtelle'
+    zone_id: 234
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 169.000
+    position_y: 0.000
+    position_z: -177.300
+    rotation: -1.500
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2810
+    actor_class_id: 1500200
+    unique_id: 'Serpent_Fulke'
+    zone_id: 234
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 169.000
+    position_y: 0.000
+    position_z: -174.700
+    rotation: -1.500
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2811
+    actor_class_id: 1500211
+    unique_id: 'Serpent_Helbmoensyn'
+    zone_id: 234
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 169.000
+    position_y: 0.000
+    position_z: -172.100
+    rotation: -1.500
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2812
+    actor_class_id: 1500281
+    unique_id: 'Serpent_Larke'
+    zone_id: 234
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 168.200
+    position_y: 0.000
+    position_z: -183.000
+    rotation: -1.500
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2813
+    actor_class_id: 1500389
+    unique_id: 'Serpent_Ganathain'
+    zone_id: 234
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 167.700
+    position_y: 0.000
+    position_z: -163.400
+    rotation: -3.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2814
+    actor_class_id: 1001738
+    unique_id: 'Serpent_Sondraix'
+    zone_id: 234
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 155.300
+    position_y: 0.000
+    position_z: -181.000
+    rotation: 1.500
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

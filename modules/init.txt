@@ -1,0 +1,12 @@
+# Content module manifest.
+#
+# List the modules/<name>/ folders to load, one per line. The map service runs
+# each listed module's init.lua at startup, in the same Lua host the core content
+# uses. Blank lines and '#' comments (whole-line or inline) are ignored; a
+# trailing '/' is tolerated. Nothing is listed by default.
+#
+# This file is tracked. Local toggles go in the ignored modules/init.local.txt,
+# whose entries are appended after this list.
+#
+# Uncomment to enable the template module:
+# example

@@ -1,0 +1,9 @@
+private_areas:
+  - id: 77
+    class_path: '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent'
+    private_area_name: 'SimpleContentMan30803'
+    private_area_type: 1
+    day_music: 47
+    night_music: 47
+    battle_music: 47
+    comment: 'Row 77 music 47 is the "Conflagration" Lord Errant cue (era wiki lead); the other content rows copy their zone rows.'

@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: No Other Dodo Will Do
+-- Quest ID: 110690
+-- Quest Actor: Etc2u5
+-- Wiki: https://bahamut.miraheze.org/wiki/No_Other_Dodo_Will_Do
+-----------------------------------

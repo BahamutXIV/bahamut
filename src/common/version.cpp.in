@@ -1,0 +1,28 @@
+#include "version.h"
+
+namespace bahamut
+{
+
+std::string_view ProjectName()
+{
+    return "BahamutXIV";
+}
+
+// Stamped by cmake/project/BahamutGitVersion.cmake at build time (git describe,
+// branch name, and commit date; "unknown" outside a git checkout).
+std::string_view ProjectVersion()
+{
+    return "@BAHAMUT_GIT_DESCRIBE@";
+}
+
+std::string_view ProjectBranch()
+{
+    return "@BAHAMUT_GIT_BRANCH@";
+}
+
+std::string_view ProjectCommitDate()
+{
+    return "@BAHAMUT_GIT_COMMIT_DATE@";
+}
+
+} // namespace bahamut

@@ -1,0 +1,28 @@
+zone_lines:
+  - id: 4
+    source_bounding_box: {x1: 906.000, z1: -248.000, x2: 962.000, z2: -192.000, height_min: 20.000, height_max: 55.000}
+    destination_zone_id: 153
+    spawn_type: 15
+    destination_x: -2743.016
+    destination_y: -36.478
+    destination_z: -388.268
+    destination_rotation: 2.203
+    destination_lateral_spread: 1.500
+  - id: 11
+    source_bounding_box: {x1: 276.000, z1: -974.000, x2: 332.000, z2: -918.000, height_min: 30.000, height_max: 65.000}
+    destination_zone_id: 147
+    spawn_type: 15
+    destination_x: 112.000
+    destination_y: 126.900
+    destination_z: 2721.000
+    destination_rotation: -1.971
+    destination_lateral_spread: 1.500
+  - id: 12
+    source_bounding_box: {x1: -505.000, z1: 854.000, x2: -410.000, z2: 950.000, height_min: -5.000, height_max: 31.000}
+    destination_zone_id: 173
+    spawn_type: 15
+    destination_x: -22.000
+    destination_y: 264.740
+    destination_z: -2812.000
+    destination_rotation: -1.012
+    destination_lateral_spread: 1.500

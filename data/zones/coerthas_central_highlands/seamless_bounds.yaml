@@ -1,0 +1,26 @@
+seamless_bounds:
+  - id: 9
+    comment: 'Coerthas, region 102. Boxes are a calibration.'
+    region_id: 102
+    zone2_id: 145
+    zone1_bounding_box: {x1: 693.200, z1: 592.400, x2: 675.800, z2: 584.600, height_min: null, height_max: null}
+    zone2_bounding_box: {x1: 780.800, z1: 689.700, x2: 798.300, z2: 697.500, height_min: null, height_max: null}
+    merge_bounding_box: {x1: 728.500, z1: 645.000, x2: 745.500, z2: 637.000, height_min: null, height_max: null}
+  - id: 10
+    region_id: 102
+    zone2_id: 148
+    zone1_bounding_box: {x1: -1118.600, z1: -3.400, x2: -1101.000, z2: 3.400, height_min: null, height_max: null}
+    zone2_bounding_box: {x1: -1249.500, z1: 3.400, x2: -1266.100, z2: -3.400, height_min: null, height_max: null}
+    merge_bounding_box: {x1: -1187.200, z1: -8.900, x2: -1180.800, z2: 8.900, height_min: null, height_max: null}
+  - id: 11
+    region_id: 102
+    zone2_id: 147
+    zone1_bounding_box: {x1: -230.200, z1: 836.100, x2: -210.600, z2: 839.200, height_min: null, height_max: null}
+    zone2_bounding_box: {x1: -302.000, z1: 1018.200, x2: -282.500, z2: 1016.900, height_min: null, height_max: null}
+    merge_bounding_box: {x1: -298.000, z1: 912.200, x2: -306.400, z2: 935.100, height_min: null, height_max: null}
+  - id: 12
+    region_id: 102
+    zone2_id: 144
+    zone1_bounding_box: {x1: 742.500, z1: -322.700, x2: 760.200, z2: -320.100, height_min: null, height_max: null}
+    zone2_bounding_box: {x1: 799.900, z1: -551.100, x2: 802.300, z2: -570.300, height_min: null, height_max: null}
+    merge_bounding_box: {x1: 783.600, z1: -400.500, x2: 810.400, z2: -409.700, height_min: null, height_max: null}

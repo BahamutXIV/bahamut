@@ -1,0 +1,22 @@
+private_areas:
+  - id: 80
+    class_path: '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent'
+    private_area_name: 'SimpleContentMan40602'
+    private_area_type: 1
+    day_music: 49
+    night_music: 49
+    battle_music: 11
+  - id: 81
+    class_path: '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent'
+    private_area_name: 'SimpleContentMan40603'
+    private_area_type: 1
+    day_music: 49
+    night_music: 49
+    battle_music: 11
+  - id: 82
+    class_path: '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent'
+    private_area_name: 'SimpleContentMan40604'
+    private_area_type: 1
+    day_music: 49
+    night_music: 49
+    battle_music: 11

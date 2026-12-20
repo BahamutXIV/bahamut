@@ -1,0 +1,157 @@
+---@meta
+-----------------------------------
+-- Spec: Runtime Callback Records
+-- Bahamut-owned semantic records for production Lua callback tables.
+-- These declarations describe values built by the Lua host; they have no runtime effect.
+-----------------------------------
+
+-- Source: src/map/actor/character_state.h CharacterPosition
+---@class BahamutPosition
+---@field x number X coordinate from CharacterPosition.x.
+---@field y number Y coordinate from CharacterPosition.y.
+---@field z number Z coordinate from CharacterPosition.z.
+---@field rotation number Facing rotation from CharacterPosition.rotation.
+
+-- Source: src/map/lua/lua_player_bindings.cpp BuildMapLuaPlayerDescriptor
+---@alias BahamutPositionTuple { [0]: number, [1]: number, [2]: number, [3]: number, [4]: number }
+-- getPos returns this zero-based tuple: x, y, z, rotation, then zoneId.
+
+-- Source: src/common/lua/lua_host.cpp PushItemEntry
+---@class BahamutItemRecord
+---@field itemId integer Item identifier.
+---@field name string Display name.
+---@field category string Item category.
+---@field maxStack integer Maximum stack size.
+---@field sellPrice integer Vendor sell price.
+---@field isRare boolean Whether the item is rare.
+---@field isExclusive boolean Whether the item is exclusive.
+---@field mainSkill integer Main skill identifier.
+---@field durability integer Maximum catalog durability.
+---@field equipmentLevel integer Equipment level.
+---@field isRepairable boolean Whether the catalog row passes repair metadata checks.
+---@field npcRepairPrice integer NPC repair price in gil, 0 when the row is not repairable.
+
+-- Source: src/common/lua/lua_host.cpp PushGuildleveEntry
+---@class BahamutGuildleveRecord
+---@field guildleveId integer Guildleve identifier.
+---@field classType integer Client class-type category.
+---@field location integer Client location category.
+---@field level integer Client catalog level.
+---@field aetheryte integer Return aetheryte identifier.
+---@field plateId integer Client plate icon identifier.
+---@field borderId integer Client border icon identifier.
+---@field objective integer Client objective identifier.
+---@field partyRecommended integer Client party recommendation value.
+---@field targetLocation integer Client target-location identifier.
+---@field markerZoneId integer Zone of the first placement marker, where a run starts; 0 without a placement.
+---@field authority integer Client issuing-authority identifier.
+---@field timeLimit integer Time limit in minutes.
+---@field skill integer Client skill identifier.
+---@field favorCount integer Favor allowance shown by the client flow.
+---@field aim1 integer First objective count.
+---@field aim2 integer Second objective count.
+---@field aim3 integer Third objective count.
+---@field aim4 integer Fourth objective count.
+---@field item1 integer First item identifier.
+---@field item2 integer Second item identifier.
+---@field item3 integer Third item identifier.
+---@field item4 integer Fourth item identifier.
+---@field mob1 integer First battle-npc identifier.
+---@field mob2 integer Second battle-npc identifier.
+---@field mob3 integer Third battle-npc identifier.
+---@field mob4 integer Fourth battle-npc identifier.
+---@field markerIds integer[]|nil Circle-anchor battle-npc identifiers in marker order; nil for stage content and without a placement.
+---@field spawnIds integer[]|nil Kill-target battle-npc identifiers in spawn order; nil unless the objective is a kill objective. A staged roster lists only its first stage and a reveal roster swaps revealed members for decoys.
+---@field aimIncludesEarlier boolean|nil True when each aim also counts the kills of the aims before it.
+---@field stages integer[][]|nil Battle-npc identifiers of each stage, in release order; nil for an unstaged roster.
+---@field runner BahamutGuildleveRunner|nil The fleeing member of a staged roster, if any.
+---@field reveal BahamutGuildleveReveal|nil The decoy and revealed pairs of a reveal roster, if any.
+---@field drops BahamutGuildleveDrop[]|nil Per-kill item drop rules of a hunt, if any.
+---@field factionId integer|nil Faction (1 Broken Blade, 2 Azeyma's Shields, 3 Horn and Hand) a leve pays credits to (a faction leve, or a regional leve matched to a faction); nil for other leves.
+---@field factionCreditReward integer|nil Faction credits a first claimed completion pays; nil without a faction.
+---@field factionCreditCost integer|nil Faction credits an accept costs; nil without a faction.
+---@field levequestGil integer Levequest gil the accept quotes.
+---@field rewardItem1 integer First offer item a claim grants, 0 for none.
+---@field rewardQuantity1 integer Quantity of the first offer item.
+---@field rewardItem2 integer Second offer item a claim grants, 0 for none.
+---@field rewardQuantity2 integer Quantity of the second offer item.
+---@field fixedDifficulty boolean True for a leve with no star choice; it runs at one star and is never lowered.
+---@field heldBack boolean True for a leve held back from every offer and start.
+
+---@class BahamutGuildleveRunner
+---@field battleNpcId integer Battle-npc identifier of the runner.
+---@field fleeAt integer Defeats among the earlier stages that start the flight.
+---@field hpAtMost integer|nil Hit-point percentage that also starts the flight.
+---@field speedMultiplier number Multiplier on an ordinary walking speed.
+---@field path {x: number, y: number, z: number}[] Route points in walking order.
+---@field stage integer One-based stage the flight releases.
+---@field marker integer One-based marker the runner flees from.
+
+---@class BahamutGuildleveRevealPair
+---@field decoys integer[] Battle-npc identifiers of the decoys shown first.
+---@field revealed integer[] Battle-npc identifiers of the real enemies they hide.
+
+---@class BahamutGuildleveReveal
+---@field realPairs integer How many pairs hide a real enemy.
+---@field pairs BahamutGuildleveRevealPair[] The decoy and revealed groups.
+
+---@class BahamutGuildleveDrop
+---@field aim integer One-based aim the drop counts toward.
+---@field chance integer Drop chance in percent.
+---@field min integer Fewest items per drop.
+---@field max integer Most items per drop.
+
+-- Source: src/common/lua/lua_host.cpp PushShopItemEntry
+---@class BahamutShopItemRecord
+---@field shopItemRowId integer Client shop-item slot id (shopBase/shopItem range key, not a real item id).
+---@field shopId integer Owning shop id.
+---@field itemId integer Real item id.
+---@field itemQuality integer Item quality.
+---@field price integer Retail buy price.
+
+-- Source: src/common/lua/lua_host.cpp PushGcSealShopItemEntry
+---@class BahamutGcSealShopRecord
+---@field shopRowId integer GC seal shop row id.
+---@field itemId integer Real item id.
+---@field itemQuality integer Item quality.
+---@field itemQuantity integer Quantity granted per purchase.
+---@field sealCost integer GC seal cost.
+---@field rankRequirement integer Minimum company rank required.
+---@field companyId integer Owning grand company id.
+---@field eventFlagRequirement integer Event flag gate (0 when ungated).
+---@field itemCategory integer Item category.
+
+-- Source: src/common/lua/lua_host.cpp PushItemPackageLookupItem
+---@class BahamutItemStack
+---@field itemId integer Item identifier.
+---@field quantity integer Quantity in the package slot.
+---@field quality integer Quality value in the package slot.
+---@field durability integer Current durability for an item instance with modifiers.
+
+-- Source: src/common/lua/lua_host.cpp PushItemPackageRuntimeTable
+---@class BahamutItemPackage : BahamutItemPackageMethods
+---@field packageId integer Package identifier.
+---@field capacity integer Package capacity.
+---@field count integer Number of occupied package entries.
+---@field items BahamutItemStack[] Package entries, in slot order.
+
+-- Source: src/common/lua/lua_host.cpp PushStatusEffectLookupEntry
+---@class BahamutStatusRecord : BahamutStatusRecordMethods
+---@field statusEffectId integer Stored status effect identifier.
+---@field statusId integer Client status identifier.
+---@field duration integer Duration value.
+---@field magnitude integer Effect magnitude.
+---@field tick integer Tick interval in milliseconds.
+---@field tier integer Effect tier.
+---@field extra integer Extra effect value.
+
+-- Source: src/common/lua/lua_host.cpp SetRecordedArgumentItemRef
+---@class BahamutItemReference
+---@field actorId integer Owning actor identifier.
+---@field unknown integer Opaque item-reference value forwarded by the host.
+---@field slot integer Item slot.
+---@field itemPackage integer Item package identifier.
+
+-- Source: src/common/lua/lua_host.cpp PushActorLookupEntry
+---@class BahamutPrivateArea : BahamutPrivateAreaFields
+---@field name string Private-area name.

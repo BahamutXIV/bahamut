@@ -1,0 +1,14 @@
+{% import "lua_tables.j2" as lua %}
+-----------------------------------
+-- {{ title }}
+-- GENERATED from {{ origin }}; names pinned in {{ source }}. Do not edit.
+-----------------------------------
+
+bahamut = bahamut or {}
+
+{{ lua.table(primary) }}
+{% for f in fields %}
+
+{{ lua.field(f) }}
+{% endfor %}
+{{ lua.tables(tables) -}}

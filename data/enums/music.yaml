@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: >-
+    Song ids are SetMusic (0x000C) resource ids; the u16 song field is
+    documented in xivl-decomp:docs/net/music-control-runtime.md, Wire fields.
+    Titles and evidence tiers follow xivl-decomp:docs/resource/music-song-names.md,
+    Catalog and Evidence tiers, and are provisional and inferred, not
+    authenticated resource-to-title matches. Resource coverage and special ids:
+    xivl-decomp:docs/resource/music-song-table.md, Installation table; pin
+    manifest is the source
+  lua:
+    table: bahamut.musicSong
+    comment: |-
+      Song names are provisional and inferred, not authenticated
+      resource-to-title matches.
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/music.lua
+      title: Music
+    - template: enum.h.j2
+      header: music.h
+      class_name: MusicSongId
+      underlying: std::uint16_t
+
+# record: title is the display name, evidenceTier is Static, Observed or
+# Inferred, and emptyOrStreamless marks an empty or stream-less resource (1)
+# without claiming anything about stream-less bank audibility. For unidentified
+# and special entries, Observed qualifies resource status only.
+values:
+  EMPTY_RESOURCE: { id: 0, record: { title: "Empty resource", evidenceTier: Observed, emptyOrStreamless: 1 } }
+  MARCH_OF_THE_MOOGLES: { id: 1, record: { title: "March of the Moogles", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  INTO_THE_ADDERS_DEN: { id: 2, record: { title: "Into the Adder's Den", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  MAELSTROM_COMMAND: { id: 3, record: { title: "Maelstrom Command", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  THE_HALL_OF_FLAMES: { id: 4, record: { title: "The Hall of Flames", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  THE_DARKS_EMBRACE: { id: 5, record: { title: "The Dark's Embrace", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  THE_DARKS_KISS: { id: 6, record: { title: "The Dark's Kiss", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  STREAMLESS_7: { id: 7, record: { title: "Stream-less resource", evidenceTier: Observed, emptyOrStreamless: 1 } }
+  BATTLE_DRUMS: { id: 8, record: { title: "Battle Drums", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  THE_SEVENTH_GATE: { id: 9, record: { title: "The Seventh Gate", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  NEMESIS: { id: 10, record: { title: "Nemesis", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  PHANTOMS_ON_THE_LAKE: { id: 11, record: { title: "Phantoms on the Lake", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  BENEATH_BLOODIED_BANNERS: { id: 12, record: { title: "Beneath Bloodied Banners", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  THE_FORESTS_PULSE: { id: 13, record: { title: "The Forest's Pulse", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  BATHED_IN_WOODSIN: { id: 14, record: { title: "Bathed in Woodsin", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  PENNONS_ALOFT: { id: 15, record: { title: "Pennons Aloft", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  STARLIGHT_AND_SELLSWORDS: { id: 16, record: { title: "Starlight and Sellswords", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  TEMPEST: { id: 17, record: { title: "Tempest", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  FURY: { id: 18, record: { title: "Fury", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  IMPERIUM: { id: 19, record: { title: "Imperium", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  UNKNOWN_20: { id: 20, record: { title: "Unidentified", evidenceTier: Observed, emptyOrStreamless: 0 } }
+  NAIL_OF_THE_HEAVENS: { id: 21, record: { title: "Nail of the Heavens", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  IN_THE_SHADOW_OF_THE_COLOSSUS: { id: 22, record: { title: "In the Shadow of the Colossus", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  PRIMAL_JUDGMENT: { id: 23, record: { title: "Primal Judgment", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  STEEL_REASON: { id: 24, record: { title: "Steel Reason", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  QUICKSAND: { id: 25, record: { title: "Quicksand", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  DESERT_MOON_DEFIED: { id: 26, record: { title: "Desert Moon Defied", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  NO_QUARTER: { id: 27, record: { title: "No Quarter", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  PRELUDE_REMEMBRANCE: { id: 28, record: { title: "Prelude - Remembrance", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  ANSWERS: { id: 29, record: { title: "Answers", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  STREAMLESS_30: { id: 30, record: { title: "Stream-less resource", evidenceTier: Observed, emptyOrStreamless: 1 } }
+  STREAMLESS_31: { id: 31, record: { title: "Stream-less resource", evidenceTier: Observed, emptyOrStreamless: 1 } }
+  STREAMLESS_32: { id: 32, record: { title: "Stream-less resource", evidenceTier: Observed, emptyOrStreamless: 1 } }
+  WITHOUT_SHADOW: { id: 33, record: { title: "Without Shadow", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  WRATH_OF_THE_EIKONS: { id: 34, record: { title: "Wrath of the Eikons", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  IMPERIAL_WILL: { id: 35, record: { title: "Imperial Will", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  FEVER_DREAM: { id: 36, record: { title: "Fever Dream", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  DARING_DALLIANCES: { id: 37, record: { title: "Daring Dalliances", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  FRAGMENTS_OF_FOREVER: { id: 38, record: { title: "Fragments of Forever", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  PIECE_OF_MIND: { id: 39, record: { title: "Piece of Mind", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  THE_ECHO: { id: 40, record: { title: "The Echo", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  FROM_THE_HEART: { id: 41, record: { title: "From the Heart", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  INNER_RECESS: { id: 42, record: { title: "Inner Recess", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  NEVERBORN: { id: 43, record: { title: "Neverborn", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  FOURTEEN_STEPS: { id: 44, record: { title: "Fourteen Steps", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  TRANQUILITY: { id: 45, record: { title: "Tranquility", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  SACRED_BONDS: { id: 46, record: { title: "Sacred Bonds", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  CONFLAGRATION: { id: 47, record: { title: "Conflagration", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  SUPPLY_DEMAND: { id: 48, record: { title: "Supply & Demand", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  TEARS_FOR_MOR_DHONA: { id: 49, record: { title: "Tears for Mor Dhona", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  WHERE_THE_HEART_IS: { id: 50, record: { title: "Where the Heart Is", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  BORN_OF_THE_BOUGHS_THE_THEME_OF_GRIDANIA: { id: 51, record: { title: "Born of the Boughs - The Theme of Gridania", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  EMERALD_LABYRINTH: { id: 52, record: { title: "Emerald Labyrinth", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  FREEDOM: { id: 53, record: { title: "Freedom", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  HOLY_CONSULT: { id: 54, record: { title: "Holy Consult", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  UNSPOKEN: { id: 55, record: { title: "Unspoken", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  FLIGHTLESS_WINGS: { id: 56, record: { title: "Flightless Wings", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  WHISPER_OF_THE_LAND: { id: 57, record: { title: "Whisper of the Land", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  ENRAPTURED: { id: 58, record: { title: "Enraptured", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  NAVIGATORS_GLORY_THE_THEME_OF_LIMSA_LOMINSA: { id: 59, record: { title: "Navigator's Glory - The Theme of Limsa Lominsa", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  ON_WINDY_MEADOWS: { id: 60, record: { title: "On Windy Meadows", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  BEHIND_CLOSED_DOORS: { id: 61, record: { title: "Behind Closed Doors", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  WIDDERSHINS: { id: 62, record: { title: "Widdershins", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  AETHERIAL_SLUMBER: { id: 63, record: { title: "Aetherial Slumber", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  BO_DOWN: { id: 64, record: { title: "Bo-down", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  HORIZONS_CALLING: { id: 65, record: { title: "Horizons Calling", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  THE_TWIN_FACES_OF_FATE_THE_THEME_OF_ULDAH: { id: 66, record: { title: "The Twin Faces of Fate - The Theme of Ul'dah", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  TWILIGHT_OVER_THANALAN: { id: 67, record: { title: "Twilight over Thanalan", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  WITH_THESE_HANDS: { id: 68, record: { title: "With these Hands", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  DECISIONS: { id: 69, record: { title: "Decisions", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  OPENING_THEME: { id: 70, record: { title: "Opening Theme", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  NATURES_BOUNTY: { id: 71, record: { title: "Nature's Bounty", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  WHEN_A_TREE_FALLS: { id: 72, record: { title: "When a Tree Falls", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  BY_DESIGN: { id: 73, record: { title: "By Design", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  STARLIGHT_CELEBRATION: { id: 74, record: { title: "Starlight Celebration", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  ALL_SAINTS_WAKE: { id: 75, record: { title: "All Saint's Wake", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  HEAVENSTURN: { id: 76, record: { title: "Heavensturn", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  MOONFIRE_FAIRE: { id: 77, record: { title: "Moonfire Faire", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  EVERBINDING_OATH: { id: 78, record: { title: "Everbinding Oath", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  CROWNING_ACHIEVEMENTS: { id: 79, record: { title: "Crowning Achievements", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  FINAL_RESPITE: { id: 80, record: { title: "Final Respite", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  VICTORY_FANFARE_FULL: { id: 81, record: { title: "Victory Fanfare (Full)", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  VICTORY_FANFARE_SHORT: { id: 82, record: { title: "Victory Fanfare (Short)", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  EORZEA_DE_CHOCOBO: { id: 83, record: { title: "Eorzea de Chocobo", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  AIRBORNE: { id: 84, record: { title: "Airborne", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  DEWDROPS_MOONBEAMS: { id: 85, record: { title: "Dewdrops & Moonbeams", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  RIPPLES_IN_THE_SEA: { id: 86, record: { title: "Ripples in the Sea", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  CANTICLE: { id: 87, record: { title: "Canticle", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  THE_SANDS_SECRETS: { id: 88, record: { title: "The Sands' Secrets", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  DREAMS_ALOFT: { id: 89, record: { title: "Dreams Aloft", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  QUICK_AS_SILVER_HARD_AS_STONE: { id: 90, record: { title: "Quick as Silver, Hard as Stone", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  BIRDS_OF_A_FEATHER: { id: 91, record: { title: "Birds of a Feather", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  FLEE_TOGETHER: { id: 92, record: { title: "Flee Together", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  HONOR_AND_DUTY: { id: 93, record: { title: "Honor and Duty", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  PITFIRE: { id: 94, record: { title: "Pitfire", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  THE_PROMISE_OF_PLUNDER: { id: 95, record: { title: "The Promise of Plunder", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  UNKNOWN_96: { id: 96, record: { title: "Unidentified", evidenceTier: Observed, emptyOrStreamless: 0 } }
+  SEVEN_JESTERS: { id: 97, record: { title: "Seven Jesters", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  THE_RIDERS_BOON: { id: 98, record: { title: "The Rider's Boon", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  GOOD_KING_MOGGLE_MOG_XII: { id: 99, record: { title: "Good King Moggle Mog XII", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  METEOR: { id: 100, record: { title: "Meteor", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  THE_HERO_OF_HATCHINGTIDE: { id: 101, record: { title: "The Hero of Hatchingtide", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  BREAKING_BOUNDARIES: { id: 102, record: { title: "Breaking Boundaries", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  RELICS: { id: 103, record: { title: "Relics", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  FALLEN_ANGEL: { id: 104, record: { title: "Fallen Angel", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  TO_THE_FORE: { id: 105, record: { title: "To the Fore", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  THE_TUG_OF_FATE: { id: 106, record: { title: "The Tug of Fate", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  IN_THE_ARMS_OF_ALTHYK: { id: 107, record: { title: "In the Arms of Althyk", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  RISE_OF_THE_WHITE_RAVEN: { id: 108, record: { title: "Rise of the White Raven", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+  AGENT_OF_INQUIRY: { id: 109, record: { title: "Agent of Inquiry", evidenceTier: Inferred, emptyOrStreamless: 0 } }
+
+tables:
+  - lua:
+      table: bahamut.musicMode
+      value_format: hex
+      comment: |-
+        SetMusic (0x000C) track modes. Retail plays login and battle starts with
+        IMMEDIATE and every return to a field track, mount, dismount and craft
+        change with FADE_IN.
+    native:
+      header: src/common/protocol/game/s2c/packet_defaults.h
+      constants: kSetMusicEffect
+    values:
+      IMMEDIATE: Immediate
+      FADE_IN: FadeIn

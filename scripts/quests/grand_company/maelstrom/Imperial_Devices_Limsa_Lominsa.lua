@@ -1,0 +1,5 @@
+-----------------------------------
+-- Quest: Imperial Devices (Limsa Lominsa)
+-- Quest ID: 111410
+-- Quest Actor: Com5l0
+-----------------------------------

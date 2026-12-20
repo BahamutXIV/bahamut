@@ -1,0 +1,2742 @@
+templates:
+  brutal_sheep_1386:
+    id: 145001
+    pool: brutal_sheep_1386
+    script: bnpc_1386
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 3.5}
+        - {item: WATER_SHARD, quantity: 1, chance: 1.75}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 1}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: MUTTON_LOIN, quantity: 1, chance: 5}
+        - {item: GYSAHL_GREENS, quantity: 1, chance: 5}
+        - {item: FLAX, quantity: 1, chance: 5}
+        - {item: FLEECE, quantity: 1, chance: 4}
+        - {item: KARAKUL_FLEECE, quantity: 1, chance: 4}
+        - {item: SHEEPSKIN, quantity: 1, chance: 6}
+        - {item: KARAKUL_SKIN, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  hippocerf_1394:
+    id: 145009
+    pool: hippocerf_1394
+    script: bnpc_1394
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 1.75}
+        - {item: WIND_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.125}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: HIPPOGRYPH_TALON, quantity: 1, chance: 4}
+        - {item: HIPPOGRYPH_SKIN, quantity: 1, chance: 3}
+        - {item: HIPPOGRYPH_SINEW, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  hippocerf_1387:
+    id: 145002
+    pool: hippocerf_1387
+    script: bnpc_1387
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 1.75}
+        - {item: WIND_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.125}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: HIPPOGRYPH_TALON, quantity: 1, chance: 4}
+        - {item: HIPPOGRYPH_SKIN, quantity: 1, chance: 3}
+        - {item: HIPPOGRYPH_SINEW, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  fledgling_apkallu_1388:
+    id: 145003
+    pool: fledgling_apkallu_1388
+    script: bnpc_1388
+    loot:
+      drops:
+        - {item: ICE_SHARD, quantity: 1, chance: 3.5}
+        - {item: WIND_SHARD, quantity: 1, chance: 1.75}
+        - {item: WATER_SHARD, quantity: 1, chance: 7}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 1}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.125}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: APKALLU_EGG, quantity: 1, chance: 3}
+        - {item: APKALLU_DOWN, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ixali_boldwing_1389:
+    id: 145004
+    pool: ixali_boldwing_1389
+    script: bnpc_1389
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 3.5}
+        - {item: WATER_SHARD, quantity: 1, chance: 1.75}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 1}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 0.125}
+        - {item: IXALI_WILLOWKNOT, quantity: 1, chance: 5}
+        - {item: IXALI_MAPLEKNOT, quantity: 1, chance: 5}
+        - {item: IXALI_EBONKNOT, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ixali_fogcaller_1390:
+    id: 145005
+    pool: ixali_fogcaller_1390
+    script: bnpc_1390
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 3.5}
+        - {item: WATER_SHARD, quantity: 1, chance: 1.75}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 1}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 0.125}
+        - {item: IXALI_WILLOWKNOT, quantity: 1, chance: 5}
+        - {item: IXALI_MAPLEKNOT, quantity: 1, chance: 5}
+        - {item: IXALI_EBONKNOT, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ixali_swiftbeak_1391:
+    id: 145006
+    pool: ixali_swiftbeak_1391
+    script: bnpc_1391
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 3.5}
+        - {item: WATER_SHARD, quantity: 1, chance: 1.75}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 1}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 0.125}
+        - {item: IXALI_WILLOWKNOT, quantity: 1, chance: 5}
+        - {item: IXALI_MAPLEKNOT, quantity: 1, chance: 5}
+        - {item: IXALI_EBONKNOT, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  ixali_swordfighter_1392:
+    id: 145007
+    pool: ixali_swordfighter_1392
+    script: bnpc_1392
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 3.5}
+        - {item: WATER_SHARD, quantity: 1, chance: 1.75}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 1}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 0.125}
+        - {item: IXALI_WILLOWKNOT, quantity: 1, chance: 5}
+        - {item: IXALI_MAPLEKNOT, quantity: 1, chance: 5}
+        - {item: IXALI_EBONKNOT, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  hippocerf_1395:
+    id: 145010
+    pool: hippocerf_1395
+    script: bnpc_1395
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 1.75}
+        - {item: WIND_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.125}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: HIPPOGRYPH_TALON, quantity: 1, chance: 4}
+        - {item: HIPPOGRYPH_SKIN, quantity: 1, chance: 3}
+        - {item: HIPPOGRYPH_SINEW, quantity: 1, chance: 4}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  brutal_sheep_1393:
+    id: 145008
+    pool: brutal_sheep_1393
+    script: bnpc_1393
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 3.5}
+        - {item: WATER_SHARD, quantity: 1, chance: 1.75}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 1}
+        - {item: WATER_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: WIND_CLUSTER, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: WATER_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: MUTTON_LOIN, quantity: 1, chance: 5}
+        - {item: GYSAHL_GREENS, quantity: 1, chance: 5}
+        - {item: FLAX, quantity: 1, chance: 5}
+        - {item: FLEECE, quantity: 1, chance: 4}
+        - {item: KARAKUL_FLEECE, quantity: 1, chance: 4}
+        - {item: SHEEPSKIN, quantity: 1, chance: 6}
+        - {item: KARAKUL_SKIN, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  uraeus_3110:
+    id: 145011
+    pool: uraeus_3110
+    script: bnpc_3110
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: WYVERN_OBSIDIAN, quantity: 1, chance: 5}
+        - {item: SILTSTONE, quantity: 1, chance: 5}
+        - {item: BASILISK_EGG, quantity: 1, chance: 5}
+        - {item: URAEUS_SKIN, quantity: 1, chance: 1}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 20
+      spawn_end_hour: 8
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: false
+  downy_dunstan_3019:
+    id: 145015
+    pool: downy_dunstan_3019
+    script: bnpc_3019
+    loot:
+      drops:
+        - {item: WIND_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: WIND_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+        - {item: DATED_MERCENARYS_CHAINMAIL, quantity: 1, chance: 2}
+        - {item: STEEL_CHAINMAIL, quantity: 1, chance: 2}
+        - {item: DATED_VELVETEEN_GOWN, quantity: 1, chance: 2}
+        - {item: VELVETEEN_SHIRT, quantity: 1, chance: 2}
+        - {item: LINEN_SHIRT, quantity: 1, chance: 2}
+        - {item: VELVETEEN_ROBE, quantity: 1, chance: 2}
+        - {item: DATED_LEATHER_HARNESS_BLACK, quantity: 1, chance: 2}
+        - {item: DATED_CANVAS_COWL, quantity: 1, chance: 2}
+        - {item: LOYALISTS_BLIAUD, quantity: 1, chance: 1}
+        - {item: FLAX, quantity: 1, chance: 5}
+        - {item: KARAKUL_FLEECE, quantity: 1, chance: 5}
+        - {item: RAM_HORN, quantity: 1, chance: 5}
+        - {item: KARAKUL_SKIN, quantity: 1, chance: 5}
+        - {item: MUTTON_LOIN, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 300 # matches the other timed notorious monsters
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  spitfire_3101:
+    id: 145016
+    pool: spitfire_3101
+    script: bnpc_3101
+    loot:
+      drops:
+        - {item: EARTH_SHARD, quantity: 1, chance: 7}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: BLOODCRY, quantity: 1, chance: 3}
+        - {item: ENGINEERS_LEGGINGS, quantity: 1, chance: 2}
+        - {item: SUNSTONE_CHOKER, quantity: 1, chance: 2}
+        - {item: FLUORITE_CHOKER, quantity: 1, chance: 2}
+        - {item: DANBURITE_CHOKER, quantity: 1, chance: 2}
+        - {item: GARNET_CHOKER, quantity: 1, chance: 2}
+        - {item: HELIODOR_CHOKER, quantity: 1, chance: 2}
+        - {item: PERIDOT_CHOKER, quantity: 1, chance: 2}
+        - {item: AMETHYST_CHOKER, quantity: 1, chance: 2}
+        - {item: GOSHENITE_CHOKER, quantity: 1, chance: 2}
+        - {item: IRON_ORE, quantity: 1, chance: 5}
+        - {item: ZINC_ORE, quantity: 1, chance: 5}
+        - {item: SILVER_ORE, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 300 # matches the other timed notorious monsters
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  # xivl-client-data:manifests/tables.json actorclass.csv row 2104005; xtx_displayName.csv row 3104005.
+  arbor_squirrel_44651:
+    id: 145012
+    pool: arbor_squirrel
+    script: bnpc_44651
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 4.5}
+        - {item: ICE_SHARD, quantity: 1, chance: 2.25}
+        - {item: EARTH_SHARD, quantity: 1, chance: 9}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 1}
+        - {item: ICE_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: ICE_CLUSTER, quantity: 1, chance: 0.125}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: SQUIRREL_PELT, quantity: 1, chance: 5}
+        - {item: SQUIRREL_FUR, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  # xivl-client-data:manifests/tables.json actorclass.csv row 2110305; xtx_displayName.csv row 3110305.
+  goblin_bouncer_44655:
+    id: 145013
+    pool: goblin_bouncer_1141
+    script: bnpc_44655
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: GOBLIN_GLADIUS, quantity: 1, chance: 1}
+        - {item: GOBLIN_MASK, quantity: 1, chance: 2}
+        - {item: BROKEN_GOBLIN_GLADIUS, quantity: 1, chance: 1}
+        - {item: BRASS_GOBCOG, quantity: 1, chance: 5}
+        - {item: RAGSTONE_WHETSTONE, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  # xivl-client-data:manifests/tables.json actorclass.csv row 2101501; xtx_displayName.csv row 3101501.
+  wild_hog_44662:
+    id: 145014
+    pool: wild_hog_1081
+    script: bnpc_44662
+    loot:
+      drops:
+        - {item: FIRE_SHARD, quantity: 1, chance: 7}
+        - {item: EARTH_SHARD, quantity: 1, chance: 3.5}
+        - {item: LIGHTNING_SHARD, quantity: 1, chance: 1.75}
+        - {item: FIRE_CRYSTAL, quantity: 1, chance: 2}
+        - {item: EARTH_CRYSTAL, quantity: 1, chance: 1}
+        - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 0.5}
+        - {item: FIRE_CLUSTER, quantity: 1, chance: 1}
+        - {item: EARTH_CLUSTER, quantity: 1, chance: 0.5}
+        - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 0.25}
+        - {item: HOG_HIDE, quantity: 1, chance: 5}
+        - {item: BOAR_HIDE, quantity: 1, chance: 4}
+        - {item: BLACK_TRUFFLE, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+
+  guildleve_1117_aim1_calibration:
+    id: 16011171
+    pool: guildleve_calibration_2202504
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL1117
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_1117_aim4_calibration:
+    id: 16011174
+    pool: guildleve_calibration_2290096
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL1117
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_1117_circle_anchor:
+    id: 18001117
+    pool: ring
+    script: ''
+    attributes:
+      private_area_name: SimpleContentGL1117
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 100
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+spawns:
+  145128:
+    template: brutal_sheep_1386
+    at: [1761.200, 141.505, 1637.420, 0.000]
+    level:
+    - 40
+    - 41
+    unique_id: Brutal_Sheep_145_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145129:
+    template: brutal_sheep_1386
+    at: [1721.020, 143.481, 1625.260, 0.000]
+    level:
+    - 40
+    - 41
+    unique_id: Brutal_Sheep_145_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145130:
+    template: brutal_sheep_1386
+    at: [1676.620, 140.155, 1601.870, 0.000]
+    level:
+    - 40
+    - 41
+    unique_id: Brutal_Sheep_145_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145131:
+    template: brutal_sheep_1386
+    at: [1706.820, 140.305, 1569.400, 0.000]
+    level:
+    - 40
+    - 41
+    unique_id: Brutal_Sheep_145_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145132:
+    template: brutal_sheep_1386
+    at: [1741.660, 146.349, 1559.140, 0.000]
+    level:
+    - 40
+    - 41
+    unique_id: Brutal_Sheep_145_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145133:
+    template: brutal_sheep_1386
+    at: [1772.730, 155.038, 1588.880, 0.000]
+    level:
+    - 40
+    - 41
+    unique_id: Brutal_Sheep_145_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145134:
+    template: brutal_sheep_1386
+    at: [1809.950, 167.868, 1549.980, 0.000]
+    level:
+    - 40
+    - 41
+    unique_id: Brutal_Sheep_145_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145135:
+    template: brutal_sheep_1386
+    at: [1781.210, 174.507, 1499.860, 0.000]
+    level:
+    - 40
+    - 41
+    unique_id: Brutal_Sheep_145_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145136:
+    template: brutal_sheep_1386
+    at: [1735.320, 159.527, 1444.600, 0.000]
+    level:
+    - 40
+    - 41
+    unique_id: Brutal_Sheep_145_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145137:
+    template: brutal_sheep_1386
+    at: [1685.940, 157.072, 1430.140, 0.000]
+    level:
+    - 40
+    - 41
+    unique_id: Brutal_Sheep_145_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145138:
+    template: brutal_sheep_1386
+    at: [1658.770, 159.207, 1396.370, 0.000]
+    level:
+    - 40
+    - 41
+    unique_id: Brutal_Sheep_145_11
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145139:
+    template: brutal_sheep_1386
+    at: [1659.850, 158.339, 1356.400, 0.000]
+    level:
+    - 40
+    - 41
+    unique_id: Brutal_Sheep_145_12
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145140:
+    template: brutal_sheep_1386
+    at: [1644.880, 154.163, 1265.680, 0.000]
+    level:
+    - 40
+    - 41
+    unique_id: Brutal_Sheep_145_13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145141:
+    template: brutal_sheep_1386
+    at: [1651.130, 155.843, 1199.780, 0.000]
+    level:
+    - 40
+    - 41
+    unique_id: Brutal_Sheep_145_14
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145142:
+    template: brutal_sheep_1386
+    at: [1515.360, 159.330, 1141.320, 0.000]
+    level:
+    - 40
+    - 41
+    unique_id: Brutal_Sheep_145_15
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145143:
+    template: brutal_sheep_1386
+    at: [1523.920, 163.655, 1044.180, 0.000]
+    level:
+    - 40
+    - 41
+    unique_id: Brutal_Sheep_145_16
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145144:
+    template: brutal_sheep_1386
+    at: [1523.410, 175.210, 978.395, 0.000]
+    level:
+    - 40
+    - 41
+    unique_id: Brutal_Sheep_145_17
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145145:
+    template: brutal_sheep_1386
+    at: [1513.780, 179.108, 928.930, 0.000]
+    level:
+    - 40
+    - 41
+    unique_id: Brutal_Sheep_145_18
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145146:
+    template: hippocerf_1394
+    at: [1466.690, 193.073, 916.561, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145147:
+    template: hippocerf_1394
+    at: [1429.800, 188.804, 939.597, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145148:
+    template: hippocerf_1394
+    at: [1407.460, 190.278, 979.878, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145149:
+    template: hippocerf_1394
+    at: [1463.680, 190.635, 1018.960, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145150:
+    template: hippocerf_1394
+    at: [1490.980, 185.884, 1050.990, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145151:
+    template: hippocerf_1394
+    at: [1477.990, 188.793, 1078.890, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145152:
+    template: hippocerf_1394
+    at: [1461.120, 194.271, 1113.460, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145153:
+    template: hippocerf_1394
+    at: [1461.790, 193.438, 1071.410, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145154:
+    template: hippocerf_1394
+    at: [1454.650, 195.908, 1030.560, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145155:
+    template: hippocerf_1394
+    at: [1459.550, 190.992, 977.671, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145156:
+    template: hippocerf_1394
+    at: [1418.910, 193.132, 910.793, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_11
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145157:
+    template: hippocerf_1394
+    at: [1378.890, 200.278, 888.892, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_12
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145158:
+    template: hippocerf_1394
+    at: [1339.990, 206.190, 890.140, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145159:
+    template: hippocerf_1394
+    at: [1316.630, 205.476, 929.115, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_14
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145160:
+    template: hippocerf_1394
+    at: [1278.880, 206.050, 979.013, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_15
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145161:
+    template: hippocerf_1394
+    at: [1334.940, 207.503, 994.806, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_16
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145162:
+    template: hippocerf_1394
+    at: [1385.100, 200.234, 1009.020, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_17
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145163:
+    template: hippocerf_1394
+    at: [1289.640, 205.420, 948.358, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_18
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145164:
+    template: hippocerf_1394
+    at: [1246.200, 209.994, 911.227, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_19
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145165:
+    template: hippocerf_1394
+    at: [1200.420, 209.392, 883.021, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_20
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145166:
+    template: hippocerf_1394
+    at: [1201.200, 206.824, 920.469, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_21
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145167:
+    template: hippocerf_1394
+    at: [1224.290, 215.958, 841.155, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Hippocerf_Aggressive_145_22
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145168:
+    template: hippocerf_1387
+    at: [1563.240, 173.437, 929.142, 0.000]
+    level:
+    - 30
+    - 32
+    unique_id: Hippocerf_Aggressive_145_23
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145169:
+    template: hippocerf_1387
+    at: [1618.850, 178.228, 937.833, 0.000]
+    level:
+    - 30
+    - 32
+    unique_id: Hippocerf_Aggressive_145_24
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145170:
+    template: hippocerf_1387
+    at: [1576.600, 167.513, 1018.280, 0.000]
+    level:
+    - 30
+    - 32
+    unique_id: Hippocerf_Aggressive_145_25
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145171:
+    template: hippocerf_1387
+    at: [1605.590, 160.266, 1049.160, 0.000]
+    level:
+    - 30
+    - 32
+    unique_id: Hippocerf_Aggressive_145_26
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145172:
+    template: fledgling_apkallu_1388
+    at: [1658.570, 174.056, 1012.310, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145173:
+    template: fledgling_apkallu_1388
+    at: [1725.110, 191.125, 940.327, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145174:
+    template: hippocerf_1387
+    at: [1738.940, 194.214, 989.510, 0.000]
+    level:
+    - 30
+    - 32
+    unique_id: Hippocerf_Aggressive_145_27
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145175:
+    template: fledgling_apkallu_1388
+    at: [1673.310, 174.890, 1042.050, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145176:
+    template: fledgling_apkallu_1388
+    at: [1676.540, 177.380, 1099.060, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145177:
+    template: fledgling_apkallu_1388
+    at: [1670.390, 173.660, 1137.590, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145178:
+    template: fledgling_apkallu_1388
+    at: [1667.800, 158.454, 1207.660, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145179:
+    template: fledgling_apkallu_1388
+    at: [1652.920, 157.814, 1236.970, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145180:
+    template: fledgling_apkallu_1388
+    at: [1684.650, 158.593, 1297.320, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145181:
+    template: fledgling_apkallu_1388
+    at: [1719.450, 164.041, 1295.850, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145182:
+    template: fledgling_apkallu_1388
+    at: [1683.160, 164.884, 1260.600, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145183:
+    template: fledgling_apkallu_1388
+    at: [1616.190, 145.050, 1258.380, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_11
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145184:
+    template: fledgling_apkallu_1388
+    at: [1616.780, 145.032, 1224.230, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_12
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145185:
+    template: fledgling_apkallu_1388
+    at: [1610.480, 147.648, 1165.450, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145186:
+    template: fledgling_apkallu_1388
+    at: [1624.540, 163.041, 1091.560, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_14
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145187:
+    template: fledgling_apkallu_1388
+    at: [1728.990, 208.000, 866.296, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_15
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145188:
+    template: hippocerf_1387
+    at: [1697.870, 214.879, 838.744, 0.000]
+    level:
+    - 30
+    - 32
+    unique_id: Hippocerf_Aggressive_145_28
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145189:
+    template: fledgling_apkallu_1388
+    at: [1736.030, 207.996, 806.837, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_16
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145190:
+    template: fledgling_apkallu_1388
+    at: [1788.780, 210.367, 811.488, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_17
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145191:
+    template: hippocerf_1387
+    at: [1709.310, 206.394, 798.114, 0.000]
+    level:
+    - 30
+    - 32
+    unique_id: Hippocerf_Aggressive_145_29
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145192:
+    template: hippocerf_1387
+    at: [1672.300, 207.488, 803.142, 0.000]
+    level:
+    - 30
+    - 32
+    unique_id: Hippocerf_Aggressive_145_30
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145193:
+    template: hippocerf_1387
+    at: [1662.900, 208.000, 733.258, 0.000]
+    level:
+    - 30
+    - 32
+    unique_id: Hippocerf_Aggressive_145_31
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145194:
+    template: fledgling_apkallu_1388
+    at: [1673.710, 204.644, 687.725, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_18
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145195:
+    template: fledgling_apkallu_1388
+    at: [1623.190, 221.274, 661.369, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_19
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145196:
+    template: fledgling_apkallu_1388
+    at: [1602.800, 221.274, 709.187, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_20
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145197:
+    template: hippocerf_1387
+    at: [1533.470, 213.707, 652.166, 0.000]
+    level:
+    - 30
+    - 32
+    unique_id: Hippocerf_Aggressive_145_32
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145198:
+    template: hippocerf_1387
+    at: [1514.270, 211.327, 684.802, 0.000]
+    level:
+    - 30
+    - 32
+    unique_id: Hippocerf_Aggressive_145_33
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145199:
+    template: hippocerf_1387
+    at: [1439.740, 222.804, 663.098, 0.000]
+    level:
+    - 30
+    - 32
+    unique_id: Hippocerf_Aggressive_145_34
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145200:
+    template: fledgling_apkallu_1388
+    at: [1400.890, 222.866, 620.858, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_21
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145201:
+    template: fledgling_apkallu_1388
+    at: [1341.150, 227.666, 633.129, 0.000]
+    level:
+    - 33
+    - 36
+    unique_id: Fledgling_Apkallu_145_22
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145202:
+    template: ixali_boldwing_1389
+    at: [1098.790, 222.856, 1048.200, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Boldwing_Aggressive_145_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145203:
+    template: ixali_fogcaller_1390
+    at: [1107.480, 219.897, 1035.020, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Fogcaller_Aggressive_145_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145204:
+    template: ixali_swiftbeak_1391
+    at: [1095.400, 221.650, 1008.910, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145205:
+    template: ixali_swordfighter_1392
+    at: [1054.860, 229.021, 1014.350, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swordfighter_Aggressive_145_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145206:
+    template: ixali_swordfighter_1392
+    at: [1036.840, 237.922, 1058.470, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swordfighter_Aggressive_145_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145207:
+    template: ixali_swiftbeak_1391
+    at: [1051.940, 225.145, 1104.860, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145208:
+    template: ixali_fogcaller_1390
+    at: [1076.600, 223.206, 1119.350, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Fogcaller_Aggressive_145_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145209:
+    template: ixali_boldwing_1389
+    at: [1090.230, 221.078, 1088.810, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Boldwing_Aggressive_145_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145210:
+    template: ixali_swiftbeak_1391
+    at: [1104.540, 222.393, 1070.830, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145211:
+    template: ixali_fogcaller_1390
+    at: [1114.640, 221.621, 1065.960, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Fogcaller_Aggressive_145_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145212:
+    template: ixali_swiftbeak_1391
+    at: [1124.650, 221.438, 1054.440, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145213:
+    template: ixali_fogcaller_1390
+    at: [1139.800, 221.922, 1047.060, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Fogcaller_Aggressive_145_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145214:
+    template: ixali_boldwing_1389
+    at: [1155.330, 223.020, 1047.340, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Boldwing_Aggressive_145_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145215:
+    template: ixali_swordfighter_1392
+    at: [1170.280, 219.191, 1034.460, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swordfighter_Aggressive_145_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145216:
+    template: ixali_fogcaller_1390
+    at: [1173.180, 220.019, 1050.410, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Fogcaller_Aggressive_145_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145217:
+    template: ixali_swordfighter_1392
+    at: [1166.890, 220.179, 1074.300, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swordfighter_Aggressive_145_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145218:
+    template: ixali_boldwing_1389
+    at: [1157.600, 220.851, 1083.540, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Boldwing_Aggressive_145_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145219:
+    template: ixali_swiftbeak_1391
+    at: [1140.150, 222.866, 1077.630, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145220:
+    template: ixali_boldwing_1389
+    at: [1122.680, 223.747, 1092.750, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Boldwing_Aggressive_145_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145221:
+    template: ixali_swiftbeak_1391
+    at: [1120.850, 222.405, 1106.560, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145222:
+    template: ixali_fogcaller_1390
+    at: [1108.850, 223.185, 1127.280, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Fogcaller_Aggressive_145_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145223:
+    template: ixali_swiftbeak_1391
+    at: [1086.630, 225.152, 1128.090, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145224:
+    template: ixali_fogcaller_1390
+    at: [1053.880, 221.201, 1117.170, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Fogcaller_Aggressive_145_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145225:
+    template: hippocerf_1395
+    at: [1055.460, 222.404, 1112.390, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_35
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145226:
+    template: hippocerf_1395
+    at: [1037.280, 223.438, 1113.580, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_36
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145227:
+    template: hippocerf_1395
+    at: [1045.200, 234.730, 1077.290, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_37
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145228:
+    template: hippocerf_1395
+    at: [1008.430, 243.946, 1057.290, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_38
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145229:
+    template: hippocerf_1395
+    at: [1114.330, 218.555, 1034.860, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_39
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145230:
+    template: hippocerf_1395
+    at: [1097.170, 220.221, 1019.580, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_40
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145231:
+    template: hippocerf_1395
+    at: [1065.720, 227.040, 997.473, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_41
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145232:
+    template: hippocerf_1395
+    at: [1109.050, 222.247, 1059.780, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_42
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145233:
+    template: hippocerf_1395
+    at: [1104.390, 222.084, 1077.880, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_43
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145234:
+    template: hippocerf_1395
+    at: [1117.130, 222.678, 1080.470, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_44
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145235:
+    template: ixali_boldwing_1389
+    at: [1120.300, 222.514, 1074.790, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Boldwing_Aggressive_145_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145236:
+    template: hippocerf_1395
+    at: [1121.490, 221.684, 1066.180, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_45
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145237:
+    template: hippocerf_1395
+    at: [1132.050, 222.309, 1057.710, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_46
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145238:
+    template: ixali_boldwing_1389
+    at: [1143.640, 223.488, 1059.830, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Boldwing_Aggressive_145_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145239:
+    template: ixali_boldwing_1389
+    at: [1152.310, 224.000, 1056.550, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Boldwing_Aggressive_145_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145240:
+    template: hippocerf_1395
+    at: [1161.950, 222.781, 1057.670, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_47
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145241:
+    template: hippocerf_1395
+    at: [1162.870, 221.765, 1065.870, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_48
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145242:
+    template: ixali_fogcaller_1390
+    at: [1184.880, 215.407, 1028.890, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Fogcaller_Aggressive_145_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145243:
+    template: ixali_boldwing_1389
+    at: [1205.090, 207.911, 1036.350, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Boldwing_Aggressive_145_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145244:
+    template: hippocerf_1395
+    at: [1198.870, 209.777, 1046.680, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_49
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145245:
+    template: hippocerf_1395
+    at: [1209.690, 208.170, 1058.940, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_50
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145246:
+    template: ixali_fogcaller_1390
+    at: [1201.280, 209.629, 1071.620, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Fogcaller_Aggressive_145_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145247:
+    template: ixali_fogcaller_1390
+    at: [1180.480, 215.952, 1088.680, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Fogcaller_Aggressive_145_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145248:
+    template: ixali_boldwing_1389
+    at: [1165.420, 221.851, 1106.640, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Boldwing_Aggressive_145_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145249:
+    template: hippocerf_1395
+    at: [1155.550, 221.688, 1094.570, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_51
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145250:
+    template: hippocerf_1395
+    at: [1152.570, 223.512, 1064.050, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_52
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145251:
+    template: ixali_swordfighter_1392
+    at: [1106.760, 222.261, 1066.210, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swordfighter_Aggressive_145_5
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145252:
+    template: ixali_swordfighter_1392
+    at: [1106.520, 222.397, 1051.240, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swordfighter_Aggressive_145_6
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145253:
+    template: ixali_swiftbeak_1391
+    at: [1091.390, 222.268, 1076.640, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145254:
+    template: ixali_swiftbeak_1391
+    at: [1085.970, 223.214, 1067.360, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145255:
+    template: ixali_boldwing_1389
+    at: [1091.730, 223.429, 1047.230, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Boldwing_Aggressive_145_11
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145256:
+    template: ixali_swordfighter_1392
+    at: [1036.420, 223.131, 1124.680, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swordfighter_Aggressive_145_7
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145257:
+    template: ixali_boldwing_1389
+    at: [1018.130, 223.566, 1129.040, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Boldwing_Aggressive_145_12
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145258:
+    template: ixali_fogcaller_1390
+    at: [995.279, 228.075, 1134.550, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Fogcaller_Aggressive_145_11
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145259:
+    template: ixali_boldwing_1389
+    at: [982.096, 233.591, 1168.780, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Boldwing_Aggressive_145_13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145260:
+    template: ixali_swiftbeak_1391
+    at: [953.248, 239.965, 1190.870, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145261:
+    template: ixali_swiftbeak_1391
+    at: [917.665, 238.217, 1185.080, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_11
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145262:
+    template: ixali_fogcaller_1390
+    at: [917.504, 237.993, 1164.050, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Fogcaller_Aggressive_145_12
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145263:
+    template: ixali_swordfighter_1392
+    at: [919.496, 238.136, 1120.540, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swordfighter_Aggressive_145_8
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145264:
+    template: ixali_swiftbeak_1391
+    at: [949.756, 240.727, 1113.460, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_12
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145265:
+    template: ixali_swordfighter_1392
+    at: [968.415, 245.341, 1099.400, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swordfighter_Aggressive_145_9
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145266:
+    template: hippocerf_1395
+    at: [977.035, 236.936, 1122.320, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_53
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145267:
+    template: hippocerf_1395
+    at: [984.533, 230.895, 1153.480, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_54
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145268:
+    template: hippocerf_1395
+    at: [1017.090, 225.930, 1103.690, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_55
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145269:
+    template: hippocerf_1395
+    at: [1044.520, 227.944, 1097.240, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_56
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145270:
+    template: hippocerf_1395
+    at: [1012.110, 239.071, 1075.850, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_57
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145271:
+    template: hippocerf_1395
+    at: [988.917, 240.804, 1102.900, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Hippocerf_Aggressive_145_58
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145272:
+    template: brutal_sheep_1393
+    at: [1201.470, 237.525, 1183.930, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_19
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145273:
+    template: ixali_fogcaller_1390
+    at: [1213.450, 237.254, 1211.760, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Fogcaller_Aggressive_145_13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145274:
+    template: brutal_sheep_1393
+    at: [1208.600, 238.173, 1230.000, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_20
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145275:
+    template: brutal_sheep_1393
+    at: [1253.730, 237.439, 1251.440, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_21
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145276:
+    template: ixali_swiftbeak_1391
+    at: [1281.560, 236.900, 1265.580, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145277:
+    template: ixali_swordfighter_1392
+    at: [1248.670, 229.635, 1276.970, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swordfighter_Aggressive_145_10
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145278:
+    template: ixali_swordfighter_1392
+    at: [1275.710, 226.810, 1291.560, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swordfighter_Aggressive_145_11
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145279:
+    template: ixali_swiftbeak_1391
+    at: [1297.420, 222.755, 1316.040, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_14
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145280:
+    template: ixali_fogcaller_1390
+    at: [1330.090, 223.130, 1298.780, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Fogcaller_Aggressive_145_14
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145281:
+    template: brutal_sheep_1393
+    at: [1337.070, 223.937, 1268.940, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_22
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145282:
+    template: brutal_sheep_1393
+    at: [1326.210, 231.179, 1231.690, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_23
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145283:
+    template: ixali_fogcaller_1390
+    at: [1353.970, 223.394, 1246.690, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Fogcaller_Aggressive_145_15
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145284:
+    template: brutal_sheep_1393
+    at: [1364.340, 221.341, 1263.250, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_24
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145285:
+    template: brutal_sheep_1393
+    at: [1389.480, 221.763, 1265.760, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_25
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145286:
+    template: brutal_sheep_1393
+    at: [1403.170, 222.887, 1297.020, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_26
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145287:
+    template: brutal_sheep_1393
+    at: [1358.650, 222.965, 1305.180, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_27
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145288:
+    template: brutal_sheep_1393
+    at: [1322.930, 221.811, 1319.430, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_28
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145289:
+    template: brutal_sheep_1393
+    at: [1319.440, 222.000, 1351.910, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_29
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145290:
+    template: ixali_swiftbeak_1391
+    at: [1365.340, 222.345, 1305.260, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_15
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145291:
+    template: ixali_swordfighter_1392
+    at: [1386.780, 222.286, 1292.080, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swordfighter_Aggressive_145_12
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145292:
+    template: ixali_swiftbeak_1391
+    at: [1375.550, 221.487, 1257.230, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_16
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145293:
+    template: ixali_boldwing_1389
+    at: [1382.880, 221.742, 1252.800, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Boldwing_Aggressive_145_14
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145294:
+    template: ixali_swiftbeak_1391
+    at: [1330.340, 225.209, 1255.640, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_17
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145295:
+    template: brutal_sheep_1393
+    at: [1337.060, 222.280, 1282.090, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_30
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145296:
+    template: brutal_sheep_1393
+    at: [1305.420, 222.107, 1355.100, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_31
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145297:
+    template: brutal_sheep_1393
+    at: [1285.620, 223.804, 1378.230, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_32
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145298:
+    template: brutal_sheep_1393
+    at: [1254.160, 221.777, 1378.450, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_33
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145299:
+    template: brutal_sheep_1393
+    at: [1235.090, 223.019, 1342.820, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_34
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145300:
+    template: brutal_sheep_1393
+    at: [1174.290, 224.235, 1297.830, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_35
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145301:
+    template: brutal_sheep_1393
+    at: [1149.650, 223.203, 1259.430, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_36
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145302:
+    template: brutal_sheep_1393
+    at: [1108.240, 235.775, 1238.260, 0.000]
+    level:
+    - 40
+    - 42
+    unique_id: Brutal_Sheep_145_37
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145303:
+    template: ixali_fogcaller_1390
+    at: [1090.020, 240.152, 1255.590, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Fogcaller_Aggressive_145_16
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145304:
+    template: ixali_swiftbeak_1391
+    at: [1057.750, 235.190, 1222.730, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_18
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145305:
+    template: ixali_boldwing_1389
+    at: [1001.640, 231.421, 1199.730, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Boldwing_Aggressive_145_15
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145306:
+    template: ixali_swiftbeak_1391
+    at: [1002.040, 249.673, 1233.910, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_19
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145307:
+    template: ixali_fogcaller_1390
+    at: [896.933, 240.000, 1244.300, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Fogcaller_Aggressive_145_17
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145308:
+    template: ixali_swordfighter_1392
+    at: [875.412, 238.068, 1218.240, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swordfighter_Aggressive_145_13
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145309:
+    template: ixali_boldwing_1389
+    at: [881.197, 237.349, 1202.730, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Boldwing_Aggressive_145_16
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145310:
+    template: ixali_swiftbeak_1391
+    at: [848.574, 238.681, 1198.790, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_20
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145311:
+    template: ixali_boldwing_1389
+    at: [842.546, 239.117, 1239.880, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Boldwing_Aggressive_145_17
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145312:
+    template: ixali_fogcaller_1390
+    at: [873.932, 238.197, 1247.150, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Fogcaller_Aggressive_145_18
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145313:
+    template: ixali_swiftbeak_1391
+    at: [908.027, 240.540, 1227.560, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_21
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145314:
+    template: ixali_swordfighter_1392
+    at: [823.163, 243.160, 1174.680, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swordfighter_Aggressive_145_14
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145315:
+    template: ixali_swiftbeak_1391
+    at: [836.388, 237.428, 1213.270, 0.000]
+    level:
+    - 37
+    - 39
+    unique_id: Ixali_Swiftbeak_Aggressive_145_22
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145316:
+    template: uraeus_3110
+    at: [1711.060, 156.984, 1509.370, 0.000]
+    level:
+    - 62
+    - 65
+    unique_id: Nm_Uraeus_145_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145317:
+    template: arbor_squirrel_44651
+    at: [803.000, 231.758, 721.000, 0.000]
+    level: [19, 19]
+    unique_id: Arbor_Squirrel_145_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145318:
+    template: arbor_squirrel_44651
+    at: [823.000, 228.339, 721.000, 0.000]
+    level: [19, 19]
+    unique_id: Arbor_Squirrel_145_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145319:
+    template: arbor_squirrel_44651
+    at: [823.000, 225.661, 741.000, 0.000]
+    level: [19, 19]
+    unique_id: Arbor_Squirrel_145_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145320:
+    template: arbor_squirrel_44651
+    at: [853.000, 223.670, 721.000, 0.000]
+    level: [19, 19]
+    unique_id: Arbor_Squirrel_145_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145321:
+    template: goblin_bouncer_44655
+    at: [1369.191, 222.260, 611.142, 0.000]
+    level: [49, 54]
+    unique_id: Goblin_Bouncer_145_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145322:
+    template: goblin_bouncer_44655
+    at: [1369.191, 227.966, 631.142, 0.000]
+    level: [49, 54]
+    unique_id: Goblin_Bouncer_145_2
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145323:
+    template: goblin_bouncer_44655
+    at: [1389.191, 223.223, 611.142, 0.000]
+    level: [49, 54]
+    unique_id: Goblin_Bouncer_145_3
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145324:
+    template: goblin_bouncer_44655
+    at: [1414.191, 225.358, 611.142, 0.000]
+    level: [49, 54]
+    unique_id: Goblin_Bouncer_145_4
+    slot_key: ''
+    link_group: ''
+    roams: true
+  145325:
+    template: wild_hog_44662
+    at: [1673.000, 194.049, 291.000, 0.000]
+    level: [44, 44]
+    unique_id: Wild_Hog_145_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  # Inside map-grid cell (49,32) beside an ambient spawn, at its height.
+  145326:
+    template: downy_dunstan_3019
+    at: [1183.562, 215.952, 1092.617, 0.000]
+    level:
+    - 42
+    - 42
+    unique_id: Nm_Downy_Dunstan_145_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+  # Inside map-grid cell (50,35) beside an ambient spawn, at its height.
+  145327:
+    template: spitfire_3101
+    at: [1287.724, 223.804, 1382.766, 0.000]
+    level:
+    - 47
+    - 47
+    unique_id: Nm_Spitfire_145_1
+    slot_key: ''
+    link_group: ''
+    roams: true
+
+  64117000:
+    template: guildleve_1117_aim1_calibration
+    at: [1411.540, 221.504, 643.568, 0.000]
+    level: [50, 50]
+    unique_id: guildleve_1117_aim1_unit1
+    roams: false
+  64117001:
+    template: guildleve_1117_aim4_calibration
+    at: [1409.254, 221.143, 637.711, 0.000]
+    level: [50, 50]
+    unique_id: guildleve_1117_aim4_unit1
+    roams: false
+  64117002:
+    template: guildleve_1117_circle_anchor
+    at: [1411.540, 221.504, 643.568, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_1117_circle_0
+    roams: false
+  64117003:
+    template: guildleve_1117_circle_anchor
+    at: [1421.540, 221.504, 643.568, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_1117_circle_1
+    roams: false
+  64117004:
+    template: guildleve_1117_circle_anchor
+    at: [1416.540, 221.504, 648.568, 0.000]
+    level: [1, 1]
+    unique_id: guildleve_1117_circle_2
+    roams: false

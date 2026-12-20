@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: Disorganized Crime
+-- Quest ID: 110736
+-- Quest Actor: Etc3g2
+-- Wiki: https://bahamut.miraheze.org/wiki/Disorganized_Crime
+-----------------------------------

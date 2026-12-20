@@ -1,0 +1,25 @@
+aetheryte_landings:
+  - id: 1280096
+    place: 'Camp Riversmeet'
+    position_x: -1760.360
+    position_y: 270.059
+    position_z: -194.713
+    rotation: 0.000
+  - id: 1280108
+    place: 'Wyrmking''s Perch'
+    position_x: -1734.820
+    position_y: 285.069
+    position_z: -839.630
+    rotation: 0.000
+  - id: 1280109
+    place: 'The Lance'
+    position_x: -2366.070
+    position_y: 336.041
+    position_z: -1054.750
+    rotation: 0.000
+  - id: 1280110
+    place: 'Twinpools'
+    position_x: -2821.000
+    position_y: 256.100
+    position_z: -290.000
+    rotation: 0.000

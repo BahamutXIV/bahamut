@@ -1,0 +1,136 @@
+#include "zone/aetheryte_spawn.h"
+
+#include "data/enums/aetheryte_topology.h"
+
+#include <algorithm>
+#include <utility>
+
+namespace bahamut::map
+{
+
+namespace
+{
+
+[[nodiscard]] std::uint8_t aetheryteRegion(const std::uint32_t aetheryteId) noexcept
+{
+    for (const auto& range : kAetheryteRegionRanges)
+    {
+        if (aetheryteId >= range.first && aetheryteId <= range.last)
+        {
+            return range.region;
+        }
+    }
+    return 0U;
+}
+
+[[nodiscard]] std::uint8_t zoneRegion(const std::uint32_t zoneId) noexcept
+{
+    for (const auto& entry : kAetheryteRegionZones)
+    {
+        if (entry.zone == zoneId)
+        {
+            return entry.region;
+        }
+    }
+    return 0U;
+}
+
+[[nodiscard]] bool isCityAetheryte(const std::uint32_t aetheryteId) noexcept
+{
+    return std::find(kAetheryteCities.begin(), kAetheryteCities.end(), aetheryteId) !=
+           kAetheryteCities.end();
+}
+
+[[nodiscard]] bool isAetheryteGatePair(
+    const std::uint32_t source,
+    const std::uint32_t destination) noexcept
+{
+    const auto pairs = AetheryteGatePairs();
+    return std::any_of(
+        pairs.begin(),
+        pairs.end(),
+        [source, destination](const auto pair)
+        {
+            return (pair.first == source && pair.second == destination) ||
+                   (pair.first == destination && pair.second == source);
+        });
+}
+
+} // namespace
+
+std::span<const std::pair<std::uint32_t, std::uint32_t>> AetheryteGatePairs() noexcept
+{
+    return kAetheryteGatePairs;
+}
+
+std::uint16_t GetAetheryteTravelCost(
+    const CharacterCore& character,
+    const std::uint32_t  destinationAetheryteId,
+    const std::uint32_t  sourceAetheryteId) noexcept
+{
+    if (isAetheryteGatePair(sourceAetheryteId, destinationAetheryteId))
+    {
+        return 1U;
+    }
+
+    const std::uint8_t originRegion = zoneRegion(character.EffectiveZoneId());
+    const std::uint8_t targetRegion = aetheryteRegion(destinationAetheryteId);
+    if (isCityAetheryte(destinationAetheryteId))
+    {
+        return originRegion != 0U && originRegion == targetRegion ? 2U : 3U;
+    }
+    return originRegion != 0U && originRegion == targetRegion ? 4U : 6U;
+}
+
+const AetheryteSpawn* AetheryteSpawnRegistry::Lookup(
+    const std::uint32_t aetheryteId) const noexcept
+{
+    auto iter = byAetheryteId_.find(aetheryteId);
+    if (iter == byAetheryteId_.end())
+    {
+        return nullptr;
+    }
+    return &spawns_[iter->second];
+}
+
+bool AetheryteSpawnRegistry::Contains(const std::uint32_t aetheryteId) const noexcept
+{
+    return byAetheryteId_.contains(aetheryteId);
+}
+
+std::size_t AetheryteSpawnRegistry::Size() const noexcept
+{
+    return spawns_.size();
+}
+
+void AetheryteSpawnRegistry::Install(AetheryteSpawn spawn)
+{
+    const std::uint32_t aetheryteId = spawn.aetheryteId;
+    const std::size_t   index       = spawns_.size();
+    spawns_.push_back(std::move(spawn));
+    byAetheryteId_.emplace(aetheryteId, index);
+}
+
+AetheryteSpawnRegistryBuildResult BuildAetheryteSpawnRegistry(
+    const std::span<const AetheryteSpawn> spawns)
+{
+    AetheryteSpawnRegistry registry;
+    for (const AetheryteSpawn& spawn : spawns)
+    {
+        if (registry.Contains(spawn.aetheryteId))
+        {
+            return {
+                AetheryteSpawnRegistryError::DuplicateAetheryteId,
+                std::nullopt,
+                spawn.aetheryteId
+            };
+        }
+        registry.Install(spawn);
+    }
+
+    AetheryteSpawnRegistryBuildResult result;
+    result.registry = std::move(registry);
+    return result;
+}
+
+} // namespace bahamut::map

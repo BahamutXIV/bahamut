@@ -1,0 +1,27 @@
+spawns:
+  - id: 749
+    actor_class_id: 1280020
+    unique_id: 'Cassiopeia_Aetherytegate'
+    zone_id: 132
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1343.500
+    position_y: -54.380
+    position_z: -870.840
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2897
+    actor_class_id: 1500021
+    unique_id: 'Cassiopeia_Hollow_Battlewarden'
+    zone_id: 132
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1351.500
+    position_y: -54.380
+    position_z: -870.840
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

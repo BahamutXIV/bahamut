@@ -1,0 +1,1 @@
+"""Public repository sanity checks."""

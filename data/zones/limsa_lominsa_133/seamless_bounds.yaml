@@ -1,0 +1,26 @@
+seamless_bounds:
+  - id: 1
+    comment: 'La Noscea, region 101. Boxes are a calibration.'
+    region_id: 101
+    zone2_id: 230
+    zone1_bounding_box: {x1: -457.000, z1: 131.000, x2: -436.000, z2: 142.000, height_min: null, height_max: null}
+    zone2_bounding_box: {x1: -460.000, z1: 92.000, x2: -439.000, z2: 100.000, height_min: null, height_max: null}
+    merge_bounding_box: {x1: -454.000, z1: 101.000, x2: -439.000, z2: 128.000, height_min: null, height_max: null}
+  - id: 2
+    region_id: 101
+    zone2_id: 230
+    zone1_bounding_box: {x1: -486.000, z1: 228.000, x2: -501.000, z2: 218.000, height_min: null, height_max: null}
+    zone2_bounding_box: {x1: -482.000, z1: 255.000, x2: -503.000, z2: 242.000, height_min: null, height_max: null}
+    merge_bounding_box: {x1: -490.000, z1: 238.000, x2: -501.000, z2: 229.000, height_min: null, height_max: null}
+  - id: 3
+    region_id: 101
+    zone2_id: 128
+    zone1_bounding_box: {x1: -163.700, z1: 187.800, x2: -179.900, z2: 196.700, height_min: null, height_max: null}
+    zone2_bounding_box: {x1: -91.850, z1: 175.460, x2: -76.970, z2: 180.500, height_min: null, height_max: null}
+    merge_bounding_box: {x1: -142.500, z1: 205.100, x2: -128.600, z2: 184.900, height_min: null, height_max: null}
+  - id: 4
+    region_id: 101
+    zone2_id: 230
+    zone1_bounding_box: {x1: -483.000, z1: 200.000, x2: -496.000, z2: 181.000, height_min: null, height_max: null}
+    zone2_bounding_box: {x1: -506.000, z1: 206.000, x2: -514.000, z2: 177.000, height_min: null, height_max: null}
+    merge_bounding_box: {x1: -500.000, z1: 198.000, x2: -505.000, z2: 185.000, height_min: null, height_max: null}

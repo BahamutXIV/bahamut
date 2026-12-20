@@ -1,0 +1,14 @@
+target_sources(bahamut_map_core
+    PRIVATE
+        battle_entity.cpp
+        body_radius.cpp
+        melee_spread.cpp
+        battle_displacement.cpp
+        battle_command_registry.cpp
+        battle_command_request.cpp
+        battle_command_state_machine.cpp
+        combo_presentation.cpp
+        experience_points.cpp
+        experience_curve.cpp
+        spiritbond.cpp
+)

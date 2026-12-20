@@ -1,0 +1,402 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "_enum.schema.json",
+  "title": "Bahamut enum pin registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta"],
+  "anyOf": [
+    { "required": ["values"] },
+    { "required": ["lua_only"] },
+    { "required": ["tables"] }
+  ],
+  "$defs": {
+    "rowsFile": {
+      "type": "string",
+      "pattern": "^data/[A-Za-z0-9_/-]+\\.yaml$"
+    },
+    "rows": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file"],
+      "properties": {
+        "file": { "$ref": "#/$defs/rowsFile" },
+        "list": {
+          "description": "Top-level key of the list of rows; default entries.",
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "nest": {
+          "description": "Key of a list inside each list item whose objects are the rows; the item's other fields join each row.",
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "match": {
+          "description": "name (default): pins name each row by its name and carry its id; id: pins carry only each row's id.",
+          "enum": ["name", "id"]
+        },
+        "group": {
+          "description": "Row field whose lower camel spelling is the first segment of the pin path; ids are unique per group.",
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "comment": {
+          "description": "Row field printed as each member's trailing comment, as a quoted preview or only when the pin is not the auto-spelled name.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "form"],
+          "properties": {
+            "field": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*$" },
+            "form": { "enum": ["preview", "preview_renamed"] }
+          }
+        }
+      }
+    },
+    "luaTable": {
+      "type": "object",
+      "required": ["table"],
+      "properties": {
+        "table": {
+          "type": "string",
+          "pattern": "^bahamut(?:\\.[A-Za-z][A-Za-z0-9]*)+$"
+        },
+        "comment": { "type": "string", "minLength": 1 },
+        "order": { "const": "declared" },
+        "value_format": { "enum": ["decimal", "hex", "hex8"] },
+        "duplicates": { "const": true },
+        "strings": { "const": true }
+      }
+    },
+    "fieldValue": {
+      "oneOf": [
+        { "type": "integer" },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]*$" },
+          "additionalProperties": { "type": "integer" }
+        }
+      ]
+    },
+    "trailingComment": {
+      "type": "string",
+      "minLength": 1,
+      "not": { "pattern": "[\\r\\n]" }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": {
+        "path": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+        "value": { "$ref": "#/$defs/fieldValue" },
+        "comment": { "$ref": "#/$defs/trailingComment" },
+        "entries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "value"],
+            "properties": {
+              "key": {
+                "oneOf": [
+                  { "type": "integer" },
+                  { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" }
+                ]
+              },
+              "value": { "$ref": "#/$defs/fieldValue" },
+              "comment": { "$ref": "#/$defs/trailingComment" }
+            }
+          }
+        }
+      },
+      "oneOf": [
+        { "required": ["value"] },
+        { "required": ["entries"], "not": { "required": ["comment"] } }
+      ]
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lua"],
+      "anyOf": [
+        { "required": ["values"] },
+        { "required": ["lua_only"] },
+        { "required": ["from"] }
+      ],
+      "not": { "required": ["from", "values"] },
+      "properties": {
+        "lua": { "$ref": "#/$defs/luaTable", "unevaluatedProperties": false },
+        "native": { "$ref": "#/$defs/native" },
+        "from": {
+          "description": "Another data/enums manifest whose values fill this table.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "row_value": {
+          "description": "The meta.rows field this table's values must equal, by row name.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "values": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[A-Z][A-Z0-9_]*$" },
+          "additionalProperties": {
+            "oneOf": [
+              { "type": "integer" },
+              { "type": "string", "minLength": 1 }
+            ]
+          }
+        },
+        "lua_only": { "$ref": "#/properties/lua_only" }
+      },
+      "if": { "required": ["native"] },
+      "then": {
+        "properties": {
+          "values": {
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+            }
+          }
+        }
+      }
+    },
+    "native": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["header"],
+      "properties": {
+        "header": {
+          "type": "string",
+          "pattern": "^src/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+\\.h$"
+        },
+        "constants": { "type": "string", "pattern": "^k[A-Za-z0-9]+$" },
+        "enum": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+        "not_mirrored": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*$" }
+        }
+      },
+      "oneOf": [{ "required": ["constants"] }, { "required": ["enum"] }]
+    }
+  },
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "lua"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "paths": { "const": true },
+        "rows": {
+          "description": "Rows file whose entries the pins must match by name and id, or an object that names the file and its shape.",
+          "oneOf": [
+            { "$ref": "#/$defs/rowsFile" },
+            { "$ref": "#/$defs/rows" }
+          ]
+        },
+        "validate_actor_class": { "const": true },
+        "native": { "$ref": "#/$defs/native" },
+        "lua": { "$ref": "#/$defs/luaTable", "unevaluatedProperties": false },
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["template", "output", "title"],
+                "properties": {
+                  "template": {
+                    "description": "enum.lua.j2, or a family's own template under tools/codegen/templates.",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*\\.lua\\.j2$"
+                  },
+                  "output": {
+                    "type": "string",
+                    "pattern": "^scripts/enum/[a-z][a-z0-9_]*\\.lua$"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "not": { "pattern": "[\\r\\n]" }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["template", "header", "class_name"],
+                "properties": {
+                  "template": { "const": "enum.h.j2" },
+                  "header": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*\\.h$"
+                  },
+                  "class_name": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Za-z0-9]*$"
+                  },
+                  "underlying": {
+                    "enum": ["std::uint16_t", "std::uint32_t"]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["template", "header", "underlying"],
+                "properties": {
+                  "template": {
+                    "description": "A family's own C++ template under tools/codegen/templates.",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*\\.h\\.j2$",
+                    "not": { "enum": ["enum.h.j2", "constants.h.j2"] }
+                  },
+                  "header": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*\\.h$"
+                  },
+                  "underlying": {
+                    "enum": ["std::uint16_t", "std::uint32_t"]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["template", "header", "suffix"],
+                "properties": {
+                  "template": { "const": "constants.h.j2" },
+                  "header": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*\\.h$"
+                  },
+                  "suffix": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Za-z0-9]*$"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "values": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "oneOf": [
+          { "type": "integer" },
+          { "type": "string", "minLength": 1 },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id"],
+            "properties": {
+              "id": { "type": "integer" },
+              "source_id": { "type": "string", "minLength": 1 },
+              "record": {
+                "type": "object",
+                "minProperties": 1,
+                "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]*$" },
+                "additionalProperties": {
+                  "oneOf": [
+                    { "type": "integer" },
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "not": { "pattern": "[\\r\\n]" }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "lua_only": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[A-Z][A-Z0-9_]*$" },
+      "additionalProperties": { "type": "integer" }
+    },
+    "comments": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[A-Z][A-Z0-9_]*$" },
+      "additionalProperties": { "$ref": "#/$defs/trailingComment" }
+    },
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/field" }
+    },
+    "tables": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/table" }
+    },
+    "source_ids": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[A-Z][A-Z0-9_]*$" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "categories": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[A-Z][A-Z0-9_]*$" },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9.]*$"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "meta": { "required": ["native"] } },
+        "required": ["meta"]
+      },
+      "then": {
+        "properties": {
+          "values": {
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "meta": { "required": ["paths"] } },
+        "required": ["meta"]
+      },
+      "then": {
+        "properties": {
+          "values": {
+            "propertyNames": {
+              "pattern": "^(?:[a-z][A-Za-z0-9]*|[A-Z][A-Z0-9_]*)\\.[A-Z][A-Z0-9_]*$"
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "values": {
+            "propertyNames": { "pattern": "^[A-Z][A-Z0-9_]*$" }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+guildleve_id: 12442
+objective_mode: kill_all
+content_area_name: SimpleContentGL12442
+# Catalog display targets 3205501 use the listed classes of the same name.
+target_actor_classes_by_aim:
+  - [2205501]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [62442000, 62442001, 62442002, 62442003, 62442004, 62442005, 62442006, 62442007, 62442008]
+  - []
+  - []
+  - []
+# Stage membership follows the catalog aims and the retail objective text.
+stages:
+  - [62442000, 62442001, 62442002, 62442003, 62442004, 62442005]
+  - [62442006, 62442007, 62442008]
+stage_markers: [2, 0]
+markers:
+  - index: 0
+    zone_id: 152
+    x: -1136.293
+    y: 22.442
+    z: -1971.496
+    radius: 15.0
+    anchor_battle_npc_id: 62442009
+  - index: 1
+    zone_id: 152
+    x: -1110.192
+    y: 20.000
+    z: -1952.778
+    radius: 15.0
+    anchor_battle_npc_id: 62442010
+  - index: 2
+    zone_id: 152
+    x: -1115.192
+    y: 20.000
+    z: -1947.778
+    radius: 15.0
+    anchor_battle_npc_id: 62442011

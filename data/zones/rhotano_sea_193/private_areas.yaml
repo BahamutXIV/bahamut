@@ -1,0 +1,8 @@
+private_areas:
+  - id: 32
+    class_path: '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent'
+    private_area_name: 'SimpleContent30002'
+    private_area_type: 1
+    day_music: 0
+    night_music: 0
+    battle_music: 0

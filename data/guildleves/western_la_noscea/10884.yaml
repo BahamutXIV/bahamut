@@ -1,0 +1,73 @@
+guildleve_id: 10884
+objective_mode: kill_all
+content_area_name: SimpleContentGL10884
+kill_objective_codes: [10031]
+# Catalog mob display IDs use actor classes of the same name, a calibration.
+target_actor_classes_by_aim:
+  - [2202601]
+  - [2201401]
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [60884000]
+  - [60884001, 60884002]
+  - []
+  - []
+# Stage membership follows the catalog aims and the retail objective text.
+stages:
+  - [60884000]
+  - [60884001, 60884002]
+stage_markers: [0, 1]
+runner:
+  battle_npc_id: 60884000
+  flee_at: 0
+  hp_at_most: 50
+  path:
+    - {x: -1194.790, y: 41.850, z: -816.911}
+    - {x: -1198.242, y: 42.367, z: -820.596}
+    - {x: -1202.247, y: 43.975, z: -823.479}
+    - {x: -1206.171, y: 45.500, z: -826.632}
+    - {x: -1209.447, y: 46.302, z: -831.169}
+    - {x: -1211.353, y: 46.455, z: -835.354}
+    - {x: -1212.301, y: 46.508, z: -836.679}
+    - {x: -1214.860, y: 46.527, z: -840.259}
+    - {x: -1217.121, y: 46.374, z: -844.333}
+    - {x: -1216.300, y: 45.836, z: -849.266}
+    - {x: -1218.938, y: 45.186, z: -853.870}
+    - {x: -1221.903, y: 44.285, z: -857.895}
+    - {x: -1225.957, y: 43.433, z: -860.717}
+    - {x: -1230.039, y: 43.590, z: -863.794}
+    - {x: -1228.707, y: 44.710, z: -867.815}
+    - {x: -1229.667, y: 45.000, z: -869.971}
+    - {x: -1231.296, y: 44.672, z: -873.625}
+    - {x: -1231.907, y: 44.458, z: -874.995}
+    - {x: -1232.539, y: 44.289, z: -876.410}
+    - {x: -1237.046, y: 46.336, z: -878.706}
+    - {x: -1242.162, y: 47.231, z: -880.667}
+    - {x: -1244.662, y: 46.915, z: -881.434}
+    - {x: -1249.220, y: 46.813, z: -879.382}
+    - {x: -1254.007, y: 48.225, z: -881.461}
+  stage: 1
+  marker: 1
+markers:
+  - index: 0
+    zone_id: 129
+    x: -1194.790
+    y: 41.850
+    z: -816.911
+    radius: 15.0
+    anchor_battle_npc_id: 60884003
+  - index: 1
+    zone_id: 129
+    x: -1254.007
+    y: 48.225
+    z: -881.461
+    radius: 15.0
+    anchor_battle_npc_id: 60884004
+  - index: 2
+    zone_id: 129
+    x: -1189.790
+    y: 41.850
+    z: -811.911
+    radius: 15.0
+    anchor_battle_npc_id: 60884005

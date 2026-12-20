@@ -1,0 +1,5 @@
+-----------------------------------
+-- Quest: Struck Through the Heart
+-- Quest ID: 110362
+-- Quest Actor: Gld306
+-----------------------------------

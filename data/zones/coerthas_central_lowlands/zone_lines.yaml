@@ -1,0 +1,10 @@
+zone_lines:
+  - id: 10
+    source_bounding_box: {x1: 142.000, z1: 2738.000, x2: 198.000, z2: 2794.000, height_min: 115.000, height_max: 155.000}
+    destination_zone_id: 190
+    spawn_type: 15
+    destination_x: 245.000
+    destination_y: 43.540
+    destination_z: -895.000
+    destination_rotation: -1.491
+    destination_lateral_spread: 1.500

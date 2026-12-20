@@ -1,0 +1,25 @@
+DROP TABLE IF EXISTS `chara_timers`;
+CREATE TABLE IF NOT EXISTS `chara_timers` (
+  `character_id` int(10) unsigned NOT NULL DEFAULT 0,
+  `thousand_maws` int(10) unsigned DEFAULT 0,
+  `dzemael_darkhold` int(10) unsigned DEFAULT 0,
+  `bowl_of_embers_hard` int(10) unsigned DEFAULT 0,
+  `bowl_of_embers` int(10) unsigned DEFAULT 0,
+  `thornmarch` int(10) unsigned DEFAULT 0,
+  `aurum_vale` int(10) unsigned DEFAULT 0,
+  `cutters_cry` int(10) unsigned DEFAULT 0,
+  `battle_aleport` int(10) unsigned DEFAULT 0,
+  `battle_hyrstmill` int(10) unsigned DEFAULT 0,
+  `battle_golden_bazaar` int(10) unsigned DEFAULT 0,
+  `howling_eye_hard` int(10) unsigned DEFAULT 0,
+  `howling_eye` int(10) unsigned DEFAULT 0,
+  `castrum_novum` int(10) unsigned DEFAULT 0,
+  `bowl_of_embers_extreme` int(10) unsigned DEFAULT 0,
+  `rivenroad` int(10) unsigned DEFAULT 0,
+  `rivenroad_hard` int(10) unsigned DEFAULT 0,
+  `behests` int(10) unsigned DEFAULT 0,
+  `company_behests` int(10) unsigned DEFAULT 0,
+  `return_timer` int(10) unsigned DEFAULT 0,
+  `skirmish` int(10) unsigned DEFAULT 0,
+  PRIMARY KEY (`character_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: >-
+    docs/scripting/client-event-functions.md; xtx/negotiationItem row IDs
+    applied by Toll of the Warden; sql/item.sql icon column for item icons;
+    worldMaster.csv Parley message templates
+  lua:
+    table: bahamut.parley
+  targets:
+    - template: parley.lua.j2
+      output: scripts/enum/parley.lua
+      title: Parley
+
+tables:
+  - lua:
+      table: bahamut.parley.ability
+    values:
+      # Ability n answers n + 14; labels are client texts 7110-7113.
+      REVERSAL: 1
+      DOUBLE_DOWN: 2
+      SHUFFLE: 3
+      WIPE: 4
+      UNNAMED: 5
+  - lua:
+      table: bahamut.parley.inputAnswer
+    values:
+      ABANDON: -1
+      TIME_UP: 13
+      FIRST_ABILITY: 15
+      LAST_ABILITY: 19
+  - lua:
+      table: bahamut.parley.side
+    values:
+      PLAYER: 0
+      OPPONENT: 1
+  - lua:
+      table: bahamut.parley.update
+    values:
+      HIDE: 13
+      NEGOTIATION_GAUGE: 14
+      ACHIEVEMENT_GAUGE: 15
+      HISTORY: 19
+      ABILITIES: 20
+      DIRECTION: 21
+      TIME_UP: 25
+      MOVE: 26
+      VALUES: 27
+  - lua:
+      table: bahamut.parley.topic
+    values:
+      PUGILISTS: 1002
+      GLADIATORS: 1003
+      ARCHERS: 1007
+      LANCERS: 1008
+      THAUMATURGES: 1022
+      CONJURERS: 1023
+      AMALJAA_HORRORS: 2001
+      IXALI_ATROCITIES: 2002
+      FIRE_CRYSTAL: 2007
+      WIND_CRYSTAL: 2010
+      CURSED_GLADIUS: 3007
+      SECRET_COTTON_FIELD: 3014
+      HATCHET_FORGOTTEN_IN_FOREST: 3016
+      MYSTERIOUS_SQUARE_SHIELD: 3018
+      BLOOD_STAINED_WEATHERED_SAW: 3021
+      RING_OF_A_DOMING_HAMMER: 3034
+      CROSS_PEIN_HAMMER_ACCIDENT: 3036
+      # Lord Errant topics (xivl-client-data:manifests/tables.json negotiationItem.csv rows 1004-1041 and 2006-2013; icons in column 2).
+      MARAUDERS: 1004
+      CARPENTERS: 1029
+      BLACKSMITHS: 1030
+      ARMORERS: 1031
+      GOLDSMITHS: 1032
+      LEATHERWORKERS: 1033
+      WEAVERS: 1034
+      ALCHEMISTS: 1035
+      CULINARIANS: 1036
+      MINERS: 1039
+      BOTANISTS: 1040
+      FISHERS: 1041
+      ULDAHN_HISTORY: 2006
+      WATER_CRYSTAL: 2008
+      ICE_CRYSTAL: 2009
+      LIGHTNING_CRYSTAL: 2011
+      EARTH_CRYSTAL: 2012
+      GIL: 2013
+  - lua:
+      table: bahamut.parley.icon
+    values:
+      NONE: 0
+      AMALJAA: 134
+      IXAL: 135
+      FIRE_CRYSTAL: 152
+      WIND_CRYSTAL: 163
+      GLADIATOR: 203
+      LANCER: 205
+      PUGILIST: 206
+      ARCHER: 207
+      THAUMATURGE: 233
+      CONJURER: 234
+      COTTON_BOLL: 60246
+      BRONZE_CROSS_PEIN_HAMMER: 70073
+      BRONZE_GLADIUS: 70096
+      VINTAGE_SQUARE_SHIELD: 70148
+      WEATHERED_SAW: 70190
+      BRONZE_DOMING_HAMMER: 70198
+      BRONZE_HATCHET: 70248
+      ULDAHN_HISTORY: 151
+      WATER_CRYSTAL: 153
+      ICE_CRYSTAL: 162
+      LIGHTNING_CRYSTAL: 164
+      EARTH_CRYSTAL: 165
+      GIL: 166
+      MARAUDER: 204
+      BLACKSMITH: 209
+      WEAVER: 210
+      LEATHERWORKER: 211
+      CARPENTER: 212
+      GOLDSMITH: 213
+      CULINARIAN: 214
+      ALCHEMIST: 215
+      ARMORER: 216
+      MINER: 217
+      BOTANIST: 218
+      FISHER: 219
+  - lua:
+      table: bahamut.parley.message
+    values:
+      BEGIN: 40401 # "You begin to parley with [$EB(3)]."
+      END: 40402 # "You end your parley with [$EB(3)]."
+      RAISE_TOPIC: 40407 # "[$EB(2)] raise(s) the topic of [$E8(1)]."
+      RAISE_TOPIC_TIMES: 40408 # "[$EB(2)] raise(s) the topic of [$E8(1)] [$E8(2)] times."
+      OPPONENT_RAISES_TOPIC: 40409 # "[$EB(3)] raises the topic of [$E8(1)]."
+      OPPONENT_RAISES_TOPIC_TIMES: 40410 # "[$EB(3)] raises the topic of [$E8(1)] [$E8(2)] times."
+      GAIN_POINTS: 40411 # "You gain [$E8(1)] points."
+      LOSE_POINTS: 40412 # "You lose [$E8(1)] points."
+      UNABLE_TO_PARLEY: 40428 # "You are unable to parley with [$EB(3)] right now."
+      YOUR_TURN: 40429 # "It is [$EB(2)]'s turn."
+      OPPONENT_TURN: 40430 # "It is [$EB(3)]'s turn."

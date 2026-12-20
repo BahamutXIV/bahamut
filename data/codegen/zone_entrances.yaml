@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schemas/codegen/_seed.schema.json
+
+meta:
+  targets:
+    - template: zone_entrances.sql.j2
+      output: sql/zone_entrances.sql
+  seed:
+    file: entrances.yaml
+    list: entrances
+    columns:
+      - {name: id, kind: int}
+      - {name: zone_id, owner: true}
+      - {name: private_area_name, kind: str_or_null}
+      - {name: spawn_type, kind: int}
+      - {name: spawn_x, kind: float}
+      - {name: spawn_y, kind: float}
+      - {name: spawn_z, kind: float}
+      - {name: spawn_rotation, kind: float}
+    constants: {manifest: data/enums/zone.yaml, prefix: '@ZONE_', pad: 18}

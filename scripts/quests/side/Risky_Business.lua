@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: Risky Business
+-- Quest ID: 110811
+-- Quest Actor: Etc101
+-- Wiki: https://bahamut.miraheze.org/wiki/Risky_Business
+-----------------------------------

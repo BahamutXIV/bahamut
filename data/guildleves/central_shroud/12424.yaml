@@ -1,0 +1,34 @@
+guildleve_id: 12424
+objective_mode: kill_for_items
+content_area_name: SimpleContentGL12424
+  # Aim 1: display target 3205901 Stumbling Funguar mapped to FunguarStandard actor class 2205901 for Bahamut calibration.
+target_actor_classes: [2205901]
+target_battle_npc_ids_by_aim:
+  - [62424000, 62424001, 62424002, 62424003, 62424004, 62424005, 62424006, 62424007, 62424008, 62424009, 62424010, 62424011, 62424012, 62424013, 62424014, 62424015, 62424016, 62424017, 62424018, 62424019]
+  - []
+  - []
+  - []
+drops:
+  - {aim_slot: 0, chance: 100, min: 1, max: 1}
+markers:
+  - index: 0
+    zone_id: 150
+    x: 280.000
+    y: 4.000
+    z: -549.928
+    radius: 15.0
+    anchor_battle_npc_id: 62424020
+  - index: 1
+    zone_id: 150
+    x: 296.000
+    y: 4.000
+    z: -549.928
+    radius: 15.0
+    anchor_battle_npc_id: 62424021
+  - index: 2
+    zone_id: 150
+    x: 288.000
+    y: 4.000
+    z: -536.928
+    radius: 15.0
+    anchor_battle_npc_id: 62424022

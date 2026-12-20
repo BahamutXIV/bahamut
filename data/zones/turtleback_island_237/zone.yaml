@@ -1,0 +1,19 @@
+id: 237
+region_id: 108
+zone_name: 'sea1Field05'
+place_name: 'Turtleback Island'
+server_ip: '127.0.0.1'
+server_port: 1989
+class_path: '/Area/Zone/ZoneMasterSeaS1'
+# Client region 108 loads terrain root 0x92050000 (sea_s1) and its isle
+# layouts. Layout 0x92050005, sea1Field05, names this isle.
+# Track 9 for day, night and battle.
+day_music: 9
+night_music: 9
+battle_music: 9
+is_isolated: 0
+is_inn: 0
+can_ride_chocobo: 0
+can_stealth: 0
+is_instance_raid: 0
+load_nav_mesh: 0

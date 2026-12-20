@@ -1,0 +1,69 @@
+guildleve_id: 10928
+objective_mode: kill_all
+kill_objective_codes: [10061]
+content_area_name: SimpleContentGL10928
+# Actor classes carry the catalog display IDs; point, supply and defense members belong to no aim.
+target_actor_classes_by_aim:
+  - []
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - []
+  - []
+  - []
+  - []
+survive:
+  seconds: 300
+  radius: 30.0
+  x: 143.227
+  y: 68.465
+  z: -2546.948
+  waves:
+    - at: 0
+      choices:
+        - [60928003]
+        - [60928004, 60928005]
+        - [60928006, 60928007, 60928008]
+    - at: 60
+      choices:
+        - [60928009]
+        - [60928010, 60928011]
+        - [60928012, 60928013, 60928014]
+    - at: 120
+      choices:
+        - [60928015]
+        - [60928016, 60928017]
+        - [60928018, 60928019, 60928020]
+    - at: 180
+      choices:
+        - [60928021]
+        - [60928022, 60928023]
+        - [60928024, 60928025, 60928026]
+    - at: 240
+      choices:
+        - [60928027]
+        - [60928028, 60928029]
+        - [60928030, 60928031, 60928032]
+markers:
+  - index: 0
+    zone_id: 135
+    x: 143.227
+    y: 68.465
+    z: -2546.948
+    radius: 15.0
+    anchor_battle_npc_id: 60928000
+  - index: 1
+    zone_id: 135
+    x: 153.227
+    y: 68.465
+    z: -2546.948
+    radius: 15.0
+    anchor_battle_npc_id: 60928001
+  - index: 2
+    zone_id: 135
+    x: 148.227
+    y: 68.465
+    z: -2541.948
+    radius: 15.0
+    anchor_battle_npc_id: 60928002

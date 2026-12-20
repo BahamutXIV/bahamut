@@ -1,0 +1,12 @@
+---@meta
+-----------------------------------
+-- Spec: Globals and Player Module Callbacks
+-- Bahamut returned-table contracts for the globals/player module.
+-----------------------------------
+
+---@class BahamutPlayerScript
+---@field onBeginLogin fun(player: BahamutPlayer)
+---@field onLogin fun(player: BahamutPlayer)
+---@field onZoneIn fun(player: BahamutPlayer, zone: BahamutZone)
+---@field onZoneInComplete fun(player: BahamutPlayer)
+---@field onClassLevelChanged fun(player: BahamutPlayer)

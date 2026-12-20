@@ -1,0 +1,16 @@
+private_areas:
+  - id: 84
+    class_path: '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent'
+    private_area_name: 'SimpleContentCom0l101'
+    private_area_type: 1
+    day_music: 60
+    night_music: 60
+    battle_music: 21
+  - id: 93
+    class_path: '/Area/PrivateArea/PrivateAreaMasterPast'
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_type: 1
+    day_music: 53
+    night_music: 0
+    battle_music: 0
+    comment: 'Calibration: the levels of the An Officer and a Wise Man clearing (93) and Bridge (94) instances, and their music, which copies the day music of zone 130 and of Limsa Lominsa 133.'

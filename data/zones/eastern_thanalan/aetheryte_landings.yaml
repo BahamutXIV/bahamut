@@ -1,0 +1,25 @@
+aetheryte_landings:
+  - id: 1280033
+    place: 'Camp Drybone'
+    position_x: 1250.900
+    position_y: 264.000
+    position_z: -544.200
+    rotation: 0.000
+  - id: 1280039
+    place: 'Halatali'
+    position_x: 1599.000
+    position_y: 256.700
+    position_z: -233.000
+    rotation: 0.000
+  - id: 1280040
+    place: 'Burning Wall'
+    position_x: 2010.000
+    position_y: 280.300
+    position_z: -768.000
+    rotation: 0.000
+  - id: 1280041
+    place: 'Sandgate'
+    position_x: 2015.000
+    position_y: 247.800
+    position_z: 64.000
+    rotation: 0.000

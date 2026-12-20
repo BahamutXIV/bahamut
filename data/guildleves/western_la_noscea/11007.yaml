@@ -1,0 +1,37 @@
+# Catalog mob1 3000009 is the leve dodo, actor class 9111237. Catalog level remains 100; encounter_level 50 is an
+# explicit Bahamut-authored private-content cap.
+guildleve_id: 11007
+# Dummy client row, no wiki or retail entry: held back.
+held_back: true
+objective_mode: kill_all
+content_area_name: SimpleContentGL11007
+encounter_level: 50
+kill_objective_codes: [0]
+target_actor_classes: [9111237]
+target_battle_npc_ids_by_aim:
+  - [61007000, 61007001, 61007002, 61007003, 61007004, 61007005, 61007006, 61007007, 61007008]
+  - []
+  - []
+  - []
+markers:
+  - index: 0
+    zone_id: 129
+    x: -640.000
+    y: 48.800
+    z: -1287.000
+    radius: 15.0
+    anchor_battle_npc_id: 61007009
+  - index: 1
+    zone_id: 129
+    x: -632.000
+    y: 48.800
+    z: -1287.000
+    radius: 15.0
+    anchor_battle_npc_id: 61007010
+  - index: 2
+    zone_id: 129
+    x: -636.000
+    y: 48.800
+    z: -1282.000
+    radius: 15.0
+    anchor_battle_npc_id: 61007011

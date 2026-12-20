@@ -1,0 +1,1123 @@
+spawns:
+  - id: 753
+    actor_class_id: 1280034
+    unique_id: 'Camp_Horizon_Aetheryte'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1314.650
+    position_y: 56.021
+    position_z: -145.546
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 761
+    actor_class_id: 1280042
+    unique_id: 'Nophicaswells_Aetherytegate'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -866.000
+    position_y: 89.000
+    position_z: 376.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 762
+    actor_class_id: 1280043
+    unique_id: 'Footfalls_Aetherytegate'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1653.000
+    position_y: 25.000
+    position_z: -469.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 763
+    actor_class_id: 1280044
+    unique_id: 'Scorpionkeep_Aetherytegate'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1223.000
+    position_y: 70.000
+    position_z: 191.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 771
+    actor_class_id: 1280054
+    unique_id: 'Copperbellmines_Aetherytegate'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -621.000
+    position_y: 112.000
+    position_z: -118.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1036
+    actor_class_id: 1001446
+    unique_id: 'Fiachre'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -2172.053
+    position_y: 14.304
+    position_z: -431.906
+    rotation: 0.055
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1037
+    actor_class_id: 1001447
+    unique_id: 'Taylor'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -2195.310
+    position_y: 14.361
+    position_z: -417.438
+    rotation: 3.130
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1038
+    actor_class_id: 1001448
+    unique_id: 'Walhbert'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -2204.590
+    position_y: 14.000
+    position_z: -430.846
+    rotation: 1.800
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1039
+    actor_class_id: 1001449
+    unique_id: 'Spiraling path'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -2183.943
+    position_y: 14.407
+    position_z: -418.314
+    rotation: -3.138
+    actor_state: 0
+    animation_id: 1060
+    custom_display_name: null
+  - id: 1041
+    actor_class_id: 1001503
+    unique_id: 'Gerland'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -2217.278
+    position_y: 14.074
+    position_z: -398.907
+    rotation: 0.567
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1042
+    actor_class_id: 1500059
+    unique_id: 'Ldhakya (chocobo stop)'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -2201.160
+    position_y: 14.200
+    position_z: -434.437
+    rotation: 0.511
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1043
+    actor_class_id: 1500109
+    unique_id: 'Sylviel'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -2191.719
+    position_y: 15.003
+    position_z: -409.357
+    rotation: 1.555
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1044
+    actor_class_id: 1500110
+    unique_id: 'Sami gamduhla'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -2176.730
+    position_y: 15.000
+    position_z: -407.419
+    rotation: -1.559
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1045
+    actor_class_id: 1200022
+    unique_id: 'Chocobo (chocobo stop)'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -2197.600
+    position_y: 14.232
+    position_z: -436.390
+    rotation: 0.489
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1046
+    actor_class_id: 1200044
+    unique_id: 'Standard (chocobo stop)'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -2199.510
+    position_y: 14.252
+    position_z: -434.930
+    rotation: 0.446
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1047
+    actor_class_id: 1001630
+    unique_id: 'Chocobo'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1740.500
+    position_y: 55.741
+    position_z: -324.227
+    rotation: -0.754
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1048
+    actor_class_id: 1001596
+    unique_id: 'Abelard'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1725.710
+    position_y: 56.591
+    position_z: -316.794
+    rotation: 0.400
+    actor_state: 0
+    animation_id: 1016
+    custom_display_name: null
+  - id: 1049
+    actor_class_id: 1001597
+    unique_id: 'Haipo eipo'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1740.250
+    position_y: 55.700
+    position_z: -322.697
+    rotation: -1.077
+    actor_state: 0
+    animation_id: 1002
+    custom_display_name: null
+  - id: 1050
+    actor_class_id: 1001598
+    unique_id: 'Bartholomew'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1729.650
+    position_y: 56.125
+    position_z: -310.324
+    rotation: 1.152
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1051
+    actor_class_id: 1500250
+    unique_id: 'Nellemond'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 0.000
+    position_y: 0.000
+    position_z: 0.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1052
+    actor_class_id: 1500279
+    unique_id: 'Derwin'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1721.500
+    position_y: 56.200
+    position_z: -313.500
+    rotation: 0.400
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 1053
+    actor_class_id: 1600108
+    unique_id: 'Ulala'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1716.710
+    position_y: 55.636
+    position_z: -318.413
+    rotation: -0.748
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2198
+    actor_class_id: 1290002
+    unique_id: 'Etc5l3_Privareaexit'
+    zone_id: 172
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 5
+    position_x: -1735.230
+    position_y: 56.077
+    position_z: -314.670
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2199
+    actor_class_id: 1080091
+    unique_id: 'Etc5l3_Bomb_Bane_2'
+    zone_id: 172
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 5
+    position_x: -1736.440
+    position_y: 56.420
+    position_z: -306.239
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2200
+    actor_class_id: 1080093
+    unique_id: 'Etc5l3_Bomb_Bane_4'
+    zone_id: 172
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 5
+    position_x: -1743.340
+    position_y: 56.487
+    position_z: -313.030
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2201
+    actor_class_id: 1002114
+    unique_id: 'Etc5l3_Alret'
+    zone_id: 172
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 5
+    position_x: -1732.240
+    position_y: 56.015
+    position_z: -317.120
+    rotation: -1.173
+    actor_state: 0
+    animation_id: 1005
+    custom_display_name: null
+  - id: 2202
+    actor_class_id: 1001996
+    unique_id: 'Etc5l3_Nashu'
+    zone_id: 172
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 5
+    position_x: -1740.960
+    position_y: 56.510
+    position_z: -314.850
+    rotation: 0.800
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2260
+    actor_class_id: 1090090
+    unique_id: 'Etc5l3_Push_Coffin_Coffer'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1732.310
+    position_y: 56.063
+    position_z: -305.919
+    rotation: -2.703
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2261
+    actor_class_id: 1080090
+    unique_id: 'Etc5l3_Bomb_Bane_1'
+    zone_id: 172
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 5
+    position_x: -1739.280
+    position_y: 56.400
+    position_z: -309.269
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2262
+    actor_class_id: 1080092
+    unique_id: 'Etc5l3_Bomb_Bane_3'
+    zone_id: 172
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 5
+    position_x: -1739.940
+    position_y: 56.487
+    position_z: -315.180
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2263
+    actor_class_id: 1080094
+    unique_id: 'Etc5l3_Bomb_Bane_5'
+    zone_id: 172
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 5
+    position_x: -1740.430
+    position_y: 56.387
+    position_z: -305.240
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2264
+    actor_class_id: 1001995
+    unique_id: 'Etc5l3_Hildibrand'
+    zone_id: 172
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 5
+    position_x: -1739.870
+    position_y: 56.373
+    position_z: -309.782
+    rotation: 1.916
+    actor_state: 0
+    animation_id: 2071
+    custom_display_name: null
+  - id: 2400
+    actor_class_id: 1500025
+    unique_id: 'Horizon_Battlewarden'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1308.150
+    position_y: 56.001
+    position_z: -159.490
+    rotation: -2.407
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2401
+    actor_class_id: 1500101
+    unique_id: 'Aistrach'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1302.130
+    position_y: 56.000
+    position_z: -147.848
+    rotation: -1.207
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2402
+    actor_class_id: 1500075
+    unique_id: 'Ririgeo'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1300.270
+    position_y: 56.001
+    position_z: -149.983
+    rotation: -1.175
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2403
+    actor_class_id: 1500230
+    unique_id: 'Pack_Chocobo'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1335.360
+    position_y: 55.676
+    position_z: -127.192
+    rotation: 2.308
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2404
+    actor_class_id: 1500215
+    unique_id: 'Flame_Sergeant_Mourelz'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1333.920
+    position_y: 55.676
+    position_z: -127.070
+    rotation: 2.290
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2405
+    actor_class_id: 1500218
+    unique_id: 'Gwayne'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1335.940
+    position_y: 55.688
+    position_z: -127.929
+    rotation: 2.437
+    actor_state: 0
+    animation_id: 1031
+    custom_display_name: null
+  - id: 2406
+    actor_class_id: 1600104
+    unique_id: 'Wistsunn'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1296.970
+    position_y: 56.077
+    position_z: -139.044
+    rotation: -1.472
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2407
+    actor_class_id: 1500243
+    unique_id: 'Tokiki'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1297.050
+    position_y: 56.077
+    position_z: -141.599
+    rotation: -1.562
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2440
+    actor_class_id: 1500029
+    unique_id: 'Nophicas_Wells_Battlewarden'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -873.823
+    position_y: 89.404
+    position_z: 376.162
+    rotation: -0.533
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2441
+    actor_class_id: 1001328
+    unique_id: 'Athalwolf'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1337.910
+    position_y: 56.629
+    position_z: 486.654
+    rotation: 3.133
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2442
+    actor_class_id: 1001329
+    unique_id: 'Padaku_Sondaku'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1347.070
+    position_y: 56.354
+    position_z: 486.519
+    rotation: 2.457
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2443
+    actor_class_id: 1060029
+    unique_id: 'Sarra'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1357.380
+    position_y: 56.024
+    position_z: 539.019
+    rotation: 2.559
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2444
+    actor_class_id: 1001327
+    unique_id: 'Tatafu'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1364.800
+    position_y: 56.155
+    position_z: 540.144
+    rotation: 2.271
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2445
+    actor_class_id: 1001322
+    unique_id: 'Kikinori'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1346.350
+    position_y: 55.657
+    position_z: 522.180
+    rotation: -0.825
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2446
+    actor_class_id: 1500065
+    unique_id: 'Gaganji'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1384.070
+    position_y: 56.573
+    position_z: 516.044
+    rotation: 0.073
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2447
+    actor_class_id: 1001323
+    unique_id: 'Celie'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1370.070
+    position_y: 56.155
+    position_z: 551.325
+    rotation: 0.671
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2448
+    actor_class_id: 1001325
+    unique_id: 'Darimbeh'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1385.050
+    position_y: 56.155
+    position_z: 548.161
+    rotation: -1.080
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2449
+    actor_class_id: 1001326
+    unique_id: 'Iudprost'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1396.530
+    position_y: 56.083
+    position_z: 531.765
+    rotation: 1.480
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2450
+    actor_class_id: 1001324
+    unique_id: 'Agzurungzu'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1398.030
+    position_y: 56.841
+    position_z: 569.774
+    rotation: -3.120
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2456
+    actor_class_id: 1060037
+    unique_id: 'Dozol_Meloc'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1364.300
+    position_y: 18.729
+    position_z: -169.688
+    rotation: -0.943
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2457
+    actor_class_id: 1060038
+    unique_id: '269th_Order_Mendicant_Da_Za'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1374.580
+    position_y: 18.790
+    position_z: -164.009
+    rotation: 2.379
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2458
+    actor_class_id: 1060036
+    unique_id: 'Kazagg_Chah'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1366.800
+    position_y: 18.270
+    position_z: -164.106
+    rotation: -2.835
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2483
+    actor_class_id: 1060028
+    unique_id: 'Curious_Gorge'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1115.450
+    position_y: 53.260
+    position_z: 285.721
+    rotation: -1.726
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  # quest-route placement shown only to holders of quest 110062 (Pgl306).
+  - id: 3220
+    actor_class_id: 1090008
+    unique_id: 'Pgl306_Silver_Bazaar_Trigger'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1387.260
+    position_y: 56.000
+    position_z: 304.200
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110062
+  - id: 3221
+    actor_class_id: 5900010
+    unique_id: 'Ferry_Door1_Thanalan_Docks'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -2188.500
+    position_y: 14.500
+    position_z: -414.500
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3222
+    actor_class_id: 5900012
+    unique_id: 'Ferry_Door2_Thanalan_Docks'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -2194.500
+    position_y: 14.500
+    position_z: -414.500
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3223
+    actor_class_id: 5900011
+    unique_id: 'Thanalan_Ferry_Shipport'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -2187.191
+    position_y: 14.600
+    position_z: -400.850
+    rotation: -0.047
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 496
+      map_obj_instance: 456
+      opening_active_target: 0
+  - id: 3245
+    actor_class_id: 1090008
+    unique_id: 'Com0u6_Battle_Entry'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1597.000
+    position_y: 55.710
+    position_z: 251.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111806
+  - id: 3260
+    actor_class_id: 1090008
+    unique_id: 'Com0u5_Battle_Entry'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -2166.420
+    position_y: 14.394
+    position_z: -426.450
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111805
+  - id: 3261
+    actor_class_id: 1000185
+    unique_id: 'Com0u5_Thancred_Dock'
+    zone_id: 172
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 6
+    position_x: -2189.010
+    position_y: 14.134
+    position_z: -431.550
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111805
+  - id: 3262
+    actor_class_id: 1060009
+    unique_id: 'Com0u5_Urianger_Dock'
+    zone_id: 172
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 6
+    position_x: -2179.860
+    position_y: 14.134
+    position_z: -429.820
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111805
+  # quest-route placement shown only to holders of quest 110242 (Thm306).
+  - id: 3339
+    actor_class_id: 1000607
+    unique_id: 'Thm306_Wreck_Rival'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1849.756
+    position_y: 24.922
+    position_z: -284.174
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110242
+  # quest-route placement shown only to holders of quest 110240 (Thm200).
+  - id: 3340
+    actor_class_id: 1090008
+    unique_id: 'Thm200_Vengeance_Trigger'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1229.530
+    position_y: 57.000
+    position_z: -310.290
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110240
+  # quest-route placement shown only to holders of quest 110462 (Min306).
+  - id: 3354
+    actor_class_id: 1000604
+    unique_id: 'Min306_Nenekko_Border'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -728.060
+    position_y: 122.810
+    position_z: -357.150
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110462
+  - id: 3355
+    actor_class_id: 1000604
+    unique_id: 'Min306_Nenekko_Stop1'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1139.750
+    position_y: 60.240
+    position_z: -345.400
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110462
+  - id: 3356
+    actor_class_id: 1000604
+    unique_id: 'Min306_Nenekko_Stop2'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1549.040
+    position_y: 56.220
+    position_z: -397.320
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110462
+  - id: 3357
+    actor_class_id: 1000604
+    unique_id: 'Min306_Nenekko_Stop3'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1864.750
+    position_y: 55.830
+    position_z: -409.910
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110462
+  - id: 3358
+    actor_class_id: 1090008
+    unique_id: 'Min306_Dig_S1A'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1143.750
+    position_y: 60.240
+    position_z: -345.400
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110462
+  - id: 3359
+    actor_class_id: 1090008
+    unique_id: 'Min306_Dig_S1B'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1135.750
+    position_y: 60.240
+    position_z: -345.400
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110462
+  - id: 3360
+    actor_class_id: 1090008
+    unique_id: 'Min306_Dig_S2A'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1553.040
+    position_y: 56.220
+    position_z: -397.320
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110462
+  - id: 3361
+    actor_class_id: 1090008
+    unique_id: 'Min306_Dig_S2B'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1545.040
+    position_y: 56.220
+    position_z: -397.320
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110462
+  - id: 3362
+    actor_class_id: 1090008
+    unique_id: 'Min306_Dig_S3A'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1868.750
+    position_y: 55.830
+    position_z: -409.910
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110462
+  - id: 3363
+    actor_class_id: 1090008
+    unique_id: 'Min306_Dig_S3B'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1860.750
+    position_y: 55.830
+    position_z: -409.910
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110462
+  - id: 3364
+    actor_class_id: 1000604
+    unique_id: 'Min306_Nenekko_Docks'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -2155.000
+    position_y: 14.390
+    position_z: -428.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110462
+  # quest-route placement shown only to holders of quest 110082 (Gla306).
+  - id: 3375
+    actor_class_id: 1090008
+    unique_id: 'Gla306_Silver_Bazaar_Trigger'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1342.940
+    position_y: 56.000
+    position_z: 487.890
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110082
+  - id: 3378
+    actor_class_id: 1090008
+    unique_id: 'Com0u1_Urianger_Trigger'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1722.310
+    position_y: 56.414
+    position_z: 102.220
+    rotation: -0.732
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111801
+  - id: 3383
+    actor_class_id: 1001447
+    unique_id: 'Com0u5_Taylor'
+    zone_id: 172
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 6
+    position_x: -2195.310
+    position_y: 14.361
+    position_z: -417.438
+    rotation: 3.130
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111805
+  - id: 3384
+    actor_class_id: 1001448
+    unique_id: 'Com0u5_Walhbert'
+    zone_id: 172
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 6
+    position_x: -2204.590
+    position_y: 14.000
+    position_z: -430.846
+    rotation: 1.800
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111805
+  - id: 3385
+    actor_class_id: 1001449
+    unique_id: 'Com0u5_Spiraling_Path'
+    zone_id: 172
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 6
+    position_x: -2183.943
+    position_y: 14.407
+    position_z: -418.314
+    rotation: -3.138
+    actor_state: 0
+    animation_id: 1060
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111805
+  - id: 3386
+    actor_class_id: 1290002
+    unique_id: 'Com0u5_Docks_Exit'
+    zone_id: 172
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 6
+    position_x: -2185.000
+    position_y: 14.134
+    position_z: -425.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: "src/common/protocol/game/c2s/0x0003_chat.h kMessageType constants; the Lua-only members have no C++ name and no research record names them"
+  native:
+    header: src/common/protocol/game/c2s/0x0003_chat.h
+    constants: kMessageType
+  lua:
+    table: bahamut.messageType
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/message_type.lua
+      title: Message Types
+
+values:
+  NONE: None
+  SAY: Say
+  SHOUT: Shout
+  TELL: Tell
+  PARTY: Party
+  GENERAL_INFO: GeneralInfo
+  SYSTEM: System
+  SYSTEM_ERROR: SystemError
+
+lua_only:
+  LINKSHELL1: 5
+  LINKSHELL2: 6
+  LINKSHELL3: 7
+  LINKSHELL4: 8
+  LINKSHELL5: 9
+  LINKSHELL6: 10
+  LINKSHELL7: 11
+  LINKSHELL8: 12
+  SAY_SPAM: 22
+  SHOUT_SPAM: 23
+  TELL_SPAM: 24
+  CUSTOM_EMOTE: 25
+  EMOTE_SPAM: 26
+  STANDARD_EMOTE: 27
+  URGENT_MESSAGE: 28
+  NPC_LINKSHELL: 39

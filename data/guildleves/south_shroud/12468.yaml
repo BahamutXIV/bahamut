@@ -1,0 +1,54 @@
+guildleve_id: 12468
+objective_mode: kill_and_collect
+content_area_name: SimpleContentGL12468
+# Placement, difficulty, actor presentation, and rewards below are Bahamut calibration.
+# Catalog mob1 display 3202603 uses actor class 2202603, the class of that name.
+target_actor_classes_by_aim:
+  - [2202603]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [62468000, 62468001, 62468002, 62468003]
+  - []
+  - []
+  - []
+# One Bahamut-calibrated item4 stage sourced from an owned aim-1 roster projection.
+mixed_item_drops:
+  - stage_index: 0
+    battle_npc_id: 62468000
+    aim_slot: 0
+    item_id: 12000101
+    quantity: 1
+# Pair count, real pair count and pair positions are calibration; pairs reuse the existing ring.
+reveal:
+  real_pairs: 3
+  pairs:
+    - decoys: [62468007]
+      revealed: [62468001]
+    - decoys: [62468008]
+      revealed: [62468002]
+    - decoys: [62468009]
+      revealed: [62468003]
+markers:
+  - index: 0
+    zone_id: 154
+    x: 729.000
+    y: -12.000
+    z: 1126.000
+    radius: 15.0
+    anchor_battle_npc_id: 62468004 # Bahamut-authored private ring anchor; matching projection is in zone mobs data.
+  - index: 1
+    zone_id: 154
+    x: 739.000
+    y: -12.000
+    z: 1126.000
+    radius: 15.0
+    anchor_battle_npc_id: 62468005 # Bahamut-authored private ring anchor; matching projection is in zone mobs data.
+  - index: 2
+    zone_id: 154
+    x: 734.000
+    y: -12.000
+    z: 1131.000
+    radius: 15.0
+    anchor_battle_npc_id: 62468006 # Bahamut-authored private ring anchor; matching projection is in zone mobs data.

@@ -1,0 +1,5 @@
+-----------------------------------
+-- Quest: Don't Hate the Messenger (Ul'dah)
+-- Quest ID: 111831
+-- Quest Actor: Gcu105
+-----------------------------------

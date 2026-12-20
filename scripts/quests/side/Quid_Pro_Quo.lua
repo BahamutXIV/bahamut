@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: Quid Pro Quo
+-- Quest ID: 110726
+-- Quest Actor: Etc3u1
+-- Wiki: https://bahamut.miraheze.org/wiki/Quid_Pro_Quo
+-----------------------------------

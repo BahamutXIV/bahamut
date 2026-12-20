@@ -1,0 +1,8 @@
+# Keep LF endings for byte-exact manifest tests across Windows checkouts.
+* text=auto eol=lf
+
+# Vendored third-party code under ext/ keeps whatever line endings the
+# upstream ships with. Don't whitespace-normalize and don't apply text
+# detection so binaries pass through untouched.
+ext/** -whitespace
+ext/** -text

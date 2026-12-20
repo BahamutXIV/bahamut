@@ -1,0 +1,11 @@
+# weather_pool is the fallback pool generated into sql/region_weather_pool.sql;
+# the weather rotation comes from weather_rotation.yaml. The place-name list is
+# reference only and never decides zone or weather membership.
+region: 205
+name: Uldah_Sectors
+class_path_patterns:
+  - /Area/Zone/ZoneMasterOfficeWilW0
+  - /Area/Zone/ZoneMasterMarketWilW0
+reference_place_names: ["Hall of Flames", "Market Wards"]
+weather_pool:
+  - 8001

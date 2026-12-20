@@ -1,0 +1,111 @@
+---@meta
+-----------------------------------
+-- Spec: Quest Entity and Routing Callbacks
+-- Bahamut returned-table contracts for Quest entities and quest routing.
+-----------------------------------
+
+-- Only the plain-function form receives result and can branch on it; an action
+-- definition is invoked as value:perform(player, actor) and never sees it.
+---@alias BahamutQuestCompletionCause 'eventFinish'|'coroutineComplete'
+---@alias BahamutQuestCompletionHandler fun(player: BahamutPlayer, actor: BahamutActor, activeQuest?: BahamutQuestState, eventName?: string, cause?: BahamutQuestCompletionCause, result?: integer)|table
+---@alias BahamutQuestTransitionCallback fun(player: BahamutPlayer, actor: BahamutActor, activeQuest: BahamutQuestState, eventName?: string, cause: BahamutQuestCompletionCause, result?: integer): string
+---@alias BahamutQuestTransitionMethod (fun(self: BahamutQuestEntity, spec: table): BahamutQuestTransitionCallback)|(fun(self: BahamutQuestEntity, player: BahamutPlayer, spec: table): string)
+
+---@class BahamutOpeningTutorial
+---@field getQuest fun(player: BahamutPlayer): BahamutQuestState?
+---@field minimumHpLock? integer
+---@field magicEvent string
+---@field battleEvent string
+---@field followupEvent string
+---@field finalEvent string
+---@field attentionValue integer
+---@field flow 'grid'|'all'|'uldah'
+---@field magicWaitInBranch boolean
+---@field delegate fun(player: BahamutPlayer, activeQuest: BahamutQuestState?, eventName: string, stage: 'magic'|'battle'|'followup'|'final')
+---@field engageMagic? fun(player: BahamutPlayer)
+---@field engageBeforeTp? fun(player: BahamutPlayer)
+
+---@class BahamutQuestNpcHooks
+---@field onSpawnGraphic? integer Quest marker graphic sent before an interaction.
+---@field onTrigger? fun(player: BahamutPlayer, actor: BahamutActor, activeQuest?: BahamutQuestState, eventName?: string)
+---@field onPush? fun(player: BahamutPlayer, actor: BahamutActor, activeQuest?: BahamutQuestState, eventName?: string)
+---@field onEmote? fun(player: BahamutPlayer, actor: BahamutActor, activeQuest?: BahamutQuestState, eventName?: string)
+---@field onFinish? BahamutQuestCompletionHandler|table<string, BahamutQuestCompletionHandler> Shared completion handler for both causes. Uses the delegated event name after a coroutine resume and the trigger event name on the direct finish path.
+
+---@class BahamutQuestSection
+---@field priority? bahamut.questPriority
+---@field check? fun(player: BahamutPlayer, activeQuest: BahamutQuestState): boolean
+---@field onFinish? BahamutQuestCompletionHandler|table<string, BahamutQuestCompletionHandler> Shared section-level completion fallback.
+-- An NPC key takes an action directly when it answers one hook; the hook table
+-- is the form for an NPC with more than one.
+---@field [integer] table<string, BahamutQuestNpcHooks|table> bahamut.zone-keyed NPC hooks or bare trigger actions.
+
+---@class BahamutQuestOffer
+---@field priority? bahamut.questPriority
+---@field check? fun(player: BahamutPlayer): boolean
+---@field [integer] table<string, BahamutQuestNpcHooks> bahamut.zone-keyed NPC hooks.
+
+---@class BahamutQuestContentArea
+---@field path string Private-area master class path.
+---@field actor string Content actor script name.
+---@field content string Content instance script name.
+---@field director? string Overrides the quest's directorClassPath.
+---@field contentZoneId? integer Destination content zone; omitted from the native call when absent.
+---@field from? '"currentArea"' Sources the area from player.currentArea; absent uses player:getZone().
+
+---@class BahamutQuestHandoff
+---@field currentQuestId integer Quest completed by the handoff.
+---@field nextQuestId integer Quest granted by the handoff.
+---@field nextActor string Static actor that delegates the next quest's start event.
+---@field nextStartEvent string
+---@field nextQuestText table Text ids for INSTANCE_INTRO and INSTANCE_EXIT_RULE.
+---@field warpIndex integer Private-area type of the warp that follows.
+---@field x number
+---@field y number
+---@field z number
+---@field rot number
+---@field zone integer
+
+---@class BahamutQuestReward
+---@field exp? integer
+---@field gil? integer
+---@field seal_company? integer
+---@field seal_amount? integer
+---@field consume? { itemId: integer, quantity: integer, package: integer }[] Items taken back by a native settlement.
+
+---@class BahamutQuestEntity
+---@field questId integer
+---@field chain? string Mutual-exclusion chain; members may share an NPC tier but must never be journal-active together.
+---@field directorClassPath? string
+---@field contentArea? BahamutQuestContentArea Anonymous single-area form.
+---@field contentAreas? table<string, BahamutQuestContentArea> Named declarations; one quest may own several areas.
+---@field openingTutorial? BahamutOpeningTutorial
+---@field nextQuest? BahamutQuestHandoff The opener's handoff into the next main scenario quest, read by Quest:beginNextQuest.
+---@field flags? table<string, integer> Named quest flag bits.
+---@field rewards? table<string, BahamutQuestReward> Rewards keyed by the transition milestone that pays them.
+---@field sections? BahamutQuestSection[]
+---@field offers? BahamutQuestOffer[]
+---@field progressEvent fun(self: BahamutQuestEntity, eventName: string, ...: any): table Creates an event action delegated to the player's owned-quest actor.
+---@field transition BahamutQuestTransitionMethod Forwards an explicit transition or creates a completion-owned transition callback.
+---@field getFlag fun(self: BahamutQuestEntity, subject: BahamutPlayer|BahamutQuestState, flag: string|integer): boolean Reads a declared name or raw quest flag bit; a player resolves its own owned quest.
+---@field setFlag fun(self: BahamutQuestEntity, subject: BahamutPlayer|BahamutQuestState, flag: string|integer, value: boolean): boolean Marks a changed declared name or raw quest flag bit for completion-boundary persistence; a player resolves its own owned quest.
+---@field createContentArea fun(self: BahamutQuestEntity, player: BahamutPlayer, name?: string): BahamutContentArea Creates a declared private content area; a named contentAreas entry requires its name and the anonymous contentArea form takes none.
+---@field init fun()
+---@field canAcceptQuest fun(player: BahamutPlayer): boolean
+---@field canCompleteQuest fun(player: BahamutPlayer, activeQuest: BahamutQuestState): boolean
+---@field onAbandonQuest fun(player: BahamutPlayer, activeQuest: BahamutQuestState)
+---@field onKillBNpc fun(player: BahamutPlayer, activeQuest: BahamutQuestState, bnpcClassId: integer)
+---@field onStateChange fun(player: BahamutPlayer, activeQuest: BahamutQuestState, sequence?: integer)
+---@field onStart fun(player: BahamutPlayer, activeQuest: BahamutQuestState)
+---@field onFinish fun(player: BahamutPlayer, activeQuest: BahamutQuestState)
+---@field onEventStarted fun(player: BahamutPlayer, actor: BahamutActor, triggerName: string, ...: any)
+---@field onCreateContentArea fun(players: BahamutPlayer[], director: BahamutDirector, contentArea: BahamutContentArea, contentGroup: BahamutContentGroup)
+---@field main fun(director: BahamutDirector, contentGroup: BahamutContentGroup)
+---@field onTalk fun(player: BahamutPlayer, activeQuest: BahamutQuestState, actor: BahamutActor, eventName?: string)
+---@field onPush fun(player: BahamutPlayer, activeQuest: BahamutQuestState, actor: BahamutActor, eventName?: string)
+---@field onEmote fun(player: BahamutPlayer, activeQuest: BahamutQuestState, actor: BahamutActor, emote: integer, eventName?: string)
+---@field onNotice fun(player: BahamutPlayer, activeQuest: BahamutQuestState, target: BahamutActor)
+---@field onNpcLS fun(player: BahamutPlayer, activeQuest: BahamutQuestState, from: integer, msgStep: integer)
+---@field onJournalRequest fun(player: BahamutPlayer, activeQuest: BahamutQuestState)
+---@field getJournalInformation fun(player: BahamutPlayer, activeQuest: BahamutQuestState): table
+---@field getJournalMarkers fun(player: BahamutPlayer, activeQuest: BahamutQuestState): table

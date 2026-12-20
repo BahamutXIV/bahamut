@@ -1,0 +1,40 @@
+guildleve_id: 1012
+objective_mode: kill_all
+kill_objective_codes: [12001]
+content_area_name: SimpleContentGL1012
+faction:
+  id: 1
+  credit_reward: 10
+# Catalog mob display IDs use actor classes of the same name, a calibration.
+target_actor_classes_by_aim:
+  - [2206507]
+  - [2202202]
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [64012000, 64012003, 64012006]
+  - [64012001, 64012002, 64012004, 64012005, 64012007, 64012008]
+  - []
+  - []
+markers:
+  - index: 0
+    zone_id: 174
+    x: 1537.336
+    y: 296.000
+    z: 1151.640
+    radius: 15.0
+    anchor_battle_npc_id: 64012009
+  - index: 1
+    zone_id: 174
+    x: 1871.820
+    y: 263.528
+    z: 1206.777
+    radius: 15.0
+    anchor_battle_npc_id: 64012010
+  - index: 2
+    zone_id: 174
+    x: 2029.924
+    y: 296.441
+    z: 1020.270
+    radius: 15.0
+    anchor_battle_npc_id: 64012011

@@ -1,0 +1,10 @@
+#!/bin/sh
+# main changes only by merging develop; refuse any other commit made on main.
+# Enable once per clone: git config core.hooksPath .githooks
+branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null) || exit 0
+[ "$branch" = "main" ] || exit 0
+if [ -f "$(git rev-parse --git-path MERGE_HEAD)" ]; then
+    exit 0
+fi
+echo "pre-commit: refusing a direct commit on main; commit on develop and merge develop into main" >&2
+exit 1

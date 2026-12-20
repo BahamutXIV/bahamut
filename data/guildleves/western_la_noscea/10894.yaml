@@ -1,0 +1,63 @@
+guildleve_id: 10894
+objective_mode: interact
+content_area_name: SimpleContentGL10894
+# Placement, difficulty, actor presentation, and rewards below are Bahamut calibration.
+markers:
+  - index: 0
+    zone_id: 129
+    x: -991.880
+    y: 61.710
+    z: -1120.790
+    radius: 15.0
+    anchor_battle_npc_id: 60894000 # Bahamut-authored private ring anchor; matching projection is in zone mobs data.
+  - index: 1
+    zone_id: 129
+    x: -983.880
+    y: 61.710
+    z: -1120.790
+    radius: 15.0
+    anchor_battle_npc_id: 60894001 # Bahamut-authored private ring anchor; matching projection is in zone mobs data.
+  - index: 2
+    zone_id: 129
+    x: -987.880
+    y: 61.710
+    z: -1114.790
+    radius: 15.0
+    anchor_battle_npc_id: 60894002 # Bahamut-authored private ring anchor; matching projection is in zone mobs data.
+# Generic existing PopulaceStandard actor class 1000001; unique IDs are Bahamut source identities.
+interaction_sources:
+  - stage_index: 0
+    actor_class_id: 1000001
+    unique_id: guildleve_10894_evidence_00
+    marker_index: 0
+    aim_slot: 0
+    item_id: 0
+    quantity: 0
+  - stage_index: 1
+    actor_class_id: 1000001
+    unique_id: guildleve_10894_evidence_01
+    marker_index: 1
+    aim_slot: 0
+    item_id: 0
+    quantity: 0
+  - stage_index: 2
+    actor_class_id: 1000001
+    unique_id: guildleve_10894_evidence_02
+    marker_index: 2
+    aim_slot: 0
+    item_id: 0
+    quantity: 0
+  - stage_index: 3
+    actor_class_id: 1000001
+    unique_id: guildleve_10894_evidence_03
+    marker_index: 0
+    aim_slot: 0
+    item_id: 0
+    quantity: 0
+  - stage_index: 4
+    actor_class_id: 1000001
+    unique_id: guildleve_10894_evidence_04
+    marker_index: 1
+    aim_slot: 0
+    item_id: 0
+    quantity: 0

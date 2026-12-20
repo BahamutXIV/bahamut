@@ -1,0 +1,765 @@
+meta: {source: promoted from csv/worldMaster.csv (English text); pin manifest data/enums/game_message.yaml is the naming authority}
+messages:
+- {id: 25005, en: Select the Return option from the main menu to revive at your home point.}
+- {id: 25006, en: You cannot recover HP and MP via an aetheryte while in combat.}
+- {id: 25007, en: You cannot recover HP and MP via an aetheryte while bound by duty.}
+- {id: 25013, en: You are unable to enter the instance.}
+- {id: 25014, en: Unable to load.}
+- {id: 25018, en: There are <n> minutes remaining.}
+- {id: 25020, en: Duty failed. <name> has been KO'd.}
+- {id: 25023, en: You obtain all of the loot.}
+- {id: 25030, en: Loot distribution rules set to automatic.}
+- {id: 25032, en: You cannot carry any more items.}
+- {id: 25038, en: Your trade request fails.}
+- {id: 25039, en: The trade is complete.}
+- {id: 25040, en: The trade has been canceled.}
+- {id: 25041, en: You cancel the trade.}
+- {id: 25042, en: Your target is too far away or unable to trade.}
+- {id: 25043, en: You cannot trade with yourself.}
+- {id: 25044, en: Your target is unable to trade.}
+- {id: 25045, en: You may only trade with one person at a time.}
+- {id: 25048, en: Unable to pass loot. Target is too far away or otherwise unable to receive.}
+- {id: 25050, en: Targeting mode A activated.}
+- {id: 25051, en: Your inventory has been sorted.}
+- {id: 25061, en: You purchase <item> for <n> gil.}
+- {id: 25065, en: You do not have enough gil.}
+- {id: 25066, en: You were unable to make the purchase.}
+- {id: 25067, en: You were unable to make the purchase.}
+- {id: 25068, en: That item is not for sale.}
+- {id: 25071, en: You trade <item> for <item>.}
+- {id: 25073, en: That item cannot be sold.}
+- {id: 25075, en: You sell <item> for <n> gil.}
+- {id: 25076, en: Engage the enemy by entering active mode.}
+- {id: 25077, en: You have engaged the enemy in combat. Its display name is now red.}
+- {id: 25078, en: You are now in passive mode. You cannot attack while in this mode.}
+- {id: 25079, en: 'You are now in active mode. Next, try targeting and attacking the enemy.'}
+- {id: 25080, en: You are now in active mode. Target the enemy and select the Stone Throw command.}
+- {id: 25081, en: You are too far away.}
+- {id: 25082, en: The Adventurers' Guild is attempting to contact you by linkshell.}
+- {id: 25083, en: Target <name> and select the appropriate emote from the emote list.}
+- {id: 25084, en: Unable to complete transaction.}
+- {id: 25085, en: You do not have enough guild marks.}
+- {id: 25087, en: A maximum of <n> members may participate in this content. Please adjust your group size.}
+- {id: 25088, en: 'When your HP reaches 0, you will be KO''d and unable to act again until revived. For a short time after being revived, you will remain in a weakened state.'}
+- {id: 25089, en: You do not meet the requirements to purchase that item.}
+- {id: 25090, en: One or more party members are too far away.}
+- {id: 25092, en: Your favor with the Twelve is not great enough.}
+- {id: 25093, en: Your Guardian's Aspect is already active.}
+- {id: 25094, en: One or more attributes is in excess of the maximum amount.}
+- {id: 25095, en: You do not have enough attribute points.}
+- {id: 25096, en: You must wait longer before realloting your attribute points.}
+- {id: 25097, en: The arm or tool in your main hand is preventing this attribute point allocation.}
+- {id: 25098, en: You shouldn't be playing the Chinese version.}
+- {id: 25099, en: Unable to complete transaction.}
+- {id: 25102, en: Unable to complete trade. You can only hold one of the selected items.}
+- {id: 25103, en: Unable to complete transaction. You can only hold one of the selected items.}
+- {id: 25104, en: Unable to complete transaction. You cannot receive the incoming payment.}
+- {id: 25105, en: Your retainer's inventory is full.}
+- {id: 25106, en: You cannot summon any more retainers in this area.}
+- {id: 25107, en: Your bazaar is either full or already contains that unique item.}
+- {id: 25108, en: Your bag is full.}
+- {id: 25110, en: You are unable to carry that much gil.}
+- {id: 25111, en: Unable to complete transaction.}
+- {id: 25112, en: You are unable to remove the item from your bazaar. You cannot hold any more items.}
+- {id: 25113, en: Offered and sought items cannot be identical.}
+- {id: 25114, en: Items in less than mint condition cannot be offered.}
+- {id: 25115, en: Items in less than mint condition cannot be placed in your bazaar.}
+- {id: 25117, en: You obtain <key item>.}
+- {id: 25120, en: Targeting mode B activated.}
+- {id: 25121, en: That name is already being used.}
+- {id: 25122, en: That name cannot be used.}
+- {id: 25126, en: The linkshell has been disbanded.}
+- {id: 25144, en: 'Are you sure?'}
+- {id: 25156, en: You lack to authority to invite others to that linkshell.}
+- {id: 25168, en: Member privileges changed.}
+- {id: 25187, en: You lack the authority to exile members.}
+- {id: 25188, en: You cannot exile offline members.}
+- {id: 25189, en: You decline the linkpearl offer.}
+- {id: 25190, en: Your linkpearl offer is declined.}
+- {id: 25191, en: You cancel the linkpearl offer.}
+- {id: 25192, en: The linkpearl offer has been canceled.}
+- {id: 25199, en: Damaged items cannot be traded.}
+- {id: 25222, en: Here you can receive a special gift!}
+- {id: 25223, en: You must wait longer before you are eligible to receive another gift.}
+- {id: 25225, en: <quest> objectives complete!}
+- {id: 25233, en: Main scenario quests cannot be abandoned.}
+- {id: 25234, en: You cannot accept any more quests at this time.}
+- {id: 25235, en: Quests cannot be abandoned while from within an instance.}
+- {id: 25246, en: You obtain <item>.}
+- {id: 25251, en: Cutscene canceled.}
+- {id: 25257, en: You cannot complete the transaction.}
+- {id: 25258, en: You do not have enough company seals.}
+- {id: 25259, en: Your rank is not high enough to purchase that item.}
+- {id: 25264, en: You are not yet able to convert items into materia.}
+- {id: 25271, en: Items with spiritbond cannot be set as sought items.}
+- {id: 25272, en: Items with spiritbond cannot be set as offered items.}
+- {id: 25273, en: Items with materia cannot be set as sought items.}
+- {id: 25274, en: Items with materia cannot be set as offered items.}
+- {id: 25275, en: You exchange <n> seals for <item>.}
+- {id: 25279, en: You lack the authority to exile members.}
+- {id: 25295, en: You have already put up a materia melding request for an item.}
+- {id: 25299, en: The materia melding request has already been withdrawn.}
+- {id: 25306, en: Text command error.}
+- {id: 25307, en: Area of effect casting enabled.}
+- {id: 25308, en: Single target casting enabled.}
+- {id: 25312, en: HP bars enabled.}
+- {id: 25313, en: HP bars disabled.}
+- {id: 25314, en: Enemy level display enabled.}
+- {id: 25315, en: Enemy level display disabled.}
+- {id: 25316, en: Enemy active and non-active icons enabled.}
+- {id: 25317, en: Enemy active and non-active icons disabled.}
+- {id: 25318, en: Floating target cursor enabled.}
+- {id: 25319, en: Central target cursor enabled.}
+- {id: 25320, en: Both floating and central target cursors enabled.}
+- {id: 25321, en: Current camera position set as default.}
+- {id: 25322, en: Camera reset to default position.}
+- {id: 25323, en: Direct targeting enabled.}
+- {id: 25324, en: Direct targeting disabled.}
+- {id: 25325, en: Targeting mode C activated.}
+- {id: 25326, en: Pop-up help messages enabled.}
+- {id: 25327, en: Pop-up help messages disabled.}
+- {id: 25328, en: Action bar is now always visible.}
+- {id: 25329, en: Action bar is now visible only when in use.}
+- {id: 25330, en: Enmity icons enabled.}
+- {id: 25331, en: Enmity icons disabled.}
+- {id: 25332, en: UI components can no longer be moved or resized.}
+- {id: 25333, en: UI components can now be moved and resized at will.}
+- {id: 25334, en: The user macro bar toggle display function is now active.}
+- {id: 25335, en: The user macro bar toggle display function is now off.}
+- {id: 25336, en: You will now only target enemies with which you are engaged in battle.}
+- {id: 25337, en: You can now target all enemies.}
+- {id: 25338, en: Priority input for actions enabled.}
+- {id: 25339, en: Priority input for actions disabled.}
+- {id: 25340, en: Priority input for actions is currently enabled.}
+- {id: 25341, en: Priority input for actions is currently disabled.}
+- {id: 25342, en: <name> rolls a <n>! (0 to <n>)}
+- {id: 25343, en: Action bar subtargeting enabled.}
+- {id: 25344, en: Action bar subtargeting disabled.}
+- {id: 25347, en: Action bar help messages enabled.}
+- {id: 25348, en: Action bar help messages disabled.}
+- {id: 25349, en: Actions can now be cancelled by reselecting them on the action bar.}
+- {id: 25350, en: Actions are no longer cancelled by reselecting them on the action bar.}
+- {id: 26001, en: <name> calls a mount.}
+- {id: 26003, en: <name> dismounts <mount>.}
+- {id: 26004, en: <name> dismounts.}
+- {id: 26005, en: You cannot proceed any further on chocoback.}
+- {id: 26006, en: You cannot call your chocobo while engaged in battle.}
+- {id: 26009, en: Your chocobo rental has expired.}
+- {id: 26010, en: 'Using Teleport or Return will dismount you from your chocobo. Proceed?'}
+- {id: 26019, en: <name> calls the goobbue.}
+- {id: 26020, en: You cannot call your goobbue here.}
+- {id: 26021, en: <name> dismounts the goobbue.}
+- {id: 26022, en: You cannot proceed any further mounted on your goobbue.}
+- {id: 26023, en: You cannot call your goobbue while engaged in battle.}
+- {id: 26024, en: 'Using Teleport or Return will dismount you from your goobbue. Proceed?'}
+- {id: 26031, en: Unable to cancel melding request. Your inventory is full.}
+- {id: 30103, en: <name> switches to <job>.}
+- {id: 30104, en: <name>'s group has been engaged.}
+- {id: 30110, en: <name>'s party is defeated.}
+- {id: 30120, en: <name> is engaged.}
+- {id: 30121, en: <name> is defeated.}
+- {id: 30211, en: You cannot cast spells while moving.}
+- {id: 30329, en: <name>'s <command> removes <name>'s <status> effect.}
+- {id: 30331, en: <name>'s <status> effect wears off.}
+- {id: 30336, en: <name>'s <command> removes <name>'s <status> effect.}
+- {id: 30401, en: The party disbands.}
+- {id: 30403, en: You join the party.}
+- {id: 30405, en: You leave the party.}
+- {id: 30407, en: You leave combat.}
+- {id: 30410, en: You are ousted from the party.}
+- {id: 30412, en: <name> is marked with <icon>.}
+- {id: 30413, en: <icon> removed from <name>.}
+- {id: 30414, en: Enemy signs can only be used when in a party and on a levequest.}
+- {id: 30417, en: Enemy signs cannot be placed on a target with an active ally sign.}
+- {id: 30418, en: There is no levequest underway.}
+- {id: 30422, en: Your ally sign is set to <icon>.}
+- {id: 30423, en: You can only set ally signs on yourself.}
+- {id: 30424, en: Ally signs can only be used when in a party.}
+- {id: 30449, en: Attack misses.}
+- {id: 30450, en: All attacks miss!}
+- {id: 30452, en: <name> recovers <n> MP.}
+- {id: 30501, en: The party cannot be disbanded.}
+- {id: 30502, en: There is only one party member.}
+- {id: 30503, en: You must disengage before joining a party.}
+- {id: 30504, en: You have not designated a player.}
+- {id: 30505, en: That person cannot join your party.}
+- {id: 30506, en: You are unable to join the party.}
+- {id: 30507, en: You are unable to seek a party.}
+- {id: 30509, en: Unable to invite. You are engaged in battle.}
+- {id: 30511, en: The party is full.}
+- {id: 30512, en: Enemies cannot be invited.}
+- {id: 30513, en: You have not designated a player.}
+- {id: 30514, en: That person cannot join your party.}
+- {id: 30515, en: You are unable to acquire the target party's information.}
+- {id: 30516, en: You are unable to acquire your party's information.}
+- {id: 30517, en: You are already a member of that party.}
+- {id: 30518, en: Your party must disengage before you may invite new members.}
+- {id: 30519, en: That person cannot be invited.}
+- {id: 30520, en: The party is full.}
+- {id: 30521, en: Enemies cannot be invited.}
+- {id: 30522, en: You have not designated a player.}
+- {id: 30523, en: Player not found.}
+- {id: 30524, en: That person is not in a party.}
+- {id: 30525, en: That person is not a party member.}
+- {id: 30526, en: You are unable to seek a party.}
+- {id: 30527, en: There is only one party member.}
+- {id: 30528, en: Your party must disengage before you can remove party members.}
+- {id: 30529, en: You are not in a party.}
+- {id: 30530, en: The party cannot be disbanded.}
+- {id: 30531, en: Your party must disengage before you can leave.}
+- {id: 30532, en: You cannot disengage.}
+- {id: 30533, en: You have not designated a player.}
+- {id: 30534, en: Player not found.}
+- {id: 30535, en: Not used.}
+- {id: 30536, en: That person is not a party member.}
+- {id: 30538, en: You have not yet joined a party.}
+- {id: 30539, en: Party leader cannot be changed while engaged.}
+- {id: 30540, en: That command can only be executed by the party leader.}
+- {id: 30541, en: That command cannot be executed by the party leader.}
+- {id: 30542, en: You cannot invite yourself.}
+- {id: 30545, en: Unable to join. The party has disbanded.}
+- {id: 30548, en: Unable to join.}
+- {id: 30549, en: The party has already disbanded.}
+- {id: 30550, en: The party must disengage before disbanding.}
+- {id: 30551, en: Unable to disband.}
+- {id: 30552, en: The party has already disbanded.}
+- {id: 30553, en: Unable to leave.}
+- {id: 30554, en: The party has already disbanded.}
+- {id: 30555, en: Unable to oust.}
+- {id: 30558, en: The party has already disbanded.}
+- {id: 30559, en: You are already the party leader.}
+- {id: 30560, en: Unable to change party leader.}
+- {id: 30561, en: Unable to invite. The party is already full.}
+- {id: 30569, en: Unable to invite. Another invite is already pending.}
+- {id: 30570, en: Unable to join. You are engaged in battle.}
+- {id: 30574, en: Unable to join. The party is in a different area.}
+- {id: 30601, en: <item> equipped.}
+- {id: 30602, en: <item> removed.}
+- {id: 30608, en: Head slot graphics toggled on.}
+- {id: 30609, en: Head slot graphics toggled off.}
+- {id: 30610, en: Main hand slot graphics toggled on.}
+- {id: 30611, en: Main hand slot graphics toggled off in passive mode.}
+- {id: 30701, en: You cannot change gear while in active mode.}
+- {id: 30702, en: That item is already equipped.}
+- {id: 30703, en: That item cannot be equipped in that slot.}
+- {id: 30704, en: You do not meet the requirements to equip that item.}
+- {id: 30705, en: Unable to equip. Not enough action slots available.}
+- {id: 30706, en: That item cannot be equipped.}
+- {id: 30707, en: There is nothing equipped in that slot.}
+- {id: 30708, en: Unable to equip. Level or item affinity requirements are not met.}
+- {id: 30710, en: Unable to equip. Level or item affinity requirements are not met.}
+- {id: 30711, en: Unable to equip. You are fully armored.}
+- {id: 30712, en: Unable to equip any more accessories.}
+- {id: 30713, en: Unable to equip. Level or item affinity requirements are not met.}
+- {id: 30714, en: Unable to equip. There are no open amulet slots.}
+- {id: 30715, en: Unable to equip. Level or item affinity requirements are not met.}
+- {id: 30716, en: There is no action set to that slot.}
+- {id: 30717, en: Actions cannot be changed while in active mode.}
+- {id: 30718, en: Each action can only be set to a single action slot.}
+- {id: 30719, en: That action is already set to an action slot.}
+- {id: 30720, en: You cannot set any more actions.}
+- {id: 30721, en: The limit for action slots has been exceeded.}
+- {id: 30722, en: Setting this action will exceed your available points.}
+- {id: 30723, en: That action cannot be set to an action slot.}
+- {id: 30724, en: The limit for commands has been exceeded.}
+- {id: 30725, en: That action can only be executed with your main hand.}
+- {id: 30726, en: That action only takes effect in the main hand.}
+- {id: 30727, en: That action requires manual selection.}
+- {id: 30728, en: Unable to verify affinity.}
+- {id: 30730, en: Unable to unequip <item>.}
+- {id: 30733, en: You cannot change classes or jobs during combat.}
+- {id: 30734, en: That command is already underway.}
+- {id: 30735, en: Another command is already underway.}
+- {id: 30736, en: Another command is already underway.}
+- {id: 30737, en: You cannot set any more traits.}
+- {id: 30738, en: You cannot set any more abilities.}
+- {id: 30739, en: Unable to equip. That slot is already being used.}
+- {id: 30740, en: Setting this trait will exceed your available points.}
+- {id: 30741, en: Setting this ability will exceed your available points.}
+- {id: 30742, en: You have not yet acquired that action.}
+- {id: 30743, en: You have not yet acquired that trait.}
+- {id: 30744, en: You have not yet acquired that ability.}
+- {id: 30745, en: Actions of your current class or job cannot be removed.}
+- {id: 30746, en: Actions exclusive to other classes or jobs cannot be set.}
+- {id: 30747, en: There is no ability set to that slot.}
+- {id: 30750, en: Your current job prevents you from setting that action.}
+- {id: 30751, en: You cannot execute that command without first possessing the appropriate soul crystal.}
+- {id: 30920, en: Your body courses with energy!}
+- {id: 30921, en: Your axe becomes an extension of your body!}
+- {id: 30922, en: You are storing energy...}
+- {id: 30923, en: Your begin to anticipate your enemy's actions!}
+- {id: 30924, en: Your destructive urges swell within you!}
+- {id: 32405, en: The Battle Regimen is interrupted.}
+- {id: 32406, en: The Battle Regimen is terminated.}
+- {id: 32411, en: Battle Regimen fails. More than one player attempted to initiate.}
+- {id: 32501, en: That command cannot be performed right now.}
+- {id: 32502, en: That command can only be performed in passive mode.}
+- {id: 32503, en: That command can only be performed in active mode.}
+- {id: 32504, en: That command can only be performed while crafting.}
+- {id: 32505, en: That command can only be performed while gathering.}
+- {id: 32506, en: That command can only be performed while engaged in parley.}
+- {id: 32507, en: The command cannot be performed while mounted.}
+- {id: 32508, en: You cannot do that while mounted.}
+- {id: 32511, en: Target does not exist.}
+- {id: 32520, en: That target is already engaged.}
+- {id: 32521, en: Your party cannot engage that target.}
+- {id: 32522, en: You cannot attack that target.}
+- {id: 32525, en: That body part does not exist.}
+- {id: 32526, en: That body part is already incapacitated.}
+- {id: 32528, en: Command could not be executed. The gauge is currently being used by a Battle Regimen.}
+- {id: 32529, en: Command could not be executed. The Battle Regimen requires primary skill settings.}
+- {id: 32530, en: Command could not be executed. You cannot be the target of your own attack or defense.}
+- {id: 32531, en: You cannot perform a Battle Regimen against an enemy that is not engaged.}
+- {id: 32532, en: You cannot perform a Battle Regimen with non-party members.}
+- {id: 32533, en: Command could not be executed. A Battle Regimen is underway.}
+- {id: 32534, en: The Battle Regimen could not be started.}
+- {id: 32535, en: Please wait a moment and try again.}
+- {id: 32536, en: You are already casting.}
+- {id: 32537, en: The target is out of range.}
+- {id: 32538, en: The target is too close.}
+- {id: 32539, en: The target is too far away.}
+- {id: 32540, en: The target is too far above you.}
+- {id: 32541, en: The target is too far below you.}
+- {id: 32542, en: The target is too far away.}
+- {id: 32543, en: There is no target within firing range.}
+- {id: 32545, en: You do not have enough MP.}
+- {id: 32546, en: You do not have enough TP.}
+- {id: 32547, en: That command cannot be performed on the current target.}
+- {id: 32548, en: That command cannot be performed on a party member.}
+- {id: 32549, en: That command cannot be performed on an ally.}
+- {id: 32550, en: Unable to execute command. Invalid target.}
+- {id: 32551, en: You do not have enough HP.}
+- {id: 32553, en: That command cannot be performed.}
+- {id: 32554, en: You do not have the proper item equipped.}
+- {id: 32555, en: Unable to execute command. Target does not meet conditions for use.}
+- {id: 32606, en: Target will be disengaged in 20 seconds.}
+- {id: 32614, en: You fill your bandolier with ammunition.}
+- {id: 32701, en: That command is not underway.}
+- {id: 32702, en: Expedite requires a minimum of 50% cast completion.}
+- {id: 32705, en: You are already at full health. Resting will have no effect.}
+- {id: 32707, en: That command cannot be performed.}
+- {id: 32708, en: That command cannot be performed.}
+- {id: 32709, en: Unable to execute command. You cannot nock any more arrows.}
+- {id: 32710, en: Unable to execute command. Your quiver is full or you do not have the proper arrows.}
+- {id: 32711, en: Actions not set to action bars cannot be used.}
+- {id: 32901, en: Your shield is already raised.}
+- {id: 32902, en: Your shield is already raised.}
+- {id: 32903, en: You are already using a magical shield.}
+- {id: 33007, en: <name> recovers <n> MP.}
+- {id: 33012, en: <name> recovers <n> HP.}
+- {id: 33801, en: That command cannot be used to imbue an arcanima item.}
+- {id: 33802, en: You cannot imbue anymore arcanima items.}
+- {id: 33803, en: You have no imbued arcanima items.}
+- {id: 33804, en: That command is already underway.}
+- {id: 33805, en: Your party cannot acquire that.}
+- {id: 33806, en: You party has exceeded the limit for arcanima items.}
+- {id: 33807, en: Your party has exceeded the limit for traps.}
+- {id: 33809, en: Your party has exceeded the limit for traps.}
+- {id: 33943, en: Attribute point allotment applied.}
+- {id: 33944, en: Current class attribute points reset.}
+- {id: 34101, en: 'Teleporting to <place>... Animacost: <n> of <n>'}
+- {id: 34103, en: Logging out...}
+- {id: 34104, en: Returning...}
+- {id: 34105, en: Teleporting...}
+- {id: 34108, en: You have entered an instance.}
+- {id: 34109, en: You are about to leave the instance.}
+- {id: 34110, en: You have left the instance.}
+- {id: 34111, en: You are not attuned to an aetheryte.}
+- {id: 34112, en: 'Enter this instance?'}
+- {id: 34116, en: That command cannot be executed while engaged in battle.}
+- {id: 34117, en: 'Do you wish to return?'}
+- {id: 34120, en: 'Do you wish to teleport?'}
+- {id: 34123, en: 'Do you wish to log out?'}
+- {id: 34126, en: The ship will be arriving in Limsa Lominsa shortly.}
+- {id: 34127, en: The ship will be arriving in Vesper Bay shortly.}
+- {id: 34128, en: One or more party members cannot be teleported.}
+- {id: 34129, en: Exit game.}
+- {id: 34130, en: Return to character screen.}
+- {id: 34132, en: Logging out and exiting the game.}
+- {id: 34135, en: Will commence logout once battle ends.}
+- {id: 34136, en: Will commence teleportation once battle ends.}
+- {id: 34137, en: Will commence return to home point once battle ends.}
+- {id: 34138, en: Select your return destination.}
+- {id: 34236, en: 'Garleans, move out! Crush all who would hinder our advance!'}
+- {id: 34238, en: Those who dare oppose the Empire shall receive no quarter!}
+- {id: 34244, en: An infernal nail appears!}
+- {id: 34245, en: The infernal nail fades away.}
+- {id: 34246, en: O Mighty Dalamud! Pray accept this humble offering of heathen blood!}
+- {id: 34253, en: The moogles begin the rites of summoning.}
+- {id: 34258, en: Life returns to the lion's eyes!}
+- {id: 34259, en: Life returns to the dragon's eyes!}
+- {id: 34260, en: Life returns to the ram's eyes!}
+- {id: 34261, en: The lion's eyes now burn blue.}
+- {id: 34262, en: The lion's eyes now burn red.}
+- {id: 34263, en: The dragon's eyes now burn blue.}
+- {id: 34264, en: The dragon's eyes now burn red.}
+- {id: 34265, en: The ram's eyes now burn blue.}
+- {id: 34266, en: The ram's eyes now burn red.}
+- {id: 34270, en: You are sucked into the shifting sands...}
+- {id: 34275, en: The myrmidon princess summons her royal marshal!}
+- {id: 34281, en: The air around you begins to warp and bend...}
+- {id: 34284, en: Surrender yourselves to purity!}
+- {id: 34286, en: Howl like the beasts that you are!}
+- {id: 34287, en: There is no escape!}
+- {id: 34289, en: Scatter before me!}
+- {id: 34290, en: Resistance shall avail you naught!}
+- {id: 34291, en: 'Begone, wretched creatures!'}
+- {id: 34292, en: Embrace oblivion!}
+- {id: 34293, en: I grow weary of this mummer's farce!}
+- {id: 34294, en: Cease this vain struggle!}
+- {id: 34295, en: All shall return to nothingness.}
+- {id: 34297, en: Just so...}
+- {id: 34299, en: I see all...}
+- {id: 34300, en: I hear all...}
+- {id: 34301, en: I shall raze the taint of gods and men alike.}
+- {id: 34302, en: The hour is come.}
+- {id: 34304, en: Detritus must needs be expunged.}
+- {id: 34305, en: Existence is sin.}
+- {id: 34306, en: I shall not suffer life.}
+- {id: 34307, en: I shall not suffer death.}
+- {id: 34308, en: Naught may be save purity.}
+- {id: 34309, en: Oblivion... Well do I know thee...}
+- {id: 34310, en: You sense a sinister presence high overhead!}
+- {id: 34316, en: Lunar debris is caught in the elemental field over Rivenroad.}
+- {id: 34317, en: The lunar debris falls to the ground!}
+- {id: 34318, en: Lightning crackles forth from the elementally charged platform!}
+- {id: 34319, en: Dalamud's will be done.}
+- {id: 34320, en: In purity lies salvation.}
+- {id: 34321, en: Hope and despair... Joy and sorrow... Such things are meaningless.}
+- {id: 34322, en: 'Come, lost child, and receive of me the gift of purity.'}
+- {id: 34323, en: All things are equal in nothingness.}
+- {id: 40102, en: Progress increases by <n>%.}
+- {id: 40103, en: Durability decreases by <n>.}
+- {id: 40104, en: Quality increases by <n>.}
+- {id: 40108, en: You use <command>.}
+- {id: 40109, en: Core synthesis complete. Proceeding to finishing touches.}
+- {id: 40111, en: <name> creates <item>.}
+- {id: 40114, en: The materials have been prepared. Commencing synthesis.}
+- {id: 40115, en: You have received the required materials.}
+- {id: 40119, en: <quest> synthesis successful. (<n> of <n>)}
+- {id: 40121, en: All items for <quest> complete!}
+- {id: 40139, en: Synthesis is canceled.}
+- {id: 40141, en: The item is aglow with a pure white light.}
+- {id: 40142, en: The item is aglow with a radiant yellow light.}
+- {id: 40143, en: The item is aglow with an ardent red light.}
+- {id: 40144, en: The item is aglow with the colors of the rainbow.}
+- {id: 40201, en: You cannot synthesize with those materials.}
+- {id: 40202, en: Command could not be executed. Your inventory is full.}
+- {id: 40203, en: Command cannot be executed right now.}
+- {id: 40204, en: Command could not be executed. You do not have the proper tool equipped.}
+- {id: 40205, en: You decide to wait until you are more skilled to attempt this synthesis.}
+- {id: 40206, en: That synthesis would benefit from more advanced facilities.}
+- {id: 40207, en: That recipe does not seem to be worthwhile.}
+- {id: 40208, en: Synthesis canceled. One or more of the ingredients could not be used.}
+- {id: 40209, en: You cannot undertake that endeavor.}
+- {id: 40210, en: You have not obtained the proper materials from the client.}
+- {id: 40211, en: You have used up all of the provided materials.}
+- {id: 40212, en: You do not meet the required conditions.}
+- {id: 40213, en: That item cannot be repaired.}
+- {id: 40214, en: That item is not in need of repairs.}
+- {id: 40215, en: You cannot make repairs with those ingredients.}
+- {id: 40216, en: You do not have the crystal required to start the synthesis.}
+- {id: 40217, en: Simple repairs can do no more for this item.}
+- {id: 40218, en: Simple repairs are not available for any of your equipped items.}
+- {id: 40219, en: That is not the requested item.}
+- {id: 40220, en: You do not have the class required to synthesize that item.}
+- {id: 40221, en: You do not have the crystals required to repair that item.}
+- {id: 40223, en: You do not have the class required to repair that item.}
+- {id: 40224, en: Repairs canceled. You have lost sight of the item's owner.}
+- {id: 40225, en: You do not meet the requirements to access this facility.}
+- {id: 40226, en: Access to facilities is available only to Disciples of the Hand.}
+- {id: 40228, en: Unable to receive reward. Make room in your inventory and try again.}
+- {id: 40229, en: Repair failed. Unable to receive item.}
+- {id: 40230, en: Repair failed. Unable to return item.}
+- {id: 40232, en: You are not yet able to meld materia to items.}
+- {id: 40238, en: 'Unable to meld materia. You do not have the proper tools, or the target item is already full.'}
+- {id: 40241, en: You do not have the necessary repair materials.}
+- {id: 40244, en: Unable to meld materia. You have lost sight of the player making the request.}
+- {id: 40250, en: You have no items to repair.}
+- {id: 40251, en: You do not have the necessary repair materials.}
+- {id: 40252, en: You do not have enough gil.}
+- {id: 40253, en: 'You do not enough materials for all repairs, but have made your request.'}
+- {id: 40254, en: 'You do not have enough gil for all repairs, but have made your request.'}
+- {id: 40255, en: You have already requested repairs.}
+- {id: 40256, en: Unable to cancel request. Please try again.}
+- {id: 40258, en: Repair request canceled.}
+- {id: 40261, en: Unable to accept repair request.}
+- {id: 40262, en: There are no repairable items.}
+- {id: 40267, en: Repairs have not been requested for that slot.}
+- {id: 40272, en: That is not a repairable slot.}
+- {id: 40275, en: You cannot store more than one of the same item in the armoire.}
+- {id: 40276, en: Only items whose condition is 100% can be stored in the armoire.}
+- {id: 40279, en: You cannot have more than one <item> in your possession at any given time.}
+- {id: 40281, en: Currently equipped items cannot be stored.}
+- {id: 40310, en: The deposit has been exhausted.}
+- {id: 40311, en: The outcrop has been exhausted.}
+- {id: 40312, en: The tree has been exhausted.}
+- {id: 40313, en: The vegetation has been exhausted.}
+- {id: 40314, en: The school of fish has been exhausted.}
+- {id: 40315, en: The shallows have been exhausted.}
+- {id: 40316, en: There is nothing to mine here.}
+- {id: 40317, en: There is nothing to quarry here.}
+- {id: 40318, en: There is nothing to log here.}
+- {id: 40319, en: There is nothing to harvest here.}
+- {id: 40320, en: There is nothing to fish here.}
+- {id: 40321, en: There is nothing to spear here.}
+- {id: 40323, en: 'Search Locales: levequest destinations.'}
+- {id: 40334, en: You sense a promising fishing spot nearby.}
+- {id: 40337, en: You cannot use that ability while being attacked.}
+- {id: 40339, en: There is nothing left to gather at this location.}
+- {id: 40340, en: You sense nothing of interest at this location.}
+- {id: 40341, en: You cannot fish here.}
+- {id: 40342, en: There is nothing left to gather in this vicinity.}
+- {id: 40343, en: You sense nothing of interest in this vicinity.}
+- {id: 40344, en: You can make <n> more gathering attempts.}
+- {id: 40403, en: You do not have an item to parley with.}
+- {id: 40404, en: Your parley has ended.}
+- {id: 40405, en: Your parley has succeeded.}
+- {id: 40406, en: Your parley has failed.}
+- {id: 40413, en: You are on your way to victory!}
+- {id: 40414, en: Your winnings increase.}
+- {id: 40417, en: You use Reversal.}
+- {id: 40418, en: You use Double Down.}
+- {id: 40419, en: You use Shuffle.}
+- {id: 40420, en: You use Wipe.}
+- {id: 40421, en: Parleying is an ages-old tradition in Eorzea.}
+- {id: 40422, en: 'Through conversation and the power of persuasion, you may negotiate a trade or procure information from another.'}
+- {id: 40423, en: A variety of topics will be available to select from. Each topic is assigned a value which will cause your gauge to increase.}
+- {id: 40424, en: 'During an opponent''s turn, the value of a topic will cause your gauge to decrease. Therefore, one of the skills of parleying is in securing the most valuable topics for yourself.'}
+- {id: 40425, en: 'If similar topics share a row or column of the game panel, they may be taken at the same time, increasing the value of a single turn.'}
+- {id: 40426, en: 'Turns alternate for a fixed number of rounds. At the end of the parley, success is achieved by amassing points totaling the set objective, or more.'}
+- {id: 40427, en: 'This results in the completion of the proposed trade, or acquiring the sought-after information.'}
+- {id: 40431, en: You are able to use an ability.}
+- {id: 40432, en: Unable to use an ability this turn.}
+- {id: 40433, en: That item cannot be traded.}
+- {id: 40434, en: Unable to trade item.}
+- {id: 49001, en: 'Summon your retainer?'}
+- {id: 49002, en: You cannot summon your retainer here.}
+- {id: 49003, en: 'Dismiss your retainer?'}
+- {id: 49004, en: You cannot make bazaar purchases here.}
+- {id: 49005, en: The character name you have entered already exists or cannot be used.}
+- {id: 49006, en: Your retainer still has some of your possessions. All items and gil will be lost.}
+- {id: 49007, en: Your retainer has been released from your service.}
+- {id: 49008, en: You do not have a retainer to summon.}
+- {id: 49009, en: You cannot summon that retainer right now.}
+- {id: 49010, en: Your retainer is busy making preparations.}
+- {id: 49014, en: Select a retainer to operate your stand.}
+- {id: 49018, en: Select an option.}
+- {id: 49019, en: Lease a stand.}
+- {id: 49020, en: Terminate your stand's lease.}
+- {id: 49021, en: Change your stand's appearance.}
+- {id: 49022, en: Renew your stand's lease.}
+- {id: 49023, en: Give orders to your retainer.}
+- {id: 49029, en: 'What do you wish to do?'}
+- {id: 49030, en: That option is not available right now.}
+- {id: 49031, en: Select a stand type.}
+- {id: 49033, en: Herbs & Aromatics.}
+- {id: 49035, en: Arms & Armor.}
+- {id: 49041, en: Select a color for your stand's roof.}
+- {id: 49061, en: Enabling the bazaar modeling feature causes retainers to select items in their bazaars to wear for display.}
+- {id: 49066, en: 'Summoning a retainer with an open bazaar will close that bazaar and end any remaining stand lease. Summon this retainer?'}
+- {id: 49069, en: 'Summon a retainer?'}
+- {id: 50011, en: You are now bound by duty.}
+- {id: 50012, en: You are no longer bound by duty.}
+- {id: 50014, en: Please select a difficulty level. This may be lowered later.}
+- {id: 50022, en: <leve> activated!}
+- {id: 50023, en: <leve> complete!}
+- {id: 50026, en: 'Time remaining: <n> minutes.'}
+- {id: 50028, en: Your HP and MP are restored.}
+- {id: 50029, en: An aetherial node materializes.}
+- {id: 50030, en: Beginning transfer to aetheryte camp.}
+- {id: 50031, en: Invalid target.}
+- {id: 50032, en: The aetherial node will dissipate in 30 seconds.}
+- {id: 50033, en: The aetherial node fades...}
+- {id: 50036, en: <name> started the leve <leve>.}
+- {id: 50040, en: Retrieving unclaimed levequest rewards for leves still in possession...}
+- {id: 50045, en: The enemy appears!}
+- {id: 50047, en: An unexpected creature appears!}
+- {id: 50048, en: The enemy is attempting to flee!}
+- {id: 50049, en: The enemy shows its true form!}
+- {id: 50051, en: 'You search, but are unable to find anything.'}
+- {id: 50053, en: A monster appears!}
+- {id: 50061, en: This location did not yield the resources you were looking for.}
+- {id: 50065, en: This location will not yield the resources you are looking for.}
+- {id: 50067, en: You have arrived at the levequest destination.}
+- {id: 50068, en: You have left the levequest destination.}
+- {id: 50072, en: This point requires further investigation.}
+- {id: 50083, en: Warning! Proceeding further will abort the current levequest.}
+- {id: 50084, en: Select an option.}
+- {id: 50088, en: Remain here.}
+- {id: 50094, en: 'Abort levequest?'}
+- {id: 50101, en: This is a tutorial covering regional levequests for Disciples of War and Disciples of Magic.}
+- {id: 50102, en: The general location of your target can be determined by using the minimap.}
+- {id: 50103, en: 'Together with the main map, the minimap displays the vicinity in which the targets you seek can be found.'}
+- {id: 50104, en: There are two ways to fail a levequest. One is by failing to complete the objectives in the allotted amount of time. The other is by wandering too far from the objective targets.}
+- {id: 50105, en: Your target is nearby. Proceed with the levequest objectives.}
+- {id: 50106, en: Levequest targets will always have a special icon adjacent to their display names.}
+- {id: 50108, en: 'During a levequest, check the upper left hand corner of the screen to track your progress.'}
+- {id: 50109, en: Select Point Allotment from the main menu to distribute points earned after increasing in level.}
+- {id: 50110, en: Defeating targets will sometimes earn you experience points.}
+- {id: 50111, en: 'Upon earning a certain amount of experience points, your physical level will increase, and you will be awarded attribute points which can be used to improve certain physical and mental aspects of your character.'}
+- {id: 50112, en: An aetherial node will appear when levequest objectives have been met. Try approaching it.}
+- {id: 50113, en: Try approaching the aetherial node. These portals will always appear immediately after a levequest objective has been met.}
+- {id: 50114, en: Use the node to collect your reward and teleport back to the starting location of the levequest.}
+- {id: 50115, en: Use aetherial nodes to collect your reward and teleport back to the starting point of the levequest.}
+- {id: 50116, en: This is a tutorial covering regional levequests for Disciples of the Land.}
+- {id: 50120, en: 'The regional leve screen can be used to confirm a variety of information, such as the target item name, the number of target items in your possession, and even the number of relevant gathering locations.'}
+- {id: 50121, en: Engaging in gathering activites will gain you experience points.}
+- {id: 50125, en: Targets essential to levequest objectives can only be engaged by players on that regional leve. Rest assured that the targets you seek are out there somewhere.}
+- {id: 50126, en: 'If any levequest targets remain when a regional leve is completed, they will vanish into the aether.'}
+- {id: 50133, en: A bonus has been awarded for completing a neglected behest.}
+- {id: 50134, en: An experience point bonus has been awarded for swift completion of the behest.}
+- {id: 50139, en: 'Changing classes during the course of this duty, or completing it as a class or level other than those recommended, may reduce awarded experience points.'}
+- {id: 50142, en: You have run out of leve allowances. You cannot accept any more levequests at this time.}
+- {id: 50143, en: You cannot accept any more levequests at this time.}
+- {id: 50158, en: You find a weathered tome on the body of the slain thief.}
+- {id: 51003, en: Defeat the enemy group!}
+- {id: 51005, en: Protect <name> from harm.}
+- {id: 51016, en: Stay alive for as long as is necessary.}
+- {id: 51018, en: You feel a bestial presence nearby...}
+- {id: 51019, en: Track <name>.}
+- {id: 51021, en: Stop the tempered captives.}
+- {id: 51027, en: Objectives complete!}
+- {id: 51028, en: Objectives failed.}
+- {id: 51030, en: 'Use the power of the Echo?'}
+- {id: 51035, en: <message>}
+- {id: 51036, en: 'Leave this place?'}
+- {id: 51041, en: The crowd cheers for you.}
+- {id: 51042, en: The crowd is not cheering for you.}
+- {id: 51043, en: You made a noise!}
+- {id: 51046, en: That name cannot be used.}
+- {id: 51047, en: You find nothing.}
+- {id: 51048, en: Select the command which has appeared under the interaction menu.}
+- {id: 51049, en: Use <name>'s <command> to your advantage.}
+- {id: 51051, en: You pour ceruleum into the Watcher.}
+- {id: 51053, en: You have fed the flames of the Watchers!}
+- {id: 51054, en: All of the hearths have been lit!}
+- {id: 51059, en: You have helped spread the rumor. (<n> of <n>)}
+- {id: 51065, en: The Garlean forces are vanquished!}
+- {id: 51066, en: The Garlean forces withdraw...}
+- {id: 51067, en: All party members who undertook this quest have left the instance. This duty will now end.}
+- {id: 51068, en: A treasure chest is uncovered!}
+- {id: 51073, en: You have defeated <enemy>!}
+- {id: 51074, en: Quest items for this duty can be used via the interaction menu.}
+- {id: 51088, en: Nothing happens...}
+- {id: 51098, en: The surrounding gas saps your strength...}
+- {id: 51102, en: You have earned sufficient War Merit!}
+- {id: 51103, en: You are unable to earn War Merit while in a party.}
+- {id: 51105, en: A cultist appears!}
+- {id: 51106, en: You repel the cultists!}
+- {id: 51107, en: 'With a chilling howl, all evidence of the cult in the area vanishes...'}
+- {id: 51114, en: 'Gore a Lizard, Hurry!'}
+- {id: 51115, en: Slay the enemy to earn War Merit!}
+- {id: 51119, en: You hear the whispers of the village ancestors.}
+- {id: 51122, en: A melody sung by the bards of old resounds within you!}
+- {id: 51126, en: The dragon within stirs!}
+- {id: 51127, en: 'Awakened by your victory, the memories of paladins past guide you to ever greater heights.'}
+- {id: 51135, en: The dragon within stirs as if to exult in your triumph!}
+- {id: 51138, en: A melody sung by the bards of old resounds within you!}
+- {id: 51139, en: You feel unsettled after the nightmare...}
+- {id: 51140, en: This inn is already set as your secondary home point.}
+- {id: 51142, en: The gate is sealed shut.}
+- {id: 51145, en: Defeat all enemies!}
+- {id: 51147, en: Your party is defeated. This duty will now end.}
+- {id: 51148, en: 'Log out at the inn in <place> with <item>, and a new quest will begin the next time you log in.'}
+- {id: 52016, en: The magitek transporter is activated.}
+- {id: 52018, en: KO'd party members will be teleported to the area's entrance.}
+- {id: 52023, en: You obtain a magitek photocell.}
+- {id: 52025, en: You place the photocells into the terminal.}
+- {id: 52026, en: The terminal is activated. A cool wind fills the chamber.}
+- {id: 52027, en: The terminal is activated. A soft wind fills the chamber.}
+- {id: 52028, en: The terminal is activated. A gentle wind fills the chamber.}
+- {id: 52029, en: The terminal is activated. A crisp wind fills the chamber.}
+- {id: 52030, en: The terminal is activated. A soothing wind fills the chamber.}
+- {id: 52032, en: All nearby creatures have retreated to the void.}
+- {id: 52033, en: A new wave of creatures has emerged from the void.}
+- {id: 52034, en: 'All nearby creatures have retreated to the void, and a new wave has emerged.'}
+- {id: 52036, en: You were removed from the instance due to connectivity issues.}
+- {id: 52040, en: Unable to proceed due to server congestion.}
+- {id: 52063, en: The air here is saturated with noisome fumes.}
+- {id: 52064, en: The air here feels cleaner.}
+- {id: 52068, en: The sand in this chamber begins to stir.}
+- {id: 52069, en: The magitek terminal is now activated.}
+- {id: 52070, en: The morbol fruit is surprisingly delicious!}
+- {id: 52071, en: The morbol vine is astonishingly edible!}
+- {id: 52072, en: The air seems clearer.}
+- {id: 52077, en: You do not possess any deliverable items.}
+- {id: 52078, en: You do not possess enough of that item to fulfill delivery.}
+- {id: 52079, en: You can only deliver items whose condition is 100%.}
+- {id: 52080, en: Currently equipped items cannot be delivered.}
+- {id: 52081, en: Excess amounts of the item will be returned to your inventory.}
+- {id: 52082, en: That item cannot be delivered at this time.}
+- {id: 52083, en: That item cannot be delivered.}
+- {id: 52086, en: There is nothing to obtain here at this point in time.}
+- {id: 52090, en: Your contributions to the hamlet militia have earned you a place amongst the top 20 provisioners.}
+- {id: 53002, en: You cannot speak to this NPC until you have undertaken the appropriate duty.}
+- {id: 53012, en: Only so many people can talk to this NPC at once. Try again later.}
+- {id: 53016, en: 'I didn''t bring you along for the pleasure of your company! Stop dragging your bloody arse and protect the cargo, or gods as my witness you''ll have no payment from me!'}
+- {id: 53032, en: 'Get out there and fight, maggots! Show me what you''re made of!'}
+- {id: 53033, en: Let's see that Eorzean spirit! The battle ain't over yet!}
+- {id: 53034, en: Killin' is your only objective! Do not lose focus until every single foe lies dead at your feet!}
+- {id: 53035, en: I wanna see you drenched in the blood of your enemies!}
+- {id: 53036, en: Victory is all that matters! You do not have permission to die until the battle is won!}
+- {id: 53038, en: Victory is yours! Congratulations on survivin' the trainin'.}
+- {id: 53039, en: 'Is that the best you can do? I see I was bein'' generous when I called you "maggots." You''re not worth a puddle o'' aldgoat piss.'}
+- {id: 60001, en: You cannot proceed any further.}
+- {id: 60002, en: Select a destination.}
+- {id: 60003, en: ''}
+- {id: 60004, en: Moving to <place>.}
+- {id: 60005, en: You cannot access that area right now.}
+- {id: 60008, en: The aetheryte emits a dull light...}
+- {id: 60009, en: Item Search Counter.}
+- {id: 60011, en: Search ended.}
+- {id: 60012, en: That command cannot be used here.}
+- {id: 60013, en: 'Leave your room?'}
+- {id: 60016, en: 'Set secondary home point?'}
+- {id: 60019, en: Your secondary home point is now <place>.}
+- {id: 60022, en: Your inventory is full.}
+- {id: 60026, en: The chest unlocks!}
+- {id: 60027, en: The chest is empty.}
+- {id: 60031, en: The 1st Gyve begins to open.}
+- {id: 60032, en: The 1st Gyve begins to close.}
+- {id: 60033, en: The 2nd Gyve begins to open.}
+- {id: 60034, en: The 2nd Gyve begins to close.}
+- {id: 60035, en: The 3rd Gyve begins to open.}
+- {id: 60036, en: The 3rd Gyve begins to close.}
+- {id: 60037, en: The 4th Gyve begins to open.}
+- {id: 60038, en: The 4th Gyve begins to close.}
+- {id: 60039, en: The 5th Gyve begins to open.}
+- {id: 60040, en: The 5th Gyve begins to close.}
+- {id: 60041, en: The 6th Gyve begins to open.}
+- {id: 60042, en: The 6th Gyve begins to close.}
+- {id: 60043, en: The Primary Blast Door begins to open.}
+- {id: 60044, en: The Primary Blast Door begins to close.}
+- {id: 60045, en: Blast Door 2605 begins to open.}
+- {id: 60046, en: Blast Door 2605 begins to close.}
+- {id: 60047, en: Blast Door 2610 begins to open.}
+- {id: 60048, en: Blast Door 2610 begins to close.}
+- {id: 60049, en: Blast Door 2611 begins to open.}
+- {id: 60050, en: Blast Door 2611 begins to close.}
+- {id: 60051, en: The Outer Gate begins to open.}
+- {id: 60052, en: The Outer Gate begins to close.}
+- {id: 60053, en: The Main Gate begins to open.}
+- {id: 60054, en: The Main Gate begins to close.}
+- {id: 60055, en: The North Gate begins to open.}
+- {id: 60056, en: The North Gate begins to close.}
+- {id: 60057, en: The Central Gate begins to open.}
+- {id: 60058, en: The Central Gate begins to close.}
+- {id: 60059, en: The Rear Gate begins to open.}
+- {id: 60060, en: The Rear Gate begins to close.}
+- {id: 60061, en: The Fold Gate begins to open.}
+- {id: 60062, en: The Fold Gate begins to close.}
+- {id: 60063, en: The Butcher Gate begins to open.}
+- {id: 60064, en: The Butcher Gate begins to close.}
+- {id: 60065, en: The Far Gate begins to open.}
+- {id: 60066, en: The Far Gate begins to close.}
+- {id: 60067, en: The South Gate begins to open.}
+- {id: 60068, en: The South Gate begins to close.}
+- {id: 60071, en: The shade seeker disappears.}
+- {id: 60072, en: The shadow seeker disappears.}
+- {id: 60073, en: The gloom seeker disappears.}
+- {id: 60080, en: 'Examine the voidstone?'}
+- {id: 60084, en: You find nothing.}
+- {id: 60086, en: A voidstone has appeared.}
+- {id: 60087, en: The voidstone has vanished.}
+- {id: 60088, en: The area around you suddenly appears warped and distorted...}

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: "no client sheet backs chocobo-lender appearance ids (scripts/actor_templates/populace/PopulaceChocoboLender.lua:13-17 dialogue text carries no id table); pin manifest is the source"
+  lua:
+    table: bahamut.chocobo
+    value_format: hex
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/chocobo.lua
+      title: Chocobo Appearances
+
+values:
+  NORMAL: 0x0
+  LIMSA1: 0x1
+  LIMSA2: 0x2
+  LIMSA3: 0x3
+  LIMSA4: 0x4
+  GRIDANIA1: 0x1F
+  GRIDANIA2: 0x20
+  GRIDANIA3: 0x21
+  GRIDANIA4: 0x22
+  ULDAH1: 0x3D
+  ULDAH2: 0x3E
+  ULDAH3: 0x3F
+  ULDAH4: 0x40

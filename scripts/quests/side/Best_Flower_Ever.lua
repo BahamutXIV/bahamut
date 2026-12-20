@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: Best Flower Ever
+-- Quest ID: 110684
+-- Quest Actor: Etc1u9
+-- Wiki: https://bahamut.miraheze.org/wiki/Best_Flower_Ever
+-----------------------------------

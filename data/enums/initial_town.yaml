@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+#
+# Retail source record:
+# xivl-client-data:manifests/tables.json
+
+meta:
+  source: >-
+    csv/xtx_town.csv English rows; supported character-path subset; pin
+    manifest is the source
+  lua:
+    table: bahamut.initialTown
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/initial_town.lua
+      title: Initial Town Identities
+    - template: enum.h.j2
+      header: initial_town.h
+      class_name: InitialTown
+
+values:
+  LIMSA_LOMINSA: 1
+  GRIDANIA: 2
+  ULDAH: 3

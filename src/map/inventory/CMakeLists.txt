@@ -1,0 +1,16 @@
+target_sources(bahamut_map_core
+    PRIVATE
+        armoire.cpp
+        armoire_persistence.cpp
+        bazaar.cpp
+        equipment.cpp
+        guildleve_items.cpp
+        item_lookup.cpp
+        item_package.cpp
+        item_operations.cpp
+        item_persistence.cpp
+        item_use.cpp
+        materia.cpp
+        repair.cpp
+        retainer_storage.cpp
+)

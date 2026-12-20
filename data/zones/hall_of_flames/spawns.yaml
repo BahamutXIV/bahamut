@@ -1,0 +1,79 @@
+spawns:
+  - id: 2816
+    actor_class_id: 1500201
+    unique_id: 'Flame_Rahz'
+    zone_id: 233
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 169.000
+    position_y: 0.000
+    position_z: -177.300
+    rotation: -1.500
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2817
+    actor_class_id: 1500198
+    unique_id: 'Flame_Aubrey'
+    zone_id: 233
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 169.000
+    position_y: 0.000
+    position_z: -174.700
+    rotation: -1.500
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2818
+    actor_class_id: 1500212
+    unique_id: 'Flame_Bomptond'
+    zone_id: 233
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 169.000
+    position_y: 0.000
+    position_z: -172.100
+    rotation: -1.500
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2819
+    actor_class_id: 1500282
+    unique_id: 'Flame_Nonokunok'
+    zone_id: 233
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 169.000
+    position_y: 0.000
+    position_z: -183.000
+    rotation: -1.500
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2820
+    actor_class_id: 1001739
+    unique_id: 'Flame_Lannis'
+    zone_id: 233
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 155.000
+    position_y: 0.000
+    position_z: -182.000
+    rotation: 1.500
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2821
+    actor_class_id: 1500390
+    unique_id: 'Flame_Pakipotabkipi'
+    zone_id: 233
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 165.600
+    position_y: 0.000
+    position_z: -164.600
+    rotation: -3.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

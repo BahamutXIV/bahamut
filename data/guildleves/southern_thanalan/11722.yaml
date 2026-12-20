@@ -1,0 +1,40 @@
+guildleve_id: 11722
+objective_mode: kill_all
+content_area_name: SimpleContentGL11722
+# Catalog display targets 3205706 use the listed classes of the same name.
+target_actor_classes_by_aim:
+  - [2205706]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [61722000, 61722001, 61722002, 61722003, 61722004, 61722005, 61722006, 61722007]
+  - []
+  - []
+  - []
+stages:
+  - [61722000, 61722001, 61722002, 61722003, 61722004, 61722005]
+  - [61722006, 61722007]
+stage_markers: [2, 1]
+markers:
+  - index: 0
+    zone_id: 174
+    x: 1430.551
+    y: 303.814
+    z: 558.483
+    radius: 15.0
+    anchor_battle_npc_id: 61722008
+  - index: 1
+    zone_id: 174
+    x: 1512.066
+    y: 301.779
+    z: 1179.364
+    radius: 15.0
+    anchor_battle_npc_id: 61722009
+  - index: 2
+    zone_id: 174
+    x: 1435.551
+    y: 303.814
+    z: 563.483
+    radius: 15.0
+    anchor_battle_npc_id: 61722010

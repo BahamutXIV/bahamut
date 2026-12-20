@@ -1,0 +1,1391 @@
+meta: {source: promoted from csv/xtx__text_ui.csv (English text); pin manifest data/enums/ui_text.yaml is the naming authority}
+texts:
+- {id: 1009, en: Select a topic of conversation.}
+- {id: 1022, en: 'Skip this event?'}
+- {id: 1025, en: Select a target.}
+- {id: 1027, en: This event cannot be skipped.}
+- {id: 1028, en: Select a quest.}
+- {id: 1039, en: Tell recipient could not be located. Your message was not received.}
+- {id: 1121, en: 'Accept party invite?'}
+- {id: 1124, en: 'Accept trade request?'}
+- {id: 1134, en: Display the main menu.}
+- {id: 1137, en: 'Accept linkshell invite?'}
+- {id: 1184, en: Attack this target!}
+- {id: 1185, en: Focus on this target!}
+- {id: 1186, en: Stop this target!}
+- {id: 1187, en: Do not attack this target!}
+- {id: 1192, en: Watch my HP!}
+- {id: 1193, en: Watch my MP!}
+- {id: 1194, en: Watch my TP!}
+- {id: 1196, en: I need enhancing magic!}
+- {id: 1197, en: I am enfeebled!}
+- {id: 1208, en: You have no active linkshell.}
+- {id: 1213, en: 'Retire from this linkshell?'}
+- {id: 1224, en: Edit your linkshell maxim.}
+- {id: 1225, en: Input a maxim of 128 characters or less.}
+- {id: 1226, en: Edit your crest. Colors may be changed after selecting a motif.}
+- {id: 1231, en: 'Disband which linkshell?'}
+- {id: 1233, en: You lack the authority to disband that linkshell.}
+- {id: 1234, en: 'Disband this linkshell? Disbanding a linkshell will cause its Lodestone page to be deleted. Deleted content such as forums cannot be retrieved.'}
+- {id: 1239, en: 'Create a linkshell?'}
+- {id: 1240, en: Input a linkshell name and motto.}
+- {id: 1241, en: Input a linkshell name.}
+- {id: 1244, en: Create a crest.}
+- {id: 1245, en: 'Create this linkshell? Creating a linkshell will generate a linkshell page on the Lodestone.'}
+- {id: 1246, en: A linkshell by that name already exists.}
+- {id: 1255, en: 'Invite to which linkshell?'}
+- {id: 1257, en: 'Edit the crest of which linkshell?'}
+- {id: 1261, en: Input a linkshell name between 3 and 31 characters.}
+- {id: 1263, en: Linkshell data has been lost.}
+- {id: 1264, en: You do not belong to a linkshell.}
+- {id: 1347, en: 'Restore default settings?'}
+- {id: 1358, en: Current camera position saved.}
+- {id: 1359, en: Camera position reset to default and saved camera position cleared.}
+- {id: 1451, en: 'Reset key configuration to default settings?'}
+- {id: 1493, en: 'Set keyboard controls to Type A?'}
+- {id: 1494, en: 'Set keyboard controls to Type B?'}
+- {id: 1531, en: That key cannot be used.}
+- {id: 1532, en: Unable to map. That key is already being used.}
+- {id: 2917, en: There is currently no recruitment message.}
+- {id: 2927, en: 'Set recruitment details for the type of members you are seeking. First, select a purpose for your party.'}
+- {id: 2929, en: You may compose a message to be displayed to others.}
+- {id: 2952, en: Unable to accept recruitment.}
+- {id: 2954, en: Unable to end recruitment.}
+- {id: 2955, en: Unable to retrieve recruitment details.}
+- {id: 2956, en: Recruitment has already ended.}
+- {id: 2957, en: Unable to accept recruitment.}
+- {id: 3010, en: Cancel synthesis of requested items and return to normal synthesis.}
+- {id: 3020, en: Make preparations to synthesize items requested by a levequest.}
+- {id: 3022, en: Make preparations to synthesize a familiar recipe.}
+- {id: 3024, en: Remove all items selected as synthesis materials.}
+- {id: 3026, en: Begin synthesis using the primary tool in your main hand.}
+- {id: 3028, en: Begin synthesis using the secondary tool in your off hand.}
+- {id: 3030, en: Cancel the current synthesis.}
+- {id: 3032, en: Select the items to be used as synthesis materials.}
+- {id: 3047, en: Select the items to be used as materials for repairs.}
+- {id: 3048, en: Select materials required to repair this item from your inventory.}
+- {id: 3068, en: Select a portion of the rock to strike.}
+- {id: 3069, en: Select a point on the tree to chop.}
+- {id: 3070, en: Select a depth at which to fish.}
+- {id: 3082, en: Those materials do not produce anything together.}
+- {id: 3122, en: Restore previous comment.}
+- {id: 3140, en: There are no items to display.}
+- {id: 3141, en: You have no usable items.}
+- {id: 3191, en: 'Dispose of this item?'}
+- {id: 3199, en: This item is materia-enhanced and can be discarded only after checking the confirmation box.}
+- {id: 3200, en: This item is untradable and can be discarded only after checking the confirmation box.}
+- {id: 3306, en: Clear all items placed in trade slots.}
+- {id: 3309, en: Accept the current trade. Items you have placed in trade slots will be traded when the other party accepts.}
+- {id: 3312, en: Cancel the current trade. Items placed in trade slots will be returned to their owners.}
+- {id: 3314, en: Adjust trade items.}
+- {id: 3315, en: Adjust the items marked for trade.}
+- {id: 3316, en: The other party has accepted the trade. Selecting accept now will execute the trade.}
+- {id: 3322, en: This trade slot is empty.}
+- {id: 3324, en: This trade slot is empty.}
+- {id: 3325, en: Designate the amount of gil to be traded.}
+- {id: 3483, en: You do not possess any such items.}
+- {id: 3544, en: 'Melding additional materia to an item can, with a high rate of probability, result in the loss of the original item, materia already melded with it, the catalyst, and the new materia. Are you certain you wish to proceed?'}
+- {id: 3556, en: This item is materia-enhanced. Check the confirmation box if you wish to proceed.}
+- {id: 3557, en: This item is untradable. Check the confirmation box if you wish to proceed.}
+- {id: 3576, en: Chance of failure.}
+- {id: 3577, en: High chance of failure.}
+- {id: 3578, en: Very high chance of failure.}
+- {id: 3579, en: Calculations failed. Please try again.}
+- {id: 3584, en: Select a materia.}
+- {id: 3585, en: Select an item.}
+- {id: 3586, en: 'Though there is no danger of failure, items converted into materia cannot be retrieved. Do you wish to proceed?'}
+- {id: 3589, en: All materia melded to this item will be lost.}
+- {id: 3590, en: Materia conversion successful!}
+- {id: 3591, en: Materia conversion failed!}
+- {id: 3592, en: Materia melding successful!}
+- {id: 3593, en: 'Materia melding failed, and your items were lost.'}
+- {id: 3603, en: There is currently no gear equipped in this slot.}
+- {id: 3604, en: You have no items which may be equipped in this slot.}
+- {id: 3675, en: Carry out any repairs you can on all items designated by the request settings.}
+- {id: 3676, en: You can repair this item. Click on it to begin.}
+- {id: 3677, en: You cannot repair this item.}
+- {id: 3678, en: This item is in perfect condition.}
+- {id: 3679, en: There is no item equipped in that slot.}
+- {id: 3680, en: That is not a repairable slot.}
+- {id: 3681, en: 'Request repairs for your equipped gear from another PC. You must have the necessary gil, which is determined by item level, and repair materials.'}
+- {id: 3688, en: You have a soul crystal that can be used by your current class. Equip it to activate its job.}
+- {id: 3689, en: You do not have a soul crystal that can be used by your current class.}
+- {id: 3690, en: There are no soul crystals that can be used by your current class.}
+- {id: 3706, en: Added to list.}
+- {id: 3707, en: Failed to add to list.}
+- {id: 3708, en: There are no more slots available.}
+- {id: 3709, en: Failed to retrieve list.}
+- {id: 3710, en: Removed from list.}
+- {id: 3711, en: Failed to remove from list.}
+- {id: 3726, en: Input the name of the person you wish to add.}
+- {id: 3729, en: Successfully added to friend list.}
+- {id: 3730, en: Failed to add to friend list.}
+- {id: 3731, en: Your friend list is full.}
+- {id: 3732, en: Successfully removed from friend list.}
+- {id: 3733, en: Failed to remove from friend list.}
+- {id: 3734, en: Unable to access friend list data.}
+- {id: 3735, en: That person is already on your friend list.}
+- {id: 3736, en: No one by that name is on your friend list.}
+- {id: 3737, en: Successfully added to blacklist.}
+- {id: 3738, en: Failed to add to blacklist.}
+- {id: 3739, en: Your blacklist is full.}
+- {id: 3740, en: Successfully removed from blacklist.}
+- {id: 3741, en: Failed to remove from blacklist.}
+- {id: 3742, en: Unable to access blacklist data.}
+- {id: 3743, en: That person is already on your blacklist.}
+- {id: 3744, en: No one by that name is on your blacklist.}
+- {id: 3811, en: 'If you are unable to resolve your issue using the information displayed, please attempt a search using the FAQ tab.'}
+- {id: 3819, en: Select the Close option to end this ticket.}
+- {id: 3823, en: Failed to send message.}
+- {id: 3824, en: 'Use the Report tab for submitting reports concerning RMT/cheats, bugs, and general feedback.'}
+- {id: 3831, en: 'Your report has been submitted. It will be reviewed and addressed in as timely a manner as possible. There is the possibility that an issue will be addressed without the report being replied to on an individual basis. In such cases, the ticket status as displayed in your GM Call History will be shown as Closed. Thank you for your understanding.'}
+- {id: 3833, en: Select a category.}
+- {id: 3834, en: Select a subcategory.}
+- {id: 3835, en: Write a brief explanation of your issue.}
+- {id: 3840, en: No results found.}
+- {id: 3841, en: 'If you are unable to resolve your issue using the FAQ, please select the GM Call option displayed on the FAQ Details screen.'}
+- {id: 3842, en: 'Reports concerning observed RMT/cheats or bugs, as well as general feedback, can be submitted from this screen. Submissions will not be replied to on an individual basis. Thank you for your understanding.'}
+- {id: 3843, en: 'What is the nature of your report?'}
+- {id: 3847, en: Please input your report.}
+- {id: 3853, en: 'Your report has been submitted. At this time, submissions will not be replied to on an individual basis. Thank you for your understanding.'}
+- {id: 3858, en: Accessing FAQ and recent information posts...}
+- {id: 3859, en: Unable to access FAQ and recent information posts.}
+- {id: 3861, en: Unable to load.}
+- {id: 3862, en: Unable to call GM.}
+- {id: 3863, en: 'We ask that you are patient while your inquiry is addressed. Please be aware that in some cases, resolution of issues may take place without a direct response being sent.'}
+- {id: 3864, en: Select the topic of your inquiry.}
+- {id: 3911, en: 'The item''s spiritbond will be reset. Are you certain you wish to proceed?'}
+- {id: 3912, en: 'Store the item?'}
+- {id: 3913, en: 'Remove the item?'}
+- {id: 4311, en: Unable to access Journal data. Please try again.}
+- {id: 4322, en: Be warned! One or more party members are too far away to participate.}
+- {id: 4323, en: Be warned! One or more party members are already on that levequest.}
+- {id: 4324, en: Be warned! You cannot receive guild marks on this levequest as your current class.}
+- {id: 5020, en: 'Is that all?'}
+- {id: 5056, en: This is a repeatable quest.}
+- {id: 5062, en: Experience will be awarded to this quest's class.}
+- {id: 5105, en: This quest has no replayable cutscenes.}
+- {id: 5109, en: No synopsis available.}
+- {id: 5211, en: Map failed to unfurl. Please try again.}
+- {id: 6321, en: Select a retainer option.}
+- {id: 6323, en: View and manage bazaar contents.}
+- {id: 6324, en: Adjust bazaar modeling settings.}
+- {id: 6325, en: Set your retainer's wage.}
+- {id: 6326, en: Release your retainer from service.}
+- {id: 6327, en: Dismiss your retainer for now.}
+- {id: 6328, en: Dispatch your retainer to the market wards.}
+- {id: 6329, en: Finish managing your retainer.}
+- {id: 6331, en: This retainer will be permanently released from service.}
+- {id: 6334, en: 'Your retainer still has some of your possessions. All items and gil will be lost. Permanently end your dealings with this retainer?'}
+- {id: 6335, en: Release your retainer from service.}
+- {id: 6337, en: 'Dispatch your retainer to the specified market ward? * The retainer will return home if the area has already reached capacity.'}
+- {id: 6342, en: 'Enable bazaar modeling?'}
+- {id: 6345, en: 'Disable bazaar modeling?'}
+- {id: 6502, en: View more detailed information.}
+- {id: 6503, en: Exchange items with your retainer.}
+- {id: 6504, en: View and manage the contents of your bazaar.}
+- {id: 6505, en: Release your retainer from service.}
+- {id: 6506, en: Set your retainer's wage.}
+- {id: 6507, en: Dismiss your retainer for now.}
+- {id: 6508, en: Finish managing your retainer.}
+- {id: 6509, en: You have no retainers in your employ.}
+- {id: 6601, en: Input a name for your retainer.}
+- {id: 6610, en: Input a name for your companion.}
+- {id: 6611, en: Names must be between 3-24 characters.}
+- {id: 6612, en: Names must be between 3-18 characters.}
+- {id: 6801, en: 'Permanently release this retainer from service? Any items or gil in the retainer''s possession will be lost.'}
+- {id: 7011, en: Give your chocobo a name.}
+- {id: 7014, en: Names must be between 3-10 characters.}
+- {id: 7104, en: 'What will you parley about?'}
+- {id: 7114, en: Reverses the order in which tiles advance.}
+- {id: 7115, en: Doubles the value of tiles.}
+- {id: 7116, en: Randomizes the position of tiles.}
+- {id: 7117, en: Resets the board with new tiles.}
+- {id: 7124, en: 'Abandon the parley?'}
+- {id: 8002, en: You are not enlisted in any of the Grand Companies of Eorzea.}
+- {id: 8015, en: Pay with gil.}
+- {id: 8016, en: Pay with seals.}
+- {id: 9003, en: Try moving the camera around to view your surroundings.}
+- {id: 9004, en: 'Move the camera around by dragging the mouse while holding down the right button, or using the I, J, K, and L keys.'}
+- {id: 9005, en: Well done! You've successfully moved the camera.}
+- {id: 9010, en: Well done! You've successfully moved your character.}
+- {id: 9015, en: Well done! You successfully targeted a friendly NPC.}
+- {id: 9020, en: Well done! You successfully opened a conversation.}
+- {id: 9023, en: Try opening the main menu to access your journal. Your journal can be used to provide hints should you lose your way.}
+- {id: 9024, en: 'Open the main menu to access your journal by clicking its micro menu icon, or by pressing the Home key. Your journal can be used to provide hints should you lose your way.'}
+- {id: 9025, en: Well done! You opened the main menu.}
+- {id: 9030, en: Well done! You changed to active mode.}
+- {id: 9040, en: Well done! You successfully attacked an enemy.}
+- {id: 9043, en: Try selecting a battle action from the action bar to attack an enemy. Archers can attack using the Light Shot action.}
+- {id: 9044, en: Try selecting a battle action from the action bar to attack an enemy. Archers can attack using the Light Shot action.}
+- {id: 9045, en: Well done! You successfully executed a battle action.}
+- {id: 9048, en: Try selecting a spell from the action bar to cast on an enemy. Casting spells will consume MP.}
+- {id: 9049, en: Try selecting a spell from the action bar to cast on an enemy. Casting spells will consume MP.}
+- {id: 9050, en: Well done! You successfully cast a spell on an enemy.}
+- {id: 9053, en: Try selecting an action from the action bar to use in combat. Disciples of the Hand and Land can use the Throw Stone command to attack enemies.}
+- {id: 9054, en: Try selecting an action from the action bar to use in combat. Disciples of the Hand and Land can use the Throw Stone command to attack enemies.}
+- {id: 9055, en: Well done! You successfully attacked an enemy.}
+- {id: 9058, en: 'TP is stored whenever you hit, or are hit by, an enemy, and allows you to use powerful attacks called weaponskills. Try storing TP while in combat.'}
+- {id: 9059, en: 'TP is stored whenever you hit, or are hit by, an enemy, and allows you to use powerful attacks called weaponskills. Try storing TP while in combat.'}
+- {id: 9060, en: Well done! You successfully stored some TP.}
+- {id: 9063, en: Try executing a weaponskill on an enemy.}
+- {id: 9064, en: Execute a weaponskill by selecting it from the action bar once you have enough TP to cover its TP cost.}
+- {id: 9065, en: Well done! You executed a weaponskill.}
+- {id: 9067, en: 'Which type of controls do you wish to use?'}
+- {id: 9070, en: Playing with a gamepad still requires a keyboard to input text.}
+- {id: 9075, en: Well done! You successfully advanced a quest.}
+- {id: 9080, en: Well done! You successfully received an NPC linkpearl message.}
+- {id: 9083, en: Select Journal from the main menu and choose one of your current quests to view details about it. Information in your journal is updated whenever you advance a quest. The journal can also provide hints should you lose your way.}
+- {id: 9084, en: Select Journal from the main menu and choose one of your current quests to view details about it. Information in your journal is updated whenever you advance a quest. The journal can also provide hints should you lose your way.}
+- {id: 9085, en: Well done! You successfully opened your journal.}
+- {id: 9086, en: Defeat the enemy!}
+- {id: 9088, en: 'Continue attacking to defeat the enemy. You can also change modes to enable auto-attacking. Modes represent your character''s most basic status. Active mode is used to attack using your weapon, while in passive, your weapon is sheathed. You can toggle between modes using the method shown to the left. Melee attacks by conjurers are relatively ineffective. Try fighting the enemy by casting spells while in passive mode.'}
+- {id: 9089, en: 'Continue attacking to defeat the enemy. You can also change modes to enable auto-attacking. To toggle between modes, either click on the mode icon in the lower right screen, or press the F key. Melee attacks by conjurers and thaumaturges are relatively ineffective. Try fighting the enemy by casting spells.'}
+- {id: 10046, en: There are no duties currently available.}
+- {id: 10218, en: Unable to access action data. Please try again.}
+- {id: 10303, en: Unable to access teleport location list. Please try again.}
+- {id: 10304, en: No teleport locations available.}
+- {id: 10401, en: 'Return to home point?'}
+- {id: 10404, en: 'Do you wish to log out?'}
+- {id: 10601, en: Select the market area associated with the item being searched for.}
+- {id: 10602, en: Select an item type.}
+- {id: 10603, en: Select an item.}
+- {id: 10608, en: 'Search for a retainer selling this item?'}
+- {id: 10614, en: No items found.}
+- {id: 10622, en: Search failed. Please try again.}
+- {id: 10629, en: No transaction history exists for this item.}
+- {id: 10632, en: Input item name.}
+- {id: 11058, en: No search results. Please change the criteria and try again.}
+- {id: 11059, en: Over 200 search results. Please narrow the criteria and try again.}
+- {id: 11064, en: Set search conditions.}
+- {id: 11065, en: Search failed. Please try again.}
+- {id: 11102, en: 'You obtained a soul crystal. You can change from a class to a job by accessing the Gear interface from the main menu and equipping a soul crystal to the job slot. Jobs alter base stats and offer powerful job actions, but also limit the number and type of actions available from other classes. Try changing between classes and jobs to adapt to any situation or optimize party makeups.'}
+- {id: 11105, en: Defend the hamlet!}
+- {id: 11108, en: The objective of hamlet defense is to aid the local militia in fending off beast tribe raids on village supply caches.}
+- {id: 11109, en: A series of icons is used to display the current condition of the caches and the soldiers who guard them.}
+- {id: 11112, en: 'Victory is achieved if the beastmen are unable to capture all four carts before time runs out, or if the militia is able to slay the enemy leader.'}
+- {id: 11114, en: Disciples of the Land can help disorient the invading enemy forces by gathering pots of alchemical reagents stored in locations around the hamlet and delivering them unbroken to the militia quartermaster.}
+- {id: 11115, en: 'An icon will be displayed for each pot you deliver. Upon delivering three pots of the same color or one pot of each color, the reagents will take effect and temporarily enfeeble all beastmen in the area.'}
+- {id: 11116, en: Disciples of the Hand can aid in bolstering the defense of militia allies by crafting various instruments of war using parts stored in a crate located nearby the militia quartermaster.}
+- {id: 11117, en: 'After the parts have been collected and the item successfully crafted, the finished product must be delivered to the quartermaster for distribution. The manner of beneficial effect granted to the allies varies with the type of item crafted.'}
+- {id: 12006, en: This category has not been unlocked.}
+- {id: 12007, en: There are no achievements to display.}
+- {id: 12008, en: 'What are achievements?'}
+- {id: 12009, en: 'Achievements are meritorious deeds accomplished by fulfilling certain conditions. Some achievements award items and titles, which can be obtained by speaking to the NPCs related to those achievements'' categories.'}
+- {id: 12010, en: 'What are achievement points?'}
+- {id: 12011, en: 'Each time you get an achievement, you will be awarded achievement points. Your current achievement point total can be found in the upper portion of the achievement interface.'}
+- {id: 70001, en: 'Your current strength rating. This attribute primarily affects attack power, weapon damage (hand-to-hand, sword, axe, polearm), and ease of botany.'}
+- {id: 70002, en: 'Your current vitality rating. This attribute primarily affects defense, enhancement magic potency, maximum HP, axe damage, and ease of mining.'}
+- {id: 70003, en: 'Your current dexterity rating. This attribute primarily affects accuracy, block rate, parry, archery damage, and ease of fishing.'}
+- {id: 70004, en: 'Your current intelligence rating. This attribute primarily affects attack magic potency, hand-to-hand damage, and the amount of items yielded through botany.'}
+- {id: 70005, en: 'Your current mind rating. This attribute primarily affects healing magic potency, magic accuracy, weapon damage (sword, thaumaturgy, conjury), and the amount of items yielded through mining.'}
+- {id: 70006, en: 'Your current piety rating. This attribute primarily affects magic evasion, enfeebling magic potency, maximum MP, weapon damage (archery, polearm, thaumaturgy, conjury), and the amount of items yielded through fishing.'}
+- {id: 70007, en: Your current elemental rating for fire. This attribute primarily affects your defense against fire-based attacks and the amount of shards yielded through gathering.}
+- {id: 70008, en: Your current elemental rating for ice. This attribute primarily affects your defense against ice-based attacks and the amount of shards yielded through gathering.}
+- {id: 70009, en: Your current elemental rating for wind. This attribute primarily affects your defense against wind-based attacks and the amount of shards yielded through gathering.}
+- {id: 70010, en: Your current elemental rating for earth. This attribute primarily affects your defense against earth-based attacks and the amount of shards yielded through gathering.}
+- {id: 70011, en: Your current elemental rating for lightning. This attribute primarily affects your defense against lightning-based attacks and the amount of shards yielded through gathering.}
+- {id: 70012, en: Your current elemental rating for water. This attribute primarily affects your defense against water-based attacks and the amount of shards yielded through gathering.}
+- {id: 70016, en: Your combined rating for accuracy.}
+- {id: 70017, en: Your combined rating for evasion. Affects your chance to dodge physical attacks.}
+- {id: 70018, en: Your combined rating for attack power.}
+- {id: 70019, en: Your combined rating for defense.}
+- {id: 70024, en: Your combined rating for attack magic potency.}
+- {id: 70025, en: Your combined rating for healing magic potency.}
+- {id: 70026, en: Your combined rating for enhancement magic potency.}
+- {id: 70027, en: Your combined rating for enfeebling magic potency.}
+- {id: 70028, en: Your combined rating for magic accuracy.}
+- {id: 70029, en: Your combined rating for magic evasion.}
+- {id: 70110, en: 'Your current remaining hit points. When HP is reduced to zero, you will be KO''d.'}
+- {id: 70120, en: Your current remaining magic points. MP is necessary to cast spells.}
+- {id: 70130, en: 'Your current remaining tactical points. TP is necessary to execute weaponskills, and is earned by both dealing and receiving damage in battle.'}
+- {id: 70400, en: Your ability to synthesize items with physical characteristics.}
+- {id: 70410, en: Your ability to synthesize items with magical characteristics.}
+- {id: 70420, en: Your ability to maintain stability during synthesis.}
+- {id: 70500, en: 'Your general ability to procure resources, affecting the difficulty of gathering minigames.'}
+- {id: 70510, en: 'Your skill with gathering tools, affecting the chance to obtain multiple items per attempt.'}
+- {id: 70520, en: 'Your ability to discern among material resources, affecting the quality of items you obtain.'}
+- {id: 71905, en: Your maximum hit points.}
+- {id: 71906, en: Your maximum magic points.}
+- {id: 71907, en: Your maximum tactical points.}
+- {id: 71908, en: Each accessory has a slot cost for equipping it. You can equip only as many accessories as your maximum slot value allows.}
+- {id: 71909, en: The current number of unique items in your inventory.}
+- {id: 71910, en: The current amount of gil in your possession.}
+- {id: 71911, en: A list of all items currently in your inventory.}
+- {id: 71912, en: A list of all crystals currently in your possession.}
+- {id: 71913, en: A list of items currently in your bazaar.}
+- {id: 71914, en: A list of items in your loot list. A number will be displayed when there are items in the list.}
+- {id: 71915, en: 'A list of all currencies in your possession. This includes gil, guild marks, and company seals.'}
+- {id: 71916, en: The current amount of money in your possession.}
+- {id: 71917, en: A list of items and fees required for your current materia melding requests.}
+- {id: 72001, en: Adjusts maximum hit points by the value indicated.}
+- {id: 72002, en: Adjusts maximum magic points by the value indicated.}
+- {id: 72003, en: Adjusts maximum tactical pointsby the value indicated.}
+- {id: 72004, en: Adjusts strength by the value indicated.}
+- {id: 72005, en: Adjusts vitality by the value indicated.}
+- {id: 72006, en: Adjusts dexterity by the value indicated.}
+- {id: 72007, en: Adjusts intelligence by the value indicated.}
+- {id: 72008, en: Adjusts mind by the value indicated.}
+- {id: 72009, en: Adjusts piety by the value indicated.}
+- {id: 72010, en: Adjusts fire resistance by the value indicated.}
+- {id: 72011, en: Adjusts ice resistance by the value indicated.}
+- {id: 72012, en: Adjusts wind resistance by the value indicated.}
+- {id: 72013, en: Adjusts earth resistance by the value indicated.}
+- {id: 72014, en: Adjusts lightning resistance by the value indicated.}
+- {id: 72015, en: Adjusts water resistance by the value indicated.}
+- {id: 72016, en: Adjusts accuracy by the value indicated.}
+- {id: 72017, en: Adjusts evasion by the value indicated.}
+- {id: 72018, en: Adjusts attack power by the value indicated.}
+- {id: 72019, en: Adjusts defense by the value indicated.}
+- {id: 72020, en: Adjusts critical rate by the value indicated.}
+- {id: 72021, en: Adjusts critical evasion by the value indicated.}
+- {id: 72022, en: Adjusts critical attack power by the value indicated.}
+- {id: 72023, en: Adjusts critical resilience by the value indicated.}
+- {id: 72024, en: Adjusts attack magic potency by the value indicated.}
+- {id: 72025, en: Adjusts healing magic potency by the value indicated.}
+- {id: 72026, en: Adjusts enhancement magic potency by the value indicated.}
+- {id: 72027, en: Adjusts enfeebling magic potency by the value indicated.}
+- {id: 72028, en: Adjusts magic accuracy by the value indicated.}
+- {id: 72029, en: Adjusts magic evasion by the value indicated.}
+- {id: 72030, en: Your ability to synthesize items with physical characteristics.}
+- {id: 72031, en: Your ability to synthesize items with magical characteristics.}
+- {id: 72032, en: Your ability to maintain stability during synthesis.}
+- {id: 72033, en: 'Your general ability to procure resources, affecting the difficulty of gathering minigames.'}
+- {id: 72034, en: 'Your skill with gathering tools, affecting the chance to obtain multiple items per attempt.'}
+- {id: 72035, en: 'Your ability to discern among material resources, affecting the quality of items you obtain.'}
+- {id: 72036, en: Adjusts magic critical rate by the value indicated.}
+- {id: 72037, en: Adjusts magic critical evasion by the value indicated.}
+- {id: 72038, en: Adjusts magic critical potency by the value indicated.}
+- {id: 72039, en: Adjusts magic critical resilience by the value indicated.}
+- {id: 72040, en: Adjusts parry rate by value indicated.}
+- {id: 72041, en: The odds that an equipped shield successfully deflects enemy attacks.}
+- {id: 72042, en: The effectiveness of an equipped shield in deflecting enemy attacks.}
+- {id: 72043, en: Adjusts fire magic potency by the value indicated.}
+- {id: 72044, en: Adjusts ice magic potency by the value indicated.}
+- {id: 72045, en: Adjusts wind magic potency by the value indicated.}
+- {id: 72046, en: Adjusts earth magic potency by the value indicated.}
+- {id: 72047, en: Adjusts lightning magic potency by the value indicated.}
+- {id: 72048, en: Adjusts water magic potency by the value indicated.}
+- {id: 72049, en: Adjusts Regen potency by the value indicated.}
+- {id: 72050, en: Adjusts Refresh potency by the value indicated.}
+- {id: 72051, en: Adjusts Store TP potency by the value indicated.}
+- {id: 72052, en: Adjusts enmity generation by the value indicated.}
+- {id: 72053, en: Adjusts spikes potency by the value indicated.}
+- {id: 72054, en: Adjusts Haste potency by the value indicated.}
+- {id: 72057, en: Reduces the rate of gear deterioration by the value indicated.}
+- {id: 72058, en: Increases spiritbond gain by the value indicated.}
+- {id: 72059, en: The weapon's auto-attack power.}
+- {id: 72060, en: The number of seconds between auto attacks.}
+- {id: 72061, en: Grants the effect of Fastcast.}
+- {id: 72062, en: Increases your movement speed.}
+- {id: 72063, en: Increases EXP gain.}
+- {id: 72064, en: Increases the amount of HP recovered while resting.}
+- {id: 72065, en: Increases the amount of MP recovered while resting.}
+- {id: 72066, en: Increases resistance against slashing attacks.}
+- {id: 72067, en: Increases resistance against piercing attacks.}
+- {id: 72068, en: Increases resistance against blunt attacks.}
+- {id: 72069, en: Increases resistance against projectile attacks.}
+- {id: 72070, en: Increases resistance against sonic attacks.}
+- {id: 72071, en: Increases resistance against breath attacks.}
+- {id: 72072, en: Increases resistance against physical attacks.}
+- {id: 72073, en: Increases resistance against magic attacks.}
+- {id: 72074, en: Increases resistance against Slow.}
+- {id: 72075, en: Increases resistance against Petrification.}
+- {id: 72076, en: Increases resistance against Paralysis.}
+- {id: 72077, en: Increases resistance against Silence.}
+- {id: 72078, en: Increases resistance against Blind.}
+- {id: 72079, en: Increases resistance against Poison.}
+- {id: 72080, en: Increases resistance against Stun.}
+- {id: 72081, en: Increases resistance against Sleep.}
+- {id: 72082, en: Increases resistance against Bind.}
+- {id: 72083, en: Increases resistance against Heavy.}
+- {id: 72102, en: Increases chance of halved MP consumption.}
+- {id: 72103, en: Reduces chance of spell interruption.}
+- {id: 72104, en: Increases chance of success when using Double Down.}
+- {id: 72105, en: Increases chance of obtaining high quality items when gathering.}
+- {id: 72501, en: Amount of HP recovered.}
+- {id: 72502, en: Amount of MP recovered.}
+- {id: 72503, en: Grants the bonus indicated to critical hit rating when HP is 75% or lower.}
+- {id: 72504, en: Grants the bonus indicated to critical hit attack power when HP is 75% or lower.}
+- {id: 72505, en: Grants the bonus indicated to magic critical hit rating when HP is 75% or lower.}
+- {id: 72506, en: Grants the bonus indicated to magic critical hit potency when HP is 75% or lower.}
+- {id: 72507, en: Grants the bonus indicated when equipping Maelstrom gear in slots equal to or greater than the number shown.}
+- {id: 72508, en: Grants the bonus indicated when equipping Order of the Twin Adder gear in slots equal to or greater than the number shown.}
+- {id: 72509, en: Grants the bonus indicated when equipping Immortal Flames gear in slots equal to or greater than the number shown.}
+- {id: 72510, en: Grants the bonus indicated when you have received the sanction status.}
+- {id: 73001, en: Grants an EXP bonus to characters level 10 or below.}
+- {id: 73002, en: Halves Weakness and Brink of Death durations for characters level 10 or below.}
+- {id: 73003, en: Enhances the effectiveness of equipped main arm for characters level 10 or below.}
+- {id: 73004, en: Adds the effect of temporarily increased movement speed.}
+- {id: 73005, en: Adds the effects of Silence and Poison.}
+- {id: 73006, en: Adds the effects of Paralysis and Poison.}
+- {id: 73007, en: Adds the effect of Paralysis.}
+- {id: 73008, en: Adds the effect of increased enmity generation.}
+- {id: 73009, en: Adds the effect of Poison.}
+- {id: 73010, en: Adds the effect of Blind.}
+- {id: 73011, en: Adds the effect of Silence.}
+- {id: 73012, en: Adds the effect of Sleep.}
+- {id: 73013, en: Adds the effect of additional fire damage.}
+- {id: 73014, en: Adds the effect of additional ice damage.}
+- {id: 73015, en: Adds the effect of additional wind damage.}
+- {id: 73016, en: Adds the effect of additional earth damage.}
+- {id: 73017, en: Adds the effect of additional lightning damage.}
+- {id: 73018, en: Adds the effect of additional water damage.}
+- {id: 73019, en: Adds the effect of Absorb HP.}
+- {id: 73020, en: Adds the effect of Absorb MP.}
+- {id: 73021, en: Adds the effect of Absorb TP.}
+- {id: 73022, en: Adds the effect of damage conversion into MP.}
+- {id: 73023, en: Adds the effect of damage conversion into TP.}
+- {id: 73024, en: Adds the effect of HP recovery.}
+- {id: 73025, en: Adds the effect of MP recovery.}
+- {id: 73026, en: Gear cannot be worn in the head slot while this item is equipped.}
+- {id: 73027, en: 'Gear cannot be worn in the hands, legs, or feet slots while this item is equipped.'}
+- {id: 73901, en: 'The condition of your gear. If the value falls to zero, any benefits granted by the item will be nullified. Repairs are required to return gear to serviceable condition.'}
+- {id: 73902, en: The type and quantity of the item required to conduct repairs.}
+- {id: 73903, en: 'With the exception of your own retainer, relinquishing an item to another person will cause its spiritbond to be reset.'}
+- {id: 73904, en: Class required to repair this item.}
+- {id: 73908, en: The slot cost for equipping the accessory. Your maximum slot value determines how many accessories you can equip.}
+- {id: 73909, en: You cannot possess more than one of this item.}
+- {id: 73910, en: You cannot trade this item to any character other than a hired retainer.}
+- {id: 73911, en: 'Some items can be stacked if you possess more than one of the same item. Maximum stack sizes can vary from 12 to 999, depending on the item.'}
+- {id: 73912, en: The category under which this item is classified.}
+- {id: 73913, en: Class/level conditions to equip this item.}
+- {id: 73914, en: Attributes required to equip this item.}
+- {id: 73915, en: Inventory sorted by item type.}
+- {id: 73916, en: Inventory sorted by order of item obtainment.}
+- {id: 73917, en: This item is for sale.}
+- {id: 73918, en: This stackable item is for sale as a set.}
+- {id: 73919, en: This stackable item is for individual sale.}
+- {id: 73920, en: This item is being sought on the bazaar.}
+- {id: 73921, en: Repairs are being sought for this item.}
+- {id: 73922, en: Payment for sought item.}
+- {id: 73923, en: Payment being offered for sought item.}
+- {id: 73924, en: Payment being offered for sought item.}
+- {id: 73925, en: The number indicates the attribute differences between your currently equipped gear and that being viewed. Adjustments based on gear affinity and condition are not taken into account.}
+- {id: 73926, en: Gear condition is at zero. Base attributes nullified.}
+- {id: 73927, en: Gear condition is at zero. Bonus attributes nullified.}
+- {id: 73928, en: Class required to meld materia to this item.}
+- {id: 73929, en: Class required to repair this item and meld materia to it.}
+- {id: 73930, en: The strength of the spiritbond you have developed with this item. An item's spiritbond value increases as you use it.}
+- {id: 73931, en: The strength of the spiritbond you have developed with this item. Items with which you have formed a full spiritbond can be converted into materia.}
+- {id: 73932, en: The item's base attributes.}
+- {id: 73933, en: Adjusted item attribute based on gear affinity.}
+- {id: 73934, en: Gear types to which this materia can be melded.}
+- {id: 73935, en: Gear levels to which this materia can be melded.}
+- {id: 73936, en: Catalyst required for melding this materia.}
+- {id: 73937, en: Materia melded to this item.}
+- {id: 73938, en: Finish viewing melded materia.}
+- {id: 73939, en: Quantity of the required catalyst you possess.}
+- {id: 73940, en: Class/level requirements for melding materia.}
+- {id: 73941, en: Success rate for attaching materia.}
+- {id: 73950, en: This item is currently equipped.}
+- {id: 73951, en: You do not meet the requirements for equipping this item.}
+- {id: 73952, en: You have formed a full spiritbond with this item and can convert it into materia.}
+- {id: 73953, en: This item has been enhanced with materia.}
+- {id: 73954, en: 'The average amount of damage per second this weapon is capable of dealing, calculated by dividing damage by delay. In the case of bows, the damage value of the strongest ammunition at the bow''s required level is added to produce the final damage figure.'}
+- {id: 73955, en: Inventory sorted by the value specified.}
+- {id: 74051, en: The weapon's effectiveness in dealing slashing damage.}
+- {id: 74052, en: The weapon's effectiveness in dealing piercing damage.}
+- {id: 74053, en: The weapon's effectiveness in dealing blunt damage.}
+- {id: 74054, en: The weapon's effectiveness in dealing projectile damage.}
+- {id: 74601, en: Open synthesis interface.}
+- {id: 74605, en: View the bazaar of targeted character.}
+- {id: 74606, en: Invite targeted character to trade.}
+- {id: 74607, en: Accept trade invitation.}
+- {id: 74608, en: Respond to party invitation.}
+- {id: 74609, en: Invite targeted character to join your party.}
+- {id: 74610, en: Invite targeted character to join your active linkshell.}
+- {id: 74611, en: Respond to linkshell invitation.}
+- {id: 74612, en: Choose whether or not to accept a raise from KO'd status.}
+- {id: 74613, en: Choose whether or not to accept a teleport offer.}
+- {id: 74614, en: 'View the particulars of targeted character, such as gear and Grand Company allegiance.'}
+- {id: 74616, en: Take a seat.}
+- {id: 74617, en: You are in possession of loot. Open the interface for loot distribution.}
+- {id: 74619, en: Initiate parley with targeted NPC.}
+- {id: 74620, en: Rise to your feet.}
+- {id: 74621, en: Withdraw trade invitation.}
+- {id: 74622, en: Withdraw linkshell invitation.}
+- {id: 74623, en: Access the aetheryte before you.}
+- {id: 74624, en: Access the aetherial gate before you.}
+- {id: 74625, en: Access the aetherial node before you.}
+- {id: 74629, en: You have unused attribute points. Open the Point Allotment interface.}
+- {id: 74630, en: You are not in possession of loot.}
+- {id: 74631, en: You have no unused attribute points.}
+- {id: 74632, en: Execute location-specific command.}
+- {id: 74633, en: Execute contextual command.}
+- {id: 74634, en: Call and mount your goobbue.}
+- {id: 74635, en: Dismount your goobbue.}
+- {id: 74636, en: Repair equipped gear of targeted character.}
+- {id: 74637, en: Carry out materia melding on behalf of the targeted character.}
+- {id: 74801, en: A chat mode that sends a message to all PCs within a small radius.}
+- {id: 74802, en: A chat mode that sends a message to all PCs within a large radius.}
+- {id: 74803, en: A chat mode that sends a message to a specific PC within the same World.}
+- {id: 74804, en: 'A chat mode that sends a message to all members of your current party, regardless of their location.'}
+- {id: 74805, en: 'A chat mode that sends a message to all members of linkshell \[1], regardless of their location.'}
+- {id: 74806, en: 'A chat mode that sends a message to all members of linkshell \[2], regardless of their location.'}
+- {id: 74807, en: 'A chat mode that sends a message to all members of linkshell \[3], regardless of their location.'}
+- {id: 74808, en: 'A chat mode that sends a message to all members of linkshell \[4], regardless of their location.'}
+- {id: 74809, en: 'A chat mode that sends a message to all members of linkshell \[5], regardless of their location.'}
+- {id: 74810, en: 'A chat mode that sends a message to all members of linkshell \[6], regardless of their location.'}
+- {id: 74811, en: 'A chat mode that sends a message to all members of linkshell \[7], regardless of their location.'}
+- {id: 74812, en: 'A chat mode that sends a message to all members of linkshell \[8], regardless of their location.'}
+- {id: 74822, en: /say messages judged to be spam. Toggle to Hide to filter.}
+- {id: 74823, en: /shout messages judged to be spam. Toggle to Hide to filter.}
+- {id: 74824, en: /tell messages judged to be spam. Toggle to Hide to filter.}
+- {id: 74825, en: Emotes generated with the /em command.}
+- {id: 74826, en: Emotes judged to be spam. Toggle to Hide to filter.}
+- {id: 74827, en: Messages that accompany standard emotes.}
+- {id: 74832, en: Messages generated by the system.}
+- {id: 74833, en: Error messages generated by the system.}
+- {id: 74864, en: Messages that accompany the usage of an item by you.}
+- {id: 74865, en: Messages that accompany the usage of an item by others.}
+- {id: 74866, en: Messages that accompany gains in level or skill.}
+- {id: 74868, en: Messages that accompany other actions performed by you.}
+- {id: 74869, en: Messages that accompany other actions performed by others.}
+- {id: 74870, en: Messages that accompany synthesis performed by you.}
+- {id: 74871, en: Messages that accompany synthesis performed by others.}
+- {id: 74872, en: Messages that accompany gathering performed by you.}
+- {id: 74873, en: Messages that accompany gathering performed by others.}
+- {id: 74880, en: Messages that accompany successful hostile actions by you.}
+- {id: 74881, en: Messages that accompany successful hostile actions against you.}
+- {id: 74882, en: Messages that accompany successful hostile actions by allies.}
+- {id: 74883, en: Messages that accompany successful hostile actions against allies.}
+- {id: 74884, en: Messages that accompany successful hostile actions by enemies.}
+- {id: 74885, en: Messages that accompany successful hostile actions by others.}
+- {id: 74886, en: Messages that accompany failed hostile actions by you.}
+- {id: 74887, en: Messages that accompany failed hostile actions against you.}
+- {id: 74888, en: Messages that accompany failed hostile actions by allies.}
+- {id: 74889, en: Messages that accompany failed hostile actions against allies.}
+- {id: 74890, en: Messages that accompany failed hostile actions by enemies.}
+- {id: 74891, en: Messages that accompany failed hostile actions by others.}
+- {id: 74892, en: Messages that accompany helpful actions by you.}
+- {id: 74893, en: Messages that accompany helpful actions on you.}
+- {id: 74894, en: Messages that accompany helpful actions by allies.}
+- {id: 74895, en: Messages that accompany helpful actions on allies.}
+- {id: 74896, en: Messages that accompany helpful actions by/on enemies.}
+- {id: 74897, en: Messages that accompany helpful actions by/on others.}
+- {id: 74898, en: Messages that accompany enhancing status effects by you.}
+- {id: 74899, en: Messages that accompany enhancing status effects on you.}
+- {id: 74900, en: Messages that accompany enhancing status effects by allies.}
+- {id: 74901, en: Messages that accompany enhancing status effects on allies.}
+- {id: 74902, en: Messages that accompany enhancing status effects by/on enemies.}
+- {id: 74903, en: Messages that accompany enhancing status effects by/on others.}
+- {id: 74904, en: Messages that accompany enfeebling status effects by you.}
+- {id: 74905, en: Messages that accompany enfeebling status effects on you.}
+- {id: 74906, en: Messages that accompany enfeebling status effects by allies.}
+- {id: 74907, en: Messages that accompany enfeebling status effects on allies.}
+- {id: 74908, en: Messages that accompany enfeebling status effects by/on enemies.}
+- {id: 74909, en: Messages that accompany enfeebling status effects by/on others.}
+- {id: 75102, en: Class and job levels. Darkened icons indicate classes that have not been unlocked.}
+- {id: 75103, en: 'Your general attributes as affected by level, gear, and traits.'}
+- {id: 75104, en: 'The personal details of your character such as race, nameday, guardian deity, and class/job levels attained.'}
+- {id: 75105, en: List of key items you possess.}
+- {id: 75106, en: Your character's Grand Company allegiance and company seals possessed.}
+- {id: 75107, en: 'Timer for content such as quests, leves, behests, and instanced raids.'}
+- {id: 75202, en: 'Your general attributes as affected by level, gear, and traits.'}
+- {id: 75203, en: Current class/job and level.}
+- {id: 75206, en: Click to view gear equippable in this slot only.}
+- {id: 75207, en: Click to equip the selected item in this slot.}
+- {id: 75208, en: Click to cancel slot selection.}
+- {id: 75209, en: Click to cancel gear selection.}
+- {id: 75210, en: Click an item to display the slots in which it can be equipped.}
+- {id: 75212, en: 'To select a new slot, first cancel the current selection.'}
+- {id: 75213, en: The selected item cannot be equipped here.}
+- {id: 75214, en: Set the conditions of a repair request for your equipped gear.}
+- {id: 75215, en: Cancel the repair request for your equipped gear.}
+- {id: 75220, en: A slot for the equipping of soul crystals.}
+- {id: 75221, en: Cancel the equipping of a soul crystal.}
+- {id: 75222, en: You cannot equip gear while equipping a soul crystal.}
+- {id: 75223, en: You cannot equip a soul crystal while equipping gear.}
+- {id: 75303, en: The bazaar owner's name.}
+- {id: 75304, en: List of items placed on the bazaar.}
+- {id: 75305, en: Toggle the display of gear.}
+- {id: 75306, en: Toggle the display of food and medicine.}
+- {id: 75307, en: Toggle the display of materials.}
+- {id: 75308, en: Toggle the display of materia.}
+- {id: 75309, en: Toggle the display of uncategorized items.}
+- {id: 75311, en: Remove item from the bazaar.}
+- {id: 75312, en: Sell item on the bazaar.}
+- {id: 75313, en: Seek item on the bazaar and set your payment.}
+- {id: 75314, en: Seek repairs for item and set your payment.}
+- {id: 75315, en: Repair item and restore its condition.}
+- {id: 75316, en: Obtain loot for yourself.}
+- {id: 75317, en: Select loot recipient from among current party members.}
+- {id: 75318, en: Throw away item.}
+- {id: 75319, en: Toggle inventory sort method.}
+- {id: 75320, en: Close the menu.}
+- {id: 75321, en: Convert this item to materia.}
+- {id: 75322, en: Meld materia to this item.}
+- {id: 75323, en: Meld this materia to an item.}
+- {id: 75324, en: Examine the materia melded to this item.}
+- {id: 75325, en: Request to have materia melded to this item.}
+- {id: 75326, en: Request to have this materia melded.}
+- {id: 75327, en: Withdraw request to have materia melded.}
+- {id: 75341, en: Item to be sold on the bazaar.}
+- {id: 75342, en: Purchase this item from a bazaar.}
+- {id: 75343, en: Select quantity to put up for sale.}
+- {id: 75344, en: Select quantity to purchase.}
+- {id: 75345, en: Stackable items can be sold as a set.}
+- {id: 75346, en: Unstackable items can only be sold individually.}
+- {id: 75347, en: For sale as a set.}
+- {id: 75348, en: For individual sale.}
+- {id: 75349, en: Select unit price for individual sale.}
+- {id: 75350, en: Select total price.}
+- {id: 75351, en: The amount in tax levied on the transaction.}
+- {id: 75354, en: Offer an item as payment.}
+- {id: 75355, en: Offer gil as payment.}
+- {id: 75356, en: Item to offer as payment.}
+- {id: 75358, en: Select sum in gil.}
+- {id: 75359, en: Offer an item as payment.}
+- {id: 75360, en: Offer gil as payment.}
+- {id: 75362, en: Total price for the specified quantity.}
+- {id: 75365, en: Seek to purchase more of this item.}
+- {id: 75366, en: Seek repairs for this item.}
+- {id: 75367, en: Set the number of this item to purchase.}
+- {id: 75391, en: Select loot recipient.}
+- {id: 75393, en: Current party size.}
+- {id: 75406, en: Current party size.}
+- {id: 75412, en: Set the purpose of your party.}
+- {id: 75413, en: Set the area within which to recruit.}
+- {id: 75414, en: Set a specific content or activity.}
+- {id: 75415, en: 'Set conditions for party size, class, and level.'}
+- {id: 75416, en: Set class conditions.}
+- {id: 75417, en: Set level conditions.}
+- {id: 75418, en: Set number of people required.}
+- {id: 75419, en: Add recruitment condition.}
+- {id: 75420, en: Remove recruitment condition.}
+- {id: 75421, en: Write a personal recruitment message (up to 360 characters). The auto-translate function is not available.}
+- {id: 75422, en: Recruitment will end 60 minutes after commencement.}
+- {id: 75423, en: Set recruitment conditions.}
+- {id: 75424, en: Input recruitment message.}
+- {id: 75425, en: Confirm details and begin recruitment.}
+- {id: 75432, en: Search by name of character seeking party members.}
+- {id: 75433, en: Search by purpose.}
+- {id: 75434, en: Search by location.}
+- {id: 75435, en: Search by class.}
+- {id: 75436, en: Begin search under the specified criteria.}
+- {id: 75437, en: Click to view recruitment details.}
+- {id: 75438, en: Specify the class of the character whose party you wish to join.}
+- {id: 75442, en: Name of the recruiting character.}
+- {id: 75443, en: The purpose of this party.}
+- {id: 75444, en: The location specified.}
+- {id: 75445, en: The content or activity specified.}
+- {id: 75446, en: List of conditions for member recruitment.}
+- {id: 75449, en: Places available for this condition.}
+- {id: 75450, en: All places have been filled for this condition.}
+- {id: 75451, en: Recruitment message from the party leader.}
+- {id: 75452, en: Elapsed time since recruitment began.}
+- {id: 75453, en: Send a /tell message to the party leader. Opens the chat prompt.}
+- {id: 75455, en: Close this interface without applying to join this party.}
+- {id: 75456, en: Apply to join this party.}
+- {id: 75457, en: Candidate's class at the time of application.}
+- {id: 75458, en: Candidate's level at the time of application.}
+- {id: 75459, en: Invite this character to join your party.}
+- {id: 75463, en: Current party size.}
+- {id: 75471, en: Send a /tell message to this party member. Opens the chat prompt.}
+- {id: 75473, en: Make this character the party leader.}
+- {id: 75474, en: Remove this character from your party.}
+- {id: 75475, en: Close the menu.}
+- {id: 75502, en: View your friend list.}
+- {id: 75503, en: View your blacklist.}
+- {id: 75512, en: Add a character to your friend list.}
+- {id: 75513, en: Maximum number of friends you can register.}
+- {id: 75514, en: Current list position/total.}
+- {id: 75516, en: Show previous twenty.}
+- {id: 75517, en: Show next twenty.}
+- {id: 75522, en: Add a character to your blacklist.}
+- {id: 75523, en: Maximum number of characters you can register.}
+- {id: 75524, en: Current list position/total.}
+- {id: 75531, en: Send a /tell message to this character. Opens the chat prompt.}
+- {id: 75533, en: Invite this character to join your party.}
+- {id: 75534, en: Delete this character from the list.}
+- {id: 75535, en: Close the menu.}
+- {id: 75541, en: Input the first name of the character you wish to register.}
+- {id: 75542, en: Input the surname of the character you wish to register.}
+- {id: 75543, en: Input the name of the character you wish to register.}
+- {id: 75605, en: All retainers in your employ are shown on this list.}
+- {id: 75611, en: Toggle the display of help text for all actions.}
+- {id: 75613, en: Cycle action bar (up).}
+- {id: 75614, en: Cycle action bar (down).}
+- {id: 75615, en: Cycle user macro slots (up).}
+- {id: 75616, en: Cycle user macro slots (down).}
+- {id: 75641, en: You are participating in a light party.}
+- {id: 75642, en: You are participating in a full party.}
+- {id: 75643, en: Party member's HP.}
+- {id: 75644, en: Party member's MP.}
+- {id: 75645, en: The party leader.}
+- {id: 75646, en: Indicates party member's Battle Regimen readiness.}
+- {id: 75652, en: The target's HP.}
+- {id: 75661, en: Indicates that you are the party leader.}
+- {id: 75662, en: Displays your current HP. Selecting certain actions on the action bar will bring up a secondary bar indicating HP cost.}
+- {id: 75663, en: Displays your current MP. Selecting certain actions on the action bar will bring up a secondary bar indicating MP cost.}
+- {id: 75664, en: Displays your current TP. Selecting certain actions on the action bar will bring up a secondary bar indicating TP cost.}
+- {id: 75671, en: 'Active target filter. All: All characters. Player: Other players and NPCs that cannot be engaged in combat. Party: Members of your party. Enemy: NPCs that can be engaged in combat.'}
+- {id: 75681, en: Click to open the menu for toggling chat mode and managing log and text settings.}
+- {id: 75682, en: Switch to /say Chat Prompt.}
+- {id: 75683, en: Switch to /shout Chat Prompt.}
+- {id: 75684, en: Switch to /tell Chat Prompt.}
+- {id: 75685, en: Switch to /party Chat Prompt.}
+- {id: 75686, en: Switch to /linkshell Chat Prompt.}
+- {id: 75687, en: Open display for managing log settings.}
+- {id: 75688, en: Open display for managing text colors.}
+- {id: 75694, en: Current Eorzea time.}
+- {id: 75696, en: GM message received.}
+- {id: 75701, en: Click to toggle between active and passive modes.}
+- {id: 75702, en: Click to open an interface for using items.}
+- {id: 75703, en: Click to open an interface for using emotes and signs.}
+- {id: 75704, en: Click to open the Main Menu.}
+- {id: 75705, en: Click to summon your personal chocobo.}
+- {id: 75706, en: Click to dismount your chocobo.}
+- {id: 75707, en: Click to toggle UI lock.}
+- {id: 75708, en: Click to toggle pop-up help display.}
+- {id: 75711, en: Your current class.}
+- {id: 75712, en: Your current class and level. The bar indicates EXP needed to reach the next level.}
+- {id: 75721, en: 'An interface from which character information such as status, class, key items possessed, Grand Company details, and content timers can be viewed.'}
+- {id: 75722, en: 'An interface from which weapons, armor, and other gear in your possession can be viewed and equipped.'}
+- {id: 75723, en: 'An interface from which actions, abilities, and traits you have learned can be viewed and set.'}
+- {id: 75724, en: An interface from which attribute points can be allotted in order to strengthen your character.}
+- {id: 75725, en: 'An interface from which item, crystal, bazaar, loot, and currency menus can be accessed.'}
+- {id: 75726, en: An interface from which the details of past and present quests and guildleves can be viewed.}
+- {id: 75727, en: 'An interface from which you can recruit party members, search for a party, or manage your current party.'}
+- {id: 75728, en: An interface from which you can manage your friend list and blacklist.}
+- {id: 75729, en: An interface from which you can view and manage your linkshells.}
+- {id: 75730, en: An interface from which you can view and manage the retainers in your employ.}
+- {id: 75731, en: An interface from which you can view a map of your current location and other places you have visited.}
+- {id: 75732, en: An interface from which you can view the status of your NPC linkpearls.}
+- {id: 75733, en: An interface from which you can teleport to an aetheryte with which you have attuned.}
+- {id: 75734, en: Teleport to your registered home point.}
+- {id: 75735, en: An interface from which you can search for answers to popular questions or request GM assistance.}
+- {id: 75736, en: An interface from which you can configure keyboard and graphic settings to customize gameplay.}
+- {id: 75737, en: An interface which allows you to log out and either exit the game or return to the character selection screen.}
+- {id: 75738, en: Close the main menu.}
+- {id: 75739, en: An interface from which you can search for other players based on the conditions set.}
+- {id: 75740, en: An interface from which you can view a list of all earned achievements.}
+- {id: 75802, en: This linkpearl has no incoming message.}
+- {id: 75803, en: This pearl has an incoming message.}
+- {id: 75804, en: This pearl has a new message.}
+- {id: 75902, en: Select the information you wish to browse.}
+- {id: 75903, en: A response has been made to your GM call.}
+- {id: 75921, en: Input the title of this GM call.}
+- {id: 75922, en: Select the nature of this GM call.}
+- {id: 75923, en: Input a description of your issue in 768 characters or less.}
+- {id: 76002, en: A list of purchasable items.}
+- {id: 76003, en: Your rank in the Grand Company indicated.}
+- {id: 76004, en: The Grand Company to which you belong and your current rank.}
+- {id: 76022, en: A list of exchangeable items.}
+- {id: 76031, en: Purchase the selected item.}
+- {id: 76032, en: Sell the selected item.}
+- {id: 76033, en: Select the number of items you wish to purchase.}
+- {id: 76034, en: Select the number of items you wish to sell.}
+- {id: 76035, en: The buying price for a single unit.}
+- {id: 76036, en: The selling price for a single unit.}
+- {id: 76037, en: The total buying price.}
+- {id: 76038, en: The total selling price.}
+- {id: 76043, en: Select the amount to be delivered.}
+- {id: 76044, en: The rate of exchange for each item.}
+- {id: 76045, en: The number of seals awarded upon making the delivery.}
+- {id: 76102, en: The name of the retainer in possession of this item.}
+- {id: 76112, en: The name of the character who owns this item.}
+- {id: 76113, en: Transfer the designated number of items.}
+- {id: 76114, en: Transfer the designated amount of gil.}
+- {id: 76118, en: The name of the character who owns this item.}
+- {id: 76202, en: The name of the character you are examining.}
+- {id: 76203, en: The current class and level of the character you are examining.}
+- {id: 76204, en: The Grand Company to which the character you are examining belongs.}
+- {id: 76205, en: The current title of the character you are examining.}
+- {id: 76301, en: This retainer's full name.}
+- {id: 76302, en: This companion's full name.}
+- {id: 76504, en: A history of synthesis recipes used as your current class.}
+- {id: 76505, en: A list of the last 8 recipes learned.}
+- {id: 76506, en: A list of items that can be synthesized using this material.}
+- {id: 76511, en: Facilities recommended for this synthesis.}
+- {id: 76512, en: Certifications recommended for this synthesis.}
+- {id: 76513, en: Crystals required for this synthesis.}
+- {id: 76514, en: The number of the required crystal type you currently possess.}
+- {id: 76518, en: A list of the materials required for this synthesis.}
+- {id: 76522, en: The progress of the current synthesis.}
+- {id: 76523, en: 'The durability of the current synthesis materials. If durability reaches 0, the synthesis will fail.'}
+- {id: 76524, en: A higher value indicates a greater likelihood of improved quality and quantity.}
+- {id: 76525, en: The finished product of the synthesis were you to conclude the process at this point.}
+- {id: 76601, en: Indicates the grade of a mining node.}
+- {id: 76602, en: Indicates the remaining integrity of a mining node.}
+- {id: 76603, en: Determines the depth at which to mine.}
+- {id: 76604, en: Determines the force with which to mine.}
+- {id: 76605, en: This step determines the portion of the node to be mined.}
+- {id: 76606, en: This step determines the force with which to mine.}
+- {id: 76611, en: Indicates the grade of a logging node.}
+- {id: 76612, en: Indicates the remaining integrity of a logging node.}
+- {id: 76613, en: Indicates the height at which to chop.}
+- {id: 76614, en: Indicates the angle at which to chop.}
+- {id: 76615, en: This step determines the portion of the node to be logged.}
+- {id: 76616, en: This step determines the angle at which to log.}
+- {id: 76621, en: Indicates the grade of a fishing node.}
+- {id: 76622, en: Indicates the remaining integrity of a fishing node.}
+- {id: 76623, en: Determines the depth at which to fish.}
+- {id: 76624, en: Determines the angle of the rod while fishing.}
+- {id: 76625, en: This step determines the portion of the node to be fished.}
+- {id: 76626, en: This step determines the angle of the rod when fishing.}
+- {id: 76627, en: Indicates the type and quantity of bait currently being used.}
+- {id: 76701, en: The number of additional actions you can set.}
+- {id: 76702, en: The number of abilities you can set.}
+- {id: 76703, en: The class to which this action belongs.}
+- {id: 76704, en: The level at which this action is learned.}
+- {id: 76705, en: The time required for this action to take effect.}
+- {id: 76706, en: The time that must elapse after using this action before it can be used again.}
+- {id: 76707, en: The amount of MP required to execute this action.}
+- {id: 76708, en: The amount of TP required to execute this action.}
+- {id: 76709, en: 'An interface allowing actions, abilities, and traits to be assigned for use.'}
+- {id: 76710, en: The conditions for setting this action. Can only be used by a class that fulfills the requirements.}
+- {id: 76801, en: The number of points you have remaining for allotment into the attributes of your choice.}
+- {id: 76802, en: Undo point allotment for the current session.}
+- {id: 76803, en: Confirm allotment of attribute points. Please be warned that allotment cannot be undone once confirmed.}
+- {id: 76804, en: Cancel attribute point allotment.}
+- {id: 76806, en: Your current total rating for this attribute after point allotment.}
+- {id: 76807, en: 'The number of points allocated to this attribute thus far, including any added during the current session.'}
+- {id: 76808, en: 'The number of points allocated to this attribute for the current session, and the maximum permitted.'}
+- {id: 77101, en: Click to select whether or not to skip the current cutscene.}
+- {id: 77201, en: A list of various greetings and gestures that can be used for quick communication.}
+- {id: 77202, en: Enemy marks can be used to communicate with party members regarding levequest targets.}
+- {id: 77203, en: Ally marks can be used to communicate desired courses of action to party members.}
+- {id: 77204, en: The emote icon indicates a command which executes a communicative gesture or expression.}
+- {id: 77205, en: The action or feeling conveyed by this emote.}
+- {id: 77206, en: The text command used to execute this emote.}
+- {id: 77207, en: Select this to place this mark on the targeted character.}
+- {id: 77208, en: Select this to remove the targeted character's mark.}
+- {id: 77209, en: Select this to place this mark on your character.}
+- {id: 77210, en: Select this to remove your character's mark.}
+- {id: 77211, en: 'Emote, enemy sign, and ally sign lists.'}
+- {id: 77301, en: The region and area names of your current location.}
+- {id: 77302, en: The coordinates of your current location.}
+- {id: 77303, en: A key of symbols that appear on the map.}
+- {id: 77304, en: Select a different map to display.}
+- {id: 77305, en: Change to the map of your current location.}
+- {id: 77306, en: Change to the full map of Eorzea.}
+- {id: 77307, en: Change to an aetheryte map. Only maps of attuned aetheryte can be selected.}
+- {id: 77308, en: Return to previous menu.}
+- {id: 77309, en: Close this interface.}
+- {id: 77401, en: Toggle the display of character shadows. Disabling may improve performance.}
+- {id: 77402, en: Toggle the display of dust effects for character movement. Disabling may improve performance.}
+- {id: 77403, en: Toggle extended drawing for distant graphics. Disabling may improve performance.}
+- {id: 77404, en: Toggle enhanced physics. Disabling may improve performance.}
+- {id: 77405, en: 'Toggle the profanity filter, which replaces offensive terms with???? displays.'}
+- {id: 77406, en: Toggle the display of overhead names and status icons for characters.}
+- {id: 77407, en: 'Toggle combat text, which is 3-D text that indicates such things as sustained damage or status effects in battle.'}
+- {id: 77408, en: 'Toggle auto target locking, which automatically locks onto the selected target while in active mode.'}
+- {id: 77410, en: Set the volume of background music and sound effects.}
+- {id: 77411, en: Set camera options such as controls and speed.}
+- {id: 77412, en: Set log options such as display settings and font size.}
+- {id: 77413, en: Set the colors of log messages.}
+- {id: 77414, en: Toggle keyboard settings designed for use with a gamepad. Enabling will lock key mappings.}
+- {id: 77415, en: Map commands and functions to individual keys.}
+- {id: 77416, en: Create and edit original macros combining up to ten text commands.}
+- {id: 77417, en: Restore default placement for all UI elements.}
+- {id: 77418, en: Set various in-game options to customize gameplay.}
+- {id: 77419, en: Toggle continuous display of the action bar even when not in use.}
+- {id: 77420, en: Toggle continuous display of the macro bar when brought up by pressing Ctrl or Alt.}
+- {id: 77421, en: Set the frame rate. Decreasing may improve performance.}
+- {id: 77422, en: Restore all default system settings.}
+- {id: 77423, en: Close this interface. Changes will be saved automatically.}
+- {id: 77428, en: Restore default unit frame settings.}
+- {id: 77429, en: Close this interface. Changes will be saved automatically.}
+- {id: 77431, en: Set the appearance of the target cursor.}
+- {id: 77432, en: Toggle function to automatically select a target in front of you when pressing Accept/Confirm with no current target.}
+- {id: 77433, en: Toggle targeting of only engaged enemies while in active mode.}
+- {id: 77434, en: Restore all default target settings.}
+- {id: 77435, en: Close this interface. Changes will be saved automatically.}
+- {id: 77436, en: Open in-game system and graphic settings.}
+- {id: 77437, en: Open display name settings.}
+- {id: 77438, en: Open target settings.}
+- {id: 77439, en: Settings related to targeting modes and functions.}
+- {id: 77440, en: Settings related to display names.}
+- {id: 77441, en: In-game system and graphic settings.}
+- {id: 77442, en: 'Activate targeting mode B. Controls - Cycle target filter (next/previous): Cycle through target filters. - Cycle targets (left/right): Cycle through the active filter''s targets.'}
+- {id: 77443, en: 'Activate targeting mode C. Controls - Cycle target filter (next/previous): Cycle through party members only. - Cycle targets (left/right): Cycle through all targets. * The only target filter available is All.'}
+- {id: 77444, en: Enable the selection of alternate targets for actions executed directly from the action bar.}
+- {id: 77445, en: Set display name position for all characters.}
+- {id: 77446, en: Toggle character name and status icon display.}
+- {id: 77447, en: Toggle HP bar display for your display name.}
+- {id: 77448, en: Toggle character name and status icon display for party members.}
+- {id: 77449, en: Toggle HP bar display for party members.}
+- {id: 77450, en: Toggle character name and status icon display for other players.}
+- {id: 77451, en: Toggle HP bar display for other players.}
+- {id: 77452, en: Toggle character name and status icon display for NPCs.}
+- {id: 77453, en: Toggle character name display for enemies.}
+- {id: 77454, en: Toggle HP bar display for enemies.}
+- {id: 77455, en: Toggle level display for enemies.}
+- {id: 77456, en: Toggle aggressive and passive icon display for enemies.}
+- {id: 77457, en: Toggle enmity icon display for enemies.}
+- {id: 77458, en: Toggle the highlighting of targets for emphasis.}
+- {id: 77459, en: Toggle the enlargement of display names with the mouse cursor.}
+- {id: 77460, en: Toggle the cancellation of actions by reselecting them on the action bar.}
+- {id: 77461, en: Toggle HP bar display for NPCs.}
+- {id: 77462, en: Set map transparency.}
+- {id: 77463, en: Restore default map settings.}
+- {id: 77464, en: Close this interface. Settings will be saved automatically.}
+- {id: 77465, en: Open map settings.}
+- {id: 77501, en: Set volume of background music.}
+- {id: 77502, en: 'Set volume of system sound effects, such as UI navigation.'}
+- {id: 77503, en: 'Set volume of sound effects in 3-D environments, such as footsteps and battle sounds.'}
+- {id: 77504, en: Toggle Dolby Pro Logic IIz.}
+- {id: 77505, en: Close this interface. Settings will be saved automatically.}
+- {id: 77506, en: Set volume of background music and various sound effects.}
+- {id: 77507, en: Set volume for character voices.}
+- {id: 77508, en: 'Set volume of environmental sound effects, such as wind and rain.'}
+- {id: 77509, en: Restore all default audio settings.}
+- {id: 77510, en: Close this interface. Settings will be saved automatically.}
+- {id: 77511, en: Set the distance of sound effects in 3-D environments. Sliding the bar left deepens the impression of hearing from the character's perspective.}
+- {id: 77601, en: Toggle inversion for vertical control of first-person camera.}
+- {id: 77602, en: Toggle inversion for horizontal control of first-person camera.}
+- {id: 77603, en: Toggle inversion for vertical control of third-person camera.}
+- {id: 77604, en: Toggle inversion for horizontal control of third-person camera.}
+- {id: 77605, en: Narrow or widen the field of view for the third-person camera.}
+- {id: 77606, en: Set the vertical positioning of the camera.}
+- {id: 77607, en: Toggle automatic target locking of NPCs being spoken to as part of cutscene events.}
+- {id: 77608, en: Clear saved camera position and restore default setting.}
+- {id: 77609, en: Save current camera position as default camera position.}
+- {id: 77610, en: Close this interface. Settings will be saved automatically.}
+- {id: 77611, en: Set various camera options.}
+- {id: 77612, en: Restore all default camera settings.}
+- {id: 77613, en: Set the manual rotation speed of the camera when in third-person.}
+- {id: 77614, en: Set the movement range for the camera during target lock.}
+- {id: 77701, en: Set keyboard to Type A (FFXIV standard).}
+- {id: 77702, en: Set keyboard to Type B (MMORPG standard).}
+- {id: 77703, en: Keyboard settings related to camera controls.}
+- {id: 77704, en: Keyboard settings related to character controls.}
+- {id: 77705, en: Keyboard settings related to targeting controls.}
+- {id: 77706, en: Other various keyboard settings.}
+- {id: 77707, en: List of keys that cannot be freely mapped.}
+- {id: 77708, en: Change the functions mapped to each key.}
+- {id: 77709, en: Close this interface. Settings will be saved automatically.}
+- {id: 77710, en: Keyboard settings related to user interface controls.}
+- {id: 77711, en: Keyboard settings related to the contents of the main menu.}
+- {id: 77712, en: Keyboard settings related to chat controls.}
+- {id: 77801, en: Restore default log settings.}
+- {id: 77802, en: Configure display settings for the first tab of log 1.}
+- {id: 77803, en: Configure display settings for the second tab of log 1.}
+- {id: 77804, en: Configure display settings for the third tab of log 1.}
+- {id: 77805, en: Configure display settings for the fourth tab of log 1.}
+- {id: 77806, en: Configure display settings for the first tab of log 2.}
+- {id: 77807, en: Configure display settings for the second tab of log 2.}
+- {id: 77808, en: Configure display settings for the third tab of log 2.}
+- {id: 77809, en: Configure display settings for the fourth tab of log 2.}
+- {id: 77810, en: Set the background transparency of log 1.}
+- {id: 77811, en: Set the background transparency of log 2.}
+- {id: 77812, en: Enable whether or not to display this log tab.}
+- {id: 77813, en: Set a custom name for this log tab.}
+- {id: 77814, en: Show all message types in this log tab.}
+- {id: 77815, en: Hide all message types in this log tab.}
+- {id: 77816, en: Log options such as display settings and font size.}
+- {id: 77817, en: Toggle sound effect for incoming /tells.}
+- {id: 77818, en: Set font size for log 1.}
+- {id: 77819, en: Set font size for log 2.}
+- {id: 77820, en: Set the background transparency of log 1.}
+- {id: 77821, en: Set the background transparency of log 2.}
+- {id: 77822, en: Toggle the automatic hiding of log 1 if inactive for 60 seconds.}
+- {id: 77823, en: Toggle the automatic hiding of log 2 if inactive for 60 seconds.}
+- {id: 77824, en: Set the text transparency of log 1.}
+- {id: 77825, en: Set the text transparency of log 2.}
+- {id: 77826, en: Toggle the display of individual damage figures in the log for weaponskills that strike multiple times.}
+- {id: 77901, en: Restore default log color settings.}
+- {id: 77902, en: Set the color of /say messages.}
+- {id: 77903, en: Set the color of /shout messages.}
+- {id: 77904, en: Set the color of /tell messages.}
+- {id: 77905, en: Set the color of /party messages.}
+- {id: 77906, en: 'Set the color of /linkshell \[1] messages.'}
+- {id: 77907, en: 'Set the color of /linkshell \[2] messages.'}
+- {id: 77908, en: 'Set the color of /linkshell \[3] messages.'}
+- {id: 77909, en: 'Set the color of /linkshell \[4] messages.'}
+- {id: 77910, en: 'Set the color of /linkshell \[5] messages.'}
+- {id: 77911, en: 'Set the color of /linkshell \[6] messages.'}
+- {id: 77912, en: 'Set the color of /linkshell \[7] messages.'}
+- {id: 77913, en: 'Set the color of /linkshell \[8] messages.'}
+- {id: 77914, en: Set the colors of log messages.}
+- {id: 78001, en: Return to previous menu without setting log colors.}
+- {id: 78002, en: Set the color of /say messages.}
+- {id: 78003, en: Set the color of /shout messages.}
+- {id: 78004, en: Set the color of /tell messages.}
+- {id: 78005, en: Set the color of /party messages.}
+- {id: 78006, en: 'Set the color of /linkshell \[1] messages.'}
+- {id: 78007, en: 'Set the color of /linkshell \[2] messages.'}
+- {id: 78008, en: 'Set the color of /linkshell \[3] messages.'}
+- {id: 78009, en: 'Set the color of /linkshell \[4] messages.'}
+- {id: 78010, en: 'Set the color of /linkshell \[5] messages.'}
+- {id: 78011, en: 'Set the color of /linkshell \[6] messages.'}
+- {id: 78012, en: 'Set the color of /linkshell \[7] messages.'}
+- {id: 78013, en: 'Set the color of /linkshell \[8] messages.'}
+- {id: 78101, en: Macro bars displayed when Ctrl is pressed.}
+- {id: 78102, en: Macro bars displayed when Alt is pressed.}
+- {id: 78103, en: First macro bar.}
+- {id: 78104, en: Second macro bar.}
+- {id: 78105, en: Third macro bar.}
+- {id: 78106, en: Fourth macro bar.}
+- {id: 78107, en: Fifth macro bar.}
+- {id: 78108, en: Name of this macro. Macro names are displayed on the macro bar.}
+- {id: 78109, en: Cut the entire macro for pasting. Information existing at the target location will be overwritten.}
+- {id: 78110, en: Set a custom icon for the selected macro. The icon will appear on the macro bar.}
+- {id: 78111, en: Copy entire text and icon of this macro. Pasting to another macro will cause any existing text to be overwritten.}
+- {id: 78112, en: Paste the cut/copied macro. Information existing at the target location will be overwritten.}
+- {id: 78113, en: First text command executed by this macro.}
+- {id: 78114, en: Second text command executed by this macro.}
+- {id: 78115, en: Third text command executed by this macro.}
+- {id: 78116, en: Fourth text command executed by this macro.}
+- {id: 78117, en: Fifth text command executed by this macro.}
+- {id: 78118, en: Sixth text command executed by this macro.}
+- {id: 78119, en: Seventh text command executed by this macro.}
+- {id: 78120, en: Eighth text command executed by this macro.}
+- {id: 78121, en: Ninth text command executed by this macro.}
+- {id: 78122, en: Tenth text command executed by this macro.}
+- {id: 78123, en: Create and edit original macros combining up to ten text commands.}
+- {id: 78124, en: Delete this macro.}
+- {id: 78201, en: Display icons from previous page.}
+- {id: 78202, en: Display icons from next page.}
+- {id: 78203, en: Return to previous menu without setting an icon.}
+- {id: 78302, en: Additional reward given for completed objectives.}
+- {id: 78303, en: View the reward obtained.}
+- {id: 78304, en: View the reward.}
+- {id: 78401, en: Names and number of current quests.}
+- {id: 78402, en: Names and number of current regional levequests.}
+- {id: 78403, en: Names and number of current local levequests.}
+- {id: 78404, en: Main scenario quest.}
+- {id: 78414, en: Blacksmith & Armorer quest.}
+- {id: 78429, en: View list of quests and levequests currently underway.}
+- {id: 78430, en: View list of completed main scenario quests.}
+- {id: 78431, en: View list of completed sidequests.}
+- {id: 78432, en: View list of completed gladiator quests.}
+- {id: 78433, en: View list of completed pugilist quests.}
+- {id: 78434, en: View list of completed marauder quests.}
+- {id: 78435, en: View list of completed lancer quests.}
+- {id: 78436, en: View list of completed archer quests.}
+- {id: 78437, en: View list of completed conjurer quests.}
+- {id: 78438, en: View list of completed thaumaturge quests.}
+- {id: 78439, en: View list of completed carpenter quests.}
+- {id: 78440, en: View list of completed blacksmith and armorer quests.}
+- {id: 78441, en: View list of completed goldsmith quests.}
+- {id: 78442, en: View list of completed leatherworker quests.}
+- {id: 78443, en: View list of completed weaver quests.}
+- {id: 78444, en: View list of completed alchemist quests.}
+- {id: 78445, en: View list of completed culinarian quests.}
+- {id: 78446, en: View list of completed miner quests.}
+- {id: 78447, en: View list of completed botanist quests.}
+- {id: 78448, en: View list of completed fisher quests.}
+- {id: 78449, en: Quest and levequest options.}
+- {id: 78451, en: Immortal Flames quest.}
+- {id: 78452, en: Order of the Twin Adder quest.}
+- {id: 78453, en: Display a list of completed Maelstrom quests.}
+- {id: 78454, en: Display a list of completed Immortal Flames quests.}
+- {id: 78455, en: Display a list of completed Order of the Twin Adder quests.}
+- {id: 78456, en: View list of up to the last 8 completed levequests.}
+- {id: 78457, en: View a list of completed warrior quests.}
+- {id: 78458, en: View a list of completed monk quests.}
+- {id: 78459, en: View a list of completed white mage quests.}
+- {id: 78460, en: View a list of completed black mage quests.}
+- {id: 78461, en: View a list of completed paladin quests.}
+- {id: 78462, en: View a list of completed bard quests.}
+- {id: 78463, en: View a list of completed dragoon quests.}
+- {id: 78488, en: View a list of cleared instanced raids.}
+- {id: 78489, en: View a list of other replayable cutscenes.}
+- {id: 78523, en: Reward for successful completion of this levequest.}
+- {id: 78524, en: Recommended class and level for this levequest.}
+- {id: 78525, en: City-state associated with this levequest.}
+- {id: 78526, en: Time limit for this levequest.}
+- {id: 78527, en: Location where this levequest is initiated.}
+- {id: 78528, en: Details of this levequest.}
+- {id: 78529, en: Faction associated with this levequest.}
+- {id: 78530, en: The cost in Guardian's Favor to activate Guardian's Aspect on this levequest.}
+- {id: 78531, en: Client of this levequest.}
+- {id: 78532, en: Number of requested items synthesized.}
+- {id: 78533, en: Number of synthesis attempts remaining on this levequest.}
+- {id: 78534, en: You have successfully completed this levequest before.}
+- {id: 78535, en: Current status of this quest.}
+- {id: 78536, en: List of items related to this quest.}
+- {id: 78537, en: Progression of this quest.}
+- {id: 78538, en: Display map showing locations and NPCs related to this quest.}
+- {id: 78539, en: Abandon this quest.}
+- {id: 78540, en: Select this levequest.}
+- {id: 78541, en: Return to previous menu.}
+- {id: 78543, en: Progression of this levequest.}
+- {id: 78545, en: Immortal Flames quest.}
+- {id: 78546, en: Order of the Twin Adder quest.}
+- {id: 78547, en: Use leve allowance to reattempt this regional levequest.}
+- {id: 78548, en: Abandon this regional levequest.}
+- {id: 78549, en: View levequest history.}
+- {id: 78550, en: Use leve allowance to reattempt this local levequest.}
+- {id: 78551, en: Abandon this local levequest.}
+- {id: 78552, en: Close this interface.}
+- {id: 78553, en: Accept this quest.}
+- {id: 78554, en: Exchange this leve.}
+- {id: 78555, en: Accept this leve.}
+- {id: 78601, en: Aetheryte of leve to be initiated.}
+- {id: 78602, en: Recommended level for leve to be initiated.}
+- {id: 78603, en: Return to previous menu.}
+- {id: 78604, en: Select aetheryte region of leve to be initiated.}
+- {id: 78605, en: The class requirement for this leve.}
+- {id: 78701, en: Cost of accepting the leve in faction credits.}
+- {id: 78702, en: Return to previous menu.}
+- {id: 78703, en: Select a levequest.}
+- {id: 78801, en: Set difficulty to the recommended level.}
+- {id: 78802, en: Set difficulty to 3 levels above the recommended level.}
+- {id: 78803, en: Set difficulty to 6 levels above the recommended level.}
+- {id: 78804, en: Set difficulty to 9 levels above the recommended level.}
+- {id: 78805, en: Set difficulty to 12 levels above the recommended level.}
+- {id: 78806, en: Return to previous menu.}
+- {id: 78807, en: Select levequest difficulty.}
+- {id: 78901, en: Difficulty of the selected levequest.}
+- {id: 78902, en: Faction and faction credit details of selected levequest.}
+- {id: 78903, en: Initiate selected levequest.}
+- {id: 78904, en: Return to previous menu without initiating levequest.}
+- {id: 78905, en: Name of selected levequest.}
+- {id: 79001, en: Name of current levequest.}
+- {id: 79002, en: Time remaining on current levequest.}
+- {id: 79003, en: Levequest objectives. Eliminate the designated number of targets.}
+- {id: 79004, en: Levequest objectives. Gather the designated item.}
+- {id: 79005, en: Levequest objectives. Protect the person or location specified for the designated length of time.}
+- {id: 79006, en: Levequest objectives to be completed in the allotted time.}
+- {id: 79101, en: Success of the current parley. Achieving a certain amount will result in victory.}
+- {id: 79102, en: Success of the current parley. Achieving a certain amount will result in victory.}
+- {id: 79103, en: You have obtained one item.}
+- {id: 79104, en: You have obtained one additional item.}
+- {id: 79105, en: You have obtained two additional items.}
+- {id: 79106, en: Time remaining to choose a topic.}
+- {id: 79107, en: Display a list of abilities to be used in parley.}
+- {id: 79108, en: Tiles will be played right to left.}
+- {id: 79109, en: Tiles will be played left to right.}
+- {id: 79110, en: Select an ability to be used in parley.}
+- {id: 79111, en: Return to the previous menu without selecting an ability.}
+- {id: 79112, en: Proposed parley reward of item or information.}
+- {id: 79113, en: Name of parley opponent.}
+- {id: 79114, en: Item required by you.}
+- {id: 79115, en: Item required by opponent.}
+- {id: 79116, en: Parley difficulty on a scale of one to five.}
+- {id: 79117, en: Begin parley of this topic.}
+- {id: 79119, en: Select a parley topic.}
+- {id: 79120, en: Current parley topic.}
+- {id: 79121, en: Current round and number of turns remaining.}
+- {id: 79201, en: Number assigned to this linkshell for chat purposes.}
+- {id: 79205, en: Online and total number of linkshell members.}
+- {id: 79206, en: Manage and view your linkshells.}
+- {id: 79207, en: Close this interface.}
+- {id: 79208, en: Change to /linkshell chat mode.}
+- {id: 79209, en: View a list of this linkshell's members.}
+- {id: 79210, en: Activate this linkshell.}
+- {id: 79211, en: Set linkshell to inactive.}
+- {id: 79212, en: Quit the linkshell.}
+- {id: 79213, en: Return to the previous menu.}
+- {id: 79215, en: Online and total number of linkshell members.}
+- {id: 79216, en: Return to the previous menu.}
+- {id: 79217, en: This member is online.}
+- {id: 79219, en: Open a /tell prompt to this player.}
+- {id: 79220, en: Send a party invite to this player.}
+- {id: 79221, en: That party member is currently offline.}
+- {id: 79222, en: Appoint this player as linkshell leader.}
+- {id: 79223, en: Remove this player from the linkshell leader position.}
+- {id: 79224, en: Remove this player from the linkshell.}
+- {id: 79225, en: Return to the previous menu.}
+- {id: 79226, en: Input the name of the linkshell to be created.}
+- {id: 79227, en: Cancel linkshell creation.}
+- {id: 79228, en: Use the designated name and continue.}
+- {id: 79229, en: Change linkshell name to the name designated.}
+- {id: 79230, en: Cancel linkshell renaming.}
+- {id: 79231, en: Create a linkshell crest.}
+- {id: 79232, en: Use the selected crest and continue.}
+- {id: 79233, en: Change to the selected crest.}
+- {id: 79234, en: Return to the previous menu.}
+- {id: 79235, en: Cancel linkshell creation.}
+- {id: 79236, en: Return to the previous menu.}
+- {id: 79237, en: Final confirmation for creating a linkshell.}
+- {id: 79238, en: Final confirmation for disbanding a linkshell.}
+- {id: 79239, en: Crest of the selected linkshell.}
+- {id: 79240, en: Name of the selected linkshell.}
+- {id: 79241, en: Finalize the creation of a new linkshell.}
+- {id: 79242, en: Disband the linkshell.}
+- {id: 79243, en: Return to the previous menu.}
+- {id: 79244, en: Return to the previous menu without disbanding the linkshell.}
+- {id: 79245, en: Cancel linkshell creation.}
+- {id: 79301, en: Your current anima.}
+- {id: 79302, en: Anima required to teleport to the designated aetheryte.}
+- {id: 79303, en: Select an aetheryte as a teleport destination.}
+- {id: 79304, en: Close this interface.}
+- {id: 79502, en: Your total achievement points earned.}
+- {id: 79503, en: Click to open the Achievements interface.}
+- {id: 79504, en: View a list of achievements for each category.}
+- {id: 79509, en: Assign yourself a title from among those you have been awarded via achievements.}
+- {id: 79510, en: You have yet to be awarded a title.}
+- {id: 79601, en: The number of players matching your search conditions.}
+- {id: 79602, en: Search by online status.}
+- {id: 79603, en: 'Search by class, or preferred class if seeking a party.'}
+- {id: 79604, en: Search by job associated with specified class.}
+- {id: 79605, en: 'Search by level, or level of preferred class if seeking a party.'}
+- {id: 79606, en: Search by current location.}
+- {id: 79607, en: Search by Grand Company of allegiance.}
+- {id: 79608, en: Search by language.}
+- {id: 79609, en: Begin searching with the specified conditions.}
+- {id: 79610, en: Reset search conditions to default.}
+- {id: 79611, en: Set your language.}
+- {id: 79612, en: Your current location.}
+- {id: 79613, en: Set your online status.}
+- {id: 79614, en: Set your preferred class when seeking a party.}
+- {id: 79615, en: Write a comment about yourself that will appear in search results.}
+- {id: 79618, en: Player's current location.}
+- {id: 79619, en: Player's online status.}
+- {id: 79620, en: Player's preferred class.}
+- {id: 79621, en: Player's search comment.}
+- {id: 79622, en: Classes and levels the player has attained. Current class is highlighted.}
+- {id: 79623, en: Jobs the player has attained. Unlocked jobs are highlighted.}
+- {id: 79624, en: Send a /tell message to this player.}
+- {id: 79625, en: Invite this player to join your party.}
+- {id: 79626, en: Player's online status.}
+- {id: 79628, en: Player's current class and level.}
+- {id: 79630, en: Player's current location.}
+- {id: 79631, en: Player's search comment.}
+- {id: 79632, en: Player's Grand Company of allegiance.}
+- {id: 79633, en: Player's preferred class.}
+- {id: 79634, en: Reset search conditions to default.}
+- {id: 100002, en: No update is available. Returning to title screen...}
+- {id: 100007, en: Downloading version update files. Please wait.}
+- {id: 100011, en: Ready to update.}
+- {id: 100013, en: 'Cancel version update and end FINAL FANTASY XIV?'}
+- {id: 100028, en: Preparing to download...}
+- {id: 100042, en: I agree to the terms of the software license agreement.}
+- {id: 100043, en: I do not agree to the terms of the software license agreement.}
+- {id: 100050, en: 'Cancel the version update?'}
+- {id: 100053, en: You are a chat-restricted user.}
+- {id: 100110, en: 'SQUARE ENIX CO., LTD. All Rights Reserved.'}
+- {id: 100121, en: Server not responding.}
+- {id: 100124, en: Connecting to server...}
+- {id: 100126, en: 'This World is currently experiencing unusually heavy traffic. Login slots will become available to players in the order in which they are queued. We apologize for any inconvenience, and ask for your patience and understanding.'}
+- {id: 100130, en: 'The option associated with this character has expired. To reactivate it, access the Option List from the FINAL FANTASY XIV Service Account page.'}
+- {id: 100132, en: 'Exploring Eorzea is a thrilling experience. During your time here, you will be able to talk, join, and adventure with many other individuals in an experience that is unique to online games. That being said, we have no desire to see your real life suffer as a consequence. Please do not forget your family, your friends, your school, or your work. Do you wish to continue?'}
+- {id: 100133, en: The character name must be changed.}
+- {id: 100136, en: Unable to select World due to high population.}
+- {id: 100137, en: Unable to establish connection to World. Please visit the FINAL FANTASY XIV Lodestone website for current World status information.}
+- {id: 100138, en: Unable to select World due to ongoing maintenance. Please visit the FINAL FANTASY XIV Lodestone website for current World status information.}
+- {id: 100139, en: Names must be between 3--15 characters in length.}
+- {id: 100140, en: Names must be at least 3 characters in length.}
+- {id: 100143, en: 'Gamepad settings not detected. To configure settings, exit the game and select the Gamepad option from the FINAL FANTASY XIV Config main menu.'}
+- {id: 100152, en: Select an account to use.}
+- {id: 100170, en: Retainer settings saved.}
+- {id: 100171, en: Select the character whose retainer settings you wish to edit.}
+- {id: 100175, en: Edit your retainer settings.}
+- {id: 100182, en: 'Save changes to retainer settings?'}
+- {id: 100183, en: The number of retainers now equals the number of active retainer options.}
+- {id: 100184, en: Retainer settings saved.}
+- {id: 100186, en: 'The game may now be launched. Finish editing retainer settings? Note: Service account options must be changed before retainer settings can be edited.'}
+- {id: 100189, en: This account has one free retainer available.}
+- {id: 100193, en: Names must be between 3--24 characters in length.}
+- {id: 100196, en: Retainer's name changed.}
+- {id: 100202, en: Select a FINAL FANTASY XIV account to log in with.}
+- {id: 100203, en: Create a new account.}
+- {id: 100204, en: Return to account selection screen.}
+- {id: 100205, en: Select a character.}
+- {id: 100218, en: 'Create this character?'}
+- {id: 100253, en: Please select the character you wish to delete.}
+- {id: 100254, en: Please select the account with which you wish to log in.}
+- {id: 100255, en: The name you have entered already exists.}
+- {id: 100256, en: Time has expired. Please enter your choices again.}
+- {id: 100258, en: '* Character creation is currently under development.'}
+- {id: 100259, en: 'How do I create additional characters?'}
+- {id: 100269, en: Moon of nameday not yet selected.}
+- {id: 100270, en: Sun of nameday not selected.}
+- {id: 100271, en: Guardian not selected.}
+- {id: 100272, en: Name not yet input.}
+- {id: 100273, en: Connecting to server...}
+- {id: 100276, en: 'Players with a pre-existing character from FINAL FANTASY XI may elect to use their character''s name. Would you like to do so? WARNING! - Should you choose to import your FINAL FANTASY XI character''s name, you will be assigned that character''s World name as your new surname.'}
+- {id: 100277, en: 'Note: Your server name will appear as your character''s default surname.'}
+- {id: 100278, en: Select a name to import.}
+- {id: 100282, en: 'Note: Imported names cannot be edited. To input a new name, select Cancel.'}
+- {id: 100283, en: 'A display error occurred, but your character data has been saved. Enter the game to remedy this issue.'}
+- {id: 100284, en: 'Unfinished character creation data detected. Recover this data?'}
+- {id: 100285, en: 'Saved character creation data detected. Load this data?'}
+- {id: 100286, en: That name cannot be used. Please input a new one.}
+- {id: 100289, en: 'Save current character data?'}
+- {id: 100290, en: Select a save slot.}
+- {id: 100293, en: 'Slot contains character data. Overwrite?'}
+- {id: 100294, en: Character data saved.}
+- {id: 100299, en: Unable to connect to World server. Please visit the FINAL FANTASY XIV Official Site for details.}
+- {id: 100451, en: Please continue reading for information on how to create additional characters.}
+- {id: 100452, en: Please be careful when selecting a World.}
+- {id: 100453, en: Players who wish to play FINAL FANTASY XIV together with their friends must be sure that their characters are located on the same World.}
+- {id: 100454, en: 'If necessary, please bookmark this page and then confirm which World you would like to join.'}
+- {id: 100455, en: 'The character creation process can be saved at any point prior to completion. Up to three settings can be saved in this manner, allowing you to compare various elements and appearances before deciding upon your ideal character.'}
+- {id: 100457, en: '1. First, shut down and relaunch FINAL FANTASY XIV. Continue to the Login Screen pictured in the first image shown.'}
+- {id: 100458, en: '2. Next, select the option labeled Player Agreement, as shown in the second image.'}
+- {id: 100459, en: '3. Lastly, select the option labeled Additional Character Agreement, as pictured in the third image, to purchase your additional character. After doing so, you will now be able to create your new character.'}
+- {id: 100460, en: Playing several of the available in-game classes allows you to experience and enjoy the world of FINAL FANTASY XIV in a variety of ways.}
+- {id: 100464, en: Both given name and surname must be between 3-15 characters in length.}
+- {id: 100465, en: Please input both a given name and surname containing 3-15 characters.}
+- {id: 100466, en: Please input both a given name and surname containing 3-15 characters.}
+- {id: 100467, en: You have not yet purchased a character.}
+- {id: 100468, en: You must have purchased at least one character to play FINAL FANTASY XIV.}
+- {id: 100471, en: Choosing a World with a low population may improve your gameplay experience.}
+- {id: 100501, en: Select a character with which to log in.}
+- {id: 100502, en: Select your character's race.}
+- {id: 100503, en: Select your character's clan.}
+- {id: 100504, en: Customize your character's appearance.}
+- {id: 100505, en: Select your character's nameday and guardian.}
+- {id: 100506, en: Select your character's beginning discipline and class.}
+- {id: 100507, en: Enter your character's name.}
+- {id: 100508, en: Select your character's starting destination.}
+- {id: 100509, en: Display information on multiple characters.}
+- {id: 100511, en: Return to title screen.}
+- {id: 100512, en: Select an account.}
+- {id: 100513, en: Select a character to delete.}
+- {id: 100514, en: Select your character's World.}
+- {id: 100515, en: Select your character's basic appearance.}
+- {id: 100516, en: 'Accept these settings?'}
+- {id: 100517, en: Select a character.}
+- {id: 101002, en: 'The Hyur are said to have first traveled to Eorzea from her surrounding continents and islands. Some one thousand years and three great migratory waves later, they are now the most populous of all the civilized races. They exhibit a relatively modest physique, both in height and build, and are known for their peculiarly short, rounded ears. Hyur are well-suited for traveling long distances by foot, a trait thought to account for their swift proliferation. Their espousal of an eclectic variety of languages and traditions is a legacy of their diverse heritage--as is their resulting lack of a unified cultural identity.'}
+- {id: 101003, en: 'In former times, the Elezen were the sole inhabitants of Eorzea, claiming dominion over her. Traditionally a nomadic people, the tall, slender Elezen believed the realm to be theirs by divine right--a gift from the Twelve themselves. Unfortunately, this belief made the eventual appearance of the Hyur in their multitudes akin to an invasion, and a long history of conflict ensued. Ultimately, the Elezen diverged into the two clans that exist today. The Wildwood Elezen took to the forests in their ongoing fight to protect their homeland against the encroaching Hyur, while the Duskwight Elezen withdrew to caves and subterrane, opting instead to avoid all contact with any but their own.'}
+- {id: 101004, en: 'A wee people sporting short, rotund bodies, the Lalafell appear as no more than children to the eyes of most. Many of these nimble little folk hail from the islands of the south seas, where they practice a simple agricultural lifestyle. It was not until the opening of maritime trade routes that the gradual migration of Lalafell to Eorzea began. Now one of the most well-established races in the realm, Lalafell can be found in great numbers in nearly every city. Though Lalafellin culture places great emphasis on blood relations, individuals are known for getting along amicably with members of all races.'}
+- {id: 101005, en: 'The ancestors of the Miqo''te made their way to Eorzea during the Age of Endless Frost, traversing the frozen seas in pursuit of the wildlife upon which they subsisted. Adaptation to a hunting lifestyle has fashioned them with a keen sense of smell, powerful legs, and a tail which provides them with exceptional balance. Miqo''te are known to be very territorial, and many individuals tend to lead solitary lifestyles, particularly males. The few Miqo''te who have made the transition to life in Eorzean society are predominantly female.'}
+- {id: 101006, en: 'Known for their brawny builds and piercing eyes, the Roegadyn are the largest and most rugged of Eorzea''s races. The majority of the realm''s Roegadyn belong to the Sea Wolf clan, a maritime people who earn their keep on or by the sea, be it as sailors, fishermen, or pirates. Comparatively fewer in number are the Hellsguard, who are known for their more earnest demeanors, and can often be found working as bodyguards and smithies.'}
+- {id: 101102, en: 'The Midlander clan comprises over half of the total population of Eorzea''s Hyur. They have established themselves throughout every city in the realm and lead lives as diverse as their heritage. Trained in letters from infancy, the Midlanders are generally more educated than many of the other races and clans. Despite the fact that males tend to be slightly taller than females, there are no significant differences between the genders.'}
+- {id: 101103, en: 'The Midlander clan comprises over half of the total population of Eorzea''s Hyur. They have established themselves throughout every city in the realm and lead lives as diverse as their heritage. Trained in letters from infancy, the Midlanders are generally more educated than many of the other races and clans. Despite the fact that females tend to be slightly shorter than males, there are no significant differences between the genders.'}
+- {id: 101104, en: 'The Highlanders were the first of the Hyur to reach Eorzea. Their name derives from their long tradition of building strongholds in the mountains. Compared to their Midland brethren, the Highlanders are noticeably larger in build. They adhere to the doctrine of the Twelve, and are devout followers of Rhalgr, the Destroyer. Ancient Highlander practices of tattooing and tooth filing are still very much alive today. Of late, Highlanders have become an increasingly rare sight in Eorzea, their number represented almost exclusively by those who fled Ala Mhigo after its fall and now work in the other city-states as mercenaries and sellswords.'}
+- {id: 101105, en: 'For hundreds of years the Wildwood Elezen have lived in the relative safety of Eorzea''s lush forests. They are blessed with extremely keen eyesight--a contributing factor to their famous talent for archery. With the formation of Eorzea''s governments, many Wildwood ventured forth from the forests, drawn either to the exhilarating cosmopolitanism of the cities or the simple nomadism of the plains. There is minimal dimorphism between the two genders, though males are generally considered to be milder and more chivalrous in demeanor. Among their Duskwight brethren, Wildwood Elezen are referred to as Greens, for their love of the forest.'}
+- {id: 101106, en: 'For hundreds of years the Wildwood Elezen have lived in the relative safety of Eorzea''s lush forests. They are blessed with extremely keen eyesight--a contributing factor to their famous talent for archery. With the formation of Eorzea''s governments, many Wildwood ventured forth from the forests, drawn either to the exhilarating cosmopolitanism of the cities or the simple nomadism of the plains. There is minimal dimorphism between the two genders, though females are generally considered to be wiser and more intellectual in demeanor. Among their Duskwight brethren, Wildwood Elezen are referred to as Greens, for their love of the forest.'}
+- {id: 101107, en: 'Centuries ago, a number of Elezen sought out a life of peace and seclusion in the depths of Eorzea''s caves and caverns. Today, they are called the Duskwight, though to their Wildwood cousins they are known simply as the Greys, after their preference for darkness and stone. As part of their physical adaptation, the Duskwight have developed an acute sense of hearing, capable of detecting the faintest of sounds. This natural gift grants them an uncanny awareness, which many have put to exemplary use in the field of hand-to-hand combat. The cave-dwelling ways of the Duskwight persist today, with some among them turning to robbery and pillaging to survive, earning them the scorn of their woodland relatives. There are few differences between the genders, but Duskwight males are often regarded as being the more stern and authoritative of the two.'}
+- {id: 101108, en: 'Centuries ago, a number of Elezen sought out a life of peace and seclusion in the depths of Eorzea''s caves and caverns. Today, they are called the Duskwight, though to their Wildwood cousins they are known simply as the Greys, after their preference for darkness and stone. As part of their physical adaptation, the Duskwight have developed an acute sense of hearing, capable of detecting the faintest of sounds. This natural gift grants them an uncanny awareness, which many have put to exemplary use in the field of hand-to-hand combat. The cave-dwelling ways of the Duskwight persist today, with some among them turning to robbery and pillaging to survive, earning them the scorn of their woodland relatives. There are few differences between the genders, but Duskwight females are often regarded as being the more passionate and unyielding of the two.'}
+- {id: 101109, en: 'The flat landscapes of the Plainsfolk''s home islands are dotted with the clan''s traditional thatched huts, beneath which lie intricate networks of underground passageways. Their distinct hair coloration--a myriad of earthy and grassy tones--helps them to blend in well with their environment, acting as an effective camouflage against would-be attackers. The long, pointy ears of the Plainsfolk are extremely sensitive, said to be able to detect the faintest scampering of the prairie''s various fauna. They are a clever and opportunistic people, and crafty with their words. These traits have helped the Plainsfolk excel in the arena of business. The generally accepted view of Plainsfolk males is that they are a cheerful lot, with a weakness for festivals and celebrations.'}
+- {id: 101110, en: 'The flat landscapes of the Plainsfolk''s home islands are dotted with the clan''s traditional thatched huts, beneath which lie intricate networks of underground passageways. Their distinct hair coloration--a myriad of earthy and grassy tones--helps them to blend in well with their environment, acting as an effective camouflage against would-be attackers. The long, pointy ears of the Plainsfolk are extremely sensitive, said to be able to detect the faintest scampering of the prairie''s various fauna. They are a clever and opportunistic people, and crafty with their words. These traits have helped the Plainsfolk excel in the arena of business. The generally accepted view of Plainsfolk females is that they are a vibrant lot, with a penchant for excessive conversation.'}
+- {id: 101111, en: 'Perhaps the most unique characteristic of the Dunesfolk is their native dwellings--structures affixed to the backs of large beasts of burden. It is in this way that they are able to traverse the vast desert expanses of the islands which they call home. The luminous eyes of the Dunesfolk are a result of a glossy, protective layer which covers the pupil, an evolutionary response to the region''s glaring sunlight. Many individuals wear a small, traditional gemstone on their forehead, a symbol of their zodiacal sign. They are adamant about scholasticism, placing the advancement of knowledge before all else. Other races tend to perceive male Dunesfolk as introverts who care more for books than the goings-on of the realm.'}
+- {id: 101112, en: 'Perhaps the most unique characteristic of the Dunesfolk is their native dwellings--structures affixed to the backs of large beasts of burden. It is in this way that they are able to traverse the vast desert expanses of the islands which they call home. The luminous eyes of the Dunesfolk are a result of a glossy, protective layer which covers the pupil, an evolutionary response to the region''s glaring sunlight. Many individuals wear a small, traditional gemstone on their forehead, a symbol of their zodiacal sign. They are adamant about scholasticism, placing the advancement of knowledge before all else. Other races tend to perceive female Dunesfolk as gentle souls with a love for fortune-telling and divination.'}
+- {id: 101113, en: 'The self-proclaimed Seekers of the Sun are the diurnal clan of the Miqo''te race. Their preference for the warm light of day pervades all aspects of their culture, as is apparent in their devout reverence for Azeyma the Warden, goddess of the sun. They are perhaps known best for their striking eyes--the result of their vertically aligned pupils and faintly colored irises. It is also not uncommon for their eyes to be disparately colored from birth, a trait considered auspicious amongst their kind. The Seekers are widely regarded as quick-witted and prone to action, and many exhibit a tendency to bore easily.'}
+- {id: 101114, en: 'The nocturnal among the Miqo''te have dubbed themselves the Keepers of the Moon. Shying from the garish light of day, they revel in the shroud of night, with most offering their piety to Menphina the Lover, goddess of the moon. They are distinguishable from their diurnal cousins by their darker fur, larger ears, rounder eyes, more pronounced canines, and longer, skinnier tails. The ritual application of war paint to the face is still regularly practiced, as it is believed the vivid colors grant lunar powers. The Keepers are known for their reticent and brooding personalities, but are also respected and sometimes feared for their tenacity.'}
+- {id: 101115, en: 'Long ago, no vessel or coastal village was safe from the fury of the Sea Wolves and their maritime brand of brutality. The mere mention of the clan was enough to strike fear into the hearts of any who drew their livelihood from the sea. The Sea Wolves originally hail from the islands of the far north seas, where they still subsist as fishermen and women. It was not until the large-scale deployment of Limsa Lominsa''s armada that the Sea Wolves'' appetite for piracy diminished. Now, it is not uncommon to see them employed as sailors or naval mercenaries on all manner of vessels. They are typically open-minded, and blessed with a healthy sense of humor and booming laughter, which can be heard echoing around the alehouses of most ports.'}
+- {id: 101116, en: 'The Hellsguard are a Roegadyn clan with body and mind tempered by the unforgiving heat of the volcanic regions they inhabit. Believing these mountains of flame to be gates to the underworld, their line has for centuries stood vigil to prevent the passage of souls back to the realm of the living. As the harsh environs of their homelands produce little sustenance, the second- and third-born are often sent forth from their mountain villages, with many and more making their way to the great cities. It is there that their sheer girth and steely demeanors place them in high demand as soldiers and sellswords, allowing the young of even the largest families to surpass their elder siblings in prosperity.'}
+- {id: 101201, en: 'Followers of this discipline devote themselves to the mastery of weapons and the wars waged with them. Through rigorous physical training, they hone their minds and bodies into instruments of combat, ever ready to make a decisive contribution to the cycle of conflict which plagues Eorzea.'}
+- {id: 101202, en: 'The path of magic beckons to those with a restless desire to study and command sorcery in all its forms. Its adherents use artifacts and relics to call upon and channel forces within themselves and the aether around them, weaving their destructive and restorative spells in the service of Eorzea.'}
+- {id: 101203, en: 'These harvesters of nature''s bounty utilize an array of tools in their work with all forms of plants and minerals. Their trade encompasses knowledge of all of Hydaelyn''s natural resources, be it in a cultivated garden or the great outdoors. As a cornerstone of Eorzea''s economy, their impact on her inhabitants can hardly be overstated.'}
+- {id: 101204, en: 'For crafters, the art of synthesis is at the very core of their way of life, driving their industry. They employ a veritable arsenal of tools in working everything from the most delicate cloth to the most resilient metal. Through their labors, the traditions of Eorzea are kept alive, and her culture preserved.'}
+- {id: 101301, en: 'The path of the pugilist is one of incessant training aimed at mastering the traditional techniques of hand-to-hand combat. Though they command formidable power when unarmed, they are wont to use metal, leather, and bone weaponry to maximize their destructive potential. Their preference for fighting at close quarters makes negotiating distances an absolute necessity. Many among them accomplish this by using throwing weapons such as the chakram to momentarily daze their enemies while they move in for the kill.'}
+- {id: 101302, en: 'Gladiators specialize in the handling of all manner of one-handed blades, from daggers to longswords, be they single- or double-edged, straight or curved. A defining characteristic of the guild is its emphasis on diverse combat tactics, training its members to bring their martial skills to bear in any situation. As such, there are practitioners who marry sword with shield, seeking to defend their fellow companions. Others opt for an empty off hand, choosing instead to focus entirely on their sword arm. In all instances, the ages-old art of the sword makes the gladiator a formidable adversary in any encounter.'}
+- {id: 101303, en: 'The marauder is a combat specialist whose weapon of choice is the greataxe--a fearsome arm emblematic of Eorzea''s pirates. Their approach to battle is one of brute force, relying on strength and steel to crush enemies and sunder weapons. They are highly sought after for their ferocity and intimidating presence, and are often employed to hunt down monsters plaguing the land, or to turn the tide of battle between warring nations. Throwing axes such as the francisca supplement the marauders'' arsenal, making them fearsome adversaries even at range.'}
+- {id: 101304, en: 'The enduring popularity of the bow is a testament to its elegant design, but this simple weapon would be of little worth without the surpassing skill of those who master it--the archers. Projectile techniques such as high-angle fire enable archers to assail their foes with deadly precision even at great distances. Constant assessment of the battlefield enables them to carefully determine the most advantageous ground from which to loose, as well as the nature of the arrows best suited to their enemy. Together with the longbow sentries of the Elezen military, the shortbow hunters among the Miqo''te are widely regarded as most skilled with the bow. The guild''s teachings cover a variety of projectile weapons, down to the simplest throwing rock.'}
+- {id: 101305, en: 'The strategy of the lancers is to outrange and fluster opponents with their long, two-handed polearms, peppering them with a barrage of thrusting attacks. They are trained with a number of weapons, giving a diversity to their attacks that makes them extremely versatile combatants. In former times, the longspear saw the most widespread use, due in great part to the influence of the proud lancer legions of Ala Mhigo. Since then, the guild has greatly expanded its armories to include a variety of weaponry, such as the throwing javelin.'}
+- {id: 101306, en: 'Conjury calls upon elemental forces present in nature and concentrates them to a potency at which spells can be weaved. Through practiced meditation on the essences of creation, conjurers draw forth and absorb aether from their immediate surroundings. A wand or cane made from unworked wood is then utilized to focus the aether until it manifests as the desired spell. The seat of the Conjurers'' Guild lies at the Stillglade Fane in Gridania, where the voices of Eorzea''s elementals are said to be most powerful.'}
+- {id: 101307, en: 'In the hands of a skilled practitioner, thaumaturgy can be a force of terrifying destruction. At the heart of this school of magic lies the ability to call forth and command the latent aether within oneself through deep introspection. To then mold that aether into sorcery, the thaumaturge makes use of a scepter or staff, within which is housed a medium--a natural stone imbued with magical properties. The guild is centered at the Arrzaneth Ossuary in Ul''dah, within whose hallowed halls are said to reside powers of life, death, and the beyond.'}
+- {id: 101308, en: 'The Miners'' Guild is responsible for the excavation and handling of Eorzea''s mineral wealth, whether it be ores, fossils, or precious stones. It should come as no surprise, then, that their most eager customers are the realm''s blacksmiths and goldsmiths. To fully master the advanced techniques developed by the great mining nation of Ul''dah, miners must undertake a wide range of tasks, from the meticulous prospecting of the most minute deposits to large-scale civil engineering. The guild staunchly maintains that Hydaelyn''s landmasses are subject to a phenomenon known as continental drift, and many among its ranks take for their patron deity Oschon, the Wanderer. The primary tool of the miner is the pickaxe.'}
+- {id: 101309, en: 'The botanist''s profession encompasses the procurement of resources from all forms of plant life. This includes harvesting various vegetables and grains, tending to fruit-bearing trees, gathering wild grasses, cultivating fibrous plants for use in textiles, cutting lumber to supply the carpentry trade, and more. This wide range of raw materials draws the custom of various other guilds, notably the Carpenters'', Weavers'', Alchemists'', and Culinarians''. Botanists also attempt to educate others about the importance of achieving a symbiotic relationship with Eorzea''s plants, rather than carelessly stripping them of their useful parts. This is perhaps best exemplified by the revolutionary irrigation methods devised by Gridania, which first made low-impact, high-yield crop propagation possible. The primary tool of the botanist is the hatchet.'}
+- {id: 101310, en: 'Fishers are the harvesters of the realm''s marine and freshwater animal resources. The goods they obtain from their catch place them in direct dealings with both culinarians and goldsmiths. Be it from the shore of a sea, the bank of a river, or the deck of a boat, Eorzea''s anglers must constantly account for a wide range of factors to optimize their success, including season, time, place, tools, and bait. In addition, the sometimes perilous nature of desirable fishing holes, be they on or offshore, above or below ground, prompts many fishers to employ the protection of more combat-oriented professions. The primary tool of the fisher is the fishing rod.'}
+- {id: 101311, en: 'The foremost workers of wood, carpenters possess expert knowledge of the hardness, pliability, weight, and value of all types of timber. Their creed is to bring these natural traits to bear in the form of various wares, including utensils and furniture. Woodworking techniques were, and continue to be, developed and refined by the shipbuilding endeavors of Limsa Lominsa, as well as the towering architectural pursuits of Ishgard. However, it is in and around Gridania, home to the highest quality timber, that the craft''s greatest strides have been made. Gridanian carpentry produces everything from the masks used in their religious ceremonies to the enormous structures that make up their city. The primary tool of the carpenter is the handsaw.'}
+- {id: 101312, en: 'It is in the fires and on the anvils of Eorzea''s blacksmiths that weapons and tools of metal are crafted. Their work is in demand at all times in nearly every location, whether it be hammering the blade of a sword at the forge, or whetting the edge of an axe at camp. The tradition itself stretches back to the realm''s Age of Bronze, though the advanced metallurgical techniques passed on from master to apprentice today bear little resemblance to the simple practices of ancient times. The relatively recent birth of firearms has created an entirely new area of expertise which is being adopted with fervor by many ambitious members of the guild. The primary tool of the blacksmith is the cross-pein hammer.'}
+- {id: 101313, en: 'Armorers treat and work the malleable metals of Eorzea into all forms of armor. By binding together sheet, stud, and link, they are able to produce garb of plate and chain that has saved the lives of countless adventurers. Though the armor trade once fell within the realm of blacksmithing, advancements in both metallurgical techniques and material refinement led to its necessary specialization, and it is now recognized as an official profession by all nations. The primary tool of the armorer is the raising hammer.'}
+- {id: 101314, en: 'Goldsmithing is the practice of working precious metals and stones into a multitude of accessories that appeal to the Eorzean aesthetic. It also makes use of golds and silvers, rubies and sapphires, and a myriad of other materials to decorate weapons, armor, and tools. Due to the extreme value of the source materials being worked with, the guild has adopted a philosophy of "high risk, high return." This has given them a reputation for being laborious scrutinizers of market trends, always paying heed to the fluctuating economy. The primary tool of the goldsmith is the chaser hammer.'}
+- {id: 101315, en: 'The role of leatherworker entails not only the arduous production of various leathers, but also their subsequent combination into any of a variety of boots and belts, armor and accessories. The accomplished leatherworker is also adept at finding the choicest of furs and pelts to purchase from those hunters who sell such wares. Ever since the Elezen divulged their long-guarded leatherworking secrets, many goods have incorporated leather into their design, and the material is now in high demand. The primary tool of the leatherworker is the head knife.'}
+- {id: 101316, en: 'Weavers exercise the masterful manipulation of warp and weft to create their wares. From fiber to thread to cloth to garment, the entire process falls within their realm of expertise. In addition, to best serve the demands of their cloth-donning clientele, they must be aware of current fashions and styles, as well as predict future ones, if not be so bold as to set their own trends. Many among them are followers of Nymeia, the Weaver, who spins the fates of all of Eorzea''s children at her great loom. The primary tool of the weaver is the needle.'}
+- {id: 101317, en: 'The nature of the alchemical trade demands that its practitioners have intimate knowledge of all facets of existence, be they mineral, metaphysical, magical, or divine. Able to transmute the very essence of matter, alchemists are able to create anything from miracle medications to lethal toxins. The craft''s establishment as a tradition in Eorzea dates only to recent history. It was born primarily of ancient techniques and knowledge brought from the Near East, but has come to contain elements of Lalafellin herbalism and Miqo''te occultism as well. The primary tool of the alchemist is the alembic.'}
+- {id: 101318, en: 'Culinarians are craftspeople who have devoted themselves to the artistry of cuisine and all it entails. Through the careful manipulation of elements such as fire and water, they prepare the foods that sate the hunger of Eorzea''s masses. Despite the fact that the tradition is known to predate recorded history, it was not until recently that recipes were finally committed to writing in a bid to preserve their integrity. One of the guild''s proud heroes is the great naval leader and gourmet Mastcleaver of Limsa Lominsa, who famously served in the galleys of a host of Lominsan battleships. The primary tool of the culinarian is the skillet.'}
+- {id: 101401, en: 'Halone, mover of glaciers and goddess of war, is the guardian deity of Ishgard. She commands the element of ice and is associated with the first moon of the Eorzean calendar. Halone is the daughter of Rhalgr, and a bitter rival of Nophica. She is most often depicted as a relentless warrioress armed with a bronze greatshield. Her symbol is the three spears.'}
+- {id: 101402, en: 'Menphina is keeper of the twin moons and the goddess of love. She commands the element of ice and is associated with the second moon of the Eorzean calendar. Menphina is the sister of Azeyma, and the divine lover of Oschon. She is most often depicted as a maid carrying a round skillet. Her symbol is the full moon.'}
+- {id: 101403, en: 'Thaliak, ruler of rivers and wisdom and god of knowledge, is the guardian deity of Sharlayan. He commands the element of water and is associated with the third moon of the Eorzean calendar. Thaliak is the father of Llymlaen, and the teacher of Byregot. He is most often depicted as a reserved scholar holding an ashen staff. His symbol is the scroll.'}
+- {id: 101404, en: 'Nymeia is the watcher of celestial bodies and goddess of fate. She commands the element of water and is associated with the fourth moon of the Eorzean calendar. Nymeia is the younger sister of Althyk, and master of Rhalgr. She is most often depicted as a weaver donning a white, silken veil. Her symbol is the spinning wheel.'}
+- {id: 101405, en: 'Llymlaen, watcher of the seas and goddess of navigation, is the guardian deity of Limsa Lominsa. She commands the element of wind and is associated with the fifth moon of the Eorzean calendar. Llymlaen is the daughter of Thaliak, and the elder sister of Nophica. She is most often depicted as a strong fisherwoman wielding a long-bladed harpoon. Her symbol is the wave.'}
+- {id: 101406, en: 'Oschon is ruler of the mountains and god of wanderers and vagrants. He commands the element of wind and is associated with the sixth moon of the Eorzean calendar. Oschon is the brother of Nald''thal, and the close companion of Halone. He is most often depicted as a carefree ranger wielding a bow of yew. His symbol is the walking stick.'}
+- {id: 101407, en: 'Byregot is the purveyor of architecture and industry, and god of the arts. He commands the element of lightning and is associated with the seventh moon of the Eorzean calendar. Byregot is the elder brother of Halone, and pupil of Thaliak. He is most often depicted as an ardent smith with a two-headed hammer. His symbol is the hand.'}
+- {id: 101409, en: 'Azeyma is keeper of the sun and goddess of inquiry. She commands the element of fire and is associated with the ninth moon of the Eorzean calendar. Azeyma is the daughter of Althyk, and the elder sister of Menphina. She is most often depicted as a noble lady holding a golden fan. Her symbol is the radiant sun.'}
+- {id: 101410, en: 'Nald''thal, overseer of the underworld and god of commerce, is the guardian deity of Ul''dah. He commands the element of fire and is associated with the tenth moon of the Eorzean calendar. Nald''thal is the single manifestation of the deific twins Nald and Thal. He is most often depicted as a discerning merchant holding a balance. His symbol is the cowry, an ancient shell currency.'}
+- {id: 101411, en: 'Nophica, tender of soils and harvests and goddess of abundance, is the guardian deity of Gridania. She commands the element of earth and is associated with the eleventh moon of the Eorzean calendar. Nophica is the daughter of Azeyma, and the younger sister of Llymlaen. She is most often depicted as a jubilant farmer holding a scythe of steel. Her symbol is the spring leaf.'}
+- {id: 101412, en: 'Althyk is the surveyor of change and space and god of time. He commands the element of earth and is associated with the twelfth moon of the Eorzean calendar. Althyk is the father of Azeyma and Menphina, and elder brother to Nymeia. He is most often depicted as an austere emperor wielding a mythril greataxe. His symbol is the hourglass.'}
+- {id: 101501, en: 'On the southern coast of the island of Vylbrand, under the shadow of ancient cliffs worn by the relentless onslaught of the Rhotano Sea, lies the marine city-state of Limsa Lominsa. Said to be blessed by Llymlaen, the goddess of navigation, the city spans countless tiny islands connected by bridges of iron and wood, and has been dubbed the Navigator''s Veil by traveling bards who have espied her beauty from afar. The nation is a thalassocracy, with power lying in the hands of its leader, the Admiral. Its economy is driven primarily by shipping, but boasts lucrative shipbuilding, fishing, and smithing industries, as well. To maintain the safety of its maritime routes, the city employs a formidable navy known as the Knights of the Barracuda. Even so, pirate bands run rampant in nearby waters, reaving and pillaging.'}
+- {id: 101502, en: 'In the eastern reaches of the Aldenard landmass, home to vast, dense woodlands and coursing rivers, lies the forest nation of Gridania. The cityscape is a mosaic of labyrinthine waterways and great wooden structures, so gracefully constructed they seem a part of the surrounding environment. The Gridanian emphasis on natural harmony has led to its preeminence among Eorzea''s city-states in trades such as forestry, agriculture, carpentry, and leatherworking. Gridania is also home to the Wood Wailers, a militant band of polearm-wielding sentries charged with the protection of their homeland. The favored goddess of the citizenry is Nophica, the Matron, but great faith is also placed in the wisdom of the Seedseers--young oracles who guide the nation based on the will of the forest''s elementals.'}
+- {id: 101503, en: 'The bustling commercial hub of Ul''dah sits amid the desolate desert landscape of southern Aldenard. Organized around a central, dome-shaped citadel, the city''s towering fortifications and protective outer walls serve as a stark deterrent to would-be besiegers. Visitors from every corner of Eorzea travel to Ul''dah to partake of the city''s recreation, notably the famed fighting arena and gambling hall. Ul''dahn culture is known for its affluence, and the wealth of the nation comes in large part from its abundant mineral resources and clothcrafting industry. Though it is the sultana who claims sovereignty, true power is wielded by the Syndicate, a council sat by six of Ul''dah''s most elite and influential. Nald''thal is the nation''s patron deity, and two great halls devoted to his two aspects lie in the east and west of the city.'}

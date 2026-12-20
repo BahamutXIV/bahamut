@@ -1,0 +1,24 @@
+id: 140
+# Bahamut binding: zone group 101 lists 140 in the slot where groups 201 and 301
+# list 161 and 181 (xivl-client-data:docs/zone-group-place-rows.md), and the
+# Bridge layout prv_s0_hal01 has the primary name sea0Event01 while its map,
+# layout and quest marker rows carry region 202
+# (xivl-client-data:docs/bridge-map-identity.md), though no tracked table joins
+# either to zone 140.
+region_id: 202
+zone_name: 'sea0Event01'
+place_name: 'Sailors Ward'
+server_ip: '127.0.0.1'
+server_port: 1989
+class_path: '/Area/Zone/ZoneMasterSeaS0'
+# No capture names zone 140, and its music copies the Limsa Lominsa 133 day
+# music.
+day_music: 59
+night_music: 59
+battle_music: 0
+is_isolated: 0
+is_inn: 0
+can_ride_chocobo: 0
+can_stealth: 0
+is_instance_raid: 0
+load_nav_mesh: 0

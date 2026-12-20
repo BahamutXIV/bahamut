@@ -1,0 +1,49 @@
+guildleve_id: 5
+objective_mode: tutorial
+content_area_name: SimpleContentGL5
+# Placement, difficulty, actor presentation, and rewards below are Bahamut calibration.
+markers:
+  - index: 0
+    zone_id: 128
+    x: 27.970
+    y: 45.830
+    z: -35.470
+    radius: 15.0
+    anchor_battle_npc_id: 50005000 # Bahamut-authored private ring anchor; matching projection is in zone mobs data.
+  - index: 1
+    zone_id: 128
+    x: 31.970
+    y: 45.830
+    z: -35.470
+    radius: 15.0
+    anchor_battle_npc_id: 50005001 # Bahamut-authored private ring anchor; matching projection is in zone mobs data.
+  - index: 2
+    zone_id: 128
+    x: 29.970
+    y: 45.830
+    z: -39.470
+    radius: 15.0
+    anchor_battle_npc_id: 50005002 # Bahamut-authored private ring anchor; matching projection is in zone mobs data.
+# Generic existing PopulaceStandard actor class 1000001; unique IDs are Bahamut source identities.
+interaction_sources:
+  - stage_index: 0
+    actor_class_id: 1000001
+    unique_id: guildleve_5_evidence_00
+    marker_index: 0
+    aim_slot: 255
+    item_id: 0
+    quantity: 0
+  - stage_index: 1
+    actor_class_id: 1000001
+    unique_id: guildleve_5_evidence_01
+    marker_index: 1
+    aim_slot: 255
+    item_id: 0
+    quantity: 0
+  - stage_index: 2
+    actor_class_id: 1000001
+    unique_id: guildleve_5_evidence_02
+    marker_index: 2
+    aim_slot: 255
+    item_id: 0
+    quantity: 0

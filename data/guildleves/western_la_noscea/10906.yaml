@@ -1,0 +1,64 @@
+guildleve_id: 10906
+objective_mode: kill_all
+kill_objective_codes: [10061]
+content_area_name: SimpleContentGL10906
+# Actor classes carry the catalog display IDs; point, supply and defense members belong to no aim.
+target_actor_classes_by_aim:
+  - []
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - []
+  - []
+  - []
+  - []
+survive:
+  seconds: 300
+  radius: 30.0
+  x: -1968.996
+  y: 46.250
+  z: -1146.190
+  waves:
+    - at: 0
+      choices:
+        - [60906003, 60906004, 60906005, 60906006, 60906007]
+        - [60906008, 60906009, 60906010, 60906011, 60906012, 60906013]
+    - at: 60
+      choices:
+        - [60906014, 60906015, 60906016, 60906017, 60906018]
+        - [60906019, 60906020, 60906021, 60906022, 60906023, 60906024]
+    - at: 120
+      choices:
+        - [60906025, 60906026, 60906027, 60906028, 60906029]
+        - [60906030, 60906031, 60906032, 60906033, 60906034, 60906035]
+    - at: 180
+      choices:
+        - [60906036, 60906037, 60906038, 60906039, 60906040]
+        - [60906041, 60906042, 60906043, 60906044, 60906045, 60906046]
+    - at: 240
+      choices:
+        - [60906047, 60906048, 60906049, 60906050, 60906051]
+        - [60906052, 60906053, 60906054, 60906055, 60906056, 60906057]
+markers:
+  - index: 0
+    zone_id: 129
+    x: -1968.996
+    y: 46.250
+    z: -1146.190
+    radius: 15.0
+    anchor_battle_npc_id: 60906000
+  - index: 1
+    zone_id: 129
+    x: -1958.996
+    y: 46.250
+    z: -1146.190
+    radius: 15.0
+    anchor_battle_npc_id: 60906001
+  - index: 2
+    zone_id: 129
+    x: -1963.996
+    y: 46.250
+    z: -1141.190
+    radius: 15.0
+    anchor_battle_npc_id: 60906002

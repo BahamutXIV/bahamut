@@ -1,0 +1,60 @@
+guildleve_id: 12465
+objective_mode: kill_all
+content_area_name: SimpleContentGL12465
+kill_objective_codes: [10031]
+# Catalog mob display IDs use actor classes of the same name, a calibration.
+target_actor_classes_by_aim:
+  - [2207601]
+  - [2207601]
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [62465000, 62465001, 62465002, 62465003, 62465004, 62465005, 62465006, 62465007]
+  - [62465008, 62465009]
+  - []
+  - []
+aim_includes_earlier: true
+# Stage membership follows the catalog aims and the retail objective text.
+stages:
+  - [62465000, 62465001, 62465002, 62465003]
+  - [62465004, 62465005]
+  - [62465006, 62465007]
+  - [62465008, 62465009]
+runner:
+  battle_npc_id: 62465007
+  flee_at: 7
+  path:
+    - {x: 860.022, y: -11.923, z: 1086.769}
+    - {x: 855.019, y: -12.241, z: 1084.733}
+    - {x: 845.608, y: -12.556, z: 1081.209}
+    - {x: 833.269, y: -12.320, z: 1079.355}
+    - {x: 818.297, y: -12.044, z: 1090.288}
+    - {x: 821.363, y: -10.482, z: 1094.747}
+    - {x: 831.562, y: -8.592, z: 1093.814}
+    - {x: 842.576, y: -5.395, z: 1094.987}
+    - {x: 839.475, y: -2.332, z: 1106.073}
+    - {x: 828.480, y: -0.453, z: 1133.012}
+  stage: 3
+  marker: 1
+markers:
+  - index: 0
+    zone_id: 154
+    x: 898.800
+    y: -24.889
+    z: 1020.365
+    radius: 15.0
+    anchor_battle_npc_id: 62465018
+  - index: 1
+    zone_id: 154
+    x: 828.480
+    y: -0.453
+    z: 1133.012
+    radius: 15.0
+    anchor_battle_npc_id: 62465019
+  - index: 2
+    zone_id: 154
+    x: 895.717
+    y: -12.876
+    z: 1081.740
+    radius: 15.0
+    anchor_battle_npc_id: 62465020

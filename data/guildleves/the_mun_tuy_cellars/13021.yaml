@@ -1,0 +1,31 @@
+guildleve_id: 13021
+objective_mode: kill_all
+content_area_name: SimpleContentGL13021
+# Catalog display targets 3200104 use the listed classes of the same name.
+target_actor_classes_by_aim:
+  - [2200104]
+  - []
+  - []
+  - []
+markers:
+  - index: 0
+    zone_id: 157
+    x: -894.709
+    y: -16.953
+    z: -2065.039
+    radius: 15.0
+    anchor_battle_npc_id: 63021008
+  - index: 1
+    zone_id: 157
+    x: -884.709
+    y: -16.953
+    z: -2065.039
+    radius: 15.0
+    anchor_battle_npc_id: 63021009
+  - index: 2
+    zone_id: 157
+    x: -889.709
+    y: -16.953
+    z: -2060.039
+    radius: 15.0
+    anchor_battle_npc_id: 63021010

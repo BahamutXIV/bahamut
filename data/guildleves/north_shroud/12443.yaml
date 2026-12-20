@@ -1,0 +1,34 @@
+guildleve_id: 12443
+objective_mode: kill_for_items
+content_area_name: SimpleContentGL12443
+  # Aim 1: display target 3206202 Spriggan mapped to SpriteStandard actor class 2206202 for Bahamut calibration.
+target_actor_classes: [2206202]
+target_battle_npc_ids_by_aim:
+  - [62443000, 62443001, 62443002]
+  - []
+  - []
+  - []
+drops:
+  - {aim_slot: 0, chance: 70, min: 1, max: 1}
+markers:
+  - index: 0
+    zone_id: 152
+    x: -1057.000
+    y: 20.000
+    z: -1762.000
+    radius: 15.0
+    anchor_battle_npc_id: 62443003
+  - index: 1
+    zone_id: 152
+    x: -1041.000
+    y: 20.000
+    z: -1762.000
+    radius: 15.0
+    anchor_battle_npc_id: 62443004
+  - index: 2
+    zone_id: 152
+    x: -1049.000
+    y: 20.000
+    z: -1749.000
+    radius: 15.0
+    anchor_battle_npc_id: 62443005

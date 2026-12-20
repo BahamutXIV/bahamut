@@ -1,0 +1,5 @@
+-----------------------------------
+-- Quest: Don't Hate the Messenger (Gridania)
+-- Quest ID: 111631
+-- Quest Actor: Gcg105
+-----------------------------------

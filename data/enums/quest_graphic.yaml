@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: "src/common/protocol/game/s2c/0x00e3_set_actor_quest_graphic.h kSetActorQuestGraphic constants; MAP_ONLY has no C++ name and no research record names it"
+  native:
+    header: src/common/protocol/game/s2c/0x00e3_set_actor_quest_graphic.h
+    constants: kSetActorQuestGraphic
+  lua:
+    table: bahamut.questGraphic
+    value_format: hex
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/quest_graphic.lua
+      title: Quest Graphics
+
+values:
+  NONE: None
+  AVAILABLE: Quest
+  NO_GRAPHIC: NoGraphic
+  COMPLETE: QuestImportant
+
+lua_only:
+  MAP_ONLY: 0x5

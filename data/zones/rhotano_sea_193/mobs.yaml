@@ -1,0 +1,117 @@
+templates:
+  frenzied_aurelia:
+    id: 193000
+    pool: frenzied_aurelia
+    script: frenzied_aurelia
+    attributes:
+      private_area_name: SimpleContent30002
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  stahlmann:
+    id: 193001
+    pool: stahlmann
+    script: stahlmann
+    attributes:
+      private_area_name: SimpleContent30002
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 600
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  yshtola:
+    id: 193002
+    pool: yshtola
+    script: yshtola
+    attributes:
+      private_area_name: SimpleContent30002
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 500
+      mp: 0
+      allegiance: 1
+      spell_id: 27313
+      spell_damage: 100
+      spell_range: 20.0
+      cast_ms: 2000
+      recast_ms: 6000
+      cast_type: 2
+      despawn_on_condition_loss: true
+spawns:
+  193000:
+    template: frenzied_aurelia
+    at: [-0.020, 17.350, 14.240, -2.810]
+    level:
+    - 1
+    - 1
+    unique_id: Mob1
+    roams: true
+  193001:
+    template: frenzied_aurelia
+    at: [-3.020, 17.350, 14.240, -2.810]
+    level:
+    - 1
+    - 1
+    unique_id: Mob2
+    roams: true
+  193002:
+    template: frenzied_aurelia
+    at: [-6.020, 17.350, 14.240, -2.810]
+    level:
+    - 1
+    - 1
+    unique_id: Mob3
+    roams: true
+  193003:
+    template: stahlmann
+    at: [0.000, 16.350, 22.000, 3.000]
+    level:
+    - 1
+    - 1
+    unique_id: Stahlmann
+    roams: true
+  193004:
+    template: yshtola
+    at: [-8.000, 16.350, 6.000, 0.500]
+    level:
+    - 1
+    - 1
+    unique_id: Yshtola
+    roams: true

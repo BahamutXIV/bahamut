@@ -1,0 +1,25 @@
+aetheryte_landings:
+  - id: 1280095
+    place: 'Camp Ever Lakes'
+    position_x: -159.828
+    position_y: 222.037
+    position_z: 1154.810
+    rotation: 0.000
+  - id: 1280105
+    place: 'Teriggan''s Stand'
+    position_x: -1.000
+    position_y: 144.100
+    position_z: 1373.000
+    rotation: 0.000
+  - id: 1280106
+    place: 'Shepherd Peak'
+    position_x: -64.000
+    position_y: 185.100
+    position_z: 1924.000
+    rotation: 0.000
+  - id: 1280107
+    place: 'Fellwood'
+    position_x: -908.000
+    position_y: 191.700
+    position_z: 2162.000
+    rotation: 0.000

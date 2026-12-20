@@ -1,0 +1,34 @@
+guildleve_id: 4400
+objective_mode: gather_items
+content_area_name: SimpleContentGL4400
+gathering_sources:
+  - catalog_point_id: 2362
+    actor_class_id: 1200057
+    aim_slot: 0
+    x: -350.578
+    y: 180.537
+    z: -607.269
+    radius: 4
+    grade_by_difficulty: [1, 2, 3, 4, 5]
+markers:
+  - index: 0
+    zone_id: 170
+    x: -350.578
+    y: 180.537
+    z: -607.269
+    radius: 4.0
+    anchor_battle_npc_id: 54400011
+  - index: 1
+    zone_id: 170
+    x: -342.578
+    y: 180.537
+    z: -607.269
+    radius: 4.0
+    anchor_battle_npc_id: 54400012
+  - index: 2
+    zone_id: 170
+    x: -350.578
+    y: 180.537
+    z: -599.269
+    radius: 4.0
+    anchor_battle_npc_id: 54400013

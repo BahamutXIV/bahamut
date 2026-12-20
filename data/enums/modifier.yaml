@@ -1,0 +1,337 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: "server-internal ids; no client sheet; pin manifest is the source"
+  lua:
+    table: bahamut.modifier
+    order: declared
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/modifier.lua
+      title: Modifiers
+    - template: constants.h.j2
+      header: modifier.h
+      suffix: ModifierId
+
+values:
+  HP: 0
+  MP: 1
+  TP: 2
+
+  STRENGTH: 3
+  VITALITY: 4
+  DEXTERITY: 5
+  INTELLIGENCE: 6
+  MIND: 7
+  PIETY: 8
+
+  FIRE_RESISTANCE: 9
+  ICE_RESISTANCE: 10
+  WIND_RESISTANCE: 11
+  EARTH_RESISTANCE: 12
+  LIGHTNING_RESISTANCE: 13
+  WATER_RESISTANCE: 14
+
+  ACCURACY: 15
+  EVASION: 16
+  ATTACK: 17
+  DEFENSE: 18
+
+  CRITICAL_HIT_RATING: 19
+  CRITICAL_HIT_EVASION: 20
+  CRITICAL_HIT_ATTACK_POWER: 21
+  CRITICAL_HIT_RESILIENCE: 22
+
+  ATTACK_MAGIC_POTENCY: 23
+  HEALING_MAGIC_POTENCY: 24
+  ENHANCEMENT_MAGIC_POTENCY: 25
+  ENFEEBLING_MAGIC_POTENCY: 26
+  MAGIC_ACCURACY: 27
+  MAGIC_EVASION: 28
+
+  CRAFTSMANSHIP: 29
+  MAGIC_CRAFTSMANSHIP: 30
+  CONTROL: 31
+  GATHERING: 32
+  OUTPUT: 33
+  PERCEPTION: 34
+
+  MAGIC_CRITICAL_HIT_RATING: 35
+  MAGIC_CRITICAL_HIT_EVASION: 36
+  MAGIC_CRITICAL_HIT_POTENCY: 37
+  MAGIC_CRITICAL_HIT_RESILIENCE: 38
+
+  PARRY: 39
+  BLOCK_RATE: 40
+  BLOCK: 41
+
+  FIRE_MAGIC_POTENCY: 42
+  ICE_MAGIC_POTENCY: 43
+  WIND_MAGIC_POTENCY: 44
+  EARTH_MAGIC_POTENCY: 45
+  LIGHTNING_MAGIC_POTENCY: 46
+  WATER_MAGIC_POTENCY: 47
+
+  REGEN: 48
+  REFRESH: 49
+  STORE_TP: 50
+  ENMITY: 51
+  SPIKES: 52
+  HASTE: 53
+  REDUCED_DURABILITY_LOSS: 56
+  INCREASED_SPIRITBOND_GAIN: 57
+  DAMAGE: 58
+  DELAY: 59
+  FASTCAST: 60
+  MOVEMENT_SPEED: 61
+  EXP: 62
+  RESTING_HP: 63
+  RESTING_MP: 64
+
+  SLASHING_RESISTANCE: 65
+  PIERCING_RESISTANCE: 66
+  BLUNT_RESISTANCE: 67
+  PROJECTILE_RESISTANCE: 68
+  SONIC_RESISTANCE: 69
+  BREATH_RESISTANCE: 70
+  PHYSICAL_RESISTANCE: 71
+  MAGIC_RESISTANCE: 72
+
+  SLOW_RESISTANCE: 73
+  PETRIFICATION_RESISTANCE: 74
+  PARALYSIS_RESISTANCE: 75
+  SILENCE_RESISTANCE: 76
+  BLIND_RESISTANCE: 77
+  POISON_RESISTANCE: 78
+  STUN_RESISTANCE: 79
+  SLEEP_RESISTANCE: 80
+  BIND_RESISTANCE: 81
+  HEAVY_RESISTANCE: 82
+  DOOM_RESISTANCE: 83
+
+  CONSERVE_MP: 101
+  SPELL_INTERRUPT_RESISTANCE: 102
+  DOUBLE_DOWN_ODDS: 103
+  HQ_DISCOVERY_RATE: 104
+
+  NONE: 105
+  NAMEPLATE_SHOWN: 106
+  TARGETABLE: 107
+  NAMEPLATE_SHOWN2: 108
+
+  HP_PERCENT: 109
+  MP_PERCENT: 110
+  TP_PERCENT: 111
+
+  ATTACK_RANGE: 112
+
+  RAISE: 113
+  MINIMUM_HP_LOCK: 114
+  MINIMUM_MP_LOCK: 115
+  MINIMUM_TP_LOCK: 116
+  ATTACK_TYPE: 117
+  CAN_BLOCK: 118
+  HIT_COUNT: 119
+
+  RAW_EVADE_RATE: 120
+  RAW_PARRY_RATE: 121
+  RAW_BLOCK_RATE: 122
+  RAW_RESIST_RATE: 123
+  RAW_HIT_RATE: 124
+  RAW_CRIT_RATE: 125
+
+  DAMAGE_TAKEN_DOWN: 126
+  REGAIN: 127
+  REGEN_DOWN: 128
+  STONESKIN: 129
+  KNOCKBACK_IMMUNE: 130
+  STEALTH: 131
+
+  MATERIA_HIGH_TIER_CHANCE: 84
+  DOUBLE_ATTACK_CHANCE: 86
+
+  AUTO_ATTACK_DAMAGE: 132
+  PHYSICAL_ACTION_DAMAGE: 133
+  RANGED_DAMAGE: 134
+  SPELL_DAMAGE: 135
+  COMBAT_LEVEL_PENALTY: 136
+  MAGIC_DAMAGE_TAKEN_DOWN: 137
+  TRIPLE_ATTACK_CHANCE: 138
+  SAVE_TP: 139
+  TP_BONUS: 140
+  COMBO_BONUS: 141
+  ACTION_RECAST_REDUCTION: 142
+  RANGED_ATTACK: 143
+  RANGED_ACCURACY: 144
+  COUNTER_CHANCE: 145
+  CONSERVE_TP: 146
+  QUICK_MAGIC: 147
+  BUFF_DURATION: 148
+  SHOCK_SPIKES_POTENCY: 149
+  HQ_GEAR_CHANCE: 150
+  PHYSICAL_DAMAGE_TAKEN_DOWN: 151
+  SPIKES_POTENCY: 152
+
+  ADDITIONAL_EFFECT_DISEASE_CHANCE: 153
+  ADDITIONAL_EFFECT_SLOW_CHANCE: 154
+  ADDITIONAL_EFFECT_PARALYZE_CHANCE: 155
+  ADDITIONAL_EFFECT_BIO_CHANCE: 156
+  ADDITIONAL_EFFECT_DIA_CHANCE: 157
+
+  GREAT_AXE_SKILL: 158
+  POLEARM_SKILL: 159
+  SWORD_SKILL: 160
+  STAFF_SKILL: 161
+  HAND_TO_HAND_SKILL: 162
+  DAGGER_SKILL: 163
+  ARCHERY_SKILL: 164
+  ENFEEBLING_MAGIC_SKILL: 165
+  ELEMENTAL_MAGIC_SKILL: 166
+  ENHANCING_MAGIC_SKILL: 167
+  HEALING_MAGIC_SKILL: 168
+  CURE_POTENCY: 169
+  HEALING_RECEIVED: 170
+  LIGHT_MAGIC_POTENCY: 171
+  DARK_MAGIC_POTENCY: 172
+
+  HP_REGEN: 1000
+  MP_REGEN: 1001
+  CRITICAL_HIT_RATING_WHEN_HP_LESS_THAN_OR_EQUAL_75_PERCENT: 1002
+  CRITICAL_HIT_POWER_WHEN_HP_LESS_THAN_OR_EQUAL_75_PERCENT: 1003
+  MAGIC_CRITICAL_HIT_RATING_WHEN_HP_LESS_THAN_OR_EQUAL_75_PERCENT: 1004
+  CRITICAL_HIT_POTENCY_WHEN_HP_LESS_THAN_OR_EQUAL_75_PERCENT: 1005
+  STORM_GEAR_PIECES_REQUIREMENT: 1006
+  SERPENT_GEAR_PIECES_REQUIREMENT: 1007
+  FLAME_GEAR_PIECES_REQUIREMENT: 1008
+  SANCTION_REQUIREMENT: 1009
+
+  LEVEL_10_EXP_BONUS: 5000
+  LEVEL_10_HALVES_WEAKNESS_DURATION: 5001
+  LEVEL_10_ENHANCE_MAIN_ARM: 5002
+  TEMPORARY_MOVEMENT_SPEED_INCREASE: 5003
+  CHANCE_TO_INFLICT_SILENCE_AND_POISON: 5004
+  CHANCE_TO_INFLICT_PARALYSIS_AND_POISON: 5005
+  CHANCE_TO_INFLICT_PARALYSIS: 5006
+  CHANCE_TO_INFLICT_INCREASED_ENMITY: 5007
+  CHANCE_TO_INFLICT_POISON: 5008
+  CHANCE_TO_INFLICT_BLIND: 5009
+  CHANCE_TO_INFLICT_SILENCE: 5010
+  CHANCE_TO_INFLICT_SLEEP: 5011
+  CHANCE_TO_INFLICT_FIRE_DAMAGE: 5012
+  CHANCE_TO_INFLICT_ICE_DAMAGE: 5013
+  CHANCE_TO_INFLICT_WIND_DAMAGE: 5014
+  CHANCE_TO_INFLICT_EARTH_DAMAGE: 5015
+  CHANCE_TO_INFLICT_LIGHTNING_DAMAGE: 5016
+  CHANCE_TO_INFLICT_WATER_DAMAGE: 5017
+  CHANCE_TO_ABSORB_HP: 5018
+  CHANCE_TO_ABSORB_MP: 5019
+  CHANCE_TO_ABSORB_TP: 5020
+  CONVERTS_DAMAGE_TO_MP: 5021
+  CONVERTS_DAMAGE_TO_TP: 5022
+  CHANCE_TO_RESTORE_HP: 5023
+  CHANCE_TO_RESTORE_MP: 5024
+  CANNOT_EQUIP_GEAR_HEAD: 5025
+  CANNOT_EQUIP_GEAR_HAND_LEG_FEET: 5026
+  CANNOT_EQUIP_GEAR_FEET: 5027
+  RECOVER_MP_DURING_COVER: 5028
+  INCREASE_HOLY_SUCCOR_HP_RECOVERY: 5029
+  INCREASE_DIVINE_VEIL_HP_RECOVERY: 5030
+  REDUCE_COLLUSION_RECAST: 5031
+  ENHANCE_ANTAGONIZE: 5032
+  REDIRECT_MAGIC_DAMAGE_DURING_VENGEANCE: 5033
+  CONSERVE_MP_COST_OF_FIST_ACTIONS: 5034
+  ENHANCE_FISTS_OF_WIND: 5035
+  REDUCE_SHOULDER_TACKLE_RECAST: 5036
+  ENHANCE_BALLADS: 5037
+  ENHANCE_PAEONS: 5038
+  ENHANCE_MINUETS: 5039
+  REDUCE_JUMP_RECAST: 5040
+  ENHANCE_ELUSIVE_JUMP: 5041
+  INCREASE_TP_DURING_INVIGORATE: 5042
+  ENHANCE_REGEN: 5043
+  REDUCE_PRESENT_OF_MIND_RECAST: 5044
+  ENHANCE_CURE: 5045
+  REDUCE_CONVERT_RECAST: 5046
+  REDUCE_RESONANCE_RECAST: 5047
+  ENHANCE_EXCRUCIATE: 5048
+  INCREASE_SPIRITS_WITHIN_DAMAGE: 5049
+  INCREASE_SHOULDER_TACKLE_DAMAGE: 5050
+  REDUCE_VENGEANCE_RECAST: 5051
+  INCREASE_JUMP_DAMAGE: 5052
+  INCREASE_SONG_DURATION: 5053
+  INCREASE_HOLY_DAMAGE: 5054
+  INCREASE_FLARE_DAMAGE_OVER_TIME: 5055
+  INHIBIT_MAIN_ARM_SPIRITBOND: 5056
+  DAMAGE_TAKEN_UP: 5057
+
+comments:
+  HP: "Max HP"
+  MP: "Max MP"
+  TP: "Max TP"
+  BLOCK: "Reduces damage taken from blocked attacks"
+  REGEN: "Restores health over time"
+  REFRESH: "Restores MP over time"
+  STORE_TP: "Increases TP gained by auto attacks and damaging abilities at 0.1 percent per point"
+  SPIKES: "Deals damage or status to attacker when hit"
+  DAMAGE: "Increases damage of auto attacks"
+  DELAY: "Increases rate of auto attacks"
+  SPELL_INTERRUPT_RESISTANCE: "Reduces chance to be interrupted by damage while casting"
+  ATTACK_RANGE: "Maximum auto-attack range in yalms."
+  MINIMUM_HP_LOCK: "Stops HP from falling below this value; the scripted-fight floor pins a combatant at 1 HP instead of dying"
+  MINIMUM_MP_LOCK: "Stops MP from falling below this value"
+  MINIMUM_TP_LOCK: "Stops TP from falling below this value"
+  ATTACK_TYPE: "Attack property of auto attacks."
+  CAN_BLOCK: "Whether the character can block attacks. (For players this is only true when they have a shield)"
+  HIT_COUNT: "Extra hits in an auto attack; swings = 1 + this"
+  DAMAGE_TAKEN_DOWN: "Percent damage taken down"
+  REGAIN: "TP regen, should be -90 out of combat, Invigorate sets to 100+ depending on traits"
+  REGEN_DOWN: "Damage over time effects, applied per pulse. Separate from normal Regen because of how they are displayed in game"
+  STONESKIN: "Nullifies damage"
+  KNOCKBACK_IMMUNE: "Immune to knockback effects when above 0"
+  MATERIA_HIGH_TIER_CHANCE: "Percentage-point bonus to the highest spiritbond-conversion tier"
+  DOUBLE_ATTACK_CHANCE: "Percentage chance for an attack round or physical combat command to gain one extra hit"
+  AUTO_ATTACK_DAMAGE: "Percent modifier to auto-attack damage"
+  PHYSICAL_ACTION_DAMAGE: "Percent modifier to physical non-auto-attack actions"
+  RANGED_DAMAGE: "Percent modifier to ranged auto-attacks and ranged actions"
+  SPELL_DAMAGE: "Percent modifier to spell damage"
+  COMBAT_LEVEL_PENALTY: "Temporary combat-only level/rank loss; never changes saved progression"
+  MAGIC_DAMAGE_TAKEN_DOWN: "Percent spell damage taken down"
+  TRIPLE_ATTACK_CHANCE: "Percentage chance for an Assassin auto-attack round to strike three times"
+  SAVE_TP: "Minimum TP retained after paying a weapon-skill TP cost"
+  TP_BONUS: "Effective TP added to weapon-skill scaling without granting TP"
+  COMBO_BONUS: "Percent bonus to combo continuation damage"
+  ACTION_RECAST_REDUCTION: "Percent reduction to command recast time"
+  RANGED_ATTACK: "Flat physical offense used only by ranged actions"
+  RANGED_ACCURACY: "Flat physical accuracy used only by ranged actions"
+  COUNTER_CHANCE: "Percent chance to retaliate after an eligible physical hit"
+  CONSERVE_TP: "Percent chance to halve a positive TP action cost"
+  QUICK_MAGIC: "Percent chance for an eligible spell to become instant"
+  BUFF_DURATION: "Percent duration bonus for beneficial status effects"
+  SHOCK_SPIKES_POTENCY: "Flat damage added to Shock Spikes retaliation"
+  HQ_GEAR_CHANCE: "Percentage-point bonus to HQ rolls for equipment recipes"
+  PHYSICAL_DAMAGE_TAKEN_DOWN: "Percent physical damage taken down"
+  SPIKES_POTENCY: "Flat damage returned by generic equipment spikes"
+  ADDITIONAL_EFFECT_DISEASE_CHANCE: "Chance for a landed physical weapon command to inflict Bio (the native disease effect)"
+  ADDITIONAL_EFFECT_SLOW_CHANCE: "Chance for a landed physical weapon command to inflict Slow"
+  ADDITIONAL_EFFECT_PARALYZE_CHANCE: "Chance for a landed physical weapon command to inflict Paralysis"
+  ADDITIONAL_EFFECT_BIO_CHANCE: "Chance for a landed physical weapon command to inflict Bio"
+  ADDITIONAL_EFFECT_DIA_CHANCE: "Chance for a landed physical weapon command to inflict Dia"
+  GREAT_AXE_SKILL: "Flat combat-skill bonus for Marauder and Warrior attacks"
+  POLEARM_SKILL: "Flat combat-skill bonus for Lancer, Dragoon, and Flayer attacks"
+  SWORD_SKILL: "Flat combat-skill bonus for sword-family attacks"
+  STAFF_SKILL: "Flat combat-skill bonus for staff and magic-weapon attacks"
+  HAND_TO_HAND_SKILL: "Flat combat-skill bonus for Pugilist-family attacks"
+  DAGGER_SKILL: "Flat combat-skill bonus for Assassin attacks"
+  ARCHERY_SKILL: "Flat combat-skill bonus for Archer and Bard attacks"
+  ENFEEBLING_MAGIC_SKILL: "Flat proficiency added to native enfeebling magic potency"
+  ELEMENTAL_MAGIC_SKILL: "Flat proficiency added to native offensive magic potency; element-agnostic, so no element-specific potency or resistance is selected"
+  ENHANCING_MAGIC_SKILL: "Flat proficiency added to native enhancing magic potency"
+  HEALING_MAGIC_SKILL: "Flat proficiency added to native healing magic potency"
+  CURE_POTENCY: "Percentage modifier to healing dealt"
+  HEALING_RECEIVED: "Percentage modifier to healing received"
+  LIGHT_MAGIC_POTENCY: "Increases damage done by Astral/light magic"
+  DARK_MAGIC_POTENCY: "Increases damage done by Umbral/dark magic"
+  STORM_GEAR_PIECES_REQUIREMENT: "n or more pieces for requirement to be met"
+  SERPENT_GEAR_PIECES_REQUIREMENT: "n or more pieces for requirement to be met"
+  FLAME_GEAR_PIECES_REQUIREMENT: "n or more pieces for requirement to be met"
+  DAMAGE_TAKEN_UP: "Nonnegative percent increase after damage reduction."

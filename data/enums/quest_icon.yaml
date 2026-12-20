@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: "src/map/actor/quest_state.h QuestFlagGraphic enum"
+  native:
+    header: src/map/actor/quest_state.h
+    enum: QuestFlagGraphic
+  lua:
+    table: bahamut.questIcon
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/quest_icon.lua
+      title: Quest ENpc Icon States
+
+values:
+  NONE: None
+  MAP: Map
+  PLATE: Plate
+  HIDE: Hide
+
+comments:
+  HIDE: "Wire 3 draws a push trigger's '!' and hid a Populace talk actor in a live walk; talk rows take MAP, exits without an icon take NONE."

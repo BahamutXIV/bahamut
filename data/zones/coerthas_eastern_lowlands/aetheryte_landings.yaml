@@ -1,0 +1,19 @@
+aetheryte_landings:
+  - id: 1280094
+    place: 'Camp Glory'
+    position_x: 1500.780
+    position_y: 206.036
+    position_z: 767.546
+    rotation: 0.000
+  - id: 1280103
+    place: 'Weeping Vale'
+    position_x: 1383.000
+    position_y: 231.800
+    position_z: 422.000
+    rotation: 0.000
+  - id: 1280104
+    place: 'Clearwater'
+    position_x: 2160.000
+    position_y: 142.700
+    position_z: 622.000
+    rotation: 0.000

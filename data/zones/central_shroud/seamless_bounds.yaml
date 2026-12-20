@@ -1,0 +1,37 @@
+seamless_bounds:
+  - id: 13
+    comment: 'The Black Shroud, region 103. Boxes are a calibration.'
+    region_id: 103
+    zone2_id: 151
+    zone1_bounding_box: {x1: 922.500, z1: -700.500, x2: 933.500, z2: -707.500, height_min: null, height_max: null}
+    zone2_bounding_box: {x1: 1194.300, z1: -946.500, x2: 1189.400, z2: -966.800, height_min: null, height_max: null}
+    merge_bounding_box: {x1: 1100.400, z1: -831.000, x2: 1075.000, z2: -838.200, height_min: null, height_max: null}
+  - id: 14
+    comment: |-
+      The Lumberline north to Gridania, with the 150 box widened west from x
+      435.500 to x 375.300 so a northbound player on the corridor the merge and
+      154 boxes describe still crosses it. Marker 3037 of sheet 2Dmap_marker.csv
+      puts the Lumberline gate at Black Shroud world (382, 374).
+    region_id: 103
+    zone2_id: 154
+    zone1_bounding_box: {x1: 452.500, z1: 119.200, x2: 375.300, z2: 108.100, height_min: null, height_max: null}
+    zone2_bounding_box: {x1: 380.500, z1: 410.500, x2: 388.500, z2: 421.800, height_min: null, height_max: null}
+    merge_bounding_box: {x1: 375.300, z1: 215.200, x2: 387.500, z2: 228.000, height_min: null, height_max: null}
+  - id: 15
+    region_id: 103
+    zone2_id: 153
+    zone1_bounding_box: {x1: -648.800, z1: -836.500, x2: -659.800, z2: -819.500, height_min: null, height_max: null}
+    zone2_bounding_box: {x1: -1058.900, z1: -506.400, x2: -1075.400, z2: -522.600, height_min: null, height_max: null}
+    merge_bounding_box: {x1: -832.800, z1: -657.900, x2: -831.400, z2: -685.700, height_min: null, height_max: null}
+  - id: 16
+    region_id: 103
+    zone2_id: 152
+    zone1_bounding_box: {x1: -840.500, z1: -1350.500, x2: -857.500, z2: -1351.800, height_min: null, height_max: null}
+    zone2_bounding_box: {x1: -901.900, z1: -1603.500, x2: -890.100, z2: -1607.100, height_min: null, height_max: null}
+    merge_bounding_box: {x1: -918.300, z1: -1478.000, x2: -869.600, z2: -1464.400, height_min: null, height_max: null}
+  - id: 37
+    region_id: 103
+    zone2_id: 158
+    zone1_bounding_box: {x1: 279.010, z1: -290.000, x2: 315.000, z2: -240.000, height_min: -12.000, height_max: 13.000}
+    zone2_bounding_box: {x1: 245.000, z1: -290.000, x2: 279.010, z2: -240.000, height_min: -12.000, height_max: 13.000}
+    merge_bounding_box: {x1: 250.000, z1: -285.000, x2: 310.000, z2: -245.000, height_min: -12.000, height_max: 13.000}

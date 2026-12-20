@@ -1,0 +1,16 @@
+id: 147
+region_id: 102
+zone_name: 'roc0Field04'
+place_name: 'Coerthas Central Lowlands'
+server_ip: '127.0.0.1'
+server_port: 1989
+class_path: '/Area/Zone/ZoneMasterRocR0'
+day_music: 55
+night_music: 55
+battle_music: 15
+is_isolated: 0
+is_inn: 0
+can_ride_chocobo: 1
+can_stealth: 0
+is_instance_raid: 0
+load_nav_mesh: 1

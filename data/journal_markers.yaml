@@ -1,0 +1,460 @@
+description: Journal map-marker ids the 1.23b client resolves for quest journal entries. Values are client-locked and copied verbatim from the quest scripts that emit them; the owning quest is the actor whose journal shows the marker.
+markers:
+- {id: 11000101, quest_actor_name: Man0l1, name: BADERON, note: 'SEQ_000/005/006/092: Baderon'}
+- {id: 11000102, quest_actor_name: Man0l1, name: BEARDED_ROCK, note: 'SEQ_003: Camp Bearded Rock aetheryte'}
+- {id: 11000103, quest_actor_name: Man0l1, name: CUL_GUILD, note: 'SEQ_007: Culinarians'' Guild (Charlys)'}
+- {id: 11000104, quest_actor_name: Man0l1, name: MSK_GUILD, note: 'SEQ_007: Marauders'' Guild (Isaudorel/Echo)'}
+- {id: 11000105, quest_actor_name: Man0l1, name: FSH_GUILD, note: 'SEQ_035/040/065: Fishermen''s Guild'}
+- {id: 11000106, quest_actor_name: Man0l1, name: ZEPHYR_GATE, note: 'SEQ_048: Zephyr Gate trigger'}
+- {id: 11000107, quest_actor_name: Man0l1, name: LIGHTHOUSE, note: 'SEQ_055: Oschon''s Torch lighthouse'}
+- {id: 11000108, quest_actor_name: Man0l1, name: SISIPU, note: 'SEQ_060: Sisipu'}
+- {id: 11000109, quest_actor_name: Man0l1, name: ARM_BSM_GUILD, note: 'SEQ_075: Armorers''/Blacksmiths'' Guild'}
+- {id: 11000110, quest_actor_name: Man0l1, name: HNAANZA, note: 'SEQ_080: H''naanza'}
+- {id: 11000111, quest_actor_name: Man0l1, name: GUILD_EXIT, note: 'SEQ_085: forge Echo exit trigger'}
+- {id: 11000202, quest_actor_name: Man0l0, name: HOB, note: Hob at the Drowning Wench}
+- {id: 11000203, quest_actor_name: Man0l0, name: ROSTNSTHAL, note: Rostnsthal}
+- {id: 11000204, quest_actor_name: Man0l0, name: VIXEN, note: the voluptuous vixen}
+- {id: 11000205, quest_actor_name: Man0l0, name: BABYFACED, note: the baby-faced adventurer}
+- {id: 11000206, quest_actor_name: Man0l0, name: EXIT_DOOR, note: the Wench exit door}
+- {id: 11000301, quest_actor_name: Man1l0, name: TRIGGER_ADVGUILD, note: 'SEQ_000: Wench-echo push trigger'}
+- {id: 11000302, quest_actor_name: Man1l0, name: BADERON, note: 'SEQ_010/122: Baderon at the Drowning Wench'}
+- {id: 11000303, quest_actor_name: Man1l0, name: WAEKBYRT, note: 'SEQ_020: Waekbyrt at the MRD guild'}
+- {id: 11000304, quest_actor_name: Man1l0, name: TRIGGER_MRD_LOWER, note: 'SEQ_030: Astalicia hold trigger'}
+- {id: 11000305, quest_actor_name: Man1l0, name: TRIGGER_MRD_UPPER, note: 'SEQ_040: Astalicia deck trigger'}
+- {id: 11000306, quest_actor_name: Man1l0, name: TRIGGER_FSH, note: 'SEQ_060: Fisherman''s Bottom trigger'}
+- {id: 11000307, quest_actor_name: Man1l0, name: TRIGGER_SEAFLD, note: 'SEQ_070: the Swallowtail Roam spot'}
+- {id: 11000308, quest_actor_name: Man1l0, name: PTAHJHA, note: 'SEQ_090: P''tahjha at Mealvaan''s Gate'}
+- {id: 11000309, quest_actor_name: Man1l0, name: TRIGGER_ACN_LOWER, note: 'SEQ_100: gate-echo lower trigger'}
+- {id: 11000310, quest_actor_name: Man1l0, name: TRIGGER_ACN_UPPER, note: 'SEQ_110: gate-echo upper trigger'}
+- {id: 11000502, quest_actor_name: Man0g0, name: YDA, note: 'SEQ_000: Yda in the Central Shroud'}
+- {id: 11000503, quest_actor_name: Man0g0, name: PAPALYMO, note: 'SEQ_000: Papalymo in the Central Shroud'}
+- {id: 11000504, quest_actor_name: Man0g0, name: ADVENTURERS_GUILD, note: 'SEQ_010: the Adventurers'' Guild'}
+- {id: 11000601, quest_actor_name: Man0g1, name: MIOUNNE, note: Miounne talk actions at her Roost spot}
+- {id: 11000602, quest_actor_name: Man0g1, name: KID_TRIGGER, note: 'SEQ_055: kids-trigger'}
+- {id: 11000603, quest_actor_name: Man0g1, name: GATE_TRIGGER, note: 'SEQ_060: White Wolf Gate trigger'}
+- {id: 11000612, quest_actor_name: Man0g1, name: STUMP_TRIGGER, note: 'SEQ_070: Lifemend Stump arrival goal'}
+- {id: 11000901, quest_actor_name: Man0u0, name: YAYATOKI, note: Yayatoki}
+- {id: 11000902, quest_actor_name: Man0u0, name: ASCILIA, note: Ascilia}
+- {id: 11000903, quest_actor_name: Man0u0, name: FRETFUL_FARMHAND, note: the fretful farmhand}
+- {id: 11000904, quest_actor_name: Man0u0, name: GIL_DIGGING_MISTRESS, note: the gil-digging mistress}
+- {id: 11000906, quest_actor_name: Man0u0, name: ADV_GUILD, note: the Adventurers' Guild}
+- {id: 11001001, quest_actor_name: Man0u1, name: MOMODI, note: Momodi at the Quicksand}
+- {id: 11001002, quest_actor_name: Man0u1, name: CAMP_BLACK_BRUSH, note: Camp Black Brush}
+- {id: 11001005, quest_actor_name: Man0u1, name: ESHTAIME, note: Eshtaime}
+- {id: 11001006, quest_actor_name: Man0u1, name: COLISEUM, note: the coliseum}
+- {id: 11001009, quest_actor_name: Man0u1, name: LINETTE, note: Linette}
+- {id: 11001010, quest_actor_name: Man0u1, name: FLHAMINN_TEACH, note: F'lhaminn's teaching action}
+- {id: 11001011, quest_actor_name: Man0u1, name: MANIC_MINER, note: the manic miner}
+- {id: 11001012, quest_actor_name: Man0u1, name: MADDENED_MINER, note: the maddened miner}
+- {id: 11001014, quest_actor_name: Man0u1, name: GATE_OF_NALD, note: the Gate of Nald}
+- {id: 11001015, quest_actor_name: Man0u1, name: ASCILIA_CAMP, note: Ascilia at the camp}
+- {id: 11001017, quest_actor_name: Man0u1, name: CONCERN_STAGE, note: the concern stage}
+- {id: 11001018, quest_actor_name: Man0u1, name: PHRONTISTERY, note: the Phrontistery}
+- {id: 11001019, quest_actor_name: Man0u1, name: WARD_DOOR, note: the ward door}
+- {id: 11110001, quest_actor_name: Wld0l1, name: RYSSFLOH, note: 'SEQ_000: Ryssfloh'}
+- {id: 11110002, quest_actor_name: Wld0l1, name: SWEETNIX, note: 'SEQ_001: Sweetnix Rosycheeks'}
+- {id: 11110101, quest_actor_name: Wld0l2, name: FZHUMII, note: 'SEQ_000: Fzhumii, until her talk flag sets'}
+- {id: 11110102, quest_actor_name: Wld0l2, name: SHOSHOMA, note: 'SEQ_000: Shoshoma, until her talk flag sets'}
+- {id: 11110103, quest_actor_name: Wld0l2, name: DACA_JINJAHL, note: 'SEQ_000: Daca Jinjahl, until his talk flag sets'}
+- {id: 11110104, quest_actor_name: Wld0l2, name: AENTFOET, note: 'SEQ_000: Aentfoet, until his talk flag sets'}
+- {id: 11110105, quest_actor_name: Wld0l2, name: AHLDSKYF, note: 'SEQ_001: Ahldskyf'}
+- {id: 11110201, quest_actor_name: Wld0l3, name: LOLOJO, note: 'SEQ_000: Lolojo'}
+- {id: 11110202, quest_actor_name: Wld0l3, name: SYZFRUSK, note: 'SEQ_001: Syzfrusk'}
+- {id: 11110301, quest_actor_name: Wld0l4, name: FAINE, note: 'SEQ_000: Faine'}
+- {id: 11110302, quest_actor_name: Wld0l4, name: AHLDSKYF, note: 'SEQ_001: Ahldskyf'}
+- {id: 11120001, quest_actor_name: Wld0g1, name: MARCETTE, note: 'SEQ_001: Marcette'}
+- {id: 11120002, quest_actor_name: Wld0g1, name: SPRIGGAN_AREA, note: 'SEQ_000: sabletooth spriggan hunting grounds'}
+- {id: 11120101, quest_actor_name: Wld0g2, name: FLAVIELLE, note: 'SEQ_000: Flavielle, until her talk flag sets'}
+- {id: 11120102, quest_actor_name: Wld0g2, name: KEKETO, note: 'SEQ_000: Keketo, until his talk flag sets'}
+- {id: 11120103, quest_actor_name: Wld0g2, name: CEADDA, note: 'SEQ_000: Ceadda, until his talk flag sets'}
+- {id: 11120104, quest_actor_name: Wld0g2, name: THIMM, note: 'SEQ_000: Thimm, until his talk flag sets'}
+- {id: 11120105, quest_actor_name: Wld0g2, name: SWAENHYLT, note: 'SEQ_001: Swaenhylt'}
+- {id: 11120201, quest_actor_name: Wld0g3, name: EUGENAIRE, note: 'SEQ_001: Eugenaire'}
+- {id: 11120202, quest_actor_name: Wld0g3, name: OILBUG_AREA, note: 'SEQ_000: oilbug hunting grounds'}
+- {id: 11120301, quest_actor_name: Wld0g4, name: FUNGUAR_AREA, note: 'SEQ_000: mature funguar hunting grounds'}
+- {id: 11120302, quest_actor_name: Wld0g4, name: MARCETTE, note: 'SEQ_001: Marcette'}
+- {id: 11130001, quest_actor_name: Wld0u1, name: LYNGWAEK, note: 'SEQ_000: Lyngwaek'}
+- {id: 11130002, quest_actor_name: Wld0u1, name: TYAGO_MOUI, note: 'SEQ_001: Tyago Moui'}
+- {id: 11130101, quest_actor_name: Wld0u2, name: PAPALA, note: 'SEQ_001: Papala'}
+- {id: 11130102, quest_actor_name: Wld0u2, name: AMALJAA_GRUNTS, note: 'SEQ_000: Amalj''aa grunt hunting grounds'}
+- {id: 11130201, quest_actor_name: Wld0u3, name: ABELARD, note: 'SEQ_000: Abelard'}
+- {id: 11130202, quest_actor_name: Wld0u3, name: MUMUKIYA, note: 'SEQ_001: Mumukiya'}
+- {id: 11130301, quest_actor_name: Wld0u4, name: AMALJAA_DRUDGES, note: 'SEQ_000: Amalj''aa drudge hunting grounds'}
+- {id: 11130302, quest_actor_name: Wld0u4, name: PAPALA, note: 'SEQ_001: Papala'}
+- {id: 11072204, quest_actor_name: Etc5l3, name: COFFER_AND_COFFIN, note: 'SEQ_000: the Coffer & Coffin'}
+- {id: 11072205, quest_actor_name: Etc5l3, name: BOMB_BANE_1, note: 'SEQ_005: first bomb bane, until its talk flag sets'}
+- {id: 11072206, quest_actor_name: Etc5l3, name: BOMB_BANE_2, note: 'SEQ_005: second bomb bane, until its talk flag sets'}
+- {id: 11072207, quest_actor_name: Etc5l3, name: BOMB_BANE_3, note: 'SEQ_005: third bomb bane, until its talk flag sets'}
+- {id: 11072208, quest_actor_name: Etc5l3, name: BOMB_BANE_4, note: 'SEQ_005: fourth bomb bane, until its talk flag sets'}
+- {id: 11072209, quest_actor_name: Etc5l3, name: BOMB_BANE_5, note: 'SEQ_005: fifth bomb bane, until its talk flag sets'}
+- {id: 11072210, quest_actor_name: Etc5l3, name: ALRET, note: 'SEQ_010: Alret'}
+- {id: 11000701, quest_actor_name: Man1g0, name: ANAIDJAA, note: 'SEQ_000/005/010/015 public: Anaidjaa at the Oak Atrium counter'}
+- {id: 11000702, quest_actor_name: Man1g0, name: CRP_DOOR, note: 'SEQ_005 echo: the Oak Atrium doorway'}
+- {id: 11000703, quest_actor_name: Man1g0, name: FYE, note: 'SEQ_010 echo: Fye in the Acorn Orchard'}
+- {id: 11000704, quest_actor_name: Man1g0, name: ORCHARD_EXIT, note: 'SEQ_015 echo: the Acorn Orchard doorway'}
+- {id: 11000706, quest_actor_name: Man1g0, name: BTN_DOOR, note: 'SEQ_025: the Greatloam Growery doorway'}
+- {id: 11000707, quest_actor_name: Man1g0, name: STUMP, note: 'SEQ_030/035 public: the Lifemend Stump approach'}
+- {id: 11000708, quest_actor_name: Man1g0, name: STUMP_ECHO, note: 'SEQ_035 echo: past the Lifemend Stump'}
+- {id: 11000709, quest_actor_name: Man1g0, name: OPYLTYL, note: 'SEQ_040: Opyltyl at the Greatloam Growery'}
+- {id: 11000711, quest_actor_name: Man1g0, name: NONOLATO, note: 'SEQ_050: Nonolato at the Quiver Hold'}
+- {id: 11000712, quest_actor_name: Man1g0, name: ARC_DOOR, note: 'SEQ_055: the Quiver Hold inner doorway'}
+- {id: 11000713, quest_actor_name: Man1g0, name: MIOUNNE, note: 'SEQ_065: Miounne at the Carline Canopy'}
+- {id: 11001101, quest_actor_name: Man1u0, name: MOMODI, note: 'SEQ_000/070: Momodi at the Quicksand'}
+- {id: 11001102, quest_actor_name: Man1u0, name: GAGARUNA, note: 'SEQ_005: Gagaruna at the Platinum Mirage'}
+- {id: 11001103, quest_actor_name: Man1u0, name: GAMBLING_HALL, note: 'SEQ_010/015 public: the gambling hall doors'}
+- {id: 11001104, quest_actor_name: Man1u0, name: THANCRED, note: 'SEQ_015 scene: Thancred in the gambling room'}
+- {id: 11001105, quest_actor_name: Man1u0, name: DEAUSTIE, note: 'SEQ_025: Deaustie at the Weavers Guild'}
+- {id: 11001106, quest_actor_name: Man1u0, name: NATURAL_BRIDGE, note: 'SEQ_028/030/035 public: the natural bridge northeast of Camp Black Brush'}
+- {id: 11001108, quest_actor_name: Man1u0, name: ASCILIA, note: 'SEQ_035 scene: Ascilia on the roadside'}
+- {id: 11001109, quest_actor_name: Man1u0, name: YAYAKE, note: 'SEQ_045/050/055/060 public: Yayake at the Thaumaturges Guild'}
+- {id: 11001110, quest_actor_name: Man1u0, name: FUNERAL_HALL, note: 'SEQ_050/060 scene: the guild hall'}
+- {id: 11001111, quest_actor_name: Man1u0, name: NIELLE_FRESNE, note: 'SEQ_055 scene: Niellefresne in the guild hall'}
+- {id: 11000401, quest_actor_name: Man2l0, name: HOB, note: 'SEQ_000/010/015 public: Captain Hob at the docks'}
+- {id: 11000402, quest_actor_name: Man2l0, name: HOLD_DOOR, note: 'SEQ_010 echo: the door into the hold'}
+- {id: 11000403, quest_actor_name: Man2l0, name: DECK_DOOR, note: 'SEQ_015 echo: back out on deck'}
+- {id: 11000404, quest_actor_name: Man2l0, name: SEAFIELD_OUTCROP, note: 'SEQ_037: the La Noscea outcrop'}
+- {id: 11000405, quest_actor_name: Man2l0, name: MSK_GUILD, note: 'SEQ_042: the Marauders Guild doors'}
+- {id: 11000406, quest_actor_name: Man2l0, name: ISAUDOREL, note: 'SEQ_045: Isaudorel at the Coral Tower'}
+- {id: 11000407, quest_actor_name: Man2l0, name: GODS_GRIP, note: 'SEQ_050/055 public: the Gods Grip shoreline'}
+- {id: 11000408, quest_actor_name: Man2l0, name: SEA_ECHO, note: 'SEQ_055 echo: past the shoreline scene'}
+- {id: 11000409, quest_actor_name: Man2l0, name: BADERON, note: 'SEQ_035/070: Baderon at the Drowning Wench'}
+- {id: 11001201, quest_actor_name: Man2u0, name: RURURAJI, note: 'SEQ_000: Rururaji at the chocobo stables'}
+- {id: 11001202, quest_actor_name: Man2u0, name: PHRONTISTERY, note: 'SEQ_015/020: the Phrontistery'}
+- {id: 11001203, quest_actor_name: Man2u0, name: SICKROOM_DOOR, note: 'SEQ_020: the sickroom door in the Phrontistery'}
+- {id: 11001204, quest_actor_name: Man2u0, name: SICKROOM, note: 'SEQ_025: F''lhaminn''s sickroom'}
+- {id: 11001205, quest_actor_name: Man2u0, name: BLACKBRUSH, note: 'SEQ_035: Camp Black Brush'}
+- {id: 11001206, quest_actor_name: Man2u0, name: ARRZANETH, note: 'SEQ_040/045 public: the Arrzaneth Ossuary'}
+- {id: 11001207, quest_actor_name: Man2u0, name: CRYPT, note: 'SEQ_045 scene: the crypt gate'}
+- {id: 11000801, quest_actor_name: Man2g0, name: NONOLATO, note: 'SEQ_000/003/004 public: Nonolato at Quivers Hold'}
+- {id: 11000802, quest_actor_name: Man2g0, name: OAPPPESI_HOLD, note: 'SEQ_003 instance: O-App-Pesi in Quivers Hold'}
+- {id: 11000803, quest_actor_name: Man2g0, name: ANAIDJAA, note: 'SEQ_005: Anaidjaa at the Oak Atrium'}
+- {id: 11000804, quest_actor_name: Man2g0, name: SOILEINE, note: 'SEQ_015/020/025 public: Soileine at Stillglade Fane'}
+- {id: 11000805, quest_actor_name: Man2g0, name: CNJ_GUILD, note: 'SEQ_020 instance: the guild interior push'}
+- {id: 11000806, quest_actor_name: Man2g0, name: FYE, note: SEQ_025 instance before the Fye talk}
+- {id: 11000807, quest_actor_name: Man2g0, name: CNJ_OAPPPESI, note: SEQ_025 instance after the Fye talk}
+- {id: 11000808, quest_actor_name: Man2g0, name: AMPHITHEATRE, note: 'SEQ_035/040/045 public: Mih Khettos Amphitheatre'}
+- {id: 11000809, quest_actor_name: Man2g0, name: FYE_FESTIVAL, note: 'SEQ_040 instance: Fye at the festival'}
+- {id: 11000810, quest_actor_name: Man2g0, name: ECHO_FOREST, note: 'SEQ_045 instance: the echo in the wood; unsent, the client draws it 37 yalms past the walk'}
+- {id: 11001301, quest_actor_name: Man200, name: MINFILIA, note: 'SEQ_000-020 in the Waking Sands: Minfilia'}
+- {id: 11001302, quest_actor_name: Man200, name: MINFILIA_DECISION, note: 'SEQ_010: Minfilia, the decision to walk the Path'}
+- {id: 11001303, quest_actor_name: Man200, name: TATARU, note: 'SEQ_020/027 in the Waking Sands: Tataru'}
+- {id: 11001305, quest_actor_name: Man200, name: MARKET_ENTRANCE, note: 'Outside the ward: the market entrance to the Waking Sands'}
+- {id: 11001306, quest_actor_name: Man200, name: MOMODI, note: 'SEQ_027 turn-in: Momodi at the Quicksand'}
+- {id: 11001402, quest_actor_name: Man206, name: GRIDANIA, note: 'SEQ_010: the companion rendezvous in Gridania'}
+- {id: 11001403, quest_actor_name: Man206, name: NINE_IVIES, note: 'SEQ_015: Camp Nine Ivies, where the sylphs wait'}
+- {id: 11001404, quest_actor_name: Man206, name: MOONSPORE_APPROACH, note: 'SEQ_020: the approach into Moonspore Grove'}
+- {id: 11001405, quest_actor_name: Man206, name: DOKIXIA, note: 'SEQ_020 deep in the grove: Dokixia and the podling'}
+- {id: 11001406, quest_actor_name: Man206, name: FLAXIO, note: 'SEQ_025 carrying the podling: Flaxio'}
+- {id: 11001407, quest_actor_name: Man206, name: MARKET_ENTRANCE, note: 'Outside the ward: the market entrance to the Waking Sands'}
+- {id: 11001501, quest_actor_name: Man300, name: MARKET_ENTRANCE, note: 'SEQ_000: the Gridania market entrance to the Peasants Ward'}
+- {id: 11001502, quest_actor_name: Man300, name: HEDYN, note: 'SEQ_010: Hedyn at the Consortium''s door'}
+- {id: 11001503, quest_actor_name: Man300, name: CAMP_DRYBONE, note: 'SEQ_015: Camp Drybone, before the pearl glows'}
+- {id: 11001505, quest_actor_name: Man300, name: MESA_ENTRANCE, note: 'SEQ_020: the excavation mesa entrance'}
+- {id: 11001506, quest_actor_name: Man300, name: NANANOBY, note: 'SEQ_025: Nananoby inside the mesa'}
+- {id: 11001507, quest_actor_name: Man300, name: HEDYN_REPORT, note: 'SEQ_035: the report to Hedyn'}
+- {id: 11001601, quest_actor_name: Man304, name: GRIDANIA_MARKET_ENTRANCE, note: 'SEQ_000/005: the Gridania market entrance to the Peasants Ward'}
+- {id: 11001603, quest_actor_name: Man304, name: HEDYN, note: 'SEQ_000/005: Hedyn in the Peasants Ward'}
+- {id: 11001605, quest_actor_name: Man304, name: ULDAH_MARKET_ENTRANCE, note: 'SEQ_010: the Ul''dah market entrance to the Waking Sands'}
+- {id: 11001606, quest_actor_name: Man304, name: SANDS_MAIN_HALL, note: 'SEQ_010: the top of the Sands main-hall stairs'}
+- {id: 11001607, quest_actor_name: Man304, name: SILVERTEAR_SOIL_1, note: 'SEQ_001: Silvertear soil point 1'}
+- {id: 11001608, quest_actor_name: Man304, name: SILVERTEAR_SOIL_2, note: 'SEQ_001: Silvertear soil point 2'}
+- {id: 11001609, quest_actor_name: Man304, name: SILVERTEAR_SOIL_3, note: 'SEQ_001: Silvertear soil point 3'}
+- {id: 11001610, quest_actor_name: Man304, name: SILVERTEAR_SOIL_4, note: 'SEQ_001: Silvertear soil point 4'}
+- {id: 11001611, quest_actor_name: Man304, name: SILVERTEAR_SOIL_5, note: 'SEQ_001: Silvertear soil point 5'}
+- {id: 11001701, quest_actor_name: Man308, name: PAGLTHAN_GATE, note: 'SEQ_005: the Paglth''an gate'}
+- {id: 11001702, quest_actor_name: Man308, name: PAGLTHAN_APPROACH, note: 'SEQ_010: the southwest approach'}
+- {id: 11001704, quest_actor_name: Man308, name: ULDAH_MARKET_ENTRANCE, note: 'SEQ_035: the Ul''dah market entrance'}
+- {id: 11001705, quest_actor_name: Man308, name: CAVE_EXIT, note: 'SEQ_015: the cave exit'}
+- {id: 11001706, quest_actor_name: Man308, name: CLOUDY_EYED_PRISONER, note: 'SEQ_015: the Cloudy-eyed Prisoner'}
+- {id: 11001707, quest_actor_name: Man308, name: EMOTIONLESS_PRISONER, note: 'SEQ_015: the Emotionless Prisoner'}
+- {id: 11001708, quest_actor_name: Man308, name: PATH_COMPANION, note: 'SEQ_015: the Path companion in the cell'}
+- {id: 11001801, quest_actor_name: Man402, name: TATARU, note: 'SEQ_000: Tataru''s offer in the Waking Sands'}
+- {id: 11001802, quest_actor_name: Man402, name: NINE_IVIES, note: 'SEQ_005: Camp Nine Ivies'}
+- {id: 11001803, quest_actor_name: Man402, name: MARKET_ENTRANCE, note: 'SEQ_015: the Ul''dah market entrance'}
+- {id: 11001804, quest_actor_name: Man402, name: TATARU_REPORT, note: 'SEQ_015: the report to Tataru'}
+- {id: 11001805, quest_actor_name: Man402, name: SEARCH_POINT, note: 'SEQ_010: the search point in the East Shroud'}
+- {id: 11001901, quest_actor_name: Man406, name: MARKET_ENTRANCE, note: 'SEQ_000/030: the Ul''dah market entrance'}
+- {id: 11001902, quest_actor_name: Man406, name: HALL, note: 'SEQ_000/005/010: the Hall of the First Step in the Waking Sands'}
+- {id: 11001903, quest_actor_name: Man406, name: REVENANTS_TOLL, note: 'SEQ_015/020/025: Camp Revenant''s Toll'}
+- {id: 11001904, quest_actor_name: Man406, name: ECHO_CAVE, note: 'SEQ_025: the cave mouth in Mor Dhona'}
+- {id: 11001905, quest_actor_name: Man406, name: TATARU_REPORT, note: 'SEQ_030: the report to Tataru'}
+- {id: 11001906, quest_actor_name: Man406, name: BATTLEFIELD, note: 'SEQ_020: the imperials'' stand in Mor Dhona'}
+- {id: 11006001, quest_actor_name: Pgl200, name: TITININ, note: 'SEQ_000: Titinin at the Pugilists Guild'}
+- {id: 11006002, quest_actor_name: Pgl200, name: OBJECTIVE, note: 'SEQ_010: the coin sweep objective'}
+- {id: 11006003, quest_actor_name: Pgl200, name: ESPERAUNCE, note: 'SEQ_005: Esperaunce at the Goldsmiths Guild'}
+- {id: 11006004, quest_actor_name: Pgl200, name: ESPERAUNCE2, note: Secondary Esperaunce marker}
+- {id: 11006005, quest_actor_name: Pgl200, name: NAIDA_ZAMAIDA, note: 'SEQ_015: the Wise Miser at the Adventurers Guild'}
+- {id: 11006006, quest_actor_name: Pgl200, name: OBJECTIVE2, note: 'SEQ_025: the guild entrance objective'}
+- {id: 11006007, quest_actor_name: Pgl200, name: SINGLETON, note: 'SEQ_030: Lady Lewenas man at the Gladiators Guild'}
+- {id: 11006008, quest_actor_name: Pgl200, name: TITININ2, note: 'SEQ_035: the reward turn-in at Titinin'}
+- {id: 11170003, quest_actor_name: Com0u2, name: AUBREY, note: 'SEQ_000: Aubrey in the Hall of Flames'}
+- {id: 11160003, quest_actor_name: Com0g2, name: FULKE, note: 'SEQ_000: Fulke in the Adders'' Nest'}
+- {id: 11150003, quest_actor_name: Com0l2, name: GUINCUM, note: 'SEQ_000: Guincum in Maelstrom Command'}
+- {id: 11150001, quest_actor_name: Com0l1, name: WALCHER, note: Walcher at Wineport}
+- {id: 11150002, quest_actor_name: Com0l1, name: URIANGER, note: Urianger east of Wineport}
+- {id: 11160001, quest_actor_name: Com0g1, name: AILITH, note: Ailith at Quarrymill}
+- {id: 11160002, quest_actor_name: Com0g1, name: URIANGER, note: Urianger near Quarrymill}
+- {id: 11170001, quest_actor_name: Com0u1, name: TAYLOR, note: Taylor at the ferry docks}
+- {id: 11170002, quest_actor_name: Com0u1, name: URIANGER, note: Urianger near the ferry docks}
+- {id: 11042001, quest_actor_name: Alc200, name: NOMOMO, note: Nomomo and the Mummified Mole in Central Thanalan}
+- {id: 11042003, quest_actor_name: Alc200, name: NOGELOIX, note: Nogeloix inspects the Potent Medication}
+- {id: 11042004, quest_actor_name: Alc200, name: SLYHHIA, note: S'lyhhia takes the medicine}
+- {id: 11042005, quest_actor_name: Alc200, name: OBJECTIVE, note: the ward entrance objective in Ul'dah}
+- {id: 11042006, quest_actor_name: Alc200, name: NOGELOIX2, note: the reward turn-in at Nogeloix}
+- {id: 11016001, quest_actor_name: Arc200, name: KEELTY, note: Keelty's briefing in Gridania}
+- {id: 11016002, quest_actor_name: Arc200, name: OBJECTIVE, note: the fence rendezvous objective in North Shroud}
+- {id: 11016003, quest_actor_name: Arc200, name: OBJECTIVE2, note: the Fallgourd battle objective in North Shroud}
+- {id: 11016004, quest_actor_name: Arc200, name: NONOLATO, note: the reward turn-in at Nonolato}
+- {id: 11026001, quest_actor_name: Cnj200, name: TELENT, note: Telent's briefing in Gridania}
+- {id: 11026002, quest_actor_name: Cnj200, name: OBJECTIVE, note: the battle objective in Central Shroud}
+- {id: 11026003, quest_actor_name: Cnj200, name: TELENT2, note: the report to Telent}
+- {id: 11026004, quest_actor_name: Cnj200, name: SOILEINE, note: the reward turn-in at Soileine}
+- {id: 11026101, quest_actor_name: Cnj300, name: OBJECTIVE, note: Morys's Lifemend briefing objective in Central Shroud}
+- {id: 11026102, quest_actor_name: Cnj300, name: OBJECTIVE2, note: the Amberscale battle objective in Central Shroud}
+- {id: 11026103, quest_actor_name: Cnj300, name: SOILEINE, note: the report to Soileine}
+- {id: 11026104, quest_actor_name: Cnj300, name: OBJECTIVE3, note: Yuhelmeric's objective in Coerthas Eastern Lowlands}
+- {id: 11026105, quest_actor_name: Cnj300, name: NEWLY_OUTFITTED_KNIGHT, note: the newly outfitted knight in Coerthas Eastern Lowlands}
+- {id: 11026106, quest_actor_name: Cnj300, name: OBJECTIVE4, note: Morys's return objective in North Shroud}
+- {id: 11026107, quest_actor_name: Cnj300, name: SOILEINE2, note: the reward turn-in at Soileine}
+- {id: 11044001, quest_actor_name: Cul200, name: PRUDENTIA, note: Prudentia's introduction at the Bismarck}
+- {id: 11044002, quest_actor_name: Cul200, name: PULMIA, note: Pulmia's introduction at the Bismarck}
+- {id: 11044003, quest_actor_name: Cul200, name: PRUDENTIA2, note: the pie crust delivery to Prudentia}
+- {id: 11044004, quest_actor_name: Cul200, name: PULMIA2, note: the pate delivery to Pulmia}
+- {id: 11044005, quest_actor_name: Cul200, name: PRUDENTIA3, note: Prudentia's verdict}
+- {id: 11044006, quest_actor_name: Cul200, name: PULMIA3, note: Pulmia's verdict}
+- {id: 11044007, quest_actor_name: Cul200, name: OBJECTIVE, note: the rear exit finale objective}
+- {id: 11044008, quest_actor_name: Cul200, name: PRUDENTIA4, note: Prudentia at the rear exit finale}
+- {id: 11044101, quest_actor_name: Cul300, name: PRUDENTIA, note: Prudentia's account at the Bismarck}
+- {id: 11044102, quest_actor_name: Cul300, name: CHARLYS, note: Charlys's briefing and Ul'dah lead}
+- {id: 11044103, quest_actor_name: Cul300, name: DEAUSTIE, note: Deaustie in Ul'dah}
+- {id: 11044104, quest_actor_name: Cul300, name: THICKSET_TAILOR, note: the thickset tailor and the Parley in Ul'dah}
+- {id: 11044105, quest_actor_name: Cul300, name: CHARLYS2, note: the report to Charlys}
+- {id: 11044106, quest_actor_name: Cul300, name: OBJECTIVE, note: the alley objective in Limsa Lominsa}
+- {id: 11044107, quest_actor_name: Cul300, name: CHARLYS3, note: the reward turn-in at Charlys}
+- {id: 11044201, quest_actor_name: Cul306, name: PRUDENTIA, note: Prudentia's request and first Echo}
+- {id: 11044202, quest_actor_name: Cul306, name: OBJECTIVE, note: Bismarck objective with no bound step}
+- {id: 11044203, quest_actor_name: Cul306, name: OBJECTIVE2, note: the 6-4 statue objective}
+- {id: 11044204, quest_actor_name: Cul306, name: PRUDENTIA2, note: Prudentia at the bethel second Echo}
+- {id: 11044205, quest_actor_name: Cul306, name: OBJECTIVE3, note: upper deck objective with no bound step}
+- {id: 11044206, quest_actor_name: Cul306, name: CHARLYS, note: Charlys's lead and the finale}
+- {id: 11044207, quest_actor_name: Cul306, name: OBJECTIVE4, note: the ramp delivery objective}
+- {id: 11044208, quest_actor_name: Cul306, name: OBJECTIVE5, note: the meatball synthesis area}
+- {id: 11044209, quest_actor_name: Cul306, name: GERULF, note: Gerulf's Queer-smelling Meat}
+- {id: 11044210, quest_actor_name: Cul306, name: RSUSHMO, note: R'sushmo's Sweet-smelling Spice}
+- {id: 11044211, quest_actor_name: Cul306, name: FRAILOISE, note: Frailoise's recipe}
+- {id: 11010001, quest_actor_name: Exc200, name: NUNUBA, note: Nunuba's briefing in Limsa Lominsa}
+- {id: 11010002, quest_actor_name: Exc200, name: OBJECTIVE, note: the battle objective in Western La Noscea}
+- {id: 11010003, quest_actor_name: Exc200, name: NUNUBA2, note: the report and reward at Nunuba}
+- {id: 11050001, quest_actor_name: Fsh200, name: MAISIE, note: Maisie's briefing}
+- {id: 11050003, quest_actor_name: Fsh200, name: MAISIE2, note: the Pixie Remora delivery to Maisie}
+- {id: 11050004, quest_actor_name: Fsh200, name: OBJECTIVE, note: Pixie Remora water in Lower La Noscea}
+- {id: 11050005, quest_actor_name: Fsh200, name: OBJECTIVE2, note: Pixie Remora water in Lower La Noscea}
+- {id: 11050006, quest_actor_name: Fsh200, name: OBJECTIVE3, note: Pixie Remora water in Western La Noscea}
+- {id: 11050007, quest_actor_name: Fsh200, name: OBJECTIVE4, note: Pixie Remora water in Western La Noscea}
+- {id: 11050008, quest_actor_name: Fsh200, name: OBJECTIVE5, note: Pixie Remora water in Upper La Noscea}
+- {id: 11050101, quest_actor_name: Fsh300, name: SISIPU, note: Sisipu hands over the Barrel Feed}
+- {id: 11050102, quest_actor_name: Fsh300, name: RERENASU, note: Rerenasu's ferry question}
+- {id: 11050103, quest_actor_name: Fsh300, name: OBJECTIVE, note: barrel point in Limsa Lominsa}
+- {id: 11050104, quest_actor_name: Fsh300, name: OBJECTIVE2, note: barrel point in Limsa Lominsa}
+- {id: 11050105, quest_actor_name: Fsh300, name: ROROJARU, note: the subligar trade with Rorojaru in Ul'dah}
+- {id: 11050108, quest_actor_name: Fsh300, name: WAWALAGO, note: Wawalago at the final Sisipu talk}
+- {id: 11050109, quest_actor_name: Fsh300, name: SISIPU2, note: Sisipu after the barrel}
+- {id: 11050110, quest_actor_name: Fsh300, name: SISIPU3, note: Sisipu's follow-up}
+- {id: 11050111, quest_actor_name: Fsh300, name: NNMULIKA, note: the reward turn-in at N'nmulika}
+- {id: 11050112, quest_actor_name: Fsh300, name: OBJECTIVE3, note: barrel point in Limsa Lominsa}
+- {id: 11050113, quest_actor_name: Fsh300, name: OBJECTIVE4, note: barrel point in Limsa Lominsa}
+- {id: 11050201, quest_actor_name: Fsh306, name: OBJECTIVE, note: the stairs objective at the opening}
+- {id: 11050202, quest_actor_name: Fsh306, name: NNMULIKA, note: the fish sale at N'nmulika}
+- {id: 11050204, quest_actor_name: Fsh306, name: SISIPU, note: Sisipu's first Echo}
+- {id: 11050205, quest_actor_name: Fsh306, name: SISIPU2, note: Sisipu's second Echo}
+- {id: 11050206, quest_actor_name: Fsh306, name: MAISIE, note: Maisie's Echo}
+- {id: 11050207, quest_actor_name: Fsh306, name: NNMULIKA2, note: the report and reward at N'nmulika}
+- {id: 11050208, quest_actor_name: Fsh306, name: RERENASU, note: Rerenasu with no bound step}
+- {id: 11008001, quest_actor_name: Gla200, name: OBJECTIVE, note: the Coliseum battle objective in Ul'dah}
+- {id: 11008002, quest_actor_name: Gla200, name: LULUTSU, note: Lulutsu's invitation and reward}
+- {id: 11008101, quest_actor_name: Gla300, name: MIOUNNE, note: Miounne in Gridania}
+- {id: 11008102, quest_actor_name: Gla300, name: WILLELDA, note: Willelda's choice}
+- {id: 11008103, quest_actor_name: Gla300, name: JMOLDVA, note: J'moldva at the Wailing Barracks battle}
+- {id: 11008104, quest_actor_name: Gla300, name: JMOLDVA2, note: J'moldva after the battle}
+- {id: 11008105, quest_actor_name: Gla300, name: LULUTSU, note: the report to Lulutsu}
+- {id: 11008106, quest_actor_name: Gla300, name: YOYOBINA, note: Yoyobina's Echo}
+- {id: 11008107, quest_actor_name: Gla300, name: YOYOBINA2, note: Yoyobina's follow-up talks}
+- {id: 11008108, quest_actor_name: Gla300, name: LULUTSU2, note: the reward turn-in at Lulutsu}
+- {id: 11008109, quest_actor_name: Gla300, name: CHERLINAIE, note: Cherlinaie with no bound step}
+- {id: 11008201, quest_actor_name: Gla306, name: YOYOBINA, note: Yoyobina's first talk}
+- {id: 11008202, quest_actor_name: Gla306, name: YOYOBINA2, note: Yoyobina's question}
+- {id: 11008203, quest_actor_name: Gla306, name: YOYOBINA3, note: Yoyobina at her second spot}
+- {id: 11008204, quest_actor_name: Gla306, name: ALA_MHIGAN_CHALLENGER, note: the Ala Mhigan challenger's Echo}
+- {id: 11008205, quest_actor_name: Gla306, name: YOYOBINA4, note: Yoyobina at her second spot again}
+- {id: 11008206, quest_actor_name: Gla306, name: OBJECTIVE, note: the Coliseum stands objective}
+- {id: 11008207, quest_actor_name: Gla306, name: ALA_MHIGAN_CHALLENGER2, note: the second Ala Mhigan challenger Echo}
+- {id: 11008208, quest_actor_name: Gla306, name: OBJECTIVE2, note: the Silver Bazaar Echo objective in Western Thanalan}
+- {id: 11008209, quest_actor_name: Gla306, name: LULUTSU, note: the reward turn-in at Lulutsu}
+- {id: 11018001, quest_actor_name: Lnc200, name: JMOLDVA, note: J'moldva's briefing}
+- {id: 11018002, quest_actor_name: Lnc200, name: OBJECTIVE, note: the battle objective in Central Shroud}
+- {id: 11018003, quest_actor_name: Lnc200, name: JMOLDVA2, note: J'moldva after the battle}
+- {id: 11018004, quest_actor_name: Lnc200, name: WILLELDA, note: the reward turn-in at Willelda}
+- {id: 11018101, quest_actor_name: Lnc300, name: GAGARUNA, note: Gagaruna in Ul'dah}
+- {id: 11018102, quest_actor_name: Lnc300, name: JMOLDVA, note: J'moldva's briefing}
+- {id: 11018103, quest_actor_name: Lnc300, name: OBJECTIVE, note: the caravan battle objective in Central Shroud}
+- {id: 11018104, quest_actor_name: Lnc300, name: BRAZEN_FACED_BROKER, note: the brazen-faced broker after the battle}
+- {id: 11018105, quest_actor_name: Lnc300, name: JMOLDVA2, note: the report to J'moldva}
+- {id: 11018106, quest_actor_name: Lnc300, name: WILLELDA, note: the reward turn-in at Willelda}
+- {id: 11018107, quest_actor_name: Lnc300, name: DREUES, note: Dreues in Ul'dah}
+- {id: 11018201, quest_actor_name: Lnc306, name: JMOLDVA, note: J'moldva's briefing}
+- {id: 11018202, quest_actor_name: Lnc306, name: OBJECTIVE, note: the caravan battle objective in Central Shroud}
+- {id: 11018203, quest_actor_name: Lnc306, name: BRAZEN_FACED_BROKER, note: the brazen-faced broker's Echo in Central Shroud}
+- {id: 11018204, quest_actor_name: Lnc306, name: JMOLDVA2, note: the report to J'moldva}
+- {id: 11018205, quest_actor_name: Lnc306, name: WILLELDA, note: the reward turn-in at Willelda}
+- {id: 11046001, quest_actor_name: Min200, name: ZSSAPA, note: Z'ssapa's briefing in Central Thanalan}
+- {id: 11046003, quest_actor_name: Min200, name: ZSSAPA2, note: Z'ssapa's appraisal}
+- {id: 11046004, quest_actor_name: Min200, name: NENEKKO, note: Nenekko with no bound step}
+- {id: 11046005, quest_actor_name: Min200, name: LINETTE, note: the reward turn-in at Linette}
+- {id: 11046006, quest_actor_name: Min200, name: OBJECTIVE, note: the find area in Eastern Thanalan}
+- {id: 11046007, quest_actor_name: Min200, name: OBJECTIVE2, note: the find area in Western Thanalan}
+- {id: 11046008, quest_actor_name: Min200, name: OBJECTIVE3, note: the find area in Central Thanalan}
+- {id: 11046101, quest_actor_name: Min300, name: VKOROLON, note: V'korolon's briefing in Gridania}
+- {id: 11046104, quest_actor_name: Min300, name: CHOCOBO_CARRIAGE_DRIVER, note: the chocobo carriage driver's Parley in Gridania}
+- {id: 11046106, quest_actor_name: Min300, name: OBJECTIVE, note: the buried box objective in East Shroud}
+- {id: 11046108, quest_actor_name: Min300, name: LINETTE, note: the interim report to Linette}
+- {id: 11046109, quest_actor_name: Min300, name: OBJECTIVE2, note: the Eshtaime's Lapidaries entry objective}
+- {id: 11046110, quest_actor_name: Min300, name: NENEKKO, note: Nenekko in Ul'dah}
+- {id: 11046111, quest_actor_name: Min300, name: LINETTE2, note: the final report and reward at Linette}
+- {id: 11046112, quest_actor_name: Min300, name: POPOKKULI, note: Popokkuli's Echo}
+- {id: 11046113, quest_actor_name: Min300, name: SESERUKKA, note: Seserukka's Echo}
+- {id: 11046114, quest_actor_name: Min300, name: OBJECTIVE3, note: the Echo flower field objective in East Shroud}
+- {id: 11046201, quest_actor_name: Min306, name: MOMODI, note: Momodi's inquiry}
+- {id: 11046203, quest_actor_name: Min306, name: OBJECTIVE, note: the mirage viewpoint objective in Central Thanalan}
+- {id: 11046204, quest_actor_name: Min306, name: OBJECTIVE2, note: the border objective in Western Thanalan}
+- {id: 11046205, quest_actor_name: Min306, name: OBJECTIVE3, note: the Vesper Bay docks objective in Western Thanalan}
+- {id: 11046207, quest_actor_name: Min306, name: LINETTE, note: the reward turn-in at Linette}
+- {id: 11006101, quest_actor_name: Pgl300, name: WAEKBYRT, note: Waekbyrt in Limsa Lominsa}
+- {id: 11006102, quest_actor_name: Pgl300, name: MYTESYN, note: Mytesyn in Limsa Lominsa}
+- {id: 11006103, quest_actor_name: Pgl300, name: OBJECTIVE, note: the ship battle objective in Limsa Lominsa}
+- {id: 11006104, quest_actor_name: Pgl300, name: TITININ, note: Titinin's mold inspection}
+- {id: 11006105, quest_actor_name: Pgl300, name: HURREY, note: Hurrey's Echo}
+- {id: 11006106, quest_actor_name: Pgl300, name: MELISIE, note: Melisie's Echo}
+- {id: 11006107, quest_actor_name: Pgl300, name: HALSTEIN, note: Halstein's Echo}
+- {id: 11006108, quest_actor_name: Pgl300, name: GAGARUNA, note: the reward turn-in at Gagaruna}
+- {id: 11006201, quest_actor_name: Pgl306, name: OBJECTIVE, note: the Pugilists' Guild entrance objective}
+- {id: 11006202, quest_actor_name: Pgl306, name: HURREY, note: Hurrey's briefing}
+- {id: 11006203, quest_actor_name: Pgl306, name: LEWENAS_HANDMAIDEN, note: Lewena's handmaiden}
+- {id: 11006204, quest_actor_name: Pgl306, name: OBJECTIVE2, note: the Silver Bazaar battle objective in Western Thanalan}
+- {id: 11006205, quest_actor_name: Pgl306, name: GAGARUNA, note: the reward turn-in at Gagaruna}
+- {id: 11006206, quest_actor_name: Pgl306, name: TITININ, note: Titinin's talk}
+- {id: 11024001, quest_actor_name: Thm200, name: ILLOFII, note: I'llofii's briefing}
+- {id: 11024002, quest_actor_name: Thm200, name: OBJECTIVE, note: the battle objective in Western Thanalan}
+- {id: 11024003, quest_actor_name: Thm200, name: ILLOFII2, note: the report and reward at I'llofii}
+- {id: 11024101, quest_actor_name: Thm300, name: OVERWEENING_THAUMATURGE, note: the overweening thaumaturge at the Ossuary}
+- {id: 11024102, quest_actor_name: Thm300, name: BADERON, note: Baderon in Limsa Lominsa}
+- {id: 11024103, quest_actor_name: Thm300, name: OBJECTIVE, note: the rescue battle objective in Lower La Noscea}
+- {id: 11024104, quest_actor_name: Thm300, name: BODENOLF, note: Bodenolf's report}
+- {id: 11024105, quest_actor_name: Thm300, name: BODENOLF2, note: Bodenolf's alternate report}
+- {id: 11024106, quest_actor_name: Thm300, name: BODENOLF3, note: Bodenolf's follow-up}
+- {id: 11024107, quest_actor_name: Thm300, name: YAYAKE, note: the report to Yayake}
+- {id: 11024108, quest_actor_name: Thm300, name: OVERWEENING_THAUMATURGE2, note: the overweening thaumaturge again}
+- {id: 11024109, quest_actor_name: Thm300, name: YAYAKE2, note: the reward turn-in at Yayake}
+- {id: 11024201, quest_actor_name: Thm306, name: ILLOFII, note: I'llofii's briefing}
+- {id: 11024202, quest_actor_name: Thm306, name: OVERWEENING_THAUMATURGE, note: the overweening thaumaturge at the wreck site in Western Thanalan}
+- {id: 11024203, quest_actor_name: Thm306, name: OVERWEENING_THAUMATURGE2, note: the duel with the overweening thaumaturge}
+- {id: 11024205, quest_actor_name: Thm306, name: ILLOFII2, note: the reward turn-in at I'llofii}
+- {id: 11181001, quest_actor_name: Gcl101, name: LOUISOIX, note: Louisoix at Apkallus Falls}
+- {id: 11181002, quest_actor_name: Gcl101, name: BAROMETZ, note: 'SEQ_001: Barometz, northwest of Camp Bloodshore (wind)'}
+- {id: 11181003, quest_actor_name: Gcl101, name: SLIPPERY_SYKES, note: 'SEQ_001: Slippery Sykes, southeast of Camp Bloodshore (water)'}
+- {id: 11181004, quest_actor_name: Gcl101, name: NEST_COMMANDER, note: 'SEQ_001: the nest commander, northwest of Camp Horizon (earth)'}
+- {id: 11181005, quest_actor_name: Gcl101, name: PYRAUSTA, note: 'SEQ_001: Pyrausta, west of Camp Horizon (lightning)'}
+- {id: 11181006, quest_actor_name: Gcl101, name: QUEEN_BOLETE, note: 'SEQ_001: Queen Bolete, southwest of Camp Tranquil (ice)'}
+- {id: 11181007, quest_actor_name: Gcl101, name: JACKANAPES, note: 'SEQ_001: the jackanapes, southeast of Camp Tranquil (fire)'}
+- {id: 11181009, quest_actor_name: Gcl101, name: VOIDTONGUE_AHZABB_CHAH, note: 'SEQ_003: Voidtongue Ahzabb Chah, the cave south of Nophica''s Wells'}
+- {id: 11181010, quest_actor_name: Gcl101, name: GUINCUM, note: 'SEQ_007: Storm Lieutenant Guincum (Maelstrom turn-in)'}
+- {id: 11181011, quest_actor_name: Gcl101, name: FULKE, note: 'SEQ_007: Serpent Lieutenant Fulke (Twin Adder turn-in)'}
+- {id: 11181012, quest_actor_name: Gcl101, name: AUBREY, note: 'SEQ_007: Flame Lieutenant Aubrey (Immortal Flames turn-in)'}
+- {id: 11500701, quest_actor_name: Spl0i2, name: URSIELLE, note: 'CALIBRATION: Seq 0, ursielle'}
+- {id: 11500702, quest_actor_name: Spl0i2, name: MUDEDE, note: 'CALIBRATION: Seq 0, mudede'}
+- {id: 11500703, quest_actor_name: Spl0i2, name: YVANE, note: 'CALIBRATION: Seq 0, yvane'}
+- {id: 11500704, quest_actor_name: Spl0i2, name: LIMSA_SEARCH_1, note: 'CALIBRATION: Seq 0, limsa search 1'}
+- {id: 11500705, quest_actor_name: Spl0i2, name: LIMSA_SEARCH_2, note: 'CALIBRATION: Seq 0, limsa search 2'}
+- {id: 11500706, quest_actor_name: Spl0i2, name: LIMSA_SEARCH_3, note: 'CALIBRATION: Seq 0, limsa search 3'}
+- {id: 11500707, quest_actor_name: Spl0i2, name: GRIDANIA_SEARCH_1, note: 'CALIBRATION: Seq 0, gridania search 1'}
+- {id: 11500708, quest_actor_name: Spl0i2, name: GRIDANIA_SEARCH_2, note: 'CALIBRATION: Seq 0, gridania search 2'}
+- {id: 11500709, quest_actor_name: Spl0i2, name: ULDAH_SEARCH_1, note: 'CALIBRATION: Seq 0, uldah search 1'}
+- {id: 11500710, quest_actor_name: Spl0i2, name: ULDAH_SEARCH_2, note: 'CALIBRATION: Seq 0, uldah search 2'}
+- {id: 11500711, quest_actor_name: Spl0i2, name: ULDAH_SEARCH_3, note: 'CALIBRATION: Seq 0, uldah search 3'}
+- {id: 11160301, quest_actor_name: Com0g4, name: FULKE, note: 'Fulke at the Adders'' Nest (xivl-client-data:docs/quest-marker-rows.md row 11160301); CALIBRATION: phase binding'}
+- {id: 11160302, quest_actor_name: Com0g4, name: RADULF, note: 'Radulf in Little Ala Mhigo (xivl-client-data:docs/quest-marker-rows.md row 11160302); CALIBRATION: phase binding'}
+- {id: 11160303, quest_actor_name: Com0g4, name: BATTLE_ENTRY, note: 'the battle objective in the North Shroud (xivl-client-data:docs/quest-marker-rows.md row 11160303); CALIBRATION: phase binding'}
+- {id: 11150301, quest_actor_name: Com0l4, name: BATTLE_ENTRY, note: 'the battle objective in Eastern La Noscea (xivl-client-data:docs/quest-marker-rows.md row 11150301); CALIBRATION: phase binding'}
+- {id: 11150302, quest_actor_name: Com0l4, name: GUINCUM, note: 'Guincum in Maelstrom Command (xivl-client-data:docs/quest-marker-rows.md row 11150302); CALIBRATION: phase binding'}
+- {id: 11150303, quest_actor_name: Com0l4, name: EBRELNAUX, note: 'Ebrelnaux at Millers'' Glade (xivl-client-data:docs/quest-marker-rows.md row 11150303); CALIBRATION: no phase binds it'}
+- {id: 11150304, quest_actor_name: Com0l4, name: GLADE_ENTRY, note: 'the Millers'' Glade objective in Coerthas Eastern Lowlands (xivl-client-data:docs/quest-marker-rows.md row 11150304); CALIBRATION: phase binding'}
+- {id: 11170301, quest_actor_name: Com0u4, name: BATTLE_ENTRY, note: 'CALIBRATION: Golden Bazaar field duty entry'}
+- {id: 11170303, quest_actor_name: Com0u4, name: AUBREY, note: 'CALIBRATION: Aubrey report and contract return'}
+- {id: 11170304, quest_actor_name: Com0u4, name: WOOLVALE_ARMS, note: 'CALIBRATION: Woolvale Arms contract'}
+- {id: 11170305, quest_actor_name: Com0u4, name: STRAIGHT_EDGE_TRADERS, note: 'CALIBRATION: Straight Edge Traders contract'}
+- {id: 11170306, quest_actor_name: Com0u4, name: GIGAS_FORGE, note: 'CALIBRATION: Gigas Forge contract'}
+- {id: 11150401, quest_actor_name: Com0l5, name: BATTLE_ENTRY, note: 'the battle objective in Eastern La Noscea (xivl-client-data:docs/quest-marker-rows.md row 11150401); CALIBRATION: phase binding'}
+- {id: 11150402, quest_actor_name: Com0l5, name: MERLWYB, note: 'Merlwyb in the Eastern La Noscea clearing (xivl-client-data:docs/quest-marker-rows.md row 11150402); CALIBRATION: phase binding'}
+- {id: 11150403, quest_actor_name: Com0l5, name: URIANGER, note: 'Urianger in the Eastern La Noscea clearing (xivl-client-data:docs/quest-marker-rows.md row 11150403); CALIBRATION: phase binding'}
+- {id: 11150404, quest_actor_name: Com0l5, name: ZANTHAEL, note: 'Zanthael at the Mizzenmast in Limsa Lominsa (xivl-client-data:docs/quest-marker-rows.md row 11150404); CALIBRATION: phase binding'}
+- {id: 11150405, quest_actor_name: Com0l5, name: YSHTOLA, note: 'Y''shtola on the Bridge (xivl-client-data:docs/quest-marker-rows.md row 11150405); CALIBRATION: phase binding'}
+- {id: 11160401, quest_actor_name: Com0g5, name: CEREMONY, note: 'the ceremony post below Mih Khetto''s Amphitheatre (xivl-client-data:docs/quest-marker-rows.md row 11160401); CALIBRATION: phase binding'}
+- {id: 11160402, quest_actor_name: Com0g5, name: PAPALYMO, note: 'Papalymo at the amphitheatre gate (xivl-client-data:docs/quest-marker-rows.md row 11160402); CALIBRATION: phase binding'}
+- {id: 11160403, quest_actor_name: Com0g5, name: BATTLE_ENTRY, note: 'the battle objective at the Rootslake (xivl-client-data:docs/quest-marker-rows.md row 11160403); CALIBRATION: phase binding'}
+- {id: 11160404, quest_actor_name: Com0g5, name: URIANGER, note: 'Urianger at the Rootslake (xivl-client-data:docs/quest-marker-rows.md row 11160404); CALIBRATION: phase binding'}
+- {id: 11160501, quest_actor_name: Com0g6, name: STILLGLADE_ENTRY, note: 'CALIBRATION: campaign objective binding'}
+- {id: 11160502, quest_actor_name: Com0g6, name: LEWIN, note: 'CALIBRATION: campaign objective binding'}
+- {id: 11160503, quest_actor_name: Com0g6, name: BATTLE_ENTRY, note: 'CALIBRATION: campaign objective binding'}
+- {id: 11160504, quest_actor_name: Com0g6, name: STILLGLADE_RETURN, note: 'CALIBRATION: campaign objective binding'}
+- {id: 11160505, quest_actor_name: Com0g6, name: CID, note: 'CALIBRATION: campaign objective binding'}
+- {id: 11170401, quest_actor_name: Com0u5, name: BATTLE_ENTRY, note: 'CALIBRATION: campaign objective binding'}
+- {id: 11170402, quest_actor_name: Com0u5, name: THANCRED_DOCK, note: 'CALIBRATION: campaign objective binding'}
+- {id: 11170403, quest_actor_name: Com0u5, name: URIANGER, note: 'CALIBRATION: campaign objective binding'}
+- {id: 11170404, quest_actor_name: Com0u5, name: AUBREY, note: 'CALIBRATION: campaign objective binding'}
+- {id: 11170405, quest_actor_name: Com0u5, name: ROYAL_PROMENADE, note: 'CALIBRATION: campaign objective binding'}
+- {id: 11170406, quest_actor_name: Com0u5, name: THANCRED, note: 'CALIBRATION: campaign objective binding'}
+- {id: 11170501, quest_actor_name: Com0u6, name: EBOLAFF, note: 'E''bolaff at the airship landing (xivl-client-data:docs/quest-marker-rows.md row 11170501); CALIBRATION: phase binding'}
+- {id: 11170502, quest_actor_name: Com0u6, name: WELLHEAD_LIFT_LVL1, note: 'the Wellhead Lift Lvl1 in Ul''dah (xivl-client-data:docs/quest-marker-rows.md row 11170502); CALIBRATION: phase binding'}
+- {id: 11170503, quest_actor_name: Com0u6, name: WELLHEAD_LIFT_LVL2, note: 'the Wellhead Lift Lvl2 in Ul''dah (xivl-client-data:docs/quest-marker-rows.md row 11170503); CALIBRATION: phase binding'}
+- {id: 11170504, quest_actor_name: Com0u6, name: BATTLE_ENTRY, note: 'the battle objective in Western Thanalan (xivl-client-data:docs/quest-marker-rows.md row 11170504); CALIBRATION: phase binding'}
+- {id: 11170505, quest_actor_name: Com0u6, name: CID, note: 'Cid at the airship landing (xivl-client-data:docs/quest-marker-rows.md row 11170505); CALIBRATION: phase binding'}
+- {id: 11170506, quest_actor_name: Com0u6, name: WELLHEAD_LIFT_LVL3, note: 'the Wellhead Lift Lvl3 at the airship landing (xivl-client-data:docs/quest-marker-rows.md row 11170506); CALIBRATION: phase binding'}
+- {id: 11065401, quest_actor_name: Etc1g0, name: WATCHER_1, note: 'SEQ_000: first Watcher (xivl-client-data:manifests/tables.json quest_marker.csv row 11065401)'}
+- {id: 11065402, quest_actor_name: Etc1g0, name: WATCHER_2, note: 'SEQ_000: second Watcher (xivl-client-data:manifests/tables.json quest_marker.csv row 11065402)'}
+- {id: 11065403, quest_actor_name: Etc1g0, name: WATCHER_3, note: 'SEQ_000: third Watcher (xivl-client-data:manifests/tables.json quest_marker.csv row 11065403)'}
+- {id: 11065404, quest_actor_name: Etc1g0, name: SANDRE, note: 'SEQ_001: Sandre at the Greatloam Growery (xivl-client-data:manifests/tables.json quest_marker.csv row 11065404)'}
+- {id: 11065501, quest_actor_name: Etc1g1, name: HEARTH_1, note: 'SEQ_000: first extinguished hearth (xivl-client-data:manifests/tables.json quest_marker.csv row 11065501)'}
+- {id: 11065502, quest_actor_name: Etc1g1, name: HEARTH_2, note: 'SEQ_000: second extinguished hearth (xivl-client-data:manifests/tables.json quest_marker.csv row 11065502)'}
+- {id: 11065503, quest_actor_name: Etc1g1, name: HEARTH_3, note: 'SEQ_000: third extinguished hearth (xivl-client-data:manifests/tables.json quest_marker.csv row 11065503)'}
+- {id: 11065504, quest_actor_name: Etc1g1, name: MAROILE, note: 'SEQ_001: Maroile at Stillglade Fane (xivl-client-data:manifests/tables.json quest_marker.csv row 11065504)'}
+- {id: 11016101, quest_actor_name: Arc300, name: KEELTY, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11016101'}
+- {id: 11016102, quest_actor_name: Arc300, name: OWLS_NEST, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11016102'}
+- {id: 11016103, quest_actor_name: Arc300, name: VAIREMONT, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11016103'}
+- {id: 11016104, quest_actor_name: Arc300, name: KEELTY_OWLS_NEST, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11016104'}
+- {id: 11016105, quest_actor_name: Arc300, name: KEELTY_QUESTION, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11016105'}
+- {id: 11016106, quest_actor_name: Arc300, name: AMBUSH, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11016106'}
+- {id: 11016107, quest_actor_name: Arc300, name: KEELTY_AFTERMATH, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11016107'}
+- {id: 11016108, quest_actor_name: Arc300, name: NONOLATO, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11016108'}
+- {id: 11016201, quest_actor_name: Arc306, name: SEARCH, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11016201'}
+- {id: 11016202, quest_actor_name: Arc306, name: RETURN, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11016202'}
+- {id: 11016203, quest_actor_name: Arc306, name: GUILD, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11016203'}
+- {id: 11016204, quest_actor_name: Arc306, name: KEELTY, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11016204'}
+- {id: 11016205, quest_actor_name: Arc306, name: NONOLATO, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11016205'}
+- {id: 11016206, quest_actor_name: Arc306, name: ESCAPE, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11016206'}
+- {id: 11010201, quest_actor_name: Exc306, name: FIRST_DOOR, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11010201; CALIBRATION: server phase binding'}
+- {id: 11010202, quest_actor_name: Exc306, name: BARREL, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11010202; CALIBRATION: server phase binding'}
+- {id: 11010203, quest_actor_name: Exc306, name: ROSTNSTHAL, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11010203; CALIBRATION: server phase binding'}
+- {id: 11010204, quest_actor_name: Exc306, name: GUILD, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11010204; CALIBRATION: server phase binding'}
+- {id: 11010205, quest_actor_name: Exc306, name: WAEKBYRT, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11010205; CALIBRATION: server phase binding'}
+- {id: 11010206, quest_actor_name: Exc306, name: LOUNGE, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11010206; CALIBRATION: server phase binding'}
+- {id: 11010207, quest_actor_name: Exc306, name: SECOND_DOOR, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11010207; CALIBRATION: server phase binding'}
+- {id: 11010208, quest_actor_name: Exc306, name: ROSTNSTHAL_FINAL, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11010208; CALIBRATION: server phase binding'}
+- {id: 11010209, quest_actor_name: Exc306, name: WAEKBYRT_FINAL, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11010209; CALIBRATION: server phase binding'}
+- {id: 11010210, quest_actor_name: Exc306, name: DECK, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11010210; CALIBRATION: server phase binding'}
+- {id: 11026201, quest_actor_name: Cnj306, name: INGRAM, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11026201; CALIBRATION: server phase binding'}
+- {id: 11026202, quest_actor_name: Cnj306, name: AMBERSCALE, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11026202; CALIBRATION: server phase binding'}
+- {id: 11026203, quest_actor_name: Cnj306, name: ESCORT, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11026203; CALIBRATION: server phase binding'}
+- {id: 11026204, quest_actor_name: Cnj306, name: AMBERSCALE_RETURN, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11026204; CALIBRATION: server phase binding'}
+- {id: 11026205, quest_actor_name: Cnj306, name: MORYS, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11026205; CALIBRATION: server phase binding'}
+- {id: 11026206, quest_actor_name: Cnj306, name: WOLVES, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11026206; CALIBRATION: server phase binding'}
+- {id: 11026207, quest_actor_name: Cnj306, name: INGRAM_RETURN, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11026207; CALIBRATION: server phase binding'}
+- {id: 11026208, quest_actor_name: Cnj306, name: SOILEINE, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11026208; CALIBRATION: server phase binding'}

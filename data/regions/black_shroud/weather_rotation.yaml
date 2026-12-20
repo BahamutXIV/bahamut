@@ -1,0 +1,17 @@
+# Source: xivl-decomp:docs/net/city-weather-selection.md, declared region membership.
+# Source: xivl-captures:studies/elemen-zone-guide/derived/weather.csv, BlackShroud and
+# Gridania roster and city linkage.
+# Weights and deterministic selection are server policy.
+region: 103
+field_zones: [150, 151, 152, 153, 154, 162, 207, 208]
+city_zones: [155, 206]
+weather:
+  - { id: 8001, weight: 20 }
+  - { id: 8002, weight: 30 }
+  - { id: 8003, weight: 20 }
+  - { id: 8004, weight: 15 }
+  - { id: 8007, weight: 10 }
+  - { id: 8010, weight: 5 }
+links:
+  - { from: 8007, to: 8003 }
+  - { from: 8010, to: 8003 }

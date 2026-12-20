@@ -1,0 +1,52 @@
+guildleve_id: 11647
+objective_mode: kill_all
+content_area_name: SimpleContentGL11647
+kill_objective_codes: [10031]
+# Catalog mob display IDs use actor classes of the same name, a calibration.
+target_actor_classes_by_aim:
+  - [2202102]
+  - [2202102]
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [61647000, 61647001, 61647002, 61647003, 61647004, 61647005]
+  - [61647006, 61647007]
+  - []
+  - []
+aim_includes_earlier: true
+# Stage membership follows the catalog aims and the retail objective text.
+stages:
+  - [61647000, 61647001, 61647002, 61647003, 61647004, 61647005]
+  - [61647006, 61647007]
+stage_markers: [2, 1]
+runner:
+  battle_npc_id: 61647005
+  flee_at: 5
+  path:
+    - {x: 1339.175, y: 264.198, z: -445.144}
+    - {x: 1398.099, y: 263.653, z: -448.669}
+    - {x: 1414.779, y: 264.716, z: -494.181}
+  stage: 1
+  marker: 1
+markers:
+  - index: 0
+    zone_id: 171
+    x: 1301.236
+    y: 267.432
+    z: -481.364
+    radius: 15.0
+    anchor_battle_npc_id: 61647014
+  - index: 1
+    zone_id: 171
+    x: 1403.447
+    y: 264.657
+    z: -490.081
+    radius: 15.0
+    anchor_battle_npc_id: 61647015
+  - index: 2
+    zone_id: 171
+    x: 1319.751
+    y: 266.712
+    z: -476.671
+    radius: 15.0
+    anchor_battle_npc_id: 61647016

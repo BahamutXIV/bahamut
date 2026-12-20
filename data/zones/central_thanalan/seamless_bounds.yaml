@@ -1,0 +1,25 @@
+seamless_bounds:
+  - id: 27
+    region_id: 104
+    zone2_id: 172
+    zone1_bounding_box: {x1: -596.000, z1: -405.500, x2: -621.300, z2: -403.600, height_min: null, height_max: null}
+    zone2_bounding_box: {x1: -828.500, z1: -336.600, x2: -833.500, z2: -297.200, height_min: null, height_max: null}
+    merge_bounding_box: {x1: -689.300, z1: -419.500, x2: -659.400, z2: -402.900, height_min: null, height_max: null}
+  - id: 28
+    region_id: 104
+    zone2_id: 173
+    zone1_bounding_box: {x1: -229.000, z1: -733.300, x2: -222.200, z2: -739.400, height_min: null, height_max: null}
+    zone2_bounding_box: {x1: -473.900, z1: -913.400, x2: -472.500, z2: -927.500, height_min: null, height_max: null}
+    merge_bounding_box: {x1: -390.400, z1: -851.900, x2: -377.600, z2: -876.100, height_min: null, height_max: null}
+  - id: 29
+    comment: |-
+      The Royal Sunway east across Thanalan. The route text OCRed from the
+      dialogue box at 00:03:51 of youtube-watcher:output/videos/r80Zj4kmhUw.txt
+      reads "Royal Sunway east out of Thanalan to wher[e it] meets the Lumberline,
+      then follow the Lumberline north all the way to [Gridania]", which is the
+      only retail corroboration of the two roads rows 14 and 29 carry.
+    region_id: 104
+    zone2_id: 171
+    zone1_bounding_box: {x1: 749.700, z1: -585.000, x2: 732.000, z2: -568.700, height_min: null, height_max: null}
+    zone2_bounding_box: {x1: 931.500, z1: -624.500, x2: 914.500, z2: -599.900, height_min: null, height_max: null}
+    merge_bounding_box: {x1: 877.000, z1: -595.500, x2: 874.300, z2: -629.900, height_min: null, height_max: null}

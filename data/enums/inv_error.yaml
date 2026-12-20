@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: "server vocabulary; pin manifest is the source"
+  lua:
+    table: bahamut.invError
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/inv_error.lua
+      title: Inventory Errors
+    - template: enum.h.j2
+      header: inv_error.h
+      class_name: InvError
+
+values:
+  SUCCESS: 0
+  FULL: 1
+  ALREADY_HAS_UNIQUE: 2
+  SYSTEM_ERROR: 3

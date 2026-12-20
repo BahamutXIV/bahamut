@@ -1,0 +1,3 @@
+local effectObject = {}
+
+return effectObject

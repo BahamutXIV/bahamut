@@ -1,0 +1,53 @@
+guildleve_id: 1019
+objective_mode: kill_all
+kill_objective_codes: [12009]
+content_area_name: SimpleContentGL1019
+faction:
+  id: 1
+  credit_reward: 10
+# Actor classes carry the catalog display IDs; summoned and ambient members belong to no aim.
+target_actor_classes_by_aim:
+  - [2206625]
+  - [2206623]
+  - [2206624]
+  - []
+target_battle_npc_ids_by_aim:
+  - [64019000, 64019001, 64019002, 64019003, 64019004, 64019005]
+  - [64019006]
+  - [64019007]
+  - []
+adds:
+  - ids: [64019011, 64019012, 64019013, 64019014, 64019015, 64019016]
+    on: kills
+    aim_slot: 0
+    at_least: 2
+  - ids: [64019017, 64019018, 64019019, 64019020, 64019021, 64019022]
+    on: kills
+    aim_slot: 0
+    at_least: 4
+  - ids: [64019006, 64019007]
+    on: kills
+    aim_slot: 0
+    at_least: 5
+markers:
+  - index: 0
+    zone_id: 135
+    x: -484.951
+    y: 71.793
+    z: -2188.510
+    radius: 15.0
+    anchor_battle_npc_id: 64019008
+  - index: 1
+    zone_id: 135
+    x: -474.951
+    y: 71.793
+    z: -2188.510
+    radius: 15.0
+    anchor_battle_npc_id: 64019009
+  - index: 2
+    zone_id: 135
+    x: -479.951
+    y: 71.793
+    z: -2183.510
+    radius: 15.0
+    anchor_battle_npc_id: 64019010

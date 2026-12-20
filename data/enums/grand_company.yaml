@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: "seal currency items in sql/item.sql; rank caps (seal_maximum) and promotion costs (seals_needed_next_rank) from xivl-client-data:derived/gc_rank.csv, emitted natively by grand_company.h.j2; only promotionCap is DESIGN; pin manifest is the source"
+  lua:
+    table: bahamut.grandCompany
+    order: declared
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/grand_company.lua
+      title: Grand Companies
+    - template: grand_company.h.j2
+      header: grand_company.h
+      underlying: std::uint32_t
+
+values:
+  MAELSTROM: 1
+  TWIN_ADDER: 2
+  IMMORTAL_FLAMES: 3
+
+fields:
+  - path: sealItem
+    entries:
+      - { key: MAELSTROM, value: 1000201, comment: Storm Seal }
+      - { key: TWIN_ADDER, value: 1000202, comment: Serpent Seal }
+      - { key: IMMORTAL_FLAMES, value: 1000203, comment: Flame Seal }
+  - path: promotionCap
+    value: 31
+    comment: "DESIGN: native promotion saves payment and rank together, through rank 31."
+  # DESIGN: native payment uses the documented costs; playable progression stops at 31.
+  # xivl-client-scripts:docs/gc-enlistment-promotion-evidence.md
+  - path: promotion
+    entries:
+      - { key: 11, value: { nextRank: 13, sealCost: 1000 } }
+      - { key: 13, value: { nextRank: 15, sealCost: 1500 } }
+      - { key: 15, value: { nextRank: 17, sealCost: 2000 } }
+      - { key: 17, value: { nextRank: 21, sealCost: 2500 } }
+      - { key: 21, value: { nextRank: 23, sealCost: 3000 } }
+      - { key: 23, value: { nextRank: 25, sealCost: 3500 } }
+      - { key: 25, value: { nextRank: 27, sealCost: 4000 } }
+      - { key: 27, value: { nextRank: 31, sealCost: 25000 } }
+  # Grand Company rank (player:gcRank<City>) -> seal wallet cap.
+  - path: rankSealCap
+    entries:
+      - { key: 0, value: 0, comment: "None" }
+      - { key: 11, value: 10000, comment: "Private Third Class" }
+      - { key: 13, value: 15000, comment: "Private Second Class" }
+      - { key: 15, value: 20000, comment: "Private First Class" }
+      - { key: 17, value: 25000, comment: "Corporal" }
+      - { key: 21, value: 30000, comment: "Sergeant Third Class" }
+      - { key: 23, value: 35000, comment: "Sergeant Second Class" }
+      - { key: 25, value: 40000, comment: "Sergeant First Class" }
+      - { key: 27, value: 45000, comment: "Chief Sergeant" }
+      - { key: 31, value: 50000, comment: "Second Lieutenant" }
+      - { key: 33, value: 50000, comment: "First Lieutenant" }
+      - { key: 35, value: 50000, comment: "Captain" }
+      - { key: 41, value: 60000, comment: "Second Commander" }
+      - { key: 43, value: 60000, comment: "First Commander" }
+      - { key: 45, value: 60000, comment: "High Commander" }
+      - { key: 51, value: 70000, comment: "Rear Marshal" }
+      - { key: 53, value: 70000, comment: "Vice Marshal" }
+      - { key: 55, value: 70000, comment: "Marshal" }
+      - { key: 57, value: 70000, comment: "Grand Marshal" }
+      - { key: 100, value: 100000, comment: "Champion" }
+      - { key: 111, value: 0, comment: "Chief Admiral/Elder Seedseer/General" }
+      - { key: 127, value: 10000, comment: "Recruit" }

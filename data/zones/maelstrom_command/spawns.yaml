@@ -1,0 +1,79 @@
+spawns:
+  - id: 2770
+    actor_class_id: 1500202
+    unique_id: 'Storm_Grizzlygnat'
+    zone_id: 232
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 168.900
+    position_y: 0.000
+    position_z: -178.500
+    rotation: -1.500
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2771
+    actor_class_id: 1500199
+    unique_id: 'Storm_Guincum'
+    zone_id: 232
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 168.900
+    position_y: 0.000
+    position_z: -175.700
+    rotation: -1.500
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2772
+    actor_class_id: 1500210
+    unique_id: 'Storm_Pnazqhataqa'
+    zone_id: 232
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 168.900
+    position_y: 0.000
+    position_z: -172.800
+    rotation: -1.500
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2773
+    actor_class_id: 1001737
+    unique_id: 'Storm_Bharbennsyn'
+    zone_id: 232
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 154.000
+    position_y: 0.000
+    position_z: -182.000
+    rotation: 0.780
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2774
+    actor_class_id: 1500388
+    unique_id: 'Storm_Klinmoersyn'
+    zone_id: 232
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 168.000
+    position_y: 0.000
+    position_z: -165.000
+    rotation: -3.100
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 2775
+    actor_class_id: 1500280
+    unique_id: 'Storm_Rhof'
+    zone_id: 232
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 169.200
+    position_y: 0.000
+    position_z: -184.200
+    rotation: -1.500
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

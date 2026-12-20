@@ -1,0 +1,19 @@
+-- Generated from {{ source_glob }} by python -m tools.codegen. Do not edit.
+DROP TABLE IF EXISTS `aetheryte_spawns`;
+CREATE TABLE IF NOT EXISTS `aetheryte_spawns` (
+  `aetheryte_id` int(10) unsigned NOT NULL,
+  `position_x` float NOT NULL,
+  `position_y` float NOT NULL,
+  `position_z` float NOT NULL,
+  `rotation` float NOT NULL DEFAULT 0,
+  `zone_id` smallint(6) unsigned NOT NULL,
+  PRIMARY KEY (`aetheryte_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+{% for line in constants %}
+{{ line }}
+{% endfor %}
+
+{% for row in rows %}
+INSERT INTO aetheryte_spawns VALUES ({{ row.sql_values | join(", ") }});
+{% endfor %}

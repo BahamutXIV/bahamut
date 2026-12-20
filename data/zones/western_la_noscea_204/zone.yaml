@@ -1,0 +1,20 @@
+id: 204
+region_id: 101
+zone_name: 'sea0Field02a'
+place_name: 'Western La Noscea'
+server_ip: '127.0.0.1'
+server_port: 1989
+class_path: '/Area/Zone/ZoneMasterSeaS0'
+# Music follows the secondary crosswalk
+# xivl-captures:studies/classic-music-reference/derived/music-crosswalk.csv; no primary
+# capture binds these tracks to this zone. Night
+# repeats day; phased fights use their first-phase battle track.
+day_music: 53
+night_music: 53
+battle_music: 21
+is_isolated: 0
+is_inn: 0
+can_ride_chocobo: 0
+can_stealth: 0
+is_instance_raid: 0
+load_nav_mesh: 1

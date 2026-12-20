@@ -1,0 +1,35 @@
+guildleve_id: 1103
+objective_mode: kill_all
+kill_objective_codes: [12002]
+content_area_name: SimpleContentGL1103
+faction:
+  id: 2
+  credit_reward: 10
+# Catalog mob display IDs 3280131, 3200502, 3200501 map to the actor classes with the same number minus 1000000.
+target_actor_classes_by_aim:
+  - [2280131]
+  - [2200502]
+  - [2200501]
+  - []
+markers:
+  - index: 0
+    zone_id: 154
+    x: 668.510
+    y: -12.000
+    z: 797.000
+    radius: 15.0
+    anchor_battle_npc_id: 64103010
+  - index: 1
+    zone_id: 154
+    x: 678.510
+    y: -12.000
+    z: 797.000
+    radius: 15.0
+    anchor_battle_npc_id: 64103011
+  - index: 2
+    zone_id: 154
+    x: 673.510
+    y: -12.000
+    z: 802.000
+    radius: 15.0
+    anchor_battle_npc_id: 64103012

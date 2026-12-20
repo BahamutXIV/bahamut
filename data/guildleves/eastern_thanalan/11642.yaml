@@ -1,0 +1,41 @@
+guildleve_id: 11642
+objective_mode: kill_all
+content_area_name: SimpleContentGL11642
+# Catalog display targets 3205308, 3205304 use the listed classes of the same name.
+target_actor_classes_by_aim:
+  - [2205308]
+  - [2205304]
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [61642000, 61642001, 61642002, 61642003, 61642004, 61642005]
+  - [61642006, 61642007]
+  - []
+  - []
+# Stage membership follows the catalog aims and the retail objective text.
+stages:
+  - [61642000, 61642001, 61642002, 61642003, 61642004, 61642005]
+  - [61642006, 61642007]
+stage_markers: [0, 1]
+markers:
+  - index: 0
+    zone_id: 171
+    x: 1087.545
+    y: 251.833
+    z: -701.186
+    radius: 15.0
+    anchor_battle_npc_id: 61642008
+  - index: 1
+    zone_id: 171
+    x: 1091.530
+    y: 248.221
+    z: -702.436
+    radius: 15.0
+    anchor_battle_npc_id: 61642009
+  - index: 2
+    zone_id: 171
+    x: 1092.535
+    y: 248.612
+    z: -680.192
+    radius: 15.0
+    anchor_battle_npc_id: 61642010

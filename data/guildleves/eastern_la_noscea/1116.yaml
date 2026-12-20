@@ -1,0 +1,50 @@
+guildleve_id: 1116
+objective_mode: kill_all
+kill_objective_codes: [12009]
+content_area_name: SimpleContentGL1116
+faction:
+  id: 2
+  credit_reward: 10
+# Actor classes carry the catalog display IDs; summoned and ambient members belong to no aim.
+target_actor_classes_by_aim:
+  - [2280195]
+  - [2280194]
+  - [2203203]
+  - []
+target_battle_npc_ids_by_aim:
+  - [64116000, 64116001, 64116002, 64116003, 64116004, 64116005]
+  - [64116006]
+  - [64116007]
+  - []
+stages:
+  - [64116000, 64116001, 64116002, 64116003, 64116004, 64116005]
+  - [64116006]
+stage_markers: [0, 1]
+adds:
+  - ids: [64116007]
+    on: health
+    watch: 64116006
+    hp_at_most: 65
+    on_death: true
+markers:
+  - index: 0
+    zone_id: 130
+    x: 1469.884
+    y: 45.444
+    z: -591.880
+    radius: 15.0
+    anchor_battle_npc_id: 64116008
+  - index: 1
+    zone_id: 130
+    x: 1463.246
+    y: 45.525
+    z: -576.760
+    radius: 15.0
+    anchor_battle_npc_id: 64116009
+  - index: 2
+    zone_id: 130
+    x: 1474.884
+    y: 45.444
+    z: -586.880
+    radius: 15.0
+    anchor_battle_npc_id: 64116010

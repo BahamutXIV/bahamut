@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: "src/map/actor/character_state.h kCharacterItemPackage constants; EQUIPMENT_OTHER_PLAYER has no C++ name and no research record names it"
+  native:
+    header: src/map/actor/character_state.h
+    constants: kCharacterItemPackage
+  lua:
+    table: bahamut.inventoryLocation
+    value_format: hex
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/inventory_location.lua
+      title: Inventory Containers
+
+values:
+  NORMAL: Normal
+  LOOT: Loot
+  MELD_REQUEST: MeldRequest
+  BAZAAR: Bazaar
+  CURRENCY: CurrencyCrystals
+  KEYITEMS: KeyItems
+  EQUIPMENT: Equipment
+
+lua_only:
+  EQUIPMENT_OTHER_PLAYER: 0xF9

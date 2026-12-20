@@ -1,0 +1,50 @@
+guildleve_id: 10903
+objective_mode: kill_for_items
+content_area_name: SimpleContentGL10903
+# Actor classes carry the catalog display IDs; summoned and ambient members belong to no aim.
+target_actor_classes_by_aim:
+  - [2201301]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [60903000, 60903001, 60903002, 60903003, 60903004, 60903005, 60903006, 60903007, 60903008, 60903009, 60903010, 60903011, 60903012, 60903013, 60903014, 60903015, 60903016, 60903017, 60903018, 60903019]
+  - []
+  - []
+  - []
+drops:
+  - {aim_slot: 0, chance: 85, min: 1, max: 1}
+stages:
+  - [60903000, 60903001]
+  - [60903002, 60903003]
+  - [60903004, 60903005]
+  - [60903006, 60903007]
+  - [60903008, 60903009]
+  - [60903010, 60903011]
+  - [60903012, 60903013]
+  - [60903014, 60903015]
+  - [60903016, 60903017]
+  - [60903018, 60903019]
+stage_markers: [0, 1, 2, 0, 1, 2, 0, 1, 2, 0]
+markers:
+  - index: 0
+    zone_id: 129
+    x: -1663.929
+    y: 47.209
+    z: -1312.226
+    radius: 15.0
+    anchor_battle_npc_id: 60903020
+  - index: 1
+    zone_id: 129
+    x: -1905.442
+    y: 46.211
+    z: -1213.638
+    radius: 15.0
+    anchor_battle_npc_id: 60903021
+  - index: 2
+    zone_id: 129
+    x: -1699.124
+    y: 44.050
+    z: -1602.214
+    radius: 15.0
+    anchor_battle_npc_id: 60903022

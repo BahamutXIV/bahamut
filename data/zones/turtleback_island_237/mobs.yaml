@@ -1,0 +1,255 @@
+# Skirmish roster (scripts/data/skirmishes.lua). Classes, HP and the five
+# landing points are calibrated for Turtleback Island. Each attacker has a row
+# at every point; a run deals the points without repeats.
+templates:
+  skirmish_greater_buffalo:
+    id: 237000
+    pool: skirmish_2200804
+    script: skirmish_greater_buffalo
+    attributes:
+      private_area_name: SkirmishTurtlebackIsland
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 32767
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  skirmish_wadjet:
+    id: 237001
+    pool: skirmish_2200711
+    script: skirmish_wadjet
+    attributes:
+      private_area_name: SkirmishTurtlebackIsland
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 32767
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  skirmish_bixie:
+    id: 237002
+    pool: skirmish_2208701
+    script: skirmish_bixie
+    attributes:
+      private_area_name: SkirmishTurtlebackIsland
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 32767
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  skirmish_steropes:
+    id: 237003
+    pool: skirmish_2210703
+    script: skirmish_steropes
+    attributes:
+      private_area_name: SkirmishTurtlebackIsland
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 32767
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  skirmish_stone_golem:
+    id: 237004
+    pool: skirmish_2208905
+    script: skirmish_stone_golem
+    attributes:
+      private_area_name: SkirmishTurtlebackIsland
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 32767
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+spawns:
+  237000:
+    template: skirmish_greater_buffalo
+    at: [-1023.774, 3.406, 1013.191, 1.580]
+    level: [55, 55]
+    unique_id: Skirmish_Greater_Buffalo_1
+  237001:
+    template: skirmish_greater_buffalo
+    at: [-1006.951, 3.465, 1033.836, -1.508]
+    level: [55, 55]
+    unique_id: Skirmish_Greater_Buffalo_2
+  237002:
+    template: skirmish_greater_buffalo
+    at: [-1033.607, 2.828, 1041.958, 0.293]
+    level: [55, 55]
+    unique_id: Skirmish_Greater_Buffalo_3
+  237003:
+    template: skirmish_greater_buffalo
+    at: [-1048.301, 3.194, 1036.843, 0.545]
+    level: [55, 55]
+    unique_id: Skirmish_Greater_Buffalo_4
+  237004:
+    template: skirmish_greater_buffalo
+    at: [-1018.086, 2.125, 1044.797, 1.740]
+    level: [55, 55]
+    unique_id: Skirmish_Greater_Buffalo_5
+  237005:
+    template: skirmish_wadjet
+    at: [-1023.774, 3.406, 1013.191, 1.580]
+    level: [55, 55]
+    unique_id: Skirmish_Wadjet_1
+  237006:
+    template: skirmish_wadjet
+    at: [-1006.951, 3.465, 1033.836, -1.508]
+    level: [55, 55]
+    unique_id: Skirmish_Wadjet_2
+  237007:
+    template: skirmish_wadjet
+    at: [-1033.607, 2.828, 1041.958, 0.293]
+    level: [55, 55]
+    unique_id: Skirmish_Wadjet_3
+  237008:
+    template: skirmish_wadjet
+    at: [-1048.301, 3.194, 1036.843, 0.545]
+    level: [55, 55]
+    unique_id: Skirmish_Wadjet_4
+  237009:
+    template: skirmish_wadjet
+    at: [-1018.086, 2.125, 1044.797, 1.740]
+    level: [55, 55]
+    unique_id: Skirmish_Wadjet_5
+  237010:
+    template: skirmish_bixie
+    at: [-1023.774, 3.406, 1013.191, 1.580]
+    level: [55, 55]
+    unique_id: Skirmish_Bixie_1
+  237011:
+    template: skirmish_bixie
+    at: [-1006.951, 3.465, 1033.836, -1.508]
+    level: [55, 55]
+    unique_id: Skirmish_Bixie_2
+  237012:
+    template: skirmish_bixie
+    at: [-1033.607, 2.828, 1041.958, 0.293]
+    level: [55, 55]
+    unique_id: Skirmish_Bixie_3
+  237013:
+    template: skirmish_bixie
+    at: [-1048.301, 3.194, 1036.843, 0.545]
+    level: [55, 55]
+    unique_id: Skirmish_Bixie_4
+  237014:
+    template: skirmish_bixie
+    at: [-1018.086, 2.125, 1044.797, 1.740]
+    level: [55, 55]
+    unique_id: Skirmish_Bixie_5
+  237015:
+    template: skirmish_steropes
+    at: [-1023.774, 3.406, 1013.191, 1.580]
+    level: [55, 55]
+    unique_id: Skirmish_Steropes_1
+  237016:
+    template: skirmish_steropes
+    at: [-1006.951, 3.465, 1033.836, -1.508]
+    level: [55, 55]
+    unique_id: Skirmish_Steropes_2
+  237017:
+    template: skirmish_steropes
+    at: [-1033.607, 2.828, 1041.958, 0.293]
+    level: [55, 55]
+    unique_id: Skirmish_Steropes_3
+  237018:
+    template: skirmish_steropes
+    at: [-1048.301, 3.194, 1036.843, 0.545]
+    level: [55, 55]
+    unique_id: Skirmish_Steropes_4
+  237019:
+    template: skirmish_steropes
+    at: [-1018.086, 2.125, 1044.797, 1.740]
+    level: [55, 55]
+    unique_id: Skirmish_Steropes_5
+  237020:
+    template: skirmish_stone_golem
+    at: [-1023.774, 3.406, 1013.191, 1.580]
+    level: [55, 55]
+    unique_id: Skirmish_Stone_Golem_1
+  237021:
+    template: skirmish_stone_golem
+    at: [-1006.951, 3.465, 1033.836, -1.508]
+    level: [55, 55]
+    unique_id: Skirmish_Stone_Golem_2
+  237022:
+    template: skirmish_stone_golem
+    at: [-1033.607, 2.828, 1041.958, 0.293]
+    level: [55, 55]
+    unique_id: Skirmish_Stone_Golem_3
+  237023:
+    template: skirmish_stone_golem
+    at: [-1048.301, 3.194, 1036.843, 0.545]
+    level: [55, 55]
+    unique_id: Skirmish_Stone_Golem_4
+  237024:
+    template: skirmish_stone_golem
+    at: [-1018.086, 2.125, 1044.797, 1.740]
+    level: [55, 55]
+    unique_id: Skirmish_Stone_Golem_5

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../schemas/codegen/_seed.schema.json
+
+meta:
+  targets:
+    - template: zone_lines.sql.j2
+      output: sql/zone_lines.sql
+  seed:
+    file: zone_lines.yaml
+    list: zone_lines
+    columns:
+      - {name: id, kind: int}
+      - {name: source_zone_id, owner: true}
+      - {name: source_bounding_box_x1, kind: float, path: source_bounding_box.x1}
+      - {name: source_bounding_box_z1, kind: float, path: source_bounding_box.z1}
+      - {name: source_bounding_box_x2, kind: float, path: source_bounding_box.x2}
+      - {name: source_bounding_box_z2, kind: float, path: source_bounding_box.z2}
+      - {name: source_height_min, kind: float_or_null, path: source_bounding_box.height_min}
+      - {name: source_height_max, kind: float_or_null, path: source_bounding_box.height_max}
+      - {name: destination_zone_id, kind: int}
+      - {name: spawn_type, kind: int}
+      - {name: destination_x, kind: float}
+      - {name: destination_y, kind: float}
+      - {name: destination_z, kind: float}
+      - {name: destination_rotation, kind: float}
+      - {name: destination_lateral_spread, kind: float}

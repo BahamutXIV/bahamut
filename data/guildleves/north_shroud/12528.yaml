@@ -1,0 +1,65 @@
+guildleve_id: 12528
+objective_mode: kill_all
+kill_objective_codes: [10061]
+content_area_name: SimpleContentGL12528
+# Actor classes carry the catalog display IDs; point, supply and defense members belong to no aim.
+target_actor_classes_by_aim:
+  - [2201303]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [62528000, 62528001]
+  - []
+  - []
+  - []
+survive:
+  seconds: 300
+  radius: 30.0
+  x: -1041.529
+  y: 31.500
+  z: -2246.254
+  waves:
+    - at: 0
+      choices:
+        - [62528005]
+        - [62528006, 62528007]
+    - at: 60
+      choices:
+        - [62528008]
+        - [62528009, 62528010]
+    - at: 120
+      choices:
+        - [62528011]
+        - [62528012, 62528013]
+    - at: 180
+      choices:
+        - [62528014]
+        - [62528015, 62528016]
+    - at: 240
+      choices:
+        - [62528017]
+        - [62528018, 62528019]
+  final: [62528000, 62528001]
+markers:
+  - index: 0
+    zone_id: 152
+    x: -1041.529
+    y: 31.500
+    z: -2246.254
+    radius: 15.0
+    anchor_battle_npc_id: 62528002
+  - index: 1
+    zone_id: 152
+    x: -1031.529
+    y: 31.500
+    z: -2246.254
+    radius: 15.0
+    anchor_battle_npc_id: 62528003
+  - index: 2
+    zone_id: 152
+    x: -1036.529
+    y: 31.500
+    z: -2241.254
+    radius: 15.0
+    anchor_battle_npc_id: 62528004

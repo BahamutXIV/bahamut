@@ -1,0 +1,3 @@
+require('global')
+
+LOCAL_SCRIPT_SEES_GLOBAL = GLOBAL_LOAD_COUNT

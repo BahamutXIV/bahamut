@@ -1,0 +1,49 @@
+guildleve_id: 11725
+objective_mode: kill_all
+content_area_name: SimpleContentGL11725
+kill_objective_codes: [10041]
+# Catalog mob display IDs use explicit Bahamut model-family calibrations.
+target_actor_classes_by_aim:
+  - [2202605]
+  - []
+  - [2201701]
+  - []
+target_battle_npc_ids_by_aim:
+  - [61725000, 61725002, 61725004, 61725006]
+  - []
+  - [61725001, 61725003, 61725005, 61725007]
+  - []
+reveal:
+  real_pairs: 2
+  pairs:
+    - decoys: [61725011, 61725012]
+      revealed: [61725000, 61725001]
+    - decoys: [61725013, 61725014]
+      revealed: [61725002, 61725003]
+    - decoys: [61725015, 61725016]
+      revealed: [61725004, 61725005]
+    - decoys: [61725017, 61725018]
+      revealed: [61725006, 61725007]
+# The circles spread over the candidate groups.
+markers:
+  - index: 0
+    zone_id: 174
+    x: 1518.847
+    y: 300.531
+    z: 1166.707
+    radius: 15.0
+    anchor_battle_npc_id: 61725008
+  - index: 1
+    zone_id: 174
+    x: 1259.911
+    y: 284.097
+    z: 1372.576
+    radius: 15.0
+    anchor_battle_npc_id: 61725009
+  - index: 2
+    zone_id: 174
+    x: 1512.066
+    y: 301.779
+    z: 1179.364
+    radius: 15.0
+    anchor_battle_npc_id: 61725010

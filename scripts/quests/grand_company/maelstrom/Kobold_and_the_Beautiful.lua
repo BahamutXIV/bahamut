@@ -1,0 +1,5 @@
+-----------------------------------
+-- Quest: Kobold and the Beautiful
+-- Quest ID: 111420
+-- Quest Actor: Gcl304
+-----------------------------------

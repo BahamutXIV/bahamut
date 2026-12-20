@@ -1,0 +1,53 @@
+guildleve_id: 10905
+objective_mode: kill_all
+kill_objective_codes: [10041]
+content_area_name: SimpleContentGL10905
+# Actor classes carry the catalog display IDs; point, supply and defense members belong to no aim.
+target_actor_classes_by_aim:
+  - [2202605]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [60905000, 60905001, 60905002, 60905003, 60905004, 60905005, 60905006, 60905007]
+  - []
+  - []
+  - []
+reveal:
+  real_pairs: 2
+  pairs:
+    - decoys: [60905011, 60905018]
+      revealed: [60905000, 60905001]
+    - decoys: [60905012, 60905019]
+      revealed: [60905002, 60905003]
+    - decoys: [60905013, 60905020]
+      revealed: [60905004, 60905005]
+    - decoys: [60905014, 60905021]
+      revealed: [60905006, 60905007]
+# Supply members, charge maximum and respawn follow the encounter.
+supply:
+  ids: [60905015, 60905016, 60905017]
+  maximum: 6
+  command: 40002
+markers:
+  - index: 0
+    zone_id: 129
+    x: -1762.504
+    y: 10.367
+    z: -1646.609
+    radius: 15.0
+    anchor_battle_npc_id: 60905008
+  - index: 1
+    zone_id: 129
+    x: -1715.206
+    y: 44.925
+    z: -1328.417
+    radius: 15.0
+    anchor_battle_npc_id: 60905009
+  - index: 2
+    zone_id: 129
+    x: -1900.987
+    y: 45.688
+    z: -1218.889
+    radius: 15.0
+    anchor_battle_npc_id: 60905010

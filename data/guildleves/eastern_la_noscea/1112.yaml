@@ -1,0 +1,41 @@
+guildleve_id: 1112
+objective_mode: kill_for_items
+content_area_name: SimpleContentGL1112
+faction:
+  id: 2
+  credit_reward: 10
+# Catalog mob display IDs 3202707 map to the actor classes with the same number minus 1000000.
+target_actor_classes_by_aim:
+  - [2202707]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [64112000, 64112001, 64112002, 64112003, 64112004, 64112005, 64112006, 64112007, 64112008, 64112012, 64112013, 64112014, 64112015, 64112016, 64112017, 64112018, 64112019, 64112020, 64112021, 64112022]
+  - []
+  - []
+  - []
+drops:
+  - {aim_slot: 0, chance: 100, min: 1, max: 1}
+markers:
+  - index: 0
+    zone_id: 130
+    x: 1110.160
+    y: 46.730
+    z: -711.680
+    radius: 15.0
+    anchor_battle_npc_id: 64112009
+  - index: 1
+    zone_id: 130
+    x: 1120.160
+    y: 46.730
+    z: -711.680
+    radius: 15.0
+    anchor_battle_npc_id: 64112010
+  - index: 2
+    zone_id: 130
+    x: 1115.160
+    y: 46.730
+    z: -706.680
+    radius: 15.0
+    anchor_battle_npc_id: 64112011

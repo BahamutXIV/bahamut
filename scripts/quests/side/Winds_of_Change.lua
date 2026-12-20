@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: Winds of Change
+-- Quest ID: 110744
+-- Quest Actor: Etc3l1
+-- Wiki: https://bahamut.miraheze.org/wiki/Winds_of_Change
+-----------------------------------

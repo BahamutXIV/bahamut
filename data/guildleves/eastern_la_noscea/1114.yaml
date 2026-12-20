@@ -1,0 +1,50 @@
+guildleve_id: 1114
+objective_mode: kill_all
+kill_objective_codes: [12010]
+content_area_name: SimpleContentGL1114
+faction:
+  id: 2
+  credit_reward: 10
+# Actor classes carry the catalog display IDs; point, supply and defense members belong to no aim.
+target_actor_classes_by_aim:
+  - [2203505]
+  - [2203504]
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [64114000, 64114001, 64114002, 64114003, 64114004]
+  - [64114005]
+  - []
+  - []
+stages:
+  - [64114000, 64114001, 64114002, 64114003, 64114004]
+  - [64114005]
+stage_markers: [1, 2]
+points:
+  - x: 1597.984
+    y: 44.627
+    z: -654.624
+    trigger: examine
+    credit: 3
+markers:
+  - index: 0
+    zone_id: 130
+    x: 1581.543
+    y: 39.955
+    z: -665.514
+    radius: 15.0
+    anchor_battle_npc_id: 64114006
+  - index: 1
+    zone_id: 130
+    x: 1578.568
+    y: 40.798
+    z: -664.651
+    radius: 15.0
+    anchor_battle_npc_id: 64114007
+  - index: 2
+    zone_id: 130
+    x: 1585.261
+    y: 43.953
+    z: -648.319
+    radius: 15.0
+    anchor_battle_npc_id: 64114008

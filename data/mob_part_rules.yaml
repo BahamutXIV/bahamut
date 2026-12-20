@@ -1,0 +1,41 @@
+# Part-break policy. Race/name-row provenance belongs in mob_race_parts.yaml.
+break_share: 0.25
+incapacitation_duration_ms: 30000
+
+# Player weaponskills and the part each aims at.
+weaponskills:
+  27111: 5 # Concussive Blow
+  27115: 4 # Demolish
+  27152: 2 # Savage Blade
+  27151: 6 # Flat Blade
+  27191: 5 # Skull Sunder
+  27196: 2 # Path of the Storm
+  27195: 6 # Godsbane
+  27194: 8 # Maim
+  27235: 5 # Bloodletter
+  27229: 4 # Leaden Arrow
+  27234: 7 # Gloom Arrow
+  27273: 3 # Heavy Thrust
+  27275: 7 # Impulse Drive
+  27159: 5 # Spirits Within
+  27118: 8 # Dragon Kick
+
+# Case-insensitive whole words, split outside A-Z and a-z. Only the listed
+# plurals accept an added "s". Closed compounds are explicit words.
+keyword_groups:
+  - parts: [6, 7]
+    words: [horn, wing, whisker, feather, tusk, vine, tendril, branch, bough, featherlance]
+    plurals: [tendril]
+  - parts: [8]
+    words: [tail, sting, stinger, swarmsting]
+  - parts: [5]
+    words: [head, bite, fang, maw, jaw, beak, breath, gaze, glare, stare, eye, howl,
+            growl, roar, caw, shriek, bellow, spit, belch, lap, skull, mandible,
+            sneeze, firespit, shockbreath, ravensbeak, howling, bellowing]
+    plurals: [jaw]
+  - parts: [2, 3]
+    words: [claw, swipe, slash, scythe, punch, cuff, smash, clap, backhand, pound, blow, fist]
+    plurals: [claw, fist]
+  - parts: [4]
+    words: [kick, stomp, heel, hoof, charge, stampede, trample, romp, tumble, somersault,
+            drop, nutkick, hoofkick]

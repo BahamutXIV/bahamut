@@ -1,0 +1,25 @@
+-- Generated from {{ source_glob }} by python -m tools.codegen. Do not edit.
+DROP TABLE IF EXISTS `zones`;
+CREATE TABLE IF NOT EXISTS `zones` (
+  `id` int(10) unsigned NOT NULL,
+  `region_id` smallint(6) unsigned NOT NULL,
+  `zone_name` varchar(255) DEFAULT NULL,
+  `place_name` varchar(255) NOT NULL,
+  `server_ip` varchar(32) NOT NULL,
+  `server_port` int(10) unsigned NOT NULL,
+  `class_path` varchar(255) NOT NULL,
+  `day_music` smallint(6) unsigned NOT NULL DEFAULT 0,
+  `night_music` smallint(6) unsigned NOT NULL DEFAULT 0,
+  `battle_music` smallint(6) unsigned NOT NULL DEFAULT 0,
+  `is_isolated` tinyint(1) unsigned NOT NULL DEFAULT 0,
+  `is_inn` tinyint(1) unsigned NOT NULL DEFAULT 0,
+  `can_ride_chocobo` tinyint(1) unsigned NOT NULL DEFAULT 1,
+  `can_stealth` tinyint(1) unsigned NOT NULL DEFAULT 0,
+  `is_instance_raid` tinyint(1) unsigned NOT NULL DEFAULT 0,
+  `load_nav_mesh` tinyint(1) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+{% for row in rows %}
+INSERT INTO zones VALUES ({{ row.sql_values | join(", ") }});
+{% endfor %}

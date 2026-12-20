@@ -1,0 +1,39 @@
+# Catalog mob display 3204021 uses local Dormouse -> Lemming family actor class 2204021. Catalog level remains 100; encounter_level 50 is
+# an explicit Bahamut-authored cap.
+guildleve_id: 10943
+objective_mode: kill_all
+content_area_name: SimpleContentGL10943
+encounter_level: 50
+kill_objective_codes: [10031]
+target_actor_classes_by_aim:
+  - [2204021]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [60943000, 60943001, 60943002, 60943003, 60943004, 60943005, 60943006, 60943007, 60943008, 60943009, 60943010]
+  - []
+  - []
+  - []
+markers:
+  - index: 0
+    zone_id: 130
+    x: 1620.000
+    y: 60.300
+    z: -452.000
+    radius: 15.0
+    anchor_battle_npc_id: 60943011
+  - index: 1
+    zone_id: 130
+    x: 1636.000
+    y: 60.300
+    z: -452.000
+    radius: 15.0
+    anchor_battle_npc_id: 60943012
+  - index: 2
+    zone_id: 130
+    x: 1628.000
+    y: 60.300
+    z: -441.000
+    radius: 15.0
+    anchor_battle_npc_id: 60943013

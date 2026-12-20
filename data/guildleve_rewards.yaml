@@ -1,0 +1,484 @@
+# per-leve reward amounts. Absent completion and faction bonus amounts follow
+# the completion formula; see docs/scripting/guildleves.md.
+rewards:
+  - {guildleve_id: 2, levequest_gil: 984, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 3, levequest_gil: 984, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 4, levequest_gil: 984, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 5, levequest_gil: 984, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 6, levequest_gil: 984, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 7, levequest_gil: 984, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 8, levequest_gil: 984, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 9, levequest_gil: 984, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10, levequest_gil: 984, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11, levequest_gil: 984, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 1001, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 1002, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 1003, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 1004, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 1000}
+  - {guildleve_id: 1005, levequest_gil: 15240, completion_gil: 1380, faction_bonus_gil: 875}
+  - {guildleve_id: 1006, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 1000}
+  - {guildleve_id: 1007, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 1008, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 1009, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 1010, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 1011, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 1012, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 1013, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 1014, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 1015, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 1016, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 1017, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 1018, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 1019, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 1020, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 1101, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 1102, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 1103, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 1104, levequest_gil: 15240, completion_gil: 1380, faction_bonus_gil: 562}
+  - {guildleve_id: 1105, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 562}
+  - {guildleve_id: 1106, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 562}
+  - {guildleve_id: 1107, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 500}
+  - {guildleve_id: 1108, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 500}
+  - {guildleve_id: 1109, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 500}
+  - {guildleve_id: 1110, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 500}
+  - {guildleve_id: 1111, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 1112, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 1113, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 1114, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 1115, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 1116, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 1117, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 1118, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 1119, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 3200, levequest_gil: 966}
+  - {guildleve_id: 3201, levequest_gil: 966}
+  - {guildleve_id: 3203, levequest_gil: 966}
+  - {guildleve_id: 3216, levequest_gil: 7100}
+  - {guildleve_id: 3219, levequest_gil: 7100}
+  - {guildleve_id: 3232, levequest_gil: 9761}
+  - {guildleve_id: 3235, levequest_gil: 9761}
+  - {guildleve_id: 3248, levequest_gil: 9761}
+  - {guildleve_id: 3251, levequest_gil: 9761}
+  - {guildleve_id: 3264, levequest_gil: 12276}
+  - {guildleve_id: 3266, levequest_gil: 12276}
+  - {guildleve_id: 3400, levequest_gil: 966}
+  - {guildleve_id: 3401, levequest_gil: 966}
+  - {guildleve_id: 3403, levequest_gil: 966}
+  - {guildleve_id: 3416, levequest_gil: 7100}
+  - {guildleve_id: 3419, levequest_gil: 7100}
+  - {guildleve_id: 3432, levequest_gil: 9761}
+  - {guildleve_id: 3435, levequest_gil: 9761}
+  - {guildleve_id: 3448, levequest_gil: 9761}
+  - {guildleve_id: 3451, levequest_gil: 9761}
+  - {guildleve_id: 3464, levequest_gil: 12276}
+  - {guildleve_id: 3466, levequest_gil: 12276}
+  - {guildleve_id: 3600, levequest_gil: 966}
+  - {guildleve_id: 3601, levequest_gil: 966}
+  - {guildleve_id: 3603, levequest_gil: 966}
+  - {guildleve_id: 3616, levequest_gil: 7100}
+  - {guildleve_id: 3619, levequest_gil: 7100}
+  - {guildleve_id: 3632, levequest_gil: 9761}
+  - {guildleve_id: 3635, levequest_gil: 9761}
+  - {guildleve_id: 3648, levequest_gil: 9761}
+  - {guildleve_id: 3651, levequest_gil: 9761}
+  - {guildleve_id: 3664, levequest_gil: 12276}
+  - {guildleve_id: 3666, levequest_gil: 12276}
+  - {guildleve_id: 4000, levequest_gil: 966}
+  - {guildleve_id: 4001, levequest_gil: 966}
+  - {guildleve_id: 4003, levequest_gil: 966}
+  - {guildleve_id: 4016, levequest_gil: 7100}
+  - {guildleve_id: 4019, levequest_gil: 7100}
+  - {guildleve_id: 4032, levequest_gil: 9761}
+  - {guildleve_id: 4035, levequest_gil: 9761}
+  - {guildleve_id: 4048, levequest_gil: 9761}
+  - {guildleve_id: 4051, levequest_gil: 9761}
+  - {guildleve_id: 4064, levequest_gil: 12276}
+  - {guildleve_id: 4066, levequest_gil: 12276}
+  - {guildleve_id: 4200, levequest_gil: 966}
+  - {guildleve_id: 4201, levequest_gil: 966}
+  - {guildleve_id: 4203, levequest_gil: 966}
+  - {guildleve_id: 4216, levequest_gil: 7100}
+  - {guildleve_id: 4219, levequest_gil: 7100}
+  - {guildleve_id: 4232, levequest_gil: 9761}
+  - {guildleve_id: 4235, levequest_gil: 9761}
+  - {guildleve_id: 4248, levequest_gil: 9761}
+  - {guildleve_id: 4251, levequest_gil: 9761}
+  - {guildleve_id: 4264, levequest_gil: 12276}
+  - {guildleve_id: 4266, levequest_gil: 12276}
+  - {guildleve_id: 4400, levequest_gil: 966}
+  - {guildleve_id: 4401, levequest_gil: 966}
+  - {guildleve_id: 4403, levequest_gil: 966}
+  - {guildleve_id: 4416, levequest_gil: 7100}
+  - {guildleve_id: 4419, levequest_gil: 7100}
+  - {guildleve_id: 4432, levequest_gil: 12276}
+  - {guildleve_id: 4435, levequest_gil: 12276}
+  - {guildleve_id: 4448, levequest_gil: 9761}
+  - {guildleve_id: 4451, levequest_gil: 9761}
+  - {guildleve_id: 4464, levequest_gil: 9761}
+  - {guildleve_id: 4467, levequest_gil: 9761}
+  - {guildleve_id: 4800, levequest_gil: 966}
+  - {guildleve_id: 4801, levequest_gil: 966}
+  - {guildleve_id: 4803, levequest_gil: 966}
+  - {guildleve_id: 4816, levequest_gil: 7100}
+  - {guildleve_id: 4819, levequest_gil: 7100}
+  - {guildleve_id: 4832, levequest_gil: 9761}
+  - {guildleve_id: 4835, levequest_gil: 9761}
+  - {guildleve_id: 4848, levequest_gil: 9761}
+  - {guildleve_id: 4851, levequest_gil: 9761}
+  - {guildleve_id: 4864, levequest_gil: 12276}
+  - {guildleve_id: 4866, levequest_gil: 12276}
+  - {guildleve_id: 5000, levequest_gil: 966}
+  - {guildleve_id: 5001, levequest_gil: 966}
+  - {guildleve_id: 5003, levequest_gil: 966}
+  - {guildleve_id: 5016, levequest_gil: 7100}
+  - {guildleve_id: 5019, levequest_gil: 7100}
+  - {guildleve_id: 5032, levequest_gil: 9761}
+  - {guildleve_id: 5035, levequest_gil: 9761}
+  - {guildleve_id: 5048, levequest_gil: 9761}
+  - {guildleve_id: 5051, levequest_gil: 9761}
+  - {guildleve_id: 5064, levequest_gil: 12276}
+  - {guildleve_id: 5066, levequest_gil: 12276}
+  - {guildleve_id: 5200, levequest_gil: 966}
+  - {guildleve_id: 5201, levequest_gil: 966}
+  - {guildleve_id: 5203, levequest_gil: 966}
+  - {guildleve_id: 5216, levequest_gil: 7100}
+  - {guildleve_id: 5219, levequest_gil: 7100}
+  - {guildleve_id: 5232, levequest_gil: 12276}
+  - {guildleve_id: 5234, levequest_gil: 12276}
+  - {guildleve_id: 5248, levequest_gil: 9761}
+  - {guildleve_id: 5251, levequest_gil: 9761}
+  - {guildleve_id: 5264, levequest_gil: 9761}
+  - {guildleve_id: 5266, levequest_gil: 9761}
+  - {guildleve_id: 10801, levequest_gil: 964, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10802, levequest_gil: 964, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10821, levequest_gil: 972, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10822, levequest_gil: 956, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10823, levequest_gil: 924, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 10824, levequest_gil: 984, completion_gil: 1410, faction_bonus_gil: 750}
+  - {guildleve_id: 10825, levequest_gil: 968, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10826, levequest_gil: 964, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10827, levequest_gil: 976, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10828, levequest_gil: 952, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10829, levequest_gil: 964, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10830, levequest_gil: 964, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10831, levequest_gil: 964, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10832, levequest_gil: 964, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10833, levequest_gil: 964, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10834, levequest_gil: 964, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10835, levequest_gil: 964, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10841, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 1000}
+  - {guildleve_id: 10842, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 1000}
+  - {guildleve_id: 10843, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 562}
+  - {guildleve_id: 10844, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 1000}
+  - {guildleve_id: 10845, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 1000}
+  - {guildleve_id: 10846, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 1000}
+  - {guildleve_id: 10847, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 1000}
+  - {guildleve_id: 10848, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 1000}
+  - {guildleve_id: 10849, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 1000}
+  - {guildleve_id: 10850, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 1000}
+  - {guildleve_id: 10851, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 1000}
+  - {guildleve_id: 10852, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 1000}
+  - {guildleve_id: 10853, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 1000}
+  - {guildleve_id: 10854, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 1000}
+  - {guildleve_id: 10855, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 1000}
+  - {guildleve_id: 10861, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10862, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10863, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 10864, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 750}
+  - {guildleve_id: 10865, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10866, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10867, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 10868, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10869, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10870, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10871, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10872, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10873, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10874, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10875, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10881, levequest_gil: 7048, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10882, levequest_gil: 7084, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10883, levequest_gil: 5896, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 10884, levequest_gil: 5632, completion_gil: 1410, faction_bonus_gil: 750}
+  - {guildleve_id: 10885, levequest_gil: 8192, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10886, levequest_gil: 7116, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10887, levequest_gil: 7428, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10888, levequest_gil: 7764, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10889, levequest_gil: 7100, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10890, levequest_gil: 7100, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10891, levequest_gil: 7100, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10892, levequest_gil: 7100, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10893, levequest_gil: 7100, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10894, levequest_gil: 7100, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10895, levequest_gil: 7100, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10901, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10902, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10903, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 500}
+  - {guildleve_id: 10904, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 500}
+  - {guildleve_id: 10905, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10906, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10907, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10908, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10909, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10910, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10911, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10912, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10913, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10914, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10915, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10921, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10922, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10923, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 500}
+  - {guildleve_id: 10924, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 10925, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10926, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10927, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10928, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10929, levequest_gil: 12276, completion_gil: 2280}
+  - {guildleve_id: 10930, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10931, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10932, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10933, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10934, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10935, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 10941, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10942, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10943, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10945, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10946, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10947, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10948, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10961, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10962, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10963, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10965, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10966, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10967, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10968, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10981, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10982, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10983, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10984, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10985, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10986, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10987, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 10988, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11001, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11002, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11003, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11005, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11006, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11007, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11008, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11021, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11022, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11023, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11024, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11025, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11026, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11027, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11028, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11041, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11042, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11043, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11044, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11045, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11046, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11047, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11048, levequest_gil: 5082, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11421, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 875}
+  - {guildleve_id: 11422, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 562}
+  - {guildleve_id: 11423, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 562}
+  - {guildleve_id: 11424, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 875}
+  - {guildleve_id: 11425, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 875}
+  - {guildleve_id: 11426, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 875}
+  - {guildleve_id: 11427, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 875}
+  - {guildleve_id: 11428, levequest_gil: 9761, completion_gil: 2400, faction_bonus_gil: 875}
+  - {guildleve_id: 11441, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11442, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11443, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11444, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11445, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11446, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11447, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11448, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11449, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11450, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11451, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11452, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11453, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11454, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11455, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11601, levequest_gil: 968, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11602, levequest_gil: 966, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11621, levequest_gil: 966, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11622, levequest_gil: 972, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11623, levequest_gil: 944, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 11624, levequest_gil: 984, completion_gil: 1410, faction_bonus_gil: 750}
+  - {guildleve_id: 11625, levequest_gil: 968, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11626, levequest_gil: 956, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11627, levequest_gil: 982, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11628, levequest_gil: 974, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11629, levequest_gil: 970, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11630, levequest_gil: 970, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11631, levequest_gil: 970, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11632, levequest_gil: 970, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11633, levequest_gil: 970, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11634, levequest_gil: 970, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11635, levequest_gil: 970, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11641, levequest_gil: 7447, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11642, levequest_gil: 7152, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11643, levequest_gil: 7152, completion_gil: 1410, faction_bonus_gil: 750}
+  - {guildleve_id: 11644, levequest_gil: 6160, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11645, levequest_gil: 6160, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 11646, levequest_gil: 6160, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11647, levequest_gil: 6160, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 11648, levequest_gil: 6160, completion_gil: 1410, faction_bonus_gil: 750}
+  - {guildleve_id: 11649, levequest_gil: 7152, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11650, levequest_gil: 7152, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11651, levequest_gil: 7152, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11652, levequest_gil: 7152, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11653, levequest_gil: 7152, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11654, levequest_gil: 7152, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11655, levequest_gil: 7152, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11661, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11662, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11663, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 750}
+  - {guildleve_id: 11664, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11665, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11666, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 750}
+  - {guildleve_id: 11667, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 11668, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 11669, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11670, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11671, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11672, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11673, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11674, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11675, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 11681, levequest_gil: 15240, completion_gil: 1380, faction_bonus_gil: 875}
+  - {guildleve_id: 11682, levequest_gil: 15240, completion_gil: 1380, faction_bonus_gil: 875}
+  - {guildleve_id: 11683, levequest_gil: 15240, completion_gil: 1380, faction_bonus_gil: 750}
+  - {guildleve_id: 11684, levequest_gil: 15240, completion_gil: 1380, faction_bonus_gil: 875}
+  - {guildleve_id: 11685, levequest_gil: 15240, completion_gil: 1380, faction_bonus_gil: 750}
+  - {guildleve_id: 11686, levequest_gil: 15240, completion_gil: 1380, faction_bonus_gil: 562}
+  - {guildleve_id: 11687, levequest_gil: 15240, completion_gil: 1380, faction_bonus_gil: 562}
+  - {guildleve_id: 11688, levequest_gil: 15240, completion_gil: 1380, faction_bonus_gil: 562}
+  - {guildleve_id: 11701, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11702, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 11703, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11704, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 500}
+  - {guildleve_id: 11705, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 11706, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 500}
+  - {guildleve_id: 11707, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 11708, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 11709, levequest_gil: 12276, completion_gil: 2280}
+  - {guildleve_id: 11721, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11722, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11723, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 11724, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 500}
+  - {guildleve_id: 11725, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 500}
+  - {guildleve_id: 11726, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 500}
+  - {guildleve_id: 11727, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 11728, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 11729, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 11730, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11731, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11732, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11733, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11734, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 11735, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 12221, levequest_gil: 15240, completion_gil: 1380, faction_bonus_gil: 562}
+  - {guildleve_id: 12222, levequest_gil: 15240, completion_gil: 1380, faction_bonus_gil: 750}
+  - {guildleve_id: 12223, levequest_gil: 15240, completion_gil: 1380, faction_bonus_gil: 750}
+  - {guildleve_id: 12224, levequest_gil: 15240, completion_gil: 1380, faction_bonus_gil: 562}
+  - {guildleve_id: 12225, levequest_gil: 15240, completion_gil: 1380, faction_bonus_gil: 562}
+  - {guildleve_id: 12226, levequest_gil: 15240, completion_gil: 1380, faction_bonus_gil: 562}
+  - {guildleve_id: 12227, levequest_gil: 15240, completion_gil: 1380, faction_bonus_gil: 562}
+  - {guildleve_id: 12228, levequest_gil: 15240, completion_gil: 1380, faction_bonus_gil: 562}
+  - {guildleve_id: 12401, levequest_gil: 964, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12402, levequest_gil: 966, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12421, levequest_gil: 968, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12422, levequest_gil: 960, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12423, levequest_gil: 347, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 12424, levequest_gil: 986, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 12425, levequest_gil: 972, completion_gil: 1410, faction_bonus_gil: 750}
+  - {guildleve_id: 12426, levequest_gil: 958, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12427, levequest_gil: 964, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12428, levequest_gil: 970, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12429, levequest_gil: 966, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12430, levequest_gil: 966, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12431, levequest_gil: 966, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12432, levequest_gil: 966, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12433, levequest_gil: 966, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12434, levequest_gil: 966, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12435, levequest_gil: 966, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12441, levequest_gil: 7092, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12442, levequest_gil: 7484, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12443, levequest_gil: 5848, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 12444, levequest_gil: 7636, completion_gil: 1410, faction_bonus_gil: 750}
+  - {guildleve_id: 12445, levequest_gil: 7752, completion_gil: 1410, faction_bonus_gil: 750}
+  - {guildleve_id: 12446, levequest_gil: 6124, completion_gil: 1410, faction_bonus_gil: 750}
+  - {guildleve_id: 12447, levequest_gil: 7044, completion_gil: 1410, faction_bonus_gil: 750}
+  - {guildleve_id: 12448, levequest_gil: 6868, completion_gil: 1410, faction_bonus_gil: 750}
+  - {guildleve_id: 12449, levequest_gil: 7100, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12450, levequest_gil: 7100, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12451, levequest_gil: 7100, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12452, levequest_gil: 7100, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12453, levequest_gil: 7100, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12454, levequest_gil: 7100, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12455, levequest_gil: 7100, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12461, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12462, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12463, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 12464, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 500}
+  - {guildleve_id: 12465, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 750}
+  - {guildleve_id: 12466, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 750}
+  - {guildleve_id: 12467, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 750}
+  - {guildleve_id: 12468, levequest_gil: 9761, completion_gil: 1410}
+  - {guildleve_id: 12469, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12470, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12471, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12472, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12473, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12474, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12475, levequest_gil: 9761, completion_gil: 1410, faction_bonus_gil: 875}
+  - {guildleve_id: 12481, levequest_gil: 18074, completion_gil: 1665, faction_bonus_gil: 875}
+  - {guildleve_id: 12482, levequest_gil: 18074, completion_gil: 1665, faction_bonus_gil: 875}
+  - {guildleve_id: 12483, levequest_gil: 18074, completion_gil: 1665, faction_bonus_gil: 750}
+  - {guildleve_id: 12484, levequest_gil: 18074, completion_gil: 1665, faction_bonus_gil: 750}
+  - {guildleve_id: 12485, levequest_gil: 18074, completion_gil: 1665, faction_bonus_gil: 750}
+  - {guildleve_id: 12486, levequest_gil: 20908, completion_gil: 2205, faction_bonus_gil: 750}
+  - {guildleve_id: 12488, levequest_gil: 15240, completion_gil: 1125, faction_bonus_gil: 750}
+  - {guildleve_id: 12501, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 12502, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 12503, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 500}
+  - {guildleve_id: 12504, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 12505, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 12506, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 500}
+  - {guildleve_id: 12507, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 12508, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 12509, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 12510, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 12511, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 12512, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 12513, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 12514, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 12515, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 12521, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 875}
+  - {guildleve_id: 12522, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 500}
+  - {guildleve_id: 12523, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 500}
+  - {guildleve_id: 12524, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 12525, levequest_gil: 12276, completion_gil: 2280}
+  - {guildleve_id: 12526, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 12527, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 12528, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 12529, levequest_gil: 12276, completion_gil: 2280, faction_bonus_gil: 750}
+  - {guildleve_id: 13021, levequest_gil: 18539, completion_gil: 1350, faction_bonus_gil: 750}
+  - {guildleve_id: 13022, levequest_gil: 18539, completion_gil: 1350, faction_bonus_gil: 375}
+  - {guildleve_id: 13023, levequest_gil: 18539, completion_gil: 1350, faction_bonus_gil: 375}
+  - {guildleve_id: 13024, levequest_gil: 18539, completion_gil: 1350, faction_bonus_gil: 750}
+  - {guildleve_id: 13025, levequest_gil: 18539, completion_gil: 1350, faction_bonus_gil: 750}
+  - {guildleve_id: 13026, levequest_gil: 13794, completion_gil: 1320, difficulty_bonus_gil: 600, faction_bonus_gil: 750}
+  - {guildleve_id: 13027, levequest_gil: 23284, completion_gil: 1350, faction_bonus_gil: 750}
+  - {guildleve_id: 13028, levequest_gil: 23284, completion_gil: 1410, faction_bonus_gil: 375}

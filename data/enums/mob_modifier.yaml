@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=../schemas/enums/_enum.schema.json
+
+meta:
+  source: "no client sheet; server vocabulary, pin manifest is the source"
+  lua:
+    table: bahamut.mobModifier
+    order: declared
+  targets:
+    - template: enum.lua.j2
+      output: scripts/enum/mob_modifier.lua
+      title: Mob Modifiers
+    - template: constants.h.j2
+      header: mob_modifier.h
+      suffix: MobModifierId
+
+values:
+  NONE: 0
+  SPAWN_LEASH: 1
+  SIGHT_RANGE: 2
+  SOUND_RANGE: 3
+  BUFF_CHANCE: 4
+  HEAL_CHANCE: 5
+  SKILL_USE_CHANCE: 6
+  LINK_RADIUS: 7
+  MAGIC_DELAY: 8
+  SPECIAL_DELAY: 9
+  EXP_BONUS: 10
+  IGNORE_SPAWN_LEASH: 11
+  DRAW_IN: 12
+  HP_SCALE: 13
+  ASSIST: 14
+  NO_MOVE: 15
+  SHARE_TARGET: 16
+  ATTACK_SCRIPT: 17
+  DEFEND_SCRIPT: 18
+  SPELL_SCRIPT: 19
+  WEAPONSKILL_SCRIPT: 20
+  ABILITY_SCRIPT: 21
+  CALL_FOR_HELP: 22
+  FREE_FOR_ALL: 23
+  ROAMS: 24
+  ROAM_DELAY: 25
+  NO_EXP: 26
+  NO_AUTO_ATTACK: 27
+  NO_LINK: 28
+  DEATH_DELAY: 29
+  KEEP_CORPSE: 30
+  DEATH_STATE: 31
+  NO_CAST: 32
+  STANDBACK_RANGE: 33
+  DEATH_FADE: 34
+  CORPSE_MS: 35
+  DEATH_FADE_DELAY: 36
+  RETAIL_KO: 37
+  DEATH_STATUS_LOSS: 38
+  DEATH_TEXT: 39
+  ALLY_ASSIST: 40
+
+comments:
+  SPAWN_LEASH: "how far can i move before i deaggro target"
+  SIGHT_RANGE: "how close does target need to be for me to detect by sight"
+  SOUND_RANGE: "how close does target need to be for me to detect by sound"
+  IGNORE_SPAWN_LEASH: "pursue target forever"
+  DRAW_IN: "do i suck people in around me"
+  ASSIST: "gotta call the bois"
+  NO_MOVE: "cant move"
+  SHARE_TARGET: "use this actor's id as target id"
+  ATTACK_SCRIPT: "call my script's onAttack whenever i attack"
+  DEFEND_SCRIPT: "call my script's onDamageTaken whenever i take damage"
+  SPELL_SCRIPT: "call my script's onSpellCast whenever i finish casting"
+  WEAPONSKILL_SCRIPT: "call my script's onWeaponSkill whenever i finish using a weaponskill"
+  ABILITY_SCRIPT: "call my script's onAbility whenever i finish using an ability"
+  CALL_FOR_HELP: "actor with this id outside of target's party with this can attack me"
+  FREE_FOR_ALL: "any actor can attack me"
+  ROAM_DELAY: "What is the delay between roam ticks"
+  NO_EXP: "Suppress native kill EXP when nonzero"
+  NO_AUTO_ATTACK: "Hold an engaged mob's auto-attack when nonzero"
+  NO_LINK: "Never call for help or answer a call when nonzero"
+  DEATH_DELAY: "Milliseconds the death state waits after the killing blow (0 rides the blow)"
+  KEEP_CORPSE: "Keep the corpse until a script despawns it, instead of the corpse timer, when nonzero"
+  DEATH_STATE: "0x0134 main state a delayed death sends (0 = normal dead)"
+  NO_CAST: "Hold a caster's spells when nonzero; it still chases and holds its ring"
+  STANDBACK_RANGE: "Caster stand-off ring in yalms (0 = default)"
+  DEATH_FADE: "0x00DA animation played on the corpse with the death state (0 = none)"
+  CORPSE_MS: "Milliseconds from the death state to the corpse's removal (0 = default)"
+  DEATH_FADE_DELAY: "Milliseconds from the death state to the DEATH_FADE animation (0 = with it)"
+  RETAIL_KO: "Nonzero sends retail's KO and corpse removal packet for packet (docs/gameplay/mob-population.md, Retail KO); DEATH_DELAY is ignored"
+  DEATH_STATUS_LOSS: "Status id a RETAIL_KO kill shows as lost on the corpse (0 = none)"
+  DEATH_TEXT: "worldMaster text a RETAIL_KO kill sends from the corpse (0 = none)"
+  ALLY_ASSIST: "Nonzero makes a player-side content NPC assist its instance's fighting players and strike only foes that hate them"

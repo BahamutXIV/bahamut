@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: Traumaturgy
+-- Quest ID: 110683
+-- Quest Actor: Etc1u8
+-- Wiki: https://bahamut.miraheze.org/wiki/Traumaturgy
+-----------------------------------

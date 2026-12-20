@@ -1,0 +1,101 @@
+templates:
+  escaped_goobbue:
+    id: 184000
+    pool: escaped_goobbue
+    script: escaped_goobbue
+    attributes:
+      private_area_name: SimpleContent30079
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 250
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  thancred:
+    id: 184001
+    pool: thancred
+    script: thancred
+    attributes:
+      private_area_name: SimpleContent30079
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 600
+      mp: 0
+      allegiance: 1
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  niellefresne:
+    id: 184002
+    pool: niellefresne
+    script: niellefresne
+    attributes:
+      private_area_name: SimpleContent30079
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 500
+      mp: 0
+      allegiance: 1
+      spell_id: 27313
+      spell_damage: 100
+      spell_range: 20.0
+      cast_ms: 2000
+      recast_ms: 6000
+      cast_type: 2
+      despawn_on_condition_loss: true
+spawns:
+  184000:
+    template: escaped_goobbue
+    at: [-6.193, 192.000, 47.658, -2.224]
+    level:
+    - 1
+    - 1
+    unique_id: Mob1
+    roams: true
+  184001:
+    template: thancred
+    at: [-26.410, 192.000, 39.520, 1.200]
+    level:
+    - 1
+    - 1
+    unique_id: Thancred
+    roams: true
+  184002:
+    template: niellefresne
+    at: [-11.860, 192.000, 35.060, -0.800]
+    level:
+    - 1
+    - 1
+    unique_id: Niellefresne
+    roams: true

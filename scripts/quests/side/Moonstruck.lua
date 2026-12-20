@@ -1,0 +1,6 @@
+-----------------------------------
+-- Quest: Moonstruck
+-- Quest ID: 110644
+-- Quest Actor: Etc2l1
+-- Wiki: https://bahamut.miraheze.org/wiki/Moonstruck
+-----------------------------------

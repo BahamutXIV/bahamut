@@ -34,10 +34,10 @@ TEST_CASE("IPC policy uses fixed consistent capacities", "[common][ipc][service]
     const bahamut::common::IpcPolicy policy;
     CHECK(bahamut::common::IsValidIpcPolicy(policy));
     CHECK(policy.maxMessageBytes == 4194304);
-    CHECK(policy.queueBytesPerPeer == 16777216);
-    CHECK(policy.queueBytesTotal == 67108864);
-    CHECK(policy.queueMessagesPerPeer == 4096);
-    CHECK(policy.queueMessagesTotal == 16384);
+    CHECK(policy.queueBytesPerPeer == 67108864);
+    CHECK(policy.queueBytesTotal == 268435456);
+    CHECK(policy.queueMessagesPerPeer == 65536);
+    CHECK(policy.queueMessagesTotal == 131072);
     CHECK(policy.stallTimeoutMillis == 10000);
     auto tooSmall              = policy;
     tooSmall.queueBytesPerPeer = policy.maxMessageBytes + 7;

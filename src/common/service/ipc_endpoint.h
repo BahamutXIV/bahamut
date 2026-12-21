@@ -19,10 +19,10 @@ struct IpcPolicy
 {
     // Fixed encoded queue capacities and stall duration; not operator settings.
     std::uint32_t maxMessageBytes      = 4194304;
-    std::uint32_t queueBytesPerPeer    = 16777216;
-    std::uint32_t queueBytesTotal      = 67108864;
-    std::uint32_t queueMessagesPerPeer = 4096;
-    std::uint32_t queueMessagesTotal   = 16384;
+    std::uint32_t queueBytesPerPeer    = 67108864;
+    std::uint32_t queueBytesTotal      = 268435456;
+    std::uint32_t queueMessagesPerPeer = 65536;
+    std::uint32_t queueMessagesTotal   = 131072;
     std::uint32_t stallTimeoutMillis   = 10000;
 };
 

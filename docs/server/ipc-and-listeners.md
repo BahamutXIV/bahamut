@@ -121,8 +121,8 @@ ownership classes cannot overlap.
 The `IpcPolicy` constants in `src/common/service/ipc_endpoint.h` are fixed in
 code, not settings. They bound normal encoded bytes and message counts
 independently in each direction, per peer and per process. Messages are at most
-4194304 bytes. Each peer and direction holds up to 16777216 bytes and 4096
-messages. Each process and direction holds up to 67108864 bytes and 16384
+4194304 bytes. Each peer and direction holds up to 67108864 bytes and 65536
+messages. Each process and direction holds up to 268435456 bytes and 131072
 messages. A send may stall for 10000 ms. The limits bound logical encoded
 queues, not total resident memory. Socket queues also use send and receive HWMs
 of 16 messages and a maximum frame size of 4194304 bytes. A stall closes the
@@ -138,8 +138,11 @@ claim end-to-end delivery.
 
 Queue pressure, an outbound stall or a terminal socket fault closes the
 association's admission gate and notifies its owner independently of data
-queues. World closes affected clients. Map settles session teardown and
-position persistence before acknowledging closure. Uncertain multipart
-framing closes the socket, including every association on a Router. The
-endpoint owner purges closed work and reopens sockets after acknowledgement.
-Shutdown discards retained work without waiting for delivery.
+queues. The closure warning reports the outbound queue as `queuedBytes` and
+`queuedMessages`. It reports the inbound charge of the peer, including
+retained messages, as `incomingBytes` and `incomingMessages`. World closes
+affected clients. Map settles session teardown and position persistence
+before acknowledging closure. Uncertain multipart framing closes the socket,
+including every association on a Router. The endpoint owner purges closed
+work and reopens sockets after acknowledgement. Shutdown discards retained
+work without waiting for delivery.

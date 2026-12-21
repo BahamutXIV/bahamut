@@ -69,6 +69,7 @@ function content.onUpdate(starterPlayer, area)
 
     local state = content:runOf(area)
     if state and state.done then return end
+
     if content:closeIfOwnerGone(starterPlayer, area) then return end
 
     local activeQuest = starterPlayer:getQuest(questId)

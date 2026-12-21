@@ -8,7 +8,7 @@
 local abilityObject = {}
 
 -- Benediction heals allies although its catalog main target is the caster.
-abilityObject.targetPolicy = "friendly"
+abilityObject.targetPolicy = 'friendly'
 
 function abilityObject.onUseAbility(caster, target, params, action, actionContainer)
     bahamut.jobUtils.whiteMage.useBenediction(caster, target, params, action, actionContainer)

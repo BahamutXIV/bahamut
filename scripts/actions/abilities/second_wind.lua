@@ -9,7 +9,7 @@
 local abilityObject = {}
 
 -- Second Wind heals the caster.
-abilityObject.targetPolicy = "self"
+abilityObject.targetPolicy = 'self'
 
 function abilityObject.onUseAbility(caster, target, params, action, actionContainer)
     bahamut.classUtils.pugilist.useSecondWind(caster, target, params, action, actionContainer)

@@ -44,8 +44,8 @@ local POWER_SURGE_SECONDS = 60
 local function powerSurgeStageList()
     return
     {
-        { id = bahamut.statusEffect.POWER_SURGE_I, attack = 115, actionsToNext = 4 },
-        { id = bahamut.statusEffect.POWER_SURGE_II, attack = 231, actionsToNext = 10 },
+        { id = bahamut.statusEffect.POWER_SURGE_I,   attack = 115, actionsToNext = 4 },
+        { id = bahamut.statusEffect.POWER_SURGE_II,  attack = 231, actionsToNext = 10 },
         { id = bahamut.statusEffect.POWER_SURGE_III, attack = 346 },
     }
 end

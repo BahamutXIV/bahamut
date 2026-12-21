@@ -61,7 +61,9 @@ local function start(id, level, completed, skill)
     return bahamut.test.walkthrough.start(
         {
             zoneId = bahamut.zone.GRIDANIA_206,
-            x = 232.880, y = 12.460, z = -1268.940,
+            x = 232.880,
+            y = 12.460,
+            z = -1268.940,
             mainSkill = skill or 7,
             level = level,
             completed = completed,
@@ -131,9 +133,9 @@ end)
 -- These hooks supplement the real entry walks with timeout/KO and stale-area paths.
 for _, duty in ipairs(
     {
-        { name = 'North Shroud ambush', path = 'North_Shroud/The_Foreboding_Forest', content = 'SimpleContentArc30001', id = 110161, from = 40, to = 45, phase = 6, x = -1602.120, z = -1854.220 },
-        { name = 'Central Shroud escape', path = 'Central_Shroud/There_Can_Be_Only_One_Escape', content = 'SimpleContentArc30601', id = 110162, from = 10, to = 20, phase = 2, x = -383.130, z = -542.290, escape = true },
-        { name = 'Siward duel', path = 'Central_Shroud/There_Can_Be_Only_One', content = 'SimpleContentArc30602', id = 110162, from = 30, to = 40, phase = 4, x = -412.367, z = -445.510 },
+        { name = 'North Shroud ambush',   path = 'North_Shroud/The_Foreboding_Forest',          content = 'SimpleContentArc30001', id = 110161, from = 40, to = 45, phase = 6, x = -1602.120, z = -1854.220 },
+        { name = 'Central Shroud escape', path = 'Central_Shroud/There_Can_Be_Only_One_Escape', content = 'SimpleContentArc30601', id = 110162, from = 10, to = 20, phase = 2, x = -383.130,  z = -542.290, escape = true },
+        { name = 'Siward duel',           path = 'Central_Shroud/There_Can_Be_Only_One',        content = 'SimpleContentArc30602', id = 110162, from = 30, to = 40, phase = 4, x = -412.367,  z = -445.510 },
     }) do
     describe(duty.name .. ' lifecycle', function()
         local function load()
@@ -185,7 +187,12 @@ for _, duty in ipairs(
             content.onCreate(player, area, director)
             return
             {
-                rec = rec, content = content, player = player, area = area, run = run, mob = mob,
+                rec = rec,
+                content = content,
+                player = player,
+                area = area,
+                run = run,
+                mob = mob,
                 tick = function(count)
                     for _ = 1, count or 1 do content.onUpdate(player, area) end
                 end,
@@ -282,7 +289,9 @@ describe('There Can Be Only One normal-entry walkthrough', function()
         local p = bahamut.test.walkthrough.start(
             {
                 zoneId = bahamut.zone.GRIDANIA_206,
-                mainSkill = 7, level = 36, gmLevel = 3,
+                mainSkill = 7,
+                level = 36,
+                gmLevel = 3,
                 completed = { bahamut.quest.class.archer.FILLING_THE_QUIVER },
                 quests = { { id = bahamut.quest.class.archer.THE_FOREBODING_FOREST, phase = 1 } },
             })

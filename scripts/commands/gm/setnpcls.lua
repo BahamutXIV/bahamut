@@ -4,23 +4,23 @@
 -----------------------------------
 
 ---@type BahamutGmCommand
-local commandObject       = {}
+local commandObject        = {}
 
-commandObject.cmdprops    =
+commandObject.cmdprops     =
 {
     permission = 3,
     parameters = 'is',
 }
 
 local npcLinkshellMaxIndex = 63
-local states              =
+local states               =
 {
     inactive = bahamut.npcLs.INACTIVE,
     active = bahamut.npcLs.ACTIVE,
     alert = bahamut.npcLs.ALERT,
 }
 
-local fail                = bahamut.gmCommands.usageReporter('setnpcls', '<index> <inactive|active|alert>')
+local fail                 = bahamut.gmCommands.usageReporter('setnpcls', '<index> <inactive|active|alert>')
 
 function commandObject.onTrigger(player, linkshellId, stateName)
     if linkshellId == nil or linkshellId < 0 or linkshellId > npcLinkshellMaxIndex then

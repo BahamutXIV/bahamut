@@ -1267,8 +1267,10 @@ local dispatchRows =
                         local endAt, zoneAt
                         for index, call in ipairs(calls) do
                             if call == 'endEvent' then endAt = endAt or index end
+
                             if call:match('^changeZone:') then zoneAt = zoneAt or index end
                         end
+
                         assert(zoneAt, warp.npc .. ' must warp, calls: ' .. table.concat(calls, ','))
                         assert(endAt and endAt < zoneAt,
                             warp.npc .. ' must end its event before it warps, calls: ' .. table.concat(calls, ','))

@@ -74,17 +74,17 @@ end
 function duty.new(options)
     options = options or {}
     return setmetatable(
-    {
-        entries = {},
-        order = {},
-        allyAggressive = true,
-        opening = options.opening == true,
-        tankClassId = options.tankClassId,
-        onAllyDeath = options.onAllyDeath,
-        pullSeconds = duty.rules.pullSeconds,
-        linked = {},
-        foes = {},
-    }, Duty)
+        {
+            entries = {},
+            order = {},
+            allyAggressive = true,
+            opening = options.opening == true,
+            tankClassId = options.tankClassId,
+            onAllyDeath = options.onAllyDeath,
+            pullSeconds = duty.rules.pullSeconds,
+            linked = {},
+            foes = {},
+        }, Duty)
 end
 
 function Duty:entryOf(actor)

@@ -174,7 +174,7 @@ inForGarudaWakening.new = function(questId)
     local function louisoixOfferOnTrigger(player, npc)
         return quest:sequence(
             quest:event('processEventStart', 0, row.company, 1)
-                :actor(getStaticActorById(bahamut.actorId.QUEST_MASK + questId)):expect(1),
+            :actor(getStaticActorById(bahamut.actorId.QUEST_MASK + questId)):expect(1),
             quest:lambda(function(acceptingPlayer)
                 acceptingPlayer:addQuest(questId)
                 if acceptingPlayer:getQuest(questId) == nil then

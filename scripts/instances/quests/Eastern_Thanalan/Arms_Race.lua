@@ -55,7 +55,7 @@ local entryLines =
 {
     { bahamut.gameMessage.BOUND_BY_DUTY },
     { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, waves[1].leader, waves[1].group and #waves[1].spawns or 1 },
-    { bahamut.gameMessage.TIME_REMAINING, dutyLimitMinutes },
+    { bahamut.gameMessage.TIME_REMAINING,         dutyLimitMinutes },
 }
 
 -- 'The imperial bestiarius's group has been engaged.' / 'The imperial veles is engaged.'

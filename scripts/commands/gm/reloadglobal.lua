@@ -14,7 +14,7 @@ commandObject.cmdprops =
 }
 
 -- The builder aliases map to quest paths that reloadGlobal rejects.
-local movedBuilders =
+local movedBuilders    =
 {
     it_kills_with_fire = 'quests/grand_company/common/it_kills_with_fire.lua',
     in_for_garuda_wakening = 'quests/grand_company/common/in_for_garuda_wakening.lua',

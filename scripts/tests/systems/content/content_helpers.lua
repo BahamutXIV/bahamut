@@ -71,7 +71,7 @@ describe('content duty helpers', function()
             runId = 1,
             sendGameMessage = function(_, actorId, messageId, messageType, ...)
                 h.messages[#h.messages + 1] =
-                    { actorId = actorId, id = messageId, messageType = messageType, args = { ... } }
+                { actorId = actorId, id = messageId, messageType = messageType, args = { ... } }
                 h.log[#h.log + 1] = 'message ' .. messageId
             end,
             contentFinished = function()
@@ -116,7 +116,7 @@ describe('content duty helpers', function()
             {
                 { gameMessage.BOUND_BY_DUTY },
                 { gameMessage.M51_DEFEAT_ENEMY_GROUP, 'Boss', 2 },
-                { gameMessage.TIME_REMAINING, 30, at = 60 },
+                { gameMessage.TIME_REMAINING,         30,     at = 60 },
             }
 
             h.content:sendEntryLines(h.run, h.area, 100, lines)

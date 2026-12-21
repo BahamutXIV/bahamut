@@ -201,6 +201,7 @@ end
 local function shuffledPoints(count)
     local points = {}
     for point = 0, count - 1 do points[#points + 1] = point end
+
     for i = #points, 2, -1 do
         local j = math.random(i)
         points[i], points[j] = points[j], points[i]
@@ -217,6 +218,7 @@ local function spawnOpening(content, run, area)
         for _, front in ipairs(isle.fronts) do
             local ids = spawnGroup(content, run, area, front)
             if ids == nil then return false end
+
             run.fronts[#run.fronts + 1] = ids
         end
 
@@ -226,6 +228,7 @@ local function spawnOpening(content, run, area)
     run.points = shuffledPoints(isle.pointCount)
     local ids = spawnGroup(content, run, area, { isle.waves[1] + run.points[1] })
     if ids == nil then return false end
+
     run.fronts[1] = ids
     run.nextWaveAt = isle.waveSeconds
     return true
@@ -245,6 +248,7 @@ local function advanceWaves(content, run, area, alive, elapsed)
 
     local ids = spawnGroup(content, run, area, { isle.waves[wave + 1] + run.points[wave + 1] })
     if ids == nil then return false end
+
     run.fronts[wave + 1] = ids
     run.nextWaveAt = elapsed + isle.waveSeconds
     return true
@@ -382,12 +386,14 @@ local function onUpdate(content, player, area)
 
     if run.phase == 'lost' then
         if elapsed >= run.returnAt then finish(run, area) end
+
         return
     end
 
     -- A won isle stays open for the exit guide until the original limit.
     if elapsed >= rules.limitSeconds then
         if run.phase == 'battle' then settle(run, area, false) end
+
         finish(run, area)
         return
     end

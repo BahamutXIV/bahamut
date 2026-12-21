@@ -47,7 +47,7 @@ local entryLines =
 {
     { bahamut.gameMessage.BOUND_BY_DUTY },
     { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.MAELSTROM_MARAUDER, #spawnIds },
-    { bahamut.gameMessage.TIME_REMAINING, dutyLimitMinutes, at = timeLineDelaySeconds },
+    { bahamut.gameMessage.TIME_REMAINING,         dutyLimitMinutes,                       at = timeLineDelaySeconds },
 }
 
 local function runEntryLines(state, area, elapsed)

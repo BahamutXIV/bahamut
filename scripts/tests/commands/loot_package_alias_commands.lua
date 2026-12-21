@@ -54,7 +54,10 @@ describe('normal loot Move and Waste commands', function()
         }
         local env =
         {
-            pairs = pairs, ipairs = ipairs, tostring = tostring, type = type,
+            pairs = pairs,
+            ipairs = ipairs,
+            tostring = tostring,
+            type = type,
             getWorldMaster = function() return nil end,
             bahamut =
             {

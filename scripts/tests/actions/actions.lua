@@ -499,10 +499,12 @@ describe('action globals', function()
             for id = modifier.FIRE_RESISTANCE, modifier.WATER_RESISTANCE do
                 assert(mods[id] == 600, 'floor(6.67 * 90) resistance')
             end
+
             leaf.onLose(owner, effect, {})
             for id, value in pairs(mods) do
                 assert(value == 0, 'modifier ' .. id .. ' should revert')
             end
+
             assert(mods[modifier.DEFENSE] == 0 and mods[modifier.WATER_RESISTANCE] == 0)
         end)
     end
@@ -647,9 +649,9 @@ describe('action globals', function()
             { 'flash',   27145, 25, 380 },
             { 'flash',   27145, 40, 380 },
             { 'rampart', 27142, 50, 190 },
-            { 'rampart', 27142, 25, 190},
+            { 'rampart', 27142, 25, 190 },
             { 'rampart', 27142, 40, 190 },
-            { 'rampart', 27142, 1,  190},
+            { 'rampart', 27142, 1,  190 },
         }
         for _, row in ipairs(expected) do
             local actions, env = loadActions({})
@@ -687,7 +689,7 @@ describe('action globals', function()
     it('Aerora and combo Demolish dispel only an effect that exists', function()
         local cases =
         {
-            { 'scripts/actions/spells/aerora.lua', 'onSpellCast', {} },
+            { 'scripts/actions/spells/aerora.lua',         'onSpellCast',      {} },
             { 'scripts/actions/weaponskills/demolish.lua', 'onUseWeaponSkill', { isCombo = true } },
         }
         for _, case in ipairs(cases) do
@@ -709,6 +711,7 @@ describe('action globals', function()
                 }
                 local params = { basePotency = 100 }
                 for key, value in pairs(case[3]) do params[key] = value end
+
                 leaf[case[2]]({}, target, params, { doAction = function() end }, {})
                 local label = case[1] .. (held and ' with' or ' without') .. ' a dispellable effect'
                 assert(removals == (held and 1 or 0), label .. ' removed ' .. removals)
@@ -812,6 +815,7 @@ describe('action globals', function()
             effect.tickCount = tick
             effectObject.onEffectTick(owner, effect)
         end
+
         assert(stored == 8, 'ten ticks should store floor(10 * 0.85), got ' .. tostring(stored))
     end)
 
@@ -1683,7 +1687,10 @@ describe('action globals', function()
         local names = env.bahamut
         local effect = { duration = 15, refreshes = 0 }
         function effect.setDuration(value) effect.duration = value end
-        function effect.refreshTime() effect.refreshes = effect.refreshes + 1; effect.durationAtRefresh = effect.duration end
+        function effect.refreshTime()
+            effect.refreshes = effect.refreshes + 1
+            effect.durationAtRefresh = effect.duration
+        end
         local caster = makeSource(
             {
                 statusEffects =

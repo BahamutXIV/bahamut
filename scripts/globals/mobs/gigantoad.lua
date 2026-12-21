@@ -30,6 +30,7 @@ local function command(id, fields)
     for key, value in pairs(fields or {}) do
         row[key] = value
     end
+
     return row
 end
 

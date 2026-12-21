@@ -22,10 +22,10 @@ local function newSandboxEnv(worldManager)
     end
 
     -- Real message-channel vocabulary; converted commands read it at run time.
-    env.bahamut                  = { actorId = bahamut.actorId, messageType = bahamut.messageType, gameMessage = bahamut.gameMessage, spawn = bahamut.spawn, npcLs = bahamut.npcLs, weather = bahamut.weather, nameKey = bahamut.nameKey }
-    env._G                       = env
+    env.bahamut                          = { actorId = bahamut.actorId, messageType = bahamut.messageType, gameMessage = bahamut.gameMessage, spawn = bahamut.spawn, npcLs = bahamut.npcLs, weather = bahamut.weather, nameKey = bahamut.nameKey }
+    env._G                               = env
     -- A spec supplies the encounter table these commands require in production.
-    env.require                  = function() end
+    env.require                          = function() end
     local gmCommandsChunk, gmCommandsErr = loadfile('scripts/globals/gm_commands.lua')
     assert(gmCommandsChunk, 'failed to load gm commands: ' .. tostring(gmCommandsErr))
     setfenv(gmCommandsChunk, env)
@@ -668,6 +668,7 @@ describe('GM reloadquest and reloadcontent', function()
                 reloads[#reloads + 1] = call.args
             end
         end
+
         return reloads
     end
 
@@ -688,9 +689,12 @@ describe('GM reloadquest and reloadcontent', function()
         env.getStaticActorById = function(actorId)
             return actorId == questActorPrefix + 110005 and { actorId = actorId } or nil
         end
-        env.Quest = { getByQuestId = function(questId)
-            return questId == 110005 and { _source = source } or nil
-        end }
+        env.Quest =
+        {
+            getByQuestId = function(questId)
+                return questId == 110005 and { _source = source } or nil
+            end,
+        }
         return command
     end
 
@@ -723,9 +727,12 @@ describe('GM reloadquest and reloadcontent', function()
         env.getStaticActorById = function(actorId)
             return actorId == questActorPrefix + 110005 and { actorId = actorId } or nil
         end
-        env.Quest = { getByQuestId = function()
-            return registered and { _source = 'scripts/quests/main_scenario/sundered_skies.lua' } or nil
-        end }
+        env.Quest =
+        {
+            getByQuestId = function()
+                return registered and { _source = 'scripts/quests/main_scenario/sundered_skies.lua' } or nil
+            end,
+        }
 
         local player, calls = makePlayer()
         command.onTrigger(player, '110005')

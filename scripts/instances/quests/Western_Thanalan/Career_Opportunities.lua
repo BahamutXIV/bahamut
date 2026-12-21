@@ -69,7 +69,7 @@ local entryLines =
     { bahamut.gameMessage.BOUND_BY_DUTY },
     { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.ANOLE_FAMILIAR, 1 },
     -- The timer line follows the bind line on entry (dngkKzaT2H8 08:12, wjXb_fKahyU 02:41).
-    { bahamut.gameMessage.TIME_REMAINING, dutyLimitMinutes },
+    { bahamut.gameMessage.TIME_REMAINING,         dutyLimitMinutes },
 }
 
 function content.onUpdate(starterPlayer, area)

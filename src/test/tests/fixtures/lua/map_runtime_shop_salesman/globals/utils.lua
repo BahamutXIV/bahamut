@@ -2,6 +2,7 @@
 for _, name in ipairs({ 'game_message', 'inv_error', 'inventory_location', 'item', 'message_type' }) do
     dofile('scripts/enum/' .. name .. '.lua')
 end
+
 package.loaded['globals/shop'] = dofile('scripts/globals/shop.lua')
 
 function callClientFunction(player, functionName, ...)

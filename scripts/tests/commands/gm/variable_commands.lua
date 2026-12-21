@@ -16,9 +16,9 @@ local function loadCommand(name, players)
         env[global] = _G[global]
     end
 
-    env._G      = env
-    env.bahamut = { messageType = bahamut.messageType }
-    env.getWorldManager = function()
+    env._G                = env
+    env.bahamut           = { messageType = bahamut.messageType }
+    env.getWorldManager   = function()
         return { getPCInWorld = function(_self, playerName) return (players or {})[playerName] end }
     end
 

@@ -53,7 +53,7 @@ local entryLines =
 {
     { bahamut.gameMessage.BOUND_BY_DUTY },
     { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.WOODSENT_PTEROC, 5 },
-    { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.WOODSENT_DOE, 2 },
+    { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.WOODSENT_DOE,    2 },
 }
 
 function content.onCreate(starterPlayer, contentArea, director)

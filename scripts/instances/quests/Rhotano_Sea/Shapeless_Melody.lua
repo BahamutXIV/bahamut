@@ -19,7 +19,6 @@ local hostiles =
 }
 
 function content.onCreate(starterPlayer, contentArea, director)
-
     local npcs = {}
     for _, id in ipairs(allies) do
         npcs[id] = getWorldManager().spawnBattleNpcById(id, contentArea)

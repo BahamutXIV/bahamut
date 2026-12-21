@@ -131,10 +131,11 @@ describe('ferry registration production paths', function()
     end)
 
     it('offers boarding as a topic on Gert and Sylviel only outside a private area', function()
-        for _, case in ipairs({
-            { 'scripts/zones/Limsa_Lominsa/npcs/Gert.lua', GERT },
-            { 'scripts/zones/Western_Thanalan/npcs/Sylviel.lua', SYLVIEL },
-        }) do
+        for _, case in ipairs(
+            {
+                { 'scripts/zones/Limsa_Lominsa/npcs/Gert.lua',       GERT },
+                { 'scripts/zones/Western_Thanalan/npcs/Sylviel.lua', SYLVIEL },
+            }) do
             local calls = newCalls()
             local _, env = loadNpc(case[1], calls)
             local topics = calls.topics
@@ -187,15 +188,17 @@ describe('ferry registration production paths', function()
     end)
 
     it('does not register from the entry door when declined, staged or on the deck', function()
-        for _, case in ipairs({
-            { 230, { confirm = false } },
-            { 230, { confirm = true, privateArea = 'PrivateAreaMasterPast' } },
-            { enums.zone.STRAIT_OF_MERLTHOR, { confirm = true } },
-        }) do
+        for _, case in ipairs(
+            {
+                { 230,                           { confirm = false } },
+                { 230,                           { confirm = true, privateArea = 'PrivateAreaMasterPast' } },
+                { enums.zone.STRAIT_OF_MERLTHOR, { confirm = true } },
+            }) do
             local calls = useDoor(case[1], ENTRY_DOOR, case[2])
             for _, call in ipairs(calls) do
                 assert(call[1] ~= 'ferry', 'no registration expected')
             end
+
             assert(calls.ended == 1)
         end
     end)
@@ -281,6 +284,7 @@ describe('ferry registration production paths', function()
         for _, call in ipairs(calls) do
             assert(call[1] ~= 'move' and call[1] ~= 'smallTalk')
         end
+
         assert(calls.ended == 1)
     end)
 

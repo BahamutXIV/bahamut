@@ -11,10 +11,12 @@ function commandObject.onEventStarted(player, actor, triggerName, linkshellName,
     if type(inviteeName) == 'string' and inviteeName ~= '' then
         target = inviteeName
     end
+
     target = bahamut.eventActor.idOf(target)
     if target ~= nil then
         getWorldManager():requestWorldLinkshellInviteMember(player, linkshellName, target)
     end
+
     player:endEvent()
 end
 

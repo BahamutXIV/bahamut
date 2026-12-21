@@ -74,6 +74,7 @@ function bahamut.airship.handleEntry(player, npc)
     if booked.status == 'refused' then
         callClientFunction(player, 'eventNG', player)
     end
+
     player:endEvent()
 end
 

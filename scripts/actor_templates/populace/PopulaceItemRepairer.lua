@@ -279,10 +279,10 @@ entity.completeNpcRepairs = function(player, quotes, total)
     local arguments = {}
     for _, item in ipairs(quotes) do
         for _, value in ipairs(
-        {
-            item.slot, item.serverItemId, item.itemId, item.quantity, item.quality,
-            item.classId, item.equipSlot, item.durability, item.targetDurability, item.gil,
-        }) do
+            {
+                item.slot, item.serverItemId, item.itemId, item.quantity, item.quality,
+                item.classId, item.equipSlot, item.durability, item.targetDurability, item.gil,
+            }) do
             arguments[#arguments + 1] = value
         end
     end

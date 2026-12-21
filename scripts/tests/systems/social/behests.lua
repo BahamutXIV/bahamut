@@ -375,6 +375,7 @@ describe('behest lifecycle', function()
             -- The game message families span opcodes 0x157 to 0x16A.
             hinted = hinted or (opcode >= 0x157 and opcode <= 0x16A)
         end
+
         assert(hinted)
     end)
 
@@ -441,7 +442,7 @@ describe('behest content script', function()
             circles =
             {
                 { x = 40, y = 0, z = 0, points = { { 40, 0, 0 } } },
-                { x = 0, y = 0, z = 0, points = { { 2, 0, 0 }, { -2, 0, 0 } } },
+                { x = 0,  y = 0, z = 0, points = { { 2, 0, 0 }, { -2, 0, 0 } } },
             },
         }
     end

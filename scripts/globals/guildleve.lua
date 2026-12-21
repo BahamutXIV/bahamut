@@ -339,10 +339,12 @@ local function factionSlots(data, player)
         if player.getFactionCredits ~= nil then
             standing = player:getFactionCredits(data.factionId) or 0
         end
+
         if reward > 0 and player.hasClaimedGuildleve ~= nil and player:hasClaimedGuildleve(data.guildleveId) ~= false then
             reward = 0
         end
     end
+
     return data.factionId, standing, reward
 end
 
@@ -397,6 +399,7 @@ function bahamut.guildleve.handleActiveMenu(player, director)
         if director.isPartyParticipant ~= true then
             player:getZone():contentFinished()
         end
+
         director:endDirector()
         return
     end
@@ -415,6 +418,7 @@ function bahamut.guildleve.handleActiveMenu(player, director)
         if director.isPartyParticipant ~= true then
             player:getZone():contentFinished()
         end
+
         director:endDirector()
     end
 end
@@ -447,6 +451,7 @@ local function startAccepted(player, glId, difficulty)
         player:sendMessage(bahamut.messageType.SYSTEM, '', 'This guildleve is held back and cannot be started.')
         return false
     end
+
     local director = player:getZone():createGuildleveDirector(glId, difficulty - 1, player,
         directorPath(bahamut.guildleve.getById(glId)))
     player:addDirector(director)
@@ -468,6 +473,7 @@ function bahamut.guildleve.selectAtCamp(player)
             if player:joinLeaderGuildleve() == true then
                 return
             end
+
             player:sendMessage(bahamut.messageType.SYSTEM, '', "Unable to join the party leader's levequest.")
             return
         end
@@ -534,6 +540,7 @@ function bahamut.guildleve.selectAtCamp(player)
         if data.fixedDifficulty == true then
             goto SELECT_DETAIL
         end
+
         goto SELECT_DIFFICULTY
     end
 

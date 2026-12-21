@@ -14,7 +14,6 @@ local allies = { bahamut.battleNpcSpawn.ULDAH_184.THANCRED_1, bahamut.battleNpcS
 local hostiles = { bahamut.battleNpcSpawn.ULDAH_184.ESCAPED_GOOBBUE_1 }
 
 function content.onCreate(starterPlayer, contentArea, director)
-
     local npcs = {}
     for _, id in ipairs(allies) do
         npcs[id] = getWorldManager().spawnBattleNpcById(id, contentArea)

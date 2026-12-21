@@ -34,6 +34,7 @@ function effectObject.onDamageTaken(effect, hit, requests)
     if pool <= 0 then
         return
     end
+
     local absorbed = math.min(hit.amount, pool)
     local remaining = pool - absorbed
     requests.setShieldPool(remaining)

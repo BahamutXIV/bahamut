@@ -105,12 +105,13 @@ describe('Blissful Mind leaf', function()
         ability.onAbilityStart({ hasTrait = function() return false end }, {}, params)
         assert(params.statusTier == nil and params.statusTick == 1)
 
-        ability.onAbilityStart({
-            hasTrait = function(traitId)
-                assert(traitId == bahamut.trait.ENHANCED_BLISSFUL_MIND)
-                return true
-            end,
-        }, {}, params)
+        ability.onAbilityStart(
+            {
+                hasTrait = function(traitId)
+                    assert(traitId == bahamut.trait.ENHANCED_BLISSFUL_MIND)
+                    return true
+                end,
+            }, {}, params)
         assert(params.statusTier == 2 and params.statusTick == 1)
     end)
 

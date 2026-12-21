@@ -225,12 +225,13 @@ describe('consumable item globals', function()
         assert(countCalls(calls, 'removeItemAtSlot') == 1 and countCalls(calls, 'playAnimation') == 1)
     end)
 
-    local harmfulMedicines = {
-        { name = 'Blinding', itemId = 3020301 },
-        { name = 'Poison', itemId = 3020306 },
+    local harmfulMedicines =
+    {
+        { name = 'Blinding',   itemId = 3020301 },
+        { name = 'Poison',     itemId = 3020306 },
         { name = 'Paralyzing', itemId = 3020304 },
-        { name = 'Silencing', itemId = 3020302 },
-        { name = 'Sleeping', itemId = 3020303 },
+        { name = 'Silencing',  itemId = 3020302 },
+        { name = 'Sleeping',   itemId = 3020303 },
     }
 
     it('routes each harmful medicine to its native owner with no Lua status debit or animation', function()

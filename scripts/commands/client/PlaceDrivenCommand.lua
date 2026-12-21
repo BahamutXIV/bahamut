@@ -164,6 +164,7 @@ function commandObject.startAtPoint(player, target)
             else
                 bahamut.gatheringCommand.endEvent(player)
             end
+
             return true
         end
 
@@ -215,6 +216,7 @@ function commandObject.onEventStarted(
         else
             bahamut.gatheringCommand.endEvent(player)
         end
+
         return
     end
 
@@ -226,6 +228,7 @@ function commandObject.onEventStarted(
         else
             bahamut.gatheringCommand.endEvent(player)
         end
+
         return
     end
 

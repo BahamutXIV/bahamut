@@ -27,9 +27,21 @@ describe('guildleve reveal pairs', function()
             world.nextActor = world.nextActor + 1
             local mob =
             {
-                actorId = world.nextActor, spawnId = id, hostile = not isMarker[id], hp = 100, hpMax = 100,
-                positionX = id, positionY = 0, positionZ = 0, alive = true, mods = {}, mobMods = {}, moves = {},
-                engaged = 0, attackable = true, targetable = true,
+                actorId = world.nextActor,
+                spawnId = id,
+                hostile = not isMarker[id],
+                hp = 100,
+                hpMax = 100,
+                positionX = id,
+                positionY = 0,
+                positionZ = 0,
+                alive = true,
+                mods = {},
+                mobMods = {},
+                moves = {},
+                engaged = 0,
+                attackable = true,
+                targetable = true,
             }
             function mob:setMod(key, value) self.mods[key] = value end
             function mob:setMobMod(key, value) self.mobMods[key] = value end
@@ -53,7 +65,8 @@ describe('guildleve reveal pairs', function()
         _G.getWorldMaster = function() return { actorId = 1 } end
         _G.sendSignal = function(signal) world.signals[#world.signals + 1] = signal end
         _G.getWorldManager = function()
-            return {
+            return
+            {
                 spawnBattleNpcById = function(_self, id)
                     assert(world.mobs[id] == nil, 'spawned twice: ' .. id)
                     return newMob(id)
@@ -73,7 +86,11 @@ describe('guildleve reveal pairs', function()
         nextRun = nextRun + 1
         local guildleve =
         {
-            guildleveId = data.guildleveId, startTime = 0, isCompleted = false, isFailed = false, aimsComplete = false,
+            guildleveId = data.guildleveId,
+            startTime = 0,
+            isCompleted = false,
+            isFailed = false,
+            aimsComplete = false,
             abandoned = 0,
             updateMarkers = function(_self, index, x, y, z)
                 world.markers[#world.markers + 1] = { index = index, x = x, y = y, z = z }

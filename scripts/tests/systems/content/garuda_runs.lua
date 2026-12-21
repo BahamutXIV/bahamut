@@ -29,7 +29,9 @@ describe('Garuda runs', function()
 
     local function reset()
         for id in pairs(runs) do runs[id] = nil end
+
         for id in pairs(byActor) do byActor[id] = nil end
+
         for name in pairs(bahamut.content.newest) do bahamut.content.newest[name] = nil end
     end
 
@@ -37,8 +39,13 @@ describe('Garuda runs', function()
     -- share a slot share every actor ID.
     local function newArea(contentAreaId, slotBase)
         local director = quiet()
-        return quiet({ contentAreaId = contentAreaId, runId = contentAreaId, slotBase = slotBase,
-            getContentDirector = function() return director end }), director
+        return quiet(
+            {
+                contentAreaId = contentAreaId,
+                runId = contentAreaId,
+                slotBase = slotBase,
+                getContentDirector = function() return director end,
+            }), director
     end
 
     local function enter(content, owner, area, director)
@@ -52,11 +59,12 @@ describe('Garuda runs', function()
         reset()
         savedWorldManager = getWorldManager
         rawset(_G, 'getWorldManager', function()
-            return quiet({
-                spawnBattleNpcById = function(id, area)
-                    return quiet({ actorId = area.slotBase + (id - bahamut.battleNpcSpawn.THE_HOWLING_EYE.GARUDA_1) })
-                end,
-            })
+            return quiet(
+                {
+                    spawnBattleNpcById = function(id, area)
+                        return quiet({ actorId = area.slotBase + (id - bahamut.battleNpcSpawn.THE_HOWLING_EYE.GARUDA_1) })
+                    end,
+                })
         end)
     end)
 
@@ -107,8 +115,12 @@ describe('Garuda runs', function()
         local raidOutcome = bahamut.instanceRaid.outcome('garuda_normal')
         local content = garuda.newContent('normal', raidOutcome)
         local function newOwner(id)
-            return quiet({ actorId = id, getID = function() return id end,
-                getZone = function() return quiet() end })
+            return quiet(
+                {
+                    actorId = id,
+                    getID = function() return id end,
+                    getZone = function() return quiet() end,
+                })
         end
 
         local ownerA, ownerB = newOwner(1), newOwner(2)
@@ -142,11 +154,12 @@ describe('Garuda runs', function()
 
     it('leaves an older area inert once its owner starts a newer area of any version', function()
         local calls = {}
-        local spy = setmetatable({ pendingFailure = function() return nil end }, {
-            __index = function(_, name)
-                return function() calls[#calls + 1] = name end
-            end,
-        })
+        local spy = setmetatable({ pendingFailure = function() return nil end },
+            {
+                __index = function(_, name)
+                    return function() calls[#calls + 1] = name end
+                end,
+            })
         local normal = garuda.newContent('normal', spy)
         local hard = garuda.newContent('hard', spy)
         local owner = { actorId = 1 }
@@ -166,6 +179,7 @@ describe('Garuda runs', function()
         -- Past the time limit the older area would fail the duty; it does nothing.
         runA.t = 100000
         for i = #calls, 1, -1 do calls[i] = nil end
+
         normal.onUpdate(owner, areaA)
         assert(#calls == 0)
         assert(not runA.done and runA.failAt == nil)

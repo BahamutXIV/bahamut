@@ -22,16 +22,18 @@ describe('Playing with Fire walkthrough', function()
     local prefix = 'Quest[110655]'
     local hearths =
     {
-        { name = 'Etc1g1_Extinguished_Hearth_1', class = 1090196, zone = bahamut.zone.NORTH_SHROUD, x = -1538.210, y = 32.100, z = -1759.280, milestone = 'hearth:first' },
-        { name = 'Etc1g1_Extinguished_Hearth_2', class = 1090197, zone = bahamut.zone.CENTRAL_SHROUD, x = -448.000, y = 6.107, z = -460.000, milestone = 'hearth:second' },
-        { name = 'Etc1g1_Extinguished_Hearth_3', class = 1090198, zone = bahamut.zone.CENTRAL_SHROUD, x = -192.830, y = 3.800, z = -628.220, milestone = 'hearth:third' },
+        { name = 'Etc1g1_Extinguished_Hearth_1', class = 1090196, zone = bahamut.zone.NORTH_SHROUD,   x = -1538.210, y = 32.100, z = -1759.280, milestone = 'hearth:first' },
+        { name = 'Etc1g1_Extinguished_Hearth_2', class = 1090197, zone = bahamut.zone.CENTRAL_SHROUD, x = -448.000,  y = 6.107,  z = -460.000,  milestone = 'hearth:second' },
+        { name = 'Etc1g1_Extinguished_Hearth_3', class = 1090198, zone = bahamut.zone.CENTRAL_SHROUD, x = -192.830,  y = 3.800,  z = -628.220,  milestone = 'hearth:third' },
     }
 
     local function start(level)
         return bahamut.test.walkthrough.start(
             {
                 zoneId = bahamut.zone.GRIDANIA_206,
-                x = -340.550, y = 8.000, z = -1679.170,
+                x = -340.550,
+                y = 8.000,
+                z = -1679.170,
                 mainSkill = 3,
                 level = level or 15,
                 gmLevel = 3,

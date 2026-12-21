@@ -142,7 +142,9 @@ quest.onEventStarted = function(player, actor)
 
     quest:delegate(player, activeQuest, from == 10 and 'processEvent020' or 'processEvent060')
     if not advance(player, activeQuest, from, from == 10 and 20 or 80,
-        from == 10 and 'moenskaet:endured' or 'moenskaet:defeated') then return end
+            from == 10 and 'moenskaet:endured' or 'moenskaet:defeated') then
+        return
+    end
 
     player:sendGameMessage(getWorldMaster(), bahamut.gameMessage.UNBOUND_FROM_DUTY, bahamut.messageType.SYSTEM)
     player:endEvent()

@@ -6,7 +6,7 @@
 require('globals/caravan')
 
 ---@type BahamutContentScript
-local content = Caravan:new{ name = bahamut.caravan.areaName }
+local content = Caravan:new { name = bahamut.caravan.areaName }
 
 -- Speed, timeout, arrival radius and HP warning thresholds.
 local speed = 5

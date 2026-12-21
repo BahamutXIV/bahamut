@@ -191,7 +191,7 @@ describe('GM addsets', function()
         for _, step in ipairs(
             {
                 { '!addsets Paladin', 'Added the Paladin artifact set and relic: 7 items.' },
-                { '!addsets bard', 'Added the Bard artifact set and relic: 6 items.' },
+                { '!addsets bard',    'Added the Bard artifact set and relic: 6 items.' },
             }) do
             local result = player:sendChat(step[1])
             assert(result.succeeded, step[1] .. ' should dispatch successfully')

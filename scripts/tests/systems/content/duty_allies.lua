@@ -28,7 +28,8 @@ local function newWorld()
             },
         }, { __index = _G })
     env.getWorldManager = function()
-        return {
+        return
+        {
             spawnBattleNpcById = function(id, area, classId, displayName, level)
                 w.spawns[#w.spawns + 1] = { id = id, area = area, classId = classId, displayName = displayName, level = level }
                 if w.refuse then

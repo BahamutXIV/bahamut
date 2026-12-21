@@ -19,6 +19,7 @@ describe('no-trust content', function()
         for _, declared in pairs(bahamut.content.declared) do
             if declared.noTrusts then count = count + 1 end
         end
+
         assert(count == 3, 'only the three openings forbid trusts')
     end)
 end)

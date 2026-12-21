@@ -4,7 +4,7 @@
 -----------------------------------
 
 local battle = require('guildleves/content/Battlecraft')
-local fieldcraft = GuildleveContent:new{}
+local fieldcraft = GuildleveContent:new {}
 
 function fieldcraft.create(player, area, director, guildleveId, markerIds)
     local owner = player:getGuildleveDirector()

@@ -16,8 +16,8 @@ local function newSandboxEnv(worldManager)
         env[name] = _G[name]
     end
 
-    env.bahamut                  = { messageType = bahamut.messageType }
-    env._G                       = env
+    env.bahamut                          = { messageType = bahamut.messageType }
+    env._G                               = env
     local gmCommandsChunk, gmCommandsErr = loadfile('scripts/globals/gm_commands.lua')
     assert(gmCommandsChunk, 'failed to load gm commands: ' .. tostring(gmCommandsErr))
     setfenv(gmCommandsChunk, env)

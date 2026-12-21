@@ -24,9 +24,10 @@ local function loadQuestCommand(definition, players)
         env[global] = _G[global]
     end
 
-    env._G      = env
-    local worldCalls = {}
-    env.bahamut = {
+    env._G                = env
+    local worldCalls      = {}
+    env.bahamut           =
+    {
         actorId = bahamut.actorId,
         messageType = bahamut.messageType,
         nameKey = bahamut.nameKey,
@@ -46,10 +47,14 @@ local function loadQuestCommand(definition, players)
             },
         },
     }
-    env.Quest   = { getVarPrefix = function(questId) return 'Quest[' .. questId .. ']' end,
-        getByQuestId = function() return definition end }
-    env.getWorldManager = function()
-        return {
+    env.Quest             =
+    {
+        getVarPrefix = function(questId) return 'Quest[' .. questId .. ']' end,
+        getByQuestId = function() return definition end,
+    }
+    env.getWorldManager   = function()
+        return
+        {
             changeZone = function(_self, ...) table.insert(worldCalls, { ... }) end,
             getPCInWorld = function(_self, name) return (players or {})[name] end,
         }
@@ -158,9 +163,15 @@ local function makeStrictCursorTarget()
         return function() table.insert(touched, name) end
     end
 
-    return { actorId = 2, getName = function() return 'Selected' end, getQuest = touch('getQuest'),
-        getQuestState = touch('getQuestState'), setQuestFlag = touch('setQuestFlag'),
-        setQuestCounter = touch('setQuestCounter') }, touched
+    return
+        {
+            actorId = 2,
+            getName = function() return 'Selected' end,
+            getQuest = touch('getQuest'),
+            getQuestState = touch('getQuestState'),
+            setQuestFlag = touch('setQuestFlag'),
+            setQuestCounter = touch('setQuestCounter'),
+        }, touched
 end
 
 local function clear(list)
@@ -607,14 +618,14 @@ describe('GM quest command', function()
             local counterError = 'A counter value must be a whole number from 0 to 65535'
             local cases =
             {
-                { 'set 110005 flag32 1', fieldError },
-                { 'set 110005 counter4 1', fieldError },
-                { 'set 110005 flag1 2', 'A flag value must be a whole number from 0 to 1' },
+                { 'set 110005 flag32 1',       fieldError },
+                { 'set 110005 counter4 1',     fieldError },
+                { 'set 110005 flag1 2',        'A flag value must be a whole number from 0 to 1' },
                 { 'set 110005 counter1 65536', counterError },
-                { 'set 110005 counter1 -1', counterError },
-                { 'set 110005 counter1 x', counterError },
-                { 'set 110005 counter1', 'A quest, a field and a value are required.' },
-                { 'set 110005', 'A quest, a field and a value are required.' },
+                { 'set 110005 counter1 -1',    counterError },
+                { 'set 110005 counter1 x',     counterError },
+                { 'set 110005 counter1',       'A quest, a field and a value are required.' },
+                { 'set 110005',                'A quest, a field and a value are required.' },
             }
             for _, case in ipairs(cases) do
                 clear(messages)

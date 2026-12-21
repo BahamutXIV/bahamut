@@ -80,7 +80,8 @@ describe('guildleve battlecraft content', function()
         _G.getWorldMaster = function() return { actorId = 1 } end
         _G.sendSignal = function(signal) world.signals[#world.signals + 1] = signal end
         _G.getWorldManager = function()
-            return {
+            return
+            {
                 spawnBattleNpcById = function(_self, id)
                     -- A repeating add spawns its ambient IDs again once they have fallen.
                     assert(world.mobs[id] == nil or not world.mobs[id].alive, 'spawned twice: ' .. id)
@@ -177,8 +178,17 @@ describe('guildleve battlecraft content', function()
         local content = chunk()
         -- onCreate reads the roster from the placement data.
         data.spawnIds, data.markerIds = spawnIds, markerIds
-        local run = { world = world, guildleve = guildleve, player = player, director = director, area = area, content = content,
-            members = members, grouped = function() return grouped end }
+        local run =
+        {
+            world = world,
+            guildleve = guildleve,
+            player = player,
+            director = director,
+            area = area,
+            content = content,
+            members = members,
+            grouped = function() return grouped end,
+        }
         function run.create() content.onCreate(player, area, director) end
         function run.update(seconds)
             if seconds ~= nil then
@@ -584,8 +594,17 @@ describe('guildleve battlecraft content', function()
         local function addRule(fields)
             local rule =
             {
-                ids = {}, repeatIds = {}, countIds = {}, on = 'health', watch = 0, hpAtMost = 0, aim = 1,
-                atLeast = 0, cooldown = 0, onDeath = false, holdCompletion = false,
+                ids = {},
+                repeatIds = {},
+                countIds = {},
+                on = 'health',
+                watch = 0,
+                hpAtMost = 0,
+                aim = 1,
+                atLeast = 0,
+                cooldown = 0,
+                onDeath = false,
+                holdCompletion = false,
             }
             for key, value in pairs(fields) do
                 rule[key] = value
@@ -879,8 +898,19 @@ describe('guildleve battlecraft content', function()
     local LEFT = 50068
 
     local function pointRule(fields)
-        local rule = { x = 0, y = 0, z = 0, trigger = 'examine', radius = 0, chance = 100, ids = {}, trapIds = {},
-            needsSupply = false, protect = false }
+        local rule =
+        {
+            x = 0,
+            y = 0,
+            z = 0,
+            trigger = 'examine',
+            radius = 0,
+            chance = 100,
+            ids = {},
+            trapIds = {},
+            needsSupply = false,
+            protect = false,
+        }
         for key, value in pairs(fields) do
             rule[key] = value
         end
@@ -889,8 +919,21 @@ describe('guildleve battlecraft content', function()
     end
 
     local function heldRule(fields)
-        local rule = { ids = {}, repeatIds = {}, countIds = {}, on = 'aims', watch = 0, hpAtMost = 0, aim = 1,
-            atLeast = 0, cooldown = 0, onDeath = false, holdCompletion = false, point = 1 }
+        local rule =
+        {
+            ids = {},
+            repeatIds = {},
+            countIds = {},
+            on = 'aims',
+            watch = 0,
+            hpAtMost = 0,
+            aim = 1,
+            atLeast = 0,
+            cooldown = 0,
+            onDeath = false,
+            holdCompletion = false,
+            point = 1,
+        }
         for key, value in pairs(fields) do
             rule[key] = value
         end
@@ -905,11 +948,15 @@ describe('guildleve battlecraft content', function()
 
     describe('points', function()
         it('credits a passed search and spawns its trap on a miss, then shows the point again', function()
-            local data = { aim1 = 2, points =
+            local data =
             {
-                pointRule({ credit = 1, chance = 50, trapIds = { 31 } }),
-                pointRule({ credit = 1, chance = 50, trapIds = { 32 } }),
-            } }
+                aim1 = 2,
+                points =
+                {
+                    pointRule({ credit = 1, chance = 50, trapIds = { 31 } }),
+                    pointRule({ credit = 1, chance = 50, trapIds = { 32 } }),
+                },
+            }
             local run = newRun(data, {}, { 11, 12, 13 })
             run.create()
             run.update(0)
@@ -934,8 +981,12 @@ describe('guildleve battlecraft content', function()
         end)
 
         it('opens a following point only after the one it follows passed and its spawns fell', function()
-            local data = { aim1 = 1, points = { pointRule({ ids = { 41 } }), pointRule({ credit = 1, after = 1 }) },
-                adds = { heldRule({ ids = { 42 }, on = 'point', point = 1 }) } }
+            local data =
+            {
+                aim1 = 1,
+                points = { pointRule({ ids = { 41 } }), pointRule({ credit = 1, after = 1 }) },
+                adds = { heldRule({ ids = { 42 }, on = 'point', point = 1 }) },
+            }
             local run = newRun(data, {}, { 11, 12, 13 })
             run.create()
             run.update(0)
@@ -955,8 +1006,12 @@ describe('guildleve battlecraft content', function()
         end)
 
         it('searches a bait point only while a supply charge is held and keeps the charge', function()
-            local data = { aim1 = 1, supply = { ids = { 51 }, maximum = 1 },
-                points = { pointRule({ credit = 1, needsSupply = true }) } }
+            local data =
+            {
+                aim1 = 1,
+                supply = { ids = { 51 }, maximum = 1 },
+                points = { pointRule({ credit = 1, needsSupply = true }) },
+            }
             local run = newRun(data, {}, { 11, 12, 13 })
             run.create()
             assert(run.world.mobs[51] ~= nil)
@@ -974,8 +1029,11 @@ describe('guildleve battlecraft content', function()
         end)
 
         it('locks a protected find until the health rule watching it calls its reinforcements', function()
-            local data = { points = { pointRule({ ids = { 61 }, protect = true }) },
-                adds = { heldRule({ ids = { 62 }, on = 'health', watch = 61, hpAtMost = 99 }) } }
+            local data =
+            {
+                points = { pointRule({ ids = { 61 }, protect = true }) },
+                adds = { heldRule({ ids = { 62 }, on = 'health', watch = 61, hpAtMost = 99 }) },
+            }
             local run = newRun(data, {}, { 11, 12, 13 })
             run.create()
             run.update(0)
@@ -1024,8 +1082,12 @@ describe('guildleve battlecraft content', function()
         end)
 
         it('calls the summon held on a point aim once its finds are credited', function()
-            local data = { aim1 = 1, points = { pointRule({ credit = 1 }) },
-                adds = { heldRule({ ids = { 71 }, on = 'aim', aim = 1, holdCompletion = true }) } }
+            local data =
+            {
+                aim1 = 1,
+                points = { pointRule({ credit = 1 }) },
+                adds = { heldRule({ ids = { 71 }, on = 'aim', aim = 1, holdCompletion = true }) },
+            }
             local run = newRun(data, {}, { 11, 12, 13 })
             run.create()
             run.update(0)
@@ -1126,8 +1188,19 @@ describe('guildleve battlecraft content', function()
 
         it('runs its clock only inside the radius, calls its waves and ends with the final attack', function()
             math.random = function() return 1 end
-            local data = { survive = { seconds = 3, radius = 30, x = 0, y = 0, z = 0,
-                waves = { { at = 0, choices = { { 81 }, { 82 } } }, { at = 2, choices = { { 83 } } } }, final = { 1 } } }
+            local data =
+            {
+                survive =
+                {
+                    seconds = 3,
+                    radius = 30,
+                    x = 0,
+                    y = 0,
+                    z = 0,
+                    waves = { { at = 0, choices = { { 81 }, { 82 } } }, { at = 2, choices = { { 83 } } } },
+                    final = { 1 },
+                },
+            }
             local run = newRun(data, {}, { 11, 12, 13 })
             run.player.positionX, run.player.positionY, run.player.positionZ = 100, 1, 0
             run.create()
@@ -1154,8 +1227,19 @@ describe('guildleve battlecraft content', function()
 
         it('holds a defense without aims open until its clock runs out', function()
             math.random = function() return 1 end
-            local data = { survive = { seconds = 2, radius = 30, x = 0, y = 0, z = 0,
-                waves = { { at = 0, choices = { { 81 } } } }, final = {} } }
+            local data =
+            {
+                survive =
+                {
+                    seconds = 2,
+                    radius = 30,
+                    x = 0,
+                    y = 0,
+                    z = 0,
+                    waves = { { at = 0, choices = { { 81 } } } },
+                    final = {},
+                },
+            }
             local run = newRun(data, {}, { 11, 12, 13 })
             run.player.positionX, run.player.positionY, run.player.positionZ = 0, 1, 0
             run.guildleve.aimsComplete = true

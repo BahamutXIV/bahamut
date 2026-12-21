@@ -957,12 +957,12 @@ case('spawn refuses bad input before spawning', function()
     player.gmLevel = 3
     local bad =
     {
-        { 'spawn a|b|3', 'spawn needs an account, a name, a class and a level.' },
-        { 'spawn |b|3|5', 'The account and name cannot be empty.' },
-        { 'spawn a|b|0|5', 'The class must be 1 to 255 (got "0").' },
-        { 'spawn a|b|3|51', 'The level must be 1 to 50 (got "51").' },
+        { 'spawn a|b|3',     'spawn needs an account, a name, a class and a level.' },
+        { 'spawn |b|3|5',    'The account and name cannot be empty.' },
+        { 'spawn a|b|0|5',   'The class must be 1 to 255 (got "0").' },
+        { 'spawn a|b|3|51',  'The level must be 1 to 50 (got "51").' },
         { 'spawn a|b|3|5|x', 'The job must be 0 to 255 (got "x").' },
-        { 'ids now', '"ids" takes no arguments.' },
+        { 'ids now',         '"ids" takes no arguments.' },
     }
     for _, row in ipairs(bad) do
         eq(service.run(player, row[1]), row[2], row[1])

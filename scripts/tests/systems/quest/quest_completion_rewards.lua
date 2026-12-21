@@ -339,7 +339,7 @@ describe('quest completion rewards', function()
         fixture.keyItems.stacks =
         {
             { itemId = bahamut.item.WAWALAGO_MESSAGE, quantity = 1, quality = 1 },
-            { itemId = bahamut.item.MAGITEK_DESIGNS, quantity = 1, quality = 1 },
+            { itemId = bahamut.item.MAGITEK_DESIGNS,  quantity = 1, quality = 1 },
         }
         assertRefused(fixture)
         assert(#fixture.calls.messages == 0, 'a full key item package refuses without a message')
@@ -358,7 +358,7 @@ describe('quest completion rewards', function()
         fixture.keyItems.stacks =
         {
             { itemId = bahamut.item.WAWALAGO_MESSAGE, quantity = 1, quality = 1 },
-            { itemId = bahamut.item.MAGITEK_DESIGNS, quantity = 1, quality = 1 },
+            { itemId = bahamut.item.MAGITEK_DESIGNS,  quantity = 1, quality = 1 },
         }
         assertRefused(fixture)
     end)

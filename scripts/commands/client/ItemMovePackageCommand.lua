@@ -7,7 +7,7 @@
 ---@type BahamutClientCommand
 local commandObject = {}
 
-local obtainText = 25047      -- "You obtain <qty> <item>." (quantity, item, quality)
+local obtainText = 25047 -- "You obtain <qty> <item>." (quantity, item, quality)
 local cannotCarryText = bahamut.gameMessage.M25_CANNOT_CARRY_ANY_MORE_ITEMS
 
 local function takeLoot(player, loot, item)

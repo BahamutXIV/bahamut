@@ -57,9 +57,9 @@ end
 -- The log order is objective -> bound -> timer (bT5iqBUgjuI 4:49-4:56, BgDBvne06_s 3:03-3:10).
 local entryLines =
 {
-    { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, waves[1].leader, waves[1].group and #waves[1].spawns or 1 },
+    { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, waves[1].leader,  waves[1].group and #waves[1].spawns or 1 },
     { bahamut.gameMessage.BOUND_BY_DUTY },
-    { bahamut.gameMessage.TIME_REMAINING, dutyLimitMinutes, at = timerLineSeconds },
+    { bahamut.gameMessage.TIME_REMAINING,         dutyLimitMinutes, at = timerLineSeconds },
 }
 
 -- Retail waves stand idle until attacked (BgDBvne06_s 3:16-3:26), and a hit mob fights back natively.

@@ -5,9 +5,8 @@ zone_lines:
       world (2048, -1231) and Black Shroud world (764, 1845): markers 2025 and 3026
       of sheet 2Dmap_marker.csv, extraction 2012.09.19.0001, recorded in
       xivl-client-data:manifests/map_marker_resources.json. Box extents, height
-      bands, landings, rotations and spreads are bahamut placement seeded from
-      Data/sql/server_zone_lines.sql rows 1 and 2, each source box extended
-      outward past its marker. spawn_type 15 is the client's fade with no animation.
+      bands, landings, rotations and spreads are bahamut placement, each box
+      extended outward past its marker. spawn_type 15 is the client's fade with no animation.
     source_bounding_box: {x1: 755.000, z1: 1795.000, x2: 800.000, z2: 1852.000, height_min: -25.000, height_max: 5.000}
     destination_zone_id: 171
     spawn_type: 15

@@ -544,7 +544,10 @@ std::optional<ControlReceipt> IpcTransport::IdentifyControl(const Ipp& ipp, cons
                               }
                               return receipt;
                           }
-                          return std::nullopt;
+                          else
+                          {
+                              return std::nullopt;
+                          }
                       },
                       envelope.message);
 }

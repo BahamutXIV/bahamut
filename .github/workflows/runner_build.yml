@@ -112,7 +112,7 @@ jobs:
           BAHAMUT_BUILD_TYPE: ${{ inputs.build_type }}
         run: cmake --preset ci-windows "-DPython3_EXECUTABLE=$env:BAHAMUT_PYTHON"
 
-      # Flags mirror the docker preset; warnings-as-errors stays off.
+      # Flags mirror the docker preset; warnings-as-errors stays off, as on macOS.
       - name: Configure (Linux)
         if: runner.os == 'Linux'
         env:

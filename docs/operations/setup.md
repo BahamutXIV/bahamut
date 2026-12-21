@@ -35,7 +35,7 @@ CMake cache entries:
 
 | Entry | Default | Effect |
 |---|---|---|
-| `BAHAMUT_WARNINGS_AS_ERRORS` | ON | Compiler warnings in first-party code fail the build. The Linux CI and Docker presets set it OFF |
+| `BAHAMUT_WARNINGS_AS_ERRORS` | ON | Compiler warnings in first-party code fail the build. The Linux CI, macOS CI and Docker presets set it OFF |
 | `BAHAMUT_EXT_DIR` | `ext/` | Parent of the default dependency roots |
 | `BAHAMUT_<NAME>_ROOT` | Per dependency | One root each for MariaDB, LuaJIT, Asio, OpenSSL, fmt, spdlog, PCG and yaml-cpp. The [dependency inventory](../../ext/README.md#build-roots) lists each default directory, including ZeroMQ |
 | `BAHAMUT_PYTHON_EXECUTABLE` | CMake's Python | Output only, see [Python](#python) |

@@ -2309,8 +2309,7 @@ class DbToolTests(unittest.TestCase):
             def fetchone(self):
                 return self.row
 
-        sheet = dict.fromkeys((27226, 27227, 27237, 27238, 27239, 27348, 27351), 8)
-        sheet.update(dict.fromkeys((29015, 29016, 29017), 5))
+        sheet = dict.fromkeys((27226, 27227, 27237, 27238, 27239, 27348), 8)
         sheet.update(dict.fromkeys((29046, 29047), 8))
         radii = {action_id: seeded for action_id, seeded, _ in module.SEEDED_RADII}
         radii[27237] = 12
@@ -2333,6 +2332,10 @@ class DbToolTests(unittest.TestCase):
                 action_id, radius
             )
             self.assertIn(f"@AOE_TYPE_CIRCLE, {ruled}, ", row)
+        # A ruled radius equal to an earlier seed would leave this migration pending forever.
+        earlier = {(row_id, seeded) for row_id, seeded, _ in module.SEEDED_RADII}
+        final = {(row_id, radius) for row_id, _, radius in ruling.SEEDED_RADII}
+        self.assertFalse(earlier & final)
 
     def test_action_animation_cast_time_migration_updates_old_rows_once(self) -> None:
         path = REPO_ROOT / "tools" / "migrations" / "004_action_animation_cast_time.py"

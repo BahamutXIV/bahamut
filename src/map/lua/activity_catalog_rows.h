@@ -24,7 +24,10 @@ template <typename Record, typename Row>
     {
         row.InvalidField(field);
     }
-    return std::nullopt;
+    else
+    {
+        return std::nullopt;
+    }
 }
 
 template <typename Row>

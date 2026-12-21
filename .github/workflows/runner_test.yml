@@ -87,19 +87,6 @@ jobs:
         with:
           arch: x64
 
-      - name: Locate Connector/C (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $connector = Split-Path (Split-Path (Get-Command mariadb).Source -Parent) -Parent
-          $headers = @("$connector/include/mysql.h", "$connector/include/mariadb/mysql.h")
-          $libraries = @("$connector/lib/mariadbclient.lib", "$connector/lib/mariadb/mariadbclient.lib")
-          if (-not ($headers | Where-Object { Test-Path $_ -PathType Leaf }) -or
-              -not ($libraries | Where-Object { Test-Path $_ -PathType Leaf })) {
-              throw "MariaDB installation has no Connector/C headers or static library: $connector"
-          }
-          Add-Content -Path $env:GITHUB_ENV -Value "MARIADB_CC_INSTALL_DIR=$connector"
-
       - name: Install native dependencies (Linux)
         if: runner.os == 'Linux'
         run: |

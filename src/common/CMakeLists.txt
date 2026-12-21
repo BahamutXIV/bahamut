@@ -150,6 +150,8 @@ endif()
 target_compile_definitions(bahamut_common
     PUBLIC
         SOL_LUAJIT=1
+        # sol2 drops sol::nil on Apple by default.
+        SOL_NO_NIL=0
 )
 
 add_subdirectory(auth)

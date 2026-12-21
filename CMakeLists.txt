@@ -161,6 +161,12 @@ add_subdirectory(ext/recastnavigation)
 # target created below (services and tests).
 include(BahamutWarnings)
 link_libraries(bahamut_warnings)
+
+# Fused multiply-add rounds differently, so arm64 builds would compute different
+# damage than x86-64 and MSVC builds.
+if(NOT MSVC)
+    add_compile_options(-ffp-contract=off)
+endif()
 include(BahamutPrecompiledHeaders)
 
 # Generate the IPC message stubs (MessageType enum, dispatch base) from the

@@ -51,6 +51,7 @@ describe('GM togglegm command', function()
                 confirmed = true
             end
         end
+
         assert(confirmed, 'enabling should confirm to the caller')
 
         local off = player:sendChat('!togglegm')

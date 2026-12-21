@@ -72,9 +72,9 @@ function content.onCreate(starterPlayer, contentArea, director)
         lastDialogueSeconds = nil, -- march flavour dialogue rate limit
         lastKidHurtSeconds = nil,  -- kid-hit dialogue rate limit
         lastNear = 0,              -- contested biter count last tick (wave-outcome action)
-        sawKids = false, -- both kids observed alive at least once (death detection)
+        sawKids = false,           -- both kids observed alive at least once (death detection)
         calledNearGoal = false,
-        powleHp = nil,   -- HP snapshots for the kid-hit dialogue
+        powleHp = nil,             -- HP snapshots for the kid-hit dialogue
         sansaHp = nil,
         mobsLive = {},
         mobsEngaged = {},

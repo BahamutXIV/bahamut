@@ -62,6 +62,7 @@ function bahamut.classUtils.archer.useQuellingStrike(caster, target, params, act
         if stacks > 0 then
             caster.addTP(100 * stacks)
         end
+
         caster.statusEffects.removeStatusEffect(buff)
     end
 

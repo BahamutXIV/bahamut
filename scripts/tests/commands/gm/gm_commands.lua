@@ -74,12 +74,12 @@ describe('bahamut.gmCommands', function()
     end)
 
     it('resolves a named player or falls back by target mode', function()
-        local named    = { className = 'Player' }
-        local cursor   = { className = 'Player' }
-        local mob      = { className = 'Mob' }
-        local caller   = { getCursorTarget = function() return cursor end }
-        local modes    = bahamut.gmCommands.targetMode
-        local oldWorld = _G.getWorldManager
+        local named        = { className = 'Player' }
+        local cursor       = { className = 'Player' }
+        local mob          = { className = 'Mob' }
+        local caller       = { getCursorTarget = function() return cursor end }
+        local modes        = bahamut.gmCommands.targetMode
+        local oldWorld     = _G.getWorldManager
         _G.getWorldManager = function()
             return { getPCInWorld = function(_self, name) return name == 'Ann' and named or nil end }
         end
@@ -104,7 +104,7 @@ describe('bahamut.gmCommands', function()
         assert(nameKey('Limsa Lominsa') == 'LIMSA_LOMINSA')
         assert(nameKey('Limsa_Lominsa') == 'LIMSA_LOMINSA')
         assert(nameKey("Ul'dah") == 'ULDAH')
-        assert(nameKey("  limsa   lominsa	") == 'LIMSA_LOMINSA', 'trim and separator runs')
+        assert(nameKey('  limsa   lominsa	') == 'LIMSA_LOMINSA', 'trim and separator runs')
         assert(nameKey('limsa _ lominsa') == 'LIMSA_LOMINSA', 'mixed separator run')
         assert(nameKey('_limsa_lominsa_') == 'LIMSA_LOMINSA', 'outer separators')
         assert(nameKey('Fire-Crystal') == 'FIRE-CRYSTAL', 'a hyphen is not a separator')

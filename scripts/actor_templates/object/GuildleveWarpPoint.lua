@@ -72,6 +72,7 @@ entity.onEventStarted = function(player, npc, triggerName)
         if director.isPartyParticipant ~= true then
             player:getZone():contentFinished()
         end
+
         director:endDirector()
     end
 

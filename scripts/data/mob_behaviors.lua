@@ -99,7 +99,7 @@ bahamut.mobBehaviors =
                 { id = action.MAIM },
                 { id = action.PATH_OF_THE_STORM },
                 { id = action.FRACTURE },
-                { id = action.OVERPOWER, area = { shape = 'catalogCone' } },
+                { id = action.OVERPOWER,        area = { shape = 'catalogCone' } },
             },
         },
 
@@ -113,7 +113,7 @@ bahamut.mobBehaviors =
             statusResistance = { blindResistance, stunResistance },
             commands =
             {
-                { id = action.FLASH, leaf = 'gladiatorStatus', reportsOutcome = true },
+                { id = action.FLASH,       leaf = 'gladiatorStatus', reportsOutcome = true },
                 { id = action.FAST_BLADE },
                 { id = action.FLAT_BLADE },
                 { id = action.SAVAGE_BLADE },
@@ -139,10 +139,10 @@ bahamut.mobBehaviors =
             },
             commands =
             {
-                { id = action.RAGING_STRIKE, faceTarget = true },
-                { id = action.HEAVY_SHOT, faceTarget = true },
+                { id = action.RAGING_STRIKE,  faceTarget = true },
+                { id = action.HEAVY_SHOT,     faceTarget = true },
                 { id = action.PIERCING_ARROW, faceTarget = true },
-                { id = action.LIGHT_SHOT, faceTarget = true },
+                { id = action.LIGHT_SHOT,     faceTarget = true },
             },
         },
 
@@ -185,8 +185,8 @@ bahamut.mobBehaviors =
         listBase = 7000,
         presets =
         {
-            { weaponFamily = 56, class = 2 },
-            { weaponFamily = 76, class = 3 },
+            { weaponFamily = 56,  class = 2 },
+            { weaponFamily = 76,  class = 3 },
             { weaponFamily = 201, class = 7 },
             { weaponFamily = 161, class = 8 },
             { weaponFamily = 281, class = 22, caster = true },

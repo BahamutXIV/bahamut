@@ -11,8 +11,8 @@ local function sandbox()
     end
 
     -- Real message-channel vocabulary; converted commands read it at run time.
-    env.bahamut                  = { messageType = bahamut.messageType, gameMessage = bahamut.gameMessage }
-    env._G                       = env
+    env.bahamut                          = { messageType = bahamut.messageType, gameMessage = bahamut.gameMessage }
+    env._G                               = env
     local gmCommandsChunk, gmCommandsErr = loadfile('scripts/globals/gm_commands.lua')
     assert(gmCommandsChunk, 'failed to load gm commands: ' .. tostring(gmCommandsErr))
     setfenv(gmCommandsChunk, env)

@@ -7,7 +7,7 @@
 local spellObject = {}
 
 -- Raise targets a KO player.
-spellObject.targetPolicy = "friendly_ko"
+spellObject.targetPolicy = 'friendly_ko'
 
 function spellObject.onMagicStart(caster, target, params)
     -- Enhanced Raise inflicts no weakness.

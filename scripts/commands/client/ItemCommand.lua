@@ -40,7 +40,7 @@ function commandObject.onEventStarted(player, actor, triggerName, ...)
     local ok, handled =
         pcall(bahamut.itemUse.dispatch, player, itemId, itemReference, target)
     if not ok then
-        bahamut.log.error('ItemCommand: item '.. tostring(itemId)
+        bahamut.log.error('ItemCommand: item ' .. tostring(itemId)
             .. ' handler failed: ' .. tostring(handled))
     elseif not handled then
         -- No retail Use request is retained, so an unclaimed item reports the

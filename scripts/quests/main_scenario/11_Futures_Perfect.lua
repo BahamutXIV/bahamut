@@ -291,8 +291,8 @@ quest.phases =
         enpcs = quest:appendEnpcs(
             {
                 bahamut.enpcClass.TATARU,
-                { enpc = bahamut.enpcClass.OFFICE_WEST_DOOR,                icon = bahamut.questIcon.NONE, talk = false,                             push = true },
-                { enpc = bahamut.enpcClass.OFFICE_EAST_DOOR,                icon = bahamut.questIcon.NONE, talk = false,                             push = true },
+                { enpc = bahamut.enpcClass.OFFICE_WEST_DOOR,                icon = bahamut.questIcon.NONE, talk = false,                                       push = true },
+                { enpc = bahamut.enpcClass.OFFICE_EAST_DOOR,                icon = bahamut.questIcon.NONE, talk = false,                                       push = true },
                 -- Each Resistance member keeps a "!" until his first talk (Do1YA267ZOk 02:06-02:10, x8IacxNOFKI 00:55-02:08).
                 { enpc = bahamut.enpcClass.ALA_MHIGAN_RESISTANCE_CAPTAIN,   icon = bahamut.questIcon.MAP,  when = quest:flagCheck(nil, 'CaptainBriefed') },
                 { enpc = bahamut.enpcClass.BRUTISH_RESISTANCE_MEMBER,       icon = bahamut.questIcon.MAP,  when = quest:flagCheck(nil, 'BrutishBriefed') },

@@ -4,17 +4,17 @@
 -----------------------------------
 
 ---@type BahamutGmCommand
-local commandObject    = {}
+local commandObject       = {}
 
-commandObject.cmdprops =
+commandObject.cmdprops    =
 {
     permission = 4,
     parameters = 's',
 }
 
-local usage = 'hp|mp|tp <amount> [leader] | effect <effect> [power] [duration] [tier] [tick] [leader]'
+local usage               = 'hp|mp|tp <amount> [leader] | effect <effect> [power] [duration] [tier] [tick] [leader]'
     .. ' | deleffect <effect> [leader] | raise [leader]'
-local fail  = bahamut.gmCommands.usageReporter('partystate', usage)
+local fail                = bahamut.gmCommands.usageReporter('partystate', usage)
 
 -- The most status effects an actor holds: the wire's status slot count (kSetActorStatusAllCount).
 local STATUS_EFFECT_SLOTS = 20

@@ -54,12 +54,12 @@ local waves =
 local entryLines =
 {
     { bahamut.gameMessage.BOUND_BY_DUTY },
-    { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.FIRE_ELEMENTAL_3204601, 1 },
-    { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.ICE_ELEMENTAL_3204701, 1 },
-    { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.WIND_ELEMENTAL_3204801, 1 },
-    { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.EARTH_ELEMENTAL_3204901, 1 },
+    { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.FIRE_ELEMENTAL_3204601,      1 },
+    { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.ICE_ELEMENTAL_3204701,       1 },
+    { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.WIND_ELEMENTAL_3204801,      1 },
+    { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.EARTH_ELEMENTAL_3204901,     1 },
     { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.LIGHTNING_ELEMENTAL_3205001, 1 },
-    { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.WATER_ELEMENTAL_3205101, 1 },
+    { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.WATER_ELEMENTAL_3205101,     1 },
 }
 
 function content.onCreate(starterPlayer, contentArea, director)

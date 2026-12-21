@@ -17,8 +17,8 @@ local function newSandboxEnv(worldManager)
     end
 
     -- Real message-channel vocabulary; converted commands read it at run time.
-    env.bahamut                  = { messageType = bahamut.messageType, gameMessage = bahamut.gameMessage, musicMode = bahamut.musicMode, musicSong = bahamut.musicSong, mountState = bahamut.mountState, nameKey = bahamut.nameKey }
-    env._G                       = env
+    env.bahamut                          = { messageType = bahamut.messageType, gameMessage = bahamut.gameMessage, musicMode = bahamut.musicMode, musicSong = bahamut.musicSong, mountState = bahamut.mountState, nameKey = bahamut.nameKey }
+    env._G                               = env
     local gmCommandsChunk, gmCommandsErr = loadfile('scripts/globals/gm_commands.lua')
     assert(gmCommandsChunk, 'failed to load gm commands: ' .. tostring(gmCommandsErr))
     setfenv(gmCommandsChunk, env)
@@ -262,6 +262,7 @@ describe('GM player-state command modules', function()
                 raiseReport = call
             end
         end
+
         assert(raiseReport ~= nil and raiseReport.args[1] == 32 and raiseReport.args[3] == 'Requested a raise for Aldric.',
             'raise should report the self target as requested')
     end)
@@ -573,6 +574,7 @@ describe('GM player tools', function()
                 requested[#requested + 1] = call.args[3]
             end
         end
+
         assert(requested[1] == "Requested Target Player's max HP set to 3210.", tostring(requested[1]))
         assert(requested[2] == "Requested Caller's max MP set to 654.", tostring(requested[2]))
         local mountReports = {}

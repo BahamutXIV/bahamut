@@ -43,7 +43,9 @@ describe('The Call of Nature walkthrough', function()
         return bahamut.test.walkthrough.start(
             {
                 zoneId = gridania,
-                x = -331.150, y = 8.000, z = -1683.098,
+                x = -331.150,
+                y = 8.000,
+                z = -1683.098,
                 mainSkill = classId or bahamut.classId.CNJ,
                 level = level or 36,
                 completed = prerequisite == false and {} or { bahamut.quest.class.conjurer.GOOD_KNIGHT_SWEET_DREAMS },

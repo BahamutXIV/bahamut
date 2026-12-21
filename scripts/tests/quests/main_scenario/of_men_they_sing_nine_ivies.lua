@@ -322,6 +322,7 @@ describe('SimpleContentMan40201 search onUpdate contract', function()
             setfenv(helper, env)
             helper()
         end
+
         env.bahamut.ally.engageTarget = engageTarget
 
         local director =

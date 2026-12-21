@@ -13,6 +13,7 @@ function effectObject.onDamageTaken(effect, hit, requests)
     if not hit.retaliates or (not hit.physical and effect.tier ~= 2) then
         return
     end
+
     local halved = math.max(math.floor(hit.amount / 2), 1)
     requests.setAmount(halved)
     requests.requestCounter(halved + 1)

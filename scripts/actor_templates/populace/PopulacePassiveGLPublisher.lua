@@ -29,8 +29,14 @@ entity.onEventStarted = function(player, npc)
             -- xivl-client-scripts:docs/local-guildleve-publisher-contract.md, pack positions 1-8.
             local classes =
             {
-                bahamut.classId.CRP, bahamut.classId.BSM, bahamut.classId.ARM, bahamut.classId.GSM,
-                bahamut.classId.LTW, bahamut.classId.WVR, bahamut.classId.ALC, bahamut.classId.CUL,
+                bahamut.classId.CRP,
+                bahamut.classId.BSM,
+                bahamut.classId.ARM,
+                bahamut.classId.GSM,
+                bahamut.classId.LTW,
+                bahamut.classId.WVR,
+                bahamut.classId.ALC,
+                bahamut.classId.CUL,
             }
             local pack = callClientFunction(player, 'askOfferPack', player)
             if pack == nil then

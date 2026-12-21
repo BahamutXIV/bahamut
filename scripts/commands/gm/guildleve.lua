@@ -134,6 +134,7 @@ local function resetGuildleve(player, id)
         if director == nil then
             bahamut.gmCommands.info(player, 'guildleve', 'An accepted attempt that is not started cannot be abandoned; start it first.')
         end
+
         return
     end
 

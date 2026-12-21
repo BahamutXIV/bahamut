@@ -11,7 +11,7 @@ commandObject.cmdprops =
 }
 local fail             = bahamut.gmCommands.usageReporter('raidprep', '<ifrit_normal> [maelstrom|adder|flames]')
 
-local ifritNormalRaid = bahamut.gmCommands.IFRIT_NORMAL_RAID
+local ifritNormalRaid  = bahamut.gmCommands.IFRIT_NORMAL_RAID
 
 local companyByAlias   =
 {

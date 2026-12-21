@@ -27,9 +27,21 @@ describe('guildleve flee runner', function()
             world.nextActor = world.nextActor + 1
             local mob =
             {
-                actorId = world.nextActor, spawnId = id, hostile = not isMarker[id], hp = 100, hpMax = 100,
-                positionX = id, positionY = 0, positionZ = 0, alive = true, mods = {}, mobMods = {}, moves = {},
-                engaged = 0, attackable = true, targetable = true,
+                actorId = world.nextActor,
+                spawnId = id,
+                hostile = not isMarker[id],
+                hp = 100,
+                hpMax = 100,
+                positionX = id,
+                positionY = 0,
+                positionZ = 0,
+                alive = true,
+                mods = {},
+                mobMods = {},
+                moves = {},
+                engaged = 0,
+                attackable = true,
+                targetable = true,
             }
             function mob:setMod(key, value) self.mods[key] = value end
             function mob:setMobMod(key, value) self.mobMods[key] = value end
@@ -53,7 +65,8 @@ describe('guildleve flee runner', function()
         _G.getWorldMaster = function() return { actorId = 1 } end
         _G.sendSignal = function(signal) world.signals[#world.signals + 1] = signal end
         _G.getWorldManager = function()
-            return {
+            return
+            {
                 spawnBattleNpcById = function(_self, id)
                     assert(world.mobs[id] == nil, 'spawned twice: ' .. id)
                     return newMob(id)
@@ -73,7 +86,11 @@ describe('guildleve flee runner', function()
         nextRun = nextRun + 1
         local guildleve =
         {
-            guildleveId = data.guildleveId, startTime = 0, isCompleted = false, isFailed = false, aimsComplete = false,
+            guildleveId = data.guildleveId,
+            startTime = 0,
+            isCompleted = false,
+            isFailed = false,
+            aimsComplete = false,
             abandoned = 0,
             updateMarkers = function(_self, index, x, y, z)
                 world.markers[#world.markers + 1] = { index = index, x = x, y = y, z = z }
@@ -228,22 +245,22 @@ describe('guildleve flee runner', function()
                     { x = -1004.949, y = 88.655, z = 198.220 },
                     { x = -1002.997, y = 88.701, z = 199.816 },
                     { x = -1001.315, y = 88.923, z = 201.369 },
-                    { x = -999.193, y = 88.993, z = 201.743 },
-                    { x = -996.935, y = 89.054, z = 201.351 },
-                    { x = -994.783, y = 89.353, z = 202.242 },
-                    { x = -992.563, y = 89.488, z = 202.132 },
-                    { x = -990.976, y = 89.905, z = 203.640 },
-                    { x = -990.771, y = 90.318, z = 205.148 },
-                    { x = -989.035, y = 90.309, z = 205.090 },
-                    { x = -986.722, y = 90.409, z = 205.034 },
-                    { x = -984.455, y = 90.506, z = 205.039 },
-                    { x = -981.942, y = 90.373, z = 204.640 },
-                    { x = -979.702, y = 90.294, z = 204.281 },
-                    { x = -977.203, y = 90.120, z = 203.954 },
-                    { x = -974.926, y = 89.932, z = 203.692 },
-                    { x = -972.667, y = 89.669, z = 203.308 },
-                    { x = -970.345, y = 89.212, z = 202.366 },
-                    { x = -968.160, y = 88.866, z = 201.677 },
+                    { x = -999.193,  y = 88.993, z = 201.743 },
+                    { x = -996.935,  y = 89.054, z = 201.351 },
+                    { x = -994.783,  y = 89.353, z = 202.242 },
+                    { x = -992.563,  y = 89.488, z = 202.132 },
+                    { x = -990.976,  y = 89.905, z = 203.640 },
+                    { x = -990.771,  y = 90.318, z = 205.148 },
+                    { x = -989.035,  y = 90.309, z = 205.090 },
+                    { x = -986.722,  y = 90.409, z = 205.034 },
+                    { x = -984.455,  y = 90.506, z = 205.039 },
+                    { x = -981.942,  y = 90.373, z = 204.640 },
+                    { x = -979.702,  y = 90.294, z = 204.281 },
+                    { x = -977.203,  y = 90.120, z = 203.954 },
+                    { x = -974.926,  y = 89.932, z = 203.692 },
+                    { x = -972.667,  y = 89.669, z = 203.308 },
+                    { x = -970.345,  y = 89.212, z = 202.366 },
+                    { x = -968.160,  y = 88.866, z = 201.677 },
                 },
                 stage = 2,
                 marker = 2,

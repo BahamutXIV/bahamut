@@ -24,8 +24,8 @@ local reminders =
 {
     { bahamut.gameMessage.TIME_REMAINING, 20, at = dutyLimitSeconds - 20 * 60 },
     { bahamut.gameMessage.TIME_REMAINING, 10, at = dutyLimitSeconds - 10 * 60 },
-    { bahamut.gameMessage.TIME_REMAINING, 5, at = dutyLimitSeconds - 5 * 60 },
-    { secondsRemainingMessageId, 30, at = dutyLimitSeconds - 30 },
+    { bahamut.gameMessage.TIME_REMAINING, 5,  at = dutyLimitSeconds - 5 * 60 },
+    { secondsRemainingMessageId,          30, at = dutyLimitSeconds - 30 },
 }
 -- The companion sets off this long after the entry lines.
 local walkStartSeconds = 3

@@ -59,6 +59,7 @@ describe('Effects pass whole numbers to integer bindings', function()
                 seen[name] = amount
             end
         end
+
         requests.removeHolder = function() end
 
         for _, name in ipairs({ 'sanguine_rite2', 'sanguine_rite3' }) do

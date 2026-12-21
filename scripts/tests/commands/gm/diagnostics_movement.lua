@@ -17,8 +17,8 @@ local function newSandboxEnv()
     end
 
     -- Real message-channel vocabulary; converted commands read it at run time.
-    env.bahamut                  = { messageType = bahamut.messageType, gameMessage = bahamut.gameMessage, spawn = bahamut.spawn }
-    env._G                       = env
+    env.bahamut                          = { messageType = bahamut.messageType, gameMessage = bahamut.gameMessage, spawn = bahamut.spawn }
+    env._G                               = env
     local gmCommandsChunk, gmCommandsErr = loadfile('scripts/globals/gm_commands.lua')
     assert(gmCommandsChunk, 'failed to load gm commands: ' .. tostring(gmCommandsErr))
     setfenv(gmCommandsChunk, env)
@@ -284,9 +284,13 @@ describe('GM diagnostics and movement command modules', function()
 
         local expected =
         {
-            "Limsa Test's local variables: 2", 'alpha = 7', 'beta = 4294967295',
-            "Selected Mob's local variables: 1", 'gamma = 2',
-            "Calling Player's local variables: 1", 'selfLatch = 1',
+            "Limsa Test's local variables: 2",
+            'alpha = 7',
+            'beta = 4294967295',
+            "Selected Mob's local variables: 1",
+            'gamma = 2',
+            "Calling Player's local variables: 1",
+            'selfLatch = 1',
         }
         assert(#messages == #expected, 'getlocalvars should print a count line and one line per variable')
         for i, text in ipairs(expected) do
@@ -339,10 +343,24 @@ describe('GM diagnostics and movement command modules', function()
                 getEffects = function()
                     return
                     {
-                        { id = 200015, statusId = 15, tier = 1, magnitude = 25,
-                            remainingMs = 12500, nextTickMs = 1500, sourceActorId = 0x100B0001 },
-                        { id = 200016, statusId = 16, tier = 2, magnitude = 0.5,
-                            remainingMs = 9000, nextTickMs = 0, sourceActorId = 0 },
+                        {
+                            id = 200015,
+                            statusId = 15,
+                            tier = 1,
+                            magnitude = 25,
+                            remainingMs = 12500,
+                            nextTickMs = 1500,
+                            sourceActorId = 0x100B0001,
+                        },
+                        {
+                            id = 200016,
+                            statusId = 16,
+                            tier = 2,
+                            magnitude = 0.5,
+                            remainingMs = 9000,
+                            nextTickMs = 0,
+                            sourceActorId = 0,
+                        },
                     }
                 end,
             },
@@ -353,8 +371,18 @@ describe('GM diagnostics and movement command modules', function()
             statusEffects =
             {
                 getEffects = function()
-                    return { { id = 200001, statusId = 1, tier = 1, magnitude = 1,
-                        remainingMs = 500, nextTickMs = 0, sourceActorId = 0x5 } }
+                    return
+                    {
+                        {
+                            id = 200001,
+                            statusId = 1,
+                            tier = 1,
+                            magnitude = 1,
+                            remainingMs = 500,
+                            nextTickMs = 0,
+                            sourceActorId = 0x5,
+                        },
+                    }
                 end,
             },
         }

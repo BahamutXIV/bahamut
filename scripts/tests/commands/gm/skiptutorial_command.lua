@@ -4,8 +4,17 @@
 
 local ENUMS =
 {
-    'message_type', 'aetheryte', 'class_name', 'equipment', 'initial_town', 'item',
-    'quest', 'tribe', 'zone', 'modifier', 'spawn',
+    'message_type',
+    'aetheryte',
+    'class_name',
+    'equipment',
+    'initial_town',
+    'item',
+    'quest',
+    'tribe',
+    'zone',
+    'modifier',
+    'spawn',
 }
 
 local MARKER_VAR = 'gm_instance_tutorial_quest'
@@ -32,13 +41,15 @@ local function loadSkipTutorial(handoffs)
     loadInto(env, 'scripts/data/starter_profiles.lua')
     loadInto(env, 'scripts/globals/gm_commands.lua')
     loadInto(env, 'scripts/globals/widgets.lua')
-    env.Quest = {
+    env.Quest =
+    {
         getVarPrefix = function(questId) return 'Quest[' .. questId .. ']' end,
         getByQuestId = function(questId) return { nextQuest = handoffs[questId] } end,
     }
     env.getStaticActor = function(name) return { staticActor = name } end
     env.getWorldManager = function()
-        return {
+        return
+        {
             changeZone = function(_self, ...) table.insert(worldCalls, { ... }) end,
         }
     end
@@ -53,24 +64,60 @@ local function cityCases(env)
     {
         limsa =
         {
-            town = towns.LIMSA_LOMINSA, opener = msq.SHAPELESS_MELODY, nextId = msq.TREASURES_OF_THE_MAIN,
+            town = towns.LIMSA_LOMINSA,
+            opener = msq.SHAPELESS_MELODY,
+            nextId = msq.TREASURES_OF_THE_MAIN,
             content = 'SimpleContent30002',
-            handoff = { nextQuestId = msq.TREASURES_OF_THE_MAIN, x = -1.5, y = 2.5, z = 3.5, rot = 0.5, zone = 133,
-                nextActor = 'LimsaActor', warpIndex = 3, nextQuestText = TEXT },
+            handoff =
+            {
+                nextQuestId = msq.TREASURES_OF_THE_MAIN,
+                x = -1.5,
+                y = 2.5,
+                z = 3.5,
+                rot = 0.5,
+                zone = 133,
+                nextActor = 'LimsaActor',
+                warpIndex = 3,
+                nextQuestText = TEXT,
+            },
         },
         gridania =
         {
-            town = towns.GRIDANIA, opener = msq.SUNDERED_SKIES, nextId = msq.SOULS_GONE_WILD,
+            town = towns.GRIDANIA,
+            opener = msq.SUNDERED_SKIES,
+            nextId = msq.SOULS_GONE_WILD,
             content = 'SimpleContent30010',
-            handoff = { nextQuestId = msq.SOULS_GONE_WILD, x = 67.5, y = 4.5, z = -1205.5, rot = -1.5, zone = 155,
-                nextActor = 'GridaniaActor', warpIndex = 2, nextQuestText = TEXT },
+            handoff =
+            {
+                nextQuestId = msq.SOULS_GONE_WILD,
+                x = 67.5,
+                y = 4.5,
+                z = -1205.5,
+                rot = -1.5,
+                zone = 155,
+                nextActor = 'GridaniaActor',
+                warpIndex = 2,
+                nextQuestText = TEXT,
+            },
         },
         uldah =
         {
-            town = towns.ULDAH, opener = msq.FLOWERS_FOR_ALL, nextId = msq.COURT_IN_THE_SANDS,
+            town = towns.ULDAH,
+            opener = msq.FLOWERS_FOR_ALL,
+            nextId = msq.COURT_IN_THE_SANDS,
             content = 'SimpleContent30079',
-            handoff = { nextQuestId = msq.COURT_IN_THE_SANDS, x = -75.5, y = 195.5, z = 74.5, rot = -0.5, zone = 175,
-                nextActor = 'UldahActor', warpIndex = 4, nextQuestText = TEXT },
+            handoff =
+            {
+                nextQuestId = msq.COURT_IN_THE_SANDS,
+                x = -75.5,
+                y = 195.5,
+                z = 74.5,
+                rot = -0.5,
+                zone = 175,
+                nextActor = 'UldahActor',
+                warpIndex = 4,
+                nextQuestText = TEXT,
+            },
         },
     }
 end

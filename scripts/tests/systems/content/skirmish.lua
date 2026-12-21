@@ -34,6 +34,7 @@ local function member(actorId, fields)
         positionZ = 1,
     }
     for key, value in pairs(fields or {}) do handle[key] = value end
+
     handle.getLevel = function(self) return self.level end
     handle.isDiscipleOfWar = function(self) return self.war end
     handle.isDiscipleOfMagic = function(self) return self.magic end
@@ -76,6 +77,7 @@ end
 local function party(count, fields)
     local helpers = {}
     for i = 1, count - 1 do helpers[i] = member(100 + i, fields) end
+
     return helpers
 end
 
@@ -177,8 +179,17 @@ describe('Skirmish guide', function()
             return
             {
                 createPartyContentArea = function(_self, owner, ids, cap, path, script, areaName, directorPath, zoneId)
-                    created = { owner = owner, ids = ids, cap = cap, path = path, script = script,
-                        areaName = areaName, director = directorPath, zoneId = zoneId }
+                    created =
+                    {
+                        owner = owner,
+                        ids = ids,
+                        cap = cap,
+                        path = path,
+                        script = script,
+                        areaName = areaName,
+                        director = directorPath,
+                        zoneId = zoneId,
+                    }
                     return area
                 end,
             }
@@ -312,6 +323,7 @@ describe('Skirmish run', function()
             for _, player in ipairs(self.players) do
                 if bahamut.utils.hasLivePosition(player) then live[#live + 1] = player end
             end
+
             return live
         end
         area.getMobs = function(self)
@@ -319,6 +331,7 @@ describe('Skirmish run', function()
             for _, mob in ipairs(self.mobs) do
                 if hp[mob.actorId] > 0 then live[#live + 1] = mob end
             end
+
             return live
         end
         area.sendGameMessage = function(_self, _sender, messageId) lines[#lines + 1] = messageId end
@@ -375,6 +388,7 @@ describe('Skirmish run', function()
         assert(settled.lockout == rules.winLockoutSeconds and settled.recipientId == owner.actorId)
         local known = false
         for _, itemId in ipairs(skirmish.rewardItems) do known = known or itemId == settled.itemId end
+
         assert(known, 'one Giantsgall weapon')
         assert(owner.trace.syncs[#owner.trace.syncs].directNumber == 3, 'the timer ends')
         assert(#area.spawned == 1 and area.spawned[1].classId == skirmish.isles.lockes_lie.exitGuide.classId)
@@ -429,6 +443,7 @@ describe('Skirmish run', function()
         assert(area.finished == 1 and #zoneChanges == 1)
         local unbound = false
         for _, messageId in ipairs(lines) do unbound = unbound or messageId == bahamut.gameMessage.UNBOUND_FROM_DUTY end
+
         assert(unbound)
     end)
 

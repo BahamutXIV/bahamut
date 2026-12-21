@@ -45,6 +45,7 @@ local function flagMask(ownedQuest)
             mask = mask + 2 ^ bit
         end
     end
+
     return mask
 end
 

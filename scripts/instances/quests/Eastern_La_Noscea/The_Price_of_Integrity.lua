@@ -73,7 +73,7 @@ local entryLines =
 {
     { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.PEISTE_FAMILIAR, 1 },
     { bahamut.gameMessage.BOUND_BY_DUTY },
-    { bahamut.gameMessage.TIME_REMAINING, dutyLimitMinutes, at = timerLineSeconds },
+    { bahamut.gameMessage.TIME_REMAINING,         dutyLimitMinutes,                    at = timerLineSeconds },
 }
 
 function content.onUpdate(starterPlayer, area)

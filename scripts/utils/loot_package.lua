@@ -12,5 +12,6 @@ function bahamut.lootPackage.resolve(packageId)
     if packageId == bahamut.inventoryLocation.MELD_REQUEST then
         return bahamut.inventoryLocation.LOOT
     end
+
     return packageId
 end

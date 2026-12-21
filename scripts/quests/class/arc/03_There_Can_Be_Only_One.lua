@@ -110,6 +110,7 @@ local function forestOnPush(player, npc, activeQuest)
     if not bahamut.quest.isSameRun(quest, player, activeQuest, from) then return end
 
     if from == 0 and not quest:advanceOwned(player, activeQuest, 0, 10, 1, 'escape:entered') then return end
+
     if from == 20 and not quest:advanceOwned(player, activeQuest, 20, 30, 3, 'duel:entered') then return end
 
     quest:enterContent(player, escape and 'escape' or 'duel', escape and escapeEntry or duelEntry)
@@ -167,9 +168,9 @@ quest.offers =
 quest.sections =
 {
     { check = function(player, prog) return prog == 0 or prog == 10 or prog == 20 or prog == 30 end, [bahamut.zone.CENTRAL_SHROUD] = { ['Arc306_Keelty_Search'] = { onPush = forestOnPush } } },
-    { check = function(player, prog) return prog == 40 end, [bahamut.zone.GRIDANIA_206] = { ['Arc306_Guild_Return'] = { onPush = guildOnPush } } },
-    { check = function(player, prog) return prog == 45 end, [bahamut.zone.GRIDANIA_206] = { ['Keelty'] = { onTrigger = keeltyOnTrigger } } },
-    { check = function(player, prog) return prog == 50 and quest:meetsLevelRequirement(player) end, [bahamut.zone.GRIDANIA_206] = { ['Nonolato'] = { onSpawnGraphic = bahamut.questGraphic.COMPLETE, onTrigger = nonolatoClearOnTrigger } } },
+    { check = function(player, prog) return prog == 40 end,                                          [bahamut.zone.GRIDANIA_206] = { ['Arc306_Guild_Return'] = { onPush = guildOnPush } } },
+    { check = function(player, prog) return prog == 45 end,                                          [bahamut.zone.GRIDANIA_206] = { ['Keelty'] = { onTrigger = keeltyOnTrigger } } },
+    { check = function(player, prog) return prog == 50 and quest:meetsLevelRequirement(player) end,  [bahamut.zone.GRIDANIA_206] = { ['Nonolato'] = { onSpawnGraphic = bahamut.questGraphic.COMPLETE, onTrigger = nonolatoClearOnTrigger } } },
 }
 
 return quest

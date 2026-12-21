@@ -2,7 +2,7 @@
 -- Guildleve ordered interaction content
 -----------------------------------
 
-local content = GuildleveContent:new{}
+local content = GuildleveContent:new {}
 
 function content.onCreate(player, area, director)
     local guildleve = player:getGuildleveDirector()

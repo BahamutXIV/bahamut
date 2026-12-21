@@ -52,8 +52,8 @@ local entryLines =
     { bahamut.gameMessage.M51_QUEST_ITEMS_DUTY_CAN_USED },
     -- Gap: retail prints 'Use Earthbreaker to defeat the clay golem's group.', a worldMaster row not yet
     -- identified. Row 51003 with the clay golem's name and the group count stands in for it.
-    { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.CLAY_GOLEM, #spawnIds },
-    { bahamut.gameMessage.TIME_REMAINING, dutyLimitMinutes, at = timerLineSeconds },
+    { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP,       bahamut.displayName.CLAY_GOLEM, #spawnIds },
+    { bahamut.gameMessage.TIME_REMAINING,               dutyLimitMinutes,               at = timerLineSeconds },
 }
 
 -- Objectives complete, Earthbreaker disposed of and journal, then the load out after

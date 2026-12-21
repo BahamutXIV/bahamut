@@ -595,8 +595,14 @@ describe('starter content instances - Uldah', function()
                 rec.startContentGroupCalls = rec.startContentGroupCalls + 1
             end
 
-            env.bahamut = { modifier = { MINIMUM_HP_LOCK = 114 }, messageType = bahamut.messageType, gameMessage = bahamut.gameMessage, battleNpcSpawn = bahamut.battleNpcSpawn,
-                ally = { applyStoryStats = function(actor) rec.storyAllies[#rec.storyAllies + 1] = actor end } }
+            env.bahamut =
+            {
+                modifier = { MINIMUM_HP_LOCK = 114 },
+                messageType = bahamut.messageType,
+                gameMessage = bahamut.gameMessage,
+                battleNpcSpawn = bahamut.battleNpcSpawn,
+                ally = { applyStoryStats = function(actor) rec.storyAllies[#rec.storyAllies + 1] = actor end },
+            }
             env.getWorldManager = function() return mockWorldManager end
 
             return env, rec, starterPlayer, mockContentArea, mockDirector

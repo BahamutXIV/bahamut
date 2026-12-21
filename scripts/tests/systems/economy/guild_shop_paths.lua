@@ -55,7 +55,7 @@ describe('guild shop purchase', function()
         }
         local function purchase(location, itemId, count, quality, paidCurrency, cost)
             record.purchases[#record.purchases + 1] =
-                { location, itemId, count, quality, paidCurrency, cost }
+            { location, itemId, count, quality, paidCurrency, cost }
             if options.full then return bahamut.invError.FULL end
 
             record.balance = record.balance - cost
@@ -150,10 +150,20 @@ describe('guild shop purchase', function()
     it('refuses invalid selections and quantities before purchase', function()
         local invalid =
         {
-            { -1, 1 }, { 1.5, 1 }, { '1', 1 }, { 13, 1 },
-            { 1001, 1 }, { 120001, 1 }, { 1, 0 }, { 1, -1 },
-            { 1, 1.5 }, { 1, '2' }, { 1 }, { 1, 2147484 },
-            { 1, math.huge }, { math.huge, 1 },
+            { -1,        1 },
+            { 1.5,       1 },
+            { '1',       1 },
+            { 13,        1 },
+            { 1001,      1 },
+            { 120001,    1 },
+            { 1,         0 },
+            { 1,         -1 },
+            { 1,         1.5 },
+            { 1,         '2' },
+            { 1 },
+            { 1,         2147484 },
+            { 1,         math.huge },
+            { math.huge, 1 },
         }
         for _, result in ipairs(invalid) do
             local record = runPurchase(120, result[1], result[2])

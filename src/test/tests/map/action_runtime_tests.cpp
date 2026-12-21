@@ -3844,7 +3844,7 @@ TEST_CASE("Shell loads the client area radius", "[map][spells][action-runtime]")
 {
     using namespace bahamut::map;
     PartyActionFixture f(1U);
-    for (const std::uint16_t id : { 29019U, 29020U, 29021U })
+    for (const std::uint32_t id : { 29019U, 29020U, 29021U })
     {
         CAPTURE(id);
         const auto command = f.runtime.BattleCommands().Lookup(id);

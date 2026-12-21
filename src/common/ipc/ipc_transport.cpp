@@ -402,18 +402,21 @@ void IpcTransport::CloseLocked(const Ipp& ipp, Peer& peer, IpcFaultReason reason
     peer.active         = false;
     peer.closurePending = true;
     const auto usage    = UsageLocked(peer, false);
+    const auto incoming = budget_->Usage(ipp, true);
     const auto elapsed  = peer.progressMillis && now >= *peer.progressMillis ? now - *peer.progressMillis : 0;
     peer.fault          = IpcFault{ ipp, peer.incarnation, reason, usage.bytes, usage.messages, elapsed };
     peer.faultDelivered = false;
     try
     {
-        ShowWarningFmt("IPC closure {} token={} reason={}({}) queuedBytes={} queuedMessages={} peerLimits={}/{} totalLimits={}/{} stalled={}ms",
+        ShowWarningFmt("IPC closure {} token={} reason={}({}) queuedBytes={} queuedMessages={} incomingBytes={} incomingMessages={} peerLimits={}/{} totalLimits={}/{} stalled={}ms",
                        ipp.RawIpp(),
                        fmt::join(peer.incarnation, ":"),
                        static_cast<int>(reason),
                        IpcFaultReasonName(reason),
                        usage.bytes,
                        usage.messages,
+                       incoming.bytes,
+                       incoming.messages,
                        policy_.queueBytesPerPeer,
                        policy_.queueMessagesPerPeer,
                        policy_.queueBytesTotal,

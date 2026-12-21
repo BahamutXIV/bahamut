@@ -5324,7 +5324,7 @@ TEST_CASE("production Journal Retry restarts only a Failed regional Guildleve fo
         {
             CHECK(rows[0].state == State::Accepted);
             CHECK(rows[0].attemptCount == 3);
-            CHECK(rows[0].rewardGil == (entry.charged ? 8684 : 700)); // A charged retry quotes the placed leve again.
+            CHECK(rows[0].rewardGil == (entry.charged ? 8684U : 700U)); // A charged retry quotes the placed leve again.
             CHECK(rows[0].historyBonus == 0);
             CHECK_FALSE(refused(result));
         }

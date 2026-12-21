@@ -1,8 +1,8 @@
 """Set the support spells and songs to the client sheet area radius."""
 
-# (id, earlier seeded radius, sheet radius): player Curaga, Protect, Swiftsong,
-# the three bard songs and Battle Voice, then mob Protect and Curaga. A row
-# holding another value is left alone.
+# (id, earlier seeded radius, sheet radius): player Curaga, Swiftsong, the
+# three bard songs and Battle Voice, then mob Curaga. A row holding another
+# value is left alone. Protect is absent: 011 rules it to the 20 seeded earlier.
 SEEDED_RADII = (
     (27226, 20, 8),
     (27227, 20, 8),
@@ -10,10 +10,6 @@ SEEDED_RADII = (
     (27238, 20, 8),
     (27239, 20, 8),
     (27348, 15, 8),
-    (27351, 20, 8),
-    (29015, 20, 5),
-    (29016, 20, 5),
-    (29017, 20, 5),
     (29046, 15, 8),
     (29047, 15, 8),
 )

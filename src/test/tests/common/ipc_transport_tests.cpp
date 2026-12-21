@@ -1004,6 +1004,33 @@ TEST_CASE("IPC closure log names queued bytes, messages and the reason", "[commo
     CHECK(text.find("QueueLimitExceeded") == std::string::npos);
 }
 
+TEST_CASE("IPC closure log reports the inbound queue that reached its limit", "[common][ipc-transport]")
+{
+    bahamut::common::SetActiveLogSettings(bahamut::common::LogSettings{});
+    const auto logPath = std::filesystem::temp_directory_path() / "bahamut_ipc_inbound_closure_log.log";
+    bahamut::common::InitializeLog("ipctransporttests", logPath.string());
+    std::string text;
+    {
+        const bahamut::test::LogCapture capture;
+        std::uint64_t                   now = 1000;
+        const Ipp                       a(1);
+        const auto                      bytes     = TransportBytes(TransportPackets(1));
+        auto                            transport = MakeTransport(true, now, { a }, IpcPolicy{ 81, 1000, 2000, 2, 4, 10000 });
+        REQUIRE(transport->Receive(a, bytes));
+        REQUIRE(transport->Receive(a, bytes));
+        // A message its receiver retains still counts against the limit.
+        Ipp                 source;
+        IpcEnvelope         envelope;
+        IncomingReservation reservation;
+        REQUIRE(transport->TryReceive(source, envelope, reservation));
+        CHECK_FALSE(transport->Receive(a, bytes));
+        bahamut::common::ShutdownLog();
+        text = capture.Text();
+    }
+    CHECK(text.find("reason=0(QueueLimitExceeded)") != std::string::npos);
+    CHECK(text.find("queuedBytes=0 queuedMessages=0 incomingBytes=178 incomingMessages=2 ") != std::string::npos);
+}
+
 TEST_CASE("IPC terminal send and stop release retained state", "[common][ipc-transport]")
 {
     std::uint64_t  now = 1000;

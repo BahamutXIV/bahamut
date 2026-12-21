@@ -9936,7 +9936,7 @@ TEST_CASE("Guildleve item collection uses its actual camp sources and terminal o
         REQUIRE(used.succeeded);
         clicked.insert(clicked.end(), used.clientSends.begin(), used.clientSends.end());
     };
-    player.DrainPendingSessionSends();
+    static_cast<void>(player.DrainPendingSessionSends());
     clicked.clear();
     click(0);
     click(0);
@@ -10328,7 +10328,7 @@ TEST_CASE("Detect and Survive Guildleves show their kill rows", "[map][guildleve
         return;
     }
     // Row five reads the full time, stopped, before the owner reaches the circle.
-    player.DrainPendingSessionSends();
+    static_cast<void>(player.DrainPendingSessionSends());
     ContentBeat(player);
     ContentBeat(player);
     const auto* current = app.Runtime().Sessions().GetSession(0x100);

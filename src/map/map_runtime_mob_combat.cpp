@@ -2951,7 +2951,6 @@ MapMobTickResult MapRuntime::TickMobAtBody(
         skillList != nullptr && !skillList->empty() &&
         skillCheckPassed && (normalContext || nowMillis >= state.nextSkillMillis))
     {
-        const TargetFilter                hostileAlive{ TargetRelation::Hostile, TargetLife::Alive };
         TargetFind                        find(sessions_, mobs_, mobActorId, nowMillis);
         const bool                        uniformReady = normalContext;
         std::vector<BattleCommandRequest> readyRequests;

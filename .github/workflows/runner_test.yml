@@ -152,8 +152,9 @@ jobs:
         shell: pwsh
         env:
           BUILD_TYPE: ${{ inputs.build_type }}
-          BAHAMUT_TEST_SKIP_NATIVE: ''
-          BAHAMUT_TEST_NATIVE_FILTER: ''
+          # Each process holds about 1 GB, and macOS runners have 3 cores and 7 GB.
+          NATIVE_SHARDS: ${{ runner.os == 'macOS' && 2 || 3 }}
+          LUA_SHARDS: ${{ runner.os == 'macOS' && 1 || 2 }}
         run: |
           $candidates = @(
             "build/bin/$env:BUILD_TYPE/bahamut_test.exe",
@@ -165,8 +166,12 @@ jobs:
           if (-not $exe) {
             throw "bahamut_test binary not found; looked in: $($candidates -join ', ')"
           }
-          & "./$exe" --keep-going --retry 5 --output tests.ctrf.json
-          exit $LASTEXITCODE
+          python tools/parallel_tests.py --database $env:BAHAMUT_NETWORK_SQL_DATABASE --exe $exe --out out/ci-tests --shards $env:NATIVE_SHARDS --lua-shards $env:LUA_SHARDS -- --keep-going --retry 5
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            Get-ChildItem out/ci-tests/*.log | Select-String -Pattern 'FAILED|crash report' -Context 12, 16 | Out-String -Width 400
+          }
+          exit $code
 
       # continue-on-error: a fork pull request token is read-only, so the
       # check and annotation writes fail there; the tests decide the result.
@@ -177,7 +182,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          report-path: ./tests.ctrf.json
+          report-path: ./out/ci-tests/lua[0-9]*.json
           github-report: true
           summary: true
           pull-request: false
@@ -209,6 +214,8 @@ jobs:
             logs/*-server.log
             logs/bahamut_headless_client.log
             build/Testing/Temporary/LastTest.log
+            logs/crash/*.log
+            out/ci-tests/*.log
           if-no-files-found: ignore
 
       - name: Fail on test errors

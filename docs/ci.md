@@ -33,9 +33,9 @@ required Windows/macOS Release test leg succeed.
 
 ## Test reporting
 
-The runner executes CTest helpers, then runs `bahamut_test` with keep-going,
-five retries for Lua/runtime cases, and CTRF output. The CTRF reporter publishes
-the summary, annotations, status check, and report artifact. The reporter step
+The runner executes CTest helpers, then runs `bahamut_test` through
+`tools/parallel_tests.py` with keep-going, five retries for Lua/runtime cases,
+and one CTRF report per Lua process. The CTRF reporter publishes the summary, annotations, status check, and report artifact. The reporter step
 continues on error because a pull request from a fork has a read-only token.
 The test steps decide the job result. Native Catch2
 failures are not retried.
@@ -51,7 +51,8 @@ After both suites pass, Startup Checks launches the service stack and headless
 protocol smoke with at most three attempts of ten minutes. It stops its owned service children.
 The runner restores downloaded Unix executable permissions before tests.
 CTRF and native log artifact names include the OS, configuration and source
-commit. Logs retain the CTest result and service/headless startup boundaries.
+commit. Logs retain the CTest result, each test process's output and
+service/headless startup boundaries.
 
 ## Runners and caches
 

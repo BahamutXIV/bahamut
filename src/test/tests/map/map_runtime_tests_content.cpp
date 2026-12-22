@@ -9589,15 +9589,34 @@ void ExerciseGuildleveItemRoster(const std::uint16_t guildleveId, const bool bur
     const auto progressBeforeReplay = firstSession->character->regionalGuildleves.front().aimCurrent;
     app.DamageMob(replayTarget->actorId, 0x100, 65535);
     CHECK(firstSession->character->regionalGuildleves.front().aimCurrent == progressBeforeReplay);
+    // The retry is due by the wall clock, which can pass the test clock on a slow host.
+    std::uint64_t retryAt = 0;
     if (mixed && !loseFinalReply)
     {
         first.TickEventCoroutines(6000);
+        for (const auto& actor : firstSession->contentAreas.front().spawnedActors)
+        {
+            if (actor.guildleveItemPending)
+            {
+                retryAt = std::max(retryAt, actor.guildleveItemRetryAtMillis);
+            }
+        }
+        REQUIRE(retryAt != 0);
     }
+    const auto tickContent = [&]
+    {
+        if (retryAt != 0)
+        {
+            app.Runtime().TickContentUpdate(retryAt);
+            return;
+        }
+        first.TickContentUpdate();
+    };
     // Held clear-only kills retry one per tick.
-    first.TickContentUpdate();
+    tickContent();
     for (std::uint32_t tick = 0; tick < aimTarget && firstSession->character->regionalGuildleves.front().aimCurrent[0] < aimTarget; ++tick)
     {
-        first.TickContentUpdate();
+        tickContent();
     }
     firstNormal = findNormal(*firstSession->character);
     REQUIRE(firstNormal);

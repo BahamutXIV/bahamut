@@ -48,7 +48,7 @@ def fixture_settings() -> database.DatabaseSettings:
         settings.host != "127.0.0.1"
         or settings.port != 3306
         or settings.login != "bahamut_ci"
-        or settings.password
+        or settings.password != "bahamut_ci"
     ):
         raise RuntimeError(
             "native SQL fixtures require the job's local MariaDB account"

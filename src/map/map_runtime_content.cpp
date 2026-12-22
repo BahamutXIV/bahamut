@@ -996,7 +996,11 @@ void MapRuntime::TickContentUpdate(const std::uint64_t nowMillis)
                 continue;
             }
 
-            TickGuildleveParticipants(*session, *contentArea, nowMillis);
+            // A failed run closes once, so its hook waits until every member's saves settle.
+            if (!TickGuildleveParticipants(*session, *contentArea, nowMillis))
+            {
+                continue;
+            }
             TickGuildleveBonusChest(*session, *contentArea, nowMillis);
 
             for (MapContentActorState& actor : contentArea->spawnedActors)

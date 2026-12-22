@@ -1,0 +1,33 @@
+name: Develop Cache
+
+# Pull requests can read compiler cache entries only from their own ref and the
+# default branch, so a develop build is what gives a new pull request a warm start.
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  Build:
+    name: Build ${{ matrix.platform }} Debug
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Windows
+            runner: '["windows-latest"]'
+          - platform: Linux
+            runner: '["ubuntu-latest"]'
+          - platform: macOS
+            runner: '["macos-latest"]'
+    uses: ./.github/workflows/runner_build.yml
+    with:
+      runner: ${{ matrix.runner }}
+      build_type: Debug

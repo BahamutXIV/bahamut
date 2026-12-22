@@ -183,7 +183,7 @@ jobs:
           python tools/parallel_tests.py --database $env:BAHAMUT_NETWORK_SQL_DATABASE --exe $exe --out out/ci-tests --shards $env:NATIVE_SHARDS --lua-shards $env:LUA_SHARDS --part $env:PART -- --keep-going --retry 5
           $code = $LASTEXITCODE
           if ($code -ne 0) {
-            Get-ChildItem out/ci-tests/*.log | Select-String -Pattern 'FAILED|crash report' -Context 12, 16 | Out-String -Width 400
+            Get-ChildItem out/ci-tests/*.log | Select-String -CaseSensitive -Pattern ' FAILED:|\[  FAILED  \]|crash report' -Context 12, 16 | Out-String -Width 400
           }
           exit $code
 

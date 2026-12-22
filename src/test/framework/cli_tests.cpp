@@ -280,7 +280,8 @@ ProcessResult RunProcess(
     }
     result.started = true;
 
-    DWORD waitResult = WaitForSingleObject(processInfo.hProcess, 60000);
+    // Only a hang guard: a loaded CI machine can take over a minute.
+    DWORD waitResult = WaitForSingleObject(processInfo.hProcess, 300000);
     if (waitResult == WAIT_TIMEOUT)
     {
         result.timedOut = true;

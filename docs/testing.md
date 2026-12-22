@@ -75,11 +75,11 @@ The test sources sit in these places:
   coordinator runs as disposable child processes.
 
 Hosted CI runs `bahamut_unit_test` through CTest and `bahamut_test`
-directly. Pull request checks test Debug builds, and the Tests workflow
+through `tools/parallel_tests.py`. Pull request checks test Debug builds, and the Tests workflow
 tests Release builds after Builds completes:
 
 ```powershell
-build\bin\<configuration>\bahamut_test.exe --keep-going --retry 5 --output tests.ctrf.json
+python tools/parallel_tests.py --database <database> --exe build\bin\<configuration>\bahamut_test.exe -- --keep-going --retry 5
 ```
 
 Visual Studio and Ninja Multi-Config put the executable in

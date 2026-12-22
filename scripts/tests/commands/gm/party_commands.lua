@@ -10,14 +10,14 @@ local function loadCommand(name, worldManager, bahamutExtras)
         env[global] = _G[global]
     end
 
-    env.bahamut           = { messageType = bahamut.messageType, gameMessage = bahamut.gameMessage }
+    env.bahamut = { messageType = bahamut.messageType, gameMessage = bahamut.gameMessage }
     for key, value in pairs(bahamutExtras or {}) do
         env.bahamut[key] = value
     end
 
-    env._G                = env
-    env.getWorldManager   = function() return worldManager end
-    local utilsChunk      = assert(loadfile('scripts/utils/utils.lua'))
+    env._G              = env
+    env.getWorldManager = function() return worldManager end
+    local utilsChunk    = assert(loadfile('scripts/utils/utils.lua'))
     setfenv(utilsChunk, env)
     utilsChunk()
     local gmCommandsChunk = assert(loadfile('scripts/globals/gm_commands.lua'))
@@ -69,10 +69,10 @@ describe('party GM command', function()
     it('sends each verb to its world request with the caller and the typed name', function()
         for _, case in ipairs(
             {
-                { 'invite Multi Word', 'requestWorldPartyInvite', 'Requested a party invite to Multi Word.', 'Multi Word' },
-                { 'join Leader', 'requestWorldPartyJoin', 'Requested joining the party of Leader.', 'Leader' },
-                { 'kick Member', 'requestWorldPartyKick', 'Requested removing Member from the party.', 'Member' },
-                { 'leader Member', 'requestWorldPartyPromote', 'Requested making Member the party leader.', 'Member' },
+                { 'invite Multi Word', 'requestWorldPartyInvite',  'Requested a party invite to Multi Word.',   'Multi Word' },
+                { 'join Leader',       'requestWorldPartyJoin',    'Requested joining the party of Leader.',    'Leader' },
+                { 'kick Member',       'requestWorldPartyKick',    'Requested removing Member from the party.', 'Member' },
+                { 'leader Member',     'requestWorldPartyPromote', 'Requested making Member the party leader.', 'Member' },
             }) do
             calls = {}
             messages = {}
@@ -99,12 +99,12 @@ describe('party GM command', function()
     it('refuses a missing target, an unknown verb and a stray target', function()
         for _, case in ipairs(
             {
-                { 'invite', '"invite" needs a player name.' },
-                { 'kick   ', '"kick" needs a player name.' },
-                { 'wave Someone', 'Unknown party verb "wave".' },
-                { 'leave Someone', '"leave" takes no player name.' },
+                { 'invite',          '"invite" needs a player name.' },
+                { 'kick   ',         '"kick" needs a player name.' },
+                { 'wave Someone',    'Unknown party verb "wave".' },
+                { 'leave Someone',   '"leave" takes no player name.' },
                 { 'disband Someone', '"disband" takes no player name.' },
-                { '', 'A party verb is required.' },
+                { '',                'A party verb is required.' },
             }) do
             messages = {}
             caller = newPlayer(messages, 100, 'Caller')
@@ -455,11 +455,11 @@ describe('sendparty GM command', function()
         local command = fixture.load('sendparty')
         local cases =
         {
-            { nil, 'A leader and a destination are required.' },
-            { 'Caller Limsa', 'Separate the leader and destination with exactly one "|".' },
-            { 'Caller | a | b', 'Separate the leader and destination with exactly one "|".' },
-            { 'Caller | ', 'Leader and destination must be plain printable ASCII text.' },
-            { '| Limsa', 'Leader and destination must be plain printable ASCII text.' },
+            { nil,               'A leader and a destination are required.' },
+            { 'Caller Limsa',    'Separate the leader and destination with exactly one "|".' },
+            { 'Caller | a | b',  'Separate the leader and destination with exactly one "|".' },
+            { 'Caller | ',       'Leader and destination must be plain printable ASCII text.' },
+            { '| Limsa',         'Leader and destination must be plain printable ASCII text.' },
             { 'Caller | Zone\1', 'Leader and destination must be plain printable ASCII text.' },
         }
         for _, case in ipairs(cases) do
@@ -608,21 +608,21 @@ describe('partystate GM command', function()
     it('validates the whole request before changing anyone', function()
         local cases =
         {
-            { '', 'A party state verb is required.' },
-            { 'heal 5', 'Unknown party state verb "heal".' },
-            { 'hp', 'HP must be a whole number of at least 0.' },
-            { 'hp -1', 'HP must be a whole number of at least 0 (got "-1").' },
-            { 'mp 1.5', 'MP must be a whole number of at least 0 (got "1.5").' },
-            { 'tp many', 'TP must be a whole number of at least 0 (got "many").' },
-            { 'hp 4294967296', 'HP must be a whole number from 0 to 4294967295 (got "4294967296").' },
-            { 'mp 1e10', 'MP must be a whole number from 0 to 4294967295 (got "1e10").' },
-            { 'tp 99999999999', 'TP must be a whole number from 0 to 4294967295 (got "99999999999").' },
-            { 'effect', 'An effect id is required.' },
-            { 'effect 5', 'Effect fields are out of range. Effect must be 200000 to 265535, power 0 to 9007199254740991, duration and tick 0 to 4294967295, and tier 0 to 255.' },
+            { '',                        'A party state verb is required.' },
+            { 'heal 5',                  'Unknown party state verb "heal".' },
+            { 'hp',                      'HP must be a whole number of at least 0.' },
+            { 'hp -1',                   'HP must be a whole number of at least 0 (got "-1").' },
+            { 'mp 1.5',                  'MP must be a whole number of at least 0 (got "1.5").' },
+            { 'tp many',                 'TP must be a whole number of at least 0 (got "many").' },
+            { 'hp 4294967296',           'HP must be a whole number from 0 to 4294967295 (got "4294967296").' },
+            { 'mp 1e10',                 'MP must be a whole number from 0 to 4294967295 (got "1e10").' },
+            { 'tp 99999999999',          'TP must be a whole number from 0 to 4294967295 (got "99999999999").' },
+            { 'effect',                  'An effect id is required.' },
+            { 'effect 5',                'Effect fields are out of range. Effect must be 200000 to 265535, power 0 to 9007199254740991, duration and tick 0 to 4294967295, and tier 0 to 255.' },
             { 'effect 223165 1 2 3 4 5', 'Too many values. An effect takes at most 5 fields: effect, power, duration, tier, and tick.' },
-            { 'effect 223165 0 0 256', 'Effect fields are out of range. Effect must be 200000 to 265535, power 0 to 9007199254740991, duration and tick 0 to 4294967295, and tier 0 to 255.' },
-            { 'deleffect', 'An effect id is required.' },
-            { 'deleffect abc', 'Effect must be a whole number from 200000 to 265535 (got "abc").' },
+            { 'effect 223165 0 0 256',   'Effect fields are out of range. Effect must be 200000 to 265535, power 0 to 9007199254740991, duration and tick 0 to 4294967295, and tier 0 to 255.' },
+            { 'deleffect',               'An effect id is required.' },
+            { 'deleffect abc',           'Effect must be a whole number from 200000 to 265535 (got "abc").' },
         }
         for _, case in ipairs(cases) do
             clear(fixture.messages)
@@ -678,10 +678,10 @@ describe('party form GM command', function()
         for _, case in ipairs(
             {
                 { 'form Someone Else | Member One', 'Invites are sent as you, so the leader must be Caller.' },
-                { 'form Caller | Member One | ', 'A leader or member name is empty. Separate names with "|".' },
-                { 'form Caller |  | Member One', 'A leader or member name is empty. Separate names with "|".' },
-                { 'form Caller', 'A leader and at least one member are required.' },
-                { 'form', 'A leader and at least one member are required.' },
+                { 'form Caller | Member One | ',    'A leader or member name is empty. Separate names with "|".' },
+                { 'form Caller |  | Member One',    'A leader or member name is empty. Separate names with "|".' },
+                { 'form Caller',                    'A leader and at least one member are required.' },
+                { 'form',                           'A leader and at least one member are required.' },
             }) do
             clear(messages)
             command.onTrigger(caller, case[1])

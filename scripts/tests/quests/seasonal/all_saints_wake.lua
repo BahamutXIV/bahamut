@@ -1,6 +1,7 @@
 -----------------------------------
 -- Spec: All Saints' Wake
 -----------------------------------
+dofile('scripts/enum/inventory_location.lua')
 dofile('scripts/enum/music.lua')
 local event = require('events/all_saints_wake')
 -- One Eorzean hour in real milliseconds.

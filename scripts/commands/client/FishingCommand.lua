@@ -176,6 +176,7 @@ function commandObject.onEventStarted(
         else
             sendResultText(player, commandActor, harvestJudge, commandId, result)
         end
+
         wait(1)
         finishEvent(player, commandActor, harvestJudge, commandId, sessionId, false,
             result, 'spearfishing-finished')

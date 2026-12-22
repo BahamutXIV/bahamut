@@ -461,7 +461,7 @@ void RegisterTestBindings(sol::state& lua, SettingsScopeManager& settingsScopes)
         [](TestApplication& self, sol::object specObj)
         {
             PlayerSpec spec;
-            bool positionGiven = false;
+            bool       positionGiven = false;
             if (specObj.is<std::uint32_t>())
             {
                 spec.sessionId = specObj.as<std::uint32_t>();
@@ -757,9 +757,9 @@ void RegisterTestBindings(sol::state& lua, SettingsScopeManager& settingsScopes)
                               return std::make_unique<BehestHarness>();
                           });
 
-    testRoot.set_function("newApplication", [staticData = ProductionMapStaticData()]()
+    testRoot.set_function("newApplication", []()
                           {
-                              return std::make_unique<TestApplication>(staticData);
+                              return std::make_unique<TestApplication>();
                           });
 
     testRoot.set_function("findActorId", [](std::uint32_t zoneId, const std::string& uniqueId) -> sol::optional<std::uint32_t>

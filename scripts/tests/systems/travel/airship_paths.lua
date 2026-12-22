@@ -203,12 +203,12 @@ describe('airship attendant production paths', function()
     it('passes all six menu rows to the scoped native owner', function()
         local rows =
         {
-            { attendantActorClass.FAEZBROES, enums.initialTown.GRIDANIA },
-            { attendantActorClass.FAEZBROES, enums.initialTown.ULDAH },
+            { attendantActorClass.FAEZBROES,   enums.initialTown.GRIDANIA },
+            { attendantActorClass.FAEZBROES,   enums.initialTown.ULDAH },
             { attendantActorClass.LIONNELLAIS, enums.initialTown.LIMSA_LOMINSA },
             { attendantActorClass.LIONNELLAIS, enums.initialTown.ULDAH },
-            { attendantActorClass.STANGYTH, enums.initialTown.LIMSA_LOMINSA },
-            { attendantActorClass.STANGYTH, enums.initialTown.GRIDANIA },
+            { attendantActorClass.STANGYTH,    enums.initialTown.LIMSA_LOMINSA },
+            { attendantActorClass.STANGYTH,    enums.initialTown.GRIDANIA },
         }
         for _, row in ipairs(rows) do
             local requests = {}
@@ -226,6 +226,7 @@ describe('airship attendant production paths', function()
                 if operation == 'quote' then
                     return { status = 'quoted', ticketState = false, fare = 2600 }
                 end
+
                 return { status = 'booked' }
             end
             airship.handleEntry(player, makeNpc(row[1]))
@@ -248,6 +249,7 @@ describe('airship attendant production paths', function()
                         else
                             assert(ticket == ticketState)
                         end
+
                         return nil
                     end,
                 })
@@ -258,8 +260,10 @@ describe('airship attendant production paths', function()
                     if ticketState ~= 'nil' then
                         quote.ticketState = ticketState
                     end
+
                     return quote
                 end
+
                 error('a dismissed menu must not issue another native command')
             end
             airship.handleEntry(player, makeNpc(attendantActorClass.FAEZBROES))
@@ -308,6 +312,7 @@ describe('airship attendant production paths', function()
                             refusals = refusals + 1
                             return
                         end
+
                         assert(name == 'eventIn')
                         return enums.initialTown.ULDAH
                     end,
@@ -321,6 +326,7 @@ describe('airship attendant production paths', function()
                 if operation == 'quote' then
                     return { status = 'quoted', fare = 2500, ticketState = false }
                 end
+
                 assert(operation == 'book')
                 books = books + 1
                 return { status = status }
@@ -367,8 +373,8 @@ describe('airship attendant production paths', function()
         assert(airship.sceneEventName == 'airshipTravel')
         local npcs =
         {
-            { 'scripts/zones/Gridania/npcs/Lionnellais.lua', attendantActorClass.LIONNELLAIS },
-            { 'scripts/zones/Uldah/npcs/Stangyth.lua', attendantActorClass.STANGYTH },
+            { 'scripts/zones/Gridania/npcs/Lionnellais.lua',    attendantActorClass.LIONNELLAIS },
+            { 'scripts/zones/Uldah/npcs/Stangyth.lua',          attendantActorClass.STANGYTH },
             { 'scripts/zones/Limsa_Lominsa/npcs/Faezbroes.lua', attendantActorClass.FAEZBROES },
         }
         for _, row in ipairs(npcs) do
@@ -405,8 +411,15 @@ describe('airship attendant production paths', function()
     it('plays the dock arrival and departure animations inside their windows', function()
         local expected =
         {
-            { 109, nil }, { 110, 'stt0' }, { 129, 'stt0' }, { 130, nil },
-            { 139, nil }, { 140, 'end0' }, { 159, 'end0' }, { 160, nil }, { 0, nil },
+            { 109, nil },
+            { 110, 'stt0' },
+            { 129, 'stt0' },
+            { 130, nil },
+            { 139, nil },
+            { 140, 'end0' },
+            { 159, 'end0' },
+            { 160, nil },
+            { 0,   nil },
         }
         for _, row in ipairs(expected) do
             for _, cycle in ipairs({ 0, 5000003 }) do
@@ -425,6 +438,7 @@ describe('airship attendant production paths', function()
             assert(played[1] == 'stt0' and #played == 1, name .. ' should replay its current dock animation')
             assert(calls.ended == 1, name .. ' should end the event')
         end
+
         local entity, player, npc, played = loadDockPort('Gridania_Shipport2', 120)
         entity.onSpawn(player, npc)
         assert(#played == 0, 'Gridania_Shipport2 is not a city dock')
@@ -452,8 +466,12 @@ describe('airship attendant production paths', function()
     it('starts the ferry dock ship clip at the seconds it has already run', function()
         local expected =
         {
-            { 0, 'spot', 0 }, { 120, 'spot', 120 }, { 299, 'spot', 299 },
-            { 300, 'spin', 0 }, { 450, 'spin', 150 }, { 599, 'spin', 299 },
+            { 0,   'spot', 0 },
+            { 120, 'spot', 120 },
+            { 299, 'spot', 299 },
+            { 300, 'spin', 0 },
+            { 450, 'spin', 150 },
+            { 599, 'spin', 299 },
         }
         for _, name in ipairs({ 'Limsa_Shipport', 'Thanalan_Ferry_Shipport' }) do
             for _, row in ipairs(expected) do

@@ -16,15 +16,15 @@ bahamut.jobGearSets =
     {
         artifact =
         {
-            { itemId = bahamut.item.GALLANT_CORONET, slot = bahamut.equipmentSlot.HEAD },
-            { itemId = bahamut.item.GALLANT_SURCOAT, slot = bahamut.equipmentSlot.BODY },
-            { itemId = bahamut.item.GALLANT_CUISSES, slot = bahamut.equipmentSlot.LEGS },
+            { itemId = bahamut.item.GALLANT_CORONET,   slot = bahamut.equipmentSlot.HEAD },
+            { itemId = bahamut.item.GALLANT_SURCOAT,   slot = bahamut.equipmentSlot.BODY },
+            { itemId = bahamut.item.GALLANT_CUISSES,   slot = bahamut.equipmentSlot.LEGS },
             { itemId = bahamut.item.GALLANT_GAUNTLETS, slot = bahamut.equipmentSlot.HANDS },
             { itemId = bahamut.item.GALLANT_SOLLERETS, slot = bahamut.equipmentSlot.FEET },
         },
         relic =
         {
-            { itemId = bahamut.item.CURTANA, slot = bahamut.equipmentSlot.MAIN_HAND },
+            { itemId = bahamut.item.CURTANA,     slot = bahamut.equipmentSlot.MAIN_HAND },
             { itemId = bahamut.item.HOLY_SHIELD, slot = bahamut.equipmentSlot.OFF_HAND },
         },
     },
@@ -33,10 +33,10 @@ bahamut.jobGearSets =
         artifact =
         {
             { itemId = bahamut.item.TEMPLE_CIRCLET, slot = bahamut.equipmentSlot.HEAD },
-            { itemId = bahamut.item.TEMPLE_CYCLAS, slot = bahamut.equipmentSlot.BODY },
+            { itemId = bahamut.item.TEMPLE_CYCLAS,  slot = bahamut.equipmentSlot.BODY },
             { itemId = bahamut.item.TEMPLE_GASKINS, slot = bahamut.equipmentSlot.LEGS },
-            { itemId = bahamut.item.TEMPLE_GLOVES, slot = bahamut.equipmentSlot.HANDS },
-            { itemId = bahamut.item.TEMPLE_BOOTS, slot = bahamut.equipmentSlot.FEET },
+            { itemId = bahamut.item.TEMPLE_GLOVES,  slot = bahamut.equipmentSlot.HANDS },
+            { itemId = bahamut.item.TEMPLE_BOOTS,   slot = bahamut.equipmentSlot.FEET },
         },
         relic =
         {
@@ -48,8 +48,8 @@ bahamut.jobGearSets =
         artifact =
         {
             { itemId = bahamut.item.FIGHTERS_BURGEONET, slot = bahamut.equipmentSlot.HEAD },
-            { itemId = bahamut.item.FIGHTERS_CUIRASS, slot = bahamut.equipmentSlot.BODY },
-            { itemId = bahamut.item.FIGHTERS_BREECHES, slot = bahamut.equipmentSlot.LEGS },
+            { itemId = bahamut.item.FIGHTERS_CUIRASS,   slot = bahamut.equipmentSlot.BODY },
+            { itemId = bahamut.item.FIGHTERS_BREECHES,  slot = bahamut.equipmentSlot.LEGS },
             { itemId = bahamut.item.FIGHTERS_GAUNTLETS, slot = bahamut.equipmentSlot.HANDS },
             { itemId = bahamut.item.FIGHTERS_JACKBOOTS, slot = bahamut.equipmentSlot.FEET },
         },
@@ -62,11 +62,11 @@ bahamut.jobGearSets =
     {
         artifact =
         {
-            { itemId = bahamut.item.DRACHEN_ARMET, slot = bahamut.equipmentSlot.HEAD },
-            { itemId = bahamut.item.DRACHEN_MAIL, slot = bahamut.equipmentSlot.BODY },
-            { itemId = bahamut.item.DRACHEN_BREECHES, slot = bahamut.equipmentSlot.LEGS },
+            { itemId = bahamut.item.DRACHEN_ARMET,     slot = bahamut.equipmentSlot.HEAD },
+            { itemId = bahamut.item.DRACHEN_MAIL,      slot = bahamut.equipmentSlot.BODY },
+            { itemId = bahamut.item.DRACHEN_BREECHES,  slot = bahamut.equipmentSlot.LEGS },
             { itemId = bahamut.item.DRACHEN_GAUNTLETS, slot = bahamut.equipmentSlot.HANDS },
-            { itemId = bahamut.item.DRACHEN_GREAVES, slot = bahamut.equipmentSlot.FEET },
+            { itemId = bahamut.item.DRACHEN_GREAVES,   slot = bahamut.equipmentSlot.FEET },
         },
         relic =
         {
@@ -77,11 +77,11 @@ bahamut.jobGearSets =
     {
         artifact =
         {
-            { itemId = bahamut.item.CHORAL_CHAPEAU, slot = bahamut.equipmentSlot.HEAD },
-            { itemId = bahamut.item.CHORAL_SHIRT, slot = bahamut.equipmentSlot.BODY },
-            { itemId = bahamut.item.CHORAL_TIGHTS, slot = bahamut.equipmentSlot.LEGS },
+            { itemId = bahamut.item.CHORAL_CHAPEAU,   slot = bahamut.equipmentSlot.HEAD },
+            { itemId = bahamut.item.CHORAL_SHIRT,     slot = bahamut.equipmentSlot.BODY },
+            { itemId = bahamut.item.CHORAL_TIGHTS,    slot = bahamut.equipmentSlot.LEGS },
             { itemId = bahamut.item.CHORAL_RINGBANDS, slot = bahamut.equipmentSlot.HANDS },
-            { itemId = bahamut.item.CHORAL_SANDALS, slot = bahamut.equipmentSlot.FEET },
+            { itemId = bahamut.item.CHORAL_SANDALS,   slot = bahamut.equipmentSlot.FEET },
         },
         relic =
         {
@@ -92,11 +92,11 @@ bahamut.jobGearSets =
     {
         artifact =
         {
-            { itemId = bahamut.item.HEALERS_CIRCLET, slot = bahamut.equipmentSlot.HEAD },
-            { itemId = bahamut.item.HEALERS_ROBE, slot = bahamut.equipmentSlot.BODY },
+            { itemId = bahamut.item.HEALERS_CIRCLET,  slot = bahamut.equipmentSlot.HEAD },
+            { itemId = bahamut.item.HEALERS_ROBE,     slot = bahamut.equipmentSlot.BODY },
             { itemId = bahamut.item.HEALERS_CULOTTES, slot = bahamut.equipmentSlot.LEGS },
-            { itemId = bahamut.item.HEALERS_GLOVES, slot = bahamut.equipmentSlot.HANDS },
-            { itemId = bahamut.item.HEALERS_BOOTS, slot = bahamut.equipmentSlot.FEET },
+            { itemId = bahamut.item.HEALERS_GLOVES,   slot = bahamut.equipmentSlot.HANDS },
+            { itemId = bahamut.item.HEALERS_BOOTS,    slot = bahamut.equipmentSlot.FEET },
         },
         relic =
         {
@@ -108,9 +108,9 @@ bahamut.jobGearSets =
         artifact =
         {
             { itemId = bahamut.item.WIZARDS_PETASOS, slot = bahamut.equipmentSlot.HEAD },
-            { itemId = bahamut.item.WIZARDS_COAT, slot = bahamut.equipmentSlot.BODY },
-            { itemId = bahamut.item.WIZARDS_TONBAN, slot = bahamut.equipmentSlot.LEGS },
-            { itemId = bahamut.item.WIZARDS_GLOVES, slot = bahamut.equipmentSlot.HANDS },
+            { itemId = bahamut.item.WIZARDS_COAT,    slot = bahamut.equipmentSlot.BODY },
+            { itemId = bahamut.item.WIZARDS_TONBAN,  slot = bahamut.equipmentSlot.LEGS },
+            { itemId = bahamut.item.WIZARDS_GLOVES,  slot = bahamut.equipmentSlot.HANDS },
             { itemId = bahamut.item.WIZARDS_CRAKOWS, slot = bahamut.equipmentSlot.FEET },
         },
         relic =

@@ -871,7 +871,7 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
             local commands =
             {
                 { 'PartyInviteCommand', 'requestWorldPartyInvite' },
-                { 'PartyKickCommand', 'requestWorldPartyKick' },
+                { 'PartyKickCommand',   'requestWorldPartyKick' },
                 { 'PartyLeaderCommand', 'requestWorldPartyPromote' },
             }
             for _, entry in ipairs(commands) do
@@ -1644,6 +1644,7 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
             for id = 1280061, 1280066 do
                 attuned[id] = true
             end
+
             local player = makePlayer(attuned, 1280031, 89)
             player.aetheryteTravelCosts =
             {
@@ -1702,6 +1703,7 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
             for id = 1280001, 1280006 do
                 attuned[id] = true
             end
+
             local list = destinationList(attuned, { [1280001] = 0, [1280002] = 7 }, 1)
             for slot = 3, 8 do
                 assert(type(list[slot]) == 'number' and list[slot] > 0,
@@ -2537,8 +2539,15 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                         {
                             [1] =
                             {
-                                guildleveId = 12481, generation = '5', attemptState = 0, previouslyCompleted = false, faction = 1,
-                                rewardItem1 = 1000001, rewardQuantity1 = 100, rewardItem2 = 0, rewardQuantity2 = 0,
+                                guildleveId = 12481,
+                                generation = '5',
+                                attemptState = 0,
+                                previouslyCompleted = false,
+                                faction = 1,
+                                rewardItem1 = 1000001,
+                                rewardQuantity1 = 100,
+                                rewardItem2 = 0,
+                                rewardQuantity2 = 0,
                             },
                         },
                     },
@@ -2570,6 +2579,7 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                     endEvent = function() log[#log + 1] = { 'end' } end,
                 }
                 for name, value in pairs(playerFields or {}) do player[name] = value end
+
                 local step = 0
                 env.callClientFunction = function(owner, functionName, ...)
                     assert(owner == player)
@@ -2589,18 +2599,20 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                 for position, entry in ipairs(log) do
                     if entry[1] == kind and (detail == nil or entry[2] == detail) then return position end
                 end
+
                 return nil
             end
 
             local function acceptFlow(outcomeFlow)
                 local replies =
                 {
-                    { 'eventTalkType', 1 },
-                    { 'eventTalkPack', 204 },
-                    { 'eventTalkCard', 1 },
+                    { 'eventTalkType',   1 },
+                    { 'eventTalkPack',   204 },
+                    { 'eventTalkCard',   1 },
                     { 'eventTalkDetail', true },
                 }
                 for _, reply in ipairs(outcomeFlow) do replies[#replies + 1] = reply end
+
                 replies[#replies + 1] = { 'eventTalkCard', nil }
                 replies[#replies + 1] = { 'eventTalkPack', nil }
                 replies[#replies + 1] = { 'eventTalkType', 8 }
@@ -2666,6 +2678,7 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                     for _, entry in ipairs(log) do
                         if entry[1] == 'visit' then visits = visits + 1 end
                     end
+
                     assert(visits == 2, 'cleared plates invalidate the first visit')
                     assert(index(log, 'client', 'eventHistoryleveCannot') == nil)
                 end
@@ -2674,8 +2687,14 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
             local function historyBonus()
                 return
                 {
-                    guildleveId = 10829, bonus = 25, rewardItem1 = 1000001, rewardQuantity1 = 300,
-                    rewardItem2 = 3010001, rewardQuantity2 = 2, faction = 1, previouslyCompleted = true,
+                    guildleveId = 10829,
+                    bonus = 25,
+                    rewardItem1 = 1000001,
+                    rewardQuantity1 = 300,
+                    rewardItem2 = 3010001,
+                    rewardQuantity2 = 2,
+                    faction = 1,
+                    previouslyCompleted = true,
                 }
             end
 
@@ -2683,10 +2702,10 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                 local accepted = nil
                 local log = run(
                     {
-                        { 'eventTalkType', 4 },
+                        { 'eventTalkType',       4 },
                         { 'eventGLChangeDetail', true },
                         { 'eventTalkAfterOffer' },
-                        { 'eventTalkType', 8 },
+                        { 'eventTalkType',       8 },
                     },
                     {
                         getGuildleveHistoryBonus = historyBonus,
@@ -2702,6 +2721,7 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                 for position, value in ipairs(expected) do
                     assert(detail[position + 2] == value, 'change detail argument ' .. position)
                 end
+
                 local answered = index(log, 'client', 'eventTalkAfterOffer')
                 local announced = index(log, 'game', 50141)
                 assert(answered ~= nil and announced ~= nil and answered < announced)
@@ -2710,6 +2730,7 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                 for _, entry in ipairs(log) do
                     if entry[1] == 'visit' then visits = visits + 1 end
                 end
+
                 assert(visits == 2, 'the cleared history invalidates the first visit')
             end)
 
@@ -2717,9 +2738,9 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                 local accepts = 0
                 local declined = run(
                     {
-                        { 'eventTalkType', 5 },
+                        { 'eventTalkType',       5 },
                         { 'eventGLChangeDetail', false },
-                        { 'eventTalkType', 8 },
+                        { 'eventTalkType',       8 },
                     },
                     {
                         getGuildleveHistoryBonus = historyBonus,
@@ -2730,9 +2751,9 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
 
                 local exhausted = run(
                     {
-                        { 'eventTalkType', 4 },
+                        { 'eventTalkType',       4 },
                         { 'eventGLChangeDetail', true },
-                        { 'eventTalkType', 8 },
+                        { 'eventTalkType',       8 },
                     },
                     {
                         getGuildleveHistoryBonus = historyBonus,
@@ -2746,9 +2767,9 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
             it('tells the client when no plate can be evaluated', function()
                 local log = run(
                     {
-                        { 'eventTalkType', 5 },
+                        { 'eventTalkType',         5 },
                         { 'eventHistoryleveCannot' },
-                        { 'eventTalkType', 8 },
+                        { 'eventTalkType',         8 },
                     },
                     { evaluateGuildleveHistory = function() return { cleared = 0 } end })
                 assert(index(log, 'client', 'eventHistoryleveCannot') ~= nil)
@@ -2766,8 +2787,15 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
             local function offer(id)
                 return
                 {
-                    guildleveId = id, generation = '5', attemptState = 0, previouslyCompleted = false, faction = 1,
-                    rewardItem1 = 1000001, rewardQuantity1 = 100, rewardItem2 = 0, rewardQuantity2 = 0,
+                    guildleveId = id,
+                    generation = '5',
+                    attemptState = 0,
+                    previouslyCompleted = false,
+                    faction = 1,
+                    rewardItem1 = 1000001,
+                    rewardQuantity1 = 100,
+                    rewardItem2 = 0,
+                    rewardQuantity2 = 0,
                 }
             end
 
@@ -2788,14 +2816,14 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                 local accepted
                 local log = run(
                     {
-                        { 'eventTalkType', 0x15 },
-                        { 'eventTalkPack', 32 },
-                        { 'eventTalkCard', 1 },
-                        { 'eventTalkDetail', true },
+                        { 'eventTalkType',      0x15 },
+                        { 'eventTalkPack',      32 },
+                        { 'eventTalkCard',      1 },
+                        { 'eventTalkDetail',    true },
                         { 'eventTalkAfterOffer' },
-                        { 'eventTalkCard', nil },
-                        { 'eventTalkPack', nil },
-                        { 'eventTalkType', 8 },
+                        { 'eventTalkCard',      nil },
+                        { 'eventTalkPack',      nil },
+                        { 'eventTalkType',      8 },
                     },
                     {
                         acceptGuildlevePublisherOffer = function(_self, packId, position, id)
@@ -2832,13 +2860,13 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                 local accepted
                 local log = run(
                     {
-                        { 'eventTalkType', 0x29, 20 },
-                        { 'eventTalkCard', 1 },
-                        { 'eventTalkDetail', true },
+                        { 'eventTalkType',      0x29, 20 },
+                        { 'eventTalkCard',      1 },
+                        { 'eventTalkDetail',    true },
                         { 'eventTalkAfterOffer' },
-                        { 'eventTalkCard', nil },
-                        { 'eventTalkType', 0x2A, 20 },
-                        { 'eventTalkType', 8 },
+                        { 'eventTalkCard',      nil },
+                        { 'eventTalkType',      0x2A, 20 },
+                        { 'eventTalkType',      8 },
                     },
                     {
                         acceptGuildlevePublisherOffer = function(_self, packId, position, id)
@@ -2877,12 +2905,12 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                 end
                 local log = run(
                     {
-                        { 'eventTalkType', 6 },
-                        { 'eventTalkCard', 1 },
-                        { 'eventTalkDetail', true },
+                        { 'eventTalkType',      6 },
+                        { 'eventTalkCard',      1 },
+                        { 'eventTalkDetail',    true },
                         { 'eventTalkAfterOffer' },
-                        { 'eventTalkCard', nil },
-                        { 'eventTalkType', 8 },
+                        { 'eventTalkCard',      nil },
+                        { 'eventTalkType',      8 },
                     },
                     {
                         acceptGuildlevePublisherOffer = function(_self, packId, position, id)
@@ -2953,8 +2981,14 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
             {
                 { guildleveId = 10801, attemptCount = 2, completionTime = 3, difficulty = 1, gil = 7, completionGil = 7 },
                 {
-                    guildleveId = 10823, attemptCount = 4, completionTime = 5, difficulty = 2, gil = 59,
-                    completionGil = 9, rewardItem1 = 1000001, rewardQuantity1 = 50,
+                    guildleveId = 10823,
+                    attemptCount = 4,
+                    completionTime = 5,
+                    difficulty = 2,
+                    gil = 59,
+                    completionGil = 9,
+                    rewardItem1 = 1000001,
+                    rewardQuantity1 = 50,
                 },
             }
             env.callClientFunction = function(_, method, ...)

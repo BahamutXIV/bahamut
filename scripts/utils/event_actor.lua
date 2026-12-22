@@ -11,6 +11,7 @@ function bahamut.eventActor.idOf(target)
     if type(target) == 'table' then
         return tonumber(target.actorId)
     end
+
     return target
 end
 
@@ -20,6 +21,7 @@ function bahamut.eventActor.handleIdOf(target)
     if kind == 'table' or kind == 'userdata' then
         return target.actorId
     end
+
     return target
 end
 

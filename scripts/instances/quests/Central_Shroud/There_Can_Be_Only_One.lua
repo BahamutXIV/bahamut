@@ -32,7 +32,7 @@ local entryLines =
 {
     { bahamut.gameMessage.BOUND_BY_DUTY },
     { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.SIWARD, #spawnRoster },
-    { bahamut.gameMessage.TIME_REMAINING, 30 },
+    { bahamut.gameMessage.TIME_REMAINING,         30 },
 }
 
 function content.onCreate(starterPlayer, area, director)
@@ -68,6 +68,7 @@ function content.onUpdate(starterPlayer, area)
     local state = content:runOf(area)
     -- An area without a run must not release a newer run's party or HP lock.
     if state and state.done then return end
+
     if content:closeIfOwnerGone(starterPlayer, area) then return end
 
     local activeQuest = starterPlayer:getQuest(questId)

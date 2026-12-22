@@ -67,7 +67,7 @@ local entryLines =
 {
     { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.UNRULY_RAIDER, #spawnIds },
     { bahamut.gameMessage.BOUND_BY_DUTY },
-    { bahamut.gameMessage.TIME_REMAINING, dutyLimitMinutes, at = timerLineSeconds },
+    { bahamut.gameMessage.TIME_REMAINING,         dutyLimitMinutes,                  at = timerLineSeconds },
 }
 
 -- Retail raiders idle at their spawn range, then the group engages as one (Rh8A4LBYxls 3:07,

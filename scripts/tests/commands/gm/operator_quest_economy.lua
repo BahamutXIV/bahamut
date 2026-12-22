@@ -16,8 +16,8 @@ local function newSandboxEnv()
         env[name] = _G[name]
     end
 
-    env._G                       = env
-    env.bahamut                  =
+    env._G                               = env
+    env.bahamut                          =
     {
         actorId = bahamut.actorId,
         inventoryLocation =
@@ -395,8 +395,8 @@ describe('gm quest and economy', function()
 
     -- Names key through the shared rule, as the native item lookup does.
     local function installNamedItems(env)
-        local nameKey = bahamut.nameKey
-        local rows  =
+        local nameKey   = bahamut.nameKey
+        local rows      =
         {
             [1000001] = { 'Money/MoneyStandard', 999999999 },
             [1000011] = { 'Money/MoneyCrystal', 99999 },
@@ -407,7 +407,7 @@ describe('gm quest and economy', function()
             [3020006] = { 'Normal/PotionItem', 99 },
             [3020007] = { 'Normal/PotionItem', 99 },
         }
-        local names =
+        local names     =
         {
             FIRE_CRYSTAL         = 1000011,
             GIL                  = 1000001,
@@ -558,19 +558,37 @@ describe('gm quest and economy', function()
         local specs =
         {
             {
-                command = 'delitem', package = 'normal', held = 3020006, name = 'Potion',
-                id = '3020006', noun = 'item', ambiguousLabel = 'Candidate Normal item IDs',
-                candidates = '3020006, 3020007', removed = 'Requested removal of 1 x item 3020006.',
+                command = 'delitem',
+                package = 'normal',
+                held = 3020006,
+                name = 'Potion',
+                id = '3020006',
+                noun = 'item',
+                ambiguousLabel = 'Candidate Normal item IDs',
+                candidates = '3020006, 3020007',
+                removed = 'Requested removal of 1 x item 3020006.',
             },
             {
-                command = 'addkeyitem', package = 'keyItems', held = 2000001, name = "Adventurer's Token",
-                id = '2000001', noun = 'key item', ambiguousLabel = 'Candidate key item IDs',
-                candidates = '2000001, 2000002', added = 'Added key item item 2000001.',
+                command = 'addkeyitem',
+                package = 'keyItems',
+                held = 2000001,
+                name = "Adventurer's Token",
+                id = '2000001',
+                noun = 'key item',
+                ambiguousLabel = 'Candidate key item IDs',
+                candidates = '2000001, 2000002',
+                added = 'Added key item item 2000001.',
             },
             {
-                command = 'delkeyitem', package = 'keyItems', held = 2000001, name = 'Adventurers_Token',
-                id = '2000001', noun = 'key item', ambiguousLabel = 'Candidate key item IDs',
-                candidates = '2000001, 2000002', removed = 'Requested removal of key item item 2000001.',
+                command = 'delkeyitem',
+                package = 'keyItems',
+                held = 2000001,
+                name = 'Adventurers_Token',
+                id = '2000001',
+                noun = 'key item',
+                ambiguousLabel = 'Candidate key item IDs',
+                candidates = '2000001, 2000002',
+                removed = 'Requested removal of key item item 2000001.',
             },
         }
 

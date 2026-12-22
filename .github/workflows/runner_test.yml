@@ -22,6 +22,16 @@ on:
         required: false
         type: string
         default: ''
+      part:
+        description: 'One-based part of bahamut_test to run. Part 1 also runs CTest and startup checks.'
+        required: false
+        type: number
+        default: 1
+      parts:
+        description: 'Number of machines sharing bahamut_test.'
+        required: false
+        type: number
+        default: 1
 
 jobs:
   Runner_Test:
@@ -37,7 +47,7 @@ jobs:
       BAHAMUT_NETWORK_SQL_HOST: 127.0.0.1
       BAHAMUT_NETWORK_SQL_PORT: 3306
       BAHAMUT_NETWORK_SQL_LOGIN: bahamut_ci
-      BAHAMUT_NETWORK_SQL_PASSWORD: ''
+      BAHAMUT_NETWORK_SQL_PASSWORD: bahamut_ci
       BAHAMUT_NETWORK_SQL_DATABASE: bahamut_test
       BAHAMUT_TEST_SOURCE_SHA: ${{ inputs.source_sha || github.sha }}
       BAHAMUT_TEST_BUILD_TYPE: ${{ inputs.build_type }}
@@ -81,24 +91,16 @@ jobs:
         with:
           user: bahamut_ci
 
+      # Windows drops an empty environment variable when a test restores it,
+      # so the account needs a password.
+      - name: Set the test account password
+        run: mariadb -u bahamut_ci -e "SET PASSWORD = PASSWORD('bahamut_ci')"
+
       - name: Set up MSVC environment
         if: runner.os == 'Windows'
         uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: x64
-
-      - name: Locate Connector/C (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $connector = Split-Path (Split-Path (Get-Command mariadb).Source -Parent) -Parent
-          $headers = @("$connector/include/mysql.h", "$connector/include/mariadb/mysql.h")
-          $libraries = @("$connector/lib/mariadbclient.lib", "$connector/lib/mariadb/mariadbclient.lib")
-          if (-not ($headers | Where-Object { Test-Path $_ -PathType Leaf }) -or
-              -not ($libraries | Where-Object { Test-Path $_ -PathType Leaf })) {
-              throw "MariaDB installation has no Connector/C headers or static library: $connector"
-          }
-          Add-Content -Path $env:GITHUB_ENV -Value "MARIADB_CC_INSTALL_DIR=$connector"
 
       - name: Install native dependencies (Linux)
         if: runner.os == 'Linux'
@@ -149,6 +151,7 @@ jobs:
 
       - name: Run CTest
         id: ctest
+        if: inputs.part == 1
         continue-on-error: true
         run: ctest --test-dir build -C ${{ inputs.build_type }} -E '^bahamut_test$' --output-on-failure --no-tests=error
 
@@ -157,11 +160,15 @@ jobs:
       - name: Run bahamut_test
         id: bahamut_test
         continue-on-error: true
+        # Ends before the job limit so the logs still upload.
+        timeout-minutes: 100
         shell: pwsh
         env:
           BUILD_TYPE: ${{ inputs.build_type }}
-          BAHAMUT_TEST_SKIP_NATIVE: ''
-          BAHAMUT_TEST_NATIVE_FILTER: ''
+          # Each process holds about 1 GB, and macOS runners have 3 cores and 7 GB.
+          NATIVE_SHARDS: ${{ runner.os == 'macOS' && 2 || 3 }}
+          LUA_SHARDS: ${{ runner.os == 'macOS' && 1 || 2 }}
+          PART: ${{ inputs.part }}/${{ inputs.parts }}
         run: |
           $candidates = @(
             "build/bin/$env:BUILD_TYPE/bahamut_test.exe",
@@ -173,8 +180,12 @@ jobs:
           if (-not $exe) {
             throw "bahamut_test binary not found; looked in: $($candidates -join ', ')"
           }
-          & "./$exe" --keep-going --retry 5 --output tests.ctrf.json
-          exit $LASTEXITCODE
+          python tools/parallel_tests.py --database $env:BAHAMUT_NETWORK_SQL_DATABASE --exe $exe --out out/ci-tests --shards $env:NATIVE_SHARDS --lua-shards $env:LUA_SHARDS --part $env:PART -- --keep-going --retry 5
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            Get-ChildItem out/ci-tests/*.log | Select-String -CaseSensitive -Pattern ' FAILED:|\[  FAILED  \]|crash report' -Context 12, 16 | Out-String -Width 400
+          }
+          exit $code
 
       # continue-on-error: a fork pull request token is read-only, so the
       # check and annotation writes fail there; the tests decide the result.
@@ -185,15 +196,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          report-path: ./tests.ctrf.json
+          report-path: ./out/ci-tests/lua[0-9]*.json
           github-report: true
           summary: true
           pull-request: false
           status-check: true
-          status-check-name: bahamut_test-${{ runner.os }}-${{ inputs.build_type }}
+          status-check-name: bahamut_test-${{ runner.os }}-${{ inputs.build_type }}-${{ inputs.part }}
           annotate: true
           upload-artifact: true
-          artifact-name: bahamut-test-ctrf-${{ runner.os }}-${{ inputs.build_type }}-${{ env.BAHAMUT_TEST_SOURCE_SHA }}
+          artifact-name: bahamut-test-ctrf-${{ runner.os }}-${{ inputs.build_type }}-${{ inputs.part }}-${{ env.BAHAMUT_TEST_SOURCE_SHA }}
 
       - name: Startup checks
         id: startup_checks
@@ -212,11 +223,13 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: bahamut-native-logs-${{ runner.os }}-${{ inputs.build_type }}-${{ env.BAHAMUT_TEST_SOURCE_SHA }}
+          name: bahamut-native-logs-${{ runner.os }}-${{ inputs.build_type }}-${{ inputs.part }}-${{ env.BAHAMUT_TEST_SOURCE_SHA }}
           path: |
             logs/*-server.log
             logs/bahamut_headless_client.log
             build/Testing/Temporary/LastTest.log
+            logs/crash/*.log
+            out/ci-tests/*.log
           if-no-files-found: ignore
 
       - name: Fail on test errors

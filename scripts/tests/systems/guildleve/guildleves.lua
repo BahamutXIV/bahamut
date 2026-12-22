@@ -59,6 +59,7 @@ describe('Guildleve global helpers', function()
                     else
                         joins = joins + 1
                     end
+
                     return true
                 end,
             })
@@ -84,6 +85,7 @@ describe('Guildleve global helpers', function()
                     {
                         joinLeaderGuildleve = function(_, checkOnly)
                             if checkOnly ~= true then joins = joins + 1 end
+
                             return true
                         end,
                     })
@@ -140,7 +142,13 @@ describe('Guildleve global helpers', function()
         bahamut.guildleve._byId[12401] = { contentScript = 'content/Battlecraft' }
         _G.getGuildleveData = function() return { factionId = 2, factionCreditReward = 10 } end
         local asked
-        local player = { getFactionCredits = function(_, faction) asked = faction return 345 end }
+        local player =
+        {
+            getFactionCredits = function(_, faction)
+                asked = faction
+                return 345
+            end,
+        }
         local ok, err = pcall(function()
             local play = bahamut.guildleve.playMenuPayload({ guildleveId = 12401, selectedDifficulty = 0 }, player)
             assert(play.factionId == 2 and play.areaFactionStanding == 345 and play.factionCreditReward == 10)
@@ -158,9 +166,13 @@ describe('Guildleve global helpers', function()
         _G.getGuildleveData = function() return { guildleveId = 12401, factionId = 2, factionCreditReward = 10 } end
         local asked
         local function playerClaimed(claimed)
-            return {
+            return
+            {
                 getFactionCredits = function() return 5 end,
-                hasClaimedGuildleve = function(_, id) asked = id return claimed end,
+                hasClaimedGuildleve = function(_, id)
+                    asked = id
+                    return claimed
+                end,
             }
         end
         local ok, err = pcall(function()
@@ -189,7 +201,7 @@ describe('Guildleve global helpers', function()
         for _, director in ipairs(
             {
                 { guildleveId = 12401, selectedDifficulty = 3, isPartyParticipant = true },
-                { guildleveId = 3200, selectedDifficulty = 3 },
+                { guildleveId = 3200,  selectedDifficulty = 3 },
                 { guildleveId = 12487, selectedDifficulty = 3 },
                 { guildleveId = 99999, selectedDifficulty = 3 },
             }) do
@@ -218,8 +230,8 @@ describe('Guildleve global helpers', function()
         local ok, err = pcall(function()
             for _, case in ipairs(
                 {
-                    { reply = { 4, 2 }, lowered = 1 },
-                    { reply = { 4, 3 }, lowered = 2 },
+                    { reply = { 4, 2 },  lowered = 1 },
+                    { reply = { 4, 3 },  lowered = 2 },
                     { reply = { 4, 4 } },
                     { reply = { 4, 5 } },
                     { reply = { 4, 0 } },
@@ -227,7 +239,7 @@ describe('Guildleve global helpers', function()
                     { reply = { 4, 6 } },
                     { reply = { 4 } },
                     { reply = { 1 } },
-                    { reply = { 4, 2 }, participant = true },
+                    { reply = { 4, 2 },  participant = true },
                 }) do
                 _G.callClientFunction = function() return unpack(case.reply) end
                 local lowered, message
@@ -285,9 +297,9 @@ describe('Guildleve global helpers', function()
         local ok, err = pcall(function()
             for _, case in ipairs(
                 {
-                    { canLink = true, choice = 2, linked = true },
+                    { canLink = true,  choice = 2, linked = true },
                     { canLink = false, choice = 2, linked = false },
-                    { canLink = true, choice = 1 },
+                    { canLink = true,  choice = 1 },
                 }) do
                 local sent, calls, failed = nil, {}, nil
                 _G.callClientFunction = function(_player, name, ...)
@@ -314,6 +326,7 @@ describe('Guildleve global helpers', function()
                     assert(table.concat(calls, ',') == 'check' and failed == nil)
                 end
             end
+
             -- Without a player the payload still sends Boolean false.
             assert(bahamut.guildleve.playMenuPayload({ guildleveId = 12401, selectedDifficulty = 0 }).canLeveLink == false)
         end)
@@ -425,6 +438,7 @@ describe('Guildleve global helpers', function()
         local ok, err = pcall(function()
             _G.callClientFunction = function(player, name)
                 if name == 'eventGLSelect' then return 0, 12487 end
+
                 error('an identity without content must not reach ' .. tostring(name))
             end
             bahamut.guildleve.selectAtCamp(
@@ -451,9 +465,11 @@ describe('Guildleve global helpers', function()
         local ok, err = pcall(function()
             _G.callClientFunction = function(_, name)
                 if name == 'eventGLSelect' then return 0, 12488 end
+
                 error('a held back leve must not reach ' .. tostring(name))
             end
-            local player = {
+            local player =
+            {
                 sendMessage = function() messages = messages + 1 end,
                 getZone = function() error('a held back leve must not create a Director') end,
             }

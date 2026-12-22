@@ -579,6 +579,7 @@ local function makeAction(source, target, command, params, state)
         if amount ~= nil and state.amountScale ~= nil then
             amount = amount * state.amountScale
         end
+
         if amount == nil then
             -- A status-only action shows its row once tryStatus lands the status.
             state.statusRowPending = true
@@ -936,6 +937,7 @@ local function makeAction(source, target, command, params, state)
             caster:pushActionResult(num(actionTarget.actorId, 0), 0, 0, false,
                 bahamut.hitEffect.STATUS_EFFECT_TYPE + statusId, 30328, action.param, 1, 1, 1)
         end
+
         return true
     end
 

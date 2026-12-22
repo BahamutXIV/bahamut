@@ -4,7 +4,7 @@
 -- helpers. No entity or engine state.
 -----------------------------------
 
-bahamut = bahamut or {}
+bahamut                        = bahamut or {}
 bahamut.utils                  = bahamut.utils or {}
 
 bahamut.utils.MAX_UINT16       = 65535

@@ -42,7 +42,9 @@ describe("Captain's Orders walkthrough", function()
         return bahamut.test.walkthrough.start(
             {
                 zoneId = limsa,
-                x = -752.530, y = 7.350, z = 382.140,
+                x = -752.530,
+                y = 7.350,
+                z = 382.140,
                 mainSkill = classId or bahamut.classId.MRD,
                 level = level or 36,
                 completed = prerequisite == false and {} or { bahamut.quest.class.marauder.TWO_MAN_CREW },

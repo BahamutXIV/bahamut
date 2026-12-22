@@ -9,8 +9,16 @@ describe('regional Guildleve publisher faction route', function()
     local function offer(id, level)
         return
         {
-            guildleveId = id, generation = '5', attemptState = 0, previouslyCompleted = false, faction = 1, level = level,
-            rewardItem1 = 1000001, rewardQuantity1 = 100, rewardItem2 = 0, rewardQuantity2 = 0,
+            guildleveId = id,
+            generation = '5',
+            attemptState = 0,
+            previouslyCompleted = false,
+            faction = 1,
+            level = level,
+            rewardItem1 = 1000001,
+            rewardQuantity1 = 100,
+            rewardItem2 = 0,
+            rewardQuantity2 = 0,
         }
     end
 
@@ -56,20 +64,21 @@ describe('regional Guildleve publisher faction route', function()
             end,
         }
         for name, value in pairs(playerFields or {}) do player[name] = value end
+
         local step = 0
         local env = setmetatable(
-        {
-            getWorldMaster = function() return 'world' end,
-            callClientFunction = function(owner, functionName, ...)
-                assert(owner == player)
-                step = step + 1
-                local reply = replies[step]
-                assert(reply ~= nil and reply[1] == functionName,
-                    'unexpected client call ' .. functionName .. ' at step ' .. step)
-                log[#log + 1] = { 'client', functionName, ... }
-                return unpack(reply, 2)
-            end,
-        }, { __index = _G })
+            {
+                getWorldMaster = function() return 'world' end,
+                callClientFunction = function(owner, functionName, ...)
+                    assert(owner == player)
+                    step = step + 1
+                    local reply = replies[step]
+                    assert(reply ~= nil and reply[1] == functionName,
+                        'unexpected client call ' .. functionName .. ' at step ' .. step)
+                    log[#log + 1] = { 'client', functionName, ... }
+                    return unpack(reply, 2)
+                end,
+            }, { __index = _G })
         setfenv(chunk, env)
         chunk().onEventStarted(player, nil)
         assert(step == #replies, 'the client script was not fully consumed')
@@ -81,6 +90,7 @@ describe('regional Guildleve publisher faction route', function()
         for _, entry in ipairs(log) do
             if entry[1] == kind and (detail == nil or entry[2] == detail) then found[#found + 1] = entry end
         end
+
         return found
     end
 
@@ -95,12 +105,12 @@ describe('regional Guildleve publisher faction route', function()
     it('shows only the chosen level directly as cards and accepts from the original pack position', function()
         local log = run(
             {
-                { 'eventTalkType', 0x29, 30 },
-                { 'eventTalkCard', 1 },
-                { 'eventTalkDetail', true },
+                { 'eventTalkType',      0x29, 30 },
+                { 'eventTalkCard',      1 },
+                { 'eventTalkDetail',    true },
                 { 'eventTalkAfterOffer' },
-                { 'eventTalkCard', -1 },
-                { 'eventTalkType', 8 },
+                { 'eventTalkCard',      -1 },
+                { 'eventTalkType',      8 },
             })
         assert(#entries(log, 'client', 'eventTalkPack') == 0, 'faction cards skip the pack choice')
         local cards = entries(log, 'client', 'eventTalkCard')[1]
@@ -112,12 +122,12 @@ describe('regional Guildleve publisher faction route', function()
     it('keeps the original positions when the level filter leaves holes', function()
         local log = run(
             {
-                { 'eventTalkType', 0x29, 50 },
-                { 'eventTalkCard', 6 },
-                { 'eventTalkDetail', true },
+                { 'eventTalkType',      0x29, 50 },
+                { 'eventTalkCard',      6 },
+                { 'eventTalkDetail',    true },
                 { 'eventTalkAfterOffer' },
-                { 'eventTalkCard', -1 },
-                { 'eventTalkType', 8 },
+                { 'eventTalkCard',      -1 },
+                { 'eventTalkType',      8 },
             })
         local cards = entries(log, 'client', 'eventTalkCard')[1]
         assert(cards[3] == nil, 'the level 40 card in position 1 is filtered out')
@@ -178,6 +188,7 @@ describe('regional Guildleve publisher faction route', function()
                         if returned.visits == 1 then
                             visit.packs[62][1].attemptState = 3
                         end
+
                         return visit
                     end,
                     returnRegionalGuildleve = function(_self, id)
@@ -195,11 +206,11 @@ describe('regional Guildleve publisher faction route', function()
         it('returns the failed leve when the retry is declined and the abandon confirmed', function()
             local returned = failedRun(
                 {
-                    { 'eventTalkType', 0x29, 30 },
-                    { 'eventTalkCard', 1 },
-                    { 'eventTalkDetail', true },
-                    { 'askRetryRegionalleve', 2, 1 },
-                    { 'eventTalkType', 8 },
+                    { 'eventTalkType',        0x29, 30 },
+                    { 'eventTalkCard',        1 },
+                    { 'eventTalkDetail',      true },
+                    { 'askRetryRegionalleve', 2,    1 },
+                    { 'eventTalkType',        8 },
                 }, true)
             assert(#returned == 1 and returned[1] == 1004, 'the failed leve is returned')
             assert(returned.accept == nil, 'a return does not accept the card again')
@@ -209,16 +220,16 @@ describe('regional Guildleve publisher faction route', function()
         it('offers a fresh accept on the returned card from the re-read visit', function()
             local returned = failedRun(
                 {
-                    { 'eventTalkType', 0x29, 30 },
-                    { 'eventTalkCard', 1 },
-                    { 'eventTalkDetail', true },
-                    { 'askRetryRegionalleve', 2, 1 },
-                    { 'eventTalkType', 0x29, 30 },
-                    { 'eventTalkCard', 1 },
-                    { 'eventTalkDetail', true },
+                    { 'eventTalkType',        0x29, 30 },
+                    { 'eventTalkCard',        1 },
+                    { 'eventTalkDetail',      true },
+                    { 'askRetryRegionalleve', 2,    1 },
+                    { 'eventTalkType',        0x29, 30 },
+                    { 'eventTalkCard',        1 },
+                    { 'eventTalkDetail',      true },
                     { 'eventTalkAfterOffer' },
-                    { 'eventTalkCard', -1 },
-                    { 'eventTalkType', 8 },
+                    { 'eventTalkCard',        -1 },
+                    { 'eventTalkType',        8 },
                 }, true)
             assert(returned.accept ~= nil and returned.accept[3] == 1004 and returned.accept[4] == false,
                 'the second choice is a fresh accept, not a retry')
@@ -228,15 +239,16 @@ describe('regional Guildleve publisher faction route', function()
             local visits = 0
             local log = run(
                 {
-                    { 'eventTalkType', 0x29, 30 },
-                    { 'eventTalkCard', 1 },
-                    { 'eventTalkDetail', true },
-                    { 'askRetryRegionalleve', 2, 1 },
+                    { 'eventTalkType',        0x29, 30 },
+                    { 'eventTalkCard',        1 },
+                    { 'eventTalkDetail',      true },
+                    { 'askRetryRegionalleve', 2,    1 },
                 },
                 {
                     visitGuildlevePublisher = function()
                         visits = visits + 1
                         if visits > 1 then return nil end
+
                         local visit = factionVisit()
                         visit.packs[62][1].attemptState = 3
                         return visit
@@ -250,12 +262,12 @@ describe('regional Guildleve publisher faction route', function()
         it('keeps the failed leve when the abandon prompt is declined', function()
             local returned = failedRun(
                 {
-                    { 'eventTalkType', 0x29, 30 },
-                    { 'eventTalkCard', 1 },
-                    { 'eventTalkDetail', true },
-                    { 'askRetryRegionalleve', 2, 2 },
-                    { 'eventTalkCard', -1 },
-                    { 'eventTalkType', 8 },
+                    { 'eventTalkType',        0x29, 30 },
+                    { 'eventTalkCard',        1 },
+                    { 'eventTalkDetail',      true },
+                    { 'askRetryRegionalleve', 2,    2 },
+                    { 'eventTalkCard',        -1 },
+                    { 'eventTalkType',        8 },
                 }, true)
             assert(#returned == 0 and returned.accept == nil)
         end)
@@ -263,13 +275,13 @@ describe('regional Guildleve publisher faction route', function()
         it('still retries on result 1', function()
             local returned = failedRun(
                 {
-                    { 'eventTalkType', 0x29, 30 },
-                    { 'eventTalkCard', 1 },
-                    { 'eventTalkDetail', true },
+                    { 'eventTalkType',        0x29, 30 },
+                    { 'eventTalkCard',        1 },
+                    { 'eventTalkDetail',      true },
                     { 'askRetryRegionalleve', 1 },
                     { 'eventTalkAfterOffer' },
-                    { 'eventTalkCard', -1 },
-                    { 'eventTalkType', 8 },
+                    { 'eventTalkCard',        -1 },
+                    { 'eventTalkType',        8 },
                 }, true)
             assert(#returned == 0)
             assert(returned.accept ~= nil and returned.accept[4] == true, 'result 1 is a paid retry')
@@ -278,12 +290,12 @@ describe('regional Guildleve publisher faction route', function()
         it('tells the player and does not accept when the native return refuses', function()
             local returned, log = failedRun(
                 {
-                    { 'eventTalkType', 0x29, 30 },
-                    { 'eventTalkCard', 1 },
-                    { 'eventTalkDetail', true },
-                    { 'askRetryRegionalleve', 2, 1 },
-                    { 'eventTalkCard', -1 },
-                    { 'eventTalkType', 8 },
+                    { 'eventTalkType',        0x29, 30 },
+                    { 'eventTalkCard',        1 },
+                    { 'eventTalkDetail',      true },
+                    { 'askRetryRegionalleve', 2,    1 },
+                    { 'eventTalkCard',        -1 },
+                    { 'eventTalkType',        8 },
                 }, false)
             assert(#returned == 1 and returned.accept == nil)
             assert(#entries(log, 'message', 'The guildleve could not be returned.') == 1)
@@ -294,11 +306,13 @@ describe('regional Guildleve publisher faction route', function()
     it('handles every special result from 44 to 52 without ending the event', function()
         for choice = 44, 52 do
             run({ { 'eventTalkType', choice }, { 'eventTalkType', 8 } },
-                { visitGuildlevePublisher = function()
-                    local visit = factionVisit()
-                    visit.packs = {}
-                    return visit
-                end })
+                {
+                    visitGuildlevePublisher = function()
+                        local visit = factionVisit()
+                        visit.packs = {}
+                        return visit
+                    end,
+                })
         end
     end)
 end)

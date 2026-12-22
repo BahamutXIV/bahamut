@@ -1926,7 +1926,6 @@ TEST_CASE("production Garthrite repair-all asks once and settles every item toge
     constexpr std::uint32_t kSallet    = 8011608U;
     constexpr std::uint32_t kGauntlets = 8070112U;
     constexpr std::array    kPieces{ kHora, kSallet, kGauntlets, kBelt };
-    constexpr std::array    kPrices{ 3U, 90U, 250U, 23U };
     constexpr std::uint32_t kTotal = 3U + 90U + 250U + 23U;
     const std::uint32_t     gil    = GENERATE_COPY(kTotal - 1U, kTotal + 10U);
     const bool              accept = GENERATE(true, false);
@@ -5325,7 +5324,7 @@ TEST_CASE("production Journal Retry restarts only a Failed regional Guildleve fo
         {
             CHECK(rows[0].state == State::Accepted);
             CHECK(rows[0].attemptCount == 3);
-            CHECK(rows[0].rewardGil == (entry.charged ? 8684 : 700)); // A charged retry quotes the placed leve again.
+            CHECK(rows[0].rewardGil == (entry.charged ? 8684U : 700U)); // A charged retry quotes the placed leve again.
             CHECK(rows[0].historyBonus == 0);
             CHECK_FALSE(refused(result));
         }

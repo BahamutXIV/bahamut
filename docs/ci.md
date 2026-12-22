@@ -9,6 +9,7 @@ CI applies [testing.md](testing.md) and
 | Event | Workflow | Purpose |
 |---|---|---|
 | Pull request to `main` or `develop` | `pr_checks.yml` | Sanity checks, then Windows, Ubuntu and macOS Debug builds and tests |
+| Push to `develop` | `develop_cache.yml` | Debug builds that fill the compiler cache for new pull requests |
 | Push to `main` | `build.yml` | Build Windows and macOS Release artifacts |
 | Completed `Builds` run | `test.yml` | Sanity checks and native tests against those exact Release artifacts; a run that did not succeed fails the workflow |
 | Completed `Tests` run | `deploy.yml` | For main, build, publish, and deploy images for the tested commit; a run that did not succeed fails the workflow |
@@ -25,7 +26,9 @@ the artifact from that exact run. Tests do not rebuild Release.
 
 Pull requests build and test Debug on all three native platforms in one
 workflow. Every required build must succeed before the test matrix starts.
-Each test consumes its matching build artifact. A separate Linux `Modules
+Each test consumes its matching build artifact. Several test jobs per platform
+each run one part of `bahamut_test`, and part 1 also runs CTest and Startup
+Checks. A separate Linux `Modules
 Build` job compiles with the `example` content module listed and uploads
 nothing. Matrix failures retain sibling
 results. Main Tests records one tested-commit marker only after sanity and every
@@ -33,12 +36,13 @@ required Windows/macOS Release test leg succeed.
 
 ## Test reporting
 
-The runner executes CTest helpers, then runs `bahamut_test` with keep-going,
-five retries for Lua/runtime cases, and CTRF output. The CTRF reporter publishes
-the summary, annotations, status check, and report artifact. The reporter step
+The runner executes CTest helpers, then runs `bahamut_test` through
+`tools/parallel_tests.py` with keep-going, five retries for Lua/runtime cases,
+and one CTRF report per Lua process. The CTRF reporter publishes the summary, annotations, status check, and report artifact. The reporter step
 continues on error because a pull request from a fork has a read-only token.
 The test steps decide the job result. Native Catch2
-failures are not retried.
+failures are not retried. The `bahamut_test` step ends before the job limit so its logs
+still upload.
 
 The reusable test runner provisions MariaDB, Connector/C, Python dependencies
 and native runtime libraries before the suite. It creates a dedicated schema
@@ -47,11 +51,12 @@ variable. The test account can create the seed suite's separate scratch schema.
 Cleanup drops only the schema recorded as created by that job, including after
 suite or startup failures. The disposable hosted runner owns MariaDB's lifetime.
 
-After both suites pass, Startup Checks launches the service stack and headless
+After both suites pass in part 1, Startup Checks launches the service stack and headless
 protocol smoke with at most three attempts of ten minutes. It stops its owned service children.
 The runner restores downloaded Unix executable permissions before tests.
 CTRF and native log artifact names include the OS, configuration and source
-commit. Logs retain the CTest result and service/headless startup boundaries.
+commit. Logs retain the CTest result, each test process's output and
+service/headless startup boundaries.
 
 ## Runners and caches
 
@@ -60,6 +65,10 @@ builds use Actions cache entries for the BuildKit CMake and ccache mounts. Cache
 the tested commit or selected checks.
 
 The PR matrix selects Windows/MSVC, Ubuntu/GCC and macOS/AppleClang Debug.
+The CI presets compile Debug with optimization to keep test time down.
+Assertions stay on, and Windows keeps the debug runtime but not the `/RTC1`
+checks. `SOL_IN_DEBUG_DETECTED` keeps the sol2 debug checks on in optimized
+Linux and macOS builds.
 Main builds and tests select Windows and macOS Release. Sanity checks use
 Ubuntu. The reusable jobs provision each selected native platform, and their
 platform branches define job configuration.

@@ -78,7 +78,6 @@
 ---@field activationEnmity? integer
 ---@field aoeOverride? table
 
-
 ---@class BahamutAbilityScript : BahamutActionLeafMetadata
 ---@field onBattleCommand? fun(source: BahamutActionActor, target: BahamutActionTarget, command: BahamutBattleCommand)
 ---@field onAbilityPrepare? fun(caster: BahamutActionActor, target: BahamutActionTarget, params: BahamutActionAbility): integer

@@ -7,7 +7,7 @@
 local spellObject = {}
 
 -- Regen heals friends; Sacred Prism turns it into an area around its target.
-spellObject.targetPolicy = "friendly"
+spellObject.targetPolicy = 'friendly'
 spellObject.areaConversion = true
 
 function spellObject.onSpellCast(caster, target, params, action, actionContainer)

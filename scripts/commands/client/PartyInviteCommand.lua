@@ -12,6 +12,7 @@ function commandObject.onEventStarted(player, actor, triggerName, name, arg1, ar
     if type(name) == 'string' and name ~= '' then
         target = name
     end
+
     target = bahamut.eventActor.idOf(target)
 
     if target ~= nil then

@@ -31,8 +31,8 @@ local dialogueIntervalSeconds = 20 -- dawdle/guidance rate limit
 local escortLimitMinutes = 30
 local escortLimitSeconds = escortLimitMinutes * 60
 
-local hurtHpRatio = 0.5         -- at/below -> sisipuHurt
-local closeHpRatio = 0.85       -- at/below -> waveClose
+local hurtHpRatio = 0.5     -- at/below -> sisipuHurt
+local closeHpRatio = 0.85   -- at/below -> waveClose
 
 local ringMoveEpsilon = 0.5 -- ring displacement below this is not worth a move or a marker refresh
 
@@ -65,8 +65,8 @@ function content.onCreate(starterPlayer, contentArea, director)
         tickCount = 0,             -- counted ticks; elapsed = tickCount * tickSeconds
         lastDialogueSeconds = nil, -- shared dawdle/guidance rate limit
         lastNear = 0,              -- contested mob count last tick (wave-outcome action)
-        sawEscort = false,        -- Sisipu observed alive at least once (death detection)
-        waveEscortFought = false, -- Sisipu engaged this wave (thank-you variant)
+        sawEscort = false,         -- Sisipu observed alive at least once (death detection)
+        waveEscortFought = false,  -- Sisipu engaged this wave (thank-you variant)
         trailInit = false,
         mobsLive = {},
         mobsEngaged = {},

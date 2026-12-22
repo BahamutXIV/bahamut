@@ -135,7 +135,9 @@ quest.onEventStarted = function(player, actor)
 
     quest:delegate(player, activeQuest, from == 30 and 'processEvent040' or 'processEvent070')
     if not advance(player, activeQuest, from, from == 30 and 40 or 70,
-        from == 30 and 'morys:escorted' or 'dreadwolves:defeated') then return end
+            from == 30 and 'morys:escorted' or 'dreadwolves:defeated') then
+        return
+    end
 
     player:sendGameMessage(getWorldMaster(), bahamut.gameMessage.UNBOUND_FROM_DUTY, bahamut.messageType.SYSTEM)
     player:endEvent()

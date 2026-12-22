@@ -128,6 +128,7 @@ local function vairemontOnTrigger(player, npc, activeQuest)
     if quest:advanceOwned(player, activeQuest, 15, 20, 3, 'letter:delivered') then
         player:getItemPackage(bahamut.inventoryLocation.KEYITEMS):removeItem(bahamut.item.SEALED_CORRESPONDENCE, 1)
     end
+
     player:endEvent()
 end
 
@@ -195,9 +196,15 @@ quest.sections =
     { check = function(player, prog) return prog == 10 end, [bahamut.zone.COERTHAS_EASTERN_LOWLANDS] = { ['Arc300_Owls_Nest'] = { onPush = newScene('processEvent015', 10, 15, 2, 'owlsNest:arrived') } } },
     { check = function(player, prog) return prog == 15 end, [bahamut.zone.COERTHAS_EASTERN_LOWLANDS] = { ['Arc300_Vairemont'] = { onTrigger = vairemontOnTrigger } } },
     { check = function(player, prog) return prog == 20 end, [bahamut.zone.COERTHAS_EASTERN_LOWLANDS] = { ['Arc300_Keelty_Owls_Nest'] = { onTrigger = newScene('processEvent027', 20, 27, 4, 'keelty:search') } } },
-    { check = function(player, prog) return prog == 27 end, [bahamut.zone.COERTHAS_EASTERN_LOWLANDS] = { ['Arc300_Keelty_Owls_Nest'] = { onTrigger = newScene('processEvent030', 27, 30, 5, 'keelty:questioned') } } },
-    { check = function(player, prog) return prog == 30 or prog == 40 end, [bahamut.zone.NORTH_SHROUD] = { ['Arc300_Ambush_Entry'] = { onPush = ambushOnPush } } },
-    { check = function(player, prog) return prog == 45 end, [bahamut.zone.NORTH_SHROUD] = { ['Arc300_Keelty_Aftermath'] = { onTrigger = newScene('processEvent050', 45, 50, 7, 'keelty:echo') } } },
+    {
+        check = function(player, prog) return prog == 27 end,
+        [bahamut.zone.COERTHAS_EASTERN_LOWLANDS] =
+        {
+            ['Arc300_Keelty_Owls_Nest'] = { onTrigger = newScene('processEvent030', 27, 30, 5, 'keelty:questioned') },
+        },
+    },
+    { check = function(player, prog) return prog == 30 or prog == 40 end,                           [bahamut.zone.NORTH_SHROUD] = { ['Arc300_Ambush_Entry'] = { onPush = ambushOnPush } } },
+    { check = function(player, prog) return prog == 45 end,                                         [bahamut.zone.NORTH_SHROUD] = { ['Arc300_Keelty_Aftermath'] = { onTrigger = newScene('processEvent050', 45, 50, 7, 'keelty:echo') } } },
     { check = function(player, prog) return prog == 50 and quest:meetsLevelRequirement(player) end, [bahamut.zone.GRIDANIA_206] = { ['Nonolato'] = { onSpawnGraphic = bahamut.questGraphic.COMPLETE, onTrigger = nonolatoClearOnTrigger } } },
 }
 

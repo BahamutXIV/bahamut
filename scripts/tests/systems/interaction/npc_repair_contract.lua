@@ -620,8 +620,12 @@ describe('NPC repair contract', function()
     local function gear(itemId, durability, slot)
         return
         {
-            itemId = itemId, durability = durability, slot = slot,
-            serverItemId = tostring(slot), quantity = 1, quality = 1,
+            itemId = itemId,
+            durability = durability,
+            slot = slot,
+            serverItemId = tostring(slot),
+            quantity = 1,
+            quality = 1,
         }
     end
 

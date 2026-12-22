@@ -30,10 +30,10 @@ local engageDelaySeconds = 5
 local reminders =
 {
     { bahamut.gameMessage.TIME_REMAINING, dutyLimitMinutes, at = engageDelaySeconds },
-    { bahamut.gameMessage.TIME_REMAINING, 20, at = dutyLimitSeconds - 20 * 60 },
-    { bahamut.gameMessage.TIME_REMAINING, 10, at = dutyLimitSeconds - 10 * 60 },
-    { bahamut.gameMessage.TIME_REMAINING, 5, at = dutyLimitSeconds - 5 * 60 },
-    { secondsRemainingMessageId, 30, at = dutyLimitSeconds - 30 },
+    { bahamut.gameMessage.TIME_REMAINING, 20,               at = dutyLimitSeconds - 20 * 60 },
+    { bahamut.gameMessage.TIME_REMAINING, 10,               at = dutyLimitSeconds - 10 * 60 },
+    { bahamut.gameMessage.TIME_REMAINING, 5,                at = dutyLimitSeconds - 5 * 60 },
+    { secondsRemainingMessageId,          30,               at = dutyLimitSeconds - 30 },
 }
 -- Retail starts the Ifrit scene 20 to 38 s after the last kill (5bcdxpR9cIs 00:19:20 to 00:19:50, BaY6LiLrvWw 00:07:24).
 local settleDelaySeconds = 25

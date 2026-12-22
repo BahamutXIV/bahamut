@@ -22,16 +22,18 @@ describe('Proceed with Caution walkthrough', function()
     local prefix = 'Quest[110654]'
     local watchers =
     {
-        { name = 'Etc1g0_Watcher_1', class = 1090193, x = 390.000, y = 5.000, z = -532.000, milestone = 'watcher:first' },
-        { name = 'Etc1g0_Watcher_2', class = 1090194, x = 55.000, y = 20.500, z = -709.000, milestone = 'watcher:second' },
-        { name = 'Etc1g0_Watcher_3', class = 1090195, x = -193.780, y = 3.600, z = -995.770, milestone = 'watcher:third' },
+        { name = 'Etc1g0_Watcher_1', class = 1090193, x = 390.000,  y = 5.000,  z = -532.000, milestone = 'watcher:first' },
+        { name = 'Etc1g0_Watcher_2', class = 1090194, x = 55.000,   y = 20.500, z = -709.000, milestone = 'watcher:second' },
+        { name = 'Etc1g0_Watcher_3', class = 1090195, x = -193.780, y = 3.600,  z = -995.770, milestone = 'watcher:third' },
     }
 
     local function start(level)
         return bahamut.test.walkthrough.start(
             {
                 zoneId = bahamut.zone.GRIDANIA_206,
-                x = -201.360, y = 17.990, z = -1469.750,
+                x = -201.360,
+                y = 17.990,
+                z = -1469.750,
                 mainSkill = 3,
                 level = level or 10,
                 gmLevel = 3,

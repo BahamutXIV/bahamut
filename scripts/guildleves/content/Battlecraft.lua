@@ -8,7 +8,7 @@
 -- hostiles.
 -----------------------------------
 
-local content = GuildleveContent:new{ name = 'GuildleveBattlecraft' }
+local content = GuildleveContent:new { name = 'GuildleveBattlecraft' }
 
 -- The native area owner binds the attempt to this definition's route.
 function content.definitionFor(player)
@@ -804,6 +804,7 @@ local function syncSupply(state, guildleve)
     if not state.away then
         state.supplyResync = false
     end
+
     if state.syncedCharges == state.charges and not resync then
         return
     end
@@ -1050,6 +1051,7 @@ local function createDirected(player, area, director, definition)
     if data.supply ~= nil then
         spawnAll(state, area, director, data.supply.ids)
     end
+
     for index, spawnId in ipairs(definition.markerIds) do
         local anchor = getWorldManager():spawnBattleNpcById(spawnId, area)
         assert(anchor ~= nil, 'Guildleve circle anchor failed to spawn')

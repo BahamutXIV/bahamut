@@ -2,7 +2,8 @@ local effectObject = {}
 
 -- hit.amount selects the one request the hook makes, so a refusal is never
 -- masked by a second request of the same kind.
-local cases = {
+local cases =
+{
     [1] = function(requests) requests.healHp(1.5) end,
     [2] = function(requests) requests.healHp(-1) end,
     [3] = function(requests) requests.healHp(0 / 0) end,

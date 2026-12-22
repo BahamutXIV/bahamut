@@ -45,6 +45,7 @@ local function evaluateHistory(player)
         if confirmation ~= true then
             return false
         end
+
         local outcome = player:acceptGuildleveHistoryBonus(bonus.guildleveId)
         if outcome ~= nil and outcome.refusal == 'noAllowance' then
             player:sendGameMessage(getWorldMaster(), bahamut.gameMessage.M50_HAVE_RUN_OUT_LEVE_ALLOWANCES,
@@ -54,6 +55,7 @@ local function evaluateHistory(player)
             player:sendMessage(bahamut.messageType.SYSTEM, '', 'The guildleve offer could not be accepted.')
             return false
         end
+
         callClientFunction(player, 'eventTalkAfterOffer')
         player:sendGameMessage(getWorldMaster(), MSG_LEVE_ALLOWANCE_REMAINING, bahamut.messageType.SYSTEM,
             outcome.allowance)
@@ -139,6 +141,7 @@ entity.onEventStarted = function(player, npc)
                         else
                             player:sendMessage(bahamut.messageType.SYSTEM, '', 'The guildleve allowance service is unavailable.')
                         end
+
                         return true
                     end
 
@@ -160,9 +163,11 @@ entity.onEventStarted = function(player, npc)
                                 if balance ~= nil then
                                     visit.credits[offer.faction] = math.max(0, balance - outcome.creditsSpent)
                                 end
+
                                 player:sendMessage(bahamut.messageType.SYSTEM, '', string.format(
                                     'Faction credits spent: %d.', outcome.creditsSpent))
                             end
+
                             if outcome.charged then
                                 callClientFunction(player, 'eventTalkAfterOffer')
                                 player:sendGameMessage(getWorldMaster(), MSG_LEVE_ALLOWANCE_REMAINING,
@@ -201,6 +206,7 @@ entity.onEventStarted = function(player, npc)
         if range == nil or range.firstPack == nil or range.firstPack <= 0 then
             return
         end
+
         for packId = range.firstPack, range.lastPack or 0 do
             local pack = visit.packs[packId]
             if pack ~= nil then
@@ -212,6 +218,7 @@ entity.onEventStarted = function(player, npc)
                         any = true
                     end
                 end
+
                 if any and browseCards(packId, shown) then
                     return true
                 end
@@ -222,6 +229,7 @@ entity.onEventStarted = function(player, npc)
     local function listed(ids)
         local set = {}
         for _, id in ipairs(ids) do set[id] = true end
+
         return function(offer) return set[offer.guildleveId] == true end
     end
 

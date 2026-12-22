@@ -10,6 +10,7 @@ local function recorder()
             calls[#calls + 1] = { name = name, value = value }
         end
     end
+
     return requests, calls
 end
 

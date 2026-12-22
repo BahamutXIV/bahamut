@@ -53,9 +53,9 @@ end
 -- The log order is objective -> bound -> timer (yryB7DxHg48 2:03-2:13, gLFUoKLFnHw 4:05-4:11).
 local entryLines =
 {
-    { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, waves[1].leader, waves[1].group and #waves[1].spawns or 1 },
+    { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, waves[1].leader,  waves[1].group and #waves[1].spawns or 1 },
     { bahamut.gameMessage.BOUND_BY_DUTY },
-    { bahamut.gameMessage.TIME_REMAINING, dutyLimitMinutes, at = timerLineSeconds },
+    { bahamut.gameMessage.TIME_REMAINING,         dutyLimitMinutes, at = timerLineSeconds },
 }
 
 function content.onCreate(starterPlayer, contentArea, director)

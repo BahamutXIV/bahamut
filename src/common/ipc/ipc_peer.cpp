@@ -319,7 +319,10 @@ bool IpcPeer::ProcessBootstrap(const Ipp& ipp, const IpcEnvelope& envelope, std:
                               Activate(ipp, peer);
                               return true;
                           }
-                          return false;
+                          else
+                          {
+                              return false;
+                          }
                       },
                       envelope.message);
 }

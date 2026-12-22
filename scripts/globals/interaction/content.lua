@@ -256,7 +256,7 @@ function Content:sendReminders(run, area, elapsed, reminders)
         {
             { timeRemaining, 20, at = 600 },
             { timeRemaining, 10, at = 1200 },
-            { timeRemaining, 5, at = 1500 },
+            { timeRemaining, 5,  at = 1500 },
         }
     end
 

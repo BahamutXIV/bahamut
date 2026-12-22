@@ -26,9 +26,9 @@ local reminders =
     -- Retail 20-minute reminder (Y_rJ4M19Bds 00:13:45); 10/5 are sibling-duty calibration.
     { bahamut.gameMessage.TIME_REMAINING, 20, at = dutyLimitSeconds - 20 * 60 },
     { bahamut.gameMessage.TIME_REMAINING, 10, at = dutyLimitSeconds - 10 * 60 },
-    { bahamut.gameMessage.TIME_REMAINING, 5, at = dutyLimitSeconds - 5 * 60 },
+    { bahamut.gameMessage.TIME_REMAINING, 5,  at = dutyLimitSeconds - 5 * 60 },
     -- Retail 30-second reminder precedes unbind (6OEydPWGAUo 00:00:10, 00:00:40).
-    { secondsRemainingMessageId, 30, at = dutyLimitSeconds - 30 },
+    { secondsRemainingMessageId,          30, at = dutyLimitSeconds - 30 },
 }
 -- Failure restores the mesa journal phase; Prog keeps spent milestones.
 local retryPhase = 20
@@ -227,8 +227,10 @@ local entryLines =
     { bahamut.gameMessage.BOUND_BY_DUTY },
     {
         objectiveMessageId,
-        bahamut.displayName.AMALJAA_DRUBBER_3206503, bannerCount,
-        bahamut.displayName.IXALI_SWORDFIGHTER_3206404, bannerCount,
+        bahamut.displayName.AMALJAA_DRUBBER_3206503,
+        bannerCount,
+        bahamut.displayName.IXALI_SWORDFIGHTER_3206404,
+        bannerCount,
     },
     { bahamut.gameMessage.TIME_REMAINING, dutyLimitMinutes },
 }

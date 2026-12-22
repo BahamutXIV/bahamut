@@ -124,7 +124,7 @@ end
 -- reset
 -----------------------------------
 
-local cities        =
+local cities       =
 {
     limsa =
     {
@@ -144,7 +144,7 @@ local cities        =
 }
 
 -- Every city's chain continues into these.
-local sharedQuests  =
+local sharedQuests =
 {
     msq.FADE_TO_WHITE,
     msq.TOGETHER_WE_STAND,

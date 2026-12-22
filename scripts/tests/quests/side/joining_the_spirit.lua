@@ -21,7 +21,9 @@ describe('Joining the Spirit walkthrough', function()
         return bahamut.test.walkthrough.start(
             {
                 zoneId = bahamut.zone.CENTRAL_THANALAN,
-                x = 255.596, y = 248.700, z = -1030.060,
+                x = 255.596,
+                y = 248.700,
+                z = -1030.060,
                 mainSkill = classId or bahamut.classId.MIN,
                 level = level or 18,
                 gmLevel = 3,

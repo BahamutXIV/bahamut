@@ -35,7 +35,7 @@ local entryLines =
 {
     { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.CHARLEDORE_THE_STEADFAST, #spawnIds },
     { bahamut.gameMessage.BOUND_BY_DUTY },
-    { bahamut.gameMessage.TIME_REMAINING, dutyLimitMinutes, at = timeLineDelaySeconds },
+    { bahamut.gameMessage.TIME_REMAINING,         dutyLimitMinutes,                             at = timeLineDelaySeconds },
 }
 
 function content.onCreate(starterPlayer, contentArea, director)

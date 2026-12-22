@@ -73,7 +73,7 @@ local objectiveMessageId = 51004
 local entryLines =
 {
     { bahamut.gameMessage.BOUND_BY_DUTY },
-    { objectiveMessageId, bahamut.item.PODLING, 0 },
+    { objectiveMessageId,                 bahamut.item.PODLING, 0 },
     { bahamut.gameMessage.TIME_REMAINING, dutyLimitMinutes },
 }
 

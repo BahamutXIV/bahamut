@@ -11,7 +11,7 @@ local function loadCommand(name, bahamutFields, worldManager)
         env[global] = _G[global]
     end
 
-    env.bahamut           = { messageType = bahamut.messageType }
+    env.bahamut = { messageType = bahamut.messageType }
     for key, value in pairs(bahamutFields or {}) do
         env.bahamut[key] = value
     end
@@ -109,8 +109,13 @@ describe('checkinstance GM command', function()
     it('reports another player from their content state without the roster', function()
         local other = newOther(
             {
-                contentGroupId = 4242, privateAreaName = 'SimpleContent30010', privateAreaType = 1, zoneId = 193,
-                contentAreaId = 4, directorActorId = 0xA0F00456, directorPath = 'Quest/QuestDirectorMan0g001',
+                contentGroupId = 4242,
+                privateAreaName = 'SimpleContent30010',
+                privateAreaType = 1,
+                zoneId = 193,
+                contentAreaId = 4,
+                directorActorId = 0xA0F00456,
+                directorPath = 'Quest/QuestDirectorMan0g001',
                 directorRunId = 11,
             })
         local named = loadCommand('checkinstance', catalog, { getPCInWorld = function(_self, name) return name == 'Limsa Test' and other or nil end })
@@ -192,7 +197,7 @@ describe('instance status', function()
     it('reports which forced outcomes the private area allows', function()
         for _, case in ipairs(
             {
-                { 'SimpleContent30010', 'forced win allowed, forced fail not allowed' },
+                { 'SimpleContent30010',    'forced win allowed, forced fail not allowed' },
                 { 'SimpleContentArc20001', 'forced win allowed, forced fail allowed' },
                 { 'PrivateAreaMasterPast', 'forced win not allowed, forced fail not allowed' },
             }) do
@@ -274,16 +279,17 @@ describe('director GM command', function()
 
     it('finds the Lesser Ifrit director through the held quest', function()
         local found = {}
-        local _, env = loadCommand('director', {
-            instance = { entries = {} },
-            instanceRaid = { defs = {} },
-            itKillsWithFire =
+        local _, env = loadCommand('director',
             {
-                getHeldQuest = function()
-                    return { contentAreas = { ifrit = { content = 'SimpleContentGcLesserIfrit', director = 'InstanceRaid/InstanceRaidLesserIfrit' } } }
-                end,
-            },
-        })
+                instance = { entries = {} },
+                instanceRaid = { defs = {} },
+                itKillsWithFire =
+                {
+                    getHeldQuest = function()
+                        return { contentAreas = { ifrit = { content = 'SimpleContentGcLesserIfrit', director = 'InstanceRaid/InstanceRaidLesserIfrit' } } }
+                    end,
+                },
+            })
         local director = {}
         found.director = env.bahamut.gmCommands.contentDirector(newPlayer({},
             {
@@ -295,16 +301,17 @@ describe('director GM command', function()
 
     before_each(function()
         messages = {}
-        command = loadCommand('director', {
-            instance = { entries = { ['tutorial-gridania'] = { contentName = 'SimpleContent30010', directorPath = 'Quest/QuestDirectorMan0g001' } } },
-            instanceRaid = { defs = {} },
-            itKillsWithFire =
+        command = loadCommand('director',
             {
-                getHeldQuest = function()
-                    return { contentAreas = { ifrit = { content = 'SimpleContentGcLesserIfrit', director = 'InstanceRaid/InstanceRaidLesserIfrit' } } }
-                end,
-            },
-        })
+                instance = { entries = { ['tutorial-gridania'] = { contentName = 'SimpleContent30010', directorPath = 'Quest/QuestDirectorMan0g001' } } },
+                instanceRaid = { defs = {} },
+                itKillsWithFire =
+                {
+                    getHeldQuest = function()
+                        return { contentAreas = { ifrit = { content = 'SimpleContentGcLesserIfrit', director = 'InstanceRaid/InstanceRaidLesserIfrit' } } }
+                    end,
+                },
+            })
         caller = newPlayer(messages,
             {
                 privateArea = { name = 'SimpleContent30010', type = 1 },

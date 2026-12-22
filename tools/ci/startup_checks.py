@@ -106,7 +106,8 @@ CANONICAL_LOG_PATTERN = dbtool.CANONICAL_LOG_PATTERN
 # "][error]" (for example a quoted peer payload) does not trip the scan.
 SEVERITY_TOKEN_RE = re.compile(r"^\[[^\]]+\]\[[^\]]+\]\[(error|warning|critical)\]")
 
-READINESS_TIMEOUT_SEC = dbtool.READINESS_TIMEOUT_SEC
+# Debug map servers on hosted Windows need about 30 s, plus the 5 s log flush.
+READINESS_TIMEOUT_SEC = 90
 
 # The client writes its own file beside the service logs. It carries no level
 # tokens and severity_hits only globs *-server.log, so its pass/fail comes from

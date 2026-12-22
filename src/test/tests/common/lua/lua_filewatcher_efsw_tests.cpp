@@ -49,13 +49,16 @@ TEST_CASE("Efsw file watcher reports Lua changes and filters non-Lua files", "[c
     const auto&                                         fixtureRoot = tempDirectory.Path();
 
     std::error_code errorCode;
-    const fs::path  root = fixtureRoot;
+    fs::path        root = fixtureRoot;
     fs::remove_all(root, errorCode);
     fs::create_directories(root, errorCode);
     {
         INFO("fixture create_directories failed: " << errorCode.message());
         REQUIRE(!errorCode);
     }
+
+    // FSEvents reports resolved paths, and the macOS temp directory sits behind a symlink.
+    root = fs::canonical(root);
 
     const fs::path luaFile = root / "watched.lua";
     const fs::path txtFile = root / "ignored.txt";

@@ -246,7 +246,7 @@ describe('Content sendLine and checkLeash', function()
         {
             sendGameMessage = function(_, actorId, messageId, messageType, ...)
                 w.messages[#w.messages + 1] =
-                    { actorId = actorId, id = messageId, messageType = messageType, args = { ... } }
+                { actorId = actorId, id = messageId, messageType = messageType, args = { ... } }
             end,
         }
         return w
@@ -272,7 +272,6 @@ describe('Content sendLine and checkLeash', function()
         away, expired = w.content:checkLeash(run, w.area, 25, 20, 3)
         assert(away == true and expired == true and run.awayTicks == 3 and #w.messages == 1, 'third tick expires')
     end)
-
 end)
 
 describe('bahamut.gmCommands.parseMovement', function()
@@ -425,7 +424,6 @@ describe('bahamut.utils.faceRotation', function()
         close(bahamut.utils.faceRotation(0, 0, -1, -1), -3 * math.pi / 4, 'toward -X -Z wraps down')
         close(bahamut.utils.faceRotation(0, 0, 0, -1), math.pi, 'toward -Z stays at pi')
     end)
-
 end)
 
 describe('bahamut.utils.withinPost', function()

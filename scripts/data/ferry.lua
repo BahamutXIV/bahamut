@@ -15,7 +15,7 @@ bahamut.ferry = bahamut.ferry or {}
 bahamut.ferry.boardingActorClass =
 {
     LOWER_DECKS = 1500004, -- Gert
-    VESPER_BAY = 1500109, -- Sylviel
+    VESPER_BAY = 1500109,  -- Sylviel
 }
 
 -- A 600 s cycle matching the dock ship visual, departing at its start. A passenger registered

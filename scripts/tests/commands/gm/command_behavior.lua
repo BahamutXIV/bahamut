@@ -23,7 +23,7 @@ local function newSandboxEnv()
 
     -- Catalog chunks read enum tables at load; expose them through a fresh
     -- bahamut table so their own writes stay scoped to this sandbox.
-    env.bahamut                  =
+    env.bahamut                          =
     {
         quest = bahamut.quest,
         zone = bahamut.zone,
@@ -35,8 +35,8 @@ local function newSandboxEnv()
         battleNpcSpawn = bahamut.battleNpcSpawn,
     }
     -- Commands reach quest definitions through the shared Quest class.
-    env.Quest                    = Quest
-    env._G                       = env
+    env.Quest                            = Quest
+    env._G                               = env
     local gmCommandsChunk, gmCommandsErr = loadfile('scripts/globals/gm_commands.lua')
     assert(gmCommandsChunk, 'failed to load gm commands: ' .. tostring(gmCommandsErr))
     setfenv(gmCommandsChunk, env)
@@ -1820,10 +1820,11 @@ describe('GM commands wired through the dispatcher', function()
         assert(player:questPhase(111616) == 5,
             'raidprep should grant the Twin Adder version at phase 5, got '
             .. tostring(player:questPhase(111616)))
-        for _, name in ipairs({
-            'WindCrystal', 'WaterCrystal', 'EarthCrystal', 'LightningCrystal',
-            'IceCrystal', 'FireCrystal', 'InfernoFlambeau',
-        }) do
+        for _, name in ipairs(
+            {
+                'WindCrystal', 'WaterCrystal', 'EarthCrystal', 'LightningCrystal',
+                'IceCrystal', 'FireCrystal', 'InfernoFlambeau',
+            }) do
             assert(player:getCharVar('Quest[111616]' .. name) == 1,
                 'raidprep should set quest flag ' .. name)
         end
@@ -1852,7 +1853,7 @@ describe('GM commands wired through the dispatcher', function()
             local command, env = loadCommand('scripts/commands/gm/raid.lua')
             env.bahamut.instanceRaid = { defs = { [key] = { partySize = partySize } } }
             env.bahamut.itKillsWithFire =
-                { maxPartySize = partySize, getHeldQuest = function() return nil end }
+            { maxPartySize = partySize, getHeldQuest = function() return nil end }
             local messages = {}
             local player =
             {

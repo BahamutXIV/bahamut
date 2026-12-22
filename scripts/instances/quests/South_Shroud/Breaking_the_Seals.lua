@@ -69,7 +69,7 @@ local entryLines =
     { bahamut.gameMessage.BOUND_BY_DUTY },
     { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.DRAKE_FAMILIAR, 1 },
     -- The timer line follows the objective line on entry (boVFDLcNj50 10:16, hc_qoYeyHb4 07:37).
-    { bahamut.gameMessage.TIME_REMAINING, dutyLimitMinutes },
+    { bahamut.gameMessage.TIME_REMAINING,         dutyLimitMinutes },
 }
 
 function content.onUpdate(starterPlayer, area)

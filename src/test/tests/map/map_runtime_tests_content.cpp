@@ -9589,15 +9589,34 @@ void ExerciseGuildleveItemRoster(const std::uint16_t guildleveId, const bool bur
     const auto progressBeforeReplay = firstSession->character->regionalGuildleves.front().aimCurrent;
     app.DamageMob(replayTarget->actorId, 0x100, 65535);
     CHECK(firstSession->character->regionalGuildleves.front().aimCurrent == progressBeforeReplay);
+    // The retry is due by the wall clock, which can pass the test clock on a slow host.
+    std::uint64_t retryAt = 0;
     if (mixed && !loseFinalReply)
     {
         first.TickEventCoroutines(6000);
+        for (const auto& actor : firstSession->contentAreas.front().spawnedActors)
+        {
+            if (actor.guildleveItemPending)
+            {
+                retryAt = std::max(retryAt, actor.guildleveItemRetryAtMillis);
+            }
+        }
+        REQUIRE(retryAt != 0);
     }
+    const auto tickContent = [&]
+    {
+        if (retryAt != 0)
+        {
+            app.Runtime().TickContentUpdate(retryAt);
+            return;
+        }
+        first.TickContentUpdate();
+    };
     // Held clear-only kills retry one per tick.
-    first.TickContentUpdate();
+    tickContent();
     for (std::uint32_t tick = 0; tick < aimTarget && firstSession->character->regionalGuildleves.front().aimCurrent[0] < aimTarget; ++tick)
     {
-        first.TickContentUpdate();
+        tickContent();
     }
     firstNormal = findNormal(*firstSession->character);
     REQUIRE(firstNormal);
@@ -9936,7 +9955,7 @@ TEST_CASE("Guildleve item collection uses its actual camp sources and terminal o
         REQUIRE(used.succeeded);
         clicked.insert(clicked.end(), used.clientSends.begin(), used.clientSends.end());
     };
-    player.DrainPendingSessionSends();
+    static_cast<void>(player.DrainPendingSessionSends());
     clicked.clear();
     click(0);
     click(0);
@@ -10328,7 +10347,7 @@ TEST_CASE("Detect and Survive Guildleves show their kill rows", "[map][guildleve
         return;
     }
     // Row five reads the full time, stopped, before the owner reaches the circle.
-    player.DrainPendingSessionSends();
+    static_cast<void>(player.DrainPendingSessionSends());
     ContentBeat(player);
     ContentBeat(player);
     const auto* current = app.Runtime().Sessions().GetSession(0x100);

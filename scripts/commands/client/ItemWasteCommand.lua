@@ -13,6 +13,7 @@ function commandObject.onEventStarted(player, actor, triggerName, itemReference,
     if item ~= nil then
         itemPackage:removeItemAtSlot(itemReference.slot, item.quantity)
     end
+
     player:endEvent()
 end
 

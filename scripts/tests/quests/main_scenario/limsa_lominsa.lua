@@ -16,6 +16,7 @@ dofile('scripts/enum/enpc_class.lua')
 dofile('scripts/enum/equipment.lua')
 dofile('scripts/enum/initial_town.lua')
 dofile('scripts/enum/item.lua')
+dofile('scripts/enum/journal_marker.lua')
 dofile('scripts/enum/quest.lua')
 dofile('scripts/enum/quest_icon.lua')
 dofile('scripts/enum/tribe.lua')
@@ -2044,8 +2045,14 @@ describe('starter content instances - Limsa', function()
             rec.startContentGroupCalls = rec.startContentGroupCalls + 1
         end
 
-        env.bahamut = { modifier = { MINIMUM_HP_LOCK = 114 }, messageType = bahamut.messageType, gameMessage = bahamut.gameMessage, battleNpcSpawn = bahamut.battleNpcSpawn,
-                ally = { applyStoryStats = function(actor) rec.storyAllies[#rec.storyAllies + 1] = actor end } }
+        env.bahamut =
+        {
+            modifier = { MINIMUM_HP_LOCK = 114 },
+            messageType = bahamut.messageType,
+            gameMessage = bahamut.gameMessage,
+            battleNpcSpawn = bahamut.battleNpcSpawn,
+            ally = { applyStoryStats = function(actor) rec.storyAllies[#rec.storyAllies + 1] = actor end },
+        }
         env.getWorldManager = function() return mockWorldManager end
 
         return env, rec, starterPlayer, mockContentArea, mockDirector

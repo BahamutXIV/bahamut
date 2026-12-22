@@ -17,6 +17,7 @@ local function normalizeJournalId(journalId)
     if id >= bahamut.actorId.QUEST_MASK and id <= 0xA0FFFFFF then
         id = id - bahamut.actorId.QUEST_MASK
     end
+
     return id
 end
 

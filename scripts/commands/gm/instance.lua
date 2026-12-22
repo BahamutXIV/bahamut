@@ -57,7 +57,6 @@ function commandObject.onTrigger(player, privateAreaName, privateAreaType)
     end
 
     if outcome == 'status' and privateAreaType == nil then
-
         local privateArea = player:getPrivateArea()
         if privateArea == nil then
             local names = {}

@@ -6,7 +6,7 @@
 
 require('globals/behest')
 
-local content = Behest:new{ name = 'Behest' }
+local content = Behest:new { name = 'Behest' }
 
 function content.onCreate(player, area, _director)
     local info = player:getBehestSite()

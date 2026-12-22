@@ -35,7 +35,7 @@ CMake cache entries:
 
 | Entry | Default | Effect |
 |---|---|---|
-| `BAHAMUT_WARNINGS_AS_ERRORS` | ON | Compiler warnings in first-party code fail the build. The Linux CI and Docker presets set it OFF |
+| `BAHAMUT_WARNINGS_AS_ERRORS` | ON | Compiler warnings in first-party code fail the build. The Linux CI, macOS CI and Docker presets set it OFF |
 | `BAHAMUT_EXT_DIR` | `ext/` | Parent of the default dependency roots |
 | `BAHAMUT_<NAME>_ROOT` | Per dependency | One root each for MariaDB, LuaJIT, Asio, OpenSSL, fmt, spdlog, PCG and yaml-cpp. The [dependency inventory](../../ext/README.md#build-roots) lists each default directory, including ZeroMQ |
 | `BAHAMUT_PYTHON_EXECUTABLE` | CMake's Python | Output only, see [Python](#python) |
@@ -91,7 +91,8 @@ Put temporary builds under the ignored `out/builds/` directory. The root
 `CMakePresets.json` defines the repository presets. CMake selects the generator.
 CI uses the `ci-windows` and `ci-linux` presets. The Docker build uses the
 `docker` preset. The macOS CI legs use the `ci-macos` preset, but macOS is not a
-supported server platform.
+supported server platform. The `ci-*` presets optimize Debug builds, and the
+local `debug` preset does not.
 
 The map, world and test targets precompile their standard-library and
 third-party headers. The CI and Docker presets set

@@ -15,7 +15,7 @@ commandObject.cmdprops =
 }
 
 local moveList         =
-    'wheel|slipstream|downburst|song|shriek|plumes|aerial|final|west|south|mirage|converge|nowind|rockhit'
+'wheel|slipstream|downburst|song|shriek|plumes|aerial|final|west|south|mirage|converge|nowind|rockhit'
 
 local fail             = bahamut.gmCommands.usageReporter('garuda', 'pull | damage <percent> | hp <permille> | move <' .. moveList .. '>')
 

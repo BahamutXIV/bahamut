@@ -75,11 +75,11 @@ The test sources sit in these places:
   coordinator runs as disposable child processes.
 
 Hosted CI runs `bahamut_unit_test` through CTest and `bahamut_test`
-directly. Pull request checks test Debug builds, and the Tests workflow
+through `tools/parallel_tests.py`. Pull request checks test Debug builds, and the Tests workflow
 tests Release builds after Builds completes:
 
 ```powershell
-build\bin\<configuration>\bahamut_test.exe --keep-going --retry 5 --output tests.ctrf.json
+python tools/parallel_tests.py --database <database> --exe build\bin\<configuration>\bahamut_test.exe -- --keep-going --retry 5
 ```
 
 Visual Studio and Ninja Multi-Config put the executable in
@@ -185,7 +185,8 @@ process count, `--native-filter` selects native cases, and `--lua-shards` sets
 the Lua process count, defaulting to 3. Use 1 for a single Lua process, or 0
 or `--no-lua` to disable Lua. Arguments after `--` go to each Lua process.
 Passthrough `--output` is refused because each shard owns its report.
-Each process holds about 1 GB.
+Each process holds about 1 GB. `--part K/N` runs one of N disjoint parts, so
+separate machines can share the suite.
 
 The runner also runs `bahamut_unit_test`, found beside `--exe`, once without a
 clone. It balances shards by an earlier run's durations (`--timings`); a Lua

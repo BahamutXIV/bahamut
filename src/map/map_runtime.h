@@ -2317,11 +2317,12 @@ private:
     void                                        PayGuildleveHelperShare(MapContentAreaState& area, const MapDirectorState& master, const CharacterRegionalGuildleve& source, MapSession& member);
     [[nodiscard]] bool                          SyncGuildleveParticipants(MapSession& owner, MapContentAreaState& area, std::uint32_t memberSessionId = 0);
     [[nodiscard]] bool                          RemoveGuildleveParticipant(MapSession& member);
-    void                                        TickGuildleveParticipants(MapSession& owner, MapContentAreaState& area, std::uint64_t nowMillis);
-    [[nodiscard]] bool                          HasGuildleveReservation(const MapSession& session, std::uint64_t nowMillis) const;
-    void                                        RebindGuildleveReservation(MapSession& session);
-    void                                        ReleaseSuspendedGuildleveSessions(std::uint64_t nowMillis);
-    [[nodiscard]] bool                          ReconcileGuildleveHelperGather(MapSession& session);
+    // False while a failed run still has member saves to settle.
+    bool               TickGuildleveParticipants(MapSession& owner, MapContentAreaState& area, std::uint64_t nowMillis);
+    [[nodiscard]] bool HasGuildleveReservation(const MapSession& session, std::uint64_t nowMillis) const;
+    void               RebindGuildleveReservation(MapSession& session);
+    void               ReleaseSuspendedGuildleveSessions(std::uint64_t nowMillis);
+    [[nodiscard]] bool ReconcileGuildleveHelperGather(MapSession& session);
 
     [[nodiscard]] bool ApplyLuaWorldManagerSpawnActor(
         MapRuntimeResult&          result,

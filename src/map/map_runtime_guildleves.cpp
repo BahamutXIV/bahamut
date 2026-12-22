@@ -977,11 +977,11 @@ bool MapRuntime::RemoveGuildleveParticipant(MapSession& member)
     return !member.contentParticipation;
 }
 
-void MapRuntime::TickGuildleveParticipants(MapSession& owner, MapContentAreaState& area, std::uint64_t nowMillis)
+bool MapRuntime::TickGuildleveParticipants(MapSession& owner, MapContentAreaState& area, std::uint64_t nowMillis)
 {
     if (area.guildleveId == 0)
     {
-        return;
+        return true;
     }
     std::erase_if(area.guildleveGatherReservations, [this, &area, &owner](const auto& reservation)
                   {
@@ -1046,7 +1046,7 @@ void MapRuntime::TickGuildleveParticipants(MapSession& owner, MapContentAreaStat
     warp.destinationPosition = owner.character->position;
     warp.spawnType           = 16;
     WarpContentParticipants(owner.sessionId, area.contentAreaId, warp);
-    static_cast<void>(SyncGuildleveParticipants(owner, area));
+    const bool synced  = SyncGuildleveParticipants(owner, area);
     const auto onField = [&area](const MapSession& session)
     {
         return !session.isLinkDead && !session.guildleveSessionSuspended && session.character &&
@@ -1091,6 +1091,8 @@ void MapRuntime::TickGuildleveParticipants(MapSession& owner, MapContentAreaStat
     {
         area.guildleveReconnectDeadline = 0;
     }
+    const auto* master = FindGuildleveDirector(owner, area.guildleveDirectorActorId);
+    return synced || master == nullptr || master->guildleve->phase != MapDirectorState::Guildleve::Phase::Failed;
 }
 
 bool MapRuntime::ReconcileGuildleveGatherAction(MapSession& session)

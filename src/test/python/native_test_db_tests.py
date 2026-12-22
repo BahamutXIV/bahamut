@@ -44,7 +44,7 @@ class NativeTestDatabaseTests(unittest.TestCase):
             host="127.0.0.1",
             port=3306,
             login="bahamut_ci",
-            password="",
+            password="bahamut_ci",
             database=self.schema,
         )
         mock.patch.object(

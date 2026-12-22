@@ -37,7 +37,7 @@ jobs:
       BAHAMUT_NETWORK_SQL_HOST: 127.0.0.1
       BAHAMUT_NETWORK_SQL_PORT: 3306
       BAHAMUT_NETWORK_SQL_LOGIN: bahamut_ci
-      BAHAMUT_NETWORK_SQL_PASSWORD: ''
+      BAHAMUT_NETWORK_SQL_PASSWORD: bahamut_ci
       BAHAMUT_NETWORK_SQL_DATABASE: bahamut_test
       BAHAMUT_TEST_SOURCE_SHA: ${{ inputs.source_sha || github.sha }}
       BAHAMUT_TEST_BUILD_TYPE: ${{ inputs.build_type }}
@@ -80,6 +80,11 @@ jobs:
         uses: ankane/setup-mariadb@v1
         with:
           user: bahamut_ci
+
+      # Windows drops an empty environment variable when a test restores it,
+      # so the account needs a password.
+      - name: Set the test account password
+        run: mariadb -u bahamut_ci -e "SET PASSWORD = PASSWORD('bahamut_ci')"
 
       - name: Set up MSVC environment
         if: runner.os == 'Windows'

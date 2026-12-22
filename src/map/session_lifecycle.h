@@ -168,7 +168,10 @@ struct MapSession : public BattleEntity
     std::uint32_t                      currentEventUnknown              = 0;
     std::uint8_t                       currentEventType                 = 0;
     std::string                        currentEventName;
-    std::vector<std::uint8_t>          currentEventLuaParams;
+    // The push start last asked to be admitted.
+    std::uint32_t             pushAdmissionOwner = 0;
+    std::string               pushAdmissionName;
+    std::vector<std::uint8_t> currentEventLuaParams;
     // Packets that must precede the event's next client function request.
     std::vector<protocol::SubPacket> leadingEventSends;
     // Maps recorded director ids to destination-zone ids.

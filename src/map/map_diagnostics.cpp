@@ -145,6 +145,8 @@ namespace bahamut::map
             return "EventStartIgnored";
         case MapSessionAction::EventUpdated:
             return "EventUpdated";
+        case MapSessionAction::PushAdmissionRequested:
+            return "PushAdmissionRequested";
         case MapSessionAction::EventKickRefused:
             return "EventKickRefused";
         case MapSessionAction::ActorWorkUpdated:

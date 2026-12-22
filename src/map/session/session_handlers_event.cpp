@@ -32,6 +32,10 @@ namespace
 // xivl-decomp:docs/event/event-base-callback-arguments.md
 constexpr std::uint8_t kKickRefusalEventType = 75;
 
+// Event type of the EventStart a client sends for a push over an open event record.
+// xivl-decomp:docs/event/server-order-type-values.md
+constexpr std::uint8_t kPushOrderEventType = 52;
+
 // One report spans a few chunks, and a looping client script must not fill the log.
 constexpr std::uint32_t kClientScriptErrorChunkLimit = 64;
 
@@ -139,8 +143,22 @@ MapSessionPlan MapSessionContainer::ApplyEventStart(const protocol::SubPacket& s
         return plan;
     }
 
-    const std::uint32_t owner        = parsed.packet->ownerActorId;
-    const bool          commandOwner = (owner & 0xFFFF0000U) == kStaticActorIdBase || owner <= 0xFFFFU;
+    const std::uint32_t owner = parsed.packet->ownerActorId;
+
+    // Admission only: the client raises the push later, so the current event and any waiter stay.
+    if (parsed.packet->eventType == kPushOrderEventType && ZoneIdFromNpcActorId(owner).has_value())
+    {
+        found->second.pushAdmissionOwner = owner;
+        found->second.pushAdmissionName  = std::move(parsed.packet->eventName);
+
+        MapSessionPlan plan;
+        plan.action = MapSessionAction::PushAdmissionRequested;
+        plan.zoneId = found->second.zoneId;
+        plan.runtimeIntents.push_back(MapRuntimeIntent::OnPushAdmission);
+        return plan;
+    }
+
+    const bool commandOwner = (owner & 0xFFFF0000U) == kStaticActorIdBase || owner <= 0xFFFFU;
     if (commandOwner && IsUnknownAcquirableCommand(owner))
     {
         return makeInvalidPacketPlan();

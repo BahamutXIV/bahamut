@@ -521,7 +521,7 @@ class BalancedShardTests(unittest.TestCase):
             self.assertNotIn("BAHAMUT_TEST_NATIVE_SHARD", job.environment)
             self.assertNotIn("BAHAMUT_TEST_NATIVE_FILTER", job.environment)
 
-    def run_planned(self, listed: list[str]) -> list:
+    def run_planned(self, listed: list[str], part=(1, 1)) -> list:
         (self.root / "native0.xml").write_text(
             result_xml(["a", "b"], {"a": 2.0, "b": 1.0}), encoding="utf-8"
         )
@@ -532,6 +532,7 @@ class BalancedShardTests(unittest.TestCase):
             timings_dir=self.root,
             no_lua=True,
             lua_shards=2,
+            part=part,
         )
         output = self.root / "out"
         output.mkdir()
@@ -543,7 +544,10 @@ class BalancedShardTests(unittest.TestCase):
 
         with contextlib.ExitStack() as stack:
             for name, value in (
-                ("preflight_native_inventory", ["a", "b"]),
+                (
+                    "preflight_native_inventory",
+                    ["a", "b"] if part[1] == 1 else ["a", "x", "b", "y"],
+                ),
                 ("create_clones", None),
                 ("run_jobs", None),
                 ("drop_databases", None),
@@ -588,6 +592,30 @@ class BalancedShardTests(unittest.TestCase):
     def test_run_falls_back_to_count_shards_when_a_case_file_misselects(self) -> None:
         (native_cases,) = self.run_planned(["a", "b"])
         self.assertIsNone(native_cases)
+
+    def test_part_runs_only_its_own_cases(self) -> None:
+        (native_cases,) = self.run_planned(["a"], part=(1, 2))
+        self.assertEqual(
+            [path.read_text(encoding="utf-8") for path in native_cases],
+            ['"a"\n', '"b"\n'],
+        )
+
+    def test_part_never_falls_back_to_the_whole_inventory(self) -> None:
+        self.assertEqual(self.run_planned(["a", "b"], part=(1, 2)), [])
+
+    def test_parts_cover_every_case_once(self) -> None:
+        names = [f"case-{index}" for index in range(11)]
+        parts = [parallel_tests.select_native_part(names, (k, 3)) for k in (1, 2, 3)]
+        self.assertEqual(sorted(sum(parts, [])), sorted(names))
+
+    def test_part_argument_is_validated(self) -> None:
+        self.assertEqual(parallel_tests.parse_part("2/4"), (2, 4))
+        for value in ("0/4", "5/4", "1", "1/", "a/b", "-1/2"):
+            with (
+                self.subTest(value=value),
+                self.assertRaises(parallel_tests.argparse.ArgumentTypeError),
+            ):
+                parallel_tests.parse_part(value)
 
 
 def lua_result(names: list[str], durations: dict[str, float] | None = None) -> str:
@@ -641,6 +669,13 @@ class LuaShardTests(unittest.TestCase):
         )
         self.assertEqual(plan, [["a.lua"], ["b.lua", "c.lua"]])
         self.assertEqual(parallel_tests.plan_lua_files(expected, {}, 2), plan)
+
+    def test_parts_keep_files_whole_and_cover_every_test_once(self) -> None:
+        expected = [(f"t{index}", f"{index % 5}.lua") for index in range(17)]
+        parts = [parallel_tests.select_lua_part(expected, (k, 3)) for k in (1, 2, 3)]
+        self.assertEqual(sorted(sum(parts, [])), sorted(expected))
+        sources = [{source for _, source in part} for part in parts]
+        self.assertEqual(sum(len(group) for group in sources), 5)
 
     def test_plan_more_shards_than_files(self) -> None:
         plan = parallel_tests.plan_lua_files(self.expected("a", "b"), {}, 3)

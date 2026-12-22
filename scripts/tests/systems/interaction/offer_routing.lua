@@ -7,6 +7,10 @@ if not (bahamut and bahamut.test and bahamut.test.questScene and bahamut.test.qu
 end
 
 dofile('scripts/enum/quest.lua')
+dofile('scripts/enum/journal_marker.lua')
+dofile('scripts/enum/inventory_location.lua')
+dofile('scripts/enum/enpc_class.lua')
+dofile('scripts/enum/quest_icon.lua')
 
 describe('side quest offer routing and acceptance', function()
     local limsa = 230

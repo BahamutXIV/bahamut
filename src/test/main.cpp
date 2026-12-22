@@ -667,7 +667,8 @@ int main(int argc, char** argv)
         // A slow query on a loaded host must not fail a passing run through the warning check below.
         bahamut::settings::Set("logging.SQL_SLOW_QUERY_LOG_ENABLE", false);
         bahamut::map::RefreshProcessSettingsViews();
-        if (luaList.empty())
+        // The runner's own tests pass other suites, which never build an application.
+        if (luaList.empty() && suitesPath == "scripts/tests")
         {
             static_cast<void>(bahamut::test::ProductionMapStaticData());
         }

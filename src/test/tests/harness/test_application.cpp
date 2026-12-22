@@ -334,7 +334,7 @@ std::uint32_t ProductionScriptActorId(
 }
 
 TestApplication::TestApplication()
-: TestApplication(nullptr)
+: TestApplication(ProductionMapStaticData())
 {
 }
 
@@ -577,7 +577,7 @@ const bahamut::map::ZoneRegistry& ProductionZoneRegistry()
 void TestApplication::RebuildEngine()
 {
     engine_ = std::make_unique<bahamut::map::MapEngine>(
-        ProductionMapConfig(), scriptsRootOverride_.empty() ? staticData_ : nullptr);
+        ProductionMapConfig(), staticData_);
     bahamut::map::MapEngineTestAccess::SetScriptsRoot(*engine_, scriptsRootOverride_);
     if (engine_->Initialize() != 0)
     {

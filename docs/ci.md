@@ -64,6 +64,9 @@ builds use Actions cache entries for the BuildKit CMake and ccache mounts. Cache
 the tested commit or selected checks.
 
 The PR matrix selects Windows/MSVC, Ubuntu/GCC and macOS/AppleClang Debug.
+The CI presets compile Debug with optimization to keep test time down.
+Assertions stay on, and Windows keeps the debug runtime but not the `/RTC1`
+checks.
 Main builds and tests select Windows and macOS Release. Sanity checks use
 Ubuntu. The reusable jobs provision each selected native platform, and their
 platform branches define job configuration.

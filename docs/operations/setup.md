@@ -91,7 +91,8 @@ Put temporary builds under the ignored `out/builds/` directory. The root
 `CMakePresets.json` defines the repository presets. CMake selects the generator.
 CI uses the `ci-windows` and `ci-linux` presets. The Docker build uses the
 `docker` preset. The macOS CI legs use the `ci-macos` preset, but macOS is not a
-supported server platform.
+supported server platform. The `ci-*` presets optimize Debug builds, and the
+local `debug` preset does not.
 
 The map, world and test targets precompile their standard-library and
 third-party headers. The CI and Docker presets set

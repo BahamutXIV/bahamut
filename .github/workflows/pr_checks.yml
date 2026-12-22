@@ -75,7 +75,7 @@ jobs:
       enable_example_module: true
 
   Test:
-    name: Test ${{ matrix.platform }} Debug
+    name: Test ${{ matrix.platform }} Debug ${{ matrix.part }}
     needs: Build
     if: ${{ !cancelled() && needs.Build.result == 'success' }}
     permissions:
@@ -89,11 +89,39 @@ jobs:
         include:
           - platform: Windows
             runner: '["windows-latest"]'
+            part: 1
+            parts: 4
+          - platform: Windows
+            runner: '["windows-latest"]'
+            part: 2
+            parts: 4
+          - platform: Windows
+            runner: '["windows-latest"]'
+            part: 3
+            parts: 4
+          - platform: Windows
+            runner: '["windows-latest"]'
+            part: 4
+            parts: 4
           - platform: Linux
             runner: '["ubuntu-latest"]'
+            part: 1
+            parts: 2
+          - platform: Linux
+            runner: '["ubuntu-latest"]'
+            part: 2
+            parts: 2
           - platform: macOS
             runner: '["macos-latest"]'
+            part: 1
+            parts: 2
+          - platform: macOS
+            runner: '["macos-latest"]'
+            part: 2
+            parts: 2
     uses: ./.github/workflows/runner_test.yml
     with:
       runner: ${{ matrix.runner }}
       build_type: Debug
+      part: ${{ matrix.part }}
+      parts: ${{ matrix.parts }}

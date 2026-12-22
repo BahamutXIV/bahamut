@@ -185,7 +185,8 @@ process count, `--native-filter` selects native cases, and `--lua-shards` sets
 the Lua process count, defaulting to 3. Use 1 for a single Lua process, or 0
 or `--no-lua` to disable Lua. Arguments after `--` go to each Lua process.
 Passthrough `--output` is refused because each shard owns its report.
-Each process holds about 1 GB.
+Each process holds about 1 GB. `--part K/N` runs one of N disjoint parts, so
+separate machines can share the suite.
 
 The runner also runs `bahamut_unit_test`, found beside `--exe`, once without a
 clone. It balances shards by an earlier run's durations (`--timings`); a Lua

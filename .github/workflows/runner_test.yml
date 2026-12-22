@@ -22,6 +22,16 @@ on:
         required: false
         type: string
         default: ''
+      part:
+        description: 'One-based part of bahamut_test to run. Part 1 also runs CTest and startup checks.'
+        required: false
+        type: number
+        default: 1
+      parts:
+        description: 'Number of machines sharing bahamut_test.'
+        required: false
+        type: number
+        default: 1
 
 jobs:
   Runner_Test:
@@ -141,6 +151,7 @@ jobs:
 
       - name: Run CTest
         id: ctest
+        if: inputs.part == 1
         continue-on-error: true
         run: ctest --test-dir build -C ${{ inputs.build_type }} -E '^bahamut_test$' --output-on-failure --no-tests=error
 
@@ -149,12 +160,15 @@ jobs:
       - name: Run bahamut_test
         id: bahamut_test
         continue-on-error: true
+        # Ends before the job limit so the logs still upload.
+        timeout-minutes: 100
         shell: pwsh
         env:
           BUILD_TYPE: ${{ inputs.build_type }}
           # Each process holds about 1 GB, and macOS runners have 3 cores and 7 GB.
           NATIVE_SHARDS: ${{ runner.os == 'macOS' && 2 || 3 }}
           LUA_SHARDS: ${{ runner.os == 'macOS' && 1 || 2 }}
+          PART: ${{ inputs.part }}/${{ inputs.parts }}
         run: |
           $candidates = @(
             "build/bin/$env:BUILD_TYPE/bahamut_test.exe",
@@ -166,7 +180,7 @@ jobs:
           if (-not $exe) {
             throw "bahamut_test binary not found; looked in: $($candidates -join ', ')"
           }
-          python tools/parallel_tests.py --database $env:BAHAMUT_NETWORK_SQL_DATABASE --exe $exe --out out/ci-tests --shards $env:NATIVE_SHARDS --lua-shards $env:LUA_SHARDS -- --keep-going --retry 5
+          python tools/parallel_tests.py --database $env:BAHAMUT_NETWORK_SQL_DATABASE --exe $exe --out out/ci-tests --shards $env:NATIVE_SHARDS --lua-shards $env:LUA_SHARDS --part $env:PART -- --keep-going --retry 5
           $code = $LASTEXITCODE
           if ($code -ne 0) {
             Get-ChildItem out/ci-tests/*.log | Select-String -Pattern 'FAILED|crash report' -Context 12, 16 | Out-String -Width 400
@@ -187,10 +201,10 @@ jobs:
           summary: true
           pull-request: false
           status-check: true
-          status-check-name: bahamut_test-${{ runner.os }}-${{ inputs.build_type }}
+          status-check-name: bahamut_test-${{ runner.os }}-${{ inputs.build_type }}-${{ inputs.part }}
           annotate: true
           upload-artifact: true
-          artifact-name: bahamut-test-ctrf-${{ runner.os }}-${{ inputs.build_type }}-${{ env.BAHAMUT_TEST_SOURCE_SHA }}
+          artifact-name: bahamut-test-ctrf-${{ runner.os }}-${{ inputs.build_type }}-${{ inputs.part }}-${{ env.BAHAMUT_TEST_SOURCE_SHA }}
 
       - name: Startup checks
         id: startup_checks
@@ -209,7 +223,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: bahamut-native-logs-${{ runner.os }}-${{ inputs.build_type }}-${{ env.BAHAMUT_TEST_SOURCE_SHA }}
+          name: bahamut-native-logs-${{ runner.os }}-${{ inputs.build_type }}-${{ inputs.part }}-${{ env.BAHAMUT_TEST_SOURCE_SHA }}
           path: |
             logs/*-server.log
             logs/bahamut_headless_client.log

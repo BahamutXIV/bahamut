@@ -25,7 +25,9 @@ the artifact from that exact run. Tests do not rebuild Release.
 
 Pull requests build and test Debug on all three native platforms in one
 workflow. Every required build must succeed before the test matrix starts.
-Each test consumes its matching build artifact. A separate Linux `Modules
+Each test consumes its matching build artifact. Several test jobs per platform
+each run one part of `bahamut_test`, and part 1 also runs CTest and Startup
+Checks. A separate Linux `Modules
 Build` job compiles with the `example` content module listed and uploads
 nothing. Matrix failures retain sibling
 results. Main Tests records one tested-commit marker only after sanity and every
@@ -38,7 +40,8 @@ The runner executes CTest helpers, then runs `bahamut_test` through
 and one CTRF report per Lua process. The CTRF reporter publishes the summary, annotations, status check, and report artifact. The reporter step
 continues on error because a pull request from a fork has a read-only token.
 The test steps decide the job result. Native Catch2
-failures are not retried.
+failures are not retried. The `bahamut_test` step ends before the job limit so its logs
+still upload.
 
 The reusable test runner provisions MariaDB, Connector/C, Python dependencies
 and native runtime libraries before the suite. It creates a dedicated schema
@@ -47,7 +50,7 @@ variable. The test account can create the seed suite's separate scratch schema.
 Cleanup drops only the schema recorded as created by that job, including after
 suite or startup failures. The disposable hosted runner owns MariaDB's lifetime.
 
-After both suites pass, Startup Checks launches the service stack and headless
+After both suites pass in part 1, Startup Checks launches the service stack and headless
 protocol smoke with at most three attempts of ten minutes. It stops its owned service children.
 The runner restores downloaded Unix executable permissions before tests.
 CTRF and native log artifact names include the OS, configuration and source

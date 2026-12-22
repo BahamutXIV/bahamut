@@ -461,7 +461,7 @@ void RegisterTestBindings(sol::state& lua, SettingsScopeManager& settingsScopes)
         [](TestApplication& self, sol::object specObj)
         {
             PlayerSpec spec;
-            bool positionGiven = false;
+            bool       positionGiven = false;
             if (specObj.is<std::uint32_t>())
             {
                 spec.sessionId = specObj.as<std::uint32_t>();

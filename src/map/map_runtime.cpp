@@ -3469,6 +3469,11 @@ bool MapRuntime::ApplyLuaIntent(
         return ApplyKickRefusal(result, event.sessionId);
     }
 
+    if (intent == MapRuntimeIntent::OnPushAdmission)
+    {
+        return ApplyPushAdmission(result, event.sessionId);
+    }
+
     return true;
 }
 

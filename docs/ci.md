@@ -9,6 +9,7 @@ CI applies [testing.md](testing.md) and
 | Event | Workflow | Purpose |
 |---|---|---|
 | Pull request to `main` or `develop` | `pr_checks.yml` | Sanity checks, then Windows, Ubuntu and macOS Debug builds and tests |
+| Push to `develop` | `develop_cache.yml` | Debug builds that fill the compiler cache for new pull requests |
 | Push to `main` | `build.yml` | Build Windows and macOS Release artifacts |
 | Completed `Builds` run | `test.yml` | Sanity checks and native tests against those exact Release artifacts; a run that did not succeed fails the workflow |
 | Completed `Tests` run | `deploy.yml` | For main, build, publish, and deploy images for the tested commit; a run that did not succeed fails the workflow |
@@ -66,7 +67,8 @@ the tested commit or selected checks.
 The PR matrix selects Windows/MSVC, Ubuntu/GCC and macOS/AppleClang Debug.
 The CI presets compile Debug with optimization to keep test time down.
 Assertions stay on, and Windows keeps the debug runtime but not the `/RTC1`
-checks.
+checks. `SOL_IN_DEBUG_DETECTED` keeps the sol2 debug checks on in optimized
+Linux and macOS builds.
 Main builds and tests select Windows and macOS Release. Sanity checks use
 Ubuntu. The reusable jobs provision each selected native platform, and their
 platform branches define job configuration.

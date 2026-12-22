@@ -90,27 +90,35 @@ jobs:
           - platform: Windows
             runner: '["windows-latest"]'
             part: 1
-            parts: 6
+            parts: 8
           - platform: Windows
             runner: '["windows-latest"]'
             part: 2
-            parts: 6
+            parts: 8
           - platform: Windows
             runner: '["windows-latest"]'
             part: 3
-            parts: 6
+            parts: 8
           - platform: Windows
             runner: '["windows-latest"]'
             part: 4
-            parts: 6
+            parts: 8
           - platform: Windows
             runner: '["windows-latest"]'
             part: 5
-            parts: 6
+            parts: 8
           - platform: Windows
             runner: '["windows-latest"]'
             part: 6
-            parts: 6
+            parts: 8
+          - platform: Windows
+            runner: '["windows-latest"]'
+            part: 7
+            parts: 8
+          - platform: Windows
+            runner: '["windows-latest"]'
+            part: 8
+            parts: 8
           - platform: Linux
             runner: '["ubuntu-latest"]'
             part: 1

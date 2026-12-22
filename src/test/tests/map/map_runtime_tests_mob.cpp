@@ -679,7 +679,7 @@ TEST_CASE("Ambient mob tick cost grows linearly with the population", "[map][map
         BAHAMUT_REQUIRE(runtime.Mobs().Get(bahamut::map::MakeNpcActorId(kZoneId, bahamut::map::kAmbientMobActorNumberBase)) != nullptr, "the population should spawn");
 
         double best = std::numeric_limits<double>::max();
-        for (std::uint64_t tick = 1; tick <= 5; ++tick)
+        for (std::uint64_t tick = 1; tick <= 20; ++tick)
         {
             const auto start = std::chrono::steady_clock::now();
             runtime.TickCombat(tick * 1000U);
@@ -688,11 +688,11 @@ TEST_CASE("Ambient mob tick cost grows linearly with the population", "[map][map
         return best;
     };
 
-    const double small = bestTickSeconds(2000U);
-    const double large = bestTickSeconds(8000U);
-    INFO("2000 mobs: " << small << " s, 8000 mobs: " << large << " s");
-    // Four times the mobs: about 4x when linear, about 16x when quadratic.
-    REQUIRE(large < small * 10.0);
+    const double small = bestTickSeconds(1000U);
+    const double large = bestTickSeconds(16000U);
+    INFO("1000 mobs: " << small << " s, 16000 mobs: " << large << " s");
+    // Sixteen times the mobs: 16x when linear, more once they outgrow the CPU cache, about 256x when quadratic.
+    REQUIRE(large < small * 120.0);
 }
 
 struct AmbientCallForHelpFixture

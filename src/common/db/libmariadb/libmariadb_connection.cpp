@@ -128,8 +128,11 @@ std::string LibMariaDbConnection::RequireMapWriter(const MapWriterClaim& claim)
     {
         // DATABASE() is the server's canonical selected namespace, independent
         // of a settings reload or a different spelling of the connection host.
+        // lower_case_table_names=2, the macOS default, keeps the spelling the
+        // client selected, so the lock name folds it.
         auto identity = query(
-            "SELECT DATABASE() AS schema_name, SHA2(CONCAT('bahamut:map:', DATABASE(), ':', ?), 256) AS lock_name",
+            "SELECT DATABASE() AS schema_name, SHA2(CONCAT('bahamut:map:', "
+            "IF(@@lower_case_table_names = 2, LOWER(DATABASE()), DATABASE()), ':', ?), 256) AS lock_name",
             detail::lowerBoundValues(claim.endpoint),
             true);
         if (!identity->Next() || identity->IsNull("schema_name"))

@@ -2,6 +2,8 @@
 -- Spec: Quest Dispatch Talk Topics and Push Gates
 -----------------------------------
 
+dofile('scripts/enum/quest_icon.lua')
+
 describe('engine-hook push gates and the talk topic list', function()
     local EVENT_TALK = 1
     local EVENT_PUSH = 2

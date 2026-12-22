@@ -11,6 +11,9 @@ the run ends unless ``--keep-databases`` is set.
 Native cases and Lua files are balanced by earlier durations, with test counts
 as the fallback. Lua file selection further restricts the user's selectors.
 
+``--part K/N`` runs one of N disjoint parts, so separate machines can share the
+suite. The parts depend only on the inventory and together cover all of it.
+
 Run from repo root:
 
     python tools/parallel_tests.py --database bahamut_merge_test
@@ -417,6 +420,27 @@ def balance(weights: dict[str, float], count: int) -> list[list[str]]:
         groups[index].append(name)
         heapq.heappush(heap, (load + weights[name], size + 1, index))
     return groups
+
+
+def parse_part(value: str) -> tuple[int, int]:
+    """Read a one-based K/N part."""
+    index, _, count = value.partition("/")
+    if not (index.isdecimal() and count.isdecimal() and 1 <= int(index) <= int(count)):
+        raise argparse.ArgumentTypeError("expected K/N with 1 <= K <= N")
+    return int(index), int(count)
+
+
+def select_native_part(expected: list[str], part: tuple[int, int]) -> list[str]:
+    # Slow cases sit together in the inventory, so striding spreads them.
+    return expected[part[0] - 1 :: part[1]]
+
+
+def select_lua_part(
+    expected: list[tuple[str, str]], part: tuple[int, int]
+) -> list[tuple[str, str]]:
+    # Lua files stay whole, and local timings would differ between machines.
+    files = set(plan_lua_files(expected, {}, part[1])[part[0] - 1])
+    return [(identity, source) for identity, source in expected if source in files]
 
 
 def catch_case_spec(name: str) -> str | None:
@@ -875,6 +899,16 @@ def run_with_temp(
     if not expected:
         print("no bahamut_test cases selected; unit cases only", flush=True)
 
+    part = getattr(args, "part", (1, 1))
+    split = part[1] > 1
+    if split and expected:
+        selected = len(expected)
+        expected = select_native_part(expected, part)
+        print(
+            f"part {part[0]}/{part[1]}: {len(expected)} of {selected} native cases",
+            flush=True,
+        )
+
     timings_dir = getattr(args, "timings_dir", None)
     native_cases = None
     for stale in out_dir.glob("native*.cases.txt"):
@@ -884,17 +918,30 @@ def run_with_temp(
         if timings_dir is not None and expected
         else None
     )
+    if plan is None and split and expected:
+        # Catch2 count shards always cover the whole inventory.
+        if any(catch_case_spec(name) is None for name in expected):
+            print("--part needs case names a Catch2 spec can express", file=sys.stderr)
+            return 1
+        plan = [expected[index :: args.shards] for index in range(args.shards)]
     if plan is not None:
         native_cases = write_native_cases(out_dir, plan)
         try:
             verify_native_cases(exe, out_dir, plan, native_cases)
         except ValueError as exc:
+            if split:
+                print(f"native case files rejected: {exc}", file=sys.stderr)
+                return 1
             print(f"native case files rejected, using count shards: {exc}", flush=True)
             native_cases = None
     if expected:
         print(
             "native shards "
-            + (f"balanced by {timings_dir}" if native_cases else "split by case count"),
+            + (
+                f"balanced by {timings_dir}"
+                if native_cases and timings_dir is not None
+                else "split by case count"
+            ),
             flush=True,
         )
 
@@ -906,6 +953,8 @@ def run_with_temp(
         except ValueError as exc:
             print(f"Lua coverage preflight failed: {exc}", file=sys.stderr)
             return 1
+        if split:
+            lua_expected = select_lua_part(lua_expected, part)
         lua_timings = load_lua_timings(timings_dir) if timings_dir is not None else {}
         lua_plan = plan_lua_files(lua_expected, lua_timings, lua_shard_count(args))
         lua_files = write_lua_files(out_dir, lua_plan)
@@ -999,6 +1048,13 @@ def main(argv: list[str] | None = None) -> int:
         type=int,
         default=DEFAULT_LUA_SHARDS,
         help="Lua shard processes (default 3, 0 disables Lua)",
+    )
+    parser.add_argument(
+        "--part",
+        type=parse_part,
+        default=(1, 1),
+        metavar="K/N",
+        help="run only the K-th of N disjoint parts of the suite",
     )
     parser.add_argument(
         "--timings",

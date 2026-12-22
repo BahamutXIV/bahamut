@@ -65,7 +65,7 @@
       "inherits": ["ci-base", "linux-system-deps"],
       "cacheVariables": {
         "CMAKE_C_FLAGS_DEBUG": "-O2 -g",
-        "CMAKE_CXX_FLAGS_DEBUG": "-O2 -g"
+        "CMAKE_CXX_FLAGS_DEBUG": "-O2 -g -DSOL_IN_DEBUG_DETECTED=1"
       }
     },
     {
@@ -76,7 +76,7 @@
       "cacheVariables": {
         "BAHAMUT_WARNINGS_AS_ERRORS": "OFF",
         "CMAKE_C_FLAGS_DEBUG": "-O2 -g",
-        "CMAKE_CXX_FLAGS_DEBUG": "-O2 -g"
+        "CMAKE_CXX_FLAGS_DEBUG": "-O2 -g -DSOL_IN_DEBUG_DETECTED=1"
       }
     },
     {

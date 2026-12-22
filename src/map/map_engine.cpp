@@ -486,8 +486,7 @@ struct MapEngine::Impl
                                                       ? resolveMapScriptsRoot()
                                                       : scriptsRootOverride;
 
-        const bool reuseStaticData = staticData && scriptsRootOverride.empty() &&
-                                     guildlevePlacementsRootOverride.empty();
+        const bool reuseStaticData = staticData && guildlevePlacementsRootOverride.empty();
         const auto data            = reuseStaticData
                                          ? staticData
                                          : LoadMapStaticData(

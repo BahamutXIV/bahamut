@@ -5,6 +5,7 @@
 #include "map/map_runtime_movement.h"
 #include "map_lua_runtime_tests_common.h"
 #include "map_runtime_tests_common.h"
+#include "map_static_data.h"
 #include "mob/mob_state.h"
 #include "utils/charutils.h"
 #include "world/route/character_zone.h"
@@ -113,7 +114,7 @@ struct AttributeFixture
     SeededMapRuntime                                          runtime;
 
     explicit AttributeFixture(std::uint32_t item, bool withFood = false, std::uint8_t quality = 1U)
-    : catalog(QueryItems{}.GetItems())
+    : catalog{ ItemsError::None, {}, bahamut::test::ProductionMapStaticData()->items }
     , seed(AttributeSeed(item, catalog, withFood, quality))
     , dbInterface(*seed.character)
     , zones(itemTest::MakeZoneRegistry())

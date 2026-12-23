@@ -1240,6 +1240,11 @@ bool MapRuntimeSocial::ApplyGroupInitIntent(
 
     const MapContentGroupState* contentGroup =
         FindContentGroup(*session, session->lastCreatedGroupId);
+    // An admitted participant holds the roster of its owner's group, not a copy of it.
+    if (contentGroup == nullptr && session->lastCreatedGroupId == session->currentContentGroupId)
+    {
+        contentGroup = runtime_.ResolveSessionContentGroup(*session);
+    }
     if (contentGroup == nullptr)
     {
         // The client shows Invite only to the owner of its party, even a party of one, and

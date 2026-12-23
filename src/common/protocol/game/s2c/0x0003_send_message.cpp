@@ -13,6 +13,7 @@ namespace support = bahamut::protocol::game::support;
 
 using support::MakeMapServerPacket;
 using support::PadPayload;
+using support::Utf8Truncated;
 using support::WriteAsciiLimited;
 using support::WriteZeroBytes;
 
@@ -24,7 +25,7 @@ std::optional<SubPacket> BuildSendMessagePacket(
     std::uint32_t    timestamp)
 {
     ByteWriter payload(kSendMessagePayloadSize);
-    if (!WriteAsciiLimited(payload, sender, kSendMessageSenderSize) || !WriteZeroBytes(payload, kSendMessageTypeOffset - payload.Size()) || !payload.WriteUInt32(messageType) || !WriteAsciiLimited(payload, message, kChatMessageTextSize))
+    if (!WriteAsciiLimited(payload, Utf8Truncated(sender, kSendMessageSenderSize), kSendMessageSenderSize) || !WriteZeroBytes(payload, kSendMessageTypeOffset - payload.Size()) || !payload.WriteUInt32(messageType) || !WriteAsciiLimited(payload, Utf8Truncated(message, kChatMessageTextSize), kChatMessageTextSize))
     {
         return std::nullopt;
     }

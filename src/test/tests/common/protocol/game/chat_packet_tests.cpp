@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <optional>
+#include <string>
 #include <string_view>
 #include <utility>
 #include <vector>
@@ -163,6 +164,24 @@ TEST_CASE("Send message packet builds its shape", "[common][chat-packet]")
     BAHAMUT_REQUIRE(PayloadTailIsZero(*roundTrip, 0x29), "SendMessagePacket should zero unused payload tail");
 }
 
+TEST_CASE("Send message packet cuts long text on a character boundary", "[common][chat-packet]")
+{
+    const std::string senderHead(31, 's');
+    const std::string messageHead(511, 'm');
+    const auto        packet = bahamut::protocol::map::BuildSendMessagePacket(
+        0x100,
+        bahamut::protocol::map::kMessageTypeGeneralInfo,
+        senderHead + "\xC3\xA9",
+        messageHead + "\xC3\xA9",
+        1234);
+    BAHAMUT_REQUIRE(packet.has_value(), "SendMessagePacket with long text should build");
+
+    BAHAMUT_REQUIRE((packet->payload[30] == 's' && packet->payload[31] == 0),
+                    "a sender character straddling byte 32 should be omitted whole");
+    BAHAMUT_REQUIRE((packet->payload[0x24 + 510] == 'm' && packet->payload[0x24 + 511] == 0),
+                    "a message character straddling byte 512 should be omitted whole");
+}
+
 TEST_CASE("Game message without actor packet builds its shape", "[common][chat-packet]")
 {
     std::optional<bahamut::protocol::SubPacket> packet =
@@ -225,7 +244,7 @@ TEST_CASE("Game message with actor packet selects its parameter opcodes", "[comm
     mediumParams.back() = bahamut::protocol::game::support::LUA_PARAM_END;
     std::vector<std::uint8_t> largeParams(17, 0x05);
     largeParams.back() = bahamut::protocol::game::support::LUA_PARAM_END;
-    std::vector<std::uint8_t> largestParams(68, 0x05);
+    std::vector<std::uint8_t> largestParams(64, 0x05);
     largestParams.back() = bahamut::protocol::game::support::LUA_PARAM_END;
 
     std::optional<bahamut::protocol::SubPacket> small =
@@ -278,12 +297,12 @@ TEST_CASE("Game message with actor packet selects its parameter opcodes", "[comm
     BAHAMUT_REQUIRE(large->payload[bahamut::protocol::map::kGameMessageWithActorLuaParamsOffset + 16] == bahamut::protocol::game::support::LUA_PARAM_END, "large GameMessageWithActorPacket should preserve Lua params");
     BAHAMUT_REQUIRE(HasOpcode(*largest, bahamut::protocol::MapServerOpcode::GameMessageWithActor5), "largest GameMessageWithActorPacket should use fifth opcode");
     BAHAMUT_REQUIRE(largest->payload.size() == bahamut::protocol::map::kGameMessageWithActor5PayloadSize, "largest GameMessageWithActorPacket should use payload size");
-    BAHAMUT_REQUIRE(largest->payload[bahamut::protocol::map::kGameMessageWithActorLuaParamsOffset + 67] == bahamut::protocol::game::support::LUA_PARAM_END, "largest GameMessageWithActorPacket should preserve Lua params");
+    BAHAMUT_REQUIRE(largest->payload[bahamut::protocol::map::kGameMessageWithActorLuaParamsOffset + 63] == bahamut::protocol::game::support::LUA_PARAM_END, "largest GameMessageWithActorPacket should preserve Lua params");
 }
 
 TEST_CASE("Game message with actor packet rejects oversized params", "[common][chat-packet]")
 {
-    std::vector<std::uint8_t> params(69, 0x05);
+    std::vector<std::uint8_t> params(65, 0x05);
     params.back() = bahamut::protocol::game::support::LUA_PARAM_END;
 
     std::optional<bahamut::protocol::SubPacket> packet =

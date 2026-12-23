@@ -41,7 +41,6 @@ namespace bahamut::map
 
 using runtime_detail::AppendEventPacket;
 using runtime_detail::AppendNpcChantClear;
-using runtime_detail::ClearCasterCast;
 using runtime_detail::GetRawActorModifier;
 using runtime_detail::kStatusLossAnimationId;
 using runtime_detail::LuaEnpcBatchScope;
@@ -3041,12 +3040,13 @@ bool MapRuntime::ApplyLuaStatusEffectAdd(
                 if (mob.readyingSkill)
                 {
                     AppendNpcChantClear(result.clientSends, actorId, mob.subStatMode, mob.subStatGuard, BreakageByte(mob.statusEffects));
+                    runtime_detail::AppendQueuedStateCommit(result.clientSends, actorId);
                     mob.readyingSkill = false;
                 }
                 mob.activeSkillRequest.reset();
                 mob.skillResolveMillis = 0U;
                 mob.activeBattleCommand.Cancel(CurrentMillisecondsUtc());
-                ClearCasterCast(mob, result.clientSends);
+                runtime_detail::AbandonCasterCast(mob, result.clientSends);
             }
             // Mob status-visual sync: ship the 0x0179 snapshot on
             // the command channel so the client renders the effect.

@@ -3648,7 +3648,7 @@ public:
 
     void Post(std::uint32_t poster, std::uint8_t slots = 7)
     {
-        std::vector<std::uint8_t> start(0x1A4, 0);
+        std::vector<std::uint8_t> start(0x1BC, 0);
         start[0]  = 16;
         start[22] = slots;
         Query(poster, 0x01C3, start);

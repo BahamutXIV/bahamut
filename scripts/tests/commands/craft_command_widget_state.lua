@@ -1916,4 +1916,39 @@ describe('Craft command start-widget state isolation', function()
         assert(rec.ended == true,
             'gated self-repair should complete the generic event cleanly')
     end)
+
+    -- Encoded width of one delegateCommand argument. The judge, command and
+    -- quest stand-ins here are actors on the wire.
+    local function argumentStreamBytes(name, ...)
+        local bytes = 5 + (#name + 2) + 5
+        for i = 2, select('#', ...) do
+            local value = select(i, ...)
+            bytes = bytes + (type(value) == 'boolean' and 1 or
+                type(value) == 'string' and #value + 2 or 5)
+        end
+
+        return bytes
+    end
+
+    it('confirms a craft quest within the client argument stream', function()
+        local rec = { calls = {}, messages = {} }
+        local env = makeEnv(rec)
+        local bytes
+        env.callClientFunction = function(_player, _fname, _actor, sub, ...)
+            if sub == 'selectCraftQuest' then return { actorId = bahamut.actorId.QUEST_MASK + 110300 } end
+
+            bytes = argumentStreamBytes(sub, ...)
+            return true
+        end
+        local quest = { getQuestId = function() return 110300 end }
+        local player =
+        {
+            getQuest = function() return quest end,
+            sendGameMessage = function() end,
+        }
+        local command = loadCraftCommand(env)
+
+        assert(command.getCraftQuest(player, 'craftJudge', 'commandactor') == quest)
+        assert(bytes ~= nil and bytes <= 0x40, 'cfmQst arguments must fit, got ' .. tostring(bytes))
+    end)
 end)

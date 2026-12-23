@@ -405,7 +405,6 @@ EventRuntimeResult MapRuntimeSocial::RetainerResultEnd(
 EventRuntimeResult MapRuntimeSocial::RetainerSearchHistory(
     std::uint32_t sessionId,
     std::uint32_t actorId,
-    std::uint8_t  count,
     bool          hasEnded)
 {
     EventRuntimeResult result;
@@ -416,7 +415,7 @@ EventRuntimeResult MapRuntimeSocial::RetainerSearchHistory(
     }
 
     std::optional<protocol::SubPacket> packet =
-        protocol::map::BuildRetainerSearchHistoryPacket(actorId, count, hasEnded);
+        protocol::map::BuildRetainerSearchHistoryPacket(actorId, hasEnded);
     runtime_detail::AppendEventPacket(result, std::move(packet));
     return result;
 }

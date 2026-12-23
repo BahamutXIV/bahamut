@@ -67,8 +67,9 @@ namespace
         return MapServerOpcode::GameMessageWithActor4;
     }
 
-    if (luaParamWireSize <=
-        kGameMessageWithActor5PayloadSize - kGameMessageWithActorLuaParamsOffset)
+    // xivl-decomp:docs/script/sendlog-sink-chain.md, SL-06: the client copies
+    // 0x40 parameter bytes although this payload has room for more.
+    if (luaParamWireSize <= 0x40)
     {
         return MapServerOpcode::GameMessageWithActor5;
     }

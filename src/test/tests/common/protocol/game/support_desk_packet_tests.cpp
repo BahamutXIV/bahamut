@@ -3,6 +3,7 @@
 #include <array>
 #include <cstdint>
 #include <optional>
+#include <string>
 #include <string_view>
 #include <vector>
 
@@ -477,6 +478,23 @@ TEST_CASE("GM ticket packet builds its shape", "[common][support-desk-packet]")
     BAHAMUT_REQUIRE(packet->payload[bahamut::protocol::map::kGmTicketBodyOffset] == 'T', "GM ticket packet should write body at body offset");
     BAHAMUT_REQUIRE(packet->payload[bahamut::protocol::map::kGmTicketBodyOffset + body.size()] == 0, "GM ticket packet should zero-pad body slot");
     BAHAMUT_REQUIRE(packet->payload.back() == 0, "GM ticket packet should zero trailing bytes");
+}
+
+TEST_CASE("Support desk text rows stay terminated valid UTF-8", "[common][support-desk-packet]")
+{
+    // 126 ASCII bytes, then a two-byte character that cannot fit before the NUL.
+    const std::string                     title = std::string(126, 't') + "\xC3\xA9";
+    const std::array<std::string_view, 1> titles{ title };
+
+    const auto ticket = bahamut::protocol::map::BuildGMTicketPacket(0x100, title, "body", 1);
+    const auto list   = bahamut::protocol::map::BuildFaqListResponsePacket(0x100, titles, 1);
+    BAHAMUT_REQUIRE((ticket.has_value() && list.has_value()), "long support desk titles should build");
+
+    for (const auto* payload : { &ticket->payload, &list->payload })
+    {
+        BAHAMUT_REQUIRE(((*payload)[125] == 't' && (*payload)[126] == 0 && (*payload)[127] == 0),
+                        "the row should drop the whole character and end in NUL");
+    }
 }
 
 TEST_CASE("GM support ticket packet parses its fields", "[common][support-desk-packet]")

@@ -60,6 +60,7 @@
 namespace bahamut::map
 {
 
+using runtime_detail::AbandonCasterCast;
 using runtime_detail::AmbientMobLifecycleKey;
 using runtime_detail::AppendActorStateTrio;
 using runtime_detail::AppendMobCombatExit;
@@ -70,6 +71,7 @@ using runtime_detail::AppendMobSkillReadies;
 using runtime_detail::AppendNpcChantClear;
 using runtime_detail::AppendNpcHateTypeUpdate;
 using runtime_detail::AppendNpcMovementStep;
+using runtime_detail::AppendQueuedStateCommit;
 using runtime_detail::ApplyDamageOutcome;
 using runtime_detail::ApplyDamageTo;
 using runtime_detail::ClearCasterCast;
@@ -1379,6 +1381,10 @@ MapMobTickResult MapRuntime::TickMobAtBody(
         if (expiredPart)
         {
             AppendMobBreakageUpdate(tickResult.clientSends, state, battleCommandRegistry_);
+            if (!state.IsKO())
+            {
+                AppendQueuedStateCommit(tickResult.clientSends, mobActorId);
+            }
         }
     }
 
@@ -1397,6 +1403,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
         if (state.readyingSkill)
         {
             AppendNpcChantClear(tickResult.clientSends, state.actorId, state.subStatMode, state.subStatGuard, BreakageByte(state.statusEffects));
+            AppendQueuedStateCommit(tickResult.clientSends, state.actorId);
             state.readyingSkill = false;
         }
         state.activeSkillRequest.reset();
@@ -1439,7 +1446,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
             state.ResetLinkState();
             state.activeBattleCommand.Cancel(nowMillis);
             clearWeaponSkill();
-            ClearCasterCast(state, tickResult.clientSends);
+            AbandonCasterCast(state, tickResult.clientSends);
             state.roamDestination.reset();
             state.unreachableMillis = 0U;
             state.currentAIState    = MobAIState::Idle;
@@ -1471,7 +1478,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
             // Clears a readies chant before the request it belongs to goes.
             clearWeaponSkill();
             state.activeBattleCommand.Cancel(nowMillis);
-            ClearCasterCast(state, tickResult.clientSends);
+            AbandonCasterCast(state, tickResult.clientSends);
             state.lastTickMillis = nowMillis;
             return tickResult;
         }
@@ -1682,7 +1689,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
     {
         clearWeaponSkill();
         state.activeBattleCommand.Cancel(nowMillis);
-        ClearCasterCast(state, tickResult.clientSends);
+        AbandonCasterCast(state, tickResult.clientSends);
         return tickResult;
     }
 
@@ -1691,7 +1698,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
         state.currentAIState == MobAIState::Returning)
     {
         clearWeaponSkill();
-        ClearCasterCast(state, tickResult.clientSends);
+        AbandonCasterCast(state, tickResult.clientSends);
         const double                homeDistance = distanceFromHome();
         const NpcMovementStepResult movement     = AppendNpcMovementStep(
             *this,
@@ -1736,7 +1743,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
     if (state.currentAIState == MobAIState::Roam)
     {
         clearWeaponSkill();
-        ClearCasterCast(state, tickResult.clientSends);
+        AbandonCasterCast(state, tickResult.clientSends);
         if (!state.roamDestination.has_value())
         {
             return tickResult;
@@ -1777,7 +1784,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
     if (state.currentAIState != MobAIState::Engaged && !scriptedGroundSkill)
     {
         clearWeaponSkill();
-        ClearCasterCast(state, tickResult.clientSends);
+        AbandonCasterCast(state, tickResult.clientSends);
         return tickResult;
     }
 
@@ -1821,11 +1828,20 @@ MapMobTickResult MapRuntime::TickMobAtBody(
             return tickResult;
         }
         // Retail clears the readies chant just before the skill's result.
+        const bool chantCleared = state.readyingSkill;
         if (state.readyingSkill)
         {
             AppendNpcChantClear(tickResult.clientSends, mobActorId, state.subStatMode, state.subStatGuard, BreakageByte(state.statusEffects));
             state.readyingSkill = false;
         }
+        // For the exits below that publish no result.
+        const auto commitChantClear = [&]
+        {
+            if (chantCleared)
+            {
+                AppendQueuedStateCommit(tickResult.clientSends, mobActorId);
+            }
+        };
         const std::optional<BattleCommandSpec> spec =
             battleCommandRegistry_.Lookup(request.commandId);
         const MapSession* primarySession =
@@ -1893,6 +1909,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
                    spec->range ||
                std::abs(state.position.y - targetPosition->y) > static_cast<double>(spec->rangeHeight) / 2.0))))
         {
+            commitChantClear();
             clearWeaponSkill();
             return tickResult;
         }
@@ -2063,6 +2080,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
         }
         if (luaRuntime_ == nullptr || (affected.empty() && !primaryOutsideBlast))
         {
+            commitChantClear();
             clearWeaponSkill();
             return tickResult;
         }
@@ -2206,6 +2224,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
                     state, state.zoneId, {}, targetRequest, dispatchStats);
                 if (RejectIncompleteMobCallback(*luaRuntime_, luaStatus))
                 {
+                    commitChantClear();
                     clearWeaponSkill();
                     return tickResult;
                 }
@@ -2317,6 +2336,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
             if (!effectsApplied)
             {
                 // Effects and the debit already landed; the skill ends without rows or recast.
+                commitChantClear();
                 clearWeaponSkill();
                 return tickResult;
             }
@@ -2493,7 +2513,11 @@ MapMobTickResult MapRuntime::TickMobAtBody(
             publishDefense(index);
         }
 
-        if (resultPublished)
+        if (!resultPublished)
+        {
+            commitChantClear();
+        }
+        else
         {
             for (ActionResult& row : rows)
             {
@@ -2553,7 +2577,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
     const std::optional<std::uint32_t> targetActorId = state.enmity.TopTarget();
     if (!targetActorId.has_value())
     {
-        ClearCasterCast(state, tickResult.clientSends);
+        AbandonCasterCast(state, tickResult.clientSends);
         return tickResult;
     }
 
@@ -2576,7 +2600,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
         {
             AppendMobCombatExit(tickResult.clientSends, mobActorId);
         }
-        ClearCasterCast(state, tickResult.clientSends);
+        AbandonCasterCast(state, tickResult.clientSends);
     };
 
     const MapSession* targetSession = sessions_.FindSessionByCharacterId(*targetActorId);
@@ -2590,7 +2614,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
         targetMob = mobs_.Get(*targetActorId);
         if (targetMob == nullptr)
         {
-            ClearCasterCast(state, tickResult.clientSends);
+            AbandonCasterCast(state, tickResult.clientSends);
             return tickResult;
         }
         if (targetMob->currentAIState == MobAIState::Dead || !targetMob->isAttackable)
@@ -2619,7 +2643,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
                         ControlPrevent::Target,
                         nowMillis))
     {
-        ClearCasterCast(state, tickResult.clientSends);
+        AbandonCasterCast(state, tickResult.clientSends);
         return tickResult;
     }
     const std::uint32_t targetSessionId =
@@ -4267,6 +4291,33 @@ void ClearCasterCast(
     state.castTarget.reset();
 }
 
+void AppendQueuedStateCommit(
+    std::vector<protocol::SubPacket>& sends,
+    std::uint32_t                     actorId)
+{
+    protocol::map::CommandResult row;
+    row.targetId = actorId;
+    row.hitNum   = 1U;
+    std::optional<protocol::SubPacket> packet =
+        protocol::map::BuildCommandResultX01Packet(actorId, 0x7C000062U, 0U, row);
+    if (packet.has_value())
+    {
+        sends.push_back(std::move(*packet));
+    }
+}
+
+void AbandonCasterCast(
+    MobState&                         state,
+    std::vector<protocol::SubPacket>& sends)
+{
+    const bool wasCasting = state.casting;
+    ClearCasterCast(state, sends);
+    if (wasCasting)
+    {
+        AppendQueuedStateCommit(sends, state.actorId);
+    }
+}
+
 } // namespace runtime_detail
 
 [[nodiscard]] std::vector<protocol::map::CommandResult> BuildHitFieldWireRows(
@@ -4645,8 +4696,8 @@ void TryInterruptMobCastFromDamage(
     {
         return;
     }
-    AppendInterruptText(sends, state.actorId, state.spellId, kMobInterruptAnimationId, kMobInterruptTextId);
     ClearCasterCast(state, sends);
+    AppendInterruptText(sends, state.actorId, state.spellId, kMobInterruptAnimationId, kMobInterruptTextId);
 }
 
 } // namespace bahamut::map

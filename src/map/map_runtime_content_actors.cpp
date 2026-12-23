@@ -44,7 +44,6 @@ using runtime_detail::AppendNpcChantClear;
 using runtime_detail::AppendUniqueActorId;
 using runtime_detail::AttachContentActorSpawnMetadata;
 using runtime_detail::CastChantId;
-using runtime_detail::ClearCasterCast;
 using runtime_detail::HasContentActor;
 using runtime_detail::IsHardPrivateContent;
 using runtime_detail::kSilentDeathDrainAnimationId;
@@ -1298,11 +1297,12 @@ bool MapRuntime::ApplyLuaContentActorSetAttackable(
     if (mob.readyingSkill)
     {
         AppendNpcChantClear(result.clientSends, action.actorId, mob.subStatMode, mob.subStatGuard, BreakageByte(mob.statusEffects));
+        runtime_detail::AppendQueuedStateCommit(result.clientSends, action.actorId);
         mob.readyingSkill = false;
     }
     mob.activeSkillRequest.reset();
     mob.skillResolveMillis = 0U;
-    ClearCasterCast(mob, result.clientSends);
+    runtime_detail::AbandonCasterCast(mob, result.clientSends);
     if (mob.currentAIState != MobAIState::Dead)
     {
         mob.roamDestination.reset();

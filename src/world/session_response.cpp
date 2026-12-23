@@ -10,8 +10,8 @@ namespace bahamut::world
 namespace
 {
 
-inline constexpr std::size_t kWorldSessionReadyPayloadSize = 0x18;
-inline constexpr std::size_t kWorldHandshakePayloadSize    = 0x28;
+inline constexpr std::size_t kWorldTransportPingPayloadSize = 0x08;
+inline constexpr std::size_t kWorldHandshakePayloadSize     = 0x28;
 
 // World session handshake (SubPacketType 0x02). Bytes 0-3 are overwritten with
 // the actor id below. Retail 1.23b capture evidence (15 samples) varies
@@ -37,7 +37,7 @@ void WriteUInt32LittleEndian(std::vector<std::uint8_t>& bytes, std::size_t offse
     std::uint32_t                 actorId,
     std::uint32_t                 timestamp)
 {
-    std::vector<std::uint8_t> payload(kWorldSessionReadyPayloadSize, 0);
+    std::vector<std::uint8_t> payload(kWorldTransportPingPayloadSize, 0);
     WriteUInt32LittleEndian(payload, 0, actorId);
     WriteUInt32LittleEndian(payload, 4, timestamp);
 

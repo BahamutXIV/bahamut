@@ -6108,6 +6108,23 @@ TEST_CASE("Mob caster suppresses movement while casting", "[map][map-runtime-mob
     BAHAMUT_REQUIRE(movedThisTick(completeTick), "movement should resume on the tick the cast completes");
 }
 
+// The client applies a queued 0x0144 at a later result naming the actor.
+[[nodiscard]] static bool ChantClearIsCommitted(const std::vector<bahamut::protocol::SubPacket>& sends, std::uint32_t actorId)
+{
+    const auto clear = std::find_if(sends.begin(), sends.end(), [actorId](const bahamut::protocol::SubPacket& packet)
+                                    {
+                                        return packet.header.sourceId == actorId &&
+                                               HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorSubStat) &&
+                                               ReadUInt8At(packet.payload, 0x01) == 0U;
+                                    });
+    return std::any_of(clear, sends.end(), [actorId](const bahamut::protocol::SubPacket& packet)
+                       {
+                           return packet.header.sourceId == actorId &&
+                                  HasOpcode(packet, bahamut::protocol::MapServerOpcode::CommandResultX01) &&
+                                  ReadUInt32At(packet.payload, bahamut::protocol::map::kCommandResultAnimationOffset) == 0x7C000062U;
+                       });
+}
+
 TEST_CASE("Mob caster leash clears cast", "[map][map-runtime-mob]")
 {
     bahamut::test::TestChar characterFixture =
@@ -6170,6 +6187,7 @@ TEST_CASE("Mob caster leash clears cast", "[map][map-runtime-mob]")
     BAHAMUT_REQUIRE(castingStarted, "precondition: the caster should be mid-cast before the leash");
     BAHAMUT_REQUIRE(chantOffEmitted(leashTick), "leaving combat mid-cast should emit a chant-off (no stuck glow)");
     BAHAMUT_REQUIRE(castCleared, "leaving combat should clear the casting flag + cast clock (no phantom)");
+    BAHAMUT_REQUIRE(ChantClearIsCommitted(leashTick.clientSends, kMobActorId), "a chant-off with no result of its own needs a commit");
 }
 
 TEST_CASE("A mob death by an attacker without a session fires no kill hook", "[map][map-runtime-mob]")
@@ -9412,9 +9430,11 @@ TEST_CASE("Silence prevents generic and selected mob casts without flag metadata
     auto silence = StatusEffect::FromCharacterRow({ 223006U, 10U, 0U, 0U, 1U, 0U }, 1000U);
     CHECK(silence.flags == 0U);
     REQUIRE(mob.statusEffects.Add(silence) == AddResult::Applied);
-    const auto hp = player->Hp();
-    const auto mp = mob.mp;
-    REQUIRE(runtime.TickMobAt(actor, 3000U).Succeeded());
+    const auto hp   = player->Hp();
+    const auto mp   = mob.mp;
+    const auto tick = runtime.TickMobAt(actor, 3000U);
+    REQUIRE(tick.Succeeded());
+    CHECK(ChantClearIsCommitted(tick.clientSends, actor));
     CHECK_FALSE(mob.casting);
     CHECK_FALSE(mob.activeSpellRequest);
     CHECK(lua.requests.empty());
@@ -9831,6 +9851,7 @@ TEST_CASE("Lua Stun clears a readies chant before dropping the skill", "[map][mo
                       {
                           return IsMobChantPacket(packet, actor, 0U, kMode);
                       }));
+    CHECK(ChantClearIsCommitted(result.clientSends, actor));
 }
 
 // A mob weapon skill that applies a control status takes the same diminishing
@@ -12866,6 +12887,17 @@ TEST_CASE("Skull Sunder hits break the head at a quarter of max HP", "[map][mob]
     REQUIRE(expired.Succeeded());
     CHECK(MobBreakageBytes(expired.clientSends, kPartMobId) == std::vector<std::uint8_t>{ 0U });
     CHECK(StatusPacketCount(expired.clientSends) == 0U);
+    // The client applies the cleared byte at a later result, so one with no text follows.
+    const auto isCommit = [](const bahamut::protocol::SubPacket& packet)
+    {
+        return HasOpcode(packet, bahamut::protocol::MapServerOpcode::CommandResultX01) && packet.header.sourceId == kPartMobId &&
+               ReadUInt32At(packet.payload, bahamut::protocol::map::kCommandResultAnimationOffset) == 0x7C000062U;
+    };
+    const auto commit = std::find_if(expired.clientSends.begin(), expired.clientSends.end(), isCommit);
+    REQUIRE(commit != expired.clientSends.end());
+    CHECK(std::count_if(expired.clientSends.begin(), expired.clientSends.end(), isCommit) == 1);
+    CHECK(FirstBreakageIndex(expired.clientSends, kPartMobId) < static_cast<std::size_t>(commit - expired.clientSends.begin()));
+    CHECK(ReadUInt16At(commit->payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == 0U);
     CHECK_FALSE(FindResultPacket(expired.clientSends).has_value());
     CHECK_FALSE(fixture.HeadIncapacitated());
     CHECK(BreakageByte(mob.statusEffects) == 0U);

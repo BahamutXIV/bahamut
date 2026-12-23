@@ -12,6 +12,7 @@ namespace support = bahamut::protocol::game::support;
 
 using support::MakeMapServerPacket;
 using support::PadPayload;
+using support::Utf8Truncated;
 using support::WriteAsciiLimited;
 
 std::optional<SubPacket> BuildGMTicketPacket(
@@ -21,7 +22,7 @@ std::optional<SubPacket> BuildGMTicketPacket(
     std::uint32_t    timestamp)
 {
     ByteWriter payload(kGmTicketPayloadSize);
-    if (!WriteAsciiLimited(payload, titleText, kGmTicketTitleSize))
+    if (!WriteAsciiLimited(payload, Utf8Truncated(titleText, kGmTicketTitleSize - 1), kGmTicketTitleSize))
     {
         return std::nullopt;
     }

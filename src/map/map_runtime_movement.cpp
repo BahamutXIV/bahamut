@@ -23,7 +23,9 @@
 #include "protocol/game/s2c/0x0131_end_event.h"
 #include "protocol/game/s2c/0x0134_set_actor_state.h"
 #include "protocol/game/s2c/0x0146_inventory_set_begin.h"
+#include "protocol/game/s2c/0x0147_inventory_set_end.h"
 #include "protocol/game/s2c/0x016d_inventory_begin_change.h"
+#include "protocol/game/s2c/0x016e_inventory_end_change.h"
 #include "protocol/game/s2c/0x017b_change_shadow_actor_flag.h"
 #include "protocol/game/s2c/0x0193_set_control_state.h"
 #include "protocol/game/s2c/game_message_variants.h"
@@ -1322,7 +1324,11 @@ bool MapRuntimeMovement::AppendSeamlessResyncBundle(
             character.id,
             GetCharacterItemPackageCapacity(kCharacterItemPackageNormal).value_or(0),
             kCharacterItemPackageNormal);
-    if (!inventorySetBegin.has_value() || !inventoryBeginChange.has_value())
+    std::optional<protocol::SubPacket> inventorySetEnd =
+        protocol::map::BuildInventorySetEndPacket(character.id);
+    std::optional<protocol::SubPacket> inventoryEndChange =
+        protocol::map::BuildInventoryEndChangePacket(character.id);
+    if (!inventorySetBegin.has_value() || !inventoryBeginChange.has_value() || !inventorySetEnd.has_value() || !inventoryEndChange.has_value())
     {
         result.error = MapRuntimeError::PacketBuildFailed;
         return false;
@@ -1330,6 +1336,10 @@ bool MapRuntimeMovement::AppendSeamlessResyncBundle(
 
     result.clientSends.push_back(std::move(*inventoryBeginChange));
     result.clientSends.push_back(std::move(*inventorySetBegin));
+    // An unclosed change merges with the client's next item transaction.
+    // xivl-decomp:docs/net/item-transaction-failure-and-ordering.md#missing-frame-messages
+    result.clientSends.push_back(std::move(*inventorySetEnd));
+    result.clientSends.push_back(std::move(*inventoryEndChange));
 
     for (const PlayerSpawnEntry& entry : plan.entries)
     {

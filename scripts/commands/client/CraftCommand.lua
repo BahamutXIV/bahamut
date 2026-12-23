@@ -1084,8 +1084,7 @@ function commandObject.getCraftQuest(player, craftJudge, commandactor)
             if quest == nil then return nil end
 
             local confirmed = callClientFunction(player, 'delegateCommand', craftJudge,
-                'cfmQst', commandactor, quest:getQuestId(), 20, 1, 1, 1, 0, 0,
-                '<Path Companion>')
+                'cfmQst', commandactor, quest:getQuestId(), 20, 1, 1, 1, 0, 0)
             if confirmed == true then
                 player:sendGameMessage(craftJudge, 21, bahamut.messageType.SYSTEM)
                 return quest

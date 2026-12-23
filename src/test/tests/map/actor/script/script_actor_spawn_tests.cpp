@@ -494,6 +494,24 @@ TEST_CASE("Script actor spawn repeats the position as a stationary move", "[map]
     BAHAMUT_REQUIRE((moveBytes[0x18] == 0 && moveBytes[0x19] == 0), "the spawn move state should be stationary");
 }
 
+TEST_CASE("Script actor spawn lists retail speed slot counts", "[map][script-actor-spawn]")
+{
+    const auto slotCount = [](const char* classPath)
+    {
+        bahamut::map::ScriptActorSpawnDefinition actor = MakeOpeningYshActor();
+        actor.classPath                                = classPath;
+        const auto plan                                = bahamut::map::BuildScriptActorSpawnPlan(actor);
+        BAHAMUT_REQUIRE(plan.Succeeded(), "script actor spawn plan should succeed");
+        bahamut::protocol::ByteReader reader(std::span<const std::uint8_t>(plan.entries[1].packet->payload).subspan(0x80));
+        return reader.ReadUInt32().value_or(0U);
+    };
+
+    BAHAMUT_REQUIRE(slotCount("/Chara/Npc/Monster/Rodent/HareStandard") == 3U, "monsters list three speed slots");
+    BAHAMUT_REQUIRE(slotCount("/Chara/Npc/Object/ObjectStandard") == 3U, "objects list three speed slots");
+    BAHAMUT_REQUIRE(slotCount("/Chara/Npc/MapObj/MapObjStandard") == 3U, "map objects list three speed slots");
+    BAHAMUT_REQUIRE(slotCount("/Chara/Npc/Populace/PopulaceStandard") == 4U, "populace keeps four speed slots");
+}
+
 TEST_CASE("Script actor spawn projects movement speed", "[map][script-actor-spawn]")
 {
     bahamut::map::ScriptActorSpawnDefinition actor = MakeOpeningYshActor();
@@ -509,13 +527,9 @@ TEST_CASE("Script actor spawn projects movement speed", "[map][script-actor-spaw
     const std::optional<float> walk = reader.ReadFloat32();
     static_cast<void>(reader.ReadUInt32());
     const std::optional<float> run = reader.ReadFloat32();
-    static_cast<void>(reader.ReadUInt32());
-    const std::optional<float> active = reader.ReadFloat32();
-
     BAHAMUT_REQUIRE(stop == 0.0F, "movement speed 8 should keep stop 0");
     BAHAMUT_REQUIRE(walk == 3.2F, "movement speed 8 should scale walk to 3.2");
     BAHAMUT_REQUIRE(run == 8.0F, "movement speed 8 should project run 8");
-    BAHAMUT_REQUIRE(active == 8.0F, "movement speed 8 should project active 8");
 }
 
 TEST_CASE("Script actor spawn carries sub stat mode", "[map][script-actor-spawn]")

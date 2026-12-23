@@ -16,6 +16,7 @@
 #include "protocol/game/support/lua_params.h"
 
 #include <algorithm>
+#include <array>
 #include <optional>
 #include <span>
 #include <string>
@@ -390,7 +391,7 @@ DirectorSpawnPlan BuildDirectorSpawnPlan(const DirectorSpawnDefinition& director
             plan,
             DirectorSpawnEntryKind::AddActorPacket,
             protocol::map::BuildAddActorPacket(director.actorId, 0)) ||
-        !addActorEventConditionEntries(plan, director.actorId, classPath) || !AddSpawnPacketEntry(plan, DirectorSpawnEntryKind::SetActorSpeedPacket, protocol::map::BuildSetActorSpeedPacket(director.actorId, 0.0F, 2.0F, 5.0F, 5.0F)) || !AddSpawnPacketEntry(plan, DirectorSpawnEntryKind::SetActorPositionPacket, protocol::map::BuildSetActorPositionPacket(director.actorId, director.actorId, 0.0F, 0.0F, 0.0F, 0.0F, protocol::map::kSetActorPositionSpawnTypeImmediate, false)) || !AddSpawnPacketEntry(plan, DirectorSpawnEntryKind::SetDisplayNamePacket, protocol::map::BuildSetDisplayNamePacket(director.actorId, 0, actorName)) || !AddSpawnPacketEntry(plan, DirectorSpawnEntryKind::SetActorStatePacket, protocol::map::BuildSetActorStatePacket(director.actorId, protocol::map::kSetActorStatePassive, protocol::map::kSetActorSubStateNone)) || !AddSpawnPacketEntry(plan, DirectorSpawnEntryKind::SetActorIsZoningPacket, protocol::map::BuildChangeShadowActorFlagPacket(director.actorId, false)) || !AddSpawnPacketEntry(plan, DirectorSpawnEntryKind::ActorInstantiatePacket, protocol::map::BuildActorInstantiatePacket(director.actorId, actorName, className, initParams)))
+        !addActorEventConditionEntries(plan, director.actorId, classPath) || !AddSpawnPacketEntry(plan, DirectorSpawnEntryKind::SetActorSpeedPacket, protocol::map::BuildSetActorSpeedBandsPacket(director.actorId, std::array<float, 1>{ 0.0F })) || !AddSpawnPacketEntry(plan, DirectorSpawnEntryKind::SetActorPositionPacket, protocol::map::BuildSetActorPositionPacket(director.actorId, director.actorId, 0.0F, 0.0F, 0.0F, 0.0F, protocol::map::kSetActorPositionSpawnTypeImmediate, false)) || !AddSpawnPacketEntry(plan, DirectorSpawnEntryKind::SetDisplayNamePacket, protocol::map::BuildSetDisplayNamePacket(director.actorId, 0, actorName)) || !AddSpawnPacketEntry(plan, DirectorSpawnEntryKind::SetActorStatePacket, protocol::map::BuildSetActorStatePacket(director.actorId, protocol::map::kSetActorStatePassive, protocol::map::kSetActorSubStateNone)) || !AddSpawnPacketEntry(plan, DirectorSpawnEntryKind::SetActorIsZoningPacket, protocol::map::BuildChangeShadowActorFlagPacket(director.actorId, false)) || !AddSpawnPacketEntry(plan, DirectorSpawnEntryKind::ActorInstantiatePacket, protocol::map::BuildActorInstantiatePacket(director.actorId, actorName, className, initParams)))
     {
         return plan;
     }

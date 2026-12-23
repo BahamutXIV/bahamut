@@ -1103,6 +1103,56 @@ TEST_CASE("Real aetheryte unlock persists and reloads", "[map][map-lua-runtime-s
     BAHAMUT_REQUIRE(secondUnlockCalls.size() == 1, "an already-attuned re-touch should not persist a duplicate row");
 }
 
+TEST_CASE("Real camp gatewarden registration queues the favored slot before the fee", "[map][map-lua-runtime-shop]")
+{
+    bahamut::lua::LuaHost host(ProjectScriptsRoot());
+
+    const bahamut::map::MapLuaStaticActorEntry gatewarden{
+        bahamut::map::MakeNpcActorId(23001, 51),
+        "gatewarden",
+        1500007,
+        "chara/npc/populace/PopulaceCampMaster",
+        "PopulaceCampMaster"
+    };
+    bahamut::map::LuaHostMapRuntime runtime(
+        host,
+        ProjectStaticActors(),
+        { gatewarden });
+
+    bahamut::map::MapSession session = MakeShopSalesmanSession(500, false);
+    session.currentEventOwner        = gatewarden.actorId;
+    session.currentEventType         = 0;
+    session.currentEventName         = "talkDefault";
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase characterInterface(*session.character);
+
+    bahamut::map::MapLuaRuntimeStatus talkStatus =
+        runtime.CallEventStartedHook(session, 23001, "sea0Field01");
+    BAHAMUT_REQUIRE((talkStatus.Succeeded() && talkStatus.eventCoroutineId != 0), "the gatewarden talk should pause on defTalk");
+
+    const std::array<bahamut::map::MapLuaRuntimeActionArgument, 1> firstSlot = {
+        LuaRuntimeNumber(1.0)
+    };
+    const bahamut::map::MapLuaRuntimeStatus status =
+        runtime.ResumeEventCoroutine(session, 23001, "sea0Field01", talkStatus.eventCoroutineId, firstSlot);
+    BAHAMUT_REQUIRE(status.Succeeded(), "the registration should run without error");
+
+    const auto stored  = std::find_if(status.runtimeActions.begin(), status.runtimeActions.end(), [](const auto& action)
+                                      {
+                                         return action.kind == bahamut::map::MapLuaRuntimeActionKind::PlayerSetVar;
+                                      });
+    const auto charged = std::find_if(status.runtimeActions.begin(), status.runtimeActions.end(), [](const auto& action)
+                                      {
+                                          return action.kind == bahamut::map::MapLuaRuntimeActionKind::ItemPackageRemoveItem;
+                                      });
+    REQUIRE(stored != status.runtimeActions.end());
+    REQUIRE(charged != status.runtimeActions.end());
+    CHECK(stored < charged);
+    CHECK(stored->varName == "favoredAetheryte1");
+    CHECK(stored->varValue == 1280002);
+    CHECK(charged->itemId == 1000001);
+    CHECK(charged->quantity == 500);
+}
+
 TEST_CASE("Real Set Homepoint choice persists and reloads and resolves the return", "[map][map-lua-runtime-shop]")
 {
     bahamut::lua::LuaHost host(ProjectScriptsRoot());

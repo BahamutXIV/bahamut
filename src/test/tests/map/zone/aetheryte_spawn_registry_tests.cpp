@@ -142,4 +142,22 @@ TEST_CASE("Aetheryte travel costs match the anima contract", "[map][aetheryte-sp
     BAHAMUT_REQUIRE(bahamut::map::GetAetheryteTravelCost(character, 1280094U) == 0U, "same-region teleport to a free camp should cost nothing");
 }
 
+TEST_CASE("Favored camps cost half the anima", "[map][aetheryte-spawn-registry]")
+{
+    bahamut::map::CharacterCore character;
+    character.currentZoneId = 230U;
+    character.vars          = {
+        { "favoredAetheryte1", 1280002, 0U },
+        { "favoredAetheryte2", 1280032, 0U },
+        { "favoredAetheryte3", 1280121, 0U },
+        { "unrelated", 1280003, 0U },
+    };
+
+    BAHAMUT_REQUIRE(bahamut::map::GetAetheryteTravelCost(character, 1280002U) == 2U, "a favored same-region camp should cost two anima");
+    BAHAMUT_REQUIRE(bahamut::map::GetAetheryteTravelCost(character, 1280032U) == 3U, "a favored cross-region camp should cost three anima");
+    BAHAMUT_REQUIRE(bahamut::map::GetAetheryteTravelCost(character, 1280121U) == 0U, "a favored free camp should stay free");
+    BAHAMUT_REQUIRE(bahamut::map::GetAetheryteTravelCost(character, 1280003U) == 4U, "another variable should not favor a camp");
+    BAHAMUT_REQUIRE(bahamut::map::GetAetheryteTravelCost(character, 1280002U, 1280007U) == 1U, "gate travel into a favored camp should still cost one anima");
+}
+
 } // namespace

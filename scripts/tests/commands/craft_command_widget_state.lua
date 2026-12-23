@@ -1957,17 +1957,28 @@ describe('Craft command start-widget state isolation', function()
         assert(bytes <= 0x40, 'craftCommandUI arguments must fit, got ' .. tostring(bytes))
     end)
 
-    it('confirms a craft quest within the client argument stream', function()
+    it('confirms a craft quest with its journal phase and values', function()
         local rec = { calls = {}, messages = {} }
         local env = makeEnv(rec)
-        local bytes
+        env.Quest =
+        {
+            getByQuestId = function()
+                return { getJournalInformation = function() return 1, 0, 3 end }
+            end,
+        }
+        local sent, bytes
         env.callClientFunction = function(_player, _fname, _actor, sub, ...)
             if sub == 'selectCraftQuest' then return { actorId = bahamut.actorId.QUEST_MASK + 110300 } end
 
+            sent = { select(2, ...) }
             bytes = argumentStreamBytes(sub, ...)
             return true
         end
-        local quest = { getQuestId = function() return 110300 end }
+        local quest =
+        {
+            getQuestId = function() return 110300 end,
+            getPhase = function() return 10 end,
+        }
         local player =
         {
             getQuest = function() return quest end,
@@ -1976,6 +1987,8 @@ describe('Craft command start-widget state isolation', function()
         local command = loadCraftCommand(env)
 
         assert(command.getCraftQuest(player, 'craftJudge', 'commandactor') == quest)
-        assert(bytes ~= nil and bytes <= 0x40, 'cfmQst arguments must fit, got ' .. tostring(bytes))
+        assert(sent ~= nil and table.concat(sent, ',') == '110300,10,1,0,3,0,0',
+            'cfmQst should carry the quest phase and its journal values')
+        assert(bytes <= 0x40, 'cfmQst arguments must fit, got ' .. tostring(bytes))
     end)
 end)

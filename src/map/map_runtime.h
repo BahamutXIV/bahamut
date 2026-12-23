@@ -1771,6 +1771,7 @@ private:
         std::uint32_t     zoneId);
 
     [[nodiscard]] bool ApplyKickRefusal(MapRuntimeResult& result, std::uint32_t sessionId);
+    [[nodiscard]] bool ApplyPushAdmission(MapRuntimeResult& result, std::uint32_t sessionId);
     [[nodiscard]] bool ApplyLuaEventStarted(
         MapRuntimeResult& result,
         std::uint32_t     sessionId,

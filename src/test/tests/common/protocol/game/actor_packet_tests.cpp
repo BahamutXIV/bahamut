@@ -1243,18 +1243,18 @@ TEST_CASE("Set push event condition with fan packet round-trips", "[common][acto
     std::optional<bahamut::protocol::SubPacket> roundTrip = RoundTrip(*packet);
     BAHAMUT_REQUIRE(roundTrip.has_value(), "SetPushEventConditionWithFan should round trip");
 
-    std::optional<float>         radius   = ReadFloat32At(*roundTrip, 0);
-    std::optional<std::uint32_t> unknown1 = ReadUInt32At(*roundTrip, 4);
-    std::optional<std::uint32_t> unknown2 = ReadUInt32At(*roundTrip, 8);
-    std::optional<std::uint32_t> actorId  = ReadUInt32At(*roundTrip, 0x0C);
-    std::optional<float>         height   = ReadFloat32At(*roundTrip, 0x10);
+    std::optional<float>         radius        = ReadFloat32At(*roundTrip, 0);
+    std::optional<std::uint32_t> headingOffset = ReadUInt32At(*roundTrip, 4);
+    std::optional<std::uint32_t> halfAngle     = ReadUInt32At(*roundTrip, 8);
+    std::optional<std::uint32_t> actorId       = ReadUInt32At(*roundTrip, 0x0C);
+    std::optional<float>         height        = ReadFloat32At(*roundTrip, 0x10);
 
     BAHAMUT_REQUIRE(roundTrip->header.subpacketSize == 0x60, "SetPushEventConditionWithFan should use packet size");
     BAHAMUT_REQUIRE(roundTrip->payload.size() == 0x40, "SetPushEventConditionWithFan should use payload size");
     BAHAMUT_REQUIRE(HasOpcode(*roundTrip, bahamut::protocol::MapServerOpcode::SetPushEventConditionWithFan), "SetPushEventConditionWithFan should use opcode");
     BAHAMUT_REQUIRE((radius.has_value() && *radius == 3.5F), "SetPushEventConditionWithFan should write radius");
-    BAHAMUT_REQUIRE((unknown1.has_value() && *unknown1 == 0xBFC90FDB), "SetPushEventConditionWithFan should write first unknown");
-    BAHAMUT_REQUIRE((unknown2.has_value() && *unknown2 == 0x3F860A92), "SetPushEventConditionWithFan should write second unknown");
+    BAHAMUT_REQUIRE((headingOffset.has_value() && *headingOffset == 0xBFC90FDB), "SetPushEventConditionWithFan should write a -pi/2 heading offset");
+    BAHAMUT_REQUIRE((halfAngle.has_value() && *halfAngle == 0x3F860A92), "SetPushEventConditionWithFan should write a pi/3 half angle");
     BAHAMUT_REQUIRE((actorId.has_value() && *actorId == 0x500), "SetPushEventConditionWithFan should write source actor in payload");
     BAHAMUT_REQUIRE((height.has_value() && *height == 2.0F), "SetPushEventConditionWithFan should write height");
     BAHAMUT_REQUIRE(PayloadRangeIsZero(*roundTrip, 0x14, 0x18), "SetPushEventConditionWithFan should zero padding");

@@ -284,14 +284,15 @@ CharaInfoParseResult ParseCharaInfoFromNewCharRequest(std::string_view encoded)
     std::optional<std::uint8_t>              guardian             = reader.ReadUInt8();
     std::optional<std::uint8_t>              birthMonth           = reader.ReadUInt8();
     std::optional<std::uint8_t>              birthDay             = reader.ReadUInt8();
-    std::optional<std::uint16_t>             currentClass         = reader.ReadUInt16();
+    std::optional<std::uint8_t>              currentClass         = reader.ReadUInt8();
+    std::optional<std::uint8_t>              initialEquipSet      = reader.ReadUInt8();
     std::optional<std::uint32_t>             unknown4             = reader.ReadUInt32();
     std::optional<std::uint32_t>             unknown5             = reader.ReadUInt32();
     std::optional<std::uint32_t>             unknown6             = reader.ReadUInt32();
     std::optional<std::vector<std::uint8_t>> unknown7             = reader.ReadBytes(0x10);
     std::optional<std::uint8_t>              initialTown          = reader.ReadUInt8();
 
-    if (!version.has_value() || !unknown1.has_value() || !tribe.has_value() || !size.has_value() || !hairStyle.has_value() || !hairHighlightColor.has_value() || !hairVariation.has_value() || !faceType.has_value() || !characteristics.has_value() || !characteristicsColor.has_value() || !unknown2.has_value() || !faceEyebrows.has_value() || !faceIrisSize.has_value() || !faceEyeShape.has_value() || !faceNose.has_value() || !faceFeatures.has_value() || !faceMouth.has_value() || !ears.has_value() || !hairColor.has_value() || !unknown3.has_value() || !skinColor.has_value() || !eyeColor.has_value() || !voice.has_value() || !guardian.has_value() || !birthMonth.has_value() || !birthDay.has_value() || !currentClass.has_value() || !unknown4.has_value() || !unknown5.has_value() || !unknown6.has_value() || !unknown7.has_value() || !initialTown.has_value())
+    if (!version.has_value() || !unknown1.has_value() || !tribe.has_value() || !size.has_value() || !hairStyle.has_value() || !hairHighlightColor.has_value() || !hairVariation.has_value() || !faceType.has_value() || !characteristics.has_value() || !characteristicsColor.has_value() || !unknown2.has_value() || !faceEyebrows.has_value() || !faceIrisSize.has_value() || !faceEyeShape.has_value() || !faceNose.has_value() || !faceFeatures.has_value() || !faceMouth.has_value() || !ears.has_value() || !hairColor.has_value() || !unknown3.has_value() || !skinColor.has_value() || !eyeColor.has_value() || !voice.has_value() || !guardian.has_value() || !birthMonth.has_value() || !birthDay.has_value() || !currentClass.has_value() || !initialEquipSet.has_value() || !unknown4.has_value() || !unknown5.has_value() || !unknown6.has_value() || !unknown7.has_value() || !initialTown.has_value())
     {
         return { std::nullopt, PacketParseError::Incomplete };
     }

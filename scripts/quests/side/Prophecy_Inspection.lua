@@ -91,7 +91,10 @@ local function newCityAccept(offerEvent)
         return quest:sequence(
             quest:event(offerEvent):actor(getStaticActor('Etc5l3')):expect(1),
             quest:lambda(function(acceptingPlayer)
-                acceptingPlayer:addQuest(bahamut.quest.side.PROPHECY_INSPECTION)
+                if acceptingPlayer:addQuest(bahamut.quest.side.PROPHECY_INSPECTION) == false then
+                    return true
+                end
+
                 for _, name in ipairs(cityContacts) do
                     local contact = getWorldManager():getActorInWorldByUniqueId(name)
                     if contact ~= nil then

@@ -36,8 +36,8 @@ end
 local function settleForHaurtelle(player, npc)
     local questId = bahamut.quest.grandCompany.twinAdder.ADDERS_NEST_EGG
     -- A retry talk finds the quest already accepted, so only a fresh offer adds it.
-    if not player:hasQuest(questId) then
-        player:addQuest(questId)
+    if not player:hasQuest(questId) and player:addQuest(questId) == false then
+        return true
     end
 
     -- The transition follows Start's resume, so it records against a finished coroutine.

@@ -96,6 +96,23 @@ describe('Testing the Waters walkthrough', function()
         assert(quest.rewards['completion:event'].seal_amount == 250)
     end)
 
+    it('does not induct when the journal refuses the quest', function()
+        local quest = bahamut.test.msq.loadFixtureScript(
+            'scripts/quests/grand_company/maelstrom/02_Testing_the_Waters.lua')
+        local inducted = false
+        local player =
+        {
+            addQuest = function() return false end,
+            inductGrandCompanyRecruit = function() inducted = true end,
+        }
+        local offer = quest.offers[1][bahamut.zone.MAELSTROM_COMMAND].Storm_Guincum.onTrigger
+        setfenv(offer, setmetatable({ getStaticActor = function(name) return name end }, { __index = getfenv(offer) }))
+        local actions = offer(player, {}).actions
+
+        actions[#actions].actionFunc(player, {})
+        assert(not inducted, 'a full journal must not induct the recruit')
+    end)
+
     -- Guincum offers The Price of Integrity first, under the same Start name.
     it('does not offer without The Price of Integrity', function()
         local p = start(22, {})

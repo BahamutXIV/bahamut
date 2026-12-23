@@ -108,7 +108,7 @@ TEST_CASE("Director spawn in a private area writes the script bind params", "[ma
     const bahamut::protocol::SubPacket& instantiate = *plan.entries[9].packet;
 
     BAHAMUT_REQUIRE(HasOpcode(position, bahamut::protocol::MapServerOpcode::SetActorPosition), "director position should use SetActorPosition");
-    BAHAMUT_REQUIRE(ReadUInt16At(position.payload, 0x24) == bahamut::protocol::map::kSetActorPositionSpawnTypeFadeIn, "director position should use fade-in spawn type");
+    BAHAMUT_REQUIRE(ReadUInt16At(position.payload, 0x24) == bahamut::protocol::map::kSetActorPositionSpawnTypeImmediate, "director position should use immediate spawn type");
     BAHAMUT_REQUIRE(HasOpcode(instantiate, bahamut::protocol::MapServerOpcode::ActorInstantiate), "director spawn should build ActorInstantiate");
     BAHAMUT_REQUIRE(PayloadMatchesString(instantiate, 0x04, "questDirect_sea1Fld0P_03@0C101"), "director actor name should use abbreviated class and zone");
     BAHAMUT_REQUIRE(PayloadMatchesString(instantiate, 0x24, "QuestDirectorMan0u001"), "director instantiate should write class name");

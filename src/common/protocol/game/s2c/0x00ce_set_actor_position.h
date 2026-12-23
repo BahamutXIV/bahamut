@@ -11,7 +11,10 @@
 namespace bahamut::protocol::map
 {
 
-inline constexpr std::uint16_t kSetActorPositionSpawnTypeFadeIn     = 0;
+// Moves at once with no loading screen or fade. The client treats it as
+// PlayerWake for the local player when the zoning flag is set:
+// xivl-decomp:docs/actor/zone-arrival-and-loading-release.md#type-table
+inline constexpr std::uint16_t kSetActorPositionSpawnTypeImmediate  = 0;
 inline constexpr std::uint16_t kSetActorPositionSpawnTypePlayerWake = 1;
 inline constexpr std::uint16_t kSetActorPositionSpawnTypeWarpDuty   = 2;
 inline constexpr std::uint16_t kSetActorPositionSpawnTypeWarp2      = 3;

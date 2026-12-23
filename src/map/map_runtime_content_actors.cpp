@@ -918,7 +918,7 @@ bool MapRuntime::ApplyLuaContentActorMoveTo(
                   static_cast<float>(action.destinationPosition.y),
                   static_cast<float>(action.destinationPosition.z),
                   static_cast<float>(action.destinationPosition.rotation),
-                  protocol::map::kSetActorPositionSpawnTypeFadeIn,
+                  protocol::map::kSetActorPositionSpawnTypeImmediate,
                   false)
             : protocol::map::BuildMoveActorToPositionPacket(
                   action.actorId,

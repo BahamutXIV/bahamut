@@ -71,6 +71,7 @@ enum class MapSessionAction
     EventStartIgnored,
     EventUpdated,
     EventKickRefused,
+    PushAdmissionRequested,
     ActorWorkUpdated,
     GroupWorkUpdate,
     AchievementRateRequested,
@@ -113,6 +114,7 @@ enum class MapRuntimeIntent
     OnEventStarted,
     OnEventUpdate,
     OnKickRefused,
+    OnPushAdmission,
     SendGroupInit
 };
 

@@ -5637,6 +5637,25 @@
     },
     {
       "owner": "BahamutPlayer",
+      "name": "setFavoredAetheryte",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        {
+          "name": "slot",
+          "type": "integer",
+          "optional": false
+        },
+        {
+          "name": "aetheryteId",
+          "type": "integer",
+          "optional": false
+        }
+      ],
+      "returns": []
+    },
+    {
+      "owner": "BahamutPlayer",
       "name": "setHomePoint",
       "kind": "function",
       "source": "src/map/lua/lua_player_bindings.cpp",

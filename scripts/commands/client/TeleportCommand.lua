@@ -55,12 +55,15 @@ local teleportMenuToAetheryte =
 -- An attuned destination the host prices at zero keeps its legacy slot cost.
 local fallbackSlotCosts = { 2, 2, 2, 4, 4, 4 }
 
-local function destinationCosts(player, regionDestinations)
+-- The region widget's sixth row, whose list carries the three favored ids.
+local FAVORED_REGION = 6
+
+local function destinationCosts(player, regionDestinations, slotCount)
     local costs = {}
-    for slot = 1, 6 do
+    for slot = 1, slotCount do
         local cost = 0
         local aetheryteId = regionDestinations[slot]
-        if aetheryteId ~= nil and player:hasAetheryteNodeUnlocked(aetheryteId) then
+        if aetheryteId ~= nil and aetheryteId ~= 0 and player:hasAetheryteNodeUnlocked(aetheryteId) then
             if player.aetheryteTravelCosts ~= nil then
                 cost = player.aetheryteTravelCosts[aetheryteId] or 0
             end
@@ -86,17 +89,34 @@ function commandObject.onEventStarted(player, actor, triggerName, isTeleport)
             if type(regionChoice) ~= 'number' or regionChoice % 1 ~= 0 then break end
 
             local regionDestinations = teleportMenuToAetheryte[regionChoice]
-            if regionDestinations == nil then break end
+            local listOperands
+            if regionChoice == FAVORED_REGION then
+                -- Three costs then three ids; an empty slot is 0 in both, never nil.
+                regionDestinations = bahamut.aetheryte.getFavored(player)
+                local costs = destinationCosts(player, regionDestinations, 3)
+                listOperands =
+                {
+                    costs[1],
+                    costs[2],
+                    costs[3],
+                    regionDestinations[1],
+                    regionDestinations[2],
+                    regionDestinations[3],
+                }
+            elseif regionDestinations ~= nil then
+                listOperands = destinationCosts(player, regionDestinations, 6)
+            else
+                break
+            end
 
-            local costs = destinationCosts(player, regionDestinations)
             while true do
                 local aetheryteChoice = callClientFunction(player, 'delegateCommand', actor, 'eventAetheryte', regionChoice,
-                    costs[1], costs[2], costs[3], costs[4], costs[5], costs[6])
+                    listOperands[1], listOperands[2], listOperands[3], listOperands[4], listOperands[5], listOperands[6])
 
                 if type(aetheryteChoice) ~= 'number' or aetheryteChoice % 1 ~= 0 then break end
 
                 local destinationAetheryteId = regionDestinations[aetheryteChoice]
-                if destinationAetheryteId == nil then break end
+                if destinationAetheryteId == nil or destinationAetheryteId == 0 then break end
 
                 -- Unattuned rows are hidden, but a stale or forged pick is still
                 -- refused here and the list offered again.

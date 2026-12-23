@@ -111,6 +111,7 @@ inline constexpr std::string_view kPlayerClearVarsWithPrefixFunction  = "clearVa
 inline constexpr std::string_view kPlayerSetLocalVarFunction          = "setLocalVar";
 inline constexpr std::string_view kSetHomePointFunction               = "setHomePoint";
 inline constexpr std::string_view kSetHomePointInnFunction            = "setHomePointInn";
+inline constexpr std::string_view kSetFavoredAetheryteFunction        = "setFavoredAetheryte";
 inline constexpr std::string_view kSetGrandCompanyFunction            = "setGrandCompany";
 inline constexpr std::string_view kInductGrandCompanyRecruitFunction  = "inductGrandCompanyRecruit";
 inline constexpr std::string_view kUnlockAetheryteNodeFunction        = "unlockAetheryteNode";

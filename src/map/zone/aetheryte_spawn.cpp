@@ -45,6 +45,19 @@ constexpr std::array<std::uint32_t, 5> kFreeTeleportAetherytes{ 1280035U, 128009
            kAetheryteCities.end();
 }
 
+[[nodiscard]] bool isFavoredAetheryte(const CharacterCore& character, const std::uint32_t aetheryteId) noexcept
+{
+    return std::any_of(
+        character.vars.begin(),
+        character.vars.end(),
+        [aetheryteId](const CharacterVar& var)
+        {
+            return std::cmp_equal(var.value, aetheryteId) &&
+                   std::find(kFavoredAetheryteVarNames.begin(), kFavoredAetheryteVarNames.end(), var.name) !=
+                       kFavoredAetheryteVarNames.end();
+        });
+}
+
 [[nodiscard]] bool isAetheryteGatePair(
     const std::uint32_t source,
     const std::uint32_t destination) noexcept
@@ -88,7 +101,8 @@ std::uint16_t GetAetheryteTravelCost(
     {
         return originRegion != 0U && originRegion == targetRegion ? 2U : 3U;
     }
-    return originRegion != 0U && originRegion == targetRegion ? 4U : 6U;
+    const std::uint16_t campCost = originRegion != 0U && originRegion == targetRegion ? 4U : 6U;
+    return isFavoredAetheryte(character, destinationAetheryteId) ? campCost / 2U : campCost;
 }
 
 const AetheryteSpawn* AetheryteSpawnRegistry::Lookup(

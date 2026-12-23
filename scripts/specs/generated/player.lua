@@ -439,6 +439,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setEventStatus fun(conditionName: string, enabled: boolean, eventType: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field setFavoredAetheryte fun(slot: integer, aetheryteId: integer)
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setGrandCompany fun(company: integer, rank: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setHP fun(value: integer)

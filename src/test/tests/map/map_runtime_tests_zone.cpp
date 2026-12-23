@@ -1461,7 +1461,7 @@ static bool SeamlessHeaderOrderMatches(const std::vector<bahamut::protocol::SubP
 // crossing player inside a single 0x00CA..0x00CC rebuild bracket: command
 // palette, speed, appearance, name, and Unknown0xF ship first, then the
 // optional group block, then actor state/status/icon/zoning-flag, then
-// inventory begin -- ActorInstantiate closes the bracket as the bundle's
+// the empty inventory change -- ActorInstantiate closes the bracket as the bundle's
 // last packet (checked separately by callers, ahead of the keep-list
 // mass delete).
 static bool SeamlessResyncOrderMatches(
@@ -1498,6 +1498,8 @@ static bool SeamlessResyncOrderMatches(
     expectedOrder.push_back(bahamut::protocol::MapServerOpcode::ChangeShadowActorFlag);
     expectedOrder.push_back(bahamut::protocol::MapServerOpcode::InventoryBeginChange);
     expectedOrder.push_back(bahamut::protocol::MapServerOpcode::InventorySetBegin);
+    expectedOrder.push_back(bahamut::protocol::MapServerOpcode::InventorySetEnd);
+    expectedOrder.push_back(bahamut::protocol::MapServerOpcode::InventoryEndChange);
 
     if (clientSends.size() < startIndex + expectedOrder.size())
     {
@@ -1512,7 +1514,7 @@ static bool SeamlessResyncOrderMatches(
         }
     }
 
-    const std::size_t inventoryBeginChangeIndex = expectedOrder.size() - 2;
+    const std::size_t inventoryBeginChangeIndex = expectedOrder.size() - 4;
     return ReadUInt8At(clientSends[startIndex + inventoryBeginChangeIndex].payload, 0x00) == 0;
 }
 
@@ -1790,10 +1792,10 @@ TEST_CASE("Map runtime applies seamless boundary zone change", "[map][map-runtim
     CHECK(loginConfirm->errorCode == 0);
     CHECK_FALSE(loginConfirm->requestId.Valid());
     CHECK_FALSE(bahamut::ipc::HasAirshipTransferContext(loginConfirm->airshipTransfer));
-    BAHAMUT_REQUIRE(result.clientSends.size() == 36, "runtime seamless zone-change should send the zone header bundle, area-master "
+    BAHAMUT_REQUIRE(result.clientSends.size() == 38, "runtime seamless zone-change should send the zone header bundle, area-master "
                                                      "spawn, player resync and keep-list mass delete -- the roster actor sits over 50y "
                                                      "away and must not stream yet");
-    BAHAMUT_REQUIRE(SeamlessKeepListMassDeleteAt(result.clientSends, 33, 4), "runtime seamless zone-change should close with a one-chunk keep-list mass delete");
+    BAHAMUT_REQUIRE(SeamlessKeepListMassDeleteAt(result.clientSends, 35, 4), "runtime seamless zone-change should close with a one-chunk keep-list mass delete");
     BAHAMUT_REQUIRE(DecodeKeepListActorIds(result.clientSends) == expectedKeep, "runtime seamless zone-change should keep only self, the destination area master, "
                                                                                 "the world master and the debug actor");
     BAHAMUT_REQUIRE(SeamlessResyncOrderMatches(result.clientSends, 12), "runtime seamless zone-change should follow the area master with the retail "
@@ -1814,7 +1816,7 @@ TEST_CASE("Map runtime applies seamless boundary zone change", "[map][map-runtim
     BAHAMUT_REQUIRE(selfAddActorCount == 1, "runtime seamless resync should re-add the crossing player once");
     BAHAMUT_REQUIRE((selfInstantiateIndex.has_value() && selfAddActorIndex.has_value() && *selfInstantiateIndex > *selfAddActorIndex), "runtime seamless resync should close the self re-add bracket with "
                                                                                                                                        "ActorInstantiate");
-    BAHAMUT_REQUIRE((selfInstantiateIndex.has_value() && *selfInstantiateIndex == 32), "runtime seamless resync should leave no self packet between the closing "
+    BAHAMUT_REQUIRE((selfInstantiateIndex.has_value() && *selfInstantiateIndex == 34), "runtime seamless resync should leave no self packet between the closing "
                                                                                        "ActorInstantiate and the keep-list mass delete");
     BAHAMUT_REQUIRE(selfPositionCount == 0, "runtime seamless resync should not re-anchor the crossing player");
     BAHAMUT_REQUIRE((session != nullptr && session->lastSeamlessBoundaryId == 13), "runtime seamless zone-change should record boundary id");
@@ -1952,9 +1954,9 @@ TEST_CASE("Map runtime seamless zone change skips already streamed roster", "[ma
     BAHAMUT_REQUIRE((approach.has_value() && approach->Succeeded()), "the approach step should process");
     BAHAMUT_REQUIRE(!approach->clientSends.empty(), "the approach step should deliver the roster");
     BAHAMUT_REQUIRE((zoneChange.has_value() && zoneChange->Succeeded()), "the zone-change step should process");
-    BAHAMUT_REQUIRE(zoneChange->clientSends.size() == 36 + CountEventStatusEntries(rosterActor), "the zone change should send the header bundle, area-master spawn, player resync, keep-list mass delete and the "
+    BAHAMUT_REQUIRE(zoneChange->clientSends.size() == 38 + CountEventStatusEntries(rosterActor), "the zone change should send the header bundle, area-master spawn, player resync, keep-list mass delete and the "
                                                                                                  "kept roster's statuses, no duplicate roster");
-    BAHAMUT_REQUIRE(SeamlessKeepListMassDeleteAt(zoneChange->clientSends, 33, 5), "the zone change should mass delete a keep list after the resync");
+    BAHAMUT_REQUIRE(SeamlessKeepListMassDeleteAt(zoneChange->clientSends, 35, 5), "the zone change should mass delete a keep list after the resync");
     BAHAMUT_REQUIRE(std::ranges::binary_search(DecodeKeepListActorIds(zoneChange->clientSends), rosterActor.actorId), "the zone change should keep the already-streamed roster actor");
     BAHAMUT_REQUIRE(CountOpcode(zoneChange->clientSends, bahamut::protocol::MapServerOpcode::AddActor) == 2, "the zone change should re-add only the area master and the player");
     BAHAMUT_REQUIRE(SeamlessResyncOrderMatches(zoneChange->clientSends, 12), "the zone change should carry the retail post-SetMap resync order");
@@ -2008,9 +2010,9 @@ TEST_CASE("Map runtime seamless zone change delivers destination roster", "[map]
     const bahamut::map::MapSession* session = runtime.Sessions().GetSession(0x100);
 
     BAHAMUT_REQUIRE(result.Succeeded(), "seamless zone-change without merge should process");
-    BAHAMUT_REQUIRE(result.clientSends.size() == 36 + rosterPacketCount, "seamless zone-change without merge should send the zone header, area-master spawn, player resync, the roster "
+    BAHAMUT_REQUIRE(result.clientSends.size() == 38 + rosterPacketCount, "seamless zone-change without merge should send the zone header, area-master spawn, player resync, the roster "
                                                                          "and the keep-list mass delete");
-    BAHAMUT_REQUIRE(SeamlessKeepListMassDeleteAt(result.clientSends, 33 + rosterPacketCount - CountEventStatusEntries(rosterActor), 5), "seamless zone-change without merge should mass delete the keep list after the roster spawn, with the roster's "
+    BAHAMUT_REQUIRE(SeamlessKeepListMassDeleteAt(result.clientSends, 35 + rosterPacketCount - CountEventStatusEntries(rosterActor), 5), "seamless zone-change without merge should mass delete the keep list after the roster spawn, with the roster's "
                                                                                                                                         "statuses held behind it");
     BAHAMUT_REQUIRE(std::ranges::binary_search(DecodeKeepListActorIds(result.clientSends), rosterActor.actorId), "seamless zone-change without merge should keep the roster it just spawned");
     BAHAMUT_REQUIRE(CountOpcode(std::span(result.clientSends).subspan(result.clientSends.size() - CountEventStatusEntries(rosterActor)), bahamut::protocol::MapServerOpcode::SetEventStatus) == CountEventStatusEntries(rosterActor), "seamless zone-change without merge should send the roster's statuses once, after the mass delete");
@@ -2018,8 +2020,8 @@ TEST_CASE("Map runtime seamless zone change delivers destination roster", "[map]
     BAHAMUT_REQUIRE(SeamlessHeaderOrderMatches(result.clientSends), "seamless zone-change without merge should send the retail header bundle order");
     BAHAMUT_REQUIRE((HasOpcode(result.clientSends[5], bahamut::protocol::MapServerOpcode::AddActor) && result.clientSends[5].header.sourceId == bahamut::map::MakeAreaMasterActorId(24002)), "seamless zone-change without merge should spawn the destination area master");
     BAHAMUT_REQUIRE((HasOpcode(result.clientSends[11], bahamut::protocol::MapServerOpcode::ActorInstantiate) && result.clientSends[11].header.sourceId == bahamut::map::MakeAreaMasterActorId(24002)), "seamless zone-change without merge should end the area-master spawn with ActorInstantiate");
-    BAHAMUT_REQUIRE(HasOpcode(result.clientSends[33], bahamut::protocol::MapServerOpcode::AddActor), "seamless zone-change without merge should follow the resync with the roster's AddActor");
-    BAHAMUT_REQUIRE(result.clientSends[33].header.sourceId == rosterActor.actorId, "seamless zone-change without merge should spawn the destination roster actor");
+    BAHAMUT_REQUIRE(HasOpcode(result.clientSends[35], bahamut::protocol::MapServerOpcode::AddActor), "seamless zone-change without merge should follow the resync with the roster's AddActor");
+    BAHAMUT_REQUIRE(result.clientSends[35].header.sourceId == rosterActor.actorId, "seamless zone-change without merge should spawn the destination roster actor");
     BAHAMUT_REQUIRE((session != nullptr && session->zoneId == 24002), "seamless zone-change without merge should land in the destination zone");
     BAHAMUT_REQUIRE((session != nullptr && std::find(session->streamedActorIds.begin(), session->streamedActorIds.end(), rosterActor.actorId) != session->streamedActorIds.end()), "seamless zone-change without merge should record the roster actor as streamed");
 }
@@ -2270,6 +2272,50 @@ TEST_CASE("Seamless crossing retains mutually known peers", "[map][map-runtime-z
     const auto stationaryView = fixture.runtime.ProcessDrainPendingSends(0x200U);
     BAHAMUT_REQUIRE((ContainsOpcodeFromSource(movingView.clientSends, bahamut::protocol::MapServerOpcode::MoveActorToPosition, 0x200U) && ContainsOpcodeFromSource(stationaryView.clientSends, bahamut::protocol::MapServerOpcode::MoveActorToPosition, 0x100U)), "retained peers should receive movement in both directions");
     BAHAMUT_REQUIRE((fixture.Knows(0x100U, 0x200U) && fixture.Knows(0x200U, 0x100U)), "movement must preserve the retained actor membership");
+}
+
+TEST_CASE("A peer spawn carries the target the player already holds", "[map][map-runtime-zone]")
+{
+    SeamlessPeerFixture fixture;
+    fixture.runtime.TickWorld(SeamlessPeerFixture::kStartMillis);
+    const auto enter = [&fixture](std::uint32_t sessionId)
+    {
+        const auto language = BuildLanguageCodePacket(sessionId, 1);
+        const auto zoneIn   = BuildZoneInCompletePacket(sessionId, 1, 0);
+        REQUIRE((language.has_value() && zoneIn.has_value()));
+        const auto begin = fixture.runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ sessionId, true });
+        REQUIRE(begin.Succeeded());
+        auto result = ProcessClientPacket(fixture.runtime, *language);
+        REQUIRE(result.Succeeded());
+        auto arrived = ProcessClientPacket(fixture.runtime, *zoneIn);
+        REQUIRE(arrived.Succeeded());
+        result    = MergeRuntimeResults(std::move(result), std::move(arrived));
+        auto seen = result.clientSends;
+        seen.insert(seen.end(), result.zoneInClientSends.begin(), result.zoneInClientSends.end());
+        return seen;
+    };
+    static_cast<void>(enter(0x100U));
+    auto* holder = fixture.runtime.Sessions().GetSession(0x100U);
+    REQUIRE(holder != nullptr);
+    holder->currentTarget = 0x300U;
+
+    auto       sends   = enter(0x200U);
+    const auto pending = fixture.runtime.ProcessDrainPendingSends(0x200U);
+    sends.insert(sends.end(), pending.clientSends.begin(), pending.clientSends.end());
+
+    const auto fromHolder = [](bahamut::protocol::MapServerOpcode opcode)
+    {
+        return [opcode](const bahamut::protocol::SubPacket& packet)
+        {
+            return packet.header.sourceId == 0x100U && HasOpcode(packet, opcode);
+        };
+    };
+    const auto spawn  = std::find_if(sends.begin(), sends.end(), fromHolder(bahamut::protocol::MapServerOpcode::ActorInstantiate));
+    const auto target = std::find_if(sends.begin(), sends.end(), fromHolder(bahamut::protocol::MapServerOpcode::SetActorTargetAnimated));
+    REQUIRE(spawn != sends.end());
+    REQUIRE(target != sends.end());
+    CHECK(spawn < target);
+    CHECK(ReadUInt64At(target->payload, 0) == 0x300U);
 }
 
 TEST_CASE("Seamless crossing keeps mounted music", "[map][music][map-runtime-zone]")
@@ -2957,11 +3003,11 @@ TEST_CASE("Map runtime seamless resync projects party block", "[map][map-runtime
     BAHAMUT_REQUIRE(result.Succeeded(), "seamless party crossing should process");
     BAHAMUT_REQUIRE(SeamlessResyncOrderMatches(result.clientSends, 12, true), "seamless party crossing should carry the resync order with the group block "
                                                                               "between Unknown0xF and SetActorState");
-    BAHAMUT_REQUIRE(result.clientSends.size() == kGroupBlockIndex + 15, "seamless party crossing should add the four solo-party group packets inside "
+    BAHAMUT_REQUIRE(result.clientSends.size() == kGroupBlockIndex + 17, "seamless party crossing should add the four solo-party group packets inside "
                                                                         "the resync run");
     BAHAMUT_REQUIRE(HasOpcode(result.clientSends[kGroupBlockIndex], bahamut::protocol::MapServerOpcode::GroupHeader), "seamless party crossing should open the group block at its captured slot");
-    BAHAMUT_REQUIRE((HasOpcode(result.clientSends[kGroupBlockIndex + 11], bahamut::protocol::MapServerOpcode::ActorInstantiate) && result.clientSends[kGroupBlockIndex + 11].header.sourceId == 0x100), "seamless party crossing should close the self re-add bracket before the mass delete");
-    BAHAMUT_REQUIRE(SeamlessKeepListMassDeleteAt(result.clientSends, kGroupBlockIndex + 12, 4), "seamless party crossing should trail the resync with the keep-list mass delete");
+    BAHAMUT_REQUIRE((HasOpcode(result.clientSends[kGroupBlockIndex + 13], bahamut::protocol::MapServerOpcode::ActorInstantiate) && result.clientSends[kGroupBlockIndex + 13].header.sourceId == 0x100), "seamless party crossing should close the self re-add bracket before the mass delete");
+    BAHAMUT_REQUIRE(SeamlessKeepListMassDeleteAt(result.clientSends, kGroupBlockIndex + 14, 4), "seamless party crossing should trail the resync with the keep-list mass delete");
     BAHAMUT_REQUIRE((session->currentParty.has_value() && session->currentParty->hasBeenProjected), "seamless party crossing should latch the party as projected");
 }
 

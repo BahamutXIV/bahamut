@@ -1327,6 +1327,20 @@ TEST_CASE("Set event status packet round-trips", "[common][actor-packet]")
     BAHAMUT_REQUIRE(PayloadMatchesString(*roundTrip, 5, "noticeEvent"), "SetEventStatus should write condition name");
 }
 
+TEST_CASE("Set event status packet keeps its condition name terminated", "[common][actor-packet]")
+{
+    const auto build = [](const std::string& name)
+    {
+        return bahamut::protocol::map::BuildSetEventStatusPacket(
+            0x700, true, bahamut::protocol::map::kSetEventStatusNotice, name, 1234);
+    };
+
+    const auto longest = build(std::string(34, 'n'));
+    BAHAMUT_REQUIRE((longest.has_value() && longest->payload.size() == 0x28 && longest->payload.back() == 0),
+                    "a 34-byte condition name should end in NUL");
+    BAHAMUT_REQUIRE(!build(std::string(35, 'n')).has_value(), "a condition name that fills the field should be refused");
+}
+
 TEST_CASE("Set actor icon packet round-trips", "[common][actor-packet]")
 {
     std::optional<bahamut::protocol::SubPacket> packet =
@@ -1656,7 +1670,7 @@ TEST_CASE("Actor instantiate packet truncates object names to 32 bytes", "[commo
 
 TEST_CASE("Actor instantiate packet rejects oversized init params", "[common][actor-packet]")
 {
-    const std::vector<std::uint8_t>             oversizedInitParams(0xC5, 0);
+    const std::vector<std::uint8_t>             oversizedInitParams(0xC1, bahamut::protocol::game::support::LUA_PARAM_END);
     std::optional<bahamut::protocol::SubPacket> packet =
         bahamut::protocol::map::BuildActorInstantiatePacket(
             0x100,
@@ -1665,6 +1679,10 @@ TEST_CASE("Actor instantiate packet rejects oversized init params", "[common][ac
             oversizedInitParams);
 
     BAHAMUT_REQUIRE(!packet.has_value(), "ActorInstantiatePacket should reject oversized init params");
+
+    const std::vector<std::uint8_t> largestInitParams(0xC0, bahamut::protocol::game::support::LUA_PARAM_END);
+    BAHAMUT_REQUIRE(bahamut::protocol::map::BuildActorInstantiatePacket(0x100, "actor", "Class", largestInitParams).has_value(),
+                    "ActorInstantiatePacket should accept the whole 0xC0 stream area");
 }
 
 } // namespace

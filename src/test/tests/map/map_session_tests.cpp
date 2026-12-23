@@ -3438,6 +3438,32 @@ TEST_CASE("GM support ticket persists when repository provided", "[map][map-sess
     BAHAMUT_REQUIRE((session != nullptr && session->gmSupportTicketCount == 1), "repository GM support ticket should count request");
 }
 
+TEST_CASE("GM support ticket replaces invalid UTF-8 before saving", "[map][map-session]")
+{
+    bahamut::map::MapSessionContainer                         registry;
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase characterInterface(MakeCharacter());
+    bahamut::map::ZoneRegistry                                zoneRegistry = MakeZoneRegistry();
+    bahamut::ipc::SessionBegin                                begin{ 0x100, true };
+    std::optional<bahamut::protocol::SubPacket>               request =
+        BuildGMSupportTicketPacket(0x100, 2, 4, "Title \xE3\xC3\xC3", "Body \xED\xA0\x80 caf\xC3\xA9");
+
+    characterInterface.db.onUpdate(std::string(bahamut::map::kSaveSupportDeskTicketSql), 1);
+
+    BAHAMUT_REQUIRE(request.has_value(), "invalid UTF-8 GM support ticket should build");
+    BAHAMUT_REQUIRE(registry.ApplySessionBegin(begin, zoneRegistry).Succeeded(), "invalid UTF-8 GM support ticket should load session");
+
+    bahamut::map::MapSessionPlan plan =
+        registry.ApplyGMSupportTicket(*request, /*persistTicket=*/true);
+    const auto ticketCalls = characterInterface.db.callsMatching(bahamut::map::kSaveSupportDeskTicketSql);
+
+    BAHAMUT_REQUIRE((plan.Succeeded() && ticketCalls.size() == 1), "invalid UTF-8 GM support ticket should save");
+    BAHAMUT_REQUIRE(ParamAs<std::string>(ticketCalls[0].params[1]) == "Title ???", "the saved title should be valid UTF-8");
+    BAHAMUT_REQUIRE(ParamAs<std::string>(ticketCalls[0].params[2]) == "Body ??? caf\xC3\xA9", "the saved body should be valid UTF-8");
+    BAHAMUT_REQUIRE((plan.clientSends.size() == 1 &&
+                     HasOpcode(plan.clientSends[0], bahamut::protocol::MapServerOpcode::GMTicketSentResponse)),
+                    "invalid UTF-8 GM support ticket should be answered");
+}
+
 TEST_CASE("GM support ticket rejects repository failure", "[map][map-session]")
 {
     bahamut::map::MapSessionContainer                         registry;

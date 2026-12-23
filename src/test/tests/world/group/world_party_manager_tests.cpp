@@ -129,7 +129,7 @@ TEST_CASE("Recruitment search filters listings and returns their details", "[wor
     const auto details = manager.RecruitmentDetails(RecruitmentKey(results.rows[0]), now + std::chrono::seconds(5));
     REQUIRE(details);
     CHECK(details->comment == request.comment);
-    CHECK(details->timeSinceStart == 5);
+    CHECK(details->remainingSeconds == 3595);
     CHECK(details->recruiterName == "Recruiter One");
     search.purposeId = 17;
     CHECK(manager.SearchRecruitment(search, now).rows.empty());

@@ -684,16 +684,16 @@ TEST_CASE("Group runtime sends recruitment runtime packets", "[map][map-runtime-
     bahamut::map::MapRuntime& runtime = primed.runtime;
 
     bahamut::protocol::map::CurrentRecruitmentDetailsPacket details;
-    details.recruiterName   = "Aldric";
-    details.comment         = "Looking for party";
-    details.purposeId       = 2;
-    details.locationId      = 1;
-    details.subTaskId       = 9;
-    details.timeSinceStart  = 7;
-    details.requirements[0] = { 1, 2, 10, 20, 3, 0 };
-    details.requirements[1] = { 4, 5, 11, 21, 2, 0 };
-    details.requirements[2] = { 6, 7, 12, 22, 1, 0 };
-    details.requirements[3] = { 8, 9, 13, 23, 4, 0 };
+    details.recruiterName    = "Aldric";
+    details.comment          = "Looking for party";
+    details.purposeId        = 2;
+    details.locationId       = 1;
+    details.subTaskId        = 9;
+    details.remainingSeconds = 7;
+    details.requirements[0]  = { 1, 2, 10, 20, 3, 0 };
+    details.requirements[1]  = { 4, 5, 11, 21, 2, 0 };
+    details.requirements[2]  = { 6, 7, 12, 22, 1, 0 };
+    details.requirements[3]  = { 8, 9, 13, 23, 4, 0 };
 
     bahamut::map::EventRuntimeResult start =
         runtime.Social().StartRecruitingResponse(0x100, 0x300, true);
@@ -962,63 +962,19 @@ TEST_CASE("Group runtime sends inventory change packets", "[map][map-runtime-gro
     BAHAMUT_REQUIRE(ReadUInt8At(end.clientSends[0].payload, 0x00) == 0, "runtime inventory end change should zero payload");
 }
 
-TEST_CASE("Group runtime removes inventory slots", "[map][map-runtime-group-social]")
-{
-    PrimedMapRuntime          primed(MakeCharacter());
-    bahamut::map::MapRuntime& runtime = primed.runtime;
-
-    std::vector<std::uint16_t> slots;
-    for (std::uint16_t index = 0; index < 121; ++index)
-    {
-        slots.push_back(static_cast<std::uint16_t>(0x0100 + index));
-    }
-
-    bahamut::map::EventRuntimeResult result =
-        runtime.Inventory().InventoryRemoveSlots(0x100, 0x300, slots);
-
-    BAHAMUT_REQUIRE(result.Succeeded(), "runtime inventory remove slots should succeed");
-    BAHAMUT_REQUIRE(result.clientSends.size() == 7, "runtime inventory remove slots should send begin, chunks, and end");
-    BAHAMUT_REQUIRE(HasOpcode(result.clientSends[0], bahamut::protocol::MapServerOpcode::InventoryBeginChange), "runtime inventory remove slots should begin change");
-    BAHAMUT_REQUIRE(ReadUInt8At(result.clientSends[0].payload, 0x00) == 0, "runtime inventory remove slots should not clear item package");
-    BAHAMUT_REQUIRE(HasOpcode(result.clientSends[1], bahamut::protocol::MapServerOpcode::InventoryRemoveX64), "runtime inventory remove slots should send X64 first");
-    BAHAMUT_REQUIRE(ReadUInt16At(result.clientSends[1].payload, 0x00) == 0x0100, "runtime inventory remove X64 should start at first slot");
-    BAHAMUT_REQUIRE(ReadUInt16At(result.clientSends[1].payload, 63 * bahamut::protocol::map::kInventoryRemoveSlotRecordSize) == 0x013F, "runtime inventory remove X64 should fill first chunk");
-    BAHAMUT_REQUIRE(HasOpcode(result.clientSends[2], bahamut::protocol::MapServerOpcode::InventoryRemoveX32), "runtime inventory remove slots should send X32 second");
-    BAHAMUT_REQUIRE(ReadUInt16At(result.clientSends[2].payload, 0x00) == 0x0140, "runtime inventory remove X32 should continue from X64");
-    BAHAMUT_REQUIRE(ReadUInt16At(result.clientSends[2].payload, 31 * bahamut::protocol::map::kInventoryRemoveSlotRecordSize) == 0x015F, "runtime inventory remove X32 should fill second chunk");
-    BAHAMUT_REQUIRE(HasOpcode(result.clientSends[3], bahamut::protocol::MapServerOpcode::InventoryRemoveX16), "runtime inventory remove slots should send X16 third");
-    BAHAMUT_REQUIRE(ReadUInt16At(result.clientSends[3].payload, 0x00) == 0x0160, "runtime inventory remove X16 should continue from X32");
-    BAHAMUT_REQUIRE(ReadUInt16At(result.clientSends[3].payload, 15 * bahamut::protocol::map::kInventoryRemoveSlotRecordSize) == 0x016F, "runtime inventory remove X16 should fill third chunk");
-    BAHAMUT_REQUIRE(HasOpcode(result.clientSends[4], bahamut::protocol::MapServerOpcode::InventoryRemoveX08), "runtime inventory remove slots should send X08 fourth");
-    BAHAMUT_REQUIRE(ReadUInt16At(result.clientSends[4].payload, 0x00) == 0x0170, "runtime inventory remove X08 should continue from X16");
-    BAHAMUT_REQUIRE(ReadUInt16At(result.clientSends[4].payload, 7 * bahamut::protocol::map::kInventoryRemoveSlotRecordSize) == 0x0177, "runtime inventory remove X08 should fill fourth chunk");
-    BAHAMUT_REQUIRE(ReadUInt8At(result.clientSends[4].payload, bahamut::protocol::map::kInventoryRemoveX08CountOffset) == 8, "runtime inventory remove X08 should write count");
-    BAHAMUT_REQUIRE(HasOpcode(result.clientSends[5], bahamut::protocol::MapServerOpcode::InventoryRemoveX01), "runtime inventory remove slots should send X01 for final slot");
-    BAHAMUT_REQUIRE(ReadUInt16At(result.clientSends[5].payload, 0x00) == 0x0178, "runtime inventory remove X01 should write final slot");
-    BAHAMUT_REQUIRE(HasOpcode(result.clientSends[6], bahamut::protocol::MapServerOpcode::InventoryEndChange), "runtime inventory remove slots should end change");
-}
-
 TEST_CASE("Inventory runtime is rejected without an actor", "[map][map-runtime-group-social]")
 {
     PrimedMapRuntime          primed(MakeCharacter());
     bahamut::map::MapRuntime& runtime = primed.runtime;
 
-    std::vector<std::uint16_t> slots = {
-        1
-    };
     bahamut::map::EventRuntimeResult begin =
         runtime.Inventory().InventoryBeginChange(0x100, 0);
-    bahamut::map::EventRuntimeResult remove =
-        runtime.Inventory().InventoryRemoveSlots(0x100, 0, slots);
     bahamut::map::EventRuntimeResult end =
         runtime.Inventory().InventoryEndChange(0x100, 0);
 
     BAHAMUT_REQUIRE(!begin.Succeeded(), "runtime inventory begin change should reject missing actor");
     BAHAMUT_REQUIRE(begin.error == bahamut::map::EventRuntimeError::MissingEventTarget, "runtime inventory begin change should report missing target");
     BAHAMUT_REQUIRE(begin.clientSends.empty(), "runtime inventory begin change should not send without actor");
-    BAHAMUT_REQUIRE(!remove.Succeeded(), "runtime inventory remove slots should reject missing actor");
-    BAHAMUT_REQUIRE(remove.error == bahamut::map::EventRuntimeError::MissingEventTarget, "runtime inventory remove slots should report missing target");
-    BAHAMUT_REQUIRE(remove.clientSends.empty(), "runtime inventory remove slots should not send without actor");
     BAHAMUT_REQUIRE(!end.Succeeded(), "runtime inventory end change should reject missing actor");
     BAHAMUT_REQUIRE(end.error == bahamut::map::EventRuntimeError::MissingEventTarget, "runtime inventory end change should report missing target");
     BAHAMUT_REQUIRE(end.clientSends.empty(), "runtime inventory end change should not send without actor");
@@ -1044,7 +1000,7 @@ TEST_CASE("Group runtime sends search shell runtime packets", "[map][map-runtime
     bahamut::map::EventRuntimeResult retainerEndFailure =
         runtime.Social().RetainerResultEnd(0x100, 0x300, false);
     bahamut::map::EventRuntimeResult retainerHistory =
-        runtime.Social().RetainerSearchHistory(0x100, 0x300, 3, true);
+        runtime.Social().RetainerSearchHistory(0x100, 0x300, true);
 
     BAHAMUT_REQUIRE(begin.Succeeded(), "runtime item search begin should succeed");
     BAHAMUT_REQUIRE(end.Succeeded(), "runtime item search end should succeed");
@@ -1077,7 +1033,7 @@ TEST_CASE("Group runtime sends search shell runtime packets", "[map][map-runtime
     BAHAMUT_REQUIRE(ReadUInt8At(retainerEndFailure.clientSends[0].payload, bahamut::protocol::map::kRetainerResultEndSuccessOffset) == 0, "runtime retainer result end should write failure flag");
     BAHAMUT_REQUIRE(HasOpcode(retainerHistory.clientSends[0], bahamut::protocol::MapServerOpcode::RetainerSearchHistory), "runtime retainer search history should send RetainerSearchHistory");
     BAHAMUT_REQUIRE(retainerHistory.clientSends[0].payload.size() == bahamut::protocol::map::kRetainerSearchHistoryPayloadSize, "runtime retainer search history should use payload size");
-    BAHAMUT_REQUIRE(ReadUInt16At(retainerHistory.clientSends[0].payload, bahamut::protocol::map::kRetainerSearchHistoryCountOffset) == 3, "runtime retainer search history should write count");
+    BAHAMUT_REQUIRE(ReadUInt8At(retainerHistory.clientSends[0].payload, bahamut::protocol::map::kRetainerSearchHistoryCountOffset) == 0, "runtime retainer search history should send no rows");
     BAHAMUT_REQUIRE(ReadUInt8At(retainerHistory.clientSends[0].payload, bahamut::protocol::map::kRetainerSearchHistoryEndedOffset) == bahamut::protocol::map::kRetainerSearchHistoryEndedValue, "runtime retainer search history should write ended marker");
 }
 
@@ -1215,7 +1171,7 @@ TEST_CASE("Search shell runtime is rejected without an actor", "[map][map-runtim
     bahamut::map::EventRuntimeResult retainerEnd =
         runtime.Social().RetainerResultEnd(0x100, 0, true);
     bahamut::map::EventRuntimeResult retainerHistory =
-        runtime.Social().RetainerSearchHistory(0x100, 0, 0, false);
+        runtime.Social().RetainerSearchHistory(0x100, 0, false);
     std::vector<bahamut::protocol::game::support::PlayerSearchResult> players = {
         { "First Player", "", 1, 2, 3, 4, 5, 23001 }
     };

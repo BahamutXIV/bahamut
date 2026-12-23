@@ -5,6 +5,7 @@
 #include "hash/murmur2.h"
 #include "map_runtime_internal.h"
 #include "protocol/game/s2c/0x00cb_remove_actor.h"
+#include "protocol/game/s2c/0x00d3_set_actor_target_animated.h"
 #include "protocol/sub_packet.h"
 #include "utils/charutils.h"
 
@@ -270,6 +271,18 @@ bool MapRuntime::AppendPeerPlayerSpawn(
             return false;
         }
         sends.push_back(*entry.packet);
+    }
+
+    // /assist reads only the peer's last 0x00D3.
+    if (peerSession.currentTarget != 0U && peerSession.currentTarget != kInvalidActorId &&
+        peerSession.currentTarget != 0xE0000000U)
+    {
+        auto packet = protocol::map::BuildSetActorTargetAnimatedPacket(peerSession.character->id, peerSession.currentTarget);
+        if (!packet.has_value())
+        {
+            return false;
+        }
+        sends.push_back(std::move(*packet));
     }
 
     // A viewer that streams the player in later still needs the sign.

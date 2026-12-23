@@ -22,10 +22,10 @@ struct CurrentRecruitmentDetailsPacket
 {
     std::string                                                      recruiterName;
     std::string                                                      comment;
-    std::uint32_t                                                    purposeId      = 0;
-    std::uint32_t                                                    locationId     = 0;
-    std::uint32_t                                                    subTaskId      = 0;
-    std::uint32_t                                                    timeSinceStart = 0;
+    std::uint32_t                                                    purposeId        = 0;
+    std::uint32_t                                                    locationId       = 0;
+    std::uint32_t                                                    subTaskId        = 0;
+    std::uint32_t                                                    remainingSeconds = 0;
     std::array<RecruitmentRequirement, kRecruitmentRequirementCount> requirements;
     // Current members per requirement, the u8 after its requested count; the
     // client formats it as "current / requested".

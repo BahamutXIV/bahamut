@@ -29,8 +29,8 @@ namespace bahamut::protocol::game::support
     std::string_view      value,
     std::size_t           limit);
 
-// Writes min(rows, maxRows) rows, each truncated to rowBytes and zero-filled
-// to the next rowBytes boundary.
+// Writes min(rows, maxRows) rows, each cut on a UTF-8 boundary below rowBytes
+// and zero-filled to the next rowBytes boundary.
 [[nodiscard]] bool WriteFixedWidthTextRows(
     protocol::ByteWriter&             writer,
     std::span<const std::string_view> rows,
@@ -57,6 +57,15 @@ namespace bahamut::protocol::game::support
 [[nodiscard]] std::optional<std::size_t> Utf8PrefixLength(
     std::string_view value,
     std::size_t      maxBytes);
+
+// At most maxBytes of value, never ending inside a multibyte sequence. Other
+// bytes are left as they are.
+[[nodiscard]] std::string_view Utf8Truncated(
+    std::string_view value,
+    std::size_t      maxBytes);
+
+// Replaces every byte that is not part of a valid UTF-8 sequence with '?'.
+[[nodiscard]] std::string SanitizeUtf8(std::string_view value);
 
 [[nodiscard]] bool CanWriteAt(
     std::span<const std::uint8_t> payload,

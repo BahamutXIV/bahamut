@@ -31,6 +31,7 @@
 #include "protocol/game/s2c/0x01d4_gm_ticket.h"
 #include "protocol/game/s2c/0x01d5_gm_ticket_sent_response.h"
 #include "protocol/game/s2c/0x01d6_end_gm_ticket.h"
+#include "protocol/game/support/wire_util.h"
 #include "session/session_handler_common.h"
 #include "transports/airship_persistence.h"
 #include "utils/charutils.h"
@@ -1085,6 +1086,10 @@ MapSessionPlan MapSessionContainer::ApplyGMSupportTicket(
         return plan;
     }
 
+    // The client's own validator passes byte sequences utf8mb4 refuses.
+    const std::string title = protocol::game::support::SanitizeUtf8(parsed.packet->ticketTitle);
+    const std::string body  = protocol::game::support::SanitizeUtf8(parsed.packet->ticketBody);
+
     if (persistTicket)
     {
         if (!found->second.character.has_value())
@@ -1096,8 +1101,8 @@ MapSessionPlan MapSessionContainer::ApplyGMSupportTicket(
 
         SupportDeskTicket ticket;
         ticket.playerName   = found->second.character->name;
-        ticket.title        = parsed.packet->ticketTitle;
-        ticket.body         = parsed.packet->ticketBody;
+        ticket.title        = title;
+        ticket.body         = body;
         ticket.languageCode = parsed.packet->languageCode;
 
         SupportDeskTicketSaveResult saveResult = SaveSupportTicket(ticket);
@@ -1112,8 +1117,8 @@ MapSessionPlan MapSessionContainer::ApplyGMSupportTicket(
 
     found->second.lastGmSupportTicketLanguageCode = parsed.packet->languageCode;
     found->second.lastGmSupportTicketIssueIndex   = parsed.packet->ticketIssueIndex;
-    found->second.lastGmSupportTicketTitle        = parsed.packet->ticketTitle;
-    found->second.lastGmSupportTicketBody         = parsed.packet->ticketBody;
+    found->second.lastGmSupportTicketTitle        = title;
+    found->second.lastGmSupportTicketBody         = body;
     found->second.lastGmTicketSentResponseFlag    = true;
     ++found->second.gmSupportTicketCount;
 

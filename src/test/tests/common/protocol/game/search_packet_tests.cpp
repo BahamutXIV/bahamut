@@ -199,8 +199,8 @@ TEST_CASE("Retainer result body packet builds its shape", "[common][search-packe
     BAHAMUT_REQUIRE(HasOpcode(*packet, bahamut::protocol::MapServerOpcode::RetainerResultBody), "retainer result body should preserve opcode");
     BAHAMUT_REQUIRE(packet->header.sourceId == 0x300, "retainer result body should preserve source actor");
     BAHAMUT_REQUIRE((packet->gameMessage.has_value() && packet->gameMessage->timestamp == 0x11223344), "retainer result body should preserve timestamp");
-    BAHAMUT_REQUIRE(packet->header.subpacketSize == 0x28, "retainer result body should preserve subpacket size");
-    BAHAMUT_REQUIRE(packet->payload.size() == bahamut::protocol::map::kRetainerResultBodyPayloadSize, "retainer result body should use payload size");
+    BAHAMUT_REQUIRE(packet->header.subpacketSize == 0x30, "retainer result body should preserve subpacket size");
+    BAHAMUT_REQUIRE(packet->payload.size() == 0x10, "retainer result body should cover the row count at 0x0C");
     BAHAMUT_REQUIRE(IsZeroFilled(*packet), "retainer result body should zero payload");
 }
 
@@ -229,9 +229,9 @@ TEST_CASE("Retainer result end packet builds its shape", "[common][search-packet
 TEST_CASE("Retainer search history packet builds its header shape", "[common][search-packet]")
 {
     std::optional<bahamut::protocol::SubPacket> ended =
-        bahamut::protocol::map::BuildRetainerSearchHistoryPacket(0x300, 3, true, 0x11223344);
+        bahamut::protocol::map::BuildRetainerSearchHistoryPacket(0x300, true, 0x11223344);
     std::optional<bahamut::protocol::SubPacket> open =
-        bahamut::protocol::map::BuildRetainerSearchHistoryPacket(0x300, 0, false);
+        bahamut::protocol::map::BuildRetainerSearchHistoryPacket(0x300, false);
 
     BAHAMUT_REQUIRE((ended.has_value() && open.has_value()), "retainer search history packets should build");
 
@@ -240,11 +240,10 @@ TEST_CASE("Retainer search history packet builds its header shape", "[common][se
     BAHAMUT_REQUIRE((ended->gameMessage.has_value() && ended->gameMessage->timestamp == 0x11223344), "retainer search history should preserve timestamp");
     BAHAMUT_REQUIRE(ended->header.subpacketSize == 0x120, "retainer search history should preserve subpacket size");
     BAHAMUT_REQUIRE(ended->payload.size() == bahamut::protocol::map::kRetainerSearchHistoryPayloadSize, "retainer search history should use payload size");
-    BAHAMUT_REQUIRE(ReadUInt16At(ended->payload, bahamut::protocol::map::kRetainerSearchHistoryCountOffset) == 3, "retainer search history should write count");
-    BAHAMUT_REQUIRE(ended->payload[bahamut::protocol::map::kRetainerSearchHistoryEndedOffset] == bahamut::protocol::map::kRetainerSearchHistoryEndedValue, "retainer search history should write ended marker");
-    BAHAMUT_REQUIRE(ReadUInt16At(open->payload, bahamut::protocol::map::kRetainerSearchHistoryCountOffset) == 0, "open retainer search history should write zero count");
-    BAHAMUT_REQUIRE(open->payload[bahamut::protocol::map::kRetainerSearchHistoryEndedOffset] == 0, "open retainer search history should clear ended marker");
-    BAHAMUT_REQUIRE((ended->payload[bahamut::protocol::map::kRetainerSearchHistoryFirstRowOffset] == 0 && ended->payload[bahamut::protocol::map::kRetainerSearchHistoryFirstRowOffset + 1] == 0 && ended->payload[bahamut::protocol::map::kRetainerSearchHistoryFirstRowOffset + 5] == 0), "retainer search history should leave placeholder row bytes zero");
+    BAHAMUT_REQUIRE((ended->payload[0x0C] == 0 && open->payload[0x0C] == 0), "retainer search history should send no rows");
+    BAHAMUT_REQUIRE(ReadUInt16At(ended->payload, 0x0E) == 2, "retainer search history should write the end flag at 0x0E");
+    BAHAMUT_REQUIRE(ReadUInt16At(open->payload, 0x0E) == 0, "open retainer search history should clear the end flag");
+    BAHAMUT_REQUIRE(bahamut::protocol::map::kRetainerSearchHistoryRowStride == 0x50, "retainer search history rows should be 0x50 bytes");
 }
 
 } // namespace

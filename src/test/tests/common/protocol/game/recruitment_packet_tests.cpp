@@ -182,13 +182,13 @@ std::optional<bahamut::protocol::SubPacket> BuildRecruitmentSearchRequestPacket(
 bahamut::protocol::map::CurrentRecruitmentDetailsPacket MakeCurrentRecruitmentDetails()
 {
     bahamut::protocol::map::CurrentRecruitmentDetailsPacket details;
-    details.recruiterName  = "Aldric";
-    details.comment        = "Looking for party";
-    details.purposeId      = 2;
-    details.locationId     = 1;
-    details.subTaskId      = 9;
-    details.timeSinceStart = 7;
-    details.requirements   = MakeRequirements();
+    details.recruiterName    = "Aldric";
+    details.comment          = "Looking for party";
+    details.purposeId        = 2;
+    details.locationId       = 1;
+    details.subTaskId        = 9;
+    details.remainingSeconds = 7;
+    details.requirements     = MakeRequirements();
     return details;
 }
 
@@ -210,6 +210,23 @@ TEST_CASE("Start recruiting request packet parses its fields", "[common][recruit
     BAHAMUT_REQUIRE(parsed.packet->requirements[3].classjobId == 9, "start recruiting request should preserve fourth classjob id");
     BAHAMUT_REQUIRE(parsed.packet->requirements[3].num == 4, "start recruiting request should preserve fourth slot count");
     BAHAMUT_REQUIRE(parsed.packet->comment == "Looking for party", "start recruiting request should preserve comment");
+}
+
+TEST_CASE("Recruitment comment at the editor limit survives request and details", "[common][recruitment-packet]")
+{
+    const std::string                                 comment(360, 'a');
+    const std::optional<bahamut::protocol::SubPacket> request = BuildStartRecruitingRequestPacket(0x100, 2, 1, 9, comment);
+    BAHAMUT_REQUIRE(request.has_value(), "long comment request should build");
+    const auto parsed = bahamut::protocol::map::ParseStartRecruitingRequestPacket(*request);
+    BAHAMUT_REQUIRE((parsed.Succeeded() && parsed.packet->comment == comment), "long comment should parse whole");
+
+    bahamut::protocol::map::CurrentRecruitmentDetailsPacket details = MakeCurrentRecruitmentDetails();
+    details.comment                                                 = parsed.packet->comment;
+    const auto reply                                                = bahamut::protocol::map::BuildCurrentRecruitmentDetailsPacket(0x100, details);
+    BAHAMUT_REQUIRE(reply.has_value(), "long comment details should build");
+    const auto begin = reply->payload.begin() + static_cast<std::ptrdiff_t>(bahamut::protocol::map::kCurrentRecruitmentDetailsCommentOffset);
+    BAHAMUT_REQUIRE(std::string(begin, begin + 360) == comment, "long comment should be written whole");
+    BAHAMUT_REQUIRE(begin[360] == 0, "long comment should stay NUL terminated");
 }
 
 TEST_CASE("Start recruiting request packet allows trailing bytes", "[common][recruitment-packet]")

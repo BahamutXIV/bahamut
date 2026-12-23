@@ -19,6 +19,7 @@
 #include "director/mob_spawn_points.h"
 #include "guildleve_journal.h"
 #include "guildleve_publisher_data.h"
+#include "inventory/equipment_effect.h"
 #include "inventory/item_persistence.h"
 #include "inventory/materia_worn_catalog.h"
 #include "inventory/repair.h"
@@ -4884,20 +4885,15 @@ std::optional<PlayerEquipmentBonuses> LuaHostMapRuntime::CalculateEquipmentBonus
                 continue;
             }
             counted.push_back(item.serverItemId);
-            bool fullEffect = item.quality <= 1;
+            bool fullEffect = true;
             if (item.modifiers.has_value())
             {
                 const auto& modifiers = *item.modifiers;
-                fullEffect            = fullEffect && modifiers.mainQuality <= 1 &&
-                                        std::ranges::all_of(modifiers.subQuality, [](auto quality)
-                                                            {
-                                                     return quality <= 1;
-                                                            }) &&
-                                        modifiers.durability <= catalog->durability && modifiers.param1 == 0 && modifiers.param2 == 0 && modifiers.param3 == 0;
+                fullEffect            = modifiers.durability <= catalog->durability && modifiers.param1 == 0 && modifiers.param2 == 0 && modifiers.param3 == 0;
             }
             else
             {
-                fullEffect = fullEffect && catalog->durability == 0;
+                fullEffect = catalog->durability == 0;
             }
             std::vector<lua::LuaCallbackTableField> ids;
             std::vector<lua::LuaCallbackTableField> values;
@@ -4907,6 +4903,13 @@ std::optional<PlayerEquipmentBonuses> LuaHostMapRuntime::CalculateEquipmentBonus
                     static_cast<std::int32_t>(index + 1), catalog->wornParameterIds[index]));
                 values.push_back(lua::LuaCallbackTableField::NumberIndex(
                     static_cast<std::int32_t>(index + 1), catalog->wornParameterValues[index]));
+            }
+            // The wire quality, which gates the client's pair, is the stack quality.
+            if (item.quality > 1U && catalog->hqParameterId >= 0)
+            {
+                const auto index = static_cast<std::int32_t>(ids.size() + 1);
+                ids.push_back(lua::LuaCallbackTableField::NumberIndex(index, catalog->hqParameterId));
+                values.push_back(lua::LuaCallbackTableField::NumberIndex(index, catalog->hqParameterValue));
             }
             if (item.modifiers.has_value() && ClassIdValue(character.parameters.mainSkill) >= 1U &&
                 ClassIdValue(character.parameters.mainSkill) <= 44U)
@@ -4945,11 +4948,22 @@ std::optional<PlayerEquipmentBonuses> LuaHostMapRuntime::CalculateEquipmentBonus
                     }
                 }
             }
+            if (!EquipmentTribeAdmits(catalog->equipTribe, character.tribe))
+            {
+                continue;
+            }
+            // Armor and accessory ids; only their Defense has a quality step.
+            std::int32_t defense = catalog->armorDefense;
+            if (item.itemId >= 8000000U && item.itemId < 10000000U)
+            {
+                defense = HighQualityValue(defense, item.quality, kHighQualityArmorDefensePercent);
+            }
+            defense          = ScaleEquipmentValue(defense, EquipmentDegradePercent(character, item, *catalog));
             auto entry       = lua::LuaCallbackTableField::Table("", {
                                                                          lua::LuaCallbackTableField::Boolean("fullEffect", fullEffect),
                                                                          lua::LuaCallbackTableField::Number("level", catalog->equipmentLevel),
                                                                          lua::LuaCallbackTableField::Number("mainSkill", catalog->mainSkill),
-                                                                         lua::LuaCallbackTableField::Number("defense", catalog->armorDefense),
+                                                                         lua::LuaCallbackTableField::Number("defense", defense),
                                                                          lua::LuaCallbackTableField::Table("ids", std::move(ids)),
                                                                          lua::LuaCallbackTableField::Table("values", std::move(values)),
                                                                      });

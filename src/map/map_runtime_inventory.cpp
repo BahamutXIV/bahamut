@@ -6,6 +6,7 @@
 #include "data/item_compatibility.h"
 #include "data/starter_profiles.h"
 #include "hash/murmur2.h"
+#include "inventory/equipment_effect.h"
 #include "inventory/item_lookup.h"
 #include "inventory/item_package.h"
 #include "inventory/item_persistence.h"
@@ -185,7 +186,12 @@ namespace runtime_detail
         return std::nullopt;
     }
 
-    return EquippedShieldBlock{ item->effectRate, item->effectMagnitude };
+    const std::uint32_t degrade = EquipmentDegradePercent(character, *owned, *item);
+    const auto          value   = [&](std::int32_t base)
+    {
+        return ScaleEquipmentValue(HighQualityValue(base, owned->quality, kHighQualityShieldPercent), degrade);
+    };
+    return EquippedShieldBlock{ value(item->effectRate), value(item->effectMagnitude) };
 }
 
 [[nodiscard]] std::int32_t EquippedOffhandToolKind(
@@ -386,6 +392,11 @@ namespace runtime_detail
     ClassId                jobId,
     const MapLuaItemEntry& item)
 {
+    if (!EquipmentTribeAdmits(item.equipTribe, character.tribe))
+    {
+        return false;
+    }
+
     if (item.levelType == 1)
     {
         const std::optional<std::uint16_t> level =

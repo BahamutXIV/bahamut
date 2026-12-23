@@ -123,10 +123,12 @@ the package and row, the server answers with the same package, and the confirmed
 sale removes the rows from it.
 
 The unit price is the item-table sell price, raised by 10, 25 or 50 percent for
-qualities +1 to +3 and rounded down. Gil and items whose sell price is zero get
+qualities +1 to +3. Each materia attached to a piece of equipment adds 10
+percent more. The result is rounded down. Gil and items whose sell price is zero get
 no price, and the window stays open. A price request that names another package
 or an empty row closes the window and ends the event. A sale is accepted only
-for the package and row that were last priced.
+for the package and row that were last priced, while that row still holds the
+materia count the price used.
 
 ## Player Bazaar
 

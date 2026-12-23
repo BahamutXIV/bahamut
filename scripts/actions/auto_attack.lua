@@ -159,7 +159,9 @@ function commandObject.onBattleCommand(source, target, command)
     end
 
     local weaponDamage = tonumber(command.sourceWeaponDamagePower) or 0
-    if weaponDamage < 1 then
+    if command.sourceWeaponDisabled == 1 then
+        weaponDamage = 0
+    elseif weaponDamage < 1 then
         weaponDamage = baseWeaponDamage
     end
 

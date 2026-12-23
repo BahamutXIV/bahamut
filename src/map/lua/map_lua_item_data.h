@@ -54,8 +54,8 @@ struct MapLuaItemEntry
     // Compatibility is the catalog restriction code.  Only restrictions with
     // an established server rule should be interpreted by map runtime code.
     std::int32_t compatibility = 0;
-    // Equipment tribe identifier; absent left-join values default to zero.
-    std::int32_t  equipTribe         = 0;
+    // Equipment sheet column 70; 29 admits every tribe and 0 admits none.
+    std::int32_t  equipTribe         = 29;
     std::int32_t  repairSkill        = 0;
     std::uint32_t repairItem         = 0;
     std::uint32_t repairItemQuantity = 0;
@@ -67,6 +67,9 @@ struct MapLuaItemEntry
     // Item-sheet effect rate and magnitude, rounded; dispatch reads a shield's as its block rate and strength.
     std::int32_t effectRate      = 0;
     std::int32_t effectMagnitude = 0;
+    // Equipment columns 77/78, worn only at high quality.
+    std::int32_t hqParameterId    = -1;
+    std::int32_t hqParameterValue = 0;
     // Only the six worn append pairs; condition, special and HQ pairs are separate.
     std::array<std::int32_t, 6> wornParameterIds{ -1, -1, -1, -1, -1, -1 };
     std::array<std::int32_t, 6> wornParameterValues{};

@@ -698,7 +698,8 @@ maximum durability, rounded up and clamped at zero remaining condition.
 Levels 1-9 lose nothing. Levels 10-19 halve the loss. Modifier 56,
 `REDUCED_DURABILITY_LOSS`, reduces the percentage before rounding.
 The normal item wear update publishes and saves the new condition.
-Gear that reaches zero condition stops contributing stats. The
+Gear that reaches zero condition stops contributing stats, a broken main hand
+deals no weapon damage and a broken shield gives no block values. The
 player-initiated KO dialog has no captured
 packet contract. The offer props and the accept/refuse reply are
 uncaptured, so revival resolves immediately. Releases run

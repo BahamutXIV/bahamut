@@ -1596,7 +1596,7 @@ ArmResult CallEntityScope::CallPlayerStatArms() const
         {
             return false;
         }
-        const auto  selected   = ItemUseTargetId(session);
+        const auto  selected   = CommandTargetId(session);
         const auto  itemTarget = selected == kInvalidActorId ? 0U : selected;
         const auto  package    = AsHandleUnsigned<std::uint16_t>(arguments[0]);
         const auto  slot       = AsHandleUnsigned<std::uint16_t>(arguments[1]);

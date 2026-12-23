@@ -1269,9 +1269,10 @@ struct MapLuaRuntimeStatus
 [[nodiscard]] MapLuaRuntimeParamDecodeResult DecodeLuaParams(
     std::span<const std::uint8_t> encodedLuaParams);
 
-// xivl-client-scripts:docs/item-use-command-flow.md - the fifth Use value names
-// the item target. A request without one keeps the selected target.
-[[nodiscard]] std::uint32_t ItemUseTargetId(const MapSession& session);
+// xivl-client-scripts:docs/item-use-command-flow.md and
+// docs/action-menu-shortcut-action-route.md - the fifth command value names the
+// item or sub-target actor. A request without one keeps the selected target.
+[[nodiscard]] std::uint32_t CommandTargetId(const MapSession& session);
 
 // Content traits a Lua module declares for an area name in
 // bahamut.content.declared. Native reads them when it creates the area.

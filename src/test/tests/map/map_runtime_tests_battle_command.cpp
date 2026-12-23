@@ -6136,6 +6136,21 @@ namespace
     return nullptr;
 }
 
+// The client applies the chant clear at a result that follows it.
+[[nodiscard]] bool ChantClearPrecedesInterruptRow(
+    const std::vector<bahamut::protocol::SubPacket>& sends,
+    const std::uint32_t                              casterActorId)
+{
+    const bahamut::protocol::SubPacket* row = FindInterruptRow(sends, casterActorId);
+    return row != nullptr &&
+           std::any_of(sends.data(), row, [casterActorId](const bahamut::protocol::SubPacket& packet)
+                       {
+                           return packet.header.sourceId == casterActorId &&
+                                  HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorSubStat) &&
+                                  packet.payload.size() >= 8U && packet.payload[1] == 0U;
+                       });
+}
+
 } // namespace
 
 TEST_CASE("Player cast interrupts carry 30209 and honor movement and Sanguine Rite", "[map][battle][interrupt][map-runtime-battle-command]")
@@ -6214,6 +6229,7 @@ TEST_CASE("Player cast interrupts carry 30209 and honor movement and Sanguine Ri
         CHECK(ReadUInt32At(row->payload, bahamut::protocol::map::kCommandResultAnimationOffset) == 0x7F000002U);
         CHECK(ReadUInt16At(row->payload, bahamut::protocol::map::kCommandResultCommandIdOffset) == kThunderCommandId);
         CHECK(ReadUInt32At(row->payload, bahamut::protocol::map::kCommandResultX01TargetIdOffset) == casterId);
+        CHECK(ChantClearPrecedesInterruptRow(damage.clientSends, casterId));
     }
 
     SECTION("the interrupt rate reads the gear-only potency, not the displayed value")
@@ -6307,6 +6323,7 @@ TEST_CASE("Player cast interrupts carry 30209 and honor movement and Sanguine Ri
         const bahamut::protocol::SubPacket*  row   = FindInterruptRow(moved.clientSends, casterId);
         REQUIRE(row != nullptr);
         CHECK(ReadUInt16At(row->payload, bahamut::protocol::map::kCommandResultCommandIdOffset) == kThunderCommandId);
+        CHECK(ChantClearPrecedesInterruptRow(moved.clientSends, casterId));
         CHECK(caster->activeBattleCommand.CurrentState() == bahamut::map::BattleCommandState::Idle);
     }
 

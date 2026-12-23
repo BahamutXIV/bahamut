@@ -12,7 +12,7 @@ function entity.onSpawn(player, npc)
     -- This radius-30 circle at the Limsa entrance is walked by every player
     -- leaving the city; only the Treasures of the Main escort section owns
     -- it, so it stays disarmed here for everyone else.
-    player:setEventStatus(npc, 'pushDefault', active, active and 0x2 or 0x0)
+    player:setEventStatus(npc, 'pushDefault', active, 0x2)
 end
 
 function entity.onEventStarted(player, npc)

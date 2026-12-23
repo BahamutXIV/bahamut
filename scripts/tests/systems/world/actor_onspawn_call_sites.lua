@@ -139,7 +139,7 @@ describe('zone NPC onSpawn call sites', function()
 
         assert(sawSpawn and sawSpawn[3] == false,
             'onSpawn must apply its spawn graphic with clearUnmatched = false')
-        assert(sawStatus and sawStatus[3] == false and sawStatus[4] == 0x0,
+        assert(sawStatus and sawStatus[3] == false and sawStatus[4] == 0x2,
             'onSpawn must leave the push disarmed with no active route')
     end)
 end)

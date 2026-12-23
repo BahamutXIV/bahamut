@@ -582,7 +582,7 @@ private:
         const WorldPartyResult& partyResult,
         RecruitmentTime         now = std::chrono::steady_clock::now());
     [[nodiscard]] WorldBackendSessionError AppendRecruitmentStateResets(
-        WorldBackendSessionPlan& plan, RecruitmentTime now = std::chrono::steady_clock::now());
+        WorldBackendSessionPlan& plan, RecruitmentTime now = std::chrono::steady_clock::now(), std::uint32_t excludedActorId = 0);
     [[nodiscard]] WorldBackendSessionPlan BuildLinkshellCreateResultPlan(
         std::uint32_t       sessionId,
         const WorldSession& session,

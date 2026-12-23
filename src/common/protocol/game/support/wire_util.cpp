@@ -111,7 +111,8 @@ bool WriteFixedWidthTextRows(
     const std::size_t count = std::min(rows.size(), maxRows);
     for (std::size_t index = 0; index < count; ++index)
     {
-        if (!WriteAsciiLimited(writer, rows[index], rowBytes))
+        // The client reads each row to its NUL.
+        if (!WriteAsciiLimited(writer, Utf8Truncated(rows[index], rowBytes - 1), rowBytes))
         {
             return false;
         }
@@ -212,6 +213,50 @@ std::optional<std::size_t> Utf8PrefixLength(
     }
 
     return prefix;
+}
+
+std::string_view Utf8Truncated(
+    std::string_view value,
+    std::size_t      maxBytes)
+{
+    if (value.size() <= maxBytes)
+    {
+        return value;
+    }
+
+    std::size_t end = maxBytes;
+    while (end > 0 && (static_cast<std::uint8_t>(value[end]) & 0xC0) == 0x80)
+    {
+        --end;
+    }
+
+    return value.substr(0, end);
+}
+
+std::string SanitizeUtf8(std::string_view value)
+{
+    const auto*                         data = reinterpret_cast<const std::uint8_t*>(value.data());
+    const std::span<const std::uint8_t> bytes(data, value.size());
+    std::string                         result;
+    result.reserve(value.size());
+
+    std::size_t offset = 0;
+    while (offset < bytes.size())
+    {
+        const std::optional<std::size_t> length = Utf8SequenceLength(bytes, offset);
+        if (length.has_value())
+        {
+            result.append(value.substr(offset, *length));
+            offset += *length;
+        }
+        else
+        {
+            result.push_back('?');
+            ++offset;
+        }
+    }
+
+    return result;
 }
 
 bool CanWriteAt(

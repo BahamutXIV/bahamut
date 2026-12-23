@@ -216,7 +216,6 @@ public:
     [[nodiscard]] EventRuntimeResult RetainerSearchHistory(
         std::uint32_t sessionId,
         std::uint32_t actorId,
-        std::uint8_t  count,
         bool          hasEnded);
     [[nodiscard]] EventRuntimeResult PlayerSearchInfoResult(
         std::uint32_t                                                sessionId,

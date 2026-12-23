@@ -220,7 +220,7 @@ inline constexpr std::string_view kGetCharacterLocalGuildlevesSql =
     "FROM chara_quest_guildleve_local WHERE character_id = ?";
 
 inline constexpr std::string_view kGetCharacterRegionalGuildlevesSql =
-    "SELECT slot, guildleve_id, abandoned, completed, attempt_state, attempt_count, difficulty, start_time, completion_time, aim_num1, aim_num2, aim_num3, aim_num4, aim_num_now1, aim_num_now2, aim_num_now3, aim_num_now4, reward_claimed, reward_gil, reward_exp, history_bonus "
+    "SELECT slot, guildleve_id, abandoned, completed, attempt_state, attempt_count, difficulty, start_time, completion_time, aim_num1, aim_num2, aim_num3, aim_num4, aim_num_now1, aim_num_now2, aim_num_now3, aim_num_now4, reward_claimed, reward_gil, reward_exp, history_bonus, clear_seconds "
     "FROM chara_quest_guildleve_regional WHERE character_id = ?";
 
 inline constexpr std::string_view kGetCharacterNpcLinkshellsSql =

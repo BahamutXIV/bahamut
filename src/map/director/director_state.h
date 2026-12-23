@@ -68,6 +68,16 @@ struct MapDirectorState
         };
 
         std::optional<std::uint8_t> detectNumber{};
+
+        // Row 5 of the Round Director.
+        struct RoundCount
+        {
+            std::uint8_t passed                              = 0;
+            std::uint8_t total                               = 0;
+            bool         operator==(const RoundCount&) const = default;
+        };
+
+        std::optional<RoundCount>   roundCount{};
         std::optional<DefenseClock> defenseClock{};
 
         // A shown row holds 1 while open and 2 once cleared. 0 hides it.

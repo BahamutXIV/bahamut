@@ -2283,6 +2283,48 @@ class DbToolTests(unittest.TestCase):
             sql,
         )
 
+    def test_clear_seconds_migration_adds_the_column_once(self) -> None:
+        path = (
+            REPO_ROOT
+            / "tools"
+            / "migrations"
+            / "013_add_regional_guildleve_clear_seconds.py"
+        )
+        module = dbtool.LoadMigrationModule(path)
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.columns = {"history_bonus"}
+                self.altered: list[str] = []
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if query.startswith("ALTER TABLE"):
+                    self.altered.append(query)
+                    self.columns.add("clear_seconds")
+                    return
+                if "information_schema.columns" in query:
+                    self.row = (1,) if params[1] in self.columns else None
+                else:
+                    self.row = (1,)
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertEqual(len(cursor.altered), 1)
+        self.assertIn("ADD COLUMN `clear_seconds`", cursor.altered[0])
+        self.assertIn("AFTER `history_bonus`", cursor.altered[0])
+        self.assertFalse(module.needs_to_run(cursor))
+
+        sql = (REPO_ROOT / "sql" / "chara_quest_guildleve_regional.sql").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("`clear_seconds` int unsigned NOT NULL DEFAULT 0", sql)
+
     def test_support_area_radius_migration_updates_only_seeded_rows_once(self) -> None:
         path = REPO_ROOT / "tools" / "migrations" / "002_player_support_area_radius.py"
         module = dbtool.LoadMigrationModule(path)

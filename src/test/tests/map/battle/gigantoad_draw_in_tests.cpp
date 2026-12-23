@@ -147,21 +147,33 @@ struct GigantoadMovementFixture
 
 } // namespace
 
-TEST_CASE("Sticky Tongue applies one post-result draw-in to the queued origin", "[map][gigantoad][movement][gigantoad-draw-in]")
+TEST_CASE("Sticky Tongue draws the target to the source body radius once", "[map][gigantoad][movement][gigantoad-draw-in]")
 {
     using namespace bahamut::map;
     GigantoadMovementFixture fixture;
-    // The caster changes position after admission; the origin remains queued.
+    // The client draws in to where the source stands, not to the admitted origin.
     fixture.runtime.Mobs().GetOrCreate(fixture.mobId).position.x = 2.0;
     const auto result                                            = fixture.runtime.TickMobAt(fixture.mobId, 1000U);
     REQUIRE(result.Succeeded());
     const auto* player = fixture.runtime.Sessions().GetSession(0x100U);
     REQUIRE(player != nullptr);
-    REQUIRE(player->character->position.x == Catch::Approx(0.0));
-    REQUIRE(TargetDrawInPackets(result.clientSends) == 1U);
+    REQUIRE(player->character->position.x == Catch::Approx(2.5));
+    // The client runs the move itself; 0x00CF never reaches the moved player.
+    REQUIRE(TargetDrawInPackets(result.clientSends) == 0U);
     REQUIRE_FALSE(fixture.runtime.Mobs().Get(fixture.mobId)->activeSkillRequest.has_value());
     const auto repeated = fixture.runtime.TickMobAt(fixture.mobId, 1001U);
     REQUIRE(TargetDrawInPackets(repeated.clientSends) == 0U);
+}
+
+TEST_CASE("Sticky Tongue draws in a target it knocks out", "[map][gigantoad][movement][gigantoad-draw-in]")
+{
+    GigantoadMovementFixture fixture;
+    auto*                    player  = fixture.runtime.Sessions().GetSession(0x100U);
+    player->character->parameters.hp = 1U;
+    const auto result                = fixture.runtime.TickMobAt(fixture.mobId, 1000U);
+    REQUIRE(result.Succeeded());
+    REQUIRE(player->character->parameters.hp == 0U);
+    CHECK(player->character->position.x == Catch::Approx(0.5));
 }
 
 TEST_CASE("Sticky Tongue rechecks immunity after preparation and before movement", "[map][gigantoad][movement][gigantoad-draw-in]")
@@ -173,4 +185,23 @@ TEST_CASE("Sticky Tongue rechecks immunity after preparation and before movement
     REQUIRE(fixture.runtime.Sessions().GetSession(0x100U)->character->position.x == Catch::Approx(10.0));
     REQUIRE(TargetDrawInPackets(result.clientSends) == 0U);
     REQUIRE_FALSE(fixture.runtime.Mobs().Get(fixture.mobId)->activeSkillRequest.has_value());
+}
+
+TEST_CASE("Vulcan Burst leaves the server target where the client pushes it", "[map][movement][gigantoad-draw-in]")
+{
+    using namespace bahamut::map;
+    GigantoadMovementFixture fixture;
+    BattleCommandSpec        spec;
+    spec.commandType   = BattleCommandType::WeaponSkill;
+    spec.scriptName    = "actions/mobskills/gigantoad";
+    spec.recastSeconds = 3U;
+    spec.range         = 20U;
+    spec.rangeHeight   = 10U;
+    REQUIRE(fixture.runtime.BattleCommands().Register(23362U, spec));
+    fixture.runtime.Mobs().GetOrCreate(fixture.mobId).activeSkillRequest->commandId = 23362U;
+    const auto result                                                               = fixture.runtime.TickMobAt(fixture.mobId, 1000U);
+    REQUIRE(result.Succeeded());
+    // Effect code 15 is ten yalms directly away from the source.
+    CHECK(fixture.runtime.Sessions().GetSession(0x100U)->character->position.x == Catch::Approx(20.0));
+    CHECK(TargetDrawInPackets(result.clientSends) == 0U);
 }

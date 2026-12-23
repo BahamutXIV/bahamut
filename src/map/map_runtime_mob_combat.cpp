@@ -783,31 +783,38 @@ void MapRuntime::TickMobs(const std::uint64_t nowMillis, const MobTickPhase phas
     }
 }
 
-bool MapRuntime::ApplyQueuedBattleDrawIn(
-    std::optional<BattleDrawIn>& pending, std::vector<protocol::SubPacket>& sends)
+bool MapRuntime::ApplyQueuedBattleForcedMove(
+    std::optional<BattleForcedMove>& pending, std::vector<protocol::SubPacket>& sends)
 {
     if (!pending)
     {
         return false;
     }
-    const BattleDrawIn draw = *pending;
+    const BattleForcedMove move = *pending;
     pending.reset();
-    TargetFind find(sessions_, mobs_, draw.source.actorId);
-    if (!find.IsValidTarget(draw.source, { TargetRelation::Self, TargetLife::Alive }) ||
-        !find.IsValidTarget(draw.target, { TargetRelation::Hostile, TargetLife::Alive }))
+    TargetFind  find(sessions_, mobs_, move.source.actorId);
+    const auto* source = mobs_.Get(move.source.actorId);
+    // The client still moves a target the same result knocked out.
+    const bool pushed = move.pushYalms > 0.0;
+    if (source == nullptr ||
+        !find.IsValidTarget(move.source, { TargetRelation::Self, TargetLife::Alive }) ||
+        (!find.IsValidTarget(move.target, { TargetRelation::Hostile, TargetLife::Alive }) &&
+         !find.IsValidTarget(move.target, { TargetRelation::Hostile, TargetLife::Dead })))
     {
         return false;
     }
-    const auto* source   = mobs_.Get(draw.source.actorId);
-    const auto* behavior = source != nullptr ? MobBehaviors().BehaviorFor(*source) : nullptr;
-    if (behavior == nullptr || !behavior->drawInImmunityModifier.has_value() ||
-        GetCombatModifier(sessions_, mobs_, draw.target.actorId, *behavior->drawInImmunityModifier) > 0)
+    if (!pushed)
     {
-        return false;
+        const auto* behavior = MobBehaviors().BehaviorFor(*source);
+        if (behavior == nullptr || !behavior->drawInImmunityModifier.has_value() ||
+            GetCombatModifier(sessions_, mobs_, move.target.actorId, *behavior->drawInImmunityModifier) > 0)
+        {
+            return false;
+        }
     }
-    MapSession*              player = sessions_.FindSessionByCharacterId(draw.target.actorId);
-    MobState*                mob    = draw.target.kind == TargetKind::Mob && mobs_.Get(draw.target.actorId)
-                                          ? &mobs_.GetOrCreate(draw.target.actorId)
+    MapSession*              player = sessions_.FindSessionByCharacterId(move.target.actorId);
+    MobState*                mob    = move.target.kind == TargetKind::Mob && mobs_.Get(move.target.actorId)
+                                          ? &mobs_.GetOrCreate(move.target.actorId)
                                           : nullptr;
     const CharacterPosition* start  = mob ? &mob->position : player && player->character ? &player->character->position
                                                                                          : nullptr;
@@ -842,7 +849,31 @@ bool MapRuntime::ApplyQueuedBattleDrawIn(
             collisions.push_back(collision);
         }
     }
-    const auto destination = ResolveBattleDrawInEndpoint(*start, draw.origin, boundary, Movement().Navmeshes().ProviderForZone(source->zoneId), collisions);
+    // The client's destinations: xivl-decomp:docs/actor/forced-displacement.md
+    CharacterPosition requested = *start;
+    const double      dx        = start->x - source->position.x;
+    const double      dy        = start->y - source->position.y;
+    const double      dz        = start->z - source->position.z;
+    if (pushed)
+    {
+        if (const double length = std::hypot(dx, dy, dz); length > 0.000001)
+        {
+            requested.x += dx / length * move.pushYalms;
+            requested.y += dy / length * move.pushYalms;
+            requested.z += dz / length * move.pushYalms;
+        }
+    }
+    else
+    {
+        requested          = source->position;
+        requested.rotation = start->rotation;
+        if (const double length = std::hypot(dx, dz); length > 0.000001)
+        {
+            requested.x += dx / length * source->bodyRadius;
+            requested.z += dz / length * source->bodyRadius;
+        }
+    }
+    const auto destination = ResolveBattleDrawInEndpoint(*start, requested, boundary, Movement().Navmeshes().ProviderForZone(source->zoneId), collisions);
     if (!destination || std::sqrt(
                             std::pow(destination->x - start->x, 2.0) +
                             std::pow(destination->y - start->y, 2.0) +
@@ -850,7 +881,7 @@ bool MapRuntime::ApplyQueuedBattleDrawIn(
     {
         return false;
     }
-    const auto packet = protocol::map::BuildMoveActorToPositionPacket(draw.target.actorId,
+    const auto packet = protocol::map::BuildMoveActorToPositionPacket(move.target.actorId,
                                                                       static_cast<float>(destination->x),
                                                                       static_cast<float>(destination->y),
                                                                       static_cast<float>(destination->z),
@@ -879,9 +910,6 @@ bool MapRuntime::ApplyQueuedBattleDrawIn(
                      std::make_move_iterator(tradeCleanup.clientSends.end()));
         QueuePendingBackendSends(player->sessionId, tradeCleanup);
 
-        protocol::SubPacket own = *packet;
-        own.header.targetId     = player->sessionId;
-        sends.push_back(std::move(own));
         Movement().BroadcastPlayerMove(*player);
         static_cast<void>(SyncPlayerVisibility(*player));
     }
@@ -2261,7 +2289,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
                 spentDecoys.push_back({ target.actorId, staged.decoy });
             }
             std::vector<ActionResult> commandRows;
-            bool                      drawInQueued = false;
+            bool                      forcedMoveQueued = false;
             for (const MapLuaRuntimeAction& action : luaStatus.runtimeActions)
             {
                 if (action.kind != MapLuaRuntimeActionKind::PushActionResult || action.targetActorId != target.actorId)
@@ -2299,23 +2327,29 @@ MapMobTickResult MapRuntime::TickMobAtBody(
                     row.effectId          = action.actionEffectId ? action.actionEffectId : row.effectId;
                     row.param             = action.actionParam;
                     if (behaviorCommand != nullptr && behaviorCommand->drawIn && activeBehavior->drawInImmunityModifier.has_value() && row.landed && row.hitNum == 1U &&
-                        !drawInQueued &&
+                        !forcedMoveQueued &&
                         GetCombatModifier(sessions_, mobs_, target.actorId, *activeBehavior->drawInImmunityModifier) <= 0)
                     {
                         if (request.validCasterHandle &&
                             TargetFind(sessions_, mobs_, mobActorId, nowMillis).IsValidTarget(*request.validCasterHandle, { TargetRelation::Self, TargetLife::Alive }) &&
                             TargetFind(sessions_, mobs_, mobActorId, nowMillis).IsValidTarget(target, skillTarget))
                         {
-                            row.drawIn   = BattleDrawIn{ *request.validCasterHandle, target, { request.aoeOriginX, request.aoeOriginY, request.aoeOriginZ, request.aoeOriginFacing } };
-                            row.effectId = (row.effectId & ~0x3E00U) | 0x2800U;
-                            drawInQueued = true;
+                            row.forcedMove   = BattleForcedMove{ *request.validCasterHandle, target };
+                            row.effectId     = (row.effectId & ~0x3E00U) | 0x2800U;
+                            forcedMoveQueued = true;
                         }
                     }
                 }
                 // Ifrit's Vulcan Burst pushes each target it hits 10 yalms (KnockbackLv5).
                 if ((request.commandId == 23362U || request.commandId == 23578U) && row.amount > 0U)
                 {
-                    row.effectId = (row.effectId & ~0x3E00U) | 0x1E00U;
+                    row.effectId    = (row.effectId & ~0x3E00U) | 0x1E00U;
+                    const auto self = TargetFind(sessions_, mobs_, mobActorId, nowMillis).FindSingleTarget(mobActorId, { TargetRelation::Self, TargetLife::Alive });
+                    if (!forcedMoveQueued && self)
+                    {
+                        row.forcedMove   = BattleForcedMove{ *self, target, 10.0 };
+                        forcedMoveQueued = true;
+                    }
                 }
                 commandRows.push_back(std::move(row));
             }
@@ -2521,7 +2555,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
         {
             for (ActionResult& row : rows)
             {
-                static_cast<void>(ApplyQueuedBattleDrawIn(row.drawIn, tickResult.clientSends));
+                static_cast<void>(ApplyQueuedBattleForcedMove(row.forcedMove, tickResult.clientSends));
             }
         }
 

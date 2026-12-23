@@ -46,11 +46,12 @@ struct BattleObjectCollision
     bool              enabled = false;
 };
 
-struct BattleDrawIn
+// A move the client runs itself from the result row's effect id.
+struct BattleForcedMove
 {
-    ActorHandle       source;
-    ActorHandle       target;
-    CharacterPosition origin;
+    ActorHandle source;
+    ActorHandle target;
+    double      pushYalms = 0.0; // 0 draws the target in to the source
 };
 
 [[nodiscard]] bool                             IsFiniteBattlePosition(const CharacterPosition& position);

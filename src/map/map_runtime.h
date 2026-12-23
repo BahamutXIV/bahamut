@@ -3590,7 +3590,7 @@ private:
     const ZoneRegistry&                     zoneRegistry_;
     const ZoneEntranceRegistry*             zoneEntranceRegistry_ = nullptr;
     std::vector<BattleObjectCollision>      battleObjectCollisions_;
-    bool                                    ApplyQueuedBattleDrawIn(std::optional<BattleDrawIn>& pending, std::vector<protocol::SubPacket>& sends);
+    bool                                    ApplyQueuedBattleForcedMove(std::optional<BattleForcedMove>& pending, std::vector<protocol::SubPacket>& sends);
     const ZonePrivateAreaRegistry*          zonePrivateAreaRegistry_         = nullptr;
     bool                                    supportTicketPersistenceEnabled_ = false;
     const ScriptActorLookup*                scriptActorLookup_               = nullptr;

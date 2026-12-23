@@ -13,14 +13,17 @@
 #include "actor/static_actors.h"
 #include "actor/status_effect_catalog.h"
 #include "db/database.h"
+#include "hash/murmur2.h"
 #include "inventory/item_package.h"
 #include "ipc_structs.h"
 #include "map/map_runtime_movement.h"
 #include "map/map_runtime_social.h"
 #include "map_runtime.h"
+#include "protocol/byte_buffer.h"
 #include "protocol/game/s2c/game_message_variants.h"
 #include "protocol/game/support/lua_params.h"
 #include "protocol/opcodes.h"
+#include "protocol/sub_packet.h"
 #include "session_lifecycle.h"
 #include "zone/zone_in_dispatch.h"
 
@@ -916,6 +919,46 @@ TEST_CASE("Breaking the Seals admits a ready party of three into one instance", 
 {
     TrialParty party(PartyOfThree());
     RequirePartyOfThreeAdmitted(party);
+}
+
+TEST_CASE("A trial helper's /_init reads the leader's content group", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ { kLeader }, { kSecond } });
+    party.SyncParty({ kLeader, kSecond });
+    party.EnterParty({ kSecond });
+
+    const std::uint64_t           groupId = party.Session(kSecond).currentContentGroupId;
+    bahamut::protocol::ByteWriter payload(sizeof(std::uint64_t) + 7U);
+    REQUIRE(payload.WriteUInt64(groupId));
+    for (const char letter : std::string_view("/_init"))
+    {
+        REQUIRE(payload.WriteUInt8(static_cast<std::uint8_t>(letter)));
+    }
+    REQUIRE(payload.WriteUInt8(0));
+    const auto request = bahamut::protocol::MakeGameMessageSubPacket(
+        static_cast<std::uint16_t>(bahamut::protocol::MapClientOpcode::GroupWorkUpdate), kSecond, payload.Bytes());
+    REQUIRE(request.has_value());
+    const auto bytes = bahamut::protocol::SerializeSubPacket(*request);
+    REQUIRE(bytes.has_value());
+
+    const bahamut::map::MapRuntimeResult reply = party.Runtime().ProcessClientPacketStream(*bytes);
+    REQUIRE(reply.Succeeded());
+    REQUIRE(reply.clientSends.size() == 1U);
+    const bahamut::protocol::SubPacket& init = reply.clientSends.front();
+    CHECK(init.GameOpcode() == static_cast<std::uint16_t>(bahamut::protocol::MapServerOpcode::SynchGroupWorkValues));
+    std::uint64_t echoed = 0;
+    for (std::size_t index = 0; index < sizeof(echoed); ++index)
+    {
+        echoed |= static_cast<std::uint64_t>(init.payload.at(index)) << (index * 8U);
+    }
+    CHECK(echoed == groupId);
+    const std::uint32_t directorProperty = bahamut::hash::MurmurHash2("contentGroupWork._globalTemp.director");
+    std::uint32_t       written          = 0;
+    for (std::size_t index = 0; index < sizeof(written); ++index)
+    {
+        written |= static_cast<std::uint32_t>(init.payload.at(0x0A + index)) << (index * 8U);
+    }
+    CHECK(written == directorProperty);
 }
 
 // The trial has no curated spawn data, so the familiar spawns from its catalog row.

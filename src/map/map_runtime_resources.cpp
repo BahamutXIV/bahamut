@@ -2158,9 +2158,9 @@ void TryInterruptPlayerCastFromDamage(
     {
         return;
     }
+    AppendPlayerCastClear(sends, character.id);
     AppendInterruptText(
         sends, character.id, stateMachine.CurrentRequest().commandId, kInterruptAnimationId, kSpellInterruptedTextId);
-    AppendPlayerCastClear(sends, character.id);
     stateMachine.Interrupt(nowMillis);
 }
 
@@ -2202,9 +2202,9 @@ void InterruptPlayerCastOnMovement(
         session.castAnchorZ = position.z;
         return;
     }
+    AppendPlayerCastClear(sends, session.character->id);
     AppendInterruptText(
         sends, session.character->id, stateMachine.CurrentRequest().commandId, kInterruptAnimationId, kSpellInterruptedTextId);
-    AppendPlayerCastClear(sends, session.character->id);
     stateMachine.Interrupt(nowMillis);
 }
 

@@ -3230,7 +3230,7 @@ TEST_CASE("World recruitment acceptance expires a lapsed invitation at sixty sec
         REQUIRE(stream);
         return coordinator.Query({ actor, *stream, false });
     };
-    std::vector<std::uint8_t> start(0x1A4, 0);
+    std::vector<std::uint8_t> start(0x1BC, 0);
     REQUIRE(protocol::game::support::WriteUInt32At(start, 0, 16));
     start[22] = 1;
     REQUIRE(query(4200, 0x01C3, start).Succeeded());
@@ -3432,14 +3432,14 @@ TEST_CASE("Recruitment query answers across map routes and joins", "[world][recr
         REQUIRE(stream);
         return coordinator.Query({ actor, *stream, contentRestricted });
     };
-    std::vector<std::uint8_t> start(0x1A4, 0);
+    std::vector<std::uint8_t> start(0x1BC, 0);
     REQUIRE(protocol::game::support::WriteUInt32At(start, 0, 16));
     REQUIRE(protocol::game::support::WriteUInt32At(start, 4, 100));
     REQUIRE(protocol::game::support::WriteUInt32At(start, 8, 200));
-    start[20]              = 10;
-    start[21]              = 50;
-    start[22]              = 1;
-    start[0x3C]            = 'H';
+    start[20] = 10;
+    start[21] = 50;
+    start[22] = 1;
+    std::fill_n(start.begin() + 0x3C, 360, std::uint8_t{ 'H' });
     const auto postRefused = query(4200, 0x01C3, start, true);
     REQUIRE(postRefused.Succeeded());
     REQUIRE(postRefused.clientPacketSends.size() == 2);
@@ -3466,6 +3466,8 @@ TEST_CASE("Recruitment query answers across map routes and joins", "[world][recr
     REQUIRE(detail.clientPacketSends.size() == 1);
     CHECK(detail.clientPacketSends[0].packet.payload[0x1E0] == 1);
     CHECK(detail.clientPacketSends[0].packet.payload[0x40] == 'H');
+    CHECK(detail.clientPacketSends[0].packet.payload[0x40 + 359] == 'H');
+    CHECK(detail.clientPacketSends[0].packet.payload[0x40 + 360] == 0);
     const auto selectedKey   = std::vector<std::uint8_t>(rows.payload.begin(), rows.payload.begin() + 24);
     const auto acceptRefused = query(4300, 0x01C6, selectedKey, true);
     REQUIRE(acceptRefused.Succeeded());
@@ -3569,7 +3571,7 @@ TEST_CASE("Recruitment lifecycle resets connected party members", "[world][recru
         REQUIRE(stream);
         return registry.ApplyBackendSocialQuery({ actor, *stream });
     };
-    std::vector<std::uint8_t> start(0x1A4, 0);
+    std::vector<std::uint8_t> start(0x1BC, 0);
     start[22] = 1;
     REQUIRE(query(4200, 0x01C3, start).Succeeded());
     for (const auto member : { 4200U, 4300U })
@@ -3582,6 +3584,7 @@ TEST_CASE("Recruitment lifecycle resets connected party members", "[world][recru
 
     world::WorldBackendSessionPlan removed;
     bool                           disconnected = false;
+    bool                           ownerStopped = false;
     SECTION("disband")
     {
         removed = registry.ApplyBackendPartyLeave({ 4200, true });
@@ -3601,7 +3604,8 @@ TEST_CASE("Recruitment lifecycle resets connected party members", "[world][recru
     }
     SECTION("owner stops recruitment")
     {
-        removed = query(4200, 0x01C4, {});
+        removed      = query(4200, 0x01C4, {});
+        ownerStopped = true;
     }
     SECTION("replacement keeps the current recruiting state")
     {
@@ -3611,10 +3615,10 @@ TEST_CASE("Recruitment lifecycle resets connected party members", "[world][recru
         return;
     }
     REQUIRE(removed.Succeeded());
-    CHECK(CountOpcode(removed.clientPacketSends, protocol::MapServerOpcode::RecruiterState) == (disconnected ? 1 : 2));
+    CHECK(CountOpcode(removed.clientPacketSends, protocol::MapServerOpcode::RecruiterState) == (disconnected || ownerStopped ? 1 : 2));
     for (const auto member : { 4200U, 4300U })
     {
-        if (disconnected && member == 4200)
+        if ((disconnected || ownerStopped) && member == 4200)
         {
             continue;
         }
@@ -4426,7 +4430,7 @@ TEST_CASE("recruitment registry stages admission without bypassing authority", "
         REQUIRE(bytes);
         return ipc::ClientPacketRelay{ actor, *bytes, false };
     };
-    std::vector<std::uint8_t> start(0x1A4, 0);
+    std::vector<std::uint8_t> start(0x1BC, 0);
     REQUIRE(protocol::game::support::WriteUInt32At(start, 0, 16));
     start[22] = 1;
     REQUIRE(coordinator.Query(relay(4200, 0x01C3, start)).Succeeded());

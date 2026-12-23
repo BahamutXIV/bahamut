@@ -37,6 +37,9 @@ zoning. The instantiate binds the `Player` class with the non-self parameter
 list. A `SetActorProperty` core snapshot follows the bundle so the viewer
 sees correct parameters when targeting the peer.
 
+A player with a target also ships `0x00D3` after the instantiate, because
+`/assist` reads the target from that packet alone.
+
 A player with a party sign also ships it, so a viewer who streams that player
 in later still sees it. `/target-sign` self signs are written to the thousands
 digits of `charaWork.parameterTemp.targetInformation` on the sender, and target

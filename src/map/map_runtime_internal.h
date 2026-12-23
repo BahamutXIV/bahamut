@@ -921,6 +921,19 @@ bool AppendMobSkillReadies(
 void ClearCasterCast(
     MobState&                         state,
     std::vector<protocol::SubPacket>& sends);
+void ClearPlayerCastIfCasting(
+    MapSession&                       session,
+    std::vector<protocol::SubPacket>& sends);
+// The client holds a 0x0144 until a result names the actor. This result prints
+// nothing and applies it.
+void AppendQueuedStateCommit(
+    std::vector<protocol::SubPacket>& sends,
+    std::uint32_t                     actorId);
+// For a clear with no result of its own: ClearCasterCast when the mob was casting,
+// then the commit.
+void AbandonCasterCast(
+    MobState&                         state,
+    std::vector<protocol::SubPacket>& sends);
 void AppendActorDespawn(
     std::vector<protocol::SubPacket>& sends,
     std::uint32_t                     actorId);

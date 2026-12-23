@@ -35,6 +35,7 @@ inline constexpr std::uint16_t kActorInstantiateFlags            = 0x3040;
 inline constexpr std::size_t   kActorInstantiateObjectNameOffset = 0x04;
 inline constexpr std::size_t   kActorInstantiateClassNameOffset  = 0x24;
 inline constexpr std::size_t   kActorInstantiateInitParamsOffset = 0x44;
+inline constexpr std::size_t   kActorInstantiateInitParamsSize   = 0xC0;
 inline constexpr std::size_t   kActorInstantiateNameLength       = 0x20;
 
 } // namespace
@@ -56,7 +57,7 @@ std::optional<SubPacket> BuildActorInstantiatePacket(
     std::span<const std::uint8_t> encodedInitParams,
     std::uint32_t                 timestamp)
 {
-    if (encodedInitParams.size() > kActorInstantiatePayloadSize - kActorInstantiateInitParamsOffset)
+    if (encodedInitParams.size() > kActorInstantiateInitParamsSize)
     {
         return std::nullopt;
     }

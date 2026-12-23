@@ -359,7 +359,9 @@ WorldBackendSessionPlan WorldClientSessionRegistry::ApplyBackendSocialQuery(
     }
     if (error == WorldBackendSessionError::None)
     {
-        error = AppendRecruitmentStateResets(plan);
+        // The client has one recruitment operation word, so a push would overwrite the reply.
+        // xivl-decomp:docs/net/recruitment-request-reply-contract.md#one-operation-word
+        error = AppendRecruitmentStateResets(plan, std::chrono::steady_clock::now(), sessionId);
     }
     return error == WorldBackendSessionError::None ? plan : MakeBackendError(error, sessionId);
 }

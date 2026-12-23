@@ -31,6 +31,7 @@
 namespace bahamut::map
 {
 
+using runtime_detail::AbandonCasterCast;
 using runtime_detail::AppendNpcChantClear;
 using runtime_detail::ClearCasterCast;
 using runtime_detail::ConsumeDecoys;
@@ -105,7 +106,7 @@ bool MapRuntime::TickSelectedThaumaturgeCast(
         HasLiveStatusFlag(state.statusEffects, static_cast<std::uint32_t>(ControlPrevent::Spell), nowMillis) ||
         ControlPreventsCommand(state.statusEffects, BattleCommandType::Magic, nowMillis))
     {
-        ClearCasterCast(state, sends);
+        AbandonCasterCast(state, sends);
         return false;
     }
 
@@ -213,7 +214,7 @@ bool MapRuntime::TickSelectedThaumaturgeCast(
         BattleCommandRangeGap(state.actorId, state.position, targetActorId, *targetPosition) > state.spellRange ||
         (state.spellRangeHeight != 0.0 && std::abs(targetPosition->y - state.position.y) > state.spellRangeHeight / 2.0))
     {
-        ClearCasterCast(state, sends);
+        AbandonCasterCast(state, sends);
         return false;
     }
     if (nowMillis < state.castStartMs + state.castMs)
@@ -223,14 +224,14 @@ bool MapRuntime::TickSelectedThaumaturgeCast(
     if (ParalysisInterruptionChance(state.statusEffects) > 0.0 &&
         DolRandom01() < ParalysisInterruptionChance(state.statusEffects))
     {
-        ClearCasterCast(state, sends);
+        AbandonCasterCast(state, sends);
         return false;
     }
 
     auto affected = HostileSpellTargets(find, *spec, *request->validTargetHandle, state.position, positionOf(targetActorId));
     if (affected.empty())
     {
-        ClearCasterCast(state, sends);
+        AbandonCasterCast(state, sends);
         return false;
     }
     const bool                       darkSeal = state.statusEffects.HasActiveStatus(static_cast<std::uint32_t>(bahamut::StatusEffect::DarkSeal2), nowMillis);
@@ -427,7 +428,7 @@ bool MapRuntime::TickCasterCast(
 {
     if (state.noCast || ControlPreventsCommand(state.statusEffects, BattleCommandType::Magic, nowMillis))
     {
-        ClearCasterCast(state, sends);
+        AbandonCasterCast(state, sends);
         return false;
     }
     if (MobBehaviors().CasterBehaviorFor(state) != nullptr || state.activeSpellRequest.has_value())
@@ -447,7 +448,7 @@ bool MapRuntime::TickCasterCast(
     if (state.spellListId != 0U &&
         (!catalogCaster || state.level == 0U || (!enemy && state.level > 50U)))
     {
-        ClearCasterCast(state, sends);
+        AbandonCasterCast(state, sends);
         return false;
     }
 
@@ -497,7 +498,7 @@ bool MapRuntime::TickCasterCast(
         (state.castTarget->actorId != targetActorId ||
          !find.IsValidTarget(*state.castTarget, targetFilter)))
     {
-        ClearCasterCast(state, sends);
+        AbandonCasterCast(state, sends);
         return false;
     }
 
@@ -622,7 +623,7 @@ bool MapRuntime::TickCasterCast(
     }
     if (state.spellId == 0U || !IsMobBattleAction(state.spellId, IsMobEnemyToPlayer(state)))
     {
-        ClearCasterCast(state, sends);
+        AbandonCasterCast(state, sends);
         return false;
     }
 
@@ -639,7 +640,7 @@ bool MapRuntime::TickCasterCast(
                      ? !magicSpec || !inSpellRange(targetActorId, *magicSpec)
                      : rangeGap > state.spellRange))
             {
-                ClearCasterCast(state, sends);
+                AbandonCasterCast(state, sends);
                 return false;
             }
             AppendNpcChantClear(sends, state.actorId, state.subStatMode, state.subStatGuard, BreakageByte(state.statusEffects));

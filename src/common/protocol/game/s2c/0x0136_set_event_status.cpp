@@ -26,6 +26,7 @@ namespace
 {
 
 inline constexpr std::size_t kEventConditionPayloadSize = 0x28;
+inline constexpr std::size_t kEventConditionNameOffset  = 0x05;
 
 } // namespace
 
@@ -36,6 +37,12 @@ std::optional<SubPacket> BuildSetEventStatusPacket(
     std::string_view conditionName,
     std::uint32_t    timestamp)
 {
+    // The client scans the name to its NUL without a bound.
+    if (conditionName.size() >= kEventConditionPayloadSize - kEventConditionNameOffset)
+    {
+        return std::nullopt;
+    }
+
     ByteWriter payload(kEventConditionPayloadSize);
     if (!payload.WriteUInt32(enabled ? 1 : 0) || !payload.WriteUInt8(type) || !WriteAsciiLimitedToRemaining(payload, conditionName, kEventConditionNameLimit))
     {

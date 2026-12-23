@@ -1252,6 +1252,30 @@ EventRuntimeResult MapRuntime::EndCurrentEvent(std::uint32_t sessionId, std::uin
     return result;
 }
 
+bool MapRuntime::ApplyPushAdmission(MapRuntimeResult& result, std::uint32_t sessionId)
+{
+    MapSession* session = sessions_.GetSession(sessionId);
+    if (session == nullptr)
+    {
+        result.error = MapRuntimeError::MissingSession;
+        return false;
+    }
+
+    // STATIC: the client queues the push until selector 2 of its type and name, and 3 removes it
+    // (xivl-decomp:docs/event/server-order-type-values.md). Admitting every push is INFERRED from
+    // the talk order (xivl-decomp:docs/event/server-order-talk-admission.md).
+    std::optional<protocol::SubPacket> packet = protocol::map::BuildEndEventPacket(
+        session->sessionId, session->pushAdmissionOwner, session->pushAdmissionName, 52, 0, 2);
+    if (!packet.has_value())
+    {
+        result.error = MapRuntimeError::LuaRuntimeFailed;
+        return false;
+    }
+    packet->header.targetId = session->sessionId;
+    result.clientSends.push_back(std::move(*packet));
+    return true;
+}
+
 bool MapRuntime::ApplyKickRefusal(MapRuntimeResult& result, std::uint32_t sessionId)
 {
     MapSession* session = sessions_.GetSession(sessionId);

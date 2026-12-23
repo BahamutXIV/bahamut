@@ -14,7 +14,7 @@ meta:
       title: Spawn Types
 
 values:
-  NO_ANIM1: FadeIn
+  NO_ANIM1: Immediate
   PLAYER_WAKE: PlayerWake
   ANIM1: WarpDuty
   RETAINER: Warp2

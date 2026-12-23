@@ -1946,6 +1946,33 @@ TEST_CASE("Client script error chunks are logged up to a limit per session", "[m
     CHECK(text.find("further chunks suppressed", suppressed + 1) == std::string::npos);
 }
 
+TEST_CASE("A push admission request keeps the current event", "[map][map-session]")
+{
+    bahamut::map::MapSessionContainer registry;
+    bahamut::test::TestChar           characterFixture =
+        bahamut::test::TestChar::Create(MakeCharacter());
+    bahamut::map::ZoneRegistry zoneRegistry = MakeZoneRegistry();
+    bahamut::ipc::SessionBegin begin{ 0x100, true };
+    REQUIRE(registry.ApplySessionBegin(begin, zoneRegistry).Succeeded());
+
+    const auto open = BuildEventStartPacket(0x100, 0x100, 0x47000001, 0x30400000, 0, 1, "talkDefault", { 0x0F });
+    const auto push = BuildEventStartPacket(0x100, 0x100, 0x47000002, 0x30400000, 0, 52, "exit", { 0x0F });
+    REQUIRE((open.has_value() && push.has_value()));
+    REQUIRE(registry.ApplyEventStart(*open).action == bahamut::map::MapSessionAction::EventStarted);
+
+    const auto plan = registry.ApplyEventStart(*push);
+    CHECK(plan.action == bahamut::map::MapSessionAction::PushAdmissionRequested);
+    REQUIRE(plan.runtimeIntents.size() == 1);
+    CHECK(plan.runtimeIntents.front() == bahamut::map::MapRuntimeIntent::OnPushAdmission);
+
+    const auto* session = registry.GetSession(0x100);
+    REQUIRE(session != nullptr);
+    CHECK(session->currentEventOwner == 0x47000001);
+    CHECK(session->currentEventName == "talkDefault");
+    CHECK(session->pushAdmissionOwner == 0x47000002);
+    CHECK(session->pushAdmissionName == "exit");
+}
+
 TEST_CASE("Event packets reject missing session", "[map][map-session]")
 {
     bahamut::map::MapSessionContainer           registry;

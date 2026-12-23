@@ -17921,10 +17921,19 @@ TEST_CASE("A medicine refused by a mismatched inventory leaves the character usa
     runtime.TickInventoryReload();
     player = runtime.Sessions().GetSession(seed.sessionId);
     REQUIRE(player != nullptr);
+    REQUIRE(player->airshipInventoryStatus == AirshipInventoryStatus::Current);
     const auto& items = player->character->itemPackages.front().items;
     REQUIRE(items.size() == 2U);
     CHECK(items.front().quantity == 2U);
     CHECK(items.back().quantity == 2U);
+    if (mode == "stale")
+    {
+        static_cast<void>(ProcessClientSubPacket(runtime, *packet));
+        player = runtime.Sessions().GetSession(seed.sessionId);
+        REQUIRE(player != nullptr);
+        CHECK(player->character->parameters.hp > 1U);
+        CHECK(player->character->itemPackages.front().items.back().quantity == 1U);
+    }
     CHECK(runtime.ProcessSessionEnd({ seed.sessionId }).Succeeded());
     CHECK(runtime.ProcessSessionBegin({ seed.sessionId, true }).Succeeded());
 }

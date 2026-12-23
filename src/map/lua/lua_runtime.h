@@ -1270,8 +1270,9 @@ struct MapLuaRuntimeStatus
     std::span<const std::uint8_t> encodedLuaParams);
 
 // xivl-client-scripts:docs/item-use-command-flow.md and
-// docs/action-menu-shortcut-action-route.md - the fifth command value names the
-// item or sub-target actor. A request without one keeps the selected target.
+// docs/action-menu-shortcut-action-route.md - the script passes the decided item
+// or sub-target actor as the fifth command value. A request without one keeps
+// the selected target.
 [[nodiscard]] std::uint32_t CommandTargetId(const MapSession& session);
 
 // Content traits a Lua module declares for an area name in

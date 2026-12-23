@@ -598,6 +598,8 @@ TEST_CASE("Select character confirm packet builds its payload", "[lobby][lobby-r
     std::optional<std::uint16_t>             worldPort = reader.ReadUInt16();
     std::optional<std::vector<std::uint8_t>> worldAddress =
         reader.ReadBytes(bahamut::protocol::lobby::kLobbyWorldAddressSize);
+    std::optional<std::vector<std::uint8_t>> addressReserved =
+        reader.ReadBytes(bahamut::protocol::lobby::kLobbyWorldAddressReservedSize);
     std::optional<std::uint64_t> ticket = reader.ReadUInt64();
 
     BAHAMUT_REQUIRE(sessionToken.has_value(), "select confirm should include session token bytes");
@@ -615,6 +617,18 @@ TEST_CASE("Select character confirm packet builds its payload", "[lobby][lobby-r
     BAHAMUT_REQUIRE(worldPort == 54994, "select confirm should write world port");
     BAHAMUT_REQUIRE(TrimNullPaddedString(*worldAddress) == "127.0.0.1", "select confirm should write padded world address");
     BAHAMUT_REQUIRE(ticket == 123456789, "select confirm should write select character ticket");
+}
+
+TEST_CASE("Select character confirm limits the world address to the client copy", "[lobby][lobby-response-packet]")
+{
+    bahamut::protocol::lobby::SelectCharacterConfirmPacket confirm;
+    confirm.sessionToken = "token";
+    confirm.worldAddress = std::string(32, 'a');
+
+    BAHAMUT_REQUIRE(bahamut::protocol::lobby::BuildSelectCharacterConfirmPacket(confirm, 44).has_value(), "a 32 character address should fit");
+
+    confirm.worldAddress.push_back('a');
+    BAHAMUT_REQUIRE(!bahamut::protocol::lobby::BuildSelectCharacterConfirmPacket(confirm, 44).has_value(), "a longer address would be truncated by the client");
 }
 
 TEST_CASE("Select character confirm endpoint fits the client decrypt floor", "[lobby][lobby-response-packet]")
@@ -637,7 +651,7 @@ TEST_CASE("Select character confirm endpoint fits the client decrypt floor", "[l
     BAHAMUT_REQUIRE(serialized.has_value(), "select confirm should serialize for decrypt-floor check");
 
     constexpr std::size_t kPayloadEndpointEnd =
-        sizeof(std::uint64_t) + (sizeof(std::uint32_t) * 3) + bahamut::protocol::lobby::kLobbySessionTokenConfirmSize + sizeof(std::uint16_t) + bahamut::protocol::lobby::kLobbyWorldAddressSize;
+        sizeof(std::uint64_t) + (sizeof(std::uint32_t) * 3) + bahamut::protocol::lobby::kLobbySessionTokenConfirmSize + sizeof(std::uint16_t) + bahamut::protocol::lobby::kLobbyWorldAddressSize + bahamut::protocol::lobby::kLobbyWorldAddressReservedSize;
     constexpr std::size_t kPayloadTicketOffset = kPayloadEndpointEnd;
 
     const std::size_t encryptedBodySize =

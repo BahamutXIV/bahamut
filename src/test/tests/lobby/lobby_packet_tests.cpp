@@ -580,6 +580,15 @@ TEST_CASE("Chara info parses the new character request fixture", "[lobby][lobby-
     BAHAMUT_REQUIRE(charaInfo.initialTown == 2, "CharaInfo should parse initial town");
 }
 
+TEST_CASE("Chara info reads the class apart from the equip set", "[lobby][lobby-packet]")
+{
+    bahamut::protocol::lobby::CharaInfoParseResult parsed =
+        bahamut::protocol::lobby::ParseCharaInfoFromNewCharRequest("wAQAAOonIyMMUDQSBQYHCAndzLuqCgELDA0CA1YERDMiEXgGqwkODAYVFwdAMCAQgHBgUMCwoJAAAAAAAAAAAAAAAAAAAAAAAg==");
+
+    BAHAMUT_REQUIRE(parsed.Succeeded(), "a nonzero equip set should not change the class id");
+    BAHAMUT_REQUIRE(parsed.charaInfo->currentClass == 23, "CharaInfo should parse current class from one byte");
+}
+
 TEST_CASE("Chara info rejects a short decoded payload", "[lobby][lobby-packet]")
 {
     bahamut::protocol::lobby::CharaInfoParseResult parsed =

@@ -17873,6 +17873,62 @@ TEST_CASE("owned restoration freezes debit and publishes transient resources onc
     CHECK(ownedQuantity(*saved.character) == (refused ? initialQuantity : initialQuantity - 1U));
 }
 
+TEST_CASE("A medicine refused by a mismatched inventory leaves the character usable", "[map][lua][medicine][inventory][database][map-lua-runtime-command]")
+{
+    using namespace bahamut::map;
+    // A slot gap never matches the loaded list. A stale quantity matches again
+    // once the saved rows are reloaded.
+    const std::string mode = GENERATE("gap", "stale");
+    auto              seed = MakeSession();
+    seed.character->statusEffects.clear();
+    seed.character->itemPackages = { { kCharacterItemPackageNormal, { MakeInventoryItem(9007199254740993ULL, 3020002U, 2U, 1U), MakeInventoryItem(9007199254740994ULL, 3020001U, 2U, 1U) } } };
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(*seed.character);
+    auto                                                      zones = MakeZoneRegistry();
+    bahamut::lua::LuaHost                                     host(ProjectScriptsRoot());
+    REQUIRE(host.StartupSucceeded());
+    const auto                            owner = kStaticActorIdBase | 21007U;
+    const std::array<StaticActorEntry, 1> actors{ { { owner, "ItemCommand", StaticActorKind::Command } } };
+    const auto                            built = BuildStaticActors(actors);
+    REQUIRE(built.Succeeded());
+    LuaHostMapRuntime lua(host, BuildMapLuaStaticActorEntries(built.actors), {}, {});
+    SeededMapRuntime  runtime(zones, lua);
+    if (mode == "gap")
+    {
+        const auto moved = bahamut::db::PreparedStmt("UPDATE chara_inventory SET slot=5 WHERE character_id=? AND item_package=0 AND slot=1", seed.sessionId);
+        REQUIRE((moved && moved->RowsAffected() == 1U));
+    }
+    REQUIRE(runtime.ProcessSessionBegin({ seed.sessionId, true }).Succeeded());
+    auto* player = runtime.Sessions().GetSession(seed.sessionId);
+    REQUIRE(player != nullptr);
+    player->character->parameters.hpMax = 1000U;
+    player->SetHp(1U);
+    if (mode == "stale")
+    {
+        REQUIRE(player->character->itemPackages.front().items.front().quantity == 2U);
+        player->character->itemPackages.front().items.front().quantity = 3U;
+    }
+    std::vector<std::uint8_t> params{ 0x07U, static_cast<std::uint8_t>(player->ActorId() >> 24U), static_cast<std::uint8_t>(player->ActorId() >> 16U), static_cast<std::uint8_t>(player->ActorId() >> 8U), static_cast<std::uint8_t>(player->ActorId()), 0U, 1U, static_cast<std::uint8_t>(kCharacterItemPackageNormal) };
+    AppendItemUseTarget(params, player->ActorId());
+    AppendLuaEnd(params);
+    const auto packet = BuildEventStartPacket(seed.sessionId, player->ActorId(), owner, 0U, 0U, 0U, "commandDefault", params);
+    REQUIRE(packet);
+    static_cast<void>(ProcessClientSubPacket(runtime, *packet));
+    player = runtime.Sessions().GetSession(seed.sessionId);
+    REQUIRE(player != nullptr);
+    CHECK(player->character->parameters.hp == 1U);
+    CHECK_FALSE(player->statusEffects.Has(ToEffectId(23998U)));
+    CHECK_FALSE(player->resourceMedicineInventoryUnknown);
+    runtime.TickInventoryReload();
+    player = runtime.Sessions().GetSession(seed.sessionId);
+    REQUIRE(player != nullptr);
+    const auto& items = player->character->itemPackages.front().items;
+    REQUIRE(items.size() == 2U);
+    CHECK(items.front().quantity == 2U);
+    CHECK(items.back().quantity == 2U);
+    CHECK(runtime.ProcessSessionEnd({ seed.sessionId }).Succeeded());
+    CHECK(runtime.ProcessSessionBegin({ seed.sessionId, true }).Succeeded());
+}
+
 TEST_CASE("item use publishes the shown time of every status slot it moves", "[map][lua][food][medicine][inventory][status][database][map-lua-runtime-command]")
 {
     using namespace bahamut::map;

@@ -344,6 +344,7 @@ private:
     };
 
     [[nodiscard]] MapLuaResourceMedicineHandler                          MakeResourceMedicineHandlerForSession(MapSession& session, std::uint32_t owner);
+    [[nodiscard]] ResourceMedicineRepositoryResult                       SaveResourceMedicine(ResourceMedicineRecord& record);
     [[nodiscard]] bool                                                   RetryResourceMedicineRecord(const std::shared_ptr<ResourceMedicineRecord>& record);
     [[nodiscard]] bool                                                   StartFriendlyProtectRecord(MapSession& source, MapSession& recipient, const MapLuaResourceMedicineRequest& request, const CharacterInventoryItem& item, const MapLuaProtectMedicineDefinition& definition, ActorHandle sourceHandle, ActorHandle recipientHandle, std::uint64_t now);
     [[nodiscard]] bool                                                   RetryFriendlyProtectRecord(const std::shared_ptr<ResourceMedicineRecord>& record);

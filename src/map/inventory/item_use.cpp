@@ -508,18 +508,18 @@ void writeMedicineDebits(const ResourceMedicineTransaction& transaction, Resourc
 }
 
 // Runs a medicine save in one transaction and maps its outcome onto the
-// transaction state. `work` sets `conflict` when the stored before state no longer matches.
+// transaction state. A rolled-back save is Refused, whatever stopped it, so that
+// nothing stays held for a write that never happened.
 ResourceMedicineRepositoryResult runMedicineSave(
-    ResourceMedicineTransaction&                                         transaction,
-    const std::function<void(ResourceMedicineRepositoryResult&, bool&)>& work)
+    ResourceMedicineTransaction&                                  transaction,
+    const std::function<void(ResourceMedicineRepositoryResult&)>& work)
 {
     ResourceMedicineRepositoryResult result;
-    transaction.state                   = ResourceMedicineState::Saving;
-    bool                       conflict = false;
+    transaction.state = ResourceMedicineState::Saving;
     InventoryTransactionDetail detail;
     const bool                 committed = RunTransaction([&]
                                                           {
-                                              work(result, conflict);
+                                              work(result);
                                                           },
                                                           &detail);
     result.resultCode                    = InventoryResultCode(detail);
@@ -527,8 +527,7 @@ ResourceMedicineRepositoryResult runMedicineSave(
     {
         result.error = CharacterRepositoryError::TransactionFailed;
     }
-    transaction.state = conflict                                             ? ResourceMedicineState::Conflict
-                        : result.resultCode == InventorySaveResult::Saved    ? ResourceMedicineState::Saved
+    transaction.state = result.resultCode == InventorySaveResult::Saved      ? ResourceMedicineState::Saved
                         : result.resultCode == InventorySaveResult::NotSaved ? ResourceMedicineState::Refused
                                                                              : ResourceMedicineState::Unknown;
     if (transaction.state == ResourceMedicineState::Saved)
@@ -577,12 +576,11 @@ ResourceMedicineRepositoryResult saveHarmfulInventory(ResourceMedicineTransactio
     }
     return runMedicineSave(
         transaction,
-        [&](ResourceMedicineRepositoryResult& result, bool& conflict)
+        [&](ResourceMedicineRepositoryResult& result)
         {
             lockMedicineParticipants(transaction, result);
             if (!medicineRawMatches(transaction, false, result.error))
             {
-                conflict = true;
                 medicineAbort(result, CharacterRepositoryError::InvalidRow);
             }
             prepareMedicineRawAfter(transaction);
@@ -659,12 +657,11 @@ ResourceMedicineRepositoryResult saveFriendlyShellInventory(ResourceMedicineTran
     }
     return runMedicineSave(
         transaction,
-        [&](ResourceMedicineRepositoryResult& result, bool& conflict)
+        [&](ResourceMedicineRepositoryResult& result)
         {
             lockMedicineParticipants(transaction, result);
             if (!medicineRawMatches(transaction, false, result.error))
             {
-                conflict = true;
                 medicineAbort(result, CharacterRepositoryError::InvalidRow);
             }
             auto& recipient               = *transaction.friendlyStatusEffect;
@@ -775,12 +772,11 @@ ResourceMedicineRepositoryResult saveCleanseInventory(ResourceMedicineTransactio
     }
     return runMedicineSave(
         transaction,
-        [&](ResourceMedicineRepositoryResult& result, bool& conflict)
+        [&](ResourceMedicineRepositoryResult& result)
         {
             lockMedicineParticipants(transaction, result);
             if (!medicineRawMatches(transaction, false, result.error))
             {
-                conflict = true;
                 medicineAbort(result, CharacterRepositoryError::InvalidRow);
             }
             auto& recipient = *transaction.cleanse;
@@ -890,12 +886,11 @@ ResourceMedicineRepositoryResult SaveResourceMedicineInventory(ResourceMedicineT
     }
     return runMedicineSave(
         transaction,
-        [&](ResourceMedicineRepositoryResult& result, bool& conflict)
+        [&](ResourceMedicineRepositoryResult& result)
         {
             lockMedicineParticipants(transaction, result);
             if (!medicineRawMatches(transaction, false, result.error))
             {
-                conflict = true;
                 medicineAbort(result, CharacterRepositoryError::InvalidRow);
             }
             // Physical rows can outlive live expiry; freeze the selected tuples once under their parent lock.
@@ -922,7 +917,6 @@ ResourceMedicineRepositoryResult SaveResourceMedicineInventory(ResourceMedicineT
                 const auto observed = loadTonicRecipientFenced(transaction.tonic->after.characterId, result);
                 if (observed.mainSkill != transaction.tonic->after.mainSkill)
                 {
-                    conflict = true;
                     medicineAbort(result, CharacterRepositoryError::InvalidRow);
                 }
                 transaction.tonic->savedBefore = observed;

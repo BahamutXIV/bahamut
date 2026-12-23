@@ -522,7 +522,10 @@ local function acceptFromGagaruna(player, npc)
     return quest:sequence(
         quest:event('processEventGagarunaStart'):actor(getStaticActor('Pgl200')):expect(1),
         quest:lambda(function(acceptingPlayer)
-            acceptingPlayer:addQuest(bahamut.quest.class.pugilist.THE_HOUSE_ALWAYS_WINS, true)
+            if acceptingPlayer:addQuest(bahamut.quest.class.pugilist.THE_HOUSE_ALWAYS_WINS, true) == false then
+                return true
+            end
+
             quest.onStart(acceptingPlayer, acceptingPlayer:getQuest(bahamut.quest.class.pugilist.THE_HOUSE_ALWAYS_WINS))
             return true
         end))

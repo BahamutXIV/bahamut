@@ -100,7 +100,10 @@ local function acceptFromAhldskyf(player, npc)
     return quest:sequence(
         quest:event('processEventAhldskyffStart'):actor(getStaticActor('Wld0l2')):expect(1),
         quest:lambda(function(acceptingPlayer)
-            acceptingPlayer:addQuest(bahamut.quest.side.LETTING_OUT_ORIONS_BELT)
+            if acceptingPlayer:addQuest(bahamut.quest.side.LETTING_OUT_ORIONS_BELT) == false then
+                return true
+            end
+
             npc:setQuestGraphic(acceptingPlayer, bahamut.questGraphic.NONE)
             for _, gourmand in ipairs(gourmands) do
                 local informant = getWorldManager():getActorInWorldByUniqueId(gourmand.name)

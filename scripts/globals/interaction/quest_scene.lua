@@ -155,7 +155,10 @@ function Quest:acceptOffer(eventName, actorName, ...)
         return self:sequence(
             self:event(eventName, unpack(eventArgs)):actor(getStaticActor(actorName)):expect(1),
             self:lambda(function(acceptingPlayer)
-                acceptingPlayer:addQuest(self.questId)
+                if acceptingPlayer:addQuest(self.questId) == false then
+                    return true
+                end
+
                 npc:setQuestGraphic(acceptingPlayer, bahamut.questGraphic.NONE)
                 return true
             end))
@@ -168,7 +171,10 @@ function Quest:chainOffer(eventName, actorName)
         return self:sequence(
             self:event(eventName):actor(getStaticActor(actorName)),
             self:lambda(function(acceptingPlayer)
-                acceptingPlayer:addQuest(self.questId, true)
+                if acceptingPlayer:addQuest(self.questId, true) == false then
+                    return true
+                end
+
                 self.onStart(acceptingPlayer, acceptingPlayer:getQuest(self.questId))
                 return true
             end))

@@ -586,7 +586,10 @@ function bahamut.gmCommands.resetQuestToPhase(player, questId, phase)
     end
 
     local was = bahamut.gmCommands.resetQuest(player, questId)
-    player:addQuest(questId, true)
+    if player:addQuest(questId, true) == false then
+        return was, 'The quest journal is full. The quest was cleared and not granted again.'
+    end
+
     if phase ~= 0 then
         return was, transitionToPhase(player, definition, phase)
     end

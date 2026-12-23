@@ -3427,9 +3427,9 @@ bool MapRuntime::ApplyLuaIntent(
                 input.arguments[0].numberValue == kCharacterHotbarCommandCategory &&
                 session->character.has_value() && cast.CurrentState() == BattleCommandState::Casting)
             {
+                AppendPlayerCastClear(result.clientSends, session->character->id);
                 AppendInterruptText(
                     result.clientSends, session->character->id, cast.CurrentRequest().commandId, kInterruptAnimationId, kSpellInterruptedTextId);
-                AppendPlayerCastClear(result.clientSends, session->character->id);
                 cast.Interrupt(CurrentMillisecondsUtc());
             }
             const auto ended = EndCurrentEvent(event.sessionId);

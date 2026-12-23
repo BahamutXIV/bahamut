@@ -31,7 +31,7 @@ std::optional<SubPacket> BuildCurrentRecruitmentDetailsPacket(
     std::uint32_t                          timestamp)
 {
     ByteWriter payload(kCurrentRecruitmentDetailsPayloadSize);
-    if (!payload.WriteUInt32(details.purposeId) || !payload.WriteUInt32(details.locationId) || !payload.WriteUInt32(details.subTaskId) || !payload.WriteUInt32(details.timeSinceStart))
+    if (!payload.WriteUInt32(details.purposeId) || !payload.WriteUInt32(details.locationId) || !payload.WriteUInt32(details.subTaskId) || !payload.WriteUInt32(details.remainingSeconds))
     {
         return std::nullopt;
     }
@@ -44,7 +44,7 @@ std::optional<SubPacket> BuildCurrentRecruitmentDetailsPacket(
         }
     }
 
-    if (!WriteAsciiLimited(payload, details.comment, kStartRecruitingRequestCommentSize) || !WriteZeroBytes(payload, kCurrentRecruitmentDetailsRecruiterNameOffset - payload.Size()) || !WriteAsciiLimited(payload, details.recruiterName, kCurrentRecruitmentDetailsRecruiterNameSize) || !WriteZeroBytes(payload, kCurrentRecruitmentDetailsStateFlagOffset - payload.Size()) || !payload.WriteUInt8(1))
+    if (!WriteAsciiLimited(payload, details.comment, kRecruitmentCommentMaxLength) || !WriteZeroBytes(payload, kCurrentRecruitmentDetailsRecruiterNameOffset - payload.Size()) || !WriteAsciiLimited(payload, details.recruiterName, kCurrentRecruitmentDetailsRecruiterNameSize) || !WriteZeroBytes(payload, kCurrentRecruitmentDetailsStateFlagOffset - payload.Size()) || !payload.WriteUInt8(1))
     {
         return std::nullopt;
     }

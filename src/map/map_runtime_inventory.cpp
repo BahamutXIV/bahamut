@@ -23,7 +23,6 @@
 #include "protocol/game/s2c/0x016d_inventory_begin_change.h"
 #include "protocol/game/s2c/0x016e_inventory_end_change.h"
 #include "protocol/game/s2c/0x01a4_set_current_job.h"
-#include "protocol/game/s2c/inventory_remove.h"
 #include "protocol/sub_packet.h"
 #include "utils/charutils.h"
 
@@ -1983,73 +1982,6 @@ EventRuntimeResult MapRuntimeInventory::InventoryBeginChange(
     std::optional<protocol::SubPacket> packet =
         protocol::map::BuildInventoryBeginChangePacket(actorId, clearItemPackage);
     AppendEventPacket(result, std::move(packet));
-    return result;
-}
-
-EventRuntimeResult MapRuntimeInventory::InventoryRemoveSlots(
-    std::uint32_t                  sessionId,
-    std::uint32_t                  actorId,
-    std::span<const std::uint16_t> slots)
-{
-    EventRuntimeResult result;
-    MapSession*        session = MapRuntime::ResolveEventTargetSession(runtime_.sessions_, sessionId, actorId, result);
-    if (session == nullptr)
-    {
-        return result;
-    }
-
-    if (slots.empty())
-    {
-        return result;
-    }
-
-    std::optional<protocol::SubPacket> begin =
-        protocol::map::BuildInventoryBeginChangePacket(actorId);
-    if (!AppendEventPacket(result, std::move(begin)))
-    {
-        return result;
-    }
-
-    std::size_t offset = 0;
-    while (offset < slots.size())
-    {
-        std::optional<protocol::SubPacket> packet;
-        const std::size_t                  remaining = slots.size() - offset;
-        if (remaining >= protocol::map::kInventoryRemoveX64Capacity)
-        {
-            packet = protocol::map::BuildInventoryRemoveX64Packet(actorId, slots, offset);
-            offset += protocol::map::kInventoryRemoveX64Capacity;
-        }
-        else if (remaining >= protocol::map::kInventoryRemoveX32Capacity)
-        {
-            packet = protocol::map::BuildInventoryRemoveX32Packet(actorId, slots, offset);
-            offset += protocol::map::kInventoryRemoveX32Capacity;
-        }
-        else if (remaining >= protocol::map::kInventoryRemoveX16Capacity)
-        {
-            packet = protocol::map::BuildInventoryRemoveX16Packet(actorId, slots, offset);
-            offset += protocol::map::kInventoryRemoveX16Capacity;
-        }
-        else if (remaining > 1)
-        {
-            packet = protocol::map::BuildInventoryRemoveX08Packet(actorId, slots, offset);
-            offset += std::min(remaining, protocol::map::kInventoryRemoveX08Capacity);
-        }
-        else
-        {
-            packet = protocol::map::BuildInventoryRemoveX01Packet(actorId, slots[offset]);
-            ++offset;
-        }
-
-        if (!AppendEventPacket(result, std::move(packet)))
-        {
-            return result;
-        }
-    }
-
-    std::optional<protocol::SubPacket> end =
-        protocol::map::BuildInventoryEndChangePacket(actorId);
-    AppendEventPacket(result, std::move(end));
     return result;
 }
 

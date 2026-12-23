@@ -1040,7 +1040,7 @@ bool WorldPartyManager::StartRecruitment(std::uint32_t                          
     listing.targetSize            = party->memberActorIds.size() + slots;
     listing.started               = now;
     listing.details.recruiterName = recruiterName->substr(0, 31);
-    listing.details.comment       = request.comment.substr(0, 0x167);
+    listing.details.comment       = request.comment.substr(0, protocol::map::kRecruitmentCommentMaxLength);
     listing.details.purposeId     = request.purposeId;
     listing.details.locationId    = request.locationId;
     listing.details.subTaskId     = request.subTaskId;
@@ -1255,9 +1255,9 @@ std::optional<protocol::map::CurrentRecruitmentDetailsPacket> WorldPartyManager:
     {
         return std::nullopt;
     }
-    auto details           = listing->second.details;
-    details.timeSinceStart = static_cast<std::uint32_t>(
-        std::chrono::duration_cast<std::chrono::seconds>(now - listing->second.started).count());
+    auto details             = listing->second.details;
+    details.remainingSeconds = static_cast<std::uint32_t>(
+        std::chrono::duration_cast<std::chrono::seconds>(kRecruitmentLifetime - (now - listing->second.started)).count());
     // Members who joined since the listing started fill the slots in order,
     // each up to its requested count. The leader and earlier members are not
     // slot openings; the search row's party total counts them.

@@ -92,10 +92,6 @@ public:
         std::uint32_t sessionId,
         std::uint32_t actorId,
         bool          clearItemPackage = false);
-    [[nodiscard]] EventRuntimeResult InventoryRemoveSlots(
-        std::uint32_t                  sessionId,
-        std::uint32_t                  actorId,
-        std::span<const std::uint16_t> slots);
     [[nodiscard]] EventRuntimeResult InventoryEndChange(
         std::uint32_t sessionId,
         std::uint32_t actorId);

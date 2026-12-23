@@ -4458,10 +4458,9 @@ EventRuntimeResult MapRuntime::ChangePlayerState(
         (session->activeBattleCommand.IsBusy() || session->activeBattleCommand.IsExecuting() ||
          session->activeBattleCommand.HasPendingPlayerCommand()))
     {
-        CancelPlayerBattleCommand(
-            *session,
-            result.clientSends,
-            CurrentMillisecondsUtc());
+        // The KO results that follow apply the cast clear.
+        runtime_detail::ClearPlayerCastIfCasting(*session, result.clientSends);
+        session->activeBattleCommand.Cancel(CurrentMillisecondsUtc());
     }
 
     if (session->character->actorState == static_cast<std::uint16_t>(mainState))
@@ -5426,7 +5425,12 @@ void CancelPlayerBattleCommand(
     std::vector<protocol::SubPacket>& sends,
     std::uint64_t                     nowMillis)
 {
+    const std::size_t before = sends.size();
     ClearPlayerCastIfCasting(session, sends);
+    if (sends.size() != before)
+    {
+        runtime_detail::AppendQueuedStateCommit(sends, session.character->id);
+    }
     session.activeBattleCommand.Cancel(nowMillis);
 }
 

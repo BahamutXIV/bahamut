@@ -12,8 +12,11 @@ namespace bahamut::protocol::map
 {
 
 inline constexpr std::size_t kRecruitmentRequirementCount       = 4;
-inline constexpr std::size_t kStartRecruitingRequestCommentSize = 0x168;
-inline constexpr std::size_t kStartRecruitingRequestPayloadSize = 0x1A4;
+inline constexpr std::size_t kStartRecruitingRequestCommentSize = 0x180;
+inline constexpr std::size_t kStartRecruitingRequestPayloadSize = 0x1BC;
+// The client only copies a comment shorter than the wire field.
+// xivl-decomp:docs/net/recruitment-request-reply-contract.md#comment-length
+inline constexpr std::size_t kRecruitmentCommentMaxLength = kStartRecruitingRequestCommentSize - 1;
 
 // A solo player's listing to find a party. The client script sends the own level
 // plus 100 as the lower bound and 200 as the upper bound:

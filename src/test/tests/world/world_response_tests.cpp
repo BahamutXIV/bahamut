@@ -212,7 +212,7 @@ TEST_CASE("World session frame response builds the bootstrap packets", "[world][
     BAHAMUT_REQUIRE(ready.header.type == static_cast<std::uint16_t>(bahamut::protocol::ClientSubPacketType::WorldSessionReady), "session-ready subpacket should use the 0x0007 type");
     BAHAMUT_REQUIRE(ready.header.sourceId == 0, "session-ready source should be zero");
     BAHAMUT_REQUIRE(ready.header.targetId == 4200, "session-ready target should be the client session");
-    BAHAMUT_REQUIRE(ready.payload.size() == 0x18, "session-ready payload should match the expected size");
+    BAHAMUT_REQUIRE(ready.header.subpacketSize == 0x18, "session-ready record should match the expected size");
     BAHAMUT_REQUIRE(ReadUInt32At(ready.payload, 0) == bahamut::world::kWorldSessionReadyActorId, "session-ready payload should carry the world session-ready actor id");
     BAHAMUT_REQUIRE(ReadUInt32At(ready.payload, 4) == 1234, "session-ready payload should carry timestamp");
     BAHAMUT_REQUIRE(handshakeBase.header.isAuthenticated, "handshake base packet should be authenticated");
@@ -231,7 +231,7 @@ TEST_CASE("World ping response builds a packet for the session id", "[world][wor
     BAHAMUT_REQUIRE(packet.has_value(), "world ping packet should build");
     BAHAMUT_REQUIRE(packet->header.type == static_cast<std::uint16_t>(bahamut::protocol::ClientSubPacketType::WorldPing), "world ping packet should use the 0x0008 type");
     BAHAMUT_REQUIRE(packet->header.targetId == 4200, "world ping target should be session id");
-    BAHAMUT_REQUIRE(packet->payload.size() == 0x18, "world ping payload should match the expected size");
+    BAHAMUT_REQUIRE(packet->header.subpacketSize == 0x18, "world ping record should match the expected size");
     BAHAMUT_REQUIRE(ReadUInt32At(packet->payload, 0) == 4200, "world ping payload should start with session id");
     BAHAMUT_REQUIRE(ReadUInt32At(packet->payload, 4) == 1234, "world ping payload should carry timestamp");
 }

@@ -111,11 +111,11 @@ WorldBackendSessionPlan WorldClientSessionRegistry::CompleteRecruitmentDecision(
     return error == WorldBackendSessionError::None ? plan : MakeBackendError(error, plan.sessionId);
 }
 
-WorldBackendSessionError WorldClientSessionRegistry::AppendRecruitmentStateResets(WorldBackendSessionPlan& plan, RecruitmentTime now)
+WorldBackendSessionError WorldClientSessionRegistry::AppendRecruitmentStateResets(WorldBackendSessionPlan& plan, RecruitmentTime now, std::uint32_t excludedActorId)
 {
     for (std::uint32_t actorId : partyManager_.TakeRecruitmentStateResets(now))
     {
-        if (!zoneSessions_.contains(actorId))
+        if (actorId == excludedActorId || !zoneSessions_.contains(actorId))
         {
             continue;
         }

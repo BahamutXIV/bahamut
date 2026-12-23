@@ -359,7 +359,7 @@ describe('Craft command start-widget state isolation', function()
             env.callClientFunction = function(_player, _fname, _actor, sub, ...)
                 if sub == 'craftCommandUI' then
                     local args = { ... }
-                    assert(args[3] == mainHand + 4,
+                    assert(args[3] == mainHand,
                         'recipe modes must use the normalized tool menu')
                     choices = choices + 1
                     return choices == 1 and 22550 or 22507
@@ -1929,6 +1929,33 @@ describe('Craft command start-widget state isolation', function()
 
         return bytes
     end
+
+    it('offers five abilities within the client argument stream', function()
+        local rec = { transactions = {}, messages = {}, textMessages = {}, actionOrder = {} }
+        local env = makeEnv(rec)
+        env.getWorldMaster = function() return 'worldMaster' end
+        env.wait = function() end
+        local offered, bytes
+        env.callClientFunction = function(_player, _fname, _actor, sub, ...)
+            if sub == 'craftCommandUI' then
+                offered = { select(4, ...) }
+                bytes = argumentStreamBytes(sub, ...)
+                return 22507
+            end
+        end
+        local player = makeCraftPlayer(rec)
+        player.getCraftingSynthesisAbilityTable = function()
+            return { 29531, 29532, 29533, 29534, 29537 }
+        end
+        local command = loadCraftCommand(env)
+
+        command.startCrafting(player, 'commandactor', 'craftJudge', 1,
+            makeRecipe(), nil, 100, 0, 0)
+
+        assert(offered ~= nil and #offered == 5 and offered[1] == 29531,
+            'every ready ability should be offered and Wait left to the client')
+        assert(bytes <= 0x40, 'craftCommandUI arguments must fit, got ' .. tostring(bytes))
+    end)
 
     it('confirms a craft quest within the client argument stream', function()
         local rec = { calls = {}, messages = {} }

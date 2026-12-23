@@ -10200,7 +10200,7 @@ static void CraftCommandCompletesRecipeThroughInventoryBatch(
                                                         << " nativeTransaction=" << loadedSession->synthesisTransaction.has_value());
         BAHAMUT_REQUIRE(confirmationReply.Succeeded(), "craft command should accept recipe confirmation");
         BAHAMUT_REQUIRE((progressOpened.Succeeded() && delegate(progressOpened, "openCraftProgressWidget").has_value()), "confirmed exact materials should admit native synthesis and open its progress widget");
-        BAHAMUT_REQUIRE((abilityMenu.Succeeded() && abilityPrompt.has_value() && abilityPrompt->size() > 4U && (*abilityPrompt)[4].type == bahamut::map::MapLuaRuntimeActionArgumentType::Number && (*abilityPrompt)[4].numberValue == 5.0 && HasCraftingOrbClear(abilityMenu.clientSends, loadedSession->character->id)), "progress entry should publish the white orb pair and mainhand ability mode");
+        BAHAMUT_REQUIRE((abilityMenu.Succeeded() && abilityPrompt.has_value() && abilityPrompt->size() > 4U && (*abilityPrompt)[4].type == bahamut::map::MapLuaRuntimeActionArgumentType::Number && (*abilityPrompt)[4].numberValue == 1.0 && HasCraftingOrbClear(abilityMenu.clientSends, loadedSession->character->id)), "progress entry should publish the white orb pair and mainhand ability mode");
     }
     BAHAMUT_REQUIRE(loadedSession->synthesisTransaction.has_value(), "normal synthesis should retain native authority while the widget is parked");
     auto observedTransaction = loadedSession->synthesisTransaction->transaction;
@@ -11292,7 +11292,7 @@ void RunCraftCapacityScenario(const CraftCapacityScenario& scenario)
     REQUIRE(abilityPrompt.has_value());
     REQUIRE(abilityPrompt->size() > 4U);
     REQUIRE((*abilityPrompt)[4].type == bahamut::map::MapLuaRuntimeActionArgumentType::Number);
-    REQUIRE((*abilityPrompt)[4].numberValue == 5.0);
+    REQUIRE((*abilityPrompt)[4].numberValue == 1.0);
     REQUIRE(HasCraftingOrbClear(abilityMenu.clientSends, characterId));
     REQUIRE(liveSession().synthesisTransaction.has_value());
     SynthesisTransaction observedTransaction = liveSession().synthesisTransaction->transaction;
@@ -12187,8 +12187,8 @@ TEST_CASE("Weaver Standard Synthesis through CraftCommand gains quality from DEX
     REQUIRE(abilityMenu.Succeeded());
     const auto abilityPrompt = CraftJudgeDelegateArguments(abilityMenu.clientSends, "craftCommandUI");
     REQUIRE((abilityPrompt.has_value() && abilityPrompt->size() > 4U));
-    // The prompt names the synthesis hand: 5 for the main hand, 6 for the off hand.
-    CHECK((*abilityPrompt)[4].numberValue == static_cast<double>(hand + 4));
+    // The prompt names the synthesis hand: 1 for the main hand, 2 for the off hand.
+    CHECK((*abilityPrompt)[4].numberValue == static_cast<double>(hand));
     REQUIRE(session->synthesisTransaction.has_value());
 
     lua["weaver_percent_rolls"] = 0;

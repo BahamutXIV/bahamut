@@ -731,6 +731,24 @@ TEST_CASE("Login runtime aetheryte warp rejects insufficient anima", "[map][map-
     BAHAMUT_REQUIRE(dbInterface.db.callsMatching(bahamut::map::kSaveCharacterAnimaSql).empty(), "insufficient-anima refusal should not persist anima");
 }
 
+TEST_CASE("Login runtime aetheryte warp to a free camp needs no anima", "[map][map-runtime-world-manager]")
+{
+    ScopedTeleportAnimaSetting  setting(true);
+    bahamut::map::CharacterCore character = MakeCharacter(230U);
+    character.anima                       = 0U;
+    character.unlockedAetherytes          = { 1280121U };
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(std::move(character));
+
+    const AetheryteActionOutcome outcome = RunAetheryteAction(
+        MakeAetheryteWarp(1280121U),
+        { 230U, 128U },
+        MakeAetheryteSpawn(1280121U, 128U));
+
+    BAHAMUT_REQUIRE(outcome.result.Succeeded(), "a free camp teleport should succeed with no anima");
+    BAHAMUT_REQUIRE((outcome.session.has_value() && outcome.session->character.has_value() && outcome.session->character->anima == 0U && outcome.session->character->currentZoneId == 128U), "a free camp teleport should transfer and deduct nothing");
+    BAHAMUT_REQUIRE(dbInterface.db.callsMatching(bahamut::map::kSaveCharacterAnimaSql).empty(), "a free camp teleport should not persist a deduction");
+}
+
 TEST_CASE("Login runtime aetheryte warp bypasses anima when disabled", "[map][map-runtime-world-manager]")
 {
     ScopedTeleportAnimaSetting  setting(false);

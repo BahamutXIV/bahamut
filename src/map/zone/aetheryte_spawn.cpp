@@ -3,6 +3,7 @@
 #include "data/enums/aetheryte_topology.h"
 
 #include <algorithm>
+#include <array>
 #include <utility>
 
 namespace bahamut::map
@@ -10,6 +11,9 @@ namespace bahamut::map
 
 namespace
 {
+
+// The client's teleport list shows cost 0 for these (xivl-client-scripts:docs/aetheryte-list-widget-contract.md).
+constexpr std::array<std::uint32_t, 5> kFreeTeleportAetherytes{ 1280035U, 1280094U, 1280095U, 1280121U, 1280122U };
 
 [[nodiscard]] std::uint8_t aetheryteRegion(const std::uint32_t aetheryteId) noexcept
 {
@@ -71,6 +75,11 @@ std::uint16_t GetAetheryteTravelCost(
     if (isAetheryteGatePair(sourceAetheryteId, destinationAetheryteId))
     {
         return 1U;
+    }
+    if (std::find(kFreeTeleportAetherytes.begin(), kFreeTeleportAetherytes.end(), destinationAetheryteId) !=
+        kFreeTeleportAetherytes.end())
+    {
+        return 0U;
     }
 
     const std::uint8_t originRegion = zoneRegion(character.EffectiveZoneId());

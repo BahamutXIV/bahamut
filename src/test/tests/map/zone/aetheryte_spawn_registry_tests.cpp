@@ -130,6 +130,16 @@ TEST_CASE("Aetheryte travel costs match the anima contract", "[map][aetheryte-sp
     BAHAMUT_REQUIRE(bahamut::map::GetAetheryteTravelCost(character, 1280032U) == 6U, "cross-region teleport should cost six anima");
     BAHAMUT_REQUIRE(bahamut::map::GetAetheryteTravelCost(character, 1280001U) == 2U, "same-region city plaza should cost two anima");
     BAHAMUT_REQUIRE(bahamut::map::GetAetheryteTravelCost(character, 1280031U) == 3U, "cross-region city plaza should cost three anima");
+    for (const std::uint32_t destination : { 1280035U, 1280094U, 1280095U, 1280121U, 1280122U })
+    {
+        BAHAMUT_REQUIRE(bahamut::map::GetAetheryteTravelCost(character, destination) == 0U, "cross-region teleport to a free camp should cost nothing");
+    }
+    BAHAMUT_REQUIRE(bahamut::map::GetAetheryteTravelCost(character, 1280092U) == 6U, "a camp outside the free set should keep its price");
+    BAHAMUT_REQUIRE(bahamut::map::GetAetheryteTravelCost(character, 1280103U, 1280094U) == 1U, "parent-to-child gate travel from a free camp should cost one anima");
+    BAHAMUT_REQUIRE(bahamut::map::GetAetheryteTravelCost(character, 1280094U, 1280103U) == 1U, "child-to-parent gate travel into a free camp should cost one anima");
+
+    character.currentZoneId = 143U;
+    BAHAMUT_REQUIRE(bahamut::map::GetAetheryteTravelCost(character, 1280094U) == 0U, "same-region teleport to a free camp should cost nothing");
 }
 
 } // namespace

@@ -287,7 +287,7 @@ local function getBaseCraftAction(classId, commandId)
 end
 
 local function getCraftAbilityCommands(state, usedAbilities)
-    local ready = { CRAFT_WAIT_COMMAND }
+    local ready = {}
     for i = 1, 5 do
         local commandId = state.abilityCommands[i] or 0
         if commandId ~= 0 and not usedAbilities[commandId] then
@@ -951,8 +951,10 @@ function commandObject.startCrafting(
         end
 
         local abilityCommands = getCraftAbilityCommands(state, usedAbilities)
+        -- Order 1 or 2 makes the client list Wait itself, which keeps five abilities
+        -- within the 0x40-byte argument stream.
         local choice = callClientFunction(player, 'delegateCommand', craftJudge, 'craftCommandUI',
-            commandactor, player:getClass(), mainHand + 4, unpack(abilityCommands))
+            commandactor, player:getClass(), mainHand, unpack(abilityCommands))
 
         if choice == nil or choice == false or choice == 22507 then
             callClientFunction(player, 'delegateCommand', craftJudge, 'closeCraftProgressWidget',

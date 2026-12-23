@@ -10186,6 +10186,72 @@ constexpr std::uint32_t kVengeanceMobId = 0x902;
 
 } // namespace
 
+TEST_CASE("Mob knockback skills carry their move code on landed hits", "[map][mob][map-runtime-mob]")
+{
+    using namespace bahamut::map;
+
+    struct Knockback
+    {
+        std::uint32_t commandId;
+        std::uint32_t moveBits;
+    };
+
+    constexpr std::array<Knockback, 5> skills = { {
+        { 23079U, 0x1E00U },
+        { 23091U, 0x1E00U },
+        { 23167U, 0x1800U },
+        { 23362U, 0x1E00U },
+        { 23578U, 0x1E00U },
+    } };
+    const Knockback                    skill  = skills[GENERATE(0U, 1U, 2U, 3U, 4U)];
+    CAPTURE(skill.commandId);
+
+    constexpr std::uint32_t                            kActorId = 0x904U;
+    PrimedMapRuntime<RecordingMobBattleCommandRuntime> primed(MakeCharacter());
+    auto& [fixture, zones, lua, runtime] = primed;
+    auto* player                         = runtime.Sessions().GetSession(0x100U);
+    REQUIRE(player);
+    REQUIRE(player->character);
+    player->character->parameters.hp = player->character->parameters.hpMax = 500U;
+    RegisterGroundBlastSkill(runtime, skill.commandId, AoeRelation::AllCombatants);
+    auto& mob              = SeedGroundBlastCaster(runtime, kActorId, 0x100U);
+    mob.activeSkillRequest = MakeGroundBlastRequest(kActorId, 0x100U, skill.commandId, player->character->position);
+    mob.skillResolveMillis = 9000U;
+
+    // The effect id of the one result row the skill publishes.
+    const auto resolvedEffect = [&]
+    {
+        const auto tick = runtime.TickMobAt(kActorId, 9000U);
+        REQUIRE(tick.Succeeded());
+        std::size_t count  = 0U;
+        const auto  result = FindResultFrom(tick.clientSends, kActorId, count);
+        REQUIRE(count == 1U);
+        REQUIRE(result.has_value());
+        return ReadUInt32At(result->payload, bahamut::protocol::map::kCommandResultX01EffectIdOffset);
+    };
+
+    SECTION("a landed hit moves the target")
+    {
+        CHECK((resolvedEffect() & 0x3E00U) == skill.moveBits);
+    }
+    SECTION("a knockback immune target stays put")
+    {
+        // scripts/enum/modifier.lua KNOCKBACK_IMMUNE.
+        player->actorModifiers.push_back({ player->ActorId(), 130U, 1 });
+        CHECK((resolvedEffect() & 0x3E00U) != skill.moveBits);
+    }
+    SECTION("a blocked hit does not move the target")
+    {
+        lua.mobBattleActionDefense = 2U;
+        CHECK((resolvedEffect() & 0x3E00U) != skill.moveBits);
+    }
+    SECTION("a parried hit does not move the target")
+    {
+        lua.mobBattleActionDefense = 3U;
+        CHECK((resolvedEffect() & 0x3E00U) != skill.moveBits);
+    }
+}
+
 TEST_CASE("Vengeance counter joins the mob auto-attack result", "[map][mob][vengeance][map-runtime-mob]")
 {
     PrimedMapRuntime<RecordingMobBattleCommandRuntime> primed(MakeCharacter());

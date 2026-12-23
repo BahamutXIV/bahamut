@@ -2543,12 +2543,11 @@ TEST_CASE("real Elusive Jump cuts enmity and jumps straight back on supported gr
     CHECK(player->character->position.y == Catch::Approx(0.0));
     CHECK(player->character->position.z == Catch::Approx(5.0));
     CHECK(player->character->position.rotation == Catch::Approx(start.rotation));
-    const auto moved = std::find_if(completed.clientSends.begin(), completed.clientSends.end(), [](const auto& packet)
-                                    {
-                                        return HasOpcode(packet, bahamut::protocol::MapServerOpcode::MoveActorToPosition);
-                                    });
-    REQUIRE(moved != completed.clientSends.end());
-    CHECK(moved->header.targetId == player->sessionId);
+    // Retail never sends a player 0x00CF about itself.
+    CHECK(std::none_of(completed.clientSends.begin(), completed.clientSends.end(), [](const auto& packet)
+                       {
+                           return HasOpcode(packet, bahamut::protocol::MapServerOpcode::MoveActorToPosition);
+                       }));
 }
 
 TEST_CASE("real Elusive Jump stops short of an object behind the caster and still cuts enmity", "[map][lua][abilities][enmity][movement][action-runtime]")
@@ -2636,18 +2635,15 @@ TEST_CASE("real Elusive Jump resolves a party participant's area through its own
     REQUIRE(completed.Succeeded());
     REQUIRE(player->battleCommandReadyAt.contains(elusiveJump));
 
-    const auto moved = std::find_if(completed.clientSends.begin(), completed.clientSends.end(), [](const auto& packet)
-                                    {
-                                        return HasOpcode(packet, bahamut::protocol::MapServerOpcode::MoveActorToPosition);
-                                    });
+    CHECK(std::none_of(completed.clientSends.begin(), completed.clientSends.end(), [](const auto& packet)
+                       {
+                           return HasOpcode(packet, bahamut::protocol::MapServerOpcode::MoveActorToPosition);
+                       }));
     if (finished)
     {
-        CHECK(moved == completed.clientSends.end());
         CHECK(character.position.x == start.x);
         return;
     }
-    REQUIRE(moved != completed.clientSends.end());
-    CHECK(moved->header.targetId == player->sessionId);
     CHECK(tracking.enmity.EnmityForEntity(player->ActorId()) == 1160.0);
     // The 10 yalm jump is clipped to the owner area's circle (radius 6, 0.1 inset).
     CHECK(character.position.x > 14.0);

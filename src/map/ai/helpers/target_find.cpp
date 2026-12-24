@@ -378,42 +378,15 @@ std::vector<ActorHandle> TargetFind::FindWithinArea(
 }
 
 std::vector<ActorHandle> TargetFind::FindWithinCone(
-    const std::uint32_t targetActorId, const TargetContext context, const double distance, const double angle, const double height, const TargetFilter filter) const
+    const std::uint32_t targetActorId, const TargetContext context, const ConeArea& cone, const double height, const TargetFilter filter) const
 {
-    std::vector<ActorHandle> found;
-    if (!std::isfinite(distance) || distance <= 0 || !std::isfinite(angle) ||
-        angle <= 0 || angle >= std::numbers::pi || !std::isfinite(height) || height < 0 ||
-        !FindSingleTarget(targetActorId, filter))
+    if (!FindSingleTarget(targetActorId, filter))
     {
-        return found;
+        return {};
     }
-    const auto   caster       = Resolve(caster_->actorId);
-    const auto   primary      = Resolve(targetActorId);
-    const auto&  center       = caster->Position();
-    const double forwardLimit = distance * std::cos(angle / 2);
-    const double slope        = std::tan(angle / 2);
-    const double facingX      = std::sin(center.rotation);
-    const double facingZ      = std::cos(center.rotation);
-    for (const auto id : Candidates(*primary, context))
-    {
-        const auto candidate = Resolve(id);
-        if (!candidate || !Valid(*caster, *candidate, filter))
-        {
-            continue;
-        }
-        const auto&  pos     = candidate->Position();
-        const double dx      = pos.x - center.x;
-        const double dz      = pos.z - center.z;
-        const double forward = dx * facingX + dz * facingZ;
-        const double side    = dx * facingZ - dz * facingX;
-        const double r       = candidate->BodyRadius();
-        if (forward >= -r && forward <= forwardLimit + r && std::abs(side) <= std::max(0.0, forward) * slope + r &&
-            std::abs(pos.y - center.y) <= height)
-        {
-            found.push_back(candidate->handle);
-        }
-    }
-    return found;
+    const auto  caster = Resolve(caster_->actorId);
+    const auto& apex   = caster->Position();
+    return FindWithinConeAtPosition(apex, apex.rotation, context, cone, height, filter);
 }
 
 std::vector<ActorHandle> TargetFind::FindWithinAreaAtPosition(
@@ -445,12 +418,13 @@ std::vector<ActorHandle> TargetFind::FindWithinAreaAtPosition(
 }
 
 std::vector<ActorHandle> TargetFind::FindWithinConeAtPosition(
-    const CharacterPosition& origin, const double facing, const TargetContext context, const double distance, const double angle, const double height, const TargetFilter filter) const
+    const CharacterPosition& origin, const double facing, const TargetContext context, const ConeArea& cone, const double height, const TargetFilter filter) const
 {
     std::vector<ActorHandle> found;
-    if (!caster_ || !std::isfinite(distance) || distance <= 0 || !std::isfinite(angle) ||
-        angle <= 0 || angle >= std::numbers::pi || !std::isfinite(height) || height < 0 ||
-        !std::isfinite(facing))
+    if (!caster_ || !std::isfinite(cone.range) || cone.range <= 0 || !std::isfinite(cone.angle) ||
+        cone.angle <= 0 || cone.angle >= std::numbers::pi || !std::isfinite(cone.rotate) ||
+        !std::isfinite(cone.minRange) || cone.minRange < 0 || cone.minRange > cone.range ||
+        !std::isfinite(height) || height < 0 || !std::isfinite(facing))
     {
         return found;
     }
@@ -459,10 +433,6 @@ std::vector<ActorHandle> TargetFind::FindWithinConeAtPosition(
     {
         return found;
     }
-    const double forwardLimit = distance * std::cos(angle / 2);
-    const double slope        = std::tan(angle / 2);
-    const double facingX      = std::sin(facing);
-    const double facingZ      = std::cos(facing);
     for (const auto id : Candidates(*caster, context))
     {
         const auto candidate = Resolve(id);
@@ -470,13 +440,8 @@ std::vector<ActorHandle> TargetFind::FindWithinConeAtPosition(
         {
             continue;
         }
-        const auto&  pos     = candidate->Position();
-        const double dx      = pos.x - origin.x;
-        const double dz      = pos.z - origin.z;
-        const double forward = dx * facingX + dz * facingZ;
-        const double side    = dx * facingZ - dz * facingX;
-        const double r       = candidate->BodyRadius();
-        if (forward >= -r && forward <= forwardLimit + r && std::abs(side) <= std::max(0.0, forward) * slope + r &&
+        const auto& pos = candidate->Position();
+        if (ConeAreaGap(cone, facing, pos.x - origin.x, pos.z - origin.z) <= candidate->BodyRadius() &&
             std::abs(pos.y - origin.y) <= height)
         {
             found.push_back(candidate->handle);

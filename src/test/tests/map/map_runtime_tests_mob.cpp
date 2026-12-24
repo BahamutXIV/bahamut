@@ -9152,6 +9152,7 @@ TEST_CASE("MRD Overpower consumes the native cone and one catalog debit", "[map]
     addTarget(0x400C0094U, { 0.0, 5.01, 3.0, 0.0 });
     addTarget(0x400C0095U, { 0.0, 0.0, 6.0, 0.0 });
     addTarget(0x400C0096U, { 0.0, 0.0, -1.0, 0.0 });
+    addTarget(0x400C0097U, { 0.0, 0.0, 8.01, 0.0 });
     REQUIRE(runtime.TickMobAt(actor, 1000U).Succeeded());
     REQUIRE(caster.activeSkillRequest);
     CHECK(caster.activeSkillRequest->commandId == 27199U);
@@ -9159,19 +9160,19 @@ TEST_CASE("MRD Overpower consumes the native cone and one catalog debit", "[map]
     CHECK(caster.tp == 1000U);
     REQUIRE(runtime.TickMobAt(actor, 1000U).Succeeded());
     CHECK(caster.tp == 750U);
-    REQUIRE(lua.requests.size() == 3U);
+    REQUIRE(lua.requests.size() == 4U);
     std::vector<std::uint32_t> targets;
     for (const auto& request : lua.requests)
     {
         targets.push_back(request.targetActorId);
     }
     std::sort(targets.begin(), targets.end());
-    CHECK((targets == std::vector<std::uint32_t>{ 0x100U, 0x400C0091U, 0x400C0092U }));
+    CHECK((targets == std::vector<std::uint32_t>{ 0x100U, 0x400C0091U, 0x400C0092U, 0x400C0095U }));
     CHECK(caster.nextSkillMillis == 2000U);
     CHECK(caster.skillReadyAt.at(27199U) == 6000U);
     CHECK_FALSE(caster.activeSkillRequest);
     REQUIRE(runtime.TickMobAt(actor, 1001U).Succeeded());
-    CHECK(lua.requests.size() == 3U);
+    CHECK(lua.requests.size() == 4U);
 }
 
 TEST_CASE("MRD Heavy derives speed once and restores native profiles", "[map][mob][MRD90][effects][map-runtime-mob]")

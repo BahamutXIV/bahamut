@@ -11,6 +11,7 @@
 #include <cmath>
 #include <limits>
 #include <numbers>
+#include <vector>
 
 namespace
 {
@@ -290,7 +291,7 @@ TEST_CASE("TargetFind resolves ground telegraphs around queue-time snapshots", "
     // Cones snapshot the caster facing, not the live target position.
     const CharacterPosition origin{ 0.000, 0.000, 0.000, 0.000 };
     const auto              cone = find.FindWithinConeAtPosition(
-        origin, 0.0, TargetContext::Mobs, 10, std::numbers::pi / 2, 10, hostileAlive);
+        origin, 0.0, TargetContext::Mobs, { 10, std::numbers::pi / 2 }, 10, hostileAlive);
     REQUIRE(Contains(cone, 7));
     REQUIRE_FALSE(Contains(cone, 8));
 
@@ -333,30 +334,31 @@ TEST_CASE("TargetFind areas and cones reach a body's surface", "[map][target_fin
     REQUIRE(Contains(area, 2));
     REQUIRE_FALSE(Contains(area, 3));
 
-    // The cone's 10y triangle ends 7.07y along the facing. A 1.5y body
-    // centred at 11y stays out; at 8.5y its surface reaches the end.
-    const double coneAngle = std::numbers::pi / 2;
-    REQUIRE_FALSE(Contains(find.FindWithinCone(2, TargetContext::Mobs, 10, coneAngle, 2, hostileAlive), 4));
-    mobs.GetOrCreate(4).position.z = 8.5;
-    REQUIRE(Contains(find.FindWithinCone(2, TargetContext::Mobs, 10, coneAngle, 2, hostileAlive), 4));
+    // The cone's 10y sector reaches the full range. A 1.5y body centred at
+    // 11.6y stays out; at 11y its surface reaches the arc.
+    const ConeArea cone{ 10, std::numbers::pi / 2 };
+    mobs.GetOrCreate(4).position.z = 11.6;
+    REQUIRE_FALSE(Contains(find.FindWithinCone(2, TargetContext::Mobs, cone, 2, hostileAlive), 4));
+    mobs.GetOrCreate(4).position.z = 11.0;
+    REQUIRE(Contains(find.FindWithinCone(2, TargetContext::Mobs, cone, 2, hostileAlive), 4));
 }
 
-TEST_CASE("TargetFind cones use facing and triangle reach and explicit height", "[map][target_find][target-find]")
+TEST_CASE("TargetFind cones use facing and sector reach and explicit height", "[map][target_find][target-find]")
 {
     MapSessionContainer sessions;
     MobRegistry         mobs;
     auto&               caster = AddMob(mobs, 1);
     caster.isHostile           = false;
     AddMob(mobs, 2, { 0.000, 0.000, 5.000, 0.000 });
-    AddMob(mobs, 3, { 0.000, 0.000, 8.000, 0.000 });
+    AddMob(mobs, 3, { 0.000, 0.000, 10.600, 0.000 });
     AddMob(mobs, 4, { 0.000, 0.000, -1.000, 0.000 });
     AddMob(mobs, 5, { 6.000, 0.000, 5.000, 0.000 });
     AddMob(mobs, 6, { 0.000, 2.000, 5.000, 0.000 });
     AddMob(mobs, 7, { 0.000, 2.010, 5.000, 0.000 });
-    const double coneAngle = std::numbers::pi / 2;
-    AddMob(mobs, 8, { 0, 0, 10 * std::cos(coneAngle / 2), 0 });
+    AddMob(mobs, 8, { 0.000, 0.000, 10.400, 0.000 });
+    const ConeArea   area{ 10, std::numbers::pi / 2 };
     const TargetFind find(sessions, mobs, 1);
-    const auto       cone = find.FindWithinCone(2, TargetContext::Mobs, 10, coneAngle, 2, hostileAlive);
+    const auto       cone = find.FindWithinCone(2, TargetContext::Mobs, area, 2, hostileAlive);
     REQUIRE(cone.size() == 3);
     REQUIRE(cone.front().actorId == 2);
     REQUIRE(Contains(cone, 6));
@@ -368,13 +370,69 @@ TEST_CASE("TargetFind cones use facing and triangle reach and explicit height", 
 
     caster.position.rotation = std::numbers::pi / 2;
     AddMob(mobs, 9, { 5.000, 0.000, 0.000, 0.000 });
-    const auto turned = find.FindWithinCone(9, TargetContext::Mobs, 10, coneAngle, 2, hostileAlive);
+    const auto turned = find.FindWithinCone(9, TargetContext::Mobs, area, 2, hostileAlive);
     REQUIRE(Contains(turned, 9));
     REQUIRE_FALSE(Contains(turned, 2));
-    REQUIRE(find.FindWithinCone(9, TargetContext::Mobs, 0, coneAngle, 2, hostileAlive).empty());
-    REQUIRE(find.FindWithinCone(9, TargetContext::Mobs, 10, 0, 2, hostileAlive).empty());
-    REQUIRE(find.FindWithinCone(9, TargetContext::Mobs, 10, std::numbers::pi, 2, hostileAlive).empty());
-    REQUIRE(find.FindWithinCone(9, TargetContext::Mobs, 10, coneAngle, -1, hostileAlive).empty());
+    for (const ConeArea& invalid : { ConeArea{ 0, area.angle }, ConeArea{ 10, 0 }, ConeArea{ 10, std::numbers::pi }, ConeArea{ 10, area.angle, 0, -1 }, ConeArea{ 10, area.angle, 0, 11 } })
+    {
+        REQUIRE(find.FindWithinCone(9, TargetContext::Mobs, invalid, 2, hostileAlive).empty());
+    }
+    REQUIRE(find.FindWithinCone(9, TargetContext::Mobs, area, -1, hostileAlive).empty());
+}
+
+TEST_CASE("TargetFind cone bodies overlap the sector's edges, arcs and apex", "[map][target_find][target-find]")
+{
+    MapSessionContainer sessions;
+    MobRegistry         mobs;
+    AddMob(mobs, 1).isHostile = false;
+    const auto body           = [&](const std::uint32_t id, const double x, const double z)
+    {
+        AddMob(mobs, id, { x, 0.000, z, 0.000 }).bodyRadius = 0.5;
+    };
+    // 0.45y outside the 45 degree edge, and 0.55y outside it.
+    body(2, 3.854, 3.217);
+    body(3, 3.925, 3.147);
+    // Behind and beside the apex, 0.6y away.
+    body(4, 0.000, -0.600);
+    body(5, 0.600, -0.150);
+    // Diagonally ahead at the full range.
+    body(6, 6.000, 8.000);
+    const TargetFind find(sessions, mobs, 1);
+    const auto       cone = find.FindWithinConeAtPosition({}, 0.0, TargetContext::Mobs, { 10, std::numbers::pi / 2 }, 2, hostileAlive);
+    REQUIRE(Contains(cone, 2));
+    REQUIRE_FALSE(Contains(cone, 3));
+    REQUIRE_FALSE(Contains(cone, 4));
+    REQUIRE_FALSE(Contains(cone, 5));
+    REQUIRE(Contains(cone, 6));
+}
+
+TEST_CASE("TargetFind cones turn by their rotation and skip the inner radius", "[map][target_find][target-find]")
+{
+    MapSessionContainer sessions;
+    MobRegistry         mobs;
+    AddMob(mobs, 1).isHostile = false;
+    AddMob(mobs, 2, { 0.000, 0.000, 6.000, 0.000 });
+    AddMob(mobs, 3, { 0.000, 0.000, -6.000, 0.000 });
+    AddMob(mobs, 4, { 6.000, 0.000, 0.000, 0.000 });
+    AddMob(mobs, 5, { -6.000, 0.000, 0.000, 0.000 });
+    AddMob(mobs, 6, { 0.000, 0.000, -2.000, 0.000 });
+    const TargetFind find(sessions, mobs, 1);
+    const auto       hit = [&](const ConeArea& cone)
+    {
+        std::vector<std::uint32_t> ids;
+        for (const auto& handle : find.FindWithinConeAtPosition({}, 0.0, TargetContext::Mobs, cone, 2, hostileAlive))
+        {
+            ids.push_back(handle.actorId);
+        }
+        std::sort(ids.begin(), ids.end());
+        return ids;
+    };
+    constexpr double kQuarter = std::numbers::pi / 2;
+    CHECK(hit({ 10, kQuarter }) == std::vector<std::uint32_t>{ 2 });
+    CHECK(hit({ 10, kQuarter, std::numbers::pi }) == std::vector<std::uint32_t>{ 3, 6 });
+    CHECK(hit({ 10, kQuarter, kQuarter }) == std::vector<std::uint32_t>{ 4 });
+    CHECK(hit({ 10, kQuarter, -kQuarter }) == std::vector<std::uint32_t>{ 5 });
+    CHECK(hit({ 10, kQuarter, std::numbers::pi, 3 }) == std::vector<std::uint32_t>{ 3 });
 }
 
 TEST_CASE("TargetFind reads production sessions and party context", "[map][target_find][target-find]")

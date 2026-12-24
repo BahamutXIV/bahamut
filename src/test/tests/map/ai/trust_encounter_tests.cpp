@@ -169,6 +169,9 @@ TEST_CASE("hazard clearance is signed for circles, rings, lines and cones", "[ma
     CHECK(HazardClearance(cone, 0.0, 5.0) < 0.0);                                  // inside
     CHECK(HazardClearance(cone, 0.0, -5.0) == Approx(5.0));                        // behind the apex
     CHECK(HazardClearance(cone, 10.0, 0.0) == Approx(10.0 * std::sin(kPi / 4.0))); // beside the side edge
+    cone.innerRadius = 4.0;
+    CHECK(HazardClearance(cone, 0.0, 1.0) == Approx(3.0)); // short of the inner radius
+    CHECK(HazardClearance(cone, 0.0, 5.0) == Approx(-1.0));
 
     CHECK(HazardsClearance({}, Vec3{ 0.0, 0.0, 0.0 }) > 1.0e9);
 }

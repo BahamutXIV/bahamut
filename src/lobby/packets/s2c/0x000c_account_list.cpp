@@ -110,8 +110,8 @@ AccountListPageParseResult ParseAccountListPacket(const SubPacket& subPacket)
     std::optional<std::uint8_t>  count       = reader.ReadUInt8();
     std::optional<std::uint8_t>  region      = reader.ReadUInt8();
     std::optional<std::uint8_t>  unknown     = reader.ReadUInt8();
-    std::optional<std::uint32_t> reserved    = reader.ReadUInt32();
-    if (!sequence.has_value() || !listTracker.has_value() || !count.has_value() || !region.has_value() || !unknown.has_value() || !reserved.has_value())
+    std::optional<std::uint32_t> headerZero  = reader.ReadUInt32();
+    if (!sequence.has_value() || !listTracker.has_value() || !count.has_value() || !region.has_value() || !unknown.has_value() || !headerZero.has_value())
     {
         return { std::nullopt, PacketParseError::Incomplete };
     }

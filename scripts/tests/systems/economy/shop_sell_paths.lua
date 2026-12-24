@@ -20,7 +20,7 @@ describe('shop sale', function()
     end
 
     -- Each selection is the five selectShopSell results. A cancel follows the last.
-    local function newSale(selections)
+    local function newSale(selections, sword)
         local record = newRecord()
         local env = setmetatable(
             {
@@ -60,7 +60,7 @@ describe('shop sale', function()
 
         local rows =
         {
-            [normal] = { { itemId = swordId, quality = 1, quantity = 1 } },
+            [normal] = { sword or { itemId = swordId, quality = 1, quantity = 1 } },
             [currency] =
             {
                 { itemId = bahamut.item.GIL,     quality = 1, quantity = 100 },
@@ -101,8 +101,8 @@ describe('shop sale', function()
         return salesman, player, record
     end
 
-    local function runSale(selections)
-        local salesman, player, record = newSale(selections)
+    local function runSale(selections, sword)
+        local salesman, player, record = newSale(selections, sword)
         local stayed = salesman.openSellMenu(player)
 
         return record, stayed
@@ -126,6 +126,37 @@ describe('shop sale', function()
         assert(#record.quotes == 1 and record.quotes[1][1] == 1 and record.quotes[1][3] == 800)
         assert(#record.removed == 1 and record.removed[1][1] == normal and record.removed[1][2] == 0)
         assert(#record.added == 1 and record.added[1][3] == 800)
+    end)
+
+    it('adds a tenth of the price for each attached materia on equipment', function()
+        for _, case in ipairs(
+            {
+                { quality = 1, materiaCount = 2, price = 960 },
+                { quality = 2, materiaCount = 0, price = 880 },
+                { quality = 4, materiaCount = 5, price = 1600 },
+            }) do
+            local sword = { itemId = swordId, quality = case.quality, materiaCount = case.materiaCount, quantity = 1 }
+            local record = runSale({ { 'item', 1, 1, 1, 1 }, { 'item', 1, nil, 1, 1 } }, sword)
+
+            assert(record.quotes[1][3] == case.price, 'quoted ' .. tostring(record.quotes[1][3]))
+            assert(record.added[1][3] == case.price, 'paid ' .. tostring(record.added[1][3]))
+        end
+    end)
+
+    it('refuses a sale when the row holds different materia than the quoted one', function()
+        local sword = { itemId = swordId, quality = 1, materiaCount = 2, quantity = 1 }
+        local salesman, player, record = newSale({ { 'item', 1, 1, 1, 1 }, { 'item', 1, nil, 1, 1 } }, sword)
+        setmetatable(record.quotes,
+            {
+                __newindex = function(quotes, index, quote)
+                    rawset(quotes, index, quote)
+                    sword.materiaCount = 0
+                end,
+            })
+
+        salesman.openSellMenu(player)
+
+        assert(#record.quotes == 1 and #record.removed == 0 and #record.added == 0)
     end)
 
     it('gives gil and unpriced rows no quote and keeps the window open', function()

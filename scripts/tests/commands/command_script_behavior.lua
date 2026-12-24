@@ -71,6 +71,10 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
         setfenv(aetheryteChunk, env)
         aetheryteChunk()
 
+        local aetheryteGlobalChunk = assert(loadfile('scripts/globals/aetheryte.lua'))
+        setfenv(aetheryteGlobalChunk, env)
+        aetheryteGlobalChunk()
+
         local animationChunk, animationErr = loadfile('scripts/enum/animation.lua')
         assert(animationChunk, 'failed to load scripts/enum/animation.lua: ' .. tostring(animationErr))
         setfenv(animationChunk, env)
@@ -1732,6 +1736,54 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
             end
         end)
 
+        local function runFavored(slots, attuned, travelCosts, pick)
+            local player = makePlayer(attuned, 1280001, 40)
+            player.aetheryteTravelCosts = travelCosts
+            player.getCharVar = function(_self, name)
+                return slots[tonumber(name:match('^favoredAetheryte(%d)$'))] or 0
+            end
+            local manager, warpCalls = makeWorldManager()
+            local command, env = loadCommand('scripts/commands/client/TeleportCommand.lua')
+            env.bahamut.messageType = { SYSTEM = 2 }
+            env.bahamut.gameMessage = { TELEPORT_CONFIRM = 1, TELEPORTING = 2 }
+            env.getWorldMaster = function() return 'worldMaster' end
+            env.getWorldManager = function() return manager end
+            -- Favored region, then the slot, then a confirmed teleport.
+            local responses = { 6, pick, 1 }
+            local clientCalls = {}
+            env.callClientFunction = function(_player, _delegate, _actor, functionName, ...)
+                table.insert(clientCalls, { functionName, ... })
+                return table.remove(responses, 1)
+            end
+
+            command.onEventStarted(player, 'teleportCommand', 'commandContent', 0)
+            return clientCalls[2], warpCalls, clientCalls[3]
+        end
+
+        it('lists three favored costs and then their ids', function()
+            local list, warpCalls = runFavored({ 1280064, 0, 1280092 }, { [1280092] = true },
+                { [1280064] = 2, [1280092] = 3 }, nil)
+
+            assert(list[1] == 'eventAetheryte' and list[2] == 6, 'region 6 should open the favored list')
+            local expected = { 0, 0, 3, 1280064, 0, 1280092 }
+            for index = 1, 6 do
+                assert(list[index + 2] == expected[index], 'favored operand ' .. index)
+            end
+
+            assert(#list == 8 and #warpCalls == 0)
+        end)
+
+        it('warps to the stored camp in the returned favored slot', function()
+            local _, warpCalls = runFavored({ 1280064, 1280092 }, { [1280092] = true }, { [1280092] = 2 }, 2)
+            assert(#warpCalls == 1 and warpCalls[1][2] == 1280092)
+        end)
+
+        it('never warps from an empty favored slot', function()
+            local _, warpCalls, nextCall = runFavored({ 1280092 }, { [1280092] = true }, nil, 3)
+            -- Back to the region menu, not the list again as for an unattuned camp.
+            assert(nextCall[1] == 'eventRegion' and #warpCalls == 0)
+        end)
+
         it('dispatches both parent-to-child and child-to-parent gate travel', function()
             local parentId = 1280002
             local childId = 1280007
@@ -2659,31 +2711,6 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                 assert(index(full, 'game') == nil)
             end)
 
-            it('evaluates the history from both evaluation results and refreshes the offers', function()
-                for _, choice in ipairs({ 4, 5 }) do
-                    local evaluated = 0
-                    local log = run(
-                        {
-                            { 'eventTalkType', choice },
-                            { 'eventTalkType', 7 },
-                        },
-                        {
-                            evaluateGuildleveHistory = function()
-                                evaluated = evaluated + 1
-                                return { cleared = 2 }
-                            end,
-                        })
-                    assert(evaluated == 1)
-                    local visits = 0
-                    for _, entry in ipairs(log) do
-                        if entry[1] == 'visit' then visits = visits + 1 end
-                    end
-
-                    assert(visits == 2, 'cleared plates invalidate the first visit')
-                    assert(index(log, 'client', 'eventHistoryleveCannot') == nil)
-                end
-            end)
-
             local function historyBonus()
                 return
                 {
@@ -2713,7 +2740,6 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                             accepted = id
                             return { allowance = 6 }
                         end,
-                        evaluateGuildleveHistory = function() error('the bonus accept clears the history itself') end,
                     })
                 assert(accepted == 10829)
                 local detail = log[index(log, 'client', 'eventGLChangeDetail')]
@@ -2745,7 +2771,6 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                     {
                         getGuildleveHistoryBonus = historyBonus,
                         acceptGuildleveHistoryBonus = function() accepts = accepts + 1 end,
-                        evaluateGuildleveHistory = function() error('a declined bonus keeps the history') end,
                     })
                 assert(accepts == 0 and index(declined, 'game') == nil)
 
@@ -2758,21 +2783,28 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                     {
                         getGuildleveHistoryBonus = historyBonus,
                         acceptGuildleveHistoryBonus = function() return { refusal = 'noAllowance' } end,
-                        evaluateGuildleveHistory = function() error('a refused bonus keeps the history') end,
                     })
                 assert(index(exhausted, 'game', 50142) ~= nil)
                 assert(index(exhausted, 'client', 'eventTalkAfterOffer') == nil)
             end)
 
-            it('tells the client when no plate can be evaluated', function()
-                local log = run(
-                    {
-                        { 'eventTalkType',         5 },
-                        { 'eventHistoryleveCannot' },
-                        { 'eventTalkType',         8 },
-                    },
-                    { evaluateGuildleveHistory = function() return { cleared = 0 } end })
-                assert(index(log, 'client', 'eventHistoryleveCannot') ~= nil)
+            it('keeps the history and answers cannot when no bonus is offered', function()
+                for _, choice in ipairs({ 4, 5 }) do
+                    -- Any call that would clear plates raises.
+                    local log = run(
+                        {
+                            { 'eventTalkType',         choice },
+                            { 'eventHistoryleveCannot' },
+                            { 'eventTalkType',         8 },
+                        },
+                        { evaluateGuildleveHistory = function() error('the history must be kept') end })
+                    local visits = 0
+                    for _, entry in ipairs(log) do
+                        if entry[1] == 'visit' then visits = visits + 1 end
+                    end
+
+                    assert(visits == 1, 'the offers stay as they were')
+                end
             end)
 
             it('ends the event on the information result without further client calls', function()

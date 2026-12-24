@@ -5034,7 +5034,7 @@ TEST_CASE("production Guildleve publisher binds original position and Boolean pa
         CHECK(detail[6].numberValue == 0);
         CHECK(detail[7].type == MapLuaRuntimeActionArgumentType::Boolean);
         CHECK_FALSE(detail[7].boolValue);
-        CHECK(detail[8].numberValue == 0);
+        CHECK(detail[8].type == MapLuaRuntimeActionArgumentType::Nil); // A value would quote a history bonus.
         const auto count = database.calls.size();
         REQUIRE(HasCall(Reply(player, { 1 }), "eventTalkCard"));
         CHECK(database.calls.size() == count); // Numeric one is not the client Boolean confirmation.

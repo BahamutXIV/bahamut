@@ -22,6 +22,7 @@
 #include "data/loader.h"
 #include "gathering/gathering_point.h"
 #include "hash/murmur2.h"
+#include "inventory/equipment_effect.h"
 #include "inventory/item_persistence.h"
 #include "lua/lua_command.h"
 #include "map_runtime_internal.h"
@@ -282,6 +283,8 @@ struct PlayerAutoAttackWeaponData
     bool          isRanged        = false;
     bool          isBow           = false;
     std::uint16_t frequency       = 1U;
+    // A broken or unwearable weapon deals no weapon damage.
+    bool isDisabled = false;
 };
 
 template <typename ItemLookup>
@@ -341,10 +344,17 @@ template <typename ItemLookup>
     }
 
     PlayerAutoAttackWeaponData result;
-    result.delayMs         = item->damageIntervalMs == 0U ? kFallbackPlayerAutoAttackDelayMs
-                                                          : item->damageIntervalMs;
-    result.damagePower     = item->weaponDamagePower;
-    result.ammoDamagePower = item->ammoVirtualDamagePower;
+    result.delayMs              = item->damageIntervalMs == 0U ? kFallbackPlayerAutoAttackDelayMs
+                                                               : item->damageIntervalMs;
+    const std::uint32_t degrade = EquipmentDegradePercent(*session.character, *ownedItem, *item);
+    std::int32_t        damage  = item->weaponDamagePower;
+    if (damage > 0)
+    {
+        damage = HighQualityValue(damage, ownedItem->quality, kHighQualityWeaponDamagePercent);
+    }
+    result.damagePower     = static_cast<std::uint16_t>(ScaleEquipmentValue(damage, degrade));
+    result.ammoDamagePower = static_cast<std::uint16_t>(ScaleEquipmentValue(item->ammoVirtualDamagePower, degrade));
+    result.isDisabled      = degrade == 0U;
     result.frequency       = std::max<std::uint16_t>(1U, item->weaponFrequency);
     result.isBow           = item->itemId / 10000U == kBowItemIdBand;
     for (const battle::AutoAttackReachCategory& category : battle::kAutoAttackReachCategories)
@@ -688,6 +698,25 @@ struct LiveMpRule
     return spec.tpCost != 0U ? spec.tpCost : kWeaponSkillTpCostStub;
 }
 
+[[nodiscard]] const CharacterPosition* findActorPosition(
+    const MapSessionContainer& sessions, const MobRegistry& mobs, const std::uint32_t actorId)
+{
+    if (const MobState* mob = mobs.Get(actorId))
+    {
+        return &mob->position;
+    }
+    const MapSession* player = sessions.FindSessionByCharacterId(actorId);
+    return player != nullptr && player->character.has_value() ? &player->character->position : nullptr;
+}
+
+// A cone at a target points from the caster to it; one aimed at the caster, or at
+// a target on the same spot, keeps the caster's facing.
+[[nodiscard]] double coneFacing(const CharacterPosition& caster, const CharacterPosition& target) noexcept
+{
+    return caster.x == target.x && caster.z == target.z ? caster.rotation
+                                                        : LookAtRotation(caster.x, caster.z, target.x, target.z);
+}
+
 // The primary target occupies one of the eight area slots.
 std::vector<std::uint32_t> collectAoeTargets(
     const MapSessionContainer&  sessions,
@@ -738,18 +767,21 @@ std::vector<std::uint32_t> collectAoeTargets(
     }
     if (spec.aoeType == 2U && spec.aoeConeAngle > 0.0F)
     {
-        const double angle  = static_cast<double>(spec.aoeConeAngle) * kPi;
-        const double height = battle::HeightBand(spec.rangeHeight);
-        if (hasSnapshot)
+        // The apex is the caster; a queue snapshot already holds the facing.
+        CharacterPosition apex = snapshot;
+        if (!hasSnapshot)
         {
-            found = find.FindWithinConeAtPosition(
-                snapshot, request->aoeOriginFacing, TargetContext::Zone, static_cast<double>(spec.aoeRange), angle, height, filter);
+            const CharacterPosition* caster = findActorPosition(sessions, mobs, casterActorId);
+            const CharacterPosition* target = findActorPosition(sessions, mobs, primaryTargetId);
+            if (caster == nullptr || target == nullptr)
+            {
+                return ids;
+            }
+            apex          = *caster;
+            apex.rotation = coneFacing(*caster, *target);
         }
-        else
-        {
-            found = find.FindWithinCone(
-                primaryTargetId, TargetContext::Zone, static_cast<double>(spec.aoeRange), angle, height, filter);
-        }
+        found = find.FindWithinConeAtPosition(
+            apex, apex.rotation, TargetContext::Zone, CatalogConeArea(spec), battle::HeightBand(spec.rangeHeight), filter);
     }
     else if (spec.aoeType == 3U)
     {
@@ -1756,6 +1788,7 @@ MapBattleCommandTickResult MapRuntime::ResolveWeaponSkillOrAbility(
             FillPhysicalDispatchStats(dispatchStats, *casterSession, casterWeaponDelayMs);
             dispatchStats.sourceWeaponDamagePower     = casterWeapon.damagePower;
             dispatchStats.sourceWeaponAmmoDamagePower = casterWeapon.ammoDamagePower;
+            dispatchStats.sourceWeaponDisabled        = casterWeapon.isDisabled;
             dispatchStats.targetCount                 = static_cast<std::uint16_t>(
                 std::min<std::size_t>(aoeTargets.size(), std::numeric_limits<std::uint16_t>::max()));
             dispatchStats.aoeTargetHp    = aoeTargetHp;
@@ -1914,7 +1947,7 @@ MapBattleCommandTickResult MapRuntime::ResolveWeaponSkillOrAbility(
                     // A missed weaponskill opens the attacker's timing command window.
                     if (!luaRow.landed && casterSession != nullptr &&
                         prevRequest.commandType == BattleCommandType::WeaponSkill &&
-                        luaRow.targetActorId == prevRequest.targetActorId)
+                        !aoeTargets.empty() && luaRow.targetActorId == aoeTargets.front())
                     {
                         SetTimingCommandFlag(*casterSession, TimingCommandFlag::Miss, CurrentMillisecondsUtc());
                     }
@@ -3234,6 +3267,7 @@ MapBattleCommandTickResult MapRuntime::TickBattleCommandsAt(
         dispatchStats.sourceAccuracy          = session->accuracy;
         dispatchStats.sourceWeaponDamagePower = weapon.damagePower;
         dispatchStats.sourceWeaponFrequency   = weapon.frequency;
+        dispatchStats.sourceWeaponDisabled    = weapon.isDisabled;
         FillPhysicalDispatchStats(
             dispatchStats, *session, static_cast<std::uint32_t>(weapon.delayMs));
         const std::uint16_t swingSourceLevel =
@@ -4142,6 +4176,11 @@ MapCastBattleCommandResult MapRuntime::AdmitBattleCommand(
         request.aoeOriginY      = originPos->y;
         request.aoeOriginZ      = originPos->z;
         request.aoeOriginFacing = aoeSpec.aoeType == 3U ? originPos->rotation : session->character->position.rotation;
+        if (const CharacterPosition* targetPos = findActorPosition(sessions_, mobs_, effectiveTargetActorId);
+            aoeSpec.aoeType == 2U && targetPos != nullptr)
+        {
+            request.aoeOriginFacing = coneFacing(session->character->position, *targetPos);
+        }
     }
 
     // Magic uses the catalog castTimeMs, or 2500 ms when the row carries none.

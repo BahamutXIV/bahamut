@@ -94,7 +94,10 @@ local function offerQuest(player, npc, startEvent)
     local accepted = callClientFunction(player, 'delegateEvent', player, getStaticActor('Spl0i2'), startEvent, 0)
     if accepted == 1 and player:allSaintsWake(npc, 'inspect', claimStatus).applied and
         not player:hasQuest(quest.questId) and quest.canAcceptQuest(player) then
-        player:addQuest(quest.questId)
+        if player:addQuest(quest.questId) == false then
+            return
+        end
+
         quest:transition(player,
             {
                 milestone = 'hunt:start',

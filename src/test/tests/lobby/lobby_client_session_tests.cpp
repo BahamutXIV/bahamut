@@ -588,14 +588,16 @@ TEST_CASE("Character name validation enforces forename and surname letter rules"
     using bahamut::lobby::IsValidCharacterName;
 
     BAHAMUT_REQUIRE(IsValidCharacterName("Aldric Prime"), "forename surname of letters is valid");
-    BAHAMUT_REQUIRE(IsValidCharacterName("Ab Cd"), "two-letter parts are valid");
+    BAHAMUT_REQUIRE(IsValidCharacterName("Abc Def"), "three-letter parts are valid");
+    BAHAMUT_REQUIRE(!IsValidCharacterName("Ab Def"), "a two-letter forename is rejected");
+    BAHAMUT_REQUIRE(!IsValidCharacterName("Abc De"), "a two-letter surname is rejected");
     BAHAMUT_REQUIRE(IsValidCharacterName("Abcdefghijklmno Pqrst"), "fifteen-letter forename with a five-letter surname is valid");
     BAHAMUT_REQUIRE(!IsValidCharacterName("Aldric"), "a single token is rejected");
     BAHAMUT_REQUIRE(!IsValidCharacterName(""), "an empty name is rejected");
     BAHAMUT_REQUIRE(!IsValidCharacterName("Ae schu Prime"), "three parts are rejected");
     BAHAMUT_REQUIRE(!IsValidCharacterName("A Prime"), "a one-letter part is rejected");
     BAHAMUT_REQUIRE(!IsValidCharacterName("Abcdefghijklmnop Prime"), "a sixteen-letter part is rejected");
-    BAHAMUT_REQUIRE(!IsValidCharacterName("Abcdefghijklmno Pqrstu"), "twenty-one letters combined is rejected");
+    BAHAMUT_REQUIRE(IsValidCharacterName("Abcdefghijklmno Pqrstuvwxyzabcd"), "two fifteen-letter parts are valid");
     BAHAMUT_REQUIRE(!IsValidCharacterName("Aldric Prime "), "a trailing space is rejected");
     BAHAMUT_REQUIRE(!IsValidCharacterName(" Aldric Prime"), "a leading space is rejected");
     BAHAMUT_REQUIRE(!IsValidCharacterName("Aldric  Prime"), "a double space is rejected");

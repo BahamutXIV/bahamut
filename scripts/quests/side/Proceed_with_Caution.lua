@@ -109,7 +109,7 @@ local function sandreStartOnTrigger(player, npc)
         return
     end
 
-    -- addQuest returns nothing, so acceptance is read back before the item grant.
+    -- Acceptance is read back before the item grant.
     player:addQuest(quest.questId)
     local activeQuest = player:getQuest(quest.questId)
     if activeQuest ~= nil then

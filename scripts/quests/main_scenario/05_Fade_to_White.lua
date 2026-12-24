@@ -308,7 +308,11 @@ quest.onMerchantWardsEntry = function(player)
     end
 
     delegatePlaceholder(player, getStaticActor('Man200'), 'pE00')
-    player:addQuest(bahamut.quest.mainScenario.FADE_TO_WHITE, true)
+    -- A full journal still answers true, so the template does not warp.
+    if player:addQuest(bahamut.quest.mainScenario.FADE_TO_WHITE, true) == false then
+        return true
+    end
+
     quest.onStart(player, player:getQuest(bahamut.quest.mainScenario.FADE_TO_WHITE))
     bahamut.teleport.to(player, bahamut.teleport.id.MERCHANTS_WARD, bahamut.spawn.NO_ANIM)
     return true

@@ -62,15 +62,9 @@ local function evaluateHistory(player)
         return true
     end
 
-    local evaluated = player:evaluateGuildleveHistory()
-    if evaluated == nil or evaluated.cleared == 0 then
-        callClientFunction(player, 'eventHistoryleveCannot')
-        return false
-    end
-
-    player:sendMessage(bahamut.messageType.SYSTEM, '',
-        'Leve history evaluated. Completed and abandoned guildleve plates were removed from your guildleve list.')
-    return true
+    -- No offer: the history is kept until it can be traded.
+    callClientFunction(player, 'eventHistoryleveCannot')
+    return false
 end
 
 entity.init = function(npc)
@@ -117,7 +111,7 @@ entity.onEventStarted = function(player, npc)
             if offer ~= nil then
                 local confirmation = callClientFunction(player, 'eventTalkDetail', offer.guildleveId, offer.faction,
                     offer.rewardItem1, offer.rewardQuantity1, offer.rewardItem2, offer.rewardQuantity2,
-                    0, offer.previouslyCompleted, 0)
+                    0, offer.previouslyCompleted, nil)
                 if confirmation == true then
                     local retry = false
                     local returned = false

@@ -3,6 +3,7 @@
 #include "data/enums/aetheryte_topology.h"
 
 #include <algorithm>
+#include <array>
 #include <utility>
 
 namespace bahamut::map
@@ -10,6 +11,9 @@ namespace bahamut::map
 
 namespace
 {
+
+// The client's teleport list shows cost 0 for these (xivl-client-scripts:docs/aetheryte-list-widget-contract.md).
+constexpr std::array<std::uint32_t, 5> kFreeTeleportAetherytes{ 1280035U, 1280094U, 1280095U, 1280121U, 1280122U };
 
 [[nodiscard]] std::uint8_t aetheryteRegion(const std::uint32_t aetheryteId) noexcept
 {
@@ -39,6 +43,19 @@ namespace
 {
     return std::find(kAetheryteCities.begin(), kAetheryteCities.end(), aetheryteId) !=
            kAetheryteCities.end();
+}
+
+[[nodiscard]] bool isFavoredAetheryte(const CharacterCore& character, const std::uint32_t aetheryteId) noexcept
+{
+    return std::any_of(
+        character.vars.begin(),
+        character.vars.end(),
+        [aetheryteId](const CharacterVar& var)
+        {
+            return std::cmp_equal(var.value, aetheryteId) &&
+                   std::find(kFavoredAetheryteVarNames.begin(), kFavoredAetheryteVarNames.end(), var.name) !=
+                       kFavoredAetheryteVarNames.end();
+        });
 }
 
 [[nodiscard]] bool isAetheryteGatePair(
@@ -72,6 +89,11 @@ std::uint16_t GetAetheryteTravelCost(
     {
         return 1U;
     }
+    if (std::find(kFreeTeleportAetherytes.begin(), kFreeTeleportAetherytes.end(), destinationAetheryteId) !=
+        kFreeTeleportAetherytes.end())
+    {
+        return 0U;
+    }
 
     const std::uint8_t originRegion = zoneRegion(character.EffectiveZoneId());
     const std::uint8_t targetRegion = aetheryteRegion(destinationAetheryteId);
@@ -79,7 +101,8 @@ std::uint16_t GetAetheryteTravelCost(
     {
         return originRegion != 0U && originRegion == targetRegion ? 2U : 3U;
     }
-    return originRegion != 0U && originRegion == targetRegion ? 4U : 6U;
+    const std::uint16_t campCost = originRegion != 0U && originRegion == targetRegion ? 4U : 6U;
+    return isFavoredAetheryte(character, destinationAetheryteId) ? campCost / 2U : campCost;
 }
 
 const AetheryteSpawn* AetheryteSpawnRegistry::Lookup(

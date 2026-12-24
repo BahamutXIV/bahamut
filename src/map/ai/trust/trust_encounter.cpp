@@ -1,5 +1,7 @@
 #include "ai/trust/trust_encounter.h"
 
+#include "ai/helpers/cone_area.h"
+
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -50,29 +52,25 @@ constexpr double kRingPhase     = 0.2;  // each search ring is rotated so the ca
     {
         return CircleClearance(hazard, x, z);
     }
-    const double dx   = x - hazard.a.x;
-    const double dz   = z - hazard.a.z;
-    const double d    = std::hypot(dx, dz);
-    const double diff = d < 1e-9 ? 0.0 : std::abs(std::remainder(std::atan2(dx, dz) - hazard.facing, 2.0 * kPi));
-
-    if (diff <= hazard.halfAngle)
+    const double dx  = x - hazard.a.x;
+    const double dz  = z - hazard.a.z;
+    const double gap = ConeAreaGap({ hazard.radius, hazard.halfAngle * 2.0, 0.0, hazard.innerRadius }, hazard.facing, dx, dz);
+    if (gap > 0.0)
     {
-        if (d > hazard.radius)
-        {
-            return d - hazard.radius;
-        }
-        const double toSide = hazard.halfAngle - diff < kPi / 2.0 ? d * std::sin(hazard.halfAngle - diff) : d;
-        return -std::min(hazard.radius - d, toSide);
+        return gap;
     }
 
-    double best = std::numeric_limits<double>::max();
-    for (const double edge : { hazard.facing - hazard.halfAngle, hazard.facing + hazard.halfAngle })
+    // Inside: minus the distance to the nearest boundary.
+    const double d      = std::hypot(dx, dz);
+    const double diff   = d < 1e-9 ? 0.0 : std::abs(std::remainder(std::atan2(dx, dz) - hazard.facing, 2.0 * kPi));
+    const double spare  = std::max(0.0, hazard.halfAngle - diff);
+    const double toSide = spare < kPi / 2.0 ? d * std::sin(spare) : d;
+    double       depth  = std::min(hazard.radius - d, toSide);
+    if (hazard.innerRadius > 0.0)
     {
-        const double ex = hazard.a.x + std::sin(edge) * hazard.radius;
-        const double ez = hazard.a.z + std::cos(edge) * hazard.radius;
-        best            = std::min(best, SegmentDistance(x, z, hazard.a.x, hazard.a.z, ex, ez));
+        depth = std::min(depth, d - hazard.innerRadius);
     }
-    return best;
+    return -std::max(0.0, depth);
 }
 
 [[nodiscard]] Vec3 Offset(const Vec3& origin, double angle, double radius, double y) noexcept

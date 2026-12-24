@@ -12,7 +12,9 @@ namespace bahamut::protocol::lobby
 
 inline constexpr std::size_t kSelectCharacterConfirmPayloadSize = 0x98;
 inline constexpr std::size_t kLobbySessionTokenConfirmSize      = 0x42;
-inline constexpr std::size_t kLobbyWorldAddressSize             = 0x38;
+// The client copies at most 0x20 host bytes and needs no terminator at that length.
+inline constexpr std::size_t kLobbyWorldAddressSize         = 0x20;
+inline constexpr std::size_t kLobbyWorldAddressReservedSize = 0x18;
 
 struct SelectCharacterConfirmPacket
 {

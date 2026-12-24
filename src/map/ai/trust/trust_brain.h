@@ -1,5 +1,7 @@
 #pragma once
 
+#include "ai/helpers/cone_area.h"
+
 #include <cstdint>
 #include <functional>
 #include <optional>
@@ -48,12 +50,13 @@ enum class ActionTarget : std::uint8_t
 // One action of the trust's kit, from the battle command registry and the typed action rows.
 struct ActionInfo
 {
-    std::uint32_t id          = 0U;
-    ActionKind    kind        = ActionKind::Other;
-    ActionTarget  target      = ActionTarget::Self;
-    std::uint8_t  level       = 0U;
-    float         range       = 0.0F; // yalms, surface to surface
-    float         aoeRadius   = 0.0F; // 0 for single target
+    std::uint32_t id        = 0U;
+    ActionKind    kind      = ActionKind::Other;
+    ActionTarget  target    = ActionTarget::Self;
+    std::uint8_t  level     = 0U;
+    float         range     = 0.0F; // yalms, surface to surface
+    float         aoeRadius = 0.0F; // 0 for single target
+    ConeArea      cone{};           // set when the area is a cone
     bool          aoeFriendly = false;
     bool          aoeOnCaster = false; // the area centers on the user, not the target
     std::uint32_t castMillis  = 0U;

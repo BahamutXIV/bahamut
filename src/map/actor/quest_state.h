@@ -119,6 +119,8 @@ struct Quest
 
 inline constexpr std::uint32_t kQuestActorIdPrefix = 0xA0F00000U;
 inline constexpr std::uint32_t kQuestIdMask        = 0x000FFFFFU;
+// Matches the 16 questScenario entries of the client journal.
+inline constexpr std::uint16_t kScenarioQuestSlotCount = 16;
 
 [[nodiscard]] std::uint32_t QuestActorIdFromId(std::uint32_t questId);
 [[nodiscard]] std::uint32_t QuestIdFromActorId(std::uint32_t actorId);

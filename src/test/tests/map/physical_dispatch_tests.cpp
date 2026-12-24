@@ -2,6 +2,7 @@
 #include "command/command_acquisition.h"
 #include "harness/starter_actions.h"
 #include "map_lua_runtime_tests_common.h"
+#include "map_runtime_internal.h"
 #include "map_runtime_tests_common.h"
 #include "mob/mob_command_position.h"
 #include "utils/charutils.h"
@@ -189,6 +190,92 @@ TEST_CASE("broken equipment contributes no derived bonuses", "[map][lua][equipme
     const auto broken                          = lua.CalculateEquipmentBonuses(character);
     REQUIRE(broken.has_value());
     CHECK(broken->defense == 0);
+}
+
+TEST_CASE("worn gear follows quality, level, compatibility and tribe", "[map][lua][equipment][physical-dispatch]")
+{
+    using namespace bahamut::map;
+    auto character                      = *luaFixtures::MakeSession().character;
+    character.tribe                     = 1U;
+    character.currentJob                = bahamut::kNoClassId;
+    character.parameters.mainSkill      = bahamut::ClassId::Gla;
+    character.parameters.mainSkillLevel = character.classLevels.gla = 18U;
+    character.itemPackages                                          = { { kCharacterItemPackageNormal, {} } };
+    auto* normal                                                    = FindCharacterItemPackage(character, kCharacterItemPackageNormal);
+    REQUIRE(normal != nullptr);
+    CharacterInventoryItem armor;
+    armor.serverItemId = 9100U;
+    armor.itemId       = 8011608U;
+    armor.quantity     = 1U;
+    armor.quality      = 1U;
+    armor.modifiers.emplace();
+    armor.modifiers->durability       = 100U;
+    CharacterInventoryItem shield     = armor;
+    shield.serverItemId               = 9101U;
+    shield.itemId                     = 4100502U;
+    normal->items                     = { armor, shield };
+    character.activeEquipment.entries = {
+        { 8U, armor.serverItemId, armor.itemId, std::size_t{ 0 } },
+        { 1U, shield.serverItemId, shield.itemId, std::size_t{ 1 } },
+    };
+
+    MapLuaItemEntry armorData;
+    armorData.itemId                 = armor.itemId;
+    armorData.equipmentLevel         = 1;
+    armorData.durability             = 100U;
+    armorData.armorDefense           = 30;
+    armorData.wornParameterIds[0]    = 15001;
+    armorData.wornParameterValues[0] = 20;
+    armorData.hqParameterId          = 15001;
+    armorData.hqParameterValue       = 4;
+    MapLuaItemEntry shieldData;
+    shieldData.itemId          = shield.itemId;
+    shieldData.mainSkill       = 10;
+    shieldData.equipmentLevel  = 1;
+    shieldData.durability      = 100U;
+    shieldData.effectRate      = 50;
+    shieldData.effectMagnitude = 30;
+
+    bahamut::lua::LuaHost host(luaFixtures::ProjectScriptsRoot());
+    REQUIRE(host.StartupSucceeded());
+    const auto check = [&](std::int32_t hp, std::int32_t defense, std::int32_t blockRate, std::int32_t blockStrength)
+    {
+        LuaHostMapRuntime lua(host, {}, {}, { armorData, shieldData });
+        const auto        bonuses = lua.CalculateEquipmentBonuses(character);
+        REQUIRE(bonuses.has_value());
+        CHECK(bonuses->hp == hp);
+        CHECK(bonuses->defense == defense);
+        const auto block = runtime_detail::FindEquippedShield(character, &lua);
+        REQUIRE(block.has_value());
+        CHECK(block->blockRate == blockRate);
+        CHECK(block->blockStrength == blockStrength);
+    };
+
+    check(20, 30, 50, 30);
+
+    for (CharacterInventoryItem& item : normal->items)
+    {
+        item.quality = 2U;
+    }
+    check(24, 32, 52, 31);
+    for (CharacterInventoryItem& item : normal->items)
+    {
+        item.quality = 1U;
+    }
+
+    // Two levels short in the 11-30 band keeps 80 percent and no bonus rows.
+    armorData.equipmentLevel = shieldData.equipmentLevel = 20;
+    check(0, 24, 40, 24);
+    armorData.equipmentLevel = shieldData.equipmentLevel = 1;
+
+    // Matrix key 3 holds a Gladiator cell below 100.
+    armorData.compatibility = shieldData.compatibility = 3;
+    check(20, 18, 30, 18);
+    armorData.compatibility = shieldData.compatibility = 0;
+
+    armorData.equipTribe = shieldData.equipTribe = 2;
+    check(0, 0, 0, 0);
+    CHECK_FALSE(IsItemCompatibleWithClassJob(character, bahamut::ClassId::Gla, bahamut::kNoClassId, armorData));
 }
 
 TEST_CASE("Stoneskin dispatch floors absorb with Enhanced Stoneskin", "[map][lua][action-values][physical-dispatch]")

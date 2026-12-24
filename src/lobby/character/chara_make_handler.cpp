@@ -153,7 +153,7 @@ LobbyCharaMakeAction ToAction(std::uint8_t command)
 
 [[nodiscard]] bool IsValidNamePart(std::string_view part)
 {
-    return part.size() >= 2 && part.size() <= 15 && std::all_of(part.begin(), part.end(), IsNameLetter);
+    return part.size() >= 3 && part.size() <= 15 && std::all_of(part.begin(), part.end(), IsNameLetter);
 }
 
 } // namespace
@@ -831,7 +831,7 @@ bool IsValidCharacterName(std::string_view name)
 
     // find matched the first space; any second space stays inside surname, where the
     // letter-only check rejects it. That pins a valid name to exactly two parts.
-    return IsValidNamePart(forename) && IsValidNamePart(surname) && forename.size() + surname.size() <= 20;
+    return IsValidNamePart(forename) && IsValidNamePart(surname);
 }
 
 } // namespace bahamut::lobby

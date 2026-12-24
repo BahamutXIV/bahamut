@@ -290,10 +290,10 @@ AllSaintsWakeResult MapRuntime::ApplyAllSaintsWakeOperation(const AllSaintsWakeR
 namespace
 {
 
-inline constexpr std::uint16_t kScenarioQuestSlotCount     = 16;
-inline constexpr std::uint16_t kQuestMessageCompleteTextId = 25086;
-inline constexpr std::uint16_t kQuestMessageAddTextId      = 25224;
-inline constexpr std::uint16_t kQuestMessageAbandonTextId  = 25236;
+inline constexpr std::uint16_t kQuestMessageCompleteTextId    = 25086;
+inline constexpr std::uint16_t kQuestMessageAddTextId         = 25224;
+inline constexpr std::uint16_t kQuestMessageJournalFullTextId = 25234;
+inline constexpr std::uint16_t kQuestMessageAbandonTextId     = 25236;
 
 [[nodiscard]] std::string_view validQuestTransitionCauses(
     MapLuaDispatchProvenance provenance)
@@ -1338,7 +1338,25 @@ bool MapRuntime::ApplyLuaPlayerAddQuest(
     std::optional<std::uint16_t> slot = findFreeScenarioQuestSlot(*session->character);
     if (!slot.has_value())
     {
-        return true;
+        const auto& held = session->character->scenarioQuests;
+        if (std::any_of(held.begin(), held.end(), [masked](const CharacterScenarioQuest& existing)
+                        {
+                            return (existing.questId & kCharacterScenarioQuestIdMask) == masked;
+                        }))
+        {
+            return true;
+        }
+        // questSilent covers only the acceptance lines, not the refusal.
+        return AppendLuaActionResult(
+            result,
+            status,
+            SendGameMessage(
+                status.sessionId,
+                kWorldMasterActorId,
+                kWorldMasterActorId,
+                kQuestMessageJournalFullTextId,
+                protocol::map::kMessageTypeSystem),
+            "PlayerAddQuest");
     }
 
     CharacterScenarioQuest quest;

@@ -38,6 +38,7 @@
 #include "tests/map/item_change_saves.h"
 #include "weapon_skill.h"
 #include "world_session_key.h"
+#include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
@@ -2977,6 +2978,78 @@ struct ProductionHookMobBattleRuntime : RecordingMobBattleCommandRuntime
         productionPlayerStatusHooks = true;
     }
 };
+
+TEST_CASE("Player auto attack dispatches quality and broken main-hand damage", "[map][map-runtime-mob]")
+{
+    constexpr std::uint32_t     kMainHandItemId = 6001U;
+    constexpr std::uint32_t     kMobActorId     = 0x900;
+    bahamut::map::CharacterCore character       = MakeCharacter();
+    character.statusEffects.clear();
+    for (bahamut::map::CharacterItemPackage& package : character.itemPackages)
+    {
+        if (package.packageId == bahamut::map::kCharacterItemPackageNormal)
+        {
+            package.items.push_back({ 7100U, kMainHandItemId, 1, 1 });
+            break;
+        }
+    }
+    PrimedMapRuntime<RecordingMobBattleCommandRuntime> primed(std::move(character));
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+
+    bahamut::map::MapSession* session = runtime.Sessions().GetSession(0x100);
+    BAHAMUT_REQUIRE((session != nullptr && session->character.has_value()), "auto-attack test session should resolve");
+
+    bahamut::map::MapLuaItemEntry mainHandItem;
+    mainHandItem.itemId            = kMainHandItemId;
+    mainHandItem.damageIntervalMs  = 2900U;
+    mainHandItem.weaponDamagePower = 40U;
+    mainHandItem.durability        = 100U;
+    luaRuntime.itemData            = mainHandItem;
+
+    bahamut::map::CharacterInventoryItem* owned = nullptr;
+    std::size_t                           index = 0;
+    for (bahamut::map::CharacterItemPackage& package : session->character->itemPackages)
+    {
+        for (std::size_t slot = 0; slot < package.items.size(); ++slot)
+        {
+            if (package.packageId == bahamut::map::kCharacterItemPackageNormal && package.items[slot].serverItemId == 7100U)
+            {
+                owned = &package.items[slot];
+                index = slot;
+            }
+        }
+    }
+    BAHAMUT_REQUIRE(owned != nullptr, "main hand should be owned");
+    owned->modifiers.emplace();
+    owned->modifiers->durability = 100U;
+    owned->quality               = 2U;
+    session->character->activeEquipment.entries.clear();
+    session->character->activeEquipment.entries.push_back({ 0U, 7100U, kMainHandItemId, index });
+
+    bahamut::map::MobState& mob = runtime.Mobs().GetOrCreate(kMobActorId);
+    mob.actorId                 = kMobActorId;
+    mob.classId                 = 2201407;
+    mob.zoneId                  = 23001;
+    mob.hpMax                   = 500;
+    mob.hp                      = 500;
+    mob.isHostile               = true;
+
+    session->isAutoAttackEnabled        = true;
+    session->attackTarget               = kMobActorId;
+    session->character->actorState      = bahamut::protocol::map::kSetActorStateActive;
+    luaRuntime.playerBattleActionAmount = 1U;
+
+    static_cast<void>(runtime.TickBattleCommandsAt(0x100, 2900U));
+    BAHAMUT_REQUIRE(luaRuntime.playerDispatchStats.size() == 1U, "intact swing should dispatch");
+    CHECK(luaRuntime.playerDispatchStats[0].sourceWeaponDamagePower == 42U);
+    CHECK_FALSE(luaRuntime.playerDispatchStats[0].sourceWeaponDisabled);
+
+    owned->modifiers->durability = 0U;
+    static_cast<void>(runtime.TickBattleCommandsAt(0x100, 5800U));
+    BAHAMUT_REQUIRE(luaRuntime.playerDispatchStats.size() == 2U, "broken swing should dispatch");
+    CHECK(luaRuntime.playerDispatchStats[1].sourceWeaponDamagePower == 0U);
+    CHECK(luaRuntime.playerDispatchStats[1].sourceWeaponDisabled);
+}
 
 TEST_CASE("Player auto attack emits hit text effect and state sync", "[map][map-runtime-mob]")
 {
@@ -9152,6 +9225,7 @@ TEST_CASE("MRD Overpower consumes the native cone and one catalog debit", "[map]
     addTarget(0x400C0094U, { 0.0, 5.01, 3.0, 0.0 });
     addTarget(0x400C0095U, { 0.0, 0.0, 6.0, 0.0 });
     addTarget(0x400C0096U, { 0.0, 0.0, -1.0, 0.0 });
+    addTarget(0x400C0097U, { 0.0, 0.0, 8.01, 0.0 });
     REQUIRE(runtime.TickMobAt(actor, 1000U).Succeeded());
     REQUIRE(caster.activeSkillRequest);
     CHECK(caster.activeSkillRequest->commandId == 27199U);
@@ -9159,19 +9233,19 @@ TEST_CASE("MRD Overpower consumes the native cone and one catalog debit", "[map]
     CHECK(caster.tp == 1000U);
     REQUIRE(runtime.TickMobAt(actor, 1000U).Succeeded());
     CHECK(caster.tp == 750U);
-    REQUIRE(lua.requests.size() == 3U);
+    REQUIRE(lua.requests.size() == 4U);
     std::vector<std::uint32_t> targets;
     for (const auto& request : lua.requests)
     {
         targets.push_back(request.targetActorId);
     }
     std::sort(targets.begin(), targets.end());
-    CHECK((targets == std::vector<std::uint32_t>{ 0x100U, 0x400C0091U, 0x400C0092U }));
+    CHECK((targets == std::vector<std::uint32_t>{ 0x100U, 0x400C0091U, 0x400C0092U, 0x400C0095U }));
     CHECK(caster.nextSkillMillis == 2000U);
     CHECK(caster.skillReadyAt.at(27199U) == 6000U);
     CHECK_FALSE(caster.activeSkillRequest);
     REQUIRE(runtime.TickMobAt(actor, 1001U).Succeeded());
-    CHECK(lua.requests.size() == 3U);
+    CHECK(lua.requests.size() == 4U);
 }
 
 TEST_CASE("MRD Heavy derives speed once and restores native profiles", "[map][mob][MRD90][effects][map-runtime-mob]")
@@ -10185,6 +10259,75 @@ constexpr std::uint32_t kVengeanceMobId = 0x902;
 }
 
 } // namespace
+
+TEST_CASE("Mob knockback skills carry their move code on landed hits", "[map][mob][map-runtime-mob]")
+{
+    using namespace bahamut::map;
+
+    struct Knockback
+    {
+        std::uint32_t commandId;
+        std::uint32_t moveBits;
+        double        units;
+    };
+
+    constexpr std::array<Knockback, 5> skills = { {
+        { 23079U, 0x1E00U, 10.0 },
+        { 23091U, 0x1E00U, 10.0 },
+        { 23167U, 0x1800U, 3.0 },
+        { 23362U, 0x1E00U, 10.0 },
+        { 23578U, 0x1E00U, 10.0 },
+    } };
+    const Knockback                    skill  = skills[GENERATE(0U, 1U, 2U, 3U, 4U)];
+    CAPTURE(skill.commandId);
+
+    constexpr std::uint32_t                            kActorId = 0x904U;
+    PrimedMapRuntime<RecordingMobBattleCommandRuntime> primed(MakeCharacter());
+    auto& [fixture, zones, lua, runtime] = primed;
+    auto* player                         = runtime.Sessions().GetSession(0x100U);
+    REQUIRE(player);
+    REQUIRE(player->character);
+    player->character->parameters.hp = player->character->parameters.hpMax = 500U;
+    player->character->position                                            = { 5.000, 0.000, 0.000, 0.000 };
+    RegisterGroundBlastSkill(runtime, skill.commandId, AoeRelation::AllCombatants);
+    auto& mob              = SeedGroundBlastCaster(runtime, kActorId, 0x100U);
+    mob.activeSkillRequest = MakeGroundBlastRequest(kActorId, 0x100U, skill.commandId, player->character->position);
+    mob.skillResolveMillis = 9000U;
+
+    // The effect id of the one result row the skill publishes.
+    const auto resolvedEffect = [&]
+    {
+        const auto tick = runtime.TickMobAt(kActorId, 9000U);
+        REQUIRE(tick.Succeeded());
+        std::size_t count  = 0U;
+        const auto  result = FindResultFrom(tick.clientSends, kActorId, count);
+        REQUIRE(count == 1U);
+        REQUIRE(result.has_value());
+        return ReadUInt32At(result->payload, bahamut::protocol::map::kCommandResultX01EffectIdOffset);
+    };
+
+    SECTION("a landed hit moves the target")
+    {
+        CHECK((resolvedEffect() & 0x3E00U) == skill.moveBits);
+        CHECK(player->character->position.x == Catch::Approx(5.0 + skill.units));
+    }
+    SECTION("a knockback immune target stays put")
+    {
+        // scripts/enum/modifier.lua KNOCKBACK_IMMUNE.
+        player->actorModifiers.push_back({ player->ActorId(), 130U, 1 });
+        CHECK((resolvedEffect() & 0x3E00U) != skill.moveBits);
+    }
+    SECTION("a blocked hit does not move the target")
+    {
+        lua.mobBattleActionDefense = 2U;
+        CHECK((resolvedEffect() & 0x3E00U) != skill.moveBits);
+    }
+    SECTION("a parried hit does not move the target")
+    {
+        lua.mobBattleActionDefense = 3U;
+        CHECK((resolvedEffect() & 0x3E00U) != skill.moveBits);
+    }
+}
 
 TEST_CASE("Vengeance counter joins the mob auto-attack result", "[map][mob][vengeance][map-runtime-mob]")
 {

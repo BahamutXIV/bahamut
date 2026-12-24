@@ -320,12 +320,16 @@ trust::View MapRuntime::BuildTrustView(const MapSession& trust, const std::uint6
         info.aoeRadius   = aoeType != 0U ? static_cast<float>(spec->aoeRange) : 0.0F;
         info.aoeOnCaster = aoeOrigin == 1U;
         info.aoeFriendly = IsFriendlyAoe(*spec);
-        info.statusId    = spec->statusId;
-        info.comboStep   = spec->comboStep;
-        info.comboNext1  = spec->comboId1;
-        info.comboNext2  = spec->comboId2;
-        info.sideMask    = NormalMobPositionMask(spec->positionBonus);
-        info.procOnly    = spec->procRequirement != 0U;
+        if (aoeType == 2U)
+        {
+            info.cone = CatalogConeArea(*spec);
+        }
+        info.statusId   = spec->statusId;
+        info.comboStep  = spec->comboStep;
+        info.comboNext1 = spec->comboId1;
+        info.comboNext2 = spec->comboId2;
+        info.sideMask   = NormalMobPositionMask(spec->positionBonus);
+        info.procOnly   = spec->procRequirement != 0U;
 
         std::uint32_t mpCost = spec->mpCost;
         if (kind == trust::ActionKind::Spell)

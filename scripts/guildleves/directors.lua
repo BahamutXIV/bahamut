@@ -8,9 +8,11 @@ local directors =
     PrivateGLBattleDetectNormal = bahamut.guildleve.startInPlace,
     PrivateGLBattleGatherNormal = bahamut.guildleve.startInPlace,
     PrivateGLBattleOrbNormal = bahamut.guildleve.startInPlace,
+    PrivateGLBattleRoundNormal = bahamut.guildleve.startInPlace,
     PrivateGLBattleSurviveNormal = bahamut.guildleve.startInPlace,
     PrivateGLBattleSweepNormal = bahamut.guildleve.startInPlace,
     PrivateGLBattleTutorial = bahamut.guildleve.startInPlace,
+    PrivateGLHarvestFindPoint = bahamut.guildleve.startInPlace,
 }
 
 -- Retail writes startTime with no client event start on the Director, so main starts the run

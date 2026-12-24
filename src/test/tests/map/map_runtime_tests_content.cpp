@@ -8174,7 +8174,7 @@ void ExerciseGuildleveCampEntry(const std::uint16_t guildleveId, const bool prob
     CHECK(firstSession->character->regionalGuildleves.front().state == bahamut::map::CharacterRegionalGuildleve::AttemptState::Active);
     constexpr std::uint32_t kBackdatedSeconds = 7;
     std::uint32_t           backdatedStart    = 0;
-    if (probeRewardElapsed)
+    if (probeRewardElapsed || claimAtCamp)
     {
         // Age the run so the elapsed seconds differ from zero and from any absolute timestamp.
         backdatedStart = firstSession->character->regionalGuildleves.front().startTime - kBackdatedSeconds;
@@ -8477,6 +8477,22 @@ void ExerciseGuildleveCampEntry(const std::uint16_t guildleveId, const bool prob
         REQUIRE(talk.succeeded);
         CHECK(firstSession->character->regionalGuildleves.front().rewardClaimed);
         CHECK(gil() == gilBefore + saved);
+        // The camp claim shows the saved clear time, not 0:00.
+        const auto shown = std::find_if(talk.clientSends.begin(), talk.clientSends.end(), [](const auto& packet)
+                                        {
+                                            if (packet.opcode != static_cast<std::uint16_t>(bahamut::protocol::MapServerOpcode::RunEventFunction) || packet.payload.size() < 0x49U)
+                                            {
+                                                return false;
+                                            }
+                                            const auto name  = packet.payload.begin() + 0x29;
+                                            const auto limit = std::find(name, name + 0x20, std::uint8_t{ 0 });
+                                            return std::string(name, limit) == "eventGuildleveReward";
+                                        });
+        REQUIRE(shown != talk.clientSends.end());
+        const auto shownArgs = bahamut::map::DecodeLuaParams(std::span<const std::uint8_t>(shown->payload).subspan(0x49));
+        REQUIRE(shownArgs.Succeeded());
+        REQUIRE(shownArgs.arguments.size() >= 2);
+        CHECK(shownArgs.arguments[1].numberValue >= static_cast<double>(kBackdatedSeconds));
         // Closing the reward window ends the run.
         REQUIRE(first.UpdateEvent(camp, 2, { 0x0f }).succeeded);
         CHECK(first.FindDirector("Guildleve/PrivateGLBattleSweepNormal") == 0);
@@ -10117,7 +10133,7 @@ static std::uint32_t EnterRegionalGuildleve(bahamut::test::TestApplication& app,
     REQUIRE(player.UpdateEvent(camp, 2, { 0x00, 0, 0, 0, 3, 0x0f }).succeeded);
     // The Director class follows the leve's objective.
     std::uint32_t master = 0;
-    for (const char* name : { "Guildleve/PrivateGLBattleSweepNormal", "Guildleve/PrivateGLBattleGatherNormal", "Guildleve/PrivateGLBattleOrbNormal", "Guildleve/PrivateGLBattleSurviveNormal", "Guildleve/PrivateGLBattleDetectNormal" })
+    for (const char* name : { "Guildleve/PrivateGLBattleSweepNormal", "Guildleve/PrivateGLBattleGatherNormal", "Guildleve/PrivateGLBattleOrbNormal", "Guildleve/PrivateGLBattleSurviveNormal", "Guildleve/PrivateGLBattleDetectNormal", "Guildleve/PrivateGLHarvestFindPoint", "Guildleve/PrivateGLBattleRoundNormal" })
     {
         if (master == 0)
         {
@@ -10368,6 +10384,33 @@ TEST_CASE("Detect and Survive Guildleves show their kill rows", "[map][guildleve
     REQUIRE(relog.succeeded);
     CHECK(SendsProperty(relog.zoneInClientSends, "work.surviveTime"));
     CHECK(SendsProperty(relog.zoneInClientSends, "work.surviveStartTime"));
+}
+
+TEST_CASE("Round Guildleves send their fifth row counters", "[map][guildleve][lua][database][map-runtime-content]")
+{
+    bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    bahamut::test::TestPlayer      player(app, 0x100);
+    static_cast<void>(EnterRegionalGuildleve(app, player, 11707, 1280039, "Halatali_Aetherytegate", "eastern_thanalan"));
+    ContentBeat(player);
+    ContentBeat(player);
+    const auto* session = app.Runtime().Sessions().GetSession(0x100);
+    REQUIRE(session);
+    const auto held = std::find_if(session->directors.begin(), session->directors.end(), [](const auto& row)
+                                   {
+                                       return row.isOwned && row.guildleve.has_value();
+                                   });
+    REQUIRE(held != session->directors.end());
+    CHECK(held->scriptPath == "Guildleve/PrivateGLBattleRoundNormal");
+    CHECK_FALSE(held->guildleve->detectNumber);
+    REQUIRE(held->guildleve->roundCount);
+    CHECK(held->guildleve->roundCount->passed == 0);
+    CHECK(held->guildleve->roundCount->total == 4);
+
+    // A zone-in carries the held counter again.
+    REQUIRE(app.Runtime().ProcessSessionEnd(bahamut::ipc::SessionEnd{ 0x100, MakeDestination(0) }).Succeeded());
+    const auto relog = player.Login();
+    REQUIRE(relog.succeeded);
+    CHECK(SendsProperty(relog.zoneInClientSends, "work.roundNumberMax"));
 }
 
 // The hunts whose rosters took Bahamut-authored spawn rows.
@@ -13535,10 +13578,18 @@ TEST_CASE("Guildleve land depletion clears its marker before removal", "[map][gu
     CAPTURE(guildleveId);
     bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
     bahamut::test::TestPlayer      player(app, 0x100);
-    static_cast<void>(EnterBloodshoreGuildleve(app, player, guildleveId));
-    auto* session = app.Runtime().Sessions().GetSession(player.SessionId());
+    const auto                     master  = EnterBloodshoreGuildleve(app, player, guildleveId);
+    auto*                          session = app.Runtime().Sessions().GetSession(player.SessionId());
     REQUIRE(session);
     REQUIRE_FALSE(session->contentAreas.empty());
+    // A point-search leve counts on its fourth objective row.
+    const auto director = std::find_if(session->directors.begin(), session->directors.end(), [master](const auto& row)
+                                       {
+                                           return row.actorId == master;
+                                       });
+    REQUIRE(director != session->directors.end());
+    REQUIRE(director->guildleve);
+    CHECK((director->guildleve->uiState == std::array<std::uint8_t, 4>{ 0, 0, 0, 1 }));
     // The area's result waiter stays parked while the strike timers run beside it.
     REQUIRE(session->backgroundCoroutineWait);
     REQUIRE(session->backgroundCoroutineWait->waitKind == MapCoroutineWaitKind::Signal);

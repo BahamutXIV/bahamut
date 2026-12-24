@@ -3,6 +3,7 @@
 
 #include "actor/character_state.h"
 #include "actor/player_registry.h"
+#include "actor/quest_state.h"
 #include "actor/status_effect_container.h"
 #include "actor/system_actor_spawn.h"
 #include "battle/combat_status.h"
@@ -854,10 +855,34 @@ std::optional<std::int32_t> MapLuaHandleResolver::Impl::CurrentCharVar(const std
     return std::nullopt;
 }
 
+bool MapLuaHandleResolver::Impl::QuestJournalFull(std::uint64_t questId) const
+{
+    questId &= kQuestIdMask;
+    if (questAdditions.count(questId) != 0 || !context.session.character.has_value())
+    {
+        return false;
+    }
+    std::size_t held = questAdditions.size();
+    for (const CharacterScenarioQuest& quest : context.session.character->scenarioQuests)
+    {
+        const std::uint64_t heldId = quest.questId & kQuestIdMask;
+        if (questTombstones.count(heldId) != 0)
+        {
+            continue;
+        }
+        if (heldId == questId)
+        {
+            return false;
+        }
+        ++held;
+    }
+    return held >= kScenarioQuestSlotCount;
+}
+
 void MapLuaHandleResolver::Impl::AddQuestAddition(std::uint64_t questId) const
 {
     questId &= kQuestIdMask;
-    if (questAdditions.count(questId) != 0)
+    if (questAdditions.count(questId) != 0 || QuestJournalFull(questId))
     {
         return;
     }

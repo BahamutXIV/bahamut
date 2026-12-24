@@ -4,35 +4,34 @@
 
 local walkthrough = require('tests/helpers/walkthrough')
 
--- Load only what a filtered run is missing. Reloading an enum drops the helpers
--- that globals add to the same table.
-for table_, file in pairs(
-    {
-        item              = 'item',
-        enpcClass         = 'enpc_class',
-        inventoryLocation = 'inventory_location',
-        invError          = 'inv_error',
-        messageType       = 'message_type',
-        gameMessage       = 'game_message',
-    }) do
-    if not bahamut[table_] then
-        dofile('scripts/enum/' .. file .. '.lua')
+-- Other specs reload enums, and reloading one drops the helpers that globals add
+-- to the same table. So this runs again wherever those tables are read.
+local function loadGameTables()
+    for table_, file in pairs(
+        {
+            item              = 'item',
+            enpcClass         = 'enpc_class',
+            inventoryLocation = 'inventory_location',
+            invError          = 'inv_error',
+            messageType       = 'message_type',
+            gameMessage       = 'game_message',
+        }) do
+        if not bahamut[table_] then
+            dofile('scripts/enum/' .. file .. '.lua')
+        end
     end
-end
 
--- Another spec can reload the enum after this file loads, so this is also checked
--- right before a template runs.
-local function loadSealHelpers()
-    if not (bahamut.grandCompany and bahamut.grandCompany.checkSeals) then
+    local company = bahamut.grandCompany
+    if not (company and company.sealItem and company.checkSeals) then
         dofile('scripts/enum/grand_company.lua')
         dofile('scripts/globals/grand_company.lua')
     end
 end
 
-loadSealHelpers()
+loadGameTables()
 
 local function loadTemplate(name, callClientFunction)
-    loadSealHelpers()
+    loadGameTables()
 
     local chunk = assert(loadfile('scripts/actor_templates/populace/' .. name .. '.lua'))
     setfenv(chunk, setmetatable(
@@ -81,6 +80,8 @@ describe('Populace Caravan Adviser', function()
 end)
 
 describe('Populace Special Event Cryer', function()
+    loadGameTables()
+
     local company = bahamut.grandCompany.MAELSTROM
     local crystal = bahamut.item.OVER_ASPECTED_CRYSTAL
     local cluster = bahamut.item.OVER_ASPECTED_CLUSTER

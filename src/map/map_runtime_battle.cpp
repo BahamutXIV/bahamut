@@ -1957,7 +1957,7 @@ MapBattleCommandTickResult MapRuntime::ResolveWeaponSkillOrAbility(
                     // A missed weaponskill opens the attacker's timing command window.
                     if (!luaRow.landed && casterSession != nullptr &&
                         prevRequest.commandType == BattleCommandType::WeaponSkill &&
-                        luaRow.targetActorId == prevRequest.targetActorId)
+                        !aoeTargets.empty() && luaRow.targetActorId == aoeTargets.front())
                     {
                         SetTimingCommandFlag(*casterSession, TimingCommandFlag::Miss, CurrentMillisecondsUtc());
                     }

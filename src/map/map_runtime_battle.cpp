@@ -717,7 +717,8 @@ struct LiveMpRule
                                                         : LookAtRotation(caster.x, caster.z, target.x, target.z);
 }
 
-// The primary target occupies one of the eight area slots.
+// The primary target occupies one of the eight area slots. A cone holds it only
+// when the sector covers it, so a cone may return no targets.
 std::vector<std::uint32_t> collectAoeTargets(
     const MapSessionContainer&  sessions,
     const MobRegistry&          mobs,
@@ -729,8 +730,12 @@ std::vector<std::uint32_t> collectAoeTargets(
     const MapPartyState*        partyOnly = nullptr)
 {
     constexpr std::size_t      kMaxAoeTargets = 8;
+    const bool                 cone           = spec.aoeType == 2U && spec.aoeConeAngle > 0.0F && spec.aoeRange != 0U;
     std::vector<std::uint32_t> ids;
-    ids.push_back(primaryTargetId);
+    if (!cone)
+    {
+        ids.push_back(primaryTargetId);
+    }
     if (spec.aoeType == 0U || spec.aoeRange == 0U)
     {
         return ids;
@@ -765,7 +770,7 @@ std::vector<std::uint32_t> collectAoeTargets(
             snapshot = player->character->position;
         }
     }
-    if (spec.aoeType == 2U && spec.aoeConeAngle > 0.0F)
+    if (cone)
     {
         // The apex is the caster; a queue snapshot already holds the facing.
         CharacterPosition apex = snapshot;
@@ -803,19 +808,23 @@ std::vector<std::uint32_t> collectAoeTargets(
                 primaryTargetId, TargetContext::Zone, origin, static_cast<double>(spec.aoeRange), filter, battle::HeightBand(spec.rangeHeight));
         }
     }
-    std::erase_if(found, [primaryTargetId](const ActorHandle& target)
-                  {
-                      return target.actorId == primaryTargetId;
-                  });
+    if (!cone)
+    {
+        std::erase_if(found, [primaryTargetId](const ActorHandle& target)
+                      {
+                          return target.actorId == primaryTargetId;
+                      });
+    }
     if (partyOnly != nullptr)
     {
         // Filter before the slot cap so bystanders and allied battle NPCs
         // listed in the party cannot crowd out player members.
-        std::erase_if(found, [partyOnly](const ActorHandle& target)
+        std::erase_if(found, [partyOnly, primaryTargetId](const ActorHandle& target)
                       {
-                          return target.kind != TargetKind::Player ||
-                                 std::find(partyOnly->memberActorIds.begin(), partyOnly->memberActorIds.end(), target.actorId) ==
-                                     partyOnly->memberActorIds.end();
+                          return target.actorId != primaryTargetId &&
+                                 (target.kind != TargetKind::Player ||
+                                  std::find(partyOnly->memberActorIds.begin(), partyOnly->memberActorIds.end(), target.actorId) ==
+                                      partyOnly->memberActorIds.end());
                       });
     }
     find.LimitAreaTargets(found, snapshot, primaryTargetId);

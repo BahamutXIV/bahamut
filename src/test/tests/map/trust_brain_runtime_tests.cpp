@@ -735,3 +735,60 @@ TEST_CASE("Trust orders refuse what is not a trust or has no target", "[map][tru
     CHECK_FALSE(world.runtime.OrderTrust(world.trustId, TrustOrderKind::Attack, 0U, 0.0F));
     CHECK_FALSE(world.runtime.OrderTrust(world.trustId, TrustOrderKind::Guard, 0U, -1.0F));
 }
+
+TEST_CASE("A trust judges a follow-up's cone by the shape its combo override leaves", "[map][trust][trust-brain-runtime][trust-adapter]")
+{
+    // Ids with no declared script metadata, so each spec is exactly what is registered here.
+    constexpr std::uint32_t kOpener   = 60001U;
+    constexpr std::uint32_t kFollowUp = 60002U;
+    const bool              dropsCone = GENERATE(true, false);
+    CAPTURE(dropsCone);
+    BrainWorld world(ClassId::Arc, kOpener);
+    world.runtime.Commands().levelIndex.Add(ClassId::Arc, 1U, kFollowUp);
+    world.runtime.Commands().availabilityIndex.Add(ClassId::Arc, 1U, kFollowUp);
+    world.Trust().character->acquiredCommands = { kOpener, kFollowUp };
+
+    BattleCommandSpec opener;
+    opener.commandType = BattleCommandType::WeaponSkill;
+    opener.tpCost      = 1000U;
+    opener.range       = 20U;
+    opener.rangeHeight = 10U;
+    opener.comboStep   = 1U;
+    opener.comboId1    = kFollowUp;
+    opener.scriptName  = "fixture"; // the recorder sees scripted commands
+    static_cast<void>(world.runtime.BattleCommands().Register(kOpener, opener));
+    BattleCommandSpec followUp = opener;
+    followUp.comboStep         = 2U;
+    followUp.comboId1          = 0U;
+    followUp.range             = 20U;
+    followUp.aoeType           = 2U;
+    followUp.aoeRange          = 5U;
+    followUp.aoeConeAngle      = 0.5F;
+    if (dropsCone)
+    {
+        BattleAoeOverride single;
+        single.onCombo       = true;
+        followUp.aoeOverride = single;
+    }
+    static_cast<void>(world.runtime.BattleCommands().Register(kFollowUp, followUp));
+
+    // The archer stands inside the command range and beyond the cone.
+    static_cast<void>(PlaceTrustFacingMob(world, 11.0));
+    world.runtime.Mobs().GetOrCreate(kMobId).noMove = true;
+    MapSession& trust                               = world.Trust();
+    trust.lastBattleCommandId                       = kOpener;
+    // Admission reads the wall clock, which the fake clock runs ahead of.
+    trust.lastBattleCommandAtMs = WallClockMillis();
+    constexpr auto kCombo       = static_cast<std::uint32_t>(bahamut::StatusEffect::Combo);
+    REQUIRE(world.runtime.AddActorStatusEffect(world.trustId, trust.ActorId(), kCombo, 1U, 0U, 12U, 0U).Succeeded());
+
+    // The archer takes its spot and draws its weapon before the first result, inside the combo window.
+    world.Advance(6000U);
+
+    CHECK((world.lua.Count(world.trustId, kFollowUp, kMobId) > 0U) == dropsCone);
+    // A skipped follow-up leaves the trust free to use the rest of its bar.
+    if (!dropsCone)
+    {
+        CHECK(world.lua.Count(world.trustId, kOpener, kMobId) > 0U);
+    }
+}

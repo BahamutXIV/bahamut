@@ -259,6 +259,22 @@ trust::View MapRuntime::BuildTrustView(const MapSession& trust, const std::uint6
         }
     }
 
+    // The combo chain: the last combo action while its status and window hold. Admission checks
+    // the same conditions against the wall clock.
+    std::optional<BattleCommandSpec> comboLast;
+    if (trust.lastBattleCommandId != 0U && nowMillis >= trust.lastBattleCommandAtMs &&
+        nowMillis - trust.lastBattleCommandAtMs <= 12000U &&
+        trust.statusEffects.HasActiveStatus(static_cast<std::uint32_t>(bahamut::StatusEffect::Combo), nowMillis))
+    {
+        const std::optional<BattleCommandSpec> last =
+            battleCommandRegistry_.Lookup(static_cast<std::uint16_t>(trust.lastBattleCommandId));
+        if (last.has_value() && last->comboStep > 0U)
+        {
+            view.comboFromActionId = trust.lastBattleCommandId;
+            comboLast              = last;
+        }
+    }
+
     // The kit: acquired commands the trust's class or job may use, from the registry rows.
     const CharacterCore& character = *trust.character;
     const ClassId        mainClass = character.parameters.mainSkill;
@@ -320,7 +336,13 @@ trust::View MapRuntime::BuildTrustView(const MapSession& trust, const std::uint6
         info.aoeRadius   = aoeType != 0U ? static_cast<float>(spec->aoeRange) : 0.0F;
         info.aoeOnCaster = aoeOrigin == 1U;
         info.aoeFriendly = IsFriendlyAoe(*spec);
-        if (aoeType == 2U)
+        // A follow-up whose combo override drops the cone reaches its target as admitted.
+        const bool comboDropsCone =
+            comboLast.has_value() && (comboLast->comboId1 == commandId || comboLast->comboId2 == commandId) &&
+            spec->aoeOverride.has_value() && spec->aoeOverride->onCombo && spec->aoeOverride->shape != 2U &&
+            (spec->aoeOverride->requiredTrait == 0U ||
+             HasPlayerTrait(character, commandAcquisition_, spec->aoeOverride->requiredTrait));
+        if (aoeType == 2U && !comboDropsCone)
         {
             info.cone = CatalogConeArea(*spec);
         }
@@ -359,20 +381,6 @@ trust::View MapRuntime::BuildTrustView(const MapSession& trust, const std::uint6
         }
         info.mpCost = static_cast<std::uint16_t>(std::min<std::uint32_t>(mpCost, 0xFFFFU));
         view.actions.push_back(info);
-    }
-
-    // The combo chain: the last combo action while its status and window hold. Admission checks
-    // the same conditions against the wall clock.
-    if (trust.lastBattleCommandId != 0U && nowMillis >= trust.lastBattleCommandAtMs &&
-        nowMillis - trust.lastBattleCommandAtMs <= 12000U &&
-        trust.statusEffects.HasActiveStatus(static_cast<std::uint32_t>(bahamut::StatusEffect::Combo), nowMillis))
-    {
-        const std::optional<BattleCommandSpec> last =
-            battleCommandRegistry_.Lookup(static_cast<std::uint16_t>(trust.lastBattleCommandId));
-        if (last.has_value() && last->comboStep > 0U)
-        {
-            view.comboFromActionId = trust.lastBattleCommandId;
-        }
     }
 
     const BattleCommandStateMachine& machine = trust.activeBattleCommand;

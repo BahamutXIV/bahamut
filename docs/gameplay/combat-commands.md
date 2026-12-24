@@ -129,6 +129,14 @@ monster skill with a cone area turns the monster to its target and resolves the
 catalog cone unless its behavior data declares another area. A scripted ground
 blast follows its aimed facing.
 
+A player cone or monster skill cone hits its selected target only when the
+sector covers it. A turned or rear cone can miss the target it was aimed at,
+and a cone can miss a target beyond its radius that is still within command
+range. A player command whose cone covers nobody is still spent and sends a
+result with no rows. A monster's own cone skill that covers nobody is dropped
+with no result or cost, and its recast still runs.
+A trust does not choose a weaponskill whose cone would not cover its target.
+
 A weaponskill requested from passive stance draws the weapon only once it is
 admitted. A refused weaponskill leaves the weapon sheathed.
 
@@ -560,13 +568,13 @@ HP absorb emits a drain heal row. MP and TP absorb have no established
 message packet contract. Mob status writes emit a `0x0179` snapshot on the
 command channel. Player status changes reach the party roster, with nearby
 visibility scoping unknown. Area commands use `TargetFind` for circles,
-cones, and oriented boxes. Player and mob areas keep the primary target
+cones, and oriented boxes. Circle and box areas keep the primary target
 when present, then the nearest actors to the area center, up to eight
-targets. Equal distances sort by actor ID. Boxes use the catalog minimum
-and maximum forward distances, width, height, and rotation. A zero height
-leaves the vertical span unrestricted. The telegraph origin stays at its
-queued position when the target moves during
-the cast.
+targets. A cone keeps the primary target first only when it covers it. Equal
+distances sort by actor ID. Boxes use the catalog minimum and maximum forward
+distances, width, height, and rotation. A zero height leaves the vertical span
+unrestricted. The telegraph origin stays at its queued position when the
+target moves during the cast.
 
 Blizzara (27309) hits enemies in a circle of radius 8 around the caster and
 needs no selected target. A mob casts it at a foe within 8. Protect (27351)

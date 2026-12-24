@@ -1882,18 +1882,24 @@ private:
                            });
     }
 
-    // A self-aimed area passes admission at any distance, so its reach is checked here.
+    // Admission passes a self-aimed area at any distance, and a cone at a foe in command range that its
+    // sector may not cover, so reach is checked here.
     [[nodiscard]] bool Reaches(const ActionInfo& action, const MobView& mob) const
     {
-        if (action.target != ActionTarget::Self || action.aoeRadius <= 0.0F)
+        const bool self = action.target == ActionTarget::Self;
+        if (action.aoeRadius <= 0.0F)
         {
             return true;
         }
         if (action.cone.angle > 0.0)
         {
-            return ConeAreaGap(action.cone, self_.rotation, mob.position.x - self_.position.x, mob.position.z - self_.position.z) <= mob.bodyRadius;
+            const double dx = mob.position.x - self_.position.x;
+            const double dz = mob.position.z - self_.position.z;
+            // A targeted cone points from the trust to its foe.
+            const double facing = self ? self_.rotation : std::atan2(dx, dz);
+            return ConeAreaGap(action.cone, facing, dx, dz) <= mob.bodyRadius;
         }
-        return HorizontalDistance(self_.position, mob.position) - mob.bodyRadius <= action.aoeRadius;
+        return !self || HorizontalDistance(self_.position, mob.position) - mob.bodyRadius <= action.aoeRadius;
     }
 
     // Live combo follow-up first; else an opener: one the target does not carry yet, then one that starts a

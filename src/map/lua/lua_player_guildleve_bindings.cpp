@@ -404,34 +404,6 @@ ArmResult CallEntityScope::CallGuildleveJournalArms() const
         const auto first = IsFirstClaimedCompletion(character->id, *guildleveId, 0);
         return first ? LuaHandleValue(!*first) : LuaHandleValue();
     }
-    if (isPlayer && name == "evaluateGuildleveHistory")
-    {
-        const auto* owner = FindStaticActorEntry(impl_->context.worldActors, session.currentEventOwner);
-        if (owner == nullptr)
-        {
-            owner = FindStaticActorEntry(impl_->context.staticActors, session.currentEventOwner);
-        }
-        if (!arguments.empty() || owner == nullptr || !owner->classPath.ends_with("/PopulaceGuildlevePublisher"))
-        {
-            return LuaHandleValue();
-        }
-        const auto evaluated = EvaluateGuildlevePublisherHistory(character->id);
-        if (!evaluated.saveResult.Succeeded())
-        {
-            return LuaHandleValue();
-        }
-        // Only this saved native operation can emit the journal cache.
-        std::vector<LuaHandleValue> slots;
-        for (const auto slot : evaluated.clearedSlots)
-        {
-            slots.emplace_back(static_cast<double>(slot));
-        }
-        if (!slots.empty())
-        {
-            impl_->Record(LuaHandleKey::Entity(key), "publishClearedGuildleves", slots);
-        }
-        return MakeHandleTable({ { "cleared", static_cast<double>(evaluated.clearedSlots.size()) } });
-    }
     if (isPlayer && (name == "getGuildleveHistoryBonus" || name == "acceptGuildleveHistoryBonus"))
     {
         const auto* owner = FindStaticActorEntry(impl_->context.worldActors, session.currentEventOwner);

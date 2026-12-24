@@ -117,6 +117,8 @@ describe('regional Guildleve publisher faction route', function()
         assert(cards[3] == 1004 and cards[4] == nil, 'only the level 30 card is shown')
         local accepted = entries(log, 'accept')[1]
         assert(accepted[2] == 62 and accepted[3] == 1 and accepted[4] == 1004)
+        local detail = entries(log, 'client', 'eventTalkDetail')[1]
+        assert(detail[11] == nil, 'a non-nil A9 makes the publisher quote a history bonus')
     end)
 
     it('keeps the original positions when the level filter leaves holes', function()

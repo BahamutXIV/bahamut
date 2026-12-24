@@ -109,8 +109,6 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field equipAbility fun(widgetSlot: integer, commandId: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp
----@field evaluateGuildleveHistory fun(): table|nil # Only valid during a guildleve publisher event. Returns a table whose cleared field counts the removed plates, or nil when refused.
--- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field examinePlayer fun(target: BahamutActor|BahamutPlayer|integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field ferryCommand fun(operation: string, actorClassId?: integer): { status: string, departure: integer } # Ferry crossing command from a boarding or deck NPC event. register (with the boarding actor class) answers registered or waiting, cancel answers cancelled or none, leave answers left; anything else is refused. departure is the sailing's unix second, 0 when none.

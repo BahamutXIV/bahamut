@@ -541,11 +541,18 @@ TEST_CASE("Player init builds default command acquired properties", "[map][playe
 
     std::optional<PropertyView> additional0;
     const auto*                 additional0Packet = FindPacketWithProperty(plan, "charaWork.additionalCommandAcquired[0]", additional0);
-    INFO("Cover is unlearned; the unassigned element 35 retains its existing true value");
+    INFO("Cover and Fingerprints of the Gods are unlearned");
     REQUIRE(additional0Packet != nullptr);
     REQUIRE(additional0Packet->payload[additional0->valueOffset] == 0);
     BAHAMUT_REQUIRE((commandAcquiredPacket != nullptr && commandAcquired.has_value() && commandAcquiredPacket->payload[commandAcquired->valueOffset] == 1), "GLA hotbar command 27150 should derive commandAcquired[1150]");
-    BAHAMUT_REQUIRE((additional35Packet != nullptr && additional35.has_value() && additional35Packet->payload[additional35->valueOffset] == 1), "default command acquired properties should write final additional command flag");
+    BAHAMUT_REQUIRE((additional35Packet != nullptr && additional35.has_value() && additional35Packet->payload[additional35->valueOffset] == 0), "an unlearned Fingerprints of the Gods should not be listed");
+
+    character.acquiredCommands          = { 29742 };
+    const auto                  learned = bahamut::map::BuildInitialPlayerInitPlan(character);
+    std::optional<PropertyView> learned35;
+    const auto*                 learnedPacket = FindPacketWithProperty(learned, "charaWork.additionalCommandAcquired[35]", learned35);
+    REQUIRE(learnedPacket != nullptr);
+    REQUIRE(learnedPacket->payload[learned35->valueOffset] == 1);
 }
 
 TEST_CASE("Job action catalog matches evidence", "[map][player-init]")

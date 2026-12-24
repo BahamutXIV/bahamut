@@ -851,6 +851,53 @@ TEST_CASE("Sitting to passive publishes the state trio", "[map][map-runtime-acto
     BAHAMUT_REQUIRE((ReadUInt32At(result.clientSends[2].payload, bahamut::protocol::map::kCommandResultX01TargetIdOffset) == 0x100U && ReadUInt32At(result.clientSends[2].payload, bahamut::protocol::map::kCommandResultX01EffectIdOffset) == 1U && result.clientSends[2].payload[bahamut::protocol::map::kCommandResultX01HitNumOffset] == 1U), "sit-to-passive X01 should retain its single self-hit row");
 }
 
+TEST_CASE("Mount family and rental expiry reach visible peers", "[map][mount][map-runtime-actor-lifecycle]")
+{
+    std::vector<bahamut::test::TestChar> characters;
+    auto                                 character = MakeCharacter();
+    character.actorState                           = bahamut::protocol::map::kSetActorStatePassive;
+    characters.push_back(bahamut::test::TestChar::Create(std::move(character)));
+    auto                           zones = MakeZoneRegistry();
+    bahamut::map::SeededMapRuntime runtime(zones);
+    PrimeLoggedInRuntime(runtime);
+    PrimeSecondSession(characters, runtime, 0x200);
+    for (const std::uint32_t sessionId : { 0x100U, 0x200U })
+    {
+        const auto arrived = BuildZoneInCompletePacket(sessionId, 1, 0);
+        REQUIRE(arrived.has_value());
+        REQUIRE(ProcessClientPacket(runtime, *arrived).Succeeded());
+    }
+    auto* owner    = runtime.Sessions().GetSession(0x100);
+    auto* observer = runtime.Sessions().GetSession(0x200);
+    REQUIRE(owner != nullptr);
+    REQUIRE(observer != nullptr);
+    observer->knownPlayerActorIds = { owner->ActorId() };
+    static_cast<void>(runtime.DrainPendingSessionSends(0x200));
+
+    const auto received = [](const auto& packets, bahamut::protocol::MapServerOpcode opcode)
+    {
+        return std::any_of(packets.begin(), packets.end(), [opcode](const auto& packet)
+                           {
+                               return HasOpcode(packet, opcode);
+                           });
+    };
+
+    const auto goobbue = runtime.SetPlayerMountState(0x100, bahamut::map::kCharacterMountStateGoobbue);
+    REQUIRE(goobbue.Succeeded());
+    runtime.MirrorPeerVisibleSends(0x100, goobbue.clientSends);
+    auto seen = runtime.DrainPendingSessionSends(0x200);
+    CHECK(received(seen, bahamut::protocol::MapServerOpcode::SetCurrentMountGoobbue));
+    CHECK_FALSE(received(seen, bahamut::protocol::MapServerOpcode::VehicleGrade));
+
+    owner->character->chocobo.mountState       = bahamut::map::kCharacterMountStateChocobo;
+    owner->character->chocobo.rentalExpireTime = 1U;
+    owner->character->actorState               = bahamut::protocol::map::kSetActorStateMounted;
+    runtime.TickWorld(2000U);
+    seen = runtime.DrainPendingSessionSends(0x200);
+    CHECK(received(seen, bahamut::protocol::MapServerOpcode::SetActorState));
+    CHECK_FALSE(received(seen, bahamut::protocol::MapServerOpcode::SetHasChocobo));
+}
+
 TEST_CASE("Tool draw and sheathe publish state and position to visible peers", "[map][gathering][crafting][map-runtime-actor-lifecycle]")
 {
     std::vector<bahamut::test::TestChar> characters;

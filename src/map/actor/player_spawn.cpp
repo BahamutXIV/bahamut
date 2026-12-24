@@ -216,7 +216,7 @@ inline constexpr CommandPalettePacketDefinition kCommandPalettePackets[] = {
             PlayerSpawnEntryKind::SetCurrentMountChocoboPacket,
             protocol::map::BuildChocoboGradePacket(
                 character.id,
-                chocobo.chocoboAppearance.value_or(0),
+                chocobo.rentalExpireTime != 0U ? std::uint8_t{ 0 } : chocobo.chocoboAppearance.value_or(0),
                 chocobo.rentalExpireTime,
                 chocobo.rentalMinLeft));
     }

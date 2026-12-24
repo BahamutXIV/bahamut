@@ -687,9 +687,10 @@ EventRuntimeResult MapRuntime::SetPlayerMountState(
             entitlementPacket      = protocol::map::BuildSetHasChocoboPacket(character.id, true);
         }
         needsAppearancePacket = true;
-        appearancePacket      = protocol::map::BuildChocoboGradePacket(
+        // The client drops the rental timer unless the grade is 0.
+        appearancePacket = protocol::map::BuildChocoboGradePacket(
             character.id,
-            character.chocobo.chocoboAppearance.value_or(0),
+            rentalExpireTime != 0U ? std::uint8_t{ 0 } : character.chocobo.chocoboAppearance.value_or(0),
             rentalExpireTime,
             rentalMinLeft);
     }

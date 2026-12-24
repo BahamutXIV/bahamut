@@ -2812,14 +2812,13 @@ class DbToolTests(unittest.TestCase):
         for action_id, radians, _ in module.CHANGES:
             database.execute("INSERT INTO actions VALUES (?, ?)", (action_id, radians))
         database.execute("UPDATE actions SET aoe_cone_angle = 0.4 WHERE id = 23022")
-        database.execute("INSERT INTO actions VALUES (23123, 1)")
         cursor = database.cursor()
 
         self.assertTrue(module.needs_to_run(cursor))
         module.migrate(cursor, None)
         self.assertFalse(module.needs_to_run(cursor))
         expected = {action_id: value for action_id, _, value in module.CHANGES}
-        expected.update({23022: 0.4, 23123: 1})
+        expected.update({23022: 0.4})
         self.assertEqual(dict(database.execute("SELECT * FROM actions")), expected)
 
     def test_cone_rows_hold_their_angle_as_a_fraction_of_pi(self) -> None:
@@ -2832,8 +2831,7 @@ class DbToolTests(unittest.TestCase):
         }
         self.assertEqual(len(cones), actions.count("@AOE_TYPE_CONE, "))
         self.assertGreater(len(cones), 40)
-        # Romp holds 1, whose unit is not established.
-        self.assertEqual(cones.pop(23123), 1)
+        self.assertEqual(cones[23123], 0.6666682)
         for action_id, angle in cones.items():
             self.assertTrue(0 < angle < 1, (action_id, angle))
 

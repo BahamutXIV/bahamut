@@ -1,8 +1,8 @@
-"""Convert cone angles held in radians to fractions of pi."""
+"""Convert cone angles to fractions of pi."""
 
 TABLE = "actions"
 
-# (action id, radians held, fraction of pi). A row holding another angle is left alone.
+# (action id, angle held, fraction of pi). A row holding another angle is left alone.
 CHANGES = tuple(
     (action_id, seeded, value)
     for seeded, value, action_ids in (
@@ -32,6 +32,8 @@ CHANGES = tuple(
             ),
         ),
         (2.0944, 0.6666682, (23440, 23441, 23642, 23643)),
+        # Romp takes the same 120 degree width.
+        (1, 0.6666682, (23123,)),
     )
     for action_id in action_ids
 )

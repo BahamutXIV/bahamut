@@ -1940,6 +1940,10 @@ MapMobTickResult MapRuntime::TickMobAtBody(
                 state.position.x, state.position.z, targetPosition->x, targetPosition->z);
             AppendMobFacing(tickResult.clientSends, state);
         }
+        const MobBehaviorAreaShape behaviorShape = behaviorCommand != nullptr ? behaviorCommand->area.shape : MobBehaviorAreaShape::None;
+        // A cone reaches only what its sector covers, the selected target included.
+        const bool               coneArea = behaviorShape == MobBehaviorAreaShape::RadialCone ||
+                                            (behaviorShape != MobBehaviorAreaShape::TargetCircle && spec.has_value() && spec->aoeType == 2U);
         std::vector<ActorHandle> affected;
         if (groundBlast)
         {
@@ -1995,7 +1999,6 @@ MapMobTickResult MapRuntime::TickMobAtBody(
             const auto primary = affectedTargetFind.FindSingleTarget(request.targetActorId, skillTarget);
             if (primary)
             {
-                const MobBehaviorAreaShape behaviorShape = behaviorCommand != nullptr ? behaviorCommand->area.shape : MobBehaviorAreaShape::None;
                 if (behaviorShape == MobBehaviorAreaShape::RadialCone)
                 {
                     const double            radius = behaviorCommand->area.radius;
@@ -2049,7 +2052,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
                                               : spec->aoeTarget == 1U ? state.position
                                                                       : *targetPosition;
             const auto              primary = find.FindSingleTarget(request.targetActorId, skillTarget);
-            if (!groundBlast && primary &&
+            if (!groundBlast && !coneArea && primary &&
                 std::find(affected.begin(), affected.end(), *primary) == affected.end())
             {
                 affected.push_back(*primary);

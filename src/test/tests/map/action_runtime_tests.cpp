@@ -1186,6 +1186,103 @@ TEST_CASE("player cones aim at their target, or along the caster's facing when s
     CHECK(runtime.Mobs().Get(kBesideId)->hp < 100000U);
 }
 
+TEST_CASE("a player cone turned off its target spares it and is still spent", "[map][lua][aoe][action-runtime]")
+{
+    using namespace bahamut::map;
+
+    // Overpower turned to the rear, with and without an enemy behind the caster.
+    const bool someoneBehind = GENERATE(false, true);
+    CAPTURE(someoneBehind);
+    constexpr std::uint16_t    kCommandId = 27199U;
+    constexpr bahamut::ClassId kClass     = bahamut::ClassId::Mrd;
+    RealLuaActionRuntime       application;
+    auto& [seed, dbInterface, zones, host, lua, runtime] = application;
+    REQUIRE(runtime.ProcessSessionBegin({ seed.sessionId, true }).Succeeded());
+    auto* player = runtime.Sessions().GetSession(seed.sessionId);
+    REQUIRE(player != nullptr);
+    auto& character                     = *player->character;
+    character.parameters.mainSkill      = kClass;
+    character.parameters.mainSkillLevel = 50U;
+    REQUIRE(character.classLevels.SetLevelForClassId(kClass, 50U));
+    character.parameters.hp = character.parameters.hpMax = 1000U;
+    character.parameters.tp                              = 3000U;
+    character.actorState                                 = bahamut::protocol::map::kSetActorStateActive;
+    character.position                                   = { 0.0, 0.0, 0.0, 0.0 };
+    character.acquiredCommands                           = { kCommandId };
+    character.hotbar.classId                             = kClass;
+    character.hotbar.entries                             = { { 0U, kCommandId, 0U } };
+    player->statusEffects.RemoveAll();
+    character.statusEffects.clear();
+    runtime.Commands() = LoadCommandAcquisition();
+    for (auto skill : LoadWeaponSkillsList())
+    {
+        if (skill.id == kCommandId)
+        {
+            skill.battle.aoeRotateAngle = 1.0F;
+        }
+        REQUIRE(runtime.BattleCommands().Register(skill.id, skill.battle));
+    }
+    const auto login = PlanLoginZoneIn(*player, zones);
+    REQUIRE(login.Succeeded());
+    REQUIRE(runtime.Players().AddOrMovePlayer(*player, login).Succeeded());
+    player->accuracy          = 1000U;
+    player->criticalHitRating = 0U;
+    player->actorModifiers.clear();
+    player->timingCommandExpiresAtMs.fill(1000000U);
+
+    constexpr std::uint32_t kTargetId = 0x40001001U;
+    constexpr std::uint32_t kBehindId = 0x40001002U;
+    const auto              addEnemy  = [&](const std::uint32_t mobId, const double z)
+    {
+        auto& mob  = runtime.Mobs().GetOrCreate(mobId);
+        mob.zoneId = player->zoneId;
+        mob.hp = mob.hpMax     = 100000U;
+        mob.level              = 50U;
+        mob.evasion            = 0U;
+        mob.criticalHitEvasion = 0U;
+        mob.position           = { 0.0, 0.0, z, 0.0 };
+        mob.homePosition       = mob.position;
+        mob.isHostile          = true;
+        mob.noExperience       = true;
+        mob.currentAIState     = MobAIState::Engaged;
+    };
+    addEnemy(kTargetId, 4.0);
+    if (someoneBehind)
+    {
+        addEnemy(kBehindId, -4.0);
+    }
+    sol::state_view state(host.RawState());
+    state.script("math.random = function() return 0.5 end");
+
+    const auto started = runtime.ProcessCommandRequest(player->sessionId, kCommandId, kTargetId, 20000U);
+    INFO(ToString(started.error));
+    REQUIRE(started.Succeeded());
+    const auto done = runtime.TickBattleCommandsAt(player->sessionId, 22000U);
+    REQUIRE(done.Succeeded());
+
+    std::vector<bahamut::protocol::SubPacket> sends = started.clientSends;
+    sends.insert(sends.end(), done.clientSends.begin(), done.clientSends.end());
+    CHECK(runtime.Mobs().Get(kTargetId)->hp == 100000U);
+    CHECK(character.parameters.tp < 3000U);
+    CHECK(player->battleCommandReadyAt.contains(kCommandId));
+    const auto rows = ReadCommandResultRows(sends);
+    CHECK(std::none_of(rows.begin(), rows.end(), [&](const ObservedCommandRow& row)
+                       {
+                           return row.targetActorId == kTargetId;
+                       }));
+    if (someoneBehind)
+    {
+        CHECK(runtime.Mobs().Get(kBehindId)->hp < 100000U);
+    }
+    else
+    {
+        CHECK(std::any_of(sends.begin(), sends.end(), [](const bahamut::protocol::SubPacket& packet)
+                          {
+                              return HasOpcode(packet, bahamut::protocol::MapServerOpcode::CommandResultX00);
+                          }));
+    }
+}
+
 TEST_CASE("real Aerora and Stonera hit a circle around the target and only the target on a combo", "[map][lua][spells][aoe][action-runtime]")
 {
     using namespace bahamut::map;
@@ -13779,7 +13876,8 @@ TEST_CASE("a mob weaponskill with a catalog cone and no behavior area hits every
     constexpr std::uint32_t kMateId    = 0x400C8901U;
     constexpr std::uint32_t kBehindId  = 0x400C8902U;
     const bool              rear       = GENERATE(false, true);
-    CAPTURE(rear);
+    const bool              behind     = GENERATE(false, true);
+    CAPTURE(rear, behind);
     MobCompletionRig rig(129U, SingleZoneRegistry(129U, "sea0Field02", "/Area/Zone/ZoneMasterSeaS0"));
     rig.LoginPlayerAt({ 0.0, 0.0, 3.0, 0.0 });
     rig.runtime.Commands() = LoadCommandAcquisition();
@@ -13810,21 +13908,32 @@ TEST_CASE("a mob weaponskill with a catalog cone and no behavior area hits every
     source.skillListId                    = 90U;
     rig.ArmCaster(source);
     rig.AddMate(kMateId, { 1.0, 0.0, 3.0, 0.0 });
-    rig.AddMate(kBehindId, { 0.0, 0.0, -3.0, 0.0 });
+    if (behind)
+    {
+        rig.AddMate(kBehindId, { 0.0, 0.0, -3.0, 0.0 });
+    }
     rig.InstallRecorder("actions/mobskills/default", "onMobWeaponSkill", {}, 0U, "");
 
     REQUIRE(rig.runtime.TickMobAt(source.actorId, 1000U).Succeeded());
     REQUIRE(source.activeSkillRequest.has_value());
-    REQUIRE(rig.runtime.TickMobAt(source.actorId, 1000U).Succeeded());
+    rig.Snapshot();
+    const auto done = rig.runtime.TickMobAt(source.actorId, 1000U);
+    REQUIRE(done.Succeeded());
 
     const std::string seen   = rig.Seen();
     const auto        struck = [&seen](const std::uint32_t actorId)
     {
         return seen.find(std::to_string(actorId) + ":") != std::string::npos;
     };
-    CHECK(struck(rig.player->ActorId()));
+    // The selected target is the player: the rear cone does not reach it either.
+    CHECK(struck(rig.player->ActorId()) == !rear);
     CHECK(struck(kMateId) == !rear);
-    CHECK(struck(kBehindId) == rear);
+    CHECK(struck(kBehindId) == (rear && behind));
+    CHECK_FALSE(source.activeSkillRequest.has_value());
+    // A cone that covers nobody is dropped unspent.
+    const bool nobody = rear && !behind;
+    CHECK(source.tp == (nobody ? 1000U : 750U));
+    CHECK(rig.CountResults(done) == (nobody ? 0U : 1U));
 }
 
 TEST_CASE("real mob autoattack rejects yielded rows without a free hit", "[map][lua][combat-completion][action-runtime]")

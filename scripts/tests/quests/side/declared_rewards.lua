@@ -140,6 +140,11 @@ describe('side quest declared rewards', function()
                     'a full bag must refuse the accept with no quest and no pass')
 
                 bag.stacks = {}
+                f.player.addQuest = function() return false end
+                accept.actionFunc(f.player, f.npc)
+                assert(#bag.added == 0 and #messages == 1, 'a full journal must grant no pass')
+
+                f.player.addQuest = function() accepted = true end
                 accept.actionFunc(f.player, f.npc)
                 assert(accepted and #bag.added == 1,
                     'a later accept with room must add the quest and the pass')

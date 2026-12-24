@@ -2523,6 +2523,10 @@ void applyRecordedRuntimeActions(
             claim.actorId = call.arguments.empty() ? status.characterId : 0;
             action        = std::move(claim);
         }
+        else if (call.name == kSetFavoredAetheryteFunction)
+        {
+            action = MakePlayerSetFavoredAetheryteAction(call, status.characterId);
+        }
         else if (call.name == kPlayerSetVarFunction)
         {
             action = MakePlayerSetVarAction(call, status.characterId);

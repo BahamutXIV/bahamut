@@ -1276,8 +1276,8 @@
           "optional": true
         }
       ],
-      "returns": [],
-      "notes": "An options table { recruitCompany = n } adds the quest, clears its CharVars, and inducts the recruit in one transaction. That form returns false when the character cannot join company n and true otherwise, including when the quest is already active."
+      "returns": [{ "type": "boolean|nil" }],
+      "notes": "Returns false when the journal has no free slot for the quest. An options table { recruitCompany = n } adds the quest, clears its CharVars, and inducts the recruit in one transaction. That form also returns false when the character cannot join company n and returns true otherwise, including when the quest is already active."
     },
     {
       "owner": "BahamutStatusCollection",
@@ -5634,6 +5634,25 @@
           "type": "boolean"
         }
       ]
+    },
+    {
+      "owner": "BahamutPlayer",
+      "name": "setFavoredAetheryte",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        {
+          "name": "slot",
+          "type": "integer",
+          "optional": false
+        },
+        {
+          "name": "aetheryteId",
+          "type": "integer",
+          "optional": false
+        }
+      ],
+      "returns": []
     },
     {
       "owner": "BahamutPlayer",

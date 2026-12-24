@@ -94,11 +94,16 @@ static AetheryteActionOutcome RunAetheryteAction(
     std::optional<bahamut::map::AetheryteSpawn>          spawn,
     bahamut::tests::harness::CharacterInterfaceDatabase* database                         = nullptr,
     bool                                                 failTeleportCommitAfterAdmission = false,
-    std::function<void(bahamut::map::MapSession&)>       ageLoadedSession                 = {})
+    std::function<void(bahamut::map::MapSession&)>       ageLoadedSession                 = {},
+    std::optional<bahamut::map::MapLuaRuntimeAction>     precedingAction                  = {})
 {
     FakeMapLuaRuntime luaRuntime;
     luaRuntime.runtimeActionHook = bahamut::map::MapLuaHookKind::OnLogin;
     luaRuntime.runtimeActions    = { action };
+    if (precedingAction.has_value())
+    {
+        luaRuntime.runtimeActions.insert(luaRuntime.runtimeActions.begin(), *precedingAction);
+    }
     if (ageLoadedSession)
     {
         // Character load has already run, so this ages the connected session.
@@ -729,6 +734,51 @@ TEST_CASE("Login runtime aetheryte warp rejects insufficient anima", "[map][map-
     BAHAMUT_REQUIRE(!outcome.result.Succeeded(), "teleport should refuse insufficient anima");
     BAHAMUT_REQUIRE((outcome.session.has_value() && outcome.session->character.has_value() && outcome.session->character->anima == 3U && outcome.session->character->currentZoneId == 230U), "insufficient-anima refusal should preserve character state");
     BAHAMUT_REQUIRE(dbInterface.db.callsMatching(bahamut::map::kSaveCharacterAnimaSql).empty(), "insufficient-anima refusal should not persist anima");
+}
+
+TEST_CASE("Login runtime aetheryte warp to a free camp needs no anima", "[map][map-runtime-world-manager]")
+{
+    ScopedTeleportAnimaSetting  setting(true);
+    bahamut::map::CharacterCore character = MakeCharacter(230U);
+    character.anima                       = 0U;
+    character.unlockedAetherytes          = { 1280121U };
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(std::move(character));
+
+    const AetheryteActionOutcome outcome = RunAetheryteAction(
+        MakeAetheryteWarp(1280121U),
+        { 230U, 128U },
+        MakeAetheryteSpawn(1280121U, 128U));
+
+    BAHAMUT_REQUIRE(outcome.result.Succeeded(), "a free camp teleport should succeed with no anima");
+    BAHAMUT_REQUIRE((outcome.session.has_value() && outcome.session->character.has_value() && outcome.session->character->anima == 0U && outcome.session->character->currentZoneId == 128U), "a free camp teleport should transfer and deduct nothing");
+    BAHAMUT_REQUIRE(dbInterface.db.callsMatching(bahamut::map::kSaveCharacterAnimaSql).empty(), "a free camp teleport should not persist a deduction");
+}
+
+TEST_CASE("Login runtime aetheryte warp charges half once the camp is favored", "[map][map-runtime-world-manager]")
+{
+    ScopedTeleportAnimaSetting  setting(true);
+    bahamut::map::CharacterCore character = MakeCharacter(230U);
+    character.anima                       = 2U;
+    character.unlockedAetherytes          = { 1280002U };
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(std::move(character));
+
+    bahamut::map::MapLuaRuntimeAction favor;
+    favor.kind     = bahamut::map::MapLuaRuntimeActionKind::PlayerSetVar;
+    favor.actorId  = 0x100;
+    favor.varName  = "favoredAetheryte1";
+    favor.varValue = 1280002;
+
+    const AetheryteActionOutcome outcome = RunAetheryteAction(
+        MakeAetheryteWarp(1280002U),
+        { 230U, 128U },
+        MakeAetheryteSpawn(1280002U, 128U),
+        nullptr,
+        false,
+        {},
+        favor);
+
+    BAHAMUT_REQUIRE(outcome.result.Succeeded(), "two anima should cover a favored camp");
+    BAHAMUT_REQUIRE((outcome.session.has_value() && outcome.session->character.has_value() && outcome.session->character->anima == 0U && outcome.session->character->currentZoneId == 128U), "a favored camp teleport should transfer and deduct two anima");
 }
 
 TEST_CASE("Login runtime aetheryte warp bypasses anima when disabled", "[map][map-runtime-world-manager]")

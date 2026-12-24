@@ -279,6 +279,8 @@ struct ActionResult
     double                          enmityModifier  = 1.0;
     std::optional<BattleForcedMove> forcedMove;
     std::uint16_t                   amountMitigated = 0;
+    // Forced-move effect id bits, applied over effectId on the wire; 0 moves nothing.
+    std::uint32_t moveBits = 0;
 };
 
 [[nodiscard]] protocol::map::CommandResult ToWireCommandResult(

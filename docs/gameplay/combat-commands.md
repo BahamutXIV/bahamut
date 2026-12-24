@@ -753,6 +753,12 @@ mob physical damage calculation. Supported shared spells run their spell
 callback with native actor-context validation. Unscripted mob spells
 retain native scaled damage or healing.
 
+Hoofkick 23079 and Head Butt 23091 knock a target back 10 units, Head Butt
+23167 3 units, and Vulcan Burst 10 units, on hits that are not blocked or
+parried. The result row's effect id carries the move. The target is sent no
+position packet, and the server moves its own copy of the target to match. A
+target with `KNOCKBACK_IMMUNE` does not move.
+
 Cure-family mob spells heal mob allies and fizzle when aimed at a player.
 An allied mob picking a healing spell from its list targets the in-range
 friendly mob, itself included, with the lowest HP fraction below half, and the

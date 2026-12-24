@@ -13,6 +13,7 @@ entity.onEventStarted = function(player, npc, triggerName)
     local gysahlPrice = 20
     local choice = callClientFunction(player, 'adviserAsk')
 
+    -- A nil result already closed the talk turn. adviserBuyNG is the text-free close.
     if choice == 1 then
         callClientFunction(player, 'adviserAdvise')
     elseif choice == 2 then
@@ -20,11 +21,11 @@ entity.onEventStarted = function(player, npc, triggerName)
 
         if purchaseChoice == 1 then
             callClientFunction(player, 'adviserBuy')
-        elseif purchaseChoice == 2 then
+        elseif purchaseChoice ~= nil then
             callClientFunction(player, 'adviserBuyNG')
         end
-    elseif choice == 3 then
-        callClientFunction(player, 'adviserDeffault')
+    elseif choice ~= nil then
+        callClientFunction(player, 'adviserBuyNG')
     end
 
     player:endEvent()

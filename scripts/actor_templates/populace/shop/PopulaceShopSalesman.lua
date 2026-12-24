@@ -2,6 +2,11 @@
 -- Template: Populace Shop Salesman
 -----------------------------------
 
+local firstEquipmentId = 3900000
+local lastEquipmentId = 9999999
+-- Percent of the sheet price by quality: +1, +2 and +3.
+local qualitySellPercent = { [2] = 110, [3] = 125, [4] = 150 }
+
 local shopInfo =
 {
     [bahamut.enpcClass.JOSSY] = { 34, 36, 0, 1016 },
@@ -611,13 +616,13 @@ entity.openSellMenu = function(player)
 
             -- Gil and unpriced rows get no quote, which leaves the sale window open.
             if itemToSell.itemId ~= bahamut.item.GIL and itemPrice > 0 then
-                if itemToSell.quality == 2 then     -- +1
-                    itemPrice = math.floor(itemPrice * 1.10)
-                elseif itemToSell.quality == 3 then -- +2
-                    itemPrice = math.floor(itemPrice * 1.25)
-                elseif itemToSell.quality == 4 then -- +3
-                    itemPrice = math.floor(itemPrice * 1.50)
+                -- The client's quote: xivl-client-scripts:docs/item-sell-price-contract.md.
+                local percent = qualitySellPercent[itemToSell.quality] or 100
+                if itemToSell.itemId >= firstEquipmentId and itemToSell.itemId <= lastEquipmentId then
+                    percent = percent + 10 * (itemToSell.materiaCount or 0)
                 end
+
+                itemPrice = math.floor(itemPrice * percent / 100)
 
                 offer =
                 {
@@ -626,12 +631,16 @@ entity.openSellMenu = function(player)
                     slot = sellItemSlot,
                     itemId = itemToSell.itemId,
                     quality = itemToSell.quality,
+                    materiaCount = itemToSell.materiaCount,
                     price = itemPrice,
                 }
                 callClientFunction(player, 'informSellPrice', sellPackage, sellItemSlot, itemPrice)
             end
         elseif sellState == nil then
-            if offer and offer.package == sellPackage and offer.slot == sellItemSlot then
+            -- The row must still hold the materia the quote counted.
+            local held = offer and player:getItemPackage(offer.location):getItemAtSlot(sellItemSlot - 1)
+            if offer and offer.package == sellPackage and offer.slot == sellItemSlot and
+                held and held.materiaCount == offer.materiaCount then
                 bahamut.shop.sellItem(player, offer.itemId, sellQuantity, offer.quality, offer.price,
                     sellItemSlot - 1, bahamut.item.GIL, offer.location)
             end

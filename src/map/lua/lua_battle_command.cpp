@@ -393,6 +393,9 @@ bahamut::lua::LuaCallbackArgument MakeBattleCommandArgument(
             "sourceWeaponAmmoDamagePower",
             static_cast<double>(stats.sourceWeaponAmmoDamagePower)),
         bahamut::lua::LuaCallbackTableField::Number(
+            "sourceWeaponDisabled",
+            stats.sourceWeaponDisabled ? 1.0 : 0.0),
+        bahamut::lua::LuaCallbackTableField::Number(
             "targetCount",
             static_cast<double>(stats.targetCount)),
         bahamut::lua::LuaCallbackTableField::Table("aoeTargetHp", makeNumberListEntries(stats.aoeTargetHp)),

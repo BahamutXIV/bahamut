@@ -47,11 +47,18 @@ class ItemCompatibilityTests(unittest.TestCase):
         self.assertEqual([27], rows[2125])
         self.assertEqual([1], rows[2001])
         self.assertNotIn(2, rows[2001])
+        full = {
+            row["compatibility"]: row["fullSkills"] for row in self.document["rows"]
+        }
+        self.assertEqual([16], full[2120])
+        self.assertEqual([], full[2])
+        self.assertEqual(44, len(full[1]))
 
     def test_generated_masks_are_compact_and_unknown_keys_fail_closed(self) -> None:
         header = render_header(self.document)
         self.assertIn("kItemCompatibilityMasks[219]", header)
-        self.assertIn("{ 2120U, 0x0000000000008000ULL }", header)
+        self.assertIn("{ 2120U, 0x0000000000008000ULL, 0x0000000000008000ULL }", header)
+        self.assertIn("ItemCompatibilityPercent", header)
         self.assertIn("return false;", header)
         self.assertNotIn("4030602", header)
         self.assertNotIn("8013501", header)

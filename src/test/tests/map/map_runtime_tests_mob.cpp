@@ -2978,6 +2978,78 @@ struct ProductionHookMobBattleRuntime : RecordingMobBattleCommandRuntime
     }
 };
 
+TEST_CASE("Player auto attack dispatches quality and broken main-hand damage", "[map][map-runtime-mob]")
+{
+    constexpr std::uint32_t     kMainHandItemId = 6001U;
+    constexpr std::uint32_t     kMobActorId     = 0x900;
+    bahamut::map::CharacterCore character       = MakeCharacter();
+    character.statusEffects.clear();
+    for (bahamut::map::CharacterItemPackage& package : character.itemPackages)
+    {
+        if (package.packageId == bahamut::map::kCharacterItemPackageNormal)
+        {
+            package.items.push_back({ 7100U, kMainHandItemId, 1, 1 });
+            break;
+        }
+    }
+    PrimedMapRuntime<RecordingMobBattleCommandRuntime> primed(std::move(character));
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+
+    bahamut::map::MapSession* session = runtime.Sessions().GetSession(0x100);
+    BAHAMUT_REQUIRE((session != nullptr && session->character.has_value()), "auto-attack test session should resolve");
+
+    bahamut::map::MapLuaItemEntry mainHandItem;
+    mainHandItem.itemId            = kMainHandItemId;
+    mainHandItem.damageIntervalMs  = 2900U;
+    mainHandItem.weaponDamagePower = 40U;
+    mainHandItem.durability        = 100U;
+    luaRuntime.itemData            = mainHandItem;
+
+    bahamut::map::CharacterInventoryItem* owned = nullptr;
+    std::size_t                           index = 0;
+    for (bahamut::map::CharacterItemPackage& package : session->character->itemPackages)
+    {
+        for (std::size_t slot = 0; slot < package.items.size(); ++slot)
+        {
+            if (package.packageId == bahamut::map::kCharacterItemPackageNormal && package.items[slot].serverItemId == 7100U)
+            {
+                owned = &package.items[slot];
+                index = slot;
+            }
+        }
+    }
+    BAHAMUT_REQUIRE(owned != nullptr, "main hand should be owned");
+    owned->modifiers.emplace();
+    owned->modifiers->durability = 100U;
+    owned->quality               = 2U;
+    session->character->activeEquipment.entries.clear();
+    session->character->activeEquipment.entries.push_back({ 0U, 7100U, kMainHandItemId, index });
+
+    bahamut::map::MobState& mob = runtime.Mobs().GetOrCreate(kMobActorId);
+    mob.actorId                 = kMobActorId;
+    mob.classId                 = 2201407;
+    mob.zoneId                  = 23001;
+    mob.hpMax                   = 500;
+    mob.hp                      = 500;
+    mob.isHostile               = true;
+
+    session->isAutoAttackEnabled        = true;
+    session->attackTarget               = kMobActorId;
+    session->character->actorState      = bahamut::protocol::map::kSetActorStateActive;
+    luaRuntime.playerBattleActionAmount = 1U;
+
+    static_cast<void>(runtime.TickBattleCommandsAt(0x100, 2900U));
+    BAHAMUT_REQUIRE(luaRuntime.playerDispatchStats.size() == 1U, "intact swing should dispatch");
+    CHECK(luaRuntime.playerDispatchStats[0].sourceWeaponDamagePower == 42U);
+    CHECK_FALSE(luaRuntime.playerDispatchStats[0].sourceWeaponDisabled);
+
+    owned->modifiers->durability = 0U;
+    static_cast<void>(runtime.TickBattleCommandsAt(0x100, 5800U));
+    BAHAMUT_REQUIRE(luaRuntime.playerDispatchStats.size() == 2U, "broken swing should dispatch");
+    CHECK(luaRuntime.playerDispatchStats[1].sourceWeaponDamagePower == 0U);
+    CHECK(luaRuntime.playerDispatchStats[1].sourceWeaponDisabled);
+}
+
 TEST_CASE("Player auto attack emits hit text effect and state sync", "[map][map-runtime-mob]")
 {
     constexpr std::uint32_t     kMainHandItemId       = 6001U;

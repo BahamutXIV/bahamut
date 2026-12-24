@@ -9,26 +9,53 @@ Evidence:
 - equipment column roles (xivl-client-data:docs/item-equipment-columns.md)
 - parameter names (xivl-captures:studies/gamerescape-tables/derived/client-column-map.csv)
 - Defense consumers (xivl-client-scripts:docs/general-parameter-18-consumers.md)
+- quality arithmetic (xivl-client-scripts:docs/item-quality-spiritbond-materia-totals.md)
+- degrade factor (xivl-client-scripts:docs/equipment-degrade-rate-contract.md)
+- equip gates (xivl-client-scripts:docs/item-equip-tribe-level-gates.md)
 
 Bahamut exposes the supported retail client display arithmetic through
 `bahamut.equipmentParameters`. Its display helpers preserve recovered client
-arithmetic. Its separate `calculateWornBonuses` policy applies a bounded raw
-additive subset to player stats. This server policy is not a recovered retail
-server formula.
+arithmetic. Its separate `calculateWornBonuses` policy applies a bounded
+additive subset to player stats. The server applies the client's quality and
+degrade display arithmetic to equipped items. This server policy is not a
+recovered retail server formula.
 
 ## Server application
 
-The production catalog loads item level, dedicated armor Defense, and the six
-worn append pairs at equipment columns 79-90 (`param_bonus_type/value5..10`).
-Condition, special, and HQ pairs do not contribute. Supported client parameter IDs live in
+The production catalog loads item level, dedicated armor Defense, the quality
+pair at equipment columns 77/78 (`param_bonus_type/value4`) and the six worn
+append pairs at columns 79-90 (`param_bonus_type/value5..10`). Condition and
+special pairs do not contribute. Supported client parameter IDs live in
 [`bahamut.equipmentParameter`](../../scripts/enum/equipment.lua).
 
 Only owned, identity-matched active equipment contributes, once per item
-instance. The normal full-effect subset accepts quality 0 or 1, main and sub
-quality at most 1, no materia, full catalog condition, and zero spiritbind and
-unknown modifier fields. Items above the current class level or with a
-nonzero main skill other than the current class contribute nothing. This is a
-conservative contribution policy. It does not change equipment eligibility.
+instance. An item contributes when its condition is above zero and within the
+catalog maximum and its unknown modifier fields are zero. An item with a
+nonzero main skill other than the current class, or one the character's tribe
+cannot wear, contributes nothing. Items above the current class level keep
+their degraded Defense and add no bonus or materia rows.
+
+A quality of 2 or more is high quality. Such an item adds its columns 77/78
+pair, and the values below become `max(value + 1, ceil(value * factor))`.
+
+| Value | Factor |
+|---|---:|
+| Armor and accessory Defense | 1.05 |
+| Weapon damage power | 1.05 |
+| Shield block rate and block strength | 1.03 |
+
+The same values are then multiplied by the degrade factor and rounded up. With
+a level factor from [the table below](#applied-arithmetic) and a compatibility
+factor `c`, the degrade factor is `level + c - 1`, clamped to 0.1 through 1.
+`c` is 1 for a compatibility cell of 100 and 0.6 for any other nonzero cell.
+The degrade factor is 0 for a broken item, for an item the character's tribe or
+compatibility cell refuses, and for an underlevelled item of level type 1. It
+scales Defense, weapon damage power, bow ammunition damage and the shield
+values. It does not scale bonus rows, materia rows or attack delay. A main hand
+with a degrade factor of 0 deals no weapon damage.
+
+The equipment sheet tribe code at column 70 also gates equipping. A character
+whose tribe the code does not admit cannot equip the item.
 
 Totals rebuild from current item instances after equipment, class, job, level,
 allocation, and login changes, including starter reload. Attribute bonuses
@@ -63,8 +90,7 @@ unchanged.
 
 Lua owns the overridable contribution policy. C++ owns catalog access,
 instance validation, runtime calculation, persistence boundaries, and wire
-updates. Offensive formula application, HQ, scaling, growth, compatibility
-penalties, materia, condition-dependent effects, and other parameter families
+updates. Item growth, condition-dependent effects, and other parameter families
 remain outside this subset.
 
 ## Applied arithmetic
@@ -107,13 +133,11 @@ the server contribution policy.
 The item grow/base/compatibility groups at columns 49-60 are not present in
 Bahamut's item table, and neither the grow-selector domain nor grow lookup is
 resolved. Bahamut therefore does not implement the grow ratio, its 1.0/0.7
-weights, or the compatibility multiplier.
+weights, or the per-parameter compatibility adjustment.
 
-The recovered HQ helper gates on a name index with unknown ownership and passes an unknown
-third operand to `max`. Bahamut does not select a final HQ value. The supported
-candidates remain `base + 1` and `ceil(base * multiplier)`, with observed
-multipliers 1.03 and 1.05, until the missing operand and ownership of the name index
-are resolved.
+The client dims the bonus rows of a degraded item and draws no scaled value for
+them. No retail evidence settles how a server should weigh the bonus rows of
+gear above the class level, so Bahamut leaves them out.
 
 The four studied gear captures do not authorize a general actor-stat mapping:
 

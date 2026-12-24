@@ -173,7 +173,6 @@ describe('equipment parameter projection', function()
         for _, item in ipairs(
             {
                 { fullEffect = false, level = 1,  mainSkill = 0 },
-                { fullEffect = true,  level = 11, mainSkill = 0 },
                 { fullEffect = true,  level = -1, mainSkill = 0 },
                 { fullEffect = true,  level = 1,  mainSkill = 22 },
             }) do
@@ -183,6 +182,24 @@ describe('equipment parameter projection', function()
             local totals = { projection.calculateWornBonuses({ item }, 10, 3) }
             for _, total in ipairs(totals) do assert(total == 0) end
         end
+    end)
+
+    it('keeps degraded Defense but no bonuses for gear above the class level', function()
+        local totals =
+        {
+            projection.calculateWornBonuses(
+                {
+                    {
+                        fullEffect = true,
+                        level = 11,
+                        mainSkill = 0,
+                        defense = 45,
+                        ids = { 15001, -1, -1, -1, -1, -1 },
+                        values = { 100, 0, 0, 0, 0, 0 },
+                    },
+                }, 10, 3),
+        }
+        assert(totals[11] == 45 and totals[1] == 0)
     end)
 
     it('counts an admitted shield for every class', function()

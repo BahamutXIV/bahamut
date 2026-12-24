@@ -75,7 +75,10 @@ local function acceptFromMiounne(player, npc)
                 return true
             end
 
-            acceptingPlayer:addQuest(bahamut.quest.side.A_SLIPPERY_STONE)
+            if acceptingPlayer:addQuest(bahamut.quest.side.A_SLIPPERY_STONE) == false then
+                return true
+            end
+
             acceptingPlayer:sendGameMessage(getWorldMaster(), bahamut.gameMessage.OBTAIN_KEY_ITEM, bahamut.messageType.SYSTEM, bahamut.item.AIRSHIP_PASS_GRD_LMS)
             acceptingPlayer:getItemPackage(bahamut.inventoryLocation.NORMAL):addItem(bahamut.item.AIRSHIP_PASS_GRD_LMS, 1, 1)
             npc:setQuestGraphic(acceptingPlayer, bahamut.questGraphic.NONE)

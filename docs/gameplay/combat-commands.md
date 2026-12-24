@@ -725,7 +725,8 @@ maximum durability, rounded up and clamped at zero remaining condition.
 Levels 1-9 lose nothing. Levels 10-19 halve the loss. Modifier 56,
 `REDUCED_DURABILITY_LOSS`, reduces the percentage before rounding.
 The normal item wear update publishes and saves the new condition.
-Gear that reaches zero condition stops contributing stats. The
+Gear that reaches zero condition stops contributing stats, a broken main hand
+deals no weapon damage and a broken shield gives no block values. The
 player-initiated KO dialog has no captured
 packet contract. The offer props and the accept/refuse reply are
 uncaptured, so revival resolves immediately. Releases run
@@ -768,6 +769,11 @@ Other mob skills use `actions/mobskills/default`, which applies the current
 mob physical damage calculation. Supported shared spells run their spell
 callback with native actor-context validation. Unscripted mob spells
 retain native scaled damage or healing.
+
+Hoofkick 23079 and Head Butt 23091 knock a target back 10 units, Head Butt
+23167 3 units, and Vulcan Burst 10 units, on hits that are not blocked or
+parried. The result row's effect id carries the move and no position packet is
+sent. A target with `KNOCKBACK_IMMUNE` does not move.
 
 Cure-family mob spells heal mob allies and fizzle when aimed at a player.
 An allied mob picking a healing spell from its list targets the in-range

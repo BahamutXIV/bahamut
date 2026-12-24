@@ -14987,11 +14987,13 @@ TEST_CASE("production equipment catalog applies and clears armor stats", "[map][
             REQUIRE(bonuses->vitality == 0);
             REQUIRE(bonuses->defense == 0);
         };
-        instance.quality = 2;
-        checkExcluded();
-        instance                        = item;
-        instance.modifiers->mainQuality = 2;
-        checkExcluded();
+        // High quality adds the column 77/78 pair and raises Defense.
+        instance.quality     = 2;
+        const auto qualified = policy.CalculateEquipmentBonuses(character);
+        REQUIRE(qualified.has_value());
+        CHECK(qualified->hp == 24);
+        CHECK(qualified->vitality == 3);
+        CHECK(qualified->defense == 34);
         const std::array<std::uint16_t, 4> attachments{ 1U, 255U, 0x1001U, 0x0100U };
         for (const auto attachment : attachments)
         {

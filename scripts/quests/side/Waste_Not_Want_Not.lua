@@ -47,7 +47,10 @@ local function acceptFromVkorolon(player, npc)
     return quest:sequence(
         quest:event('processEventVKOROLONStart'):actor(getStaticActor('Etc5g0')):expect(1),
         quest:lambda(function(acceptingPlayer)
-            acceptingPlayer:addQuest(bahamut.quest.side.WASTE_NOT_WANT_NOT)
+            if acceptingPlayer:addQuest(bahamut.quest.side.WASTE_NOT_WANT_NOT) == false then
+                return true
+            end
+
             npc:setQuestGraphic(acceptingPlayer, bahamut.questGraphic.NONE)
             local pfarahr = getWorldManager():getActorInWorldByUniqueId('Pfarahr')
             if pfarahr ~= nil then

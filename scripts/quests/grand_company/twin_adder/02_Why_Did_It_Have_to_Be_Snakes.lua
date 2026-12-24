@@ -83,7 +83,10 @@ local function fulkeOfferOnTrigger(player, npc)
     return quest:sequence(
         quest:event('processEventFulkeStart'):actor(getStaticActor('Com0g2')):expect(1),
         quest:lambda(function(acceptingPlayer)
-            acceptingPlayer:addQuest(bahamut.quest.grandCompany.twinAdder.WHY_DID_IT_HAVE_TO_BE_SNAKES)
+            if acceptingPlayer:addQuest(bahamut.quest.grandCompany.twinAdder.WHY_DID_IT_HAVE_TO_BE_SNAKES) == false then
+                return true
+            end
+
             -- Acceptance inducts the recruit so the seal reward below is admissible.
             acceptingPlayer:inductGrandCompanyRecruit(bahamut.grandCompany.TWIN_ADDER)
             return completeForFulke(acceptingPlayer, npc, true)

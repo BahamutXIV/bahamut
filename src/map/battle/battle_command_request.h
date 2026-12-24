@@ -245,6 +245,8 @@ struct BattleCommandDispatchStats
     // Item-sheet ammo damage of the main-hand bow; only a player weaponskill
     // adds it to the weapon damage.
     std::uint16_t sourceWeaponAmmoDamagePower = 0;
+    // A broken or unwearable main hand; its zero damage power is not missing data.
+    bool sourceWeaponDisabled = false;
     // Targets resolved for this cast, so a pooled heal can share its total.
     std::uint16_t targetCount = 0;
     // Current and maximum HP of every target resolved for this cast, in
@@ -279,6 +281,8 @@ struct ActionResult
     double                      enmityModifier  = 1.0;
     std::optional<BattleDrawIn> drawIn;
     std::uint16_t               amountMitigated = 0;
+    // Forced-move effect id bits, applied over effectId on the wire; 0 moves nothing.
+    std::uint32_t moveBits = 0;
 };
 
 [[nodiscard]] protocol::map::CommandResult ToWireCommandResult(

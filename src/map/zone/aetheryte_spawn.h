@@ -2,9 +2,11 @@
 
 #include "actor/character_state.h"
 
+#include <array>
 #include <cstdint>
 #include <optional>
 #include <span>
+#include <string_view>
 #include <unordered_map>
 #include <utility>
 #include <vector>
@@ -18,6 +20,9 @@ struct AetheryteSpawn
     std::uint32_t     zoneId      = 0;
     CharacterPosition position;
 };
+
+// chara_vars rows holding the three favored camps, in client slot order.
+inline constexpr std::array<std::string_view, 3> kFavoredAetheryteVarNames{ "favoredAetheryte1", "favoredAetheryte2", "favoredAetheryte3" };
 
 [[nodiscard]] std::span<const std::pair<std::uint32_t, std::uint32_t>>
 AetheryteGatePairs() noexcept;

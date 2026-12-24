@@ -24,6 +24,38 @@ local gcOfficer =
 }
 
 
+-- The client disables issuance rows while the whistle is held and bardings while
+-- it is not: xivl-client-scripts:docs/npc-shop-transaction-contract.md.
+local whistleForbidden =
+{
+    [bahamut.item.STORM_CHOCOBO_ISSUANCE] = true,
+    [bahamut.item.SERPENT_CHOCOBO_ISSUANCE] = true,
+    [bahamut.item.FLAME_CHOCOBO_ISSUANCE] = true,
+}
+
+local whistleRequired =
+{
+    [bahamut.item.LOMINSAN_HALF_BARDING] = true,
+    [bahamut.item.LOMINSAN_BARDING] = true,
+    [bahamut.item.LOMINSAN_CRESTED_BARDING] = true,
+    [bahamut.item.GRIDANIAN_HALF_BARDING] = true,
+    [bahamut.item.GRIDANIAN_BARDING] = true,
+    [bahamut.item.GRIDANIAN_CRESTED_BARDING] = true,
+    [bahamut.item.ULDAHN_HALF_BARDING] = true,
+    [bahamut.item.ULDAHN_BARDING] = true,
+    [bahamut.item.ULDAHN_CRESTED_BARDING] = true,
+}
+
+local function whistleAdmits(player, itemId)
+    if not whistleForbidden[itemId] and not whistleRequired[itemId] then
+        return true
+    end
+
+    local held = player:getItemPackage(bahamut.inventoryLocation.KEYITEMS):hasItem(bahamut.item.CHOCOBO_WHISTLE)
+
+    return held == (whistleRequired[itemId] == true)
+end
+
 -- Returns the returned row and seal currency only when the player's current
 -- company, rank and event context, and the officer's current source, all admit
 -- it. Nothing read before a yield is reused here.
@@ -44,6 +76,10 @@ local function currentGcShopRow(player, npc, shopRowId)
     end
 
     if not bahamut.shop.eventStockOpen(entry.eventFlagRequirement, player:getSpecialEventWork()) then
+        return nil
+    end
+
+    if not whistleAdmits(player, entry.itemId) then
         return nil
     end
 

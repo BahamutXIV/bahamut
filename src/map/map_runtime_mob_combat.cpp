@@ -718,6 +718,26 @@ void readDefenseResult(ActionResult& row, const MapLuaRuntimeAction& action)
     }
 }
 
+// scripts/enum/modifier.lua KNOCKBACK_IMMUNE.
+inline constexpr std::uint32_t kKnockbackImmuneModifierId = 130U;
+
+// Effect id move bits; the client moves the target itself (xivl-decomp:docs/actor/forced-displacement.md).
+std::uint32_t MobKnockbackBits(const std::uint32_t commandId)
+{
+    switch (commandId)
+    {
+        case 23079U: // Hoofkick, 10 units.
+        case 23091U: // Head Butt, 10 units.
+        case 23362U: // Vulcan Burst, 10 units.
+        case 23578U:
+            return 0x1E00U;
+        case 23167U: // Head Butt, 3 units.
+            return 0x1800U;
+        default:
+            return 0U;
+    }
+}
+
 // A player ability on self, or a mob skill whose leaf declares the self target.
 bool TargetsCaster(const BattleCommandSpec& spec, const std::uint32_t commandId)
 {
@@ -2313,10 +2333,12 @@ MapMobTickResult MapRuntime::TickMobAtBody(
                         }
                     }
                 }
-                // Ifrit's Vulcan Burst pushes each target it hits 10 yalms (KnockbackLv5).
-                if ((request.commandId == 23362U || request.commandId == 23578U) && row.amount > 0U)
+                const std::uint32_t moveBits = MobKnockbackBits(request.commandId);
+                if (moveBits != 0U && row.amount > 0U &&
+                    (row.resolution == ActionResolution::Hit || row.resolution == ActionResolution::Critical) &&
+                    GetCombatModifier(sessions_, mobs_, target.actorId, kKnockbackImmuneModifierId) <= 0)
                 {
-                    row.effectId = (row.effectId & ~0x3E00U) | 0x1E00U;
+                    row.moveBits = moveBits;
                 }
                 commandRows.push_back(std::move(row));
             }
@@ -4331,6 +4353,10 @@ void AbandonCasterCast(
         if (!row.hasResultFields)
         {
             PopulateHitFields(row, ResolveDefenderMaxHp(mobs, sessions, row.targetActorId));
+        }
+        if (row.moveBits != 0U)
+        {
+            row.effectId = (row.effectId & ~0x3E00U) | row.moveBits;
         }
     }
 

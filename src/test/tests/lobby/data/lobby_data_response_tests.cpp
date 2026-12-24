@@ -528,6 +528,8 @@ TEST_CASE("Lobby select-character confirm response maps the endpoint", "[lobby][
     std::optional<std::uint16_t>             worldPort = reader.ReadUInt16();
     std::optional<std::vector<std::uint8_t>> worldAddress =
         reader.ReadBytes(bahamut::protocol::lobby::kLobbyWorldAddressSize);
+    std::optional<std::vector<std::uint8_t>> addressReserved =
+        reader.ReadBytes(bahamut::protocol::lobby::kLobbyWorldAddressReservedSize);
     std::optional<std::uint64_t> ticket = reader.ReadUInt64();
 
     BAHAMUT_REQUIRE(sessionToken.has_value(), "select response should include session token bytes");

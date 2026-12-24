@@ -181,7 +181,10 @@ local function fulkeStartOnTrigger(player, npc, activeQuest)
             return true
         end
 
-        player:addQuest(quest.questId)
+        if player:addQuest(quest.questId) == false then
+            return true
+        end
+
         activeQuest = player:getQuest(quest.questId)
     end
 

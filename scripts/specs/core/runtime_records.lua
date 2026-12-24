@@ -127,6 +127,7 @@
 ---@field quantity integer Quantity in the package slot.
 ---@field quality integer Quality value in the package slot.
 ---@field durability integer Current durability for an item instance with modifiers.
+---@field materiaCount integer|nil Attached materia, on getItemAtSlot results.
 
 -- Source: src/common/lua/lua_host.cpp PushItemPackageRuntimeTable
 ---@class BahamutItemPackage : BahamutItemPackageMethods

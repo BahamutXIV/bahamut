@@ -75,7 +75,10 @@ local function acceptFromMomodi(player, npc)
                 return true
             end
 
-            acceptingPlayer:addQuest(bahamut.quest.side.CUTTHROAT_PRICES)
+            if acceptingPlayer:addQuest(bahamut.quest.side.CUTTHROAT_PRICES) == false then
+                return true
+            end
+
             acceptingPlayer:sendGameMessage(getWorldMaster(), bahamut.gameMessage.OBTAIN_KEY_ITEM, bahamut.messageType.SYSTEM, bahamut.item.AIRSHIP_PASS_ULD_LMS)
             acceptingPlayer:getItemPackage(bahamut.inventoryLocation.NORMAL):addItem(bahamut.item.AIRSHIP_PASS_ULD_LMS, 1, 1)
             npc:setQuestGraphic(acceptingPlayer, bahamut.questGraphic.NONE)

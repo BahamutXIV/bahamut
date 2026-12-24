@@ -2012,6 +2012,72 @@ TEST_CASE("Map Lua resolver AddQuest lookup overlays reads", "[map][map-lua-runt
     BAHAMUT_REQUIRE((quest.has_value() && std::get<bahamut::lua::LuaHandleReference>(quest->value).key.kind == bahamut::lua::LuaHandleKind::Quest && std::get<bahamut::lua::LuaHandleReference>(quest->value).key.quest.questId == 110005 && identity.has_value() && *identity == expectedIdentity), "RecordCallAndAddQuestLookup must expose a typed pending quest lookup");
 }
 
+TEST_CASE("Map Lua resolver refuses addQuest when the journal is full", "[map][map-lua-runtime-resolver]")
+{
+    using namespace bahamut::map;
+    auto                                                      session = MakeSession();
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(*session.character);
+    auto                                                      zones = MakeZoneRegistry();
+    bahamut::lua::LuaHost                                     host(ProjectScriptsRoot());
+    LuaHostMapRuntime                                         lua(host);
+    SeededMapRuntime                                          runtime(zones, lua);
+    REQUIRE(runtime.ProcessSessionBegin({ session.sessionId, true }).Succeeded());
+
+    // With the quest MakeSession holds, this leaves one free slot.
+    for (std::uint32_t questId = 110002; questId <= 110015; ++questId)
+    {
+        session.character->scenarioQuests.push_back({ 0, questId, "{}", 0, 0 });
+    }
+    const auto makeResolver = [&]()
+    {
+        MapLuaDispatchContext context{ session };
+        context.sessions = &runtime.Sessions();
+        return MapLuaHandleResolver(std::move(context));
+    };
+    const bahamut::lua::LuaEntityKey playerKey{ session.character->id };
+    const auto                       quest = [](double questId)
+    {
+        return std::array<bahamut::lua::LuaHandleValue, 1>{ bahamut::lua::LuaHandleValue(questId) };
+    };
+    const auto refused = [](const std::optional<bahamut::lua::LuaHandleValue>& result)
+    {
+        return result.has_value() && std::holds_alternative<bool>(result->value) && !std::get<bool>(result->value);
+    };
+
+    {
+        const auto resolver = makeResolver();
+        REQUIRE_FALSE(refused(resolver.CallEntityMethod(playerKey, "addQuest", quest(110100.0))));
+        const std::size_t recorded = resolver.RecordedCalls().size();
+        REQUIRE(refused(resolver.CallEntityMethod(playerKey, "addQuest", quest(110101.0))));
+        const auto pending = resolver.CallEntityMethod(playerKey, "getQuest", quest(110101.0));
+        const auto held    = resolver.CallEntityMethod(playerKey, "hasQuest", quest(110101.0));
+        REQUIRE((pending.has_value() && pending->IsNil()));
+        REQUIRE((held.has_value() && !std::get<bool>(held->value)));
+        REQUIRE(resolver.RecordedCalls().size() == recorded + 1);
+    }
+
+    session.character->scenarioQuests.push_back({ 0, 110016, "{}", 0, 0 });
+    for (const std::string_view removal : { "completeQuest", "abandonQuest" })
+    {
+        const auto resolver = makeResolver();
+        static_cast<void>(resolver.CallEntityMethod(playerKey, removal, quest(110001.0)));
+        REQUIRE_FALSE(refused(resolver.CallEntityMethod(playerKey, "addQuest", quest(110100.0))));
+        const auto added = resolver.CallEntityMethod(playerKey, "getQuest", quest(110100.0));
+        REQUIRE((added.has_value() && !added->IsNil()));
+    }
+
+    session.character->vars.push_back({ "Quest[111802]Prog", 4, 0 });
+    const auto                                        resolver = makeResolver();
+    const std::array<bahamut::lua::LuaHandleValue, 2> coupled  = {
+        bahamut::lua::LuaHandleValue(111802.0),
+        bahamut::lua::LuaHandleValue::Table({ { "recruitCompany", bahamut::lua::LuaHandleValue(3.0) } })
+    };
+    REQUIRE(refused(resolver.CallEntityMethod(playerKey, "addQuest", coupled)));
+    const std::array<bahamut::lua::LuaHandleValue, 1> var  = { bahamut::lua::LuaHandleValue("Quest[111802]Prog") };
+    const auto                                        kept = resolver.CallEntityMethod(playerKey, "getCharVar", var);
+    REQUIRE((kept.has_value() && std::get<double>(kept->value) == 4.0));
+}
+
 TEST_CASE("Map Lua resolver drops a stale actor intent", "[map][map-lua-runtime-resolver]")
 {
     bahamut::map::MapSession                          session = MakeSession();

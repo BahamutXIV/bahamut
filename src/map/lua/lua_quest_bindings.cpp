@@ -1271,6 +1271,12 @@ ArmResult CallEntityScope::CallQuestArms() const
         {
             return false;
         }
+        // Recorded anyway so the native apply sends the refusal in order.
+        if (impl_->QuestJournalFull(questId))
+        {
+            impl_->Record(LuaHandleKey::Entity(key), name, arguments);
+            return false;
+        }
         impl_->AddQuestAddition(questId);
         auto& rank = impl_->PendingGrandCompany(*target->character).Rank(*company);
         if (rank == 0U)
@@ -1333,6 +1339,11 @@ ArmResult CallEntityScope::CallQuestArms() const
         }
         if (questId != 0)
         {
+            if (impl_->QuestJournalFull(questId))
+            {
+                impl_->Record(LuaHandleKey::Entity(key), name, arguments);
+                return false;
+            }
             impl_->AddQuestAddition(questId);
         }
     }

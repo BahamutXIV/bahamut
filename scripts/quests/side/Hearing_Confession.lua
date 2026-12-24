@@ -99,7 +99,10 @@ local function acceptFromSwaenhylt(player, npc)
     return quest:sequence(
         quest:event('processEventSwaenhyltStart'):actor(getStaticActor('Wld0g2')):expect(1),
         quest:lambda(function(acceptingPlayer)
-            acceptingPlayer:addQuest(bahamut.quest.side.HEARING_CONFESSION)
+            if acceptingPlayer:addQuest(bahamut.quest.side.HEARING_CONFESSION) == false then
+                return true
+            end
+
             npc:setQuestGraphic(acceptingPlayer, bahamut.questGraphic.NONE)
             for _, soul in ipairs(souls) do
                 local penitent = getWorldManager():getActorInWorldByUniqueId(soul.name)

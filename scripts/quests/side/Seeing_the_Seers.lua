@@ -101,7 +101,10 @@ local function acceptFromKinnison(player, npc)
     return quest:sequence(
         quest:event('processEventOffersStart'):actor(questActor):expect(1),
         quest:lambda(function(acceptingPlayer)
-            acceptingPlayer:addQuest(bahamut.quest.side.SEEING_THE_SEERS)
+            if acceptingPlayer:addQuest(bahamut.quest.side.SEEING_THE_SEERS) == false then
+                return true
+            end
+
             npc:setQuestGraphic(acceptingPlayer, bahamut.questGraphic.NONE)
             for _, name in ipairs(seerNames) do
                 local seer = getWorldManager():getActorInWorldByUniqueId(name)

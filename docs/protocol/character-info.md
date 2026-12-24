@@ -36,7 +36,8 @@ implementation.
 | `0x27` | `uint8` | `guardian` |
 | `0x28` | `uint8` | `birthMonth` |
 | `0x29` | `uint8` | `birthDay` |
-| `0x2A` | `uint16` | `currentClass` |
+| `0x2A` | `uint8` | `currentClass` |
+| `0x2B` | `uint8` | initial equip set, read but not stored |
 | `0x2C` | `uint32` | unknown, skipped |
 | `0x30` | `uint32` | unknown, skipped |
 | `0x34` | `uint32` | unknown, skipped |

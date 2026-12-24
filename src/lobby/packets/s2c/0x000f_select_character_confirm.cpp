@@ -15,7 +15,7 @@ std::optional<SubPacket> BuildSelectCharacterConfirmPacket(
     std::uint32_t                       timestamp)
 {
     ByteWriter writer(kSelectCharacterConfirmPayloadSize);
-    if (!writer.WriteUInt64(packet.sequence) || !writer.WriteUInt32(packet.admissionCredential) || !writer.WriteUInt32(packet.characterId) || !writer.WriteUInt32(0) || !WritePaddedAscii(writer, packet.sessionToken, kLobbySessionTokenConfirmSize) || !writer.WriteUInt16(packet.worldPort) || !WritePaddedAscii(writer, packet.worldAddress, kLobbyWorldAddressSize) || !writer.WriteUInt64(packet.selectCharacterTicket))
+    if (!writer.WriteUInt64(packet.sequence) || !writer.WriteUInt32(packet.admissionCredential) || !writer.WriteUInt32(packet.characterId) || !writer.WriteUInt32(0) || !WritePaddedAscii(writer, packet.sessionToken, kLobbySessionTokenConfirmSize) || !writer.WriteUInt16(packet.worldPort) || !WritePaddedAscii(writer, packet.worldAddress, kLobbyWorldAddressSize) || !WritePaddedAscii(writer, {}, kLobbyWorldAddressReservedSize) || !writer.WriteUInt64(packet.selectCharacterTicket))
     {
         return std::nullopt;
     }
@@ -48,9 +48,10 @@ SelectCharacterConfirmParseResult ParseSelectCharacterConfirmPacket(const SubPac
     std::optional<std::vector<std::uint8_t>> sessionTokenBytes     = reader.ReadBytes(kLobbySessionTokenConfirmSize);
     std::optional<std::uint16_t>             worldPort             = reader.ReadUInt16();
     std::optional<std::vector<std::uint8_t>> worldAddressBytes     = reader.ReadBytes(kLobbyWorldAddressSize);
+    std::optional<std::vector<std::uint8_t>> addressReserved       = reader.ReadBytes(kLobbyWorldAddressReservedSize);
     std::optional<std::uint64_t>             selectCharacterTicket = reader.ReadUInt64();
 
-    if (!sequence.has_value() || !admissionCredential.has_value() || !characterId.has_value() || !reserved.has_value() || !sessionTokenBytes.has_value() || !worldPort.has_value() || !worldAddressBytes.has_value() || !selectCharacterTicket.has_value())
+    if (!sequence.has_value() || !admissionCredential.has_value() || !characterId.has_value() || !reserved.has_value() || !sessionTokenBytes.has_value() || !worldPort.has_value() || !worldAddressBytes.has_value() || !addressReserved.has_value() || !selectCharacterTicket.has_value())
     {
         return { std::nullopt, PacketParseError::Incomplete };
     }

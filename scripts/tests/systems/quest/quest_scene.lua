@@ -119,6 +119,7 @@ describe('quest scene helpers', function()
             end,
         }
 
+        h.env = env
         h.quest = quest
         h.player = player
         h.director = director
@@ -350,6 +351,25 @@ describe('quest scene helpers', function()
             h.quest:completeInScene('rewardEvt', 30)(h.player, h.npc, h.activeQuest)
             assert(logged(h) == 'client rewardEvt,endEvent', 'a refused completion still ends the event, got ' .. logged(h))
             assert(#h.transitions == 0, 'a refused completion writes nothing')
+        end)
+    end)
+
+    describe('offers', function()
+        it('keeps the marker and skips onStart when the journal refuses the quest', function()
+            local h = newHarness()
+            h.env.getStaticActor = function(name) return name end
+            local step = {}
+            step.actor = function() return step end
+            step.expect = step.actor
+            h.quest.event = function() return step end
+            h.quest.lambda = function(_self, fn) return fn end
+            h.quest.sequence = function(_self, _event, fn) return fn end
+            h.quest.onStart = function() h.log[#h.log + 1] = 'onStart' end
+            h.player.addQuest = function() return false end
+
+            h.quest:acceptOffer('offerEvt', 'Giver')(h.player, h.npc)(h.player)
+            h.quest:chainOffer('offerEvt', 'Giver')()(h.player)
+            assert(#h.log == 0, 'a refused add changes nothing, got ' .. logged(h))
         end)
     end)
 

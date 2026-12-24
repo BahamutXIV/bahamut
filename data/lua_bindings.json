@@ -1018,6 +1018,13 @@
     },
     {
       "owner": "BahamutBattleCommand",
+      "name": "sourceWeaponDisabled",
+      "kind": "field",
+      "source": "src/map/lua/lua_battle_command.cpp",
+      "type": "integer"
+    },
+    {
+      "owner": "BahamutBattleCommand",
       "name": "targetCount",
       "kind": "field",
       "source": "src/map/lua/lua_battle_command.cpp",
@@ -10558,15 +10565,6 @@
           "type": "integer"
         }
       ]
-    },
-    {
-      "owner": "BahamutPlayer",
-      "name": "evaluateGuildleveHistory",
-      "kind": "function",
-      "source": "src/map/lua/lua_player_bindings.cpp",
-      "parameters": [],
-      "returns": [{ "type": "table|nil" }],
-      "notes": "Only valid during a guildleve publisher event. Returns a table whose cleared field counts the removed plates, or nil when refused."
     },
     {
       "owner": "BahamutPlayer",

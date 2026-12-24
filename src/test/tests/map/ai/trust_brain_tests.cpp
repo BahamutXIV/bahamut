@@ -559,6 +559,48 @@ TEST_CASE("Weaponskill choice", "[map][trust][trust-brain]")
         CHECK(Used(scene.Think(), kFlatBlade));
     }
 
+    SECTION("a self-aimed area skill waits until the mob is inside it")
+    {
+        ActionInfo pulse = Skill(kFastBlade);
+        pulse.target     = ActionTarget::Self;
+        pulse.aoeRadius  = 8.0F;
+        Scene far        = Fight(kPgl, kLeaderId, 10.0);
+        far.Give(pulse);
+        far.view.self.tp = 3000U;
+        CHECK_FALSE(Used(far.Think(), kFastBlade));
+        Scene close = Fight(kPgl, kLeaderId, 2.0);
+        close.Give(pulse);
+        close.view.self.tp = 3000U;
+        CHECK(Used(close.Think(), kFastBlade));
+        // The area reaches a large mob's edge, as admission's target search does.
+        Scene large = Fight(kPgl, kLeaderId, 10.0);
+        large.Give(pulse);
+        large.view.self.tp            = 3000U;
+        large.view.mobs[0].bodyRadius = 6.0F;
+        CHECK(Used(large.Think(), kFastBlade));
+    }
+
+    SECTION("a self-aimed cone skill waits until the trust faces the mob within its range")
+    {
+        ActionInfo sweep = Skill(kFastBlade);
+        sweep.target     = ActionTarget::Self;
+        sweep.aoeRadius  = 8.0F;
+        sweep.cone       = { 8.0, std::numbers::pi / 2.0 };
+        const auto uses  = [&](const double distance, const double turn)
+        {
+            Scene scene = Fight(kPgl, kLeaderId, distance);
+            scene.Give(sweep);
+            scene.view.self.tp       = 3000U;
+            const auto& self         = scene.view.self.position;
+            const auto& mob          = scene.view.mobs[0].position;
+            scene.view.self.rotation = std::atan2(mob.x - self.x, mob.z - self.z) + turn;
+            return Used(scene.Think(), kFastBlade);
+        };
+        CHECK(uses(2.0, 0.0));
+        CHECK_FALSE(uses(2.0, std::numbers::pi));
+        CHECK_FALSE(uses(10.0, 0.0));
+    }
+
     SECTION("a melee trust takes the first follow-up on its bar")
     {
         Scene      scene  = Fight(kPgl, kLeaderId);

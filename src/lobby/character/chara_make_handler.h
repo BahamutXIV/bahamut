@@ -347,10 +347,11 @@ struct LobbyCharaMakeHandlerResult
     const protocol::SubPacket& subPacket);
 
 // Character name policy: a forename and surname of English letters only, split by a
-// single space, each part 2-15 letters, 20 letters or fewer combined. No digits,
-// punctuation, or other characters. Per-server uniqueness is enforced separately by
-// the (server_id, name) index. The client validates this before sending, so a
-// server-side rejection here only fires for a non-conforming client.
+// single space, each part 3-15 letters with no combined cap
+// (xivl-decomp:docs/input/character-name-entry.md). No digits, punctuation, or other
+// characters. Per-server uniqueness is enforced separately by the (server_id, name)
+// index. The client validates this before sending, so a server-side rejection here
+// only fires for a non-conforming client.
 [[nodiscard]] bool IsValidCharacterName(std::string_view name);
 
 } // namespace bahamut::lobby

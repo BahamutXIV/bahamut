@@ -8,8 +8,8 @@
 namespace bahamut::map
 {
 
-// A cone of half-angle pi/8 around the source's facing, radial rather than the
-// generic triangle, inside radius and height.
+// A cone of half-angle pi/8 around the source's facing, centre points only,
+// inside radius and height.
 [[nodiscard]] inline bool InRadialCone(
     const CharacterPosition& source, const CharacterPosition& target, double radius, double height)
 {

@@ -14987,11 +14987,13 @@ TEST_CASE("production equipment catalog applies and clears armor stats", "[map][
             REQUIRE(bonuses->vitality == 0);
             REQUIRE(bonuses->defense == 0);
         };
-        instance.quality = 2;
-        checkExcluded();
-        instance                        = item;
-        instance.modifiers->mainQuality = 2;
-        checkExcluded();
+        // High quality adds the column 77/78 pair and raises Defense.
+        instance.quality     = 2;
+        const auto qualified = policy.CalculateEquipmentBonuses(character);
+        REQUIRE(qualified.has_value());
+        CHECK(qualified->hp == 24);
+        CHECK(qualified->vitality == 3);
+        CHECK(qualified->defense == 34);
         const std::array<std::uint16_t, 4> attachments{ 1U, 255U, 0x1001U, 0x0100U };
         for (const auto attachment : attachments)
         {
@@ -16055,6 +16057,12 @@ struct FieldcraftCommandFixture
     std::vector<FieldcraftCommandData>  entries;
 };
 
+const char* FieldcraftDirectorPath(const bahamut::map::data::guildleves::ObjectiveMode mode)
+{
+    return mode == bahamut::map::data::guildleves::ObjectiveMode::GatherPoints ? "Guildleve/PrivateGLHarvestFindPoint"
+                                                                               : "Guildleve/PrivateGLBattleGatherNormal";
+}
+
 const FieldcraftCommandFixture& ValidatedFieldcraftCommandFixture()
 {
     using namespace bahamut::map;
@@ -16178,7 +16186,12 @@ const FieldcraftCommandFixture& ValidatedFieldcraftCommandFixture()
             CAPTURE(value.id);
             const auto definition = runtime.FindGuildleveDefinition(value.id);
             REQUIRE(definition);
-            CHECK(definition->directorPath == "Guildleve/PrivateGLBattleGatherNormal");
+            const auto placed = std::find_if(result.entries.begin(), result.entries.end(), [&](const auto& entry)
+                                             {
+                                                 return entry.placement.guildleveId == value.id;
+                                             });
+            REQUIRE(placed != result.entries.end());
+            CHECK(definition->directorPath == FieldcraftDirectorPath(placed->placement.objectiveMode));
             CHECK(definition->contentScript == "content/Fieldcraft");
             const sol::table leaf = registry.as<sol::table>()[value.id];
             CHECK(leaf.get<std::string>("_source") == "scripts/guildleves/regional.lua");
@@ -16228,6 +16241,7 @@ void ExerciseFieldcraftCommands(const std::uint16_t guildleveId, const bool ward
     const bool                     tranquil    = point->zoneId == 154U;
     const bool                     fisher      = classId == gathering::kClassFisher;
     const bool                     acquisition = placement.objectiveMode == data::guildleves::ObjectiveMode::GatherItems;
+    const std::string              directorPath{ FieldcraftDirectorPath(placement.objectiveMode) };
     bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
     if (!fisher)
     {
@@ -16301,13 +16315,13 @@ void ExerciseFieldcraftCommands(const std::uint16_t guildleveId, const bool ward
         REQUIRE(session->character);
         session->character->parameters.mainSkill = classId == gathering::kClassMiner ? bahamut::ClassId::Btn : bahamut::ClassId::Min;
         CHECK_FALSE(player.UpdateEvent(camp, 2, { 0x00, 0, 0, 0, 3, 0x0f }).succeeded);
-        CHECK(player.FindDirector("Guildleve/PrivateGLBattleGatherNormal") == 0);
+        CHECK(player.FindDirector(directorPath) == 0);
         REQUIRE(session->character->regionalGuildleves.size() == 1);
         CHECK(session->character->regionalGuildleves.front().state == CharacterRegionalGuildleve::AttemptState::Accepted);
         return;
     }
     REQUIRE(player.UpdateEvent(camp, 2, { 0x00, 0, 0, 0, 3, 0x0f }).succeeded);
-    const auto master = player.FindDirector("Guildleve/PrivateGLBattleGatherNormal");
+    const auto master = player.FindDirector(directorPath);
     REQUIRE(master != 0);
     REQUIRE(player.StartEvent(master, "noticeEvent", 5).succeeded);
     const auto privateEntry = app.Runtime().ResumeLuaTime(spec.sessionId, 3.0);
@@ -16832,10 +16846,10 @@ void ExerciseFieldcraftCommands(const std::uint16_t guildleveId, const bool ward
         CHECK(session->character->regionalGuildleves.front().state == CharacterRegionalGuildleve::AttemptState::Failed);
         CHECK(player.CurrentPrivateAreaType() == 0);
         // The camp abandon ends the Director at once; no private area keeps it.
-        CHECK(player.FindDirector("Guildleve/PrivateGLBattleGatherNormal") == 0);
+        CHECK(player.FindDirector(directorPath) == 0);
         player.TickContentUpdate();
         CHECK(player.CurrentPrivateAreaType() == 0);
-        CHECK(player.FindDirector("Guildleve/PrivateGLBattleGatherNormal") == 0);
+        CHECK(player.FindDirector(directorPath) == 0);
         receipts.clear();
         REQUIRE(ReadGuildleveGatherActionsInCurrentTransaction(spec.sessionId, guildleveId, 1, receipts).Succeeded());
         REQUIRE(receipts.size() == 1);
@@ -16870,7 +16884,7 @@ void ExerciseFieldcraftCommands(const std::uint16_t guildleveId, const bool ward
     REQUIRE(player.UpdateEvent(warpId, 2, { 0x0f }).succeeded);
     REQUIRE(player.UpdateEvent(warpId, 2, { 0x00, 0, 0, 0, 3, 0x0f }).succeeded);
     CHECK(player.CurrentPrivateAreaType() == 0);
-    CHECK(player.FindDirector("Guildleve/PrivateGLBattleGatherNormal") == 0);
+    CHECK(player.FindDirector(directorPath) == 0);
     receipts.clear();
     REQUIRE(ReadGuildleveGatherActionsInCurrentTransaction(spec.sessionId, guildleveId, 1, receipts).Succeeded());
     REQUIRE(receipts.size() == accepted.aimTargets[source.aimSlot]);

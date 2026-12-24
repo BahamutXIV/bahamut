@@ -97,7 +97,9 @@ describe('guildleve battlecraft content', function()
                 end,
             }
         end
-        bahamut.guildleve.getById = function(id) return { guildleveId = id } end
+        bahamut.guildleve.getById = function(id)
+            return { guildleveId = id, directorClassPath = data.directorClassPath }
+        end
 
         nextRun = nextRun + 1
         local guildleve =
@@ -1026,6 +1028,28 @@ describe('guildleve battlecraft content', function()
             examine(run, run.world.points[1])
             run.update(3)
             assert(#run.guildleve.credits == 1 and #run.guildleve.work == 0)
+        end)
+
+        it('counts the passed locations of a round and sends them again to a returning owner', function()
+            local data =
+            {
+                directorClassPath = '/Director/Guildleve/PrivateGLBattleRoundNormal',
+                points = { pointRule({}), pointRule({}) },
+            }
+            local run = newRun(data, {}, { 11, 12, 13 })
+            run.create()
+            run.update(0)
+            local work = run.guildleve.work
+            assert(#work == 1 and work[1][1] == 3 and work[1][2] == 0 and work[1][3] == 2)
+            examine(run, run.world.points[1])
+            run.update(1)
+            run.update(2)
+            assert(#work == 2 and work[2][2] == 1 and work[2][3] == 2)
+            run.player.isAway = true
+            run.update(3)
+            run.player.isAway = false
+            run.update(4)
+            assert(#work == 3 and work[3][2] == 1)
         end)
 
         it('locks a protected find until the health rule watching it calls its reinforcements', function()

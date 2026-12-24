@@ -16,6 +16,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdint>
+#include <numbers>
 #include <optional>
 #include <string>
 #include <utility>
@@ -542,4 +543,39 @@ TEST_CASE("Mob casts under way become hazards that end when they resolve", "[map
     CHECK(HazardFrom(view, 0x616U) == nullptr);
     CHECK(HazardFrom(view, 0x617U) == nullptr);
     CHECK(view.hazards.size() == 5U);
+}
+
+TEST_CASE("A mob's catalog cone warns a trust without a behavior area", "[map][trust][trust-encounter-runtime]")
+{
+    EncounterWorld world;
+    static_cast<void>(world.EnterContentArea());
+    constexpr std::uint32_t kConeSkillId = 60005U;
+    BattleCommandSpec       cone;
+    cone.commandType    = BattleCommandType::WeaponSkill;
+    cone.scriptName     = "actions/mobskills/default";
+    cone.range          = 30U;
+    cone.rangeHeight    = 20U;
+    cone.aoeType        = 2U;
+    cone.aoeRange       = 12U;
+    cone.aoeConeAngle   = 0.5F;
+    cone.aoeRotateAngle = 1.0F; // behind the mob
+    REQUIRE(world.runtime.BattleCommands().Register(kConeSkillId, cone));
+
+    MobState&            mob = world.AddAreaMob(0x621U, 5000U, 6.0);
+    BattleCommandRequest request;
+    request.sourceActorId  = mob.actorId;
+    request.targetActorId  = kLeaderId;
+    request.commandId      = kConeSkillId;
+    request.commandType    = BattleCommandType::WeaponSkill;
+    mob.activeSkillRequest = request;
+    mob.skillResolveMillis = world.clock + 2000U;
+
+    const trust::View view   = world.TrustView();
+    const auto*       hazard = HazardFrom(view, 0x621U);
+    REQUIRE(hazard != nullptr);
+    const CharacterPosition lead = world.Leader().character->position;
+    CHECK(hazard->shape == trust::HazardShape::Cone);
+    CHECK(hazard->radius == Catch::Approx(12.0));
+    CHECK(hazard->halfAngle == Catch::Approx(std::numbers::pi / 4.0));
+    CHECK(std::cos(hazard->facing - std::atan2(lead.x - mob.position.x, lead.z - mob.position.z)) == Catch::Approx(-1.0));
 }

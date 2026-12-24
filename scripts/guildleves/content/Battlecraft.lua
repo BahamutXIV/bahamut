@@ -818,6 +818,26 @@ local function syncSupply(state, guildleve)
     state.syncedCharges = state.charges
 end
 
+-- The Round row counts the passed locations out of all of them.
+local function syncRound(state, guildleve)
+    if state.away then
+        state.roundSent = nil
+        return
+    end
+
+    local passed = 0
+    for _, point in ipairs(state.points) do
+        if point.passed then
+            passed = passed + 1
+        end
+    end
+
+    if passed ~= state.roundSent then
+        guildleve:updateWork(3, passed, #state.points)
+        state.roundSent = passed
+    end
+end
+
 local function usePoint(state, player, area, director, guildleve, index)
     local rule = state.data.points[index]
     local point = state.points[index]
@@ -1011,6 +1031,8 @@ local function createDirected(player, area, director, definition)
     {
         ownerId = player.actorId,
         data = data,
+        countsRounds = bahamut.guildleve.getById(definition.guildleveId).directorClassPath
+            == '/Director/Guildleve/PrivateGLBattleRoundNormal',
         actors = {},
         seen = {},
         live = {},
@@ -1115,6 +1137,9 @@ local function updateDirected(player, area, director, state)
 
         if data.points ~= nil then
             tickPoints(state, player, area, director, guildleve)
+            if state.countsRounds then
+                syncRound(state, guildleve)
+            end
         end
 
         if data.survive ~= nil then

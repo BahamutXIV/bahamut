@@ -1,11 +1,13 @@
 #pragma once
 
+#include "ai/helpers/cone_area.h"
 #include "battle_command_request.h"
 #include "command/action_owner.h"
 #include "command/command_acquisition.h"
 
 #include <cstddef>
 #include <cstdint>
+#include <numbers>
 #include <optional>
 #include <string>
 #include <unordered_map>
@@ -136,6 +138,15 @@ inline void ApplyGeneratedSpec(BattleCommandSpec& target, const BattleCommandSpe
     target.manualShot               = generated.manualShot;
     target.selfEnmityCut            = generated.selfEnmityCut;
     target.activationEnmity         = generated.activationEnmity;
+}
+
+// The catalog holds both angles as fractions of pi.
+[[nodiscard]] inline ConeArea CatalogConeArea(const BattleCommandSpec& spec) noexcept
+{
+    return { static_cast<double>(spec.aoeRange),
+             static_cast<double>(spec.aoeConeAngle) * std::numbers::pi,
+             static_cast<double>(spec.aoeRotateAngle) * std::numbers::pi,
+             static_cast<double>(spec.aoeMinRange) };
 }
 
 class BattleCommandRegistry

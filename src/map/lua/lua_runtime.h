@@ -1143,7 +1143,8 @@ struct MapLuaRuntimeAction
     std::uint8_t                         guildleveAimValue       = 0;
     CharacterPosition                    guildleveMarkerPosition;
     bool                                 guildleveSucceeded = false;
-    // updateWork values: the command variation and sub, the detect count, or the defense seconds and stop flag.
+    // updateWork values: the command variation and sub, the detect count, the defense seconds and stop
+    // flag, or the round points passed and total.
     std::array<std::uint32_t, 2>              guildleveWork{};
     std::optional<CharacterRegionalGuildleve> savedGuildleve;
     std::vector<std::uint8_t>                 clearedGuildleveSlots;

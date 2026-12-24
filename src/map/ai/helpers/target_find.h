@@ -1,6 +1,7 @@
 #pragma once
 
 #include "actor/character_state.h"
+#include "ai/helpers/cone_area.h"
 
 #include <cstdint>
 #include <limits>
@@ -90,11 +91,11 @@ public:
         TargetFilter  filter = {},
         double        height = std::numeric_limits<double>::infinity()) const;
 
-    // The two far vertices lie at distance along facing +/- half the full angle,
-    // widened by each candidate's body radius. Angle is in radians; height is a
-    // separate maximum absolute Y difference.
+    // A sector from the apex that reaches a candidate's body surface, aimed by the
+    // caster's facing. Widths of pi or more find nothing; height is a separate
+    // maximum absolute Y difference.
     [[nodiscard]] std::vector<ActorHandle> FindWithinCone(
-        std::uint32_t targetActorId, TargetContext context, double distance, double angle, double height, TargetFilter filter = {}) const;
+        std::uint32_t targetActorId, TargetContext context, const ConeArea& cone, double height, TargetFilter filter = {}) const;
 
     // Ground-telegraph resolution around an immutable snapshot captured at
     // queue time: the selected actor may move while the command is casting.
@@ -106,7 +107,7 @@ public:
         TargetFilter             filter = {},
         double                   height = std::numeric_limits<double>::infinity()) const;
     [[nodiscard]] std::vector<ActorHandle> FindWithinConeAtPosition(
-        const CharacterPosition& origin, double facing, TargetContext context, double distance, double angle, double height, TargetFilter filter = {}) const;
+        const CharacterPosition& origin, double facing, TargetContext context, const ConeArea& cone, double height, TargetFilter filter = {}) const;
 
     // Height is the full vertical span; zero leaves Y unrestricted.
     [[nodiscard]] std::vector<ActorHandle> FindWithinBoxAtPosition(

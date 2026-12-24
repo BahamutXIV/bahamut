@@ -171,13 +171,15 @@ function bahamut.equipmentParameters.calculateWornBonuses(items, level, mainSkil
         [bahamut.equipmentParameter.HEALING_MAGIC_POTENCY] = 17,
     }
     for _, item in ipairs(items) do
-        if item.fullEffect and item.level >= 0 and item.level <= level and
-            itemMainSkillMatches(item, mainSkill) then
+        if item.fullEffect and item.level >= 0 and itemMainSkillMatches(item, mainSkill) then
+            -- Defense arrives already degraded for level and compatibility.
             totals[11] = totals[11] + item.defense
-            for index = 1, #item.ids do
-                local slot = slots[item.ids[index]]
-                if slot then
-                    totals[slot] = totals[slot] + item.values[index]
+            if item.level <= level then
+                for index = 1, #item.ids do
+                    local slot = slots[item.ids[index]]
+                    if slot then
+                        totals[slot] = totals[slot] + item.values[index]
+                    end
                 end
             end
         end

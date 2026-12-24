@@ -1,6 +1,7 @@
 // Trust brain end to end: the brain, the runtime adapter and the walker driven through
 // TickCombat on a seeded runtime. Nothing here may write the database.
 
+#include "ability.h"
 #include "actor/character_persistence.h"
 #include "harness/character_interface_database.h"
 #include "harness/require.h"
@@ -8,7 +9,9 @@
 #include "map/map_runtime_social.h"
 #include "map_runtime_tests_common.h"
 
+#include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <algorithm>
 #include <chrono>
@@ -458,6 +461,87 @@ std::uint64_t PlaceTrustFacingMob(BrainWorld& world, const double gap)
 }
 
 } // namespace
+
+TEST_CASE("A trust's Elusive Jump moves it 15 units back for its viewers", "[map][trust][trust-brain-runtime][trust-adapter][movement]")
+{
+    constexpr std::uint32_t kElusiveJump = 27267U;
+    enum class Behind
+    {
+        Open,
+        Pillar,
+        LeaderArea,
+    };
+    const Behind behind = GENERATE(Behind::Open, Behind::Pillar, Behind::LeaderArea);
+    CAPTURE(static_cast<int>(behind));
+    BrainWorld          world(ClassId::Lnc, kElusiveJump, 50U);
+    const std::uint64_t now     = world.clock;
+    TrustLoadout        loadout = MakeLoadout(ClassId::Lnc, 50U);
+    loadout.jobId               = ClassIdValue<std::uint8_t>(ClassId::Drg);
+    REQUIRE(world.runtime.SetTrustLoadout(world.trustId, loadout, now));
+    for (const auto& ability : LoadAbilitiesList())
+    {
+        if (ability.id == kElusiveJump)
+        {
+            static_cast<void>(world.runtime.BattleCommands().Register(ability.id, ability.battle));
+        }
+    }
+    MapSession& trust = world.Trust();
+    // Rotation pi/2 faces +x, so the jump lands toward -x.
+    CharacterPosition start = trust.character->position;
+    start.rotation          = std::numbers::pi * 0.5;
+    REQUIRE(world.runtime.MoveTrust(world.trustId, start, static_cast<float>(start.rotation), 0U));
+    if (behind == Behind::Pillar)
+    {
+        BattleObjectCollision pillar;
+        pillar.id       = 1U;
+        pillar.uniqueId = "pillar";
+        pillar.zoneId   = trust.zoneId;
+        pillar.position = { start.x - 6.0, start.y, start.z, 0.0 };
+        pillar.radius   = 1.0;
+        pillar.height   = 4.0;
+        pillar.enabled  = true;
+        world.runtime.SetBattleObjectCollisions({ pillar });
+    }
+    if (behind == Behind::LeaderArea)
+    {
+        MapContentAreaState area;
+        area.areaName                           = "PrivateAreaMasterTest";
+        area.privateAreaType                    = 1U;
+        area.battleMovementBoundary.kind        = BattleBoundaryKind::Circle;
+        area.battleMovementBoundary.x           = start.x;
+        area.battleMovementBoundary.z           = start.z;
+        area.battleMovementBoundary.a           = 6.0;
+        world.Leader().contentAreas             = { area };
+        trust.character->currentPrivateArea     = area.areaName;
+        trust.character->currentPrivateAreaType = area.privateAreaType;
+    }
+    static_cast<void>(world.runtime.ProcessDrainPendingSends(kPeerId));
+
+    REQUIRE(world.runtime.UseTrustAction(world.trustId, kElusiveJump, world.trustId, now));
+    static_cast<void>(world.runtime.TickBattleCommandsAt(world.trustId, now + 1500U));
+
+    const CharacterPosition landed = world.Trust().character->position;
+    CHECK(landed.z == Catch::Approx(start.z).margin(0.001));
+    CHECK(landed.rotation == Catch::Approx(start.rotation));
+    switch (behind)
+    {
+        case Behind::Open:
+            CHECK(landed.x == Catch::Approx(start.x - 15.0));
+            break;
+        case Behind::Pillar:
+            CHECK(landed.x > start.x - 5.0);
+            CHECK(landed.x < start.x);
+            break;
+        case Behind::LeaderArea:
+            CHECK(landed.x > start.x - 6.0);
+            CHECK(landed.x < start.x - 5.8);
+            break;
+    }
+    if (behind != Behind::LeaderArea)
+    {
+        CHECK(world.ViewerSawMoveFrom(world.trustId));
+    }
+}
 
 TEST_CASE("Probing a trust action changes nothing", "[map][trust][trust-brain-runtime][trust-adapter]")
 {

@@ -430,6 +430,12 @@ members and names no action id.
 | `hostileMobAtFoe` | `true` | Spells only. A hostile mob casts the leaf at its foe; players and allied mobs keep the row's target. Absorb ATK and Blizzara. |
 | `hostileMobOnly` | `true` | Spells only, with no other field. Only a hostile mob takes the leaf, at its foe; players and allied mobs keep the generic path, and the magnitude generator leaves the row's potency alone. Bind. |
 
+Elusive Jump moves a player on the client, 15 yalms back along the heading.
+The server sends the jumper no position packet or forced-move effect and takes
+the next `0x00CA` report as the position. A trust has no client, so the server
+moves it by the same distance, stopping at the movement boundary, navmesh or
+object collision. See `xivl-decomp:docs/actor/elusive-jump.md`.
+
 The two hostile-mob fields stay out of the shared `BattleCommandSpec`. The
 generator lists their leaves in `kHostileMobRoutes` of `spell.generated.inc`,
 which the mob casting paths read.

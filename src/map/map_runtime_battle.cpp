@@ -1360,16 +1360,6 @@ MapBattleCommandTickResult MapRuntime::ResolveWeaponSkillOrAbility(
         {
             return false;
         }
-        const auto packet = protocol::map::BuildMoveActorToPositionPacket(player.character->id,
-                                                                          static_cast<float>(destination->x),
-                                                                          static_cast<float>(destination->y),
-                                                                          static_cast<float>(destination->z),
-                                                                          static_cast<float>(destination->rotation),
-                                                                          runtime_detail::kMoveActorStateArrived);
-        if (!packet)
-        {
-            return false;
-        }
         player.character->position = *destination;
         if (!players_.UpdatePlayerPosition(player).Succeeded())
         {
@@ -1385,9 +1375,7 @@ MapBattleCommandTickResult MapRuntime::ResolveWeaponSkillOrAbility(
                      std::make_move_iterator(tradeCleanup.clientSends.begin()),
                      std::make_move_iterator(tradeCleanup.clientSends.end()));
         QueuePendingBackendSends(player.sessionId, tradeCleanup);
-        protocol::SubPacket own = *packet;
-        own.header.targetId     = player.sessionId;
-        sends.push_back(std::move(own));
+        // Peers only: retail never sends a player 0x00CF about itself.
         Movement().BroadcastPlayerMove(player);
         static_cast<void>(SyncPlayerVisibility(player));
         return true;
@@ -4560,9 +4548,11 @@ EventRuntimeResult MapRuntime::ChangePlayerState(
         result.clientSends.push_back(std::move(*statePacket));
         result.clientSends.push_back(std::move(*commandBegin));
         result.clientSends.push_back(std::move(*modeChange));
+        // Retail never sends a player 0x00CF about itself.
+        std::vector<protocol::SubPacket> peerSends = result.clientSends;
         if (positionPacket)
         {
-            result.clientSends.push_back(std::move(*positionPacket));
+            peerSends.push_back(std::move(*positionPacket));
         }
         for (const std::uint32_t peerSessionId : CollectPlayerVisibilityPeers(*session))
         {
@@ -4573,7 +4563,7 @@ EventRuntimeResult MapRuntime::ChangePlayerState(
             {
                 continue;
             }
-            AppendPendingSessionSends(peerSessionId, { result.clientSends.begin(), result.clientSends.end() });
+            AppendPendingSessionSends(peerSessionId, { peerSends.begin(), peerSends.end() });
         }
         return result;
     }

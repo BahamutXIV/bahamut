@@ -272,15 +272,15 @@ struct ActionResult
     std::uint32_t    effectId          = 0;
     std::uint8_t     param             = 0;
     // Front=1, Right=2, Rear=4, Left=8; 0 means not a directional physical row.
-    std::uint8_t                hitDirection    = 0;
-    std::uint8_t                hitNum          = 1;
-    bool                        hpAbsorb        = false;
-    bool                        hasResultFields = false;
-    bool                        noDamage        = false;
-    bool                        landed          = false;
-    double                      enmityModifier  = 1.0;
-    std::optional<BattleDrawIn> drawIn;
-    std::uint16_t               amountMitigated = 0;
+    std::uint8_t                    hitDirection    = 0;
+    std::uint8_t                    hitNum          = 1;
+    bool                            hpAbsorb        = false;
+    bool                            hasResultFields = false;
+    bool                            noDamage        = false;
+    bool                            landed          = false;
+    double                          enmityModifier  = 1.0;
+    std::optional<BattleForcedMove> forcedMove;
+    std::uint16_t                   amountMitigated = 0;
     // Forced-move effect id bits, applied over effectId on the wire; 0 moves nothing.
     std::uint32_t moveBits = 0;
 };

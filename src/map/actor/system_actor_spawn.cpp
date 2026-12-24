@@ -10,6 +10,7 @@
 #include "protocol/game/s2c/0x017b_change_shadow_actor_flag.h"
 #include "protocol/game/support/lua_params.h"
 
+#include <array>
 #include <iomanip>
 #include <optional>
 #include <span>
@@ -46,7 +47,8 @@ inline constexpr std::string_view kWorldMasterActorName  = "worldMaster";
 inline constexpr std::string_view kWorldMasterClassName  = "WorldMaster";
 inline constexpr std::string_view kWorldMasterScriptPath = "/World/WorldMaster_event";
 inline constexpr std::uint32_t    kDebugInitValue        = 0xC51F;
-inline constexpr float            kSystemActorSpeed      = 0.0F;
+// Retail area, director and world actors list one stopped slot.
+inline constexpr std::array<float, 1> kSystemActorSpeeds = { 0.0F };
 
 [[nodiscard]] std::vector<std::uint8_t> buildWorldMasterInitParams()
 {
@@ -143,7 +145,7 @@ inline constexpr float            kSystemActorSpeed      = 0.0F;
             plan,
             SystemActorSpawnEntryKind::AddActorPacket,
             protocol::map::BuildAddActorPacket(actor.actorId, 0)) ||
-        !addActorEventConditionEntries(plan, actor.actorId, actor.eventConditions) || !AddSpawnPacketEntry(plan, SystemActorSpawnEntryKind::SetActorSpeedPacket, protocol::map::BuildSetActorSpeedPacket(actor.actorId, kSystemActorSpeed, kSystemActorSpeed, kSystemActorSpeed, kSystemActorSpeed)) || !AddSpawnPacketEntry(plan, SystemActorSpawnEntryKind::SetActorPositionPacket, protocol::map::BuildSetActorPositionPacket(actor.actorId, actor.actorId, 0.0F, 0.0F, 0.0F, 0.0F, protocol::map::kSetActorPositionSpawnTypePlayerWake, false)) || !AddSpawnPacketEntry(plan, SystemActorSpawnEntryKind::SetDisplayNamePacket, protocol::map::BuildSetDisplayNamePacket(actor.actorId, protocol::map::kSetDisplayNameCustomNameId, actor.displayName)) || !AddSpawnPacketEntry(plan, SystemActorSpawnEntryKind::SetActorStatePacket, protocol::map::BuildSetActorStatePacket(actor.actorId, protocol::map::kSetActorStatePassive, protocol::map::kSetActorSubStateNone)) || !AddSpawnPacketEntry(plan, SystemActorSpawnEntryKind::SetActorIsZoningPacket, protocol::map::BuildChangeShadowActorFlagPacket(actor.actorId, false)) || !AddSpawnPacketEntry(plan, SystemActorSpawnEntryKind::ActorInstantiatePacket, protocol::map::BuildActorInstantiatePacket(actor.actorId, actor.actorName, actor.className, actor.initParams)))
+        !addActorEventConditionEntries(plan, actor.actorId, actor.eventConditions) || !AddSpawnPacketEntry(plan, SystemActorSpawnEntryKind::SetActorSpeedPacket, protocol::map::BuildSetActorSpeedBandsPacket(actor.actorId, kSystemActorSpeeds)) || !AddSpawnPacketEntry(plan, SystemActorSpawnEntryKind::SetActorPositionPacket, protocol::map::BuildSetActorPositionPacket(actor.actorId, actor.actorId, 0.0F, 0.0F, 0.0F, 0.0F, protocol::map::kSetActorPositionSpawnTypePlayerWake, false)) || !AddSpawnPacketEntry(plan, SystemActorSpawnEntryKind::SetDisplayNamePacket, protocol::map::BuildSetDisplayNamePacket(actor.actorId, protocol::map::kSetDisplayNameCustomNameId, actor.displayName)) || !AddSpawnPacketEntry(plan, SystemActorSpawnEntryKind::SetActorStatePacket, protocol::map::BuildSetActorStatePacket(actor.actorId, protocol::map::kSetActorStatePassive, protocol::map::kSetActorSubStateNone)) || !AddSpawnPacketEntry(plan, SystemActorSpawnEntryKind::SetActorIsZoningPacket, protocol::map::BuildChangeShadowActorFlagPacket(actor.actorId, false)) || !AddSpawnPacketEntry(plan, SystemActorSpawnEntryKind::ActorInstantiatePacket, protocol::map::BuildActorInstantiatePacket(actor.actorId, actor.actorName, actor.className, actor.initParams)))
     {
         return plan;
     }

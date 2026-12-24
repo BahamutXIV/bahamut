@@ -363,7 +363,7 @@ quest.phases =
     {
         enpcs =
         {
-            { enpc = bahamut.enpcClass.NANANOBY,        icon = bahamut.questIcon.HIDE },
+            { enpc = bahamut.enpcClass.NANANOBY,        icon = bahamut.questIcon.MAP },
             { enpc = bahamut.enpcClass.SANDS_EXIT_DOOR, icon = bahamut.questIcon.NONE, talk = false, push = true },
         },
 

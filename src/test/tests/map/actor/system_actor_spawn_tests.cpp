@@ -158,9 +158,8 @@ TEST_CASE("Area master spawn uses zero system actor speeds", "[map][system-actor
     const bahamut::protocol::SubPacket& speed = *plan.entries[1].packet;
     BAHAMUT_REQUIRE(HasOpcode(speed, bahamut::protocol::MapServerOpcode::SetActorSpeed), "area master zero-speed spawn should use SetActorSpeed");
     BAHAMUT_REQUIRE(ReadFloat32At(speed, 0).value_or(1.0F) == 0.0F, "area master stop speed should mirror zero");
-    BAHAMUT_REQUIRE(ReadFloat32At(speed, 8).value_or(1.0F) == 0.0F, "area master walk speed should mirror zero");
-    BAHAMUT_REQUIRE(ReadFloat32At(speed, 16).value_or(1.0F) == 0.0F, "area master run speed should mirror zero");
-    BAHAMUT_REQUIRE(ReadFloat32At(speed, 24).value_or(1.0F) == 0.0F, "area master active speed should mirror zero");
+    bahamut::protocol::ByteReader footer(std::span<const std::uint8_t>(speed.payload).subspan(0x80));
+    BAHAMUT_REQUIRE(footer.ReadUInt32() == std::optional<std::uint32_t>(1U), "area master should list one speed slot");
 }
 
 TEST_CASE("Area master spawn serializes the instance raid flag", "[map][system-actor-spawn]")

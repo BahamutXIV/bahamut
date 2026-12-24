@@ -395,7 +395,10 @@ local function acceptFromPrudentia(player, npc)
     return quest:sequence(
         quest:event('processEventPrudentiaStart'):actor(getStaticActor('Cul306')):expect(1),
         quest:lambda(function(acceptingPlayer)
-            acceptingPlayer:addQuest(bahamut.quest.class.culinarian.SOMETHING_IN_THE_SOUP)
+            if acceptingPlayer:addQuest(bahamut.quest.class.culinarian.SOMETHING_IN_THE_SOUP) == false then
+                return true
+            end
+
             npc:setQuestGraphic(acceptingPlayer, bahamut.questGraphic.NONE)
             -- The challenge opens at once, so the meatballs held now are the baselines.
             quest:advance('challenge:opened', { from = 0, to = 5 },

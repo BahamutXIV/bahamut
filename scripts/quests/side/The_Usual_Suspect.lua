@@ -50,7 +50,10 @@ local function acceptFromOtopaPottopa(player, npc)
     return quest:sequence(
         quest:event(startEvent):actor(getStaticActor('Etc5u1')):expect(1),
         quest:lambda(function(acceptingPlayer)
-            acceptingPlayer:addQuest(bahamut.quest.side.THE_USUAL_SUSPECT)
+            if acceptingPlayer:addQuest(bahamut.quest.side.THE_USUAL_SUSPECT) == false then
+                return true
+            end
+
             bahamut.questItems.giveNotice(acceptingPlayer, bahamut.item.WANTED_GAUWYN_THE_GANNET)
             acceptingPlayer:sendGameMessage(getWorldMaster(), bahamut.gameMessage.LOG_OUT_WITH_ITEM, bahamut.messageType.SYSTEM, bahamut.item.WANTED_GAUWYN_THE_GANNET, 3071)
             npc:setQuestGraphic(acceptingPlayer, bahamut.questGraphic.NONE)

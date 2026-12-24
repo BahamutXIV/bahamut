@@ -28,7 +28,7 @@ the services first. See [getting started](../getting-started.md) or the
 
 The `servers` table row seeded from `sql/servers.sql` advertises `127.0.0.1`
 and port `54992` as the world address. A client on another machine needs a
-different address there. See [Deployment](../operations/deployment.md#database-policy)
+different address there, at most 32 characters long. See [Deployment](../operations/deployment.md#database-policy)
 for the override file.
 
 ## Other machines

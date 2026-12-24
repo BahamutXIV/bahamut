@@ -366,6 +366,9 @@ struct MapLuaHandleResolver::Impl
     // erases pending writes, so one that exists was made after it.
     [[nodiscard]] std::optional<std::int32_t> CurrentCharVar(const std::string& name) const;
 
+    // True when the journal has no slot for a quest it does not already hold.
+    [[nodiscard]] bool QuestJournalFull(std::uint64_t questId) const;
+
     void AddQuestAddition(std::uint64_t questId) const;
 
     // Removes the quest for the rest of the call. Intents recorded before this

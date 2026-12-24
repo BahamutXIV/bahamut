@@ -2517,138 +2517,54 @@ TEST_CASE("real Chameleon cuts the caster enmity on every tracking mob without m
     }
 }
 
-TEST_CASE("real Elusive Jump cuts enmity and jumps straight back on supported ground", "[map][lua][abilities][enmity][movement][action-runtime]")
+TEST_CASE("real Elusive Jump cuts enmity and takes the client's next report as the position", "[map][lua][abilities][enmity][movement][action-runtime]")
 {
     using namespace bahamut::map;
     constexpr std::uint32_t elusiveJump = 27267U;
+    constexpr std::uint32_t peerId      = 0x200U;
     RealLuaActionRuntime    application;
     auto& [seed, dbInterface, zones, host, lua, runtime] = application;
-    auto* player                                         = PrepareEnmityCutCaster(application, static_cast<std::uint8_t>(bahamut::ClassId::Lnc), static_cast<std::uint8_t>(bahamut::ClassId::Drg), elusiveJump);
-    // Rotation pi/2 faces +x, so the jump lands on -x at the same z and height.
-    const CharacterPosition start{ 20.0, 0.0, 5.0, std::numbers::pi * 0.5 };
+    PrimeSecondSession(dbInterface.db, runtime, peerId);
+    REQUIRE(EstablishPeerVisibilityPair(runtime, seed.sessionId, peerId));
+    auto* player = PrepareEnmityCutCaster(application, static_cast<std::uint8_t>(bahamut::ClassId::Lnc), static_cast<std::uint8_t>(bahamut::ClassId::Drg), elusiveJump);
+    // Rotation pi/2 faces +x, so the client lands 15 units toward -x.
+    const CharacterPosition start{ player->character->position.x, player->character->position.y, player->character->position.z, std::numbers::pi * 0.5 };
     player->character->position = start;
-
-    auto& tracking   = AddEnmityCutMob(runtime, *player, 0x40001001U, 2000.0);
-    auto& untracking = AddEnmityCutMob(runtime, *player, 0x40001002U, 0.0);
-
-    REQUIRE(runtime.ProcessCommandRequest(player->sessionId, elusiveJump, player->ActorId(), 1000U).Succeeded());
-    const auto completed = runtime.TickBattleCommandsAt(player->sessionId, 10000U);
-    REQUIRE(completed.Succeeded());
-    REQUIRE(player->battleCommandReadyAt.contains(elusiveJump));
-
-    CHECK(tracking.enmity.EnmityForEntity(player->ActorId()) == 1160.0);
-    CHECK_FALSE(untracking.enmity.EnmityForEntity(player->ActorId()).has_value());
-    // No measured distance exists, so 10 yalms is the chosen estimate.
-    CHECK(player->character->position.x == Catch::Approx(10.0));
-    CHECK(player->character->position.y == Catch::Approx(0.0));
-    CHECK(player->character->position.z == Catch::Approx(5.0));
-    CHECK(player->character->position.rotation == Catch::Approx(start.rotation));
-    // Retail never sends a player 0x00CF about itself.
-    CHECK(std::none_of(completed.clientSends.begin(), completed.clientSends.end(), [](const auto& packet)
-                       {
-                           return HasOpcode(packet, bahamut::protocol::MapServerOpcode::MoveActorToPosition);
-                       }));
-}
-
-TEST_CASE("real Elusive Jump stops short of an object behind the caster and still cuts enmity", "[map][lua][abilities][enmity][movement][action-runtime]")
-{
-    using namespace bahamut::map;
-    constexpr std::uint32_t elusiveJump = 27267U;
-    RealLuaActionRuntime    application;
-    auto& [seed, dbInterface, zones, host, lua, runtime] = application;
-    auto* player                                         = PrepareEnmityCutCaster(application, static_cast<std::uint8_t>(bahamut::ClassId::Lnc), static_cast<std::uint8_t>(bahamut::ClassId::Drg), elusiveJump);
-    player->character->position                          = { 20.0, 0.0, 5.0, std::numbers::pi * 0.5 };
-    BattleObjectCollision pillar;
-    pillar.id       = 1U;
-    pillar.uniqueId = "pillar";
-    pillar.zoneId   = player->zoneId;
-    pillar.position = { 14.0, 0.0, 5.0, 0.0 };
-    pillar.radius   = 1.0;
-    pillar.height   = 4.0;
-    pillar.enabled  = true;
-    runtime.SetBattleObjectCollisions({ pillar });
-    auto& tracking = AddEnmityCutMob(runtime, *player, 0x40001001U, 2000.0);
-
-    REQUIRE(runtime.ProcessCommandRequest(player->sessionId, elusiveJump, player->ActorId(), 1000U).Succeeded());
-    REQUIRE(runtime.TickBattleCommandsAt(player->sessionId, 10000U).Succeeded());
-
-    CHECK(tracking.enmity.EnmityForEntity(player->ActorId()) == 1160.0);
-    // The pillar's near edge is x = 15; the shared endpoint rule keeps a small inset.
-    CHECK(player->character->position.x > 15.0);
-    CHECK(player->character->position.x < 20.0);
-    CHECK(player->character->position.z == Catch::Approx(5.0));
-}
-
-TEST_CASE("real Elusive Jump resolves a party participant's area through its owner", "[map][lua][abilities][enmity][movement][action-runtime]")
-{
-    using namespace bahamut::map;
-    constexpr std::uint32_t elusiveJump = 27267U;
-    // A finished owner area is no longer the participant's ground, so the jump is skipped.
-    const bool finished = GENERATE(false, true);
-    CAPTURE(finished);
-    RealLuaActionRuntime application;
-    auto& [seed, dbInterface, zones, host, lua, runtime] = application;
-    PrepareEnmityCutCaster(application, static_cast<std::uint8_t>(bahamut::ClassId::Lnc), static_cast<std::uint8_t>(bahamut::ClassId::Drg), elusiveJump);
-
-    auto ownerCharacter = *seed.character;
-    ownerCharacter.id   = 0x200U;
-    ownerCharacter.name = "Elusive Jump Owner";
-    dbInterface.db.AddCharacter(ownerCharacter);
-    REQUIRE(runtime.ProcessSessionBegin({ ownerCharacter.id, true }).Succeeded());
-    auto* owner  = runtime.Sessions().GetSession(ownerCharacter.id);
-    auto* player = runtime.Sessions().GetSession(seed.sessionId);
-    REQUIRE(owner != nullptr);
-    REQUIRE(player != nullptr);
-
-    // The owner holds the area; the participant has no contentAreas of its own.
-    MapContentAreaState area;
-    area.contentAreaId               = 9U;
-    area.ownerSessionId              = owner->sessionId;
-    area.areaName                    = "PrivateAreaMasterTest";
-    area.privateAreaType             = 1U;
-    area.directorActorId             = 0x123U;
-    area.isFinished                  = finished;
-    area.battleMovementBoundary.kind = BattleBoundaryKind::Circle;
-    area.battleMovementBoundary.x    = 20.0;
-    area.battleMovementBoundary.z    = 5.0;
-    area.battleMovementBoundary.a    = 6.0;
-    area.participants.push_back({ player->sessionId, player->registrationGeneration });
-    owner->RegisterContentArea(area);
-    owner->contentAreas.push_back(area);
-    player->contentParticipation = MapContentParticipation{
-        owner->sessionId, owner->registrationGeneration, area.contentAreaId, area.registrationGeneration, area.directorActorId
-    };
-    REQUIRE(player->contentAreas.empty());
-    auto& character                    = *player->character;
-    character.currentPrivateArea       = area.areaName;
-    character.currentPrivateAreaType   = area.privateAreaType;
-    character.currentContentInstanceId = ContentInstanceIdOf(area);
-    const CharacterPosition start{ 20.0, 0.0, 5.0, std::numbers::pi * 0.5 };
-    character.position = start;
-
-    auto& tracking               = AddEnmityCutMob(runtime, *player, 0x40001001U, 2000.0);
-    tracking.owningSessionId     = owner->sessionId;
-    tracking.owningContentAreaId = area.contentAreaId;
-
-    REQUIRE(runtime.ProcessCommandRequest(player->sessionId, elusiveJump, player->ActorId(), 1000U).Succeeded());
-    const auto completed = runtime.TickBattleCommandsAt(player->sessionId, 10000U);
-    REQUIRE(completed.Succeeded());
-    REQUIRE(player->battleCommandReadyAt.contains(elusiveJump));
-
-    CHECK(std::none_of(completed.clientSends.begin(), completed.clientSends.end(), [](const auto& packet)
-                       {
-                           return HasOpcode(packet, bahamut::protocol::MapServerOpcode::MoveActorToPosition);
-                       }));
-    if (finished)
+    player->zoneInComplete      = true;
+    player->updatesLocked       = false;
+    // Both zone-ins rerun the visibility diff, so the peer holds the jumper spawned.
+    for (const std::uint32_t sessionId : { seed.sessionId, peerId })
     {
-        CHECK(character.position.x == start.x);
-        return;
+        const auto zoneIn = BuildZoneInCompletePacket(sessionId, 2U, 0);
+        REQUIRE(zoneIn);
+        REQUIRE(luaFixtures::ProcessClientSubPacket(runtime, *zoneIn).Succeeded());
     }
+    const auto& known = runtime.Sessions().GetSession(peerId)->knownPlayerActorIds;
+    REQUIRE(std::find(known.begin(), known.end(), player->ActorId()) != known.end());
+    auto& tracking = AddEnmityCutMob(runtime, *player, 0x40001001U, 2000.0);
+    static_cast<void>(runtime.ProcessDrainPendingSends(player->sessionId));
+    static_cast<void>(runtime.ProcessDrainPendingSends(peerId));
+
+    REQUIRE(runtime.ProcessCommandRequest(player->sessionId, elusiveJump, player->ActorId(), 1000U).Succeeded());
+    const auto completed = runtime.TickBattleCommandsAt(player->sessionId, 10000U);
+    REQUIRE(completed.Succeeded());
+
     CHECK(tracking.enmity.EnmityForEntity(player->ActorId()) == 1160.0);
-    // The 10 yalm jump is clipped to the owner area's circle (radius 6, 0.1 inset).
-    CHECK(character.position.x > 14.0);
-    CHECK(character.position.x < 14.2);
-    CHECK(character.position.z == Catch::Approx(5.0));
+    CHECK(player->character->position.x == start.x);
+    CHECK(player->character->position.z == start.z);
+    // A knockback or draw-in row would replace the client's own jump.
+    CHECK(ReadCommandResultRows(completed.clientSends).empty());
+    CHECK_FALSE(ContainsOpcodeFromSource(completed.clientSends, bahamut::protocol::MapServerOpcode::MoveActorToPosition, player->ActorId()));
+    CHECK_FALSE(ContainsOpcodeFromSource(runtime.ProcessDrainPendingSends(peerId).clientSends, bahamut::protocol::MapServerOpcode::MoveActorToPosition, player->ActorId()));
+
+    const auto landing = BuildPositionUpdatePacket(player->sessionId, static_cast<float>(start.x - 15.0), static_cast<float>(start.y), static_cast<float>(start.z), static_cast<float>(start.rotation), 2);
+    REQUIRE(landing);
+    const auto reported = luaFixtures::ProcessClientSubPacket(runtime, *landing);
+    REQUIRE(reported.Succeeded());
+
+    CHECK(player->character->position.x == Catch::Approx(start.x - 15.0));
+    CHECK_FALSE(ContainsOpcodeFromSource(reported.clientSends, bahamut::protocol::MapServerOpcode::MoveActorToPosition, player->ActorId()));
+    CHECK(ContainsOpcodeFromSource(runtime.ProcessDrainPendingSends(peerId).clientSends, bahamut::protocol::MapServerOpcode::MoveActorToPosition, player->ActorId()));
 }
 
 TEST_CASE("real Flash circles the target with Enhanced Flash II and blinds with Enhanced Flash", "[map][lua][abilities][enmity][action-runtime]")

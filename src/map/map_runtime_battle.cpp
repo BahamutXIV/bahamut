@@ -194,11 +194,12 @@ inline constexpr double kExtraHitTpScale = 0.5;
 // xivl-captures:studies/bluegartr-stat-tests/derived/enmity.csv:12
 inline constexpr double kHealEnmityPerHp = 0.6;
 
-// Elusive Jump is only described as an enmity-down back-jump, with no measured
-// distance, so the distance is a [DESIGN] estimate.
-// xivl-captures:studies/elemen-battle-actions/derived/battle-actions.csv:100
+// The client moves a jumping player 15 units back along its heading and reports
+// the landing on 0x00CA. A trust has no client and a viewer's copy returns to its
+// last 0x00CF target, so the server moves a trust.
+// xivl-decomp:docs/actor/elusive-jump.md "Server obligations"
 inline constexpr std::uint32_t kElusiveJumpCommandId = 27267U;
-inline constexpr double        kElusiveJumpDistance  = 10.0;
+inline constexpr double        kElusiveJumpDistance  = 15.0;
 
 std::vector<std::uint32_t> engagedMobs(
     const MobRegistry& mobs, const std::uint32_t healerActorId, const std::uint32_t recipientActorId, const CharacterPosition* center = nullptr)
@@ -1287,66 +1288,46 @@ MapBattleCommandTickResult MapRuntime::ResolveWeaponSkillOrAbility(
             }
         }
     };
-    // A back-jump that no safe ground, boundary or object allows is skipped
-    // without failing the command, like a draw-in with no usable endpoint.
-    const auto jumpBackward = [&](MapSession& player, const double distance, std::vector<protocol::SubPacket>& sends)
+    // A jump that no safe ground, boundary or object allows is skipped without failing the command.
+    const auto jumpTrustBackward = [&](const MapSession& trust)
     {
-        const CharacterPosition start = player.character->position;
-        const CharacterPosition requested{ start.x - std::sin(start.rotation) * distance,
+        const CharacterPosition start = trust.character->position;
+        const CharacterPosition requested{ start.x - std::sin(start.rotation) * kElusiveJumpDistance,
                                            start.y,
-                                           start.z - std::cos(start.rotation) * distance,
+                                           start.z - std::cos(start.rotation) * kElusiveJumpDistance,
                                            start.rotation };
         BattleMovementBoundary  boundary;
         std::string             privateArea;
         std::uint32_t           privateType = 0;
-        if (player.character->currentPrivateArea)
+        if (trust.character->currentPrivateArea)
         {
-            privateArea    = *player.character->currentPrivateArea;
-            privateType    = player.character->currentPrivateAreaType;
-            const auto own = std::find_if(player.contentAreas.begin(), player.contentAreas.end(), [&](const MapContentAreaState& value)
-                                          {
-                                              return !value.isFinished && value.areaName == privateArea && value.privateAreaType == privateType;
-                                          });
-            // A party participant stands in the owner's area, not one of its own.
-            const MapContentAreaState* area = own != player.contentAreas.end() ? &*own : ResolveParticipantArea(player);
-            if (area == nullptr)
+            privateArea = *trust.character->currentPrivateArea;
+            privateType = trust.character->currentPrivateAreaType;
+            // A trust stands in its leader's area.
+            if (const MapSession* leader = sessions_.GetSession(trust.clientlessLeaderSessionId))
             {
-                return false;
+                const auto own = std::find_if(leader->contentAreas.begin(), leader->contentAreas.end(), [&](const MapContentAreaState& value)
+                                              {
+                                                  return !value.isFinished && value.areaName == privateArea && value.privateAreaType == privateType;
+                                              });
+                if (const MapContentAreaState* area = own != leader->contentAreas.end() ? &*own : ResolveParticipantArea(*leader))
+                {
+                    boundary = area->battleMovementBoundary;
+                }
             }
-            boundary = area->battleMovementBoundary;
         }
         std::vector<BattleObjectCollision> collisions;
         for (const BattleObjectCollision& collision : battleObjectCollisions_)
         {
-            if (collision.zoneId == player.zoneId && collision.privateAreaName == privateArea && collision.privateAreaLevel == privateType)
+            if (collision.zoneId == trust.zoneId && collision.privateAreaName == privateArea && collision.privateAreaLevel == privateType)
             {
                 collisions.push_back(collision);
             }
         }
-        const auto destination = ResolveBattleDrawInEndpoint(start, requested, boundary, Movement().Navmeshes().ProviderForZone(player.zoneId), collisions);
-        if (!destination || std::hypot(destination->x - start.x, destination->y - start.y, destination->z - start.z) < 0.05)
+        if (const auto destination = ResolveBattleDrawInEndpoint(start, requested, boundary, Movement().Navmeshes().ProviderForZone(trust.zoneId), collisions))
         {
-            return false;
+            static_cast<void>(MoveTrust(trust.sessionId, *destination, static_cast<float>(destination->rotation), runtime_detail::kMoveActorStateArrived));
         }
-        player.character->position = *destination;
-        if (!players_.UpdatePlayerPosition(player).Succeeded())
-        {
-            player.character->position = start;
-            return false;
-        }
-        player.seamlessHasLastSample = false;
-        player.moveState             = runtime_detail::kMoveActorStateArrived;
-        static_cast<void>(Movement().StagePositionPersistence(player));
-        MapRuntimeResult tradeCleanup;
-        Inventory().CancelSeparatedTrade(tradeCleanup, player);
-        sends.insert(sends.end(),
-                     std::make_move_iterator(tradeCleanup.clientSends.begin()),
-                     std::make_move_iterator(tradeCleanup.clientSends.end()));
-        QueuePendingBackendSends(player.sessionId, tradeCleanup);
-        // Peers only: retail never sends a player 0x00CF about itself.
-        Movement().BroadcastPlayerMove(player);
-        static_cast<void>(SyncPlayerVisibility(player));
-        return true;
     };
     const auto publishRecast = [&]()
     {
@@ -1907,10 +1888,9 @@ MapBattleCommandTickResult MapRuntime::ResolveWeaponSkillOrAbility(
                 }
                 if (casterSession->character && spec.has_value() && spec->selfEnmityCut != 0U)
                 {
-                    const bool jump = prevRequest.commandId == kElusiveJumpCommandId;
-                    if (jump)
+                    if (prevRequest.commandId == kElusiveJumpCommandId && casterSession->isClientless)
                     {
-                        static_cast<void>(jumpBackward(*casterSession, kElusiveJumpDistance, tickResult.clientSends));
+                        jumpTrustBackward(*casterSession);
                     }
                     reducePlayerEnmityOnTrackingMobs(
                         mobs_, sessions_, *casterSession, spec->selfEnmityCut);

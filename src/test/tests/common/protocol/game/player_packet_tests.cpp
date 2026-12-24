@@ -333,8 +333,14 @@ TEST_CASE("Chocobo and mount packets build their shapes", "[common][player-packe
     BAHAMUT_REQUIRE((chocoboName.has_value() && longChocoboName.has_value() && hasChocobo.has_value() && hasGoobbue.has_value() && currentChocobo.has_value() && currentGoobbue.has_value()), "chocobo and mount packets should build");
 
     BAHAMUT_REQUIRE(HasOpcode(*chocoboName, bahamut::protocol::MapServerOpcode::SetChocoboName), "SetChocoboName should preserve opcode");
-    BAHAMUT_REQUIRE(PayloadMatchesString(*chocoboName, "Boko"), "SetChocoboName should use unpadded ASCII payload");
-    BAHAMUT_REQUIRE(PayloadMatchesString(*longChocoboName, bahamut::protocol::map::kSetChocoboNameTooLong), "SetChocoboName should preserve too-long fallback");
+    const auto paddedName = [](std::string_view name)
+    {
+        std::vector<std::uint8_t> expected(name.begin(), name.end());
+        expected.resize(0x20, 0);
+        return expected;
+    };
+    BAHAMUT_REQUIRE(chocoboName->payload == paddedName("Boko"), "SetChocoboName should send a NUL padded name");
+    BAHAMUT_REQUIRE(longChocoboName->payload == paddedName(bahamut::protocol::map::kSetChocoboNameTooLong), "SetChocoboName should preserve too-long fallback");
     BAHAMUT_REQUIRE(HasOpcode(*hasChocobo, bahamut::protocol::MapServerOpcode::SetHasChocobo), "SetHasChocobo should preserve opcode");
     BAHAMUT_REQUIRE((hasChocobo->payload.size() == 0x08 && ReadUInt8At(*hasChocobo, 0) == 1), "SetHasChocobo should write boolean flag");
     BAHAMUT_REQUIRE(HasOpcode(*hasGoobbue, bahamut::protocol::MapServerOpcode::VehicleGrade), "SetHasGoobbue should preserve opcode");

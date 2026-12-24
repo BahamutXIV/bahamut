@@ -6,14 +6,15 @@ local walkthrough = require('tests/helpers/walkthrough')
 
 -- Load only what a filtered run is missing. Reloading an enum drops the helpers
 -- that globals add to the same table.
-for table_, file in pairs({
-    item              = 'item',
-    enpcClass         = 'enpc_class',
-    inventoryLocation = 'inventory_location',
-    invError          = 'inv_error',
-    messageType       = 'message_type',
-    gameMessage       = 'game_message',
-}) do
+for table_, file in pairs(
+    {
+        item              = 'item',
+        enpcClass         = 'enpc_class',
+        inventoryLocation = 'inventory_location',
+        invError          = 'inv_error',
+        messageType       = 'message_type',
+        gameMessage       = 'game_message',
+    }) do
     if not bahamut[table_] then
         dofile('scripts/enum/' .. file .. '.lua')
     end

@@ -343,7 +343,13 @@ Which rows show follows the placement's objective mode:
 | `kill_all` | Every kill target. Point aims and ally aims stay at 0. |
 | `kill_for_items`, `collect`, `gather_items` | Item rows, on `PrivateGLBattleGatherNormal` and `PrivateGLBattleOrbNormal`, which label them from the catalog item. |
 | `kill_and_collect` | The kill rows. The collected item row stays at 0. |
-| `interact`, `gather_points`, `tutorial` | None. |
+| `gather_points` | Point rows, on `PrivateGLHarvestFindPoint`, which labels them from the sheet's word text. |
+| `interact`, `tutorial` | None. |
+
+Every `gather_points` leve runs on `PrivateGLHarvestFindPoint`. This Director
+class is an inference from the row layout
+(`xivl-client-data:docs/guildleve-objective-columns.md`,
+`xivl-client-scripts:docs/guildleve-objective-rows-by-director.md`).
 
 Zone-in, relog and party mirroring send the held counts and states again.
 
@@ -361,6 +367,12 @@ or `surviveTime`, `surviveStartTime` and `surviveStop`. `surviveStartTime` is
 the seconds from the run start to the update that set the clock. A defense
 sends its full time, stopped, before the owner reaches the circle. No retail
 capture covers either row.
+
+`PrivateGLBattleRoundNormal` also adds a fifth row
+(`xivl-client-scripts:docs/guildleve-objective-rows-by-director.md`). The round
+leves of catalog objective 10081 send `roundNumber` and `roundNumberMax`, the
+locations reached and their total. The Director class and the counted values are
+inferences from the row layout, and no retail capture covers the row.
 
 ## Active-run menu
 
@@ -428,7 +440,9 @@ full inventory sends message 60022, and a held item sends 40279 with the item.
 The reward window fills the retained client slots: elapsed seconds, completion gil, difficulty bonus, faction, faction bonus,
 credits, the levequest gil as the gil item, the first offer item and the
 1-based stars (`xivl-client-scripts:docs/reward-widget-result-contracts.md`,
-"Retained received value").
+"Retained received value"). The elapsed seconds are the run's clear time. A
+completed attempt saves it, so the camp aetheryte claim and the result point
+show the same value.
 
 A claimed reward advances the levequest achievements. A regional claim counts
 toward 1014-1020, a faction claim toward 1028-1031 and a local delivery toward
@@ -578,7 +592,7 @@ widget's boost-point and reward slots
 (`xivl-client-scripts:docs/guildleve-journal-lifecycle.md`, "Detail selectors
 and map navigation"). A confirmed offer calls
 `player:acceptGuildleveHistoryBonus(guildleveId)`: one transaction clears the
-history as below, accepts the Guildleve for one allowance and saves its bonus,
+history, accepts the Guildleve for one allowance and saves its bonus,
 followed by `eventTalkAfterOffer` and message 50141, or message 50142 for an
 empty allowance. A declined offer keeps the history. CALIBRATION: the
 candidates are the publisher's regional and Fieldcraft packs, held leves and
@@ -589,12 +603,17 @@ and location. The lower ID wins a tie. The bonus is 10% plus 5% per entry above
 six, plus 5% each for three distinct objectives, three distinct locations or one
 shared border, and 5% or 10% at a highest level of 30 or 50.
 
-Without a bonus offer, `player:evaluateGuildleveHistory()` runs. One
-transaction clears every Failed entry and every claimed Completed entry, keeps a terminal receipt for each, and leaves Accepted, Active and unclaimed
-Completed entries in place. The client slots are blanked from the saved
-result, and the publisher re-reads its visit so stale retry offers disappear.
-Nothing to clear answers `eventHistoryleveCannot`. The Information (7) and Quit
-(8) results end the event.
+Without a bonus offer the publisher answers `eventHistoryleveCannot` and the
+history is left as it is, so fewer than six entries keep counting toward the
+trade. The clear inside an accepted offer covers every Failed entry and every
+claimed Completed entry, keeps a terminal receipt for each, and leaves Accepted,
+Active and unclaimed Completed entries in place. The client slots are blanked
+from the saved result, and the publisher re-reads its visit so stale retry
+offers disappear. The Information (7) and Quit (8) results end the event.
+
+The ninth argument of `eventTalkDetail` is nil. Any other value makes the
+publisher speak a history bonus quote that the server does not pay
+(`xivl-client-scripts:docs/guildleve-history-offer-bonus-quote.md`).
 
 A held Failed card asks `askRetryRegionalleve`. Result 1 runs the paid Retry.
 Result 2 with a confirmed abandon prompt calls `player:returnRegionalGuildleve`,

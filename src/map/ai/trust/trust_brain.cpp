@@ -1882,6 +1882,13 @@ private:
                            });
     }
 
+    // A self-aimed area passes admission at any distance, so its reach is checked here.
+    [[nodiscard]] bool Reaches(const ActionInfo& action, const MobView& mob) const
+    {
+        return action.target != ActionTarget::Self || action.aoeRadius <= 0.0F ||
+               HorizontalDistance(self_.position, mob.position) - mob.bodyRadius <= action.aoeRadius;
+    }
+
     // Live combo follow-up first; else an opener: one the target does not carry yet, then one that starts a
     // combo on the bar, then the highest level. A caster low on MP picks the cheapest opener.
     bool TrySpellOffense(const MobView& mob, int reserveMp)
@@ -2182,7 +2189,7 @@ private:
                 }
                 const ActionInfo* follow = Find(enmity.followUp);
                 if (follow != nullptr && follow->kind == ActionKind::WeaponSkill && canUse_(follow->id, mob.actorId) &&
-                    !HitsBystander(*follow, mob))
+                    Reaches(*follow, mob) && !HitsBystander(*follow, mob))
                 {
                     return Use(*follow, mob.actorId);
                 }
@@ -2193,7 +2200,7 @@ private:
         int               pickScore = 0;
         for (const ActionInfo* skill : skills)
         {
-            if (!affordable(*skill) || !canUse_(skill->id, mob.actorId) || HitsBystander(*skill, mob))
+            if (!affordable(*skill) || !canUse_(skill->id, mob.actorId) || !Reaches(*skill, mob) || HitsBystander(*skill, mob))
             {
                 continue;
             }

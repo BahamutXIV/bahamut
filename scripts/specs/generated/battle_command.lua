@@ -119,6 +119,8 @@
 -- Registration: src/map/lua/lua_battle_command.cpp
 ---@field sourceWeaponDelayMs integer
 -- Registration: src/map/lua/lua_battle_command.cpp
+---@field sourceWeaponDisabled integer
+-- Registration: src/map/lua/lua_battle_command.cpp
 ---@field sourceWeaponFrequency integer
 -- Registration: src/map/lua/lua_battle_command.cpp
 ---@field statusChance number

@@ -507,6 +507,8 @@ struct CharacterRegionalGuildleve
     bool                        rewardClaimed = false;
     std::uint32_t               rewardGil     = 0;
     std::uint32_t               rewardExp     = 0;
+    // Run duration of a completed attempt, which the reward screen shows as its clear time.
+    std::uint32_t clearSeconds = 0;
     // Percent a history bonus leve adds to its completion reward, or 0 for an ordinary accept.
     std::uint8_t historyBonus = 0;
 

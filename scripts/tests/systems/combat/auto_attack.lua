@@ -544,6 +544,24 @@ describe('auto attack onBattleCommand damage formula', function()
             .. tostring(calls[1].amount))
     end)
 
+    it('gives a broken weapon no weapon damage instead of the fallback', function()
+        local command = loadAutoAttackCommand({ 0.10, 0.5, 0.5 })
+        local source, calls = makePlayerSource(marauderClassId, level1)
+
+        command.onBattleCommand(source, { actorId = targetActorId },
+            {
+                sourceAccuracy = expectedAccuracy(level1),
+                targetEvasion = 53,
+                sourceStrength = expectedStrength(marauderClassId, level1),
+                sourceWeaponDamagePower = 0,
+                sourceWeaponDisabled = 1,
+                targetDefense = 0,
+                targetVitality = 0,
+            })
+
+        assert(calls[1].amount <= 1, 'broken weapon dealt ' .. tostring(calls[1].amount))
+    end)
+
     it('applies defender DEF and VIT after the hit variance draw', function()
         local command = loadAutoAttackCommand({ 0.10, 0.5, 0.5 })
         local source, calls = makePlayerSource(marauderClassId, level1)

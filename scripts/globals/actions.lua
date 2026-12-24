@@ -299,14 +299,15 @@ local function physicalRaw(caster, command, amount, attackerLevel, defenderLevel
         return nil, 0
     end
 
-    if num(command.sourceWeaponDamagePower, 0) <= 0 then
+    local weaponDisabled = num(command.sourceWeaponDisabled, 0) ~= 0
+    if num(command.sourceWeaponDamagePower, 0) <= 0 and not weaponDisabled then
         return nil, 0
     end
 
     if formula ~= nil then
         local raw = playerPhysicalRaw(command, formula.kind, formula.potency * 100, attackerLevel, defenderLevel, attackScale)
         local flat = 0
-        if formula.flatExpectedWeapons ~= nil then
+        if formula.flatExpectedWeapons ~= nil and not weaponDisabled then
             flat = formula.flatExpectedWeapons * bahamut.combat.expectedWeaponDamage(attackerLevel)
         end
 

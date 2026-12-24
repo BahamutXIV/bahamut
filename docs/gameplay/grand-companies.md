@@ -24,6 +24,12 @@ rank and balance for the [officer callbacks](../scripting/client-event-functions
 An uncertain save fences inventory writes until a locked read restores both
 inventory and GC state. Reload does not replay success presentation.
 
+## Seal shop
+
+The server refuses a chocobo issuance while the Chocobo Whistle is held and a
+barding while it is not, matching the rows the client disables
+(`xivl-client-scripts:docs/npc-shop-transaction-contract.md`).
+
 ## Sanction officers
 
 A sanction officer serves members of their own company from rank 27 (Chief

@@ -2,8 +2,8 @@
 """Build the C++ item compatibility eligibility table.
 
 The checked-in YAML stores the retail matrix as readable compatibility keys and
-the skill ids whose matrix cells are nonzero. C++ consumes a compact bit mask
-generated under the build tree.
+the skill ids whose matrix cells are nonzero, with the subset whose cells are
+100. C++ consumes compact bit masks generated under the build tree.
 """
 
 from __future__ import annotations
@@ -55,6 +55,9 @@ def load_catalog(path: pathlib.Path) -> dict[str, Any]:
             for skill in eligible
         ):
             raise ValueError(f"{path}: row {key} has an out-of-range skill")
+        full = row["fullSkills"]
+        if full != sorted(set(full)) or not set(full) <= set(eligible):
+            raise ValueError(f"{path}: row {key} has full skills that are not eligible")
         keys.append(key)
     if keys != sorted(set(keys)):
         raise ValueError(f"{path}: compatibility keys must be unique and sorted")
@@ -79,13 +82,17 @@ def render_header(document: dict[str, Any]) -> str:
         "{\n",
         "    std::uint32_t compatibility = 0;\n",
         "    std::uint64_t eligibleSkills = 0;\n",
+        "    std::uint64_t fullSkills = 0;\n",
         "};\n\n",
         f"inline constexpr std::uint8_t kItemCompatibilitySkillCount = {SKILL_COUNT};\n",
         f"inline constexpr ItemCompatibilityMask kItemCompatibilityMasks[{ROW_COUNT}] = {{\n",
     ]
     for row in document["rows"]:
         mask = _mask(row["eligibleSkills"])
-        lines.append(f"    {{ {int(row['compatibility'])}U, 0x{mask:016X}ULL }},\n")
+        full = _mask(row["fullSkills"])
+        lines.append(
+            f"    {{ {int(row['compatibility'])}U, 0x{mask:016X}ULL, 0x{full:016X}ULL }},\n"
+        )
     lines.extend(
         [
             "};\n\n",
@@ -105,6 +112,23 @@ def render_header(document: dict[str, Any]) -> str:
             "        }\n",
             "    }\n",
             "    return false;\n",
+            "}\n\n",
+            "// Percent an item of this key keeps for the skill. A key outside the\n",
+            "// matrix carries no penalty.\n",
+            "[[nodiscard]] inline constexpr std::uint32_t ItemCompatibilityPercent(\n",
+            "    std::uint32_t compatibility,\n",
+            "    std::uint8_t  skillId) noexcept\n",
+            "{\n",
+            "    for (const ItemCompatibilityMask& row : kItemCompatibilityMasks)\n",
+            "    {\n",
+            "        if (row.compatibility == compatibility && skillId != 0 && skillId <= kItemCompatibilitySkillCount)\n",
+            "        {\n",
+            "            const std::uint64_t bit = std::uint64_t{ 1 } << (skillId - 1);\n",
+            "            return (row.fullSkills & bit) != 0 ? 100U : (row.eligibleSkills & bit) != 0 ? 60U\n",
+            "                                                                                       : 0U;\n",
+            "        }\n",
+            "    }\n",
+            "    return 100U;\n",
             "}\n\n",
             "} // namespace bahamut::map\n",
         ]

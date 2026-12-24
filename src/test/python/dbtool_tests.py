@@ -2284,6 +2284,48 @@ class DbToolTests(unittest.TestCase):
             sql,
         )
 
+    def test_clear_seconds_migration_adds_the_column_once(self) -> None:
+        path = (
+            REPO_ROOT
+            / "tools"
+            / "migrations"
+            / "013_add_regional_guildleve_clear_seconds.py"
+        )
+        module = dbtool.LoadMigrationModule(path)
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.columns = {"history_bonus"}
+                self.altered: list[str] = []
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if query.startswith("ALTER TABLE"):
+                    self.altered.append(query)
+                    self.columns.add("clear_seconds")
+                    return
+                if "information_schema.columns" in query:
+                    self.row = (1,) if params[1] in self.columns else None
+                else:
+                    self.row = (1,)
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertEqual(len(cursor.altered), 1)
+        self.assertIn("ADD COLUMN `clear_seconds`", cursor.altered[0])
+        self.assertIn("AFTER `history_bonus`", cursor.altered[0])
+        self.assertFalse(module.needs_to_run(cursor))
+
+        sql = (REPO_ROOT / "sql" / "chara_quest_guildleve_regional.sql").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("`clear_seconds` int unsigned NOT NULL DEFAULT 0", sql)
+
     def test_support_area_radius_migration_updates_only_seeded_rows_once(self) -> None:
         path = REPO_ROOT / "tools" / "migrations" / "002_player_support_area_radius.py"
         module = dbtool.LoadMigrationModule(path)
@@ -2719,6 +2761,37 @@ class DbToolTests(unittest.TestCase):
         self.assertEqual(
             dict(database.execute("SELECT * FROM status_effects")), expected
         )
+
+    def test_self_centred_weaponskill_migration_matches_the_seeds(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT
+            / "tools"
+            / "migrations"
+            / "014_client_self_centred_weaponskills.py"
+        )
+        actions = (REPO_ROOT / "sql" / "actions.sql").read_text(encoding="utf-8")
+        for action_id in module.ACTION_IDS:
+            row = next(
+                line
+                for line in actions.splitlines()
+                if line.startswith(f"INSERT INTO `actions` VALUES ({action_id},")
+            )
+            self.assertIn(", 31, 17152, ", row)
+
+        database = sqlite3.connect(":memory:")
+        database.execute("CREATE TABLE actions (id INTEGER, main_target INTEGER)")
+        for action_id in module.ACTION_IDS:
+            database.execute("INSERT INTO actions VALUES (?, 768)", (action_id,))
+        database.execute("UPDATE actions SET main_target = 53 WHERE id = 27277")
+        database.execute("INSERT INTO actions VALUES (27150, 768)")
+        cursor = database.cursor()
+
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        expected = {action_id: 31 for action_id in module.ACTION_IDS}
+        expected.update({27277: 53, 27150: 768})
+        self.assertEqual(dict(database.execute("SELECT * FROM actions")), expected)
 
     def test_load_migration_module_requires_all_four_functions(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:

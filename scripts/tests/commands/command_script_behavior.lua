@@ -2711,31 +2711,6 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                 assert(index(full, 'game') == nil)
             end)
 
-            it('evaluates the history from both evaluation results and refreshes the offers', function()
-                for _, choice in ipairs({ 4, 5 }) do
-                    local evaluated = 0
-                    local log = run(
-                        {
-                            { 'eventTalkType', choice },
-                            { 'eventTalkType', 7 },
-                        },
-                        {
-                            evaluateGuildleveHistory = function()
-                                evaluated = evaluated + 1
-                                return { cleared = 2 }
-                            end,
-                        })
-                    assert(evaluated == 1)
-                    local visits = 0
-                    for _, entry in ipairs(log) do
-                        if entry[1] == 'visit' then visits = visits + 1 end
-                    end
-
-                    assert(visits == 2, 'cleared plates invalidate the first visit')
-                    assert(index(log, 'client', 'eventHistoryleveCannot') == nil)
-                end
-            end)
-
             local function historyBonus()
                 return
                 {
@@ -2765,7 +2740,6 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                             accepted = id
                             return { allowance = 6 }
                         end,
-                        evaluateGuildleveHistory = function() error('the bonus accept clears the history itself') end,
                     })
                 assert(accepted == 10829)
                 local detail = log[index(log, 'client', 'eventGLChangeDetail')]
@@ -2797,7 +2771,6 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                     {
                         getGuildleveHistoryBonus = historyBonus,
                         acceptGuildleveHistoryBonus = function() accepts = accepts + 1 end,
-                        evaluateGuildleveHistory = function() error('a declined bonus keeps the history') end,
                     })
                 assert(accepts == 0 and index(declined, 'game') == nil)
 
@@ -2810,21 +2783,28 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                     {
                         getGuildleveHistoryBonus = historyBonus,
                         acceptGuildleveHistoryBonus = function() return { refusal = 'noAllowance' } end,
-                        evaluateGuildleveHistory = function() error('a refused bonus keeps the history') end,
                     })
                 assert(index(exhausted, 'game', 50142) ~= nil)
                 assert(index(exhausted, 'client', 'eventTalkAfterOffer') == nil)
             end)
 
-            it('tells the client when no plate can be evaluated', function()
-                local log = run(
-                    {
-                        { 'eventTalkType',         5 },
-                        { 'eventHistoryleveCannot' },
-                        { 'eventTalkType',         8 },
-                    },
-                    { evaluateGuildleveHistory = function() return { cleared = 0 } end })
-                assert(index(log, 'client', 'eventHistoryleveCannot') ~= nil)
+            it('keeps the history and answers cannot when no bonus is offered', function()
+                for _, choice in ipairs({ 4, 5 }) do
+                    -- Any call that would clear plates raises.
+                    local log = run(
+                        {
+                            { 'eventTalkType',         choice },
+                            { 'eventHistoryleveCannot' },
+                            { 'eventTalkType',         8 },
+                        },
+                        { evaluateGuildleveHistory = function() error('the history must be kept') end })
+                    local visits = 0
+                    for _, entry in ipairs(log) do
+                        if entry[1] == 'visit' then visits = visits + 1 end
+                    end
+
+                    assert(visits == 1, 'the offers stay as they were')
+                end
             end)
 
             it('ends the event on the information result without further client calls', function()

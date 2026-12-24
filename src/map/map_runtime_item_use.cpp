@@ -257,7 +257,7 @@ MapLuaResourceMedicineHandler MapRuntimeInventory::MakeResourceMedicineHandlerFo
         }
         const auto enmity         = request.kind == MapLuaMedicineUseKind::Resource ? enmityMedicineStatus(item.itemId, item.quality) : std::nullopt;
         const bool enmityMedicine = enmity.has_value();
-        const auto itemTarget     = ItemUseTargetId(*session);
+        const auto itemTarget     = CommandTargetId(*session);
         if (!enmityMedicine && request.kind != MapLuaMedicineUseKind::Tonic && request.kind != MapLuaMedicineUseKind::Protect &&
             request.kind != MapLuaMedicineUseKind::Harmful && request.kind != MapLuaMedicineUseKind::Cleanse &&
             itemTarget != 0U && itemTarget != kInvalidActorId && itemTarget != characterId)
@@ -699,7 +699,7 @@ bool MapRuntimeInventory::StartTonicMedicineRecord(MapSession&                  
                                                    const std::uint64_t                  now)
 {
     const auto  sourceId = source.ActorId();
-    const auto  targetId = ItemUseTargetId(source);
+    const auto  targetId = CommandTargetId(source);
     const auto* rule     = FindMedicineItemRule(item.itemId);
     if (rule == nullptr || rule->family != MedicineUseFamily::Tonic || definition.recast != rule->recastSeconds ||
         now < source.tonicMedicineRecastUntil || targetId == 0U || targetId == kInvalidActorId || targetId == sourceId)
@@ -854,7 +854,7 @@ bool MapRuntimeInventory::RetryTonicMedicineRecord(const std::shared_ptr<Resourc
                                     } };
         // Reload classifies the complete frozen saved tuple before live lookup.
         const auto saved = record->transaction.state == ResourceMedicineState::Pending
-                               ? SaveResourceMedicineInventory(record->transaction)
+                               ? SaveResourceMedicine(*record)
                                : ReadResourceMedicineOutcomeFenced(record->transaction);
         if (saved.resultCode == InventorySaveResult::Saved && saved.character)
         {
@@ -1446,7 +1446,7 @@ bool MapRuntimeInventory::RetryFriendlyProtectRecord(const std::shared_ptr<Resou
                                         setSaving(false);
                                     } };
         const auto saved = record->transaction.state == ResourceMedicineState::Pending
-                               ? SaveResourceMedicineInventory(record->transaction)
+                               ? SaveResourceMedicine(*record)
                                : ReadResourceMedicineOutcomeFenced(record->transaction);
         if (saved.resultCode == InventorySaveResult::Saved && saved.character)
         {
@@ -1791,7 +1791,7 @@ bool MapRuntimeInventory::StartHarmfulMedicineRecord(MapSession&                
         return false;
     }
     const TargetFind targets(runtime_.sessions_, runtime_.mobs_, source.ActorId());
-    const auto       target       = targets.FindSingleTarget(ItemUseTargetId(source), { TargetRelation::Hostile, TargetLife::Alive });
+    const auto       target       = targets.FindSingleTarget(CommandTargetId(source), { TargetRelation::Hostile, TargetLife::Alive });
     const auto       sourceHandle = targets.FindSingleTarget(source.ActorId(), { TargetRelation::Self, TargetLife::Alive });
     if (!target || target->kind != TargetKind::Mob || !sourceHandle)
     {
@@ -1893,7 +1893,7 @@ bool MapRuntimeInventory::RetryHarmfulMedicineRecord(const std::shared_ptr<Resou
                                         }
                                     } };
         const auto saved = record->transaction.state == ResourceMedicineState::Pending
-                               ? SaveResourceMedicineInventory(record->transaction)
+                               ? SaveResourceMedicine(*record)
                                : ReadResourceMedicineOutcomeFenced(record->transaction);
         if (saved.resultCode == InventorySaveResult::Saved && saved.character)
         {
@@ -2036,7 +2036,7 @@ bool MapRuntimeInventory::RetryResourceMedicineRecord(const std::shared_ptr<Reso
                                 } };
     if (record->transaction.state != ResourceMedicineState::Saved)
     {
-        const auto saved = record->transaction.state == ResourceMedicineState::Pending ? SaveResourceMedicineInventory(record->transaction) : ReadResourceMedicineOutcomeFenced(record->transaction);
+        const auto saved = record->transaction.state == ResourceMedicineState::Pending ? SaveResourceMedicine(*record) : ReadResourceMedicineOutcomeFenced(record->transaction);
         if (record->transaction.state == ResourceMedicineState::Pending)
         {
             // A rejected preparation has no transaction outcome to recover.
@@ -2571,6 +2571,23 @@ void MapRuntimeInventory::ApplyCleanseMedicineRecipient(MapSession&             
     }
 }
 
+// A refused save wrote nothing. One refused on the stored rows re-reads them,
+// in case the cached inventory is behind.
+ResourceMedicineRepositoryResult MapRuntimeInventory::SaveResourceMedicine(ResourceMedicineRecord& record)
+{
+    auto result = SaveResourceMedicineInventory(record.transaction);
+    if (record.transaction.state == ResourceMedicineState::Refused && result.error == CharacterRepositoryError::InvalidRow)
+    {
+        if (auto* source = runtime_.sessions_.GetSession(record.sessionId); source && source->character &&
+                                                                            source->ActorId() == record.transaction.before.id && source->registrationGeneration == record.generation &&
+                                                                            source->worldRegistrationGeneration == record.worldGeneration)
+        {
+            RequireInventoryReload(*source, record.transaction.after);
+        }
+    }
+    return result;
+}
+
 bool MapRuntimeInventory::RetryCleanseMedicineRecord(const std::shared_ptr<ResourceMedicineRecord>& record)
 {
     if (!record || !record->cleanse || !record->transaction.cleanse)
@@ -2621,7 +2638,7 @@ bool MapRuntimeInventory::RetryCleanseMedicineRecord(const std::shared_ptr<Resou
                                         setSaving(false);
                                     } };
         const auto saved = record->transaction.state == ResourceMedicineState::Pending
-                               ? SaveResourceMedicineInventory(record->transaction)
+                               ? SaveResourceMedicine(*record)
                                : ReadResourceMedicineOutcomeFenced(record->transaction);
         if (saved.resultCode == InventorySaveResult::Saved && saved.character)
         {
@@ -3041,7 +3058,7 @@ namespace
 
 bool matchesFoodEvent(const MapSession& session, const MapLuaRuntimeStatus& status, const MapLuaOwnedFoodRequest& request)
 {
-    const auto selected   = ItemUseTargetId(session);
+    const auto selected   = CommandTargetId(session);
     const auto itemTarget = selected == kInvalidActorId ? 0U : selected;
     if (!session.character || session.registrationGeneration != status.sessionGeneration ||
         session.ActorId() != status.characterId || status.hook != MapLuaHookKind::Event ||

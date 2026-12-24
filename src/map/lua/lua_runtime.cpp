@@ -548,7 +548,7 @@ MapLuaRuntimeStatus IMapLuaRuntime::CallGmCommand(
     return status;
 }
 
-std::uint32_t ItemUseTargetId(const MapSession& session)
+std::uint32_t CommandTargetId(const MapSession& session)
 {
     const auto decoded = DecodeLuaParams(session.currentEventLuaParams);
     if (decoded.Succeeded() && decoded.arguments.size() > 4U)

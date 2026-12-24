@@ -4998,7 +4998,7 @@ bool MapRuntime::ApplyCommandRequest(
     const auto          registration      = session->registrationGeneration;
     const auto          worldRegistration = session->worldRegistrationGeneration;
     const std::uint16_t commandId         = MaskBattleCommandId(session->currentEventOwner);
-    const std::uint32_t targetActorId     = session->currentTarget;
+    const std::uint32_t targetActorId     = CommandTargetId(*session);
     const std::uint64_t nowMillis         = CurrentMillisecondsUtc();
 
     MapCastBattleCommandResult castResult =

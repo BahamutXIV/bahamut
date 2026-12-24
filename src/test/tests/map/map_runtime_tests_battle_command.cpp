@@ -2048,6 +2048,63 @@ TEST_CASE("Event start with a registered command routes to the battle command", 
     BAHAMUT_REQUIRE(caster->activeBattleCommand.CurrentState() == bahamut::map::BattleCommandState::Casting, "EventStart with registered commandId should drive caster into Casting");
 }
 
+TEST_CASE("A command takes the sub-target actor from its tail", "[map][map-runtime-battle-command]")
+{
+    // xivl-client-scripts:docs/action-menu-shortcut-action-route.md - the fifth
+    // value is the decided target. A nil one keeps the selected target.
+    const bool subTarget = GENERATE(true, false);
+
+    std::vector<bahamut::test::TestChar> characterFixtures;
+    characterFixtures.push_back(
+        bahamut::test::TestChar::Create(MakeCharacter()));
+    bahamut::map::ZoneRegistry     zoneRegistry = MakeZoneRegistry();
+    bahamut::map::SeededMapRuntime runtime(zoneRegistry);
+
+    PrimeLoggedInRuntime(runtime);
+    PrimeSecondSession(characterFixtures, runtime, 0x200);
+
+    bahamut::map::MapSession* target = runtime.Sessions().GetSession(0x200);
+    static_cast<void>(runtime.DamagePlayer(0x200, 0x300, 999999, 1000));
+    REQUIRE(target->IsKO());
+
+    bahamut::map::MapSession* caster = runtime.Sessions().GetSession(0x100);
+    caster->character->actorState    = bahamut::protocol::map::kSetActorStateActive;
+    caster->currentTarget            = subTarget ? 0x100U : 0x200U;
+
+    constexpr std::uint16_t kRaiseCommandId = 27349U;
+    runtime.BattleCommands().Register(
+        kRaiseCommandId,
+        bahamut::map::BattleCommandSpec{
+            bahamut::map::BattleCommandType::Magic,
+            "actions/spells/raise" });
+
+    std::vector<std::uint8_t> tail;
+    bahamut::protocol::game::support::AppendLuaNil(tail);
+    bahamut::test::map_lua_runtime::AppendLuaNumber(tail, 0);
+    bahamut::test::map_lua_runtime::AppendLuaNumber(tail, 1);
+    bahamut::protocol::game::support::AppendLuaNil(tail);
+    if (subTarget)
+    {
+        bahamut::protocol::game::support::AppendLuaActor(tail, target->ActorId());
+    }
+    else
+    {
+        bahamut::protocol::game::support::AppendLuaNil(tail);
+    }
+    for (int index = 0; index < 4; ++index)
+    {
+        bahamut::protocol::game::support::AppendLuaNil(tail);
+    }
+    bahamut::protocol::game::support::AppendLuaEnd(tail);
+
+    const auto eventStart =
+        BuildEventStartPacket(0x100, 0x100, kRaiseCommandId, 0, 0, 0, "commandRequest", tail);
+    REQUIRE(eventStart);
+    REQUIRE(ProcessClientPacket(runtime, *eventStart).Succeeded());
+    REQUIRE(caster->activeBattleCommand.CurrentState() == bahamut::map::BattleCommandState::Casting);
+    CHECK(caster->activeBattleCommand.CurrentRequest().targetActorId == target->ActorId());
+}
+
 TEST_CASE("Event start without a registered command preserves the Lua path", "[map][map-runtime-battle-command]")
 {
     PrimedMapRuntime          primed(MakeCharacter());

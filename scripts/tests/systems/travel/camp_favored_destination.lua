@@ -125,8 +125,17 @@ describe('Camp favored destination registration', function()
     end)
 
     it('replaces the chosen slot of a full list for the same fee', function()
-        local record = talk({ slots = { 1280032, 1280064, 1280092 }, choice = 3 })
-        assertRegistered(record, 3, bahamut.aetheryte.CAMP_BEARDED_ROCK, 500)
+        for slot = 1, 3 do
+            local record = talk({ slots = { 1280032, 1280064, 1280092 }, choice = slot })
+            assertRegistered(record, slot, bahamut.aetheryte.CAMP_BEARDED_ROCK, 500)
+        end
+    end)
+
+    -- The picker's cancel reaches the server as nil, and answer 4 arrives unchanged.
+    it('keeps a full list when the replacement is declined', function()
+        local full = { 1280032, 1280064, 1280092 }
+        assertRefused({ slots = full })
+        assertRefused({ slots = full, choice = 4 })
     end)
 
     it('sends the not-enough-gil message and stores nothing when short', function()
@@ -142,7 +151,9 @@ describe('Camp favored destination registration', function()
             assertRefused({ choice = choice })
         end
 
-        assertRefused({ slots = full, choice = 4 })
+        -- A picker that fails to open returns 0.
+        assertRefused({ slots = full, choice = 0 })
+        assertRefused({ slots = full, choice = 5 })
         assertRefused({ slots = { bahamut.aetheryte.CAMP_BEARDED_ROCK }, choice = 2 })
         assertRefused({ choice = 1, actorClassId = 1000360 })
     end)
@@ -182,6 +193,43 @@ describe('Camp gatewarden talk', function()
         { 190, 'Slafborn' },
         { 190, 'Beltardois' },
     }
+
+    local function openFullList()
+        local walk = walkthrough.start({ zoneId = 150, gmLevel = 3 })
+        walk.player:seedCharVar('favoredAetheryte1', 1280032)
+        walk.player:seedCharVar('favoredAetheryte2', 1280064)
+        walk.player:seedCharVar('favoredAetheryte3', 1280092)
+        walk.player:sendChat('!addcurrency ' .. bahamut.item.GIL .. ' 1000')
+        assert(walk.player:itemCount(bahamut.inventoryLocation.CURRENCY, bahamut.item.GIL) == 1000, 'the gil was not seeded')
+
+        local actorId = assert(bahamut.test.findActorId(150, 'Manine'))
+        return walk:trigger(actorId, 'talkDefault'):expectEventFn('defTalk')
+    end
+
+    local function assertFavored(walk, first, second, third, gil)
+        assert(walk.player:getCharVar('favoredAetheryte1') == first)
+        assert(walk.player:getCharVar('favoredAetheryte2') == second)
+        assert(walk.player:getCharVar('favoredAetheryte3') == third)
+        assert(walk.player:itemCount(bahamut.inventoryLocation.CURRENCY, bahamut.item.GIL) == gil)
+    end
+
+    it('replaces the picked destination of a full list', function()
+        local walk = openFullList():advanceEvent(2):expectEnd()
+        assertFavored(walk, 1280032, bahamut.aetheryte.CAMP_BENTBRANCH, 1280092, 500)
+    end)
+
+    local function assertDeclined(result)
+        local walk = openFullList():advanceEvent(result):expectEnd()
+        assertFavored(walk, 1280032, 1280064, 1280092, 1000)
+    end
+
+    it('keeps a full list and the gil when the picker is cancelled', function()
+        assertDeclined(nil)
+    end)
+
+    it('keeps a full list and the gil on the picker answer 4', function()
+        assertDeclined(4)
+    end)
 
     for _, warden in ipairs(wardens) do
         local zoneId, uniqueId = warden[1], warden[2]

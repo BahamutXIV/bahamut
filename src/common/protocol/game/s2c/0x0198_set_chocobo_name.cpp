@@ -2,6 +2,7 @@
 
 #include "protocol/byte_buffer.h"
 #include "protocol/game/support/make_packet.h"
+#include "protocol/game/support/wire_util.h"
 #include "protocol/opcodes.h"
 
 namespace bahamut::protocol::map
@@ -10,24 +11,14 @@ namespace bahamut::protocol::map
 namespace support = bahamut::protocol::game::support;
 
 using support::MakeMapServerPacket;
+using support::PadPayload;
+using support::WriteAsciiLimited;
 
 namespace
 {
 
 inline constexpr std::size_t kSetChocoboNameUtf16ByteLimit = 0x20;
-
-[[nodiscard]] bool WriteAscii(ByteWriter& writer, std::string_view value)
-{
-    for (char character : value)
-    {
-        if (!writer.WriteUInt8(static_cast<std::uint8_t>(character)))
-        {
-            return false;
-        }
-    }
-
-    return true;
-}
+inline constexpr std::size_t kSetChocoboNamePayloadSize    = 0x20;
 
 } // namespace
 
@@ -42,8 +33,9 @@ std::optional<SubPacket> BuildSetChocoboNamePacket(
         effectiveName = kSetChocoboNameTooLong;
     }
 
-    ByteWriter payload(effectiveName.size());
-    if (!WriteAscii(payload, effectiveName))
+    // The client scans the name to its NUL without a bound.
+    ByteWriter payload(kSetChocoboNamePayloadSize);
+    if (!WriteAsciiLimited(payload, effectiveName, kSetChocoboNamePayloadSize - 1))
     {
         return std::nullopt;
     }
@@ -51,7 +43,7 @@ std::optional<SubPacket> BuildSetChocoboNamePacket(
     return MakeMapServerPacket(
         MapServerOpcode::SetChocoboName,
         sourceActorId,
-        payload.Bytes(),
+        PadPayload(payload),
         timestamp);
 }
 

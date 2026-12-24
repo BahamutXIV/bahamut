@@ -361,7 +361,8 @@ void WriteAsciiLimitedAtTruncating(
     std::size_t                limit,
     std::string_view           value)
 {
-    const std::size_t count = std::min(value.size(), limit);
+    // The last byte of the field stays NUL: the client reads names up to it.
+    const std::size_t count = std::min(value.size(), limit == 0 ? 0 : limit - 1);
     for (std::size_t index = 0; index < count && offset + index < payload.size(); ++index)
     {
         payload[offset + index] = static_cast<std::uint8_t>(value[index]);

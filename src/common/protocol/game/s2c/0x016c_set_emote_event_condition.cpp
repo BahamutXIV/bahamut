@@ -26,6 +26,7 @@ namespace
 {
 
 inline constexpr std::size_t kEventConditionPayloadSize = 0x28;
+inline constexpr std::size_t kEventConditionNameOffset  = 0x04;
 
 } // namespace
 
@@ -37,6 +38,12 @@ std::optional<SubPacket> BuildSetEmoteEventConditionPacket(
     std::uint8_t     unknown2,
     std::uint32_t    timestamp)
 {
+    // The client scans the name to its NUL without a bound.
+    if (conditionName.size() >= kEventConditionPayloadSize - kEventConditionNameOffset)
+    {
+        return std::nullopt;
+    }
+
     ByteWriter payload(kEventConditionPayloadSize);
     // Wire layout: u8, u8, little-endian u16 emote id, then name at offset 4.
     if (!payload.WriteUInt8(unknown1) || !payload.WriteUInt8(unknown2) || !payload.WriteUInt16(emoteId) || !WriteAsciiLimitedToRemaining(payload, conditionName, kEventConditionNameLimit))

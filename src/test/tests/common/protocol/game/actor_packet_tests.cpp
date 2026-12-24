@@ -1192,6 +1192,7 @@ TEST_CASE("Set emote event condition packet round-trips", "[common][actor-packet
     BAHAMUT_REQUIRE(roundTrip->payload[1] == 0, "SetEmoteEventCondition should write unknown2");
     BAHAMUT_REQUIRE((emoteId.has_value() && *emoteId == 0x82), "SetEmoteEventCondition should write emote id");
     BAHAMUT_REQUIRE(PayloadMatchesString(*roundTrip, 4, "emoteEvent"), "SetEmoteEventCondition should write condition name");
+    BAHAMUT_REQUIRE(!bahamut::protocol::map::BuildSetEmoteEventConditionPacket(0x300, std::string(0x24, 'a'), 0x82, 4, 0, 1234).has_value(), "SetEmoteEventCondition should reject a name that leaves no NUL");
 }
 
 TEST_CASE("Set push event condition with circle packet round-trips", "[common][actor-packet]")

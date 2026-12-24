@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <optional>
 #include <span>
+#include <string>
 #include <string_view>
 #include <vector>
 
@@ -765,6 +766,17 @@ TEST_CASE("Set group layout id packet builds the login shape", "[common][group-p
     BAHAMUT_REQUIRE(ReadUInt8At(*packet, 0x14) == 1, "SetGroupLayoutIdPacket should write online state");
     BAHAMUT_REQUIRE(ReadUInt8At(*packet, 0x15) == 1, "SetGroupLayoutIdPacket should write ready flag");
     BAHAMUT_REQUIRE(PayloadMatchesString(*packet, 0x16, "Aldric"), "SetGroupLayoutIdPacket should write player name");
+
+    const auto overlong = bahamut::protocol::map::BuildSetGroupLayoutIdPacket(
+        0x100,
+        kGroupId,
+        0x200,
+        bahamut::protocol::game::support::kGroupLayoutPlayerDisplayNameId,
+        0,
+        1,
+        std::string(0x40, 'a'),
+        78);
+    BAHAMUT_REQUIRE((overlong.has_value() && ReadUInt8At(*overlong, 0x36) == 'a' && ReadUInt8At(*overlong, 0x37) == 0), "SetGroupLayoutIdPacket should keep a NUL after a long name");
 }
 
 } // namespace

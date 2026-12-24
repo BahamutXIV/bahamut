@@ -205,8 +205,27 @@ TEST_CASE("Non-job grant does not publish job flags", "[map][map-runtime-battle-
     auto                                                      zones = MakeZoneRegistry();
     SeededMapRuntime                                          runtime(zones);
     PrimeLoggedInRuntime(runtime);
-    for (const auto commandId : { 29742U, static_cast<std::uint32_t>(bahamut::Command::Parley) })
     {
+        INFO("Fingerprints of the Gods publishes its own additional command element");
+        const auto granted = runtime.LearnCommand(0x100, 0x100, 29742);
+        REQUIRE(granted.Succeeded());
+        std::size_t properties = 0;
+        for (const auto& packet : granted.clientSends)
+        {
+            if (!HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorProperty))
+            {
+                continue;
+            }
+            if (const auto property = FindProperty(packet, "charaWork.additionalCommandAcquired[35]"))
+            {
+                REQUIRE(packet.payload[property->valueOffset] == 1);
+                ++properties;
+            }
+        }
+        REQUIRE(properties == 1);
+    }
+    {
+        const auto commandId = static_cast<std::uint32_t>(bahamut::Command::Parley);
         INFO("Command " << commandId << " has no job action acquisition flag");
         const auto granted = runtime.LearnCommand(0x100, 0x100, commandId);
         REQUIRE(granted.Succeeded());

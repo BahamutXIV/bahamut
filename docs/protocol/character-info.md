@@ -139,6 +139,10 @@ The `(server_id, name)` unique index is the race backstop. A duplicate maps to
 
 ## Rejected create and rename replies
 
+A character name is a forename and a surname separated by one space. Each part
+is 3 to 15 English letters and there is no combined limit
+(`xivl-decomp:docs/input/character-name-entry.md`).
+
 A rejected reserve or rename that has a known text row answers with lobby
 `0x0002`, carrying the request sequence, an error code, status `0` and the text
 row.

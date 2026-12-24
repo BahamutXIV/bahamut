@@ -367,8 +367,8 @@ inline constexpr std::array<bahamut::Command, 16> kStarterCommandIds            
         values.push_back(JobActionAcquiredProperty(action,
                                                    std::ranges::find(character.acquiredCommands, action.commandId) != character.acquiredCommands.end()));
     }
-    // Element 35 (29742) is outside the seven jobs; preserve its existing value.
-    values.push_back(ByteProperty("charaWork.additionalCommandAcquired[35]", 1));
+    values.push_back(FingerprintsAcquiredProperty(
+        std::ranges::find(character.acquiredCommands, kFingerprintsCommandId) != character.acquiredCommands.end()));
 
     return values;
 }
@@ -758,6 +758,11 @@ protocol::map::SetActorPropertyValue JobActionAcquiredProperty(const JobAction& 
 {
     // Scalar booleans use one byte: xivl-decomp:docs/script/job-action-acquisition.md.
     return ByteProperty("charaWork.additionalCommandAcquired[" + std::to_string(action.additionalIndex) + "]", learned ? 1 : 0);
+}
+
+protocol::map::SetActorPropertyValue FingerprintsAcquiredProperty(bool learned)
+{
+    return ByteProperty("charaWork.additionalCommandAcquired[35]", learned ? 1 : 0);
 }
 
 std::optional<std::uint16_t> CommandAcquiredIndex(std::uint32_t commandId)

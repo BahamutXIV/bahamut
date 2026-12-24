@@ -10568,15 +10568,6 @@
     },
     {
       "owner": "BahamutPlayer",
-      "name": "evaluateGuildleveHistory",
-      "kind": "function",
-      "source": "src/map/lua/lua_player_bindings.cpp",
-      "parameters": [],
-      "returns": [{ "type": "table|nil" }],
-      "notes": "Only valid during a guildleve publisher event. Returns a table whose cleared field counts the removed plates, or nil when refused."
-    },
-    {
-      "owner": "BahamutPlayer",
       "name": "returnRegionalGuildleve",
       "kind": "function",
       "source": "src/map/lua/lua_player_bindings.cpp",

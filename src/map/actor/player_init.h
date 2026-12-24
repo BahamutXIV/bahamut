@@ -31,6 +31,11 @@ struct JobAction
 [[nodiscard]] const JobAction*                     FindJobAction(std::uint32_t commandId);
 [[nodiscard]] protocol::map::SetActorPropertyValue JobActionAcquiredProperty(const JobAction& action, bool learned);
 
+// Fingerprints of the Gods is listed only while native element 35 is true:
+// xivl-client-scripts:docs/production-gift-command-lists.md, "Display rule".
+inline constexpr std::uint32_t                     kFingerprintsCommandId = 29742;
+[[nodiscard]] protocol::map::SetActorPropertyValue FingerprintsAcquiredProperty(bool learned);
+
 enum class PlayerInitError
 {
     None,

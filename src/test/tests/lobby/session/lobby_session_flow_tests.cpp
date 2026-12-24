@@ -78,7 +78,7 @@ TEST_CASE("An active session flow builds an account list", "[lobby][lobby-sessio
     bahamut::protocol::ByteReader                           reader(response.payload);
     std::optional<std::uint64_t>                            sequence     = reader.ReadUInt64();
     std::optional<std::uint8_t>                             listTracker  = reader.ReadUInt8();
-    std::optional<std::uint32_t>                            accountCount = reader.ReadUInt32();
+    std::optional<std::uint8_t>                             accountCount = reader.ReadUInt8();
 
     const std::string* queryToken = std::get_if<std::string>(&query.params[0]);
 

@@ -11,6 +11,17 @@
 namespace bahamut::protocol::lobby
 {
 
+namespace
+{
+
+// Records start at +0x10. The count is one byte, unlike the other lobby lists.
+bool WriteAccountListHeader(ByteWriter& writer, std::uint64_t sequence, std::uint8_t listTracker, std::uint8_t count)
+{
+    return writer.WriteUInt64(sequence) && writer.WriteUInt8(listTracker) && writer.WriteUInt8(count) && writer.WriteUInt8(kAccountListRegionByte) && writer.WriteUInt8(kAccountListUnknownByte) && writer.WriteUInt32(0);
+}
+
+} // namespace
+
 std::optional<std::vector<SubPacket>> BuildAccountListPackets(
     std::uint64_t                     sequence,
     std::span<const AccountListEntry> accounts,
@@ -21,7 +32,7 @@ std::optional<std::vector<SubPacket>> BuildAccountListPackets(
     if (accounts.empty())
     {
         ByteWriter writer(kEmptyAccountListPayloadSize);
-        if (!writer.WriteUInt64(sequence) || !writer.WriteUInt8(1) || !writer.WriteUInt32(0) || !writer.WriteUInt8(0) || !writer.WriteUInt16(0) || !PadPayload(writer))
+        if (!WriteAccountListHeader(writer, sequence, 1, 0) || !PadPayload(writer))
         {
             return std::nullopt;
         }
@@ -49,7 +60,7 @@ std::optional<std::vector<SubPacket>> BuildAccountListPackets(
         }
 
         ByteWriter writer(kAccountListPayloadSize);
-        if (!writer.WriteUInt64(sequence) || !writer.WriteUInt8(*listTracker) || !writer.WriteUInt32(static_cast<std::uint32_t>(chunkCount)) || !writer.WriteUInt8(0) || !writer.WriteUInt16(0))
+        if (!WriteAccountListHeader(writer, sequence, *listTracker, static_cast<std::uint8_t>(chunkCount)))
         {
             return std::nullopt;
         }
@@ -96,10 +107,11 @@ AccountListPageParseResult ParseAccountListPacket(const SubPacket& subPacket)
     ByteReader                   reader(subPacket.payload);
     std::optional<std::uint64_t> sequence    = reader.ReadUInt64();
     std::optional<std::uint8_t>  listTracker = reader.ReadUInt8();
-    std::optional<std::uint32_t> count       = reader.ReadUInt32();
-    std::optional<std::uint8_t>  pad8        = reader.ReadUInt8();
-    std::optional<std::uint16_t> pad16       = reader.ReadUInt16();
-    if (!sequence.has_value() || !listTracker.has_value() || !count.has_value() || !pad8.has_value() || !pad16.has_value())
+    std::optional<std::uint8_t>  count       = reader.ReadUInt8();
+    std::optional<std::uint8_t>  region      = reader.ReadUInt8();
+    std::optional<std::uint8_t>  unknown     = reader.ReadUInt8();
+    std::optional<std::uint32_t> headerZero  = reader.ReadUInt32();
+    if (!sequence.has_value() || !listTracker.has_value() || !count.has_value() || !region.has_value() || !unknown.has_value() || !headerZero.has_value())
     {
         return { std::nullopt, PacketParseError::Incomplete };
     }

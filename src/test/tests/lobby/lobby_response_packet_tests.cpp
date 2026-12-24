@@ -72,9 +72,10 @@ TEST_CASE("Account list packet builds the default account", "[lobby][lobby-respo
 
     std::optional<std::uint64_t>             sequence        = reader.ReadUInt64();
     std::optional<std::uint8_t>              listTracker     = reader.ReadUInt8();
-    std::optional<std::uint32_t>             accountCount    = reader.ReadUInt32();
-    std::optional<std::uint8_t>              reserved0       = reader.ReadUInt8();
-    std::optional<std::uint16_t>             reserved1       = reader.ReadUInt16();
+    std::optional<std::uint8_t>              accountCount    = reader.ReadUInt8();
+    std::optional<std::uint8_t>              region          = reader.ReadUInt8();
+    std::optional<std::uint8_t>              unknown         = reader.ReadUInt8();
+    std::optional<std::uint32_t>             reserved        = reader.ReadUInt32();
     std::optional<std::uint32_t>             accountId       = reader.ReadUInt32();
     std::optional<std::uint32_t>             accountReserved = reader.ReadUInt32();
     std::optional<std::vector<std::uint8_t>> accountName     = reader.ReadBytes(0x40);
@@ -90,11 +91,63 @@ TEST_CASE("Account list packet builds the default account", "[lobby][lobby-respo
     BAHAMUT_REQUIRE(sequence == 7, "account list should preserve sequence");
     BAHAMUT_REQUIRE(listTracker == 1, "final single account list tracker should be 1");
     BAHAMUT_REQUIRE(accountCount == 1, "account list should write chunk account count");
-    BAHAMUT_REQUIRE((reserved0 == 0 && reserved1 == 0), "account list reserved fields should be zero");
+    BAHAMUT_REQUIRE(region == bahamut::protocol::lobby::kAccountListRegionByte, "account list should write the region byte");
+    BAHAMUT_REQUIRE(unknown == bahamut::protocol::lobby::kAccountListUnknownByte, "account list should write the unknown header byte");
+    BAHAMUT_REQUIRE(reserved == 0, "account list reserved field should be zero");
     BAHAMUT_REQUIRE(accountId == 1, "account list should write account id");
     BAHAMUT_REQUIRE(accountReserved == 0, "account list account reserved field should be zero");
     BAHAMUT_REQUIRE(accountName.has_value(), "account list should include account name bytes");
     BAHAMUT_REQUIRE(accountNameView == "FINAL FANTASY XIV", "account list should write padded account name");
+}
+
+TEST_CASE("Account list packet writes the retail byte layout", "[lobby][lobby-response-packet]")
+{
+    const std::vector<bahamut::protocol::lobby::AccountListEntry> accounts = {
+        { 0x11223344, "Account" }
+    };
+
+    std::optional<std::vector<bahamut::protocol::SubPacket>> packets =
+        bahamut::protocol::lobby::BuildAccountListPackets(0x0102030405060708, accounts);
+    BAHAMUT_REQUIRE((packets.has_value() && packets->size() == 1), "account list should build one packet");
+
+    std::vector<std::uint8_t> expected = {
+        0x08, 0x07, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01, // sequence
+        0x01,
+        0x01,
+        0x02,
+        0x99, // tracker, count, region, unknown
+        0x00,
+        0x00,
+        0x00,
+        0x00,
+        0x44,
+        0x33,
+        0x22,
+        0x11,
+        0x00,
+        0x00,
+        0x00,
+        0x00, // record at 0x10
+        'A',
+        'c',
+        'c',
+        'o',
+        'u',
+        'n',
+        't'
+    };
+    expected.resize(0x280, 0);
+    BAHAMUT_REQUIRE((*packets)[0].payload == expected, "account list payload bytes should match the retail layout");
+
+    std::optional<std::vector<bahamut::protocol::SubPacket>> empty =
+        bahamut::protocol::lobby::BuildAccountListPackets(0x0102030405060708, {});
+    BAHAMUT_REQUIRE((empty.has_value() && empty->size() == 1), "empty account list should build one packet");
+
+    std::vector<std::uint8_t> expectedEmpty = {
+        0x08, 0x07, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01, 0x01, 0x00, 0x02, 0x99, 0x00, 0x00, 0x00, 0x00
+    };
+    expectedEmpty.resize(0x210, 0);
+    BAHAMUT_REQUIRE((*empty)[0].payload == expectedEmpty, "empty account list payload bytes should match the retail layout");
 }
 
 TEST_CASE("Account list packet chunks after eight accounts", "[lobby][lobby-response-packet]")
@@ -115,10 +168,10 @@ TEST_CASE("Account list packet chunks after eight accounts", "[lobby][lobby-resp
     bahamut::protocol::ByteReader secondReader((*packets)[1].payload);
     std::optional<std::uint64_t>  firstSequence  = firstReader.ReadUInt64();
     std::optional<std::uint8_t>   firstTracker   = firstReader.ReadUInt8();
-    std::optional<std::uint32_t>  firstCount     = firstReader.ReadUInt32();
+    std::optional<std::uint8_t>   firstCount     = firstReader.ReadUInt8();
     std::optional<std::uint64_t>  secondSequence = secondReader.ReadUInt64();
     std::optional<std::uint8_t>   secondTracker  = secondReader.ReadUInt8();
-    std::optional<std::uint32_t>  secondCount    = secondReader.ReadUInt32();
+    std::optional<std::uint8_t>   secondCount    = secondReader.ReadUInt8();
 
     BAHAMUT_REQUIRE((firstSequence == 7 && secondSequence == 7), "account list chunks should preserve sequence");
     BAHAMUT_REQUIRE(firstTracker == 0, "first non-final account list tracker should be 0");
@@ -160,7 +213,7 @@ TEST_CASE("An empty account list packet uses the empty payload size", "[lobby][l
     bahamut::protocol::ByteReader reader((*packets)[0].payload);
     std::optional<std::uint64_t>  sequence     = reader.ReadUInt64();
     std::optional<std::uint8_t>   listTracker  = reader.ReadUInt8();
-    std::optional<std::uint32_t>  accountCount = reader.ReadUInt32();
+    std::optional<std::uint8_t>   accountCount = reader.ReadUInt8();
 
     BAHAMUT_REQUIRE((*packets)[0].header.subpacketSize == 0x230, "empty account list wire size should include 0x210 payload");
     BAHAMUT_REQUIRE((*packets)[0].payload.size() == bahamut::protocol::lobby::kEmptyAccountListPayloadSize, "empty account list should preserve empty payload size");

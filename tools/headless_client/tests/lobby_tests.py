@@ -50,7 +50,9 @@ def list_header(sequence: int, list_tracker: int, count: int) -> bytes:
 
 
 def account_list_payload(sequence: int, accounts: list[tuple[int, str]]) -> bytes:
-    payload = bytearray(list_header(sequence, 1, len(accounts)))
+    payload = bytearray(
+        struct.pack("<QBBBBI", sequence, 1, len(accounts), 0x02, 0x99, 0)
+    )
     for account_id, name in accounts:
         payload += struct.pack("<II", account_id, 0)
         payload += name.encode("ascii").ljust(FIXTURE_ACCOUNT_NAME_SIZE, b"\x00")

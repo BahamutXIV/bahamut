@@ -17,6 +17,14 @@ inline constexpr std::size_t   kAccountListPayloadSize      = 0x280;
 inline constexpr std::size_t   kEmptyAccountListPayloadSize = 0x210;
 inline constexpr std::size_t   kLobbyAccountNameSize        = 0x40;
 
+// Response header bytes +0x0A and +0x0B, values from
+// xivl-captures:studies/lobby-handshake-triage/derived/record-census.md
+// ("Session response header"). The client stores both. It uses +0x0A as its
+// region value (xivl-decomp:docs/net/lobby-service-account-list.md). The meaning
+// of +0x0B is unknown.
+inline constexpr std::uint8_t kAccountListRegionByte  = 0x02;
+inline constexpr std::uint8_t kAccountListUnknownByte = 0x99;
+
 struct AccountListEntry
 {
     std::uint32_t id = 0;

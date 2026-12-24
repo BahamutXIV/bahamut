@@ -49,7 +49,7 @@ TEST_CASE("Lobby response plan builds an account list packet", "[lobby][lobby-re
     bahamut::protocol::ByteReader       reader(packet.payload);
     std::optional<std::uint64_t>        sequence     = reader.ReadUInt64();
     std::optional<std::uint8_t>         listTracker  = reader.ReadUInt8();
-    std::optional<std::uint32_t>        accountCount = reader.ReadUInt32();
+    std::optional<std::uint8_t>         accountCount = reader.ReadUInt8();
 
     BAHAMUT_REQUIRE(packet.GameOpcode() == static_cast<std::uint16_t>(bahamut::protocol::LobbyOpcode::AccountList), "account list response should use account list opcode");
     BAHAMUT_REQUIRE(packet.header.sourceId == bahamut::protocol::lobby::kLobbyActorId, "account list response should use lobby source actor");

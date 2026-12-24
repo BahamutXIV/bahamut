@@ -2078,6 +2078,31 @@ MapMobTickResult MapRuntime::TickMobAtBody(
             affected = std::move(redirected);
         }
 
+        const auto startSkillRecast = [&]
+        {
+            if (behaviors.InBehavior(state))
+            {
+                auto recast = static_cast<std::uint64_t>(spec->recastSeconds) * 1000U;
+                if (behaviorCommand != nullptr && behaviorCommand->recastReduction.has_value())
+                {
+                    const auto traits = commandAcquisition_.traitLevelIndex.CommandsUnlockedThrough(
+                        ClassIdFromValue(static_cast<std::uint8_t>(state.currentJob)), state.level);
+                    if (std::find(traits.begin(), traits.end(), static_cast<std::int32_t>(behaviorCommand->recastReduction->traitId)) != traits.end())
+                    {
+                        // The trait's own onAbilityStart reduction.
+                        recast -= std::min<std::uint64_t>(recast, behaviorCommand->recastReduction->millis);
+                    }
+                }
+                state.skillReadyAt[request.commandId] = nowMillis + recast;
+            }
+            else
+            {
+                state.nextSkillMillis = nowMillis +
+                                        static_cast<std::uint64_t>(spec.has_value() ? spec->recastSeconds : 0U) *
+                                            1000U;
+            }
+        };
+
         // A ground skill that finds nobody still plays where it was aimed: one row on
         // the caster, no text, effect 1 (ifrit_fight.xiv, Eruption with nobody inside).
         if (groundBlast && affected.empty() && !primaryOutsideBlast && observerSessionId != 0U)
@@ -2104,6 +2129,11 @@ MapMobTickResult MapRuntime::TickMobAtBody(
         }
         if (luaRuntime_ == nullptr || (affected.empty() && !primaryOutsideBlast))
         {
+            // Without its recast a cone that covers nobody is readied again on the next tick.
+            if (coneArea && affected.empty() && !groundBlast)
+            {
+                startSkillRecast();
+            }
             commitChantClear();
             clearWeaponSkill();
             return tickResult;
@@ -2551,27 +2581,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
             }
         }
 
-        if (behaviors.InBehavior(state))
-        {
-            auto recast = static_cast<std::uint64_t>(spec->recastSeconds) * 1000U;
-            if (behaviorCommand != nullptr && behaviorCommand->recastReduction.has_value())
-            {
-                const auto traits = commandAcquisition_.traitLevelIndex.CommandsUnlockedThrough(
-                    ClassIdFromValue(static_cast<std::uint8_t>(state.currentJob)), state.level);
-                if (std::find(traits.begin(), traits.end(), static_cast<std::int32_t>(behaviorCommand->recastReduction->traitId)) != traits.end())
-                {
-                    // The trait's own onAbilityStart reduction.
-                    recast -= std::min<std::uint64_t>(recast, behaviorCommand->recastReduction->millis);
-                }
-            }
-            state.skillReadyAt[request.commandId] = nowMillis + recast;
-        }
-        else
-        {
-            state.nextSkillMillis = nowMillis +
-                                    static_cast<std::uint64_t>(spec.has_value() ? spec->recastSeconds : 0U) *
-                                        1000U;
-        }
+        startSkillRecast();
         clearWeaponSkill();
         return tickResult;
     }

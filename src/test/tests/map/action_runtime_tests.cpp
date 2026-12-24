@@ -13891,6 +13891,7 @@ TEST_CASE("a mob weaponskill with a catalog cone and no behavior area hits every
     cone.aoeRange       = 10U;
     cone.aoeConeAngle   = 0.5F;
     cone.aoeRotateAngle = rear ? 1.0F : 0.0F;
+    cone.recastSeconds  = 10U;
     REQUIRE(rig.runtime.BattleCommands().Register(kConeSkill, cone));
     constexpr std::array<std::uint32_t, 1> skillIds{ kConeSkill };
     RegisterFixtureMobSkillList(rig.dbInterface.db, 90U, skillIds);
@@ -13934,6 +13935,11 @@ TEST_CASE("a mob weaponskill with a catalog cone and no behavior area hits every
     const bool nobody = rear && !behind;
     CHECK(source.tp == (nobody ? 1000U : 750U));
     CHECK(rig.CountResults(done) == (nobody ? 0U : 1U));
+    // Spent or not, the recast runs before the skill is readied again.
+    REQUIRE(rig.runtime.TickMobAt(source.actorId, 2000U).Succeeded());
+    CHECK_FALSE(source.activeSkillRequest.has_value());
+    REQUIRE(rig.runtime.TickMobAt(source.actorId, 11000U).Succeeded());
+    CHECK(source.activeSkillRequest.has_value());
 }
 
 TEST_CASE("real mob autoattack rejects yielded rows without a free hit", "[map][lua][combat-completion][action-runtime]")

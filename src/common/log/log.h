@@ -43,13 +43,13 @@ void SetPattern(const std::string& pattern);
 // never initialized.
 void ShutdownLog();
 
-// Pushes sink onto every role logger's sink list. This is a no-op when logging is not
-// initialized. Sink operation is not synchronized against concurrent logging,
-// so attach/detach belong at startup and in tests, not mid-run.
+// Adds sink to the sinks every role logger writes to. This is a no-op when logging
+// is not initialized. Safe while messages are being written, since the sink joins
+// a locked fan-out and never a logger's own sink list.
 void AttachExtraSink(spdlog::sink_ptr sink);
 
-// Erases sink from every role logger's sink list. This is a no-op when absent or
-// logging is not initialized.
+// Removes sink, waiting out a write in progress so the caller may destroy it. This
+// is a no-op when absent or logging is not initialized.
 void DetachExtraSink(const spdlog::sink_ptr& sink);
 
 } // namespace bahamut::common

@@ -10,21 +10,27 @@
 
 #include <spdlog/async.h>
 #include <spdlog/details/registry.h>
+#include <spdlog/sinks/base_sink.h>
 #include <spdlog/sinks/null_sink.h>
 #include <spdlog/spdlog.h>
 
 #include <array>
+#include <atomic>
+#include <chrono>
 #include <cstdint>
 #include <cstdio>
 #include <exception>
 #include <filesystem>
 #include <fstream>
+#include <future>
 #include <memory>
+#include <mutex>
 #include <regex>
 #include <sstream>
 #include <string>
 #include <string_view>
 #include <system_error>
+#include <thread>
 #include <vector>
 
 #ifdef _WIN32
@@ -41,6 +47,25 @@ struct ScopedLogReset
     {
         bahamut::common::ShutdownLog();
         bahamut::common::SetActiveLogSettings(bahamut::common::LogSettings{});
+    }
+};
+
+// Holds the logging thread inside a write until released.
+class BlockingSink final : public spdlog::sinks::base_sink<std::mutex>
+{
+public:
+    std::promise<void> entered;
+    std::promise<void> release;
+
+protected:
+    void sink_it_(const spdlog::details::log_msg&) override
+    {
+        entered.set_value();
+        release.get_future().wait();
+    }
+
+    void flush_() override
+    {
     }
 };
 
@@ -987,6 +1012,33 @@ TEST_CASE("InitializeLog active reinit appends", "[common][logging][log]")
     bahamut::common::InitializeLog(service, path.string());
     BAHAMUT_REQUIRE(!init::SnapshotInitState().jsonMode, "the next init should reset JSON before SetPattern");
     bahamut::common::ShutdownLog();
+}
+
+TEST_CASE("DetachExtraSink waits for a write in progress", "[common][logging][log]")
+{
+    const LogInitFixture fixture("DetachDuringWrite");
+    bahamut::common::InitializeLog("log-detach", (fixture.Directory() / "detach.log").string());
+
+    const auto sink    = std::make_shared<BlockingSink>();
+    auto       entered = sink->entered.get_future();
+    bahamut::common::AttachExtraSink(sink);
+    ShowInfoFmt("{}", "held");
+    entered.wait();
+
+    std::atomic<bool> detached{ false };
+    std::thread       detacher(
+        [&]
+        {
+            bahamut::common::DetachExtraSink(sink);
+            detached = true;
+        });
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    const bool detachedDuringWrite = detached;
+
+    sink->release.set_value();
+    detacher.join();
+    bahamut::common::ShutdownLog();
+    BAHAMUT_REQUIRE(!detachedDuringWrite, "a sink was released while the logging thread was writing to it");
 }
 
 } // namespace

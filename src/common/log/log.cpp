@@ -6,6 +6,7 @@
 #include <spdlog/details/registry.h>
 #include <spdlog/pattern_formatter.h>
 #include <spdlog/sinks/basic_file_sink.h>
+#include <spdlog/sinks/dist_sink.h>
 #include <spdlog/sinks/stdout_color_sinks.h>
 #include <spdlog/spdlog.h>
 
@@ -37,6 +38,14 @@ static_assert(kRoleCount == detail::kLoggerIdCount, "kRoleCount must match detai
 {
     static std::array<std::shared_ptr<spdlog::logger>, kRoleCount> loggers;
     return loggers;
+}
+
+// The pool thread walks a logger's own sink list unlocked, so extra sinks join
+// through this locked one, which every role holds from the start.
+[[nodiscard]] std::shared_ptr<spdlog::sinks::dist_sink_mt>& ExtraSinks()
+{
+    static std::shared_ptr<spdlog::sinks::dist_sink_mt> extraSinks;
+    return extraSinks;
 }
 
 [[nodiscard]] std::string& ServiceNameSlot()
@@ -145,6 +154,7 @@ public:
     std::shared_ptr<spdlog::details::thread_pool>           pool;
     spdlog::sink_ptr                                        consoleSink;
     spdlog::sink_ptr                                        fileSink;
+    std::shared_ptr<spdlog::sinks::dist_sink_mt>            extraSinks;
     std::array<std::shared_ptr<spdlog::logger>, kRoleCount> roles;
     bool                                                    poolOwned      = false;
     bool                                                    infoRegistered = false;
@@ -157,6 +167,7 @@ public:
         {
             Loggers()[index].swap(roles[index]);
         }
+        ExtraSinks().swap(extraSinks);
         ServiceNameSlot().swap(service);
         armed = false;
     }
@@ -300,6 +311,7 @@ void CloseOwnedRun()
     steps.Run([&loggers]
               {
                   loggers.fill(nullptr);
+                  ExtraSinks().reset();
               });
     steps.Run([]
               {
@@ -377,7 +389,8 @@ void InitializeLog(const std::string& serviceName, const std::string& logPath, c
 
     candidate.consoleSink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
     // truncate=false appends: a service owns its log file across restarts.
-    candidate.fileSink = std::make_shared<spdlog::sinks::basic_file_sink_mt>(logPath, false);
+    candidate.fileSink   = std::make_shared<spdlog::sinks::basic_file_sink_mt>(logPath, false);
+    candidate.extraSinks = std::make_shared<spdlog::sinks::dist_sink_mt>();
     common::Checkpoint(callbacks, InitStage::SinksReady, candidate);
 
     for (std::size_t index = 0; index < common::kRoleCount; ++index)
@@ -391,6 +404,7 @@ void InitializeLog(const std::string& serviceName, const std::string& logPath, c
             candidate.pool);
         logger->set_level(spdlog::level::trace);
         logger->flush_on(spdlog::level::warn);
+        logger->sinks().push_back(candidate.extraSinks);
         candidate.roles[index] = std::move(logger);
     }
 
@@ -482,6 +496,7 @@ void ShutdownLog()
     {
         logger.reset();
     }
+    ExtraSinks().reset();
 
     spdlog::shutdown();
     ServiceNameSlot().clear();
@@ -489,25 +504,17 @@ void ShutdownLog()
 
 void AttachExtraSink(spdlog::sink_ptr sink)
 {
-    for (std::shared_ptr<spdlog::logger>& logger : Loggers())
+    if (ExtraSinks())
     {
-        if (logger)
-        {
-            logger->sinks().push_back(sink);
-        }
+        ExtraSinks()->add_sink(std::move(sink));
     }
 }
 
 void DetachExtraSink(const spdlog::sink_ptr& sink)
 {
-    for (std::shared_ptr<spdlog::logger>& logger : Loggers())
+    if (ExtraSinks())
     {
-        if (!logger)
-        {
-            continue;
-        }
-        std::vector<spdlog::sink_ptr>& sinks = logger->sinks();
-        sinks.erase(std::remove(sinks.begin(), sinks.end(), sink), sinks.end());
+        ExtraSinks()->remove_sink(sink);
     }
 }
 

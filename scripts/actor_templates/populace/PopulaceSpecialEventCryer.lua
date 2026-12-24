@@ -20,13 +20,45 @@ local gcRep =
     [bahamut.enpcClass.FLAME_SERGEANT_GAGALEO_PUPULEO_2012] = bahamut.grandCompany.IMMORTAL_FLAMES,
 }
 
+-- Items and seals match the offer text of eventTalkCrystalExchange.
+-- xivl-client-scripts:docs/special-event-cryer-exchange-contract.md
+local exchanges =
+{
+    [1] = { item = bahamut.item.OVER_ASPECTED_CRYSTAL, count = 4, seals = 1000 },
+    [2] = { item = bahamut.item.OVER_ASPECTED_CLUSTER, count = 1, seals = 3000 },
+}
+
+local function exchangeForSeals(player, company, offer)
+    local items = player:getItemPackage(bahamut.inventoryLocation.NORMAL)
+    if not items:hasItem(offer.item, offer.count) then
+        return
+    end
+
+    local status = bahamut.grandCompany.checkSeals(player, company, offer.seals)
+    if status == bahamut.invError.FULL then
+        callClientFunction(player, 'eventTalkCsOverflow', player, company)
+    end
+
+    if status ~= bahamut.invError.SUCCESS then
+        return
+    end
+
+    local seal = bahamut.grandCompany.sealItem[company]
+    status = player:getItemPackage(bahamut.inventoryLocation.CURRENCY):addItem(seal, offer.seals, 1)
+    if status ~= bahamut.invError.SUCCESS then
+        return
+    end
+
+    items:removeItem(offer.item, offer.count)
+    player:sendGameMessage(player, getWorldMaster(), bahamut.gameMessage.TRADE_ITEM, bahamut.messageType.SYSTEM, offer.item, 1, seal, 1, offer.count, offer.seals)
+    callClientFunction(player, 'eventTalkCrystalExchange2', player, company)
+end
 
 entity.onEventStarted = function(player, npc, triggerName)
     local playerGC = player.gcCurrent
     local npcId = npc:getActorClassId()
     local npcGC = gcRep[npcId]
-    local npcGCSeal = bahamut.grandCompany.sealItem[npcGC]
-    local hasCrystal = 1
+    local offerMenu = 1
     local eventMode = 2012
 
 
@@ -39,24 +71,10 @@ entity.onEventStarted = function(player, npc, triggerName)
             callClientFunction(player, 'eventTalkNotGCmenber', npcGC)
         end
     elseif eventMode == 2012 then
-        local choice = callClientFunction(player, 'eventTalkCrystalExchange', player, npcGC, hasCrystal)
+        local choice = callClientFunction(player, 'eventTalkCrystalExchange', player, npcGC, offerMenu)
 
-        if choice == 1 then
-            player:sendMessage(bahamut.messageType.SYSTEM, '', 'You pretend to hand over four over-aspected crystals.')
-            callClientFunction(player, 'eventTalkCrystalExchange2', player, npcGC)
-
-            local invCheck = player:getItemPackage(bahamut.inventoryLocation.CURRENCY):addItem(npcGCSeal, 1000, 1)
-            if invCheck == bahamut.invError.SUCCESS then
-                player:sendGameMessage(player, getWorldMaster(), bahamut.gameMessage.TRADE_ITEM, bahamut.messageType.SYSTEM, bahamut.item.OVER_ASPECTED_CRYSTAL, 1, npcGCSeal, 1, 4, 1000)
-            end
-        elseif choice == 2 then
-            player:sendMessage(bahamut.messageType.SYSTEM, '', 'You pretend to hand over an over-aspected cluster.')
-            callClientFunction(player, 'eventTalkCrystalExchange2', player, npcGC)
-
-            local invCheck = player:getItemPackage(bahamut.inventoryLocation.CURRENCY):addItem(npcGCSeal, 3000, 1)
-            if invCheck == bahamut.invError.SUCCESS then
-                player:sendGameMessage(player, getWorldMaster(), bahamut.gameMessage.TRADE_ITEM, bahamut.messageType.SYSTEM, bahamut.item.OVER_ASPECTED_CLUSTER, 1, npcGCSeal, 1, 1, 3000)
-            end
+        if exchanges[choice] then
+            exchangeForSeals(player, npcGC, exchanges[choice])
         end
     end
 

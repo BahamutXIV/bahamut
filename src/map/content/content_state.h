@@ -73,12 +73,13 @@ struct MapContentActorState
     CharacterPosition position;
     // Teardown disables carried conditions before RemoveActor.
     std::optional<ActorEventConditions> eventConditions;
-    std::uint32_t                       hp            = 0;
-    std::uint32_t                       hpMax         = 0;
-    std::uint32_t                       mp            = 0;
-    std::uint32_t                       mpMax         = 0;
-    double                              movementSpeed = 5.0;
-    bool                                combatEngaged = false;
+    std::uint32_t                       hp    = 0;
+    std::uint32_t                       hpMax = 0;
+    std::uint32_t                       mp    = 0;
+    std::uint32_t                       mpMax = 0;
+    // Unset spawns at the actor class speed.
+    std::optional<double> movementSpeed;
+    bool                  combatEngaged = false;
     // Map-owned identity for this registration; never persisted or exposed to Lua.
     std::uint64_t registrationGeneration = 0;
     // Client class path and class name from the area's spawn metadata; the

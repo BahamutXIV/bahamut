@@ -4,6 +4,7 @@
 #include "battle/body_radius.h"
 #include "data/enums/mob_modifier.h"
 #include "map_runtime_internal.h"
+#include "mob/monster_speeds.h"
 #include "protocol/game/s2c/0x00cb_remove_actor.h"
 #include "protocol/sub_packet.h"
 #include "utils/mobutils.h"
@@ -289,17 +290,20 @@ bool MapRuntime::SpawnAmbientMobDefinition(
         mob.nextRoamMillis            = spawnedAt + MobFirstRoamWaitMs(mob.actorId, spawnedAt);
     }
     ApplyMobParameters(*parameters, selectedLevel, mob);
-    mob.loot                   = definition.loot;
-    mob.noExperience           = definition.noExperience;
-    mob.noAutoAttack           = false;
-    mob.noCast                 = false;
-    mob.standbackRange         = MobState{}.standbackRange;
-    mob.isNotorious            = definition.isNotorious;
-    mob.hpPerMille             = definition.spawn.hpPerMille;
-    mob.skillListId            = definition.skillListId;
-    mob.spellListId            = definition.spellListId;
-    mob.combatDelayMs          = definition.combatDelayMs;
-    mob.combatDamageMultiplier = definition.combatDamageMultiplier;
+    const ActorGaitSpeeds gaits = ResolveActorGaitSpeeds(definition.spawn.actorClassId, definition.spawn.movementSpeed);
+    mob.walkSpeed               = gaits.walk;
+    mob.movementSpeed           = gaits.run;
+    mob.loot                    = definition.loot;
+    mob.noExperience            = definition.noExperience;
+    mob.noAutoAttack            = false;
+    mob.noCast                  = false;
+    mob.standbackRange          = MobState{}.standbackRange;
+    mob.isNotorious             = definition.isNotorious;
+    mob.hpPerMille              = definition.spawn.hpPerMille;
+    mob.skillListId             = definition.skillListId;
+    mob.spellListId             = definition.spellListId;
+    mob.combatDelayMs           = definition.combatDelayMs;
+    mob.combatDamageMultiplier  = definition.combatDamageMultiplier;
     mob.scriptDamageBase.reset();
     mob.tp = 0U;
     mob.ResetLinkState();

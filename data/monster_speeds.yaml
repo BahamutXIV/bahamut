@@ -1,0 +1,52 @@
+# Walk and run speed of monster actor classes, keyed by actor class id.
+# Unlisted classes use walk 2 and run 5.
+# Source: xivl-decomp:config/monster_movement_speeds.json
+classes:
+  2100301: {walk: 2, run: 5}
+  2100501: {walk: 1.5, run: 4.5}
+  2100502: {walk: 1.5, run: 4.5}
+  2100504: {walk: 1.5, run: 4.5}
+  2100516: {walk: 1.5, run: 4.5}
+  2100517: {walk: 1.5, run: 4.5}
+  2100518: {walk: 1.5, run: 4.5}
+  2100907: {walk: 2, run: 5}
+  2100915: {walk: 2, run: 5}
+  2101112: {walk: 2, run: 5}
+  2101424: {walk: 2, run: 6}
+  2101608: {walk: 3, run: 6}
+  2102103: {walk: 2, run: 5}
+  2102503: {walk: 2.4, run: 5.5}
+  2102708: {walk: 2, run: 4.5}
+  2102721: {walk: 2, run: 4.5}
+  2103905: {walk: 1.5, run: 4}
+  2104006: {walk: 1.2, run: 3.7}
+  2104007: {walk: 1.2, run: 3.7}
+  2104009: {walk: 1.2, run: 3.7}
+  2104011: {walk: 1.2, run: 3.7}
+  2104017: {walk: 1.2, run: 3.7}
+  2104018: {walk: 1.2, run: 3.7}
+  2104022: {walk: 1.2, run: 3.7}
+  2104028: {walk: 1.2, run: 3.7}
+  2104102: {walk: 2, run: 5}
+  2104105: {walk: 2, run: 5}
+  2104217: {walk: 2, run: 4}
+  2104305: {walk: 2.5, run: 5.5}
+  2104306: {walk: 2.5, run: 5.5}
+  2104324: {walk: 2.5, run: 5.5}
+  2105603: {walk: 1, run: 4}
+  2105612: {walk: 1, run: 4}
+  2105705: {walk: 2, run: 3.5}
+  2105706: {walk: 2, run: 3.5}
+  2105802: {walk: 2, run: 5}
+  2105803: {walk: 2, run: 5}
+  2105901: {walk: 2, run: 4}
+  2105902: {walk: 2, run: 4}
+  2105904: {walk: 2, run: 4}
+  2105916: {walk: 2, run: 4}
+  2105917: {walk: 2, run: 4}
+  2106506: {walk: 2.5, run: 5.5}
+  2107606: {walk: 2, run: 5}
+  2110308: {walk: 2, run: 5}
+  2202301: {walk: 2, run: 5}
+  2202305: {walk: 2, run: 5}
+  2204502: {walk: 1.2, run: 3.5}

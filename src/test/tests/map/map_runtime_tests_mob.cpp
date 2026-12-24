@@ -29,6 +29,7 @@
 #include "mob/mob_movement_speed.h"
 #include "mob/mob_skill_list.h"
 #include "mob/mob_spell_list.h"
+#include "mob/monster_speeds.h"
 #include "mobskill.h"
 #include "protocol/game/s2c/0x0187_set_occupancy_group.h"
 #include "protocol/game/support/group_wire.h"
@@ -1252,7 +1253,7 @@ TEST_CASE("Mob roam uses path movement and waits after arrival", "[map][map-runt
         (std::abs(mob.position.x - destination->x) > 0.0001 ||
          std::abs(mob.position.z - destination->z) > 0.0001);
 
-    mob.movementSpeed = 100.0;
+    mob.walkSpeed = 100.0;
     static_cast<void>(runtime.TickMobAt(kActorId, 16000U));
     const bool arrived = mob.currentAIState ==
                              bahamut::map::MobAIState::Idle &&
@@ -15783,4 +15784,32 @@ TEST_CASE("mob autoattack rejects callback before rows and timing", "[map][mob][
 
         CHECK(fixture.player->timingCommandExpiresAtMs[static_cast<std::size_t>(defended.flag)] != 0U);
     }
+}
+
+TEST_CASE("Listed monster steps at its class walk and run speeds", "[map][map-runtime-mob]")
+{
+    constexpr std::uint32_t kZoneId = 23001U;
+    bahamut::map::SetMonsterSpeeds(bahamut::map::DecodeMonsterSpeeds(bahamut::map::data::ReadFile("data/monster_speeds.yaml")));
+    const std::uint32_t            actorId      = bahamut::map::MakeNpcActorId(kZoneId, bahamut::map::kAmbientMobActorNumberBase + 60U);
+    bahamut::map::ZoneRegistry     zoneRegistry = MakeZoneRegistry({ kZoneId });
+    bahamut::map::SeededMapRuntime runtime(zoneRegistry);
+    bahamut::map::AmbientMobSpawn  spawn = MakeLeashTestSpawn(980U, actorId, kZoneId, { 0.000, 0.000, 0.000, 0.000 });
+    spawn.spawn.actorClassId             = 2104009U;
+    runtime.SetAmbientMobSpawns({ spawn });
+
+    bahamut::map::MobState& mob = runtime.Mobs().GetOrCreate(actorId);
+    CHECK(std::abs(mob.walkSpeed - 1.2) < 0.001);
+    CHECK(std::abs(mob.movementSpeed - 3.7) < 0.001);
+
+    mob.currentAIState  = bahamut::map::MobAIState::Roam;
+    mob.roamDestination = bahamut::map::CharacterPosition{ 8.000, 0.000, 0.000, 0.000 };
+    mob.lastTickMillis  = 1000U;
+    static_cast<void>(runtime.TickMobAt(actorId, 2000U));
+    CHECK(std::abs(mob.position.x - 1.2) < 0.001);
+
+    mob.currentAIState = bahamut::map::MobAIState::Returning;
+    mob.position.x     = 20.000;
+    mob.lastTickMillis = 3000U;
+    static_cast<void>(runtime.TickMobAt(actorId, 4000U));
+    CHECK(std::abs(mob.position.x - 16.3) < 0.001);
 }

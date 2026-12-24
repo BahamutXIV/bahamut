@@ -4,6 +4,7 @@
 #include "actor/actor_property.h"
 #include "actor/actor_status_update.h"
 #include "mob/hp_per_mille.h"
+#include "mob/monster_speeds.h"
 #include "protocol/game/s2c/0x00ca_add_actor.h"
 #include "protocol/game/s2c/0x00cc_actor_instantiate.h"
 #include "protocol/game/s2c/0x00ce_set_actor_position.h"
@@ -233,12 +234,10 @@ ScriptActorSpawnPlan BuildScriptActorSpawnPlan(const ScriptActorSpawnDefinition&
         actor.privateAreaLevel);
     const std::string_view customName =
         actor.customDisplayName.has_value() ? std::string_view(*actor.customDisplayName) : std::string_view{};
-    const float speedMultiplier =
-        actor.movementSpeed.value_or(protocol::map::kSetActorSpeedDefaultRun) /
-        protocol::map::kSetActorSpeedDefaultRun;
-    const PlayerSpeedProfile speed =
-        ScalePlayerSpeedProfile(kDefaultPlayerSpeedProfile, speedMultiplier);
-    const std::array<float, 4> bands = { speed.stop, speed.walk, speed.run, speed.active };
+    const ActorGaitSpeeds    gaits = ResolveActorGaitSpeeds(actor.actorClassId, actor.movementSpeed);
+    const PlayerSpeedProfile speed = ScalePlayerSpeedProfile(
+        kDefaultPlayerSpeedProfile, gaits.run / protocol::map::kSetActorSpeedDefaultRun);
+    const std::array<float, 4> bands = { speed.stop, gaits.walk, gaits.run, speed.active };
     // Slot count by class: xivl-decomp:docs/actor/retail-movement-attribution.md
     const std::string                  clientClassPath = BuildScriptActorClientClassPath(actor.classPath);
     const bool                         threeBands      = clientClassPath.starts_with("/chara/npc/monster/") ||

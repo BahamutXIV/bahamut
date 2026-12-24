@@ -27,6 +27,7 @@
 #include "map_runtime_tests_common.h"
 #include "map_settings.h"
 #include "map_static_data.h"
+#include "mob/monster_speeds.h"
 #include "quest_journal.h"
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
@@ -16516,4 +16517,72 @@ TEST_CASE("A reloaded content script finds the run its predecessor began", "[map
     CHECK(harness.Number("LIFECYCLE_CHUNK_LOADS") == 2.0);
     CHECK(harness.Number("LIFECYCLE_SEEN_MARKER") == 77.0);
     CHECK(harness.RunMarker(runId) == 77.0);
+}
+
+// Speeds: xivl-decomp:config/monster_movement_speeds.json
+TEST_CASE("Content battle spawn without override uses the class speeds", "[map][map-runtime-content]")
+{
+    constexpr std::uint32_t kHareClassId           = 2104009U;
+    constexpr std::uint32_t kMovementSpeedModifier = 61U;
+
+    bahamut::map::SetMonsterSpeeds(bahamut::map::DecodeMonsterSpeeds(bahamut::map::data::ReadFile("data/monster_speeds.yaml")));
+    const std::uint32_t actorId =
+        bahamut::map::MakeContentBattleNpcActorId(kGroveZoneId, 0, kGroveCompanionBnpcId);
+    bahamut::test::TestChar characterFixture =
+        bahamut::test::TestChar::Create(MakeCharacter(kGroveZoneId));
+    bahamut::map::ZoneRegistry zoneRegistry;
+    (void)zoneRegistry.AddZone(MakeZone(kGroveZoneId, "fst0Field02"));
+
+    const bahamut::map::MobSpawnPoints       spawnPoints = GroveBattleSpawnPoints();
+    bahamut::map::MapContentBattleSpawnPoint hare        = *spawnPoints.FindByBattleNpcId(kGroveCompanionBnpcId);
+    hare.actorClassId                                    = kHareClassId;
+    hare.classPath                                       = "/Chara/Npc/Monster/Rodent/HareStandard";
+    hare.propertyFlags                                   = 23;
+
+    FakeMapLuaRuntime              luaRuntime;
+    bahamut::map::SeededMapRuntime runtime(zoneRegistry, luaRuntime);
+    runtime.SetMobSpawnPoints(bahamut::map::MobSpawnPoints({ hare }));
+    BAHAMUT_REQUIRE(PrimeGroveContentSession(runtime) != nullptr, "class speed session should prime");
+
+    bahamut::map::MapLuaRuntimeAction spawn = MakeGroveBattleSpawn(kGroveCompanionBnpcId, 0, "");
+    spawn.contentActorClassId               = kHareClassId;
+    BAHAMUT_REQUIRE(RunGroveEventActions(runtime, luaRuntime, { spawn }).Succeeded(), "class speed spawn should apply");
+
+    bahamut::map::MapSession* session          = runtime.Sessions().GetSession(0x100);
+    session->character->currentPrivateArea     = std::string(kGroveAreaName);
+    session->character->currentPrivateAreaType = 1;
+    std::optional<bahamut::protocol::SubPacket> move =
+        BuildPositionUpdatePacket(0x100, 1882.422F, 34.153F, -1018.115F, 1.392F, 2);
+    BAHAMUT_REQUIRE(move.has_value(), "class speed move packet should build");
+
+    const auto speeds = [actorId](const std::vector<bahamut::protocol::SubPacket>& sends)
+    {
+        std::vector<float> result;
+        for (const bahamut::protocol::SubPacket& packet : sends)
+        {
+            if (packet.header.sourceId != actorId || !HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorSpeed))
+            {
+                continue;
+            }
+            bahamut::protocol::ByteReader reader(std::span<const std::uint8_t>(packet.payload).subspan(0x80));
+            const std::uint32_t           count = reader.ReadUInt32().value_or(0U);
+            bahamut::protocol::ByteReader bands(packet.payload);
+            for (std::uint32_t index = 0; index < count; ++index)
+            {
+                result.push_back(bands.ReadFloat32().value_or(-1.0F));
+                static_cast<void>(bands.ReadUInt32());
+            }
+        }
+        return result;
+    };
+    CHECK(speeds(ProcessClientPacket(runtime, *move).clientSends) == std::vector<float>{ 0.0F, 1.2F, 3.7F });
+
+    bahamut::map::MapLuaRuntimeAction mod;
+    mod.kind          = bahamut::map::MapLuaRuntimeActionKind::ContentActorSetMod;
+    mod.actorId       = actorId;
+    mod.modifierId    = kMovementSpeedModifier;
+    mod.modifierValue = 0;
+    CHECK(speeds(RunGroveEventActions(runtime, luaRuntime, { mod }).clientSends) == std::vector<float>{ 0.0F, 0.0F, 0.0F });
+    const bahamut::map::MobState* mob = runtime.Mobs().Get(actorId);
+    BAHAMUT_REQUIRE((mob != nullptr && mob->walkSpeed == 0.0 && mob->movementSpeed == 0.0), "an override of 0 should stay immobile");
 }

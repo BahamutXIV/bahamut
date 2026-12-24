@@ -6915,6 +6915,7 @@ TEST_CASE("resolved typed loot survives real Lua content spawning and replacemen
     files.Write("mob_race_parts.yaml", data::ReadFile("data/mob_race_parts.yaml"));
     files.Write("mob_part_rules.yaml", data::ReadFile("data/mob_part_rules.yaml"));
     files.Write("content_mob_drops.yaml", "classes: {}\n");
+    files.Write("monster_speeds.yaml", "classes: {}\n");
     auto selectedDocument = bahamut::yaml::Read(data::ReadFile("data/zones/uldah_184/mobs.yaml"));
     selectedDocument["templates"]["escaped_goobbue"]["loot"] =
         bahamut::yaml::Read("drops: [{item: GIGANTOAD_SKIN, quantity: 1, chance: 5.0}]");

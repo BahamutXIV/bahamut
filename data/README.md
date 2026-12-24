@@ -34,6 +34,7 @@ that need more than a line.
 | `mob_part_rules.yaml` | Part-break rules for mob skills |
 | `mob_pools.yaml` | Globally reusable mob profiles |
 | `mob_race_parts.yaml` | Race part masks and client part names |
+| `monster_speeds.yaml` | Monster walk and run speeds by actor class |
 | `opcodes.json` | Packet identifiers by connection and direction |
 | `open_world_coffers.yaml` | Open-world coffer posts, keys, rewards and refill timers |
 | `quest_enpc_conditions.yaml` | Event-condition table for starter-zone quest actors |
@@ -102,6 +103,12 @@ its class row when its own placement carries no loot. Each row is
 `{item, quantity, chance}`, with `chance` a percent as in the zone loot lists.
 Map startup loads it with the population and refuses an unknown class or item,
 a chance outside (0, 100] or a repeated item. The values are calibration.
+
+[`monster_speeds.yaml`](monster_speeds.yaml) owns monster walk and run speeds,
+keyed by actor class. A listed class spawns with its row and moves its server
+position at those speeds. An unlisted class uses walk 2 and run 5. An authored
+run speed scales walk by the class ratio. Map startup loads it with the
+population and refuses an unknown class or a speed that is not positive.
 
 [`mob_race_parts.yaml`](mob_race_parts.yaml) owns race part masks and client
 part names. [`mob_part_rules.yaml`](mob_part_rules.yaml) owns part-break

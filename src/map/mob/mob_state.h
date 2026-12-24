@@ -172,6 +172,7 @@ struct MobState : public BattleEntity
     // a retail KO clears these at the fade.
     std::vector<std::pair<std::uint32_t, std::uint32_t>> deathEnmityIndicators;
     double                                               movementSpeed = 5.0; // yalms/sec run band (0x00D0); 0.5y per 100ms
+    double                                               walkSpeed     = 2.0; // yalms/sec walk band (0x00D0)
     // Melee reach, surface to surface (battle/body_radius.h).
     double attackRange = battle::kMobMeleeReach;
     // Spacing and targeting radius from the appearance model; set at spawn.

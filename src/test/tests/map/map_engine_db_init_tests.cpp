@@ -58,6 +58,7 @@
 #include "mob/ambient_mobs.h"
 #include "mob/mob_skill_list.h"
 #include "mob/mob_state_machine.h"
+#include "mob/monster_speeds.h"
 #include "net/tcp_listener.h"
 #include "protocol/sub_packet.h"
 #include "service/service_descriptor.h"
@@ -464,6 +465,11 @@ void EnqueuePopulationReferences(FakeDatabase& database)
     for (const auto& [raceId, mask] : bahamut::map::DecodeRacePartMasks(bahamut::map::data::ReadFile("data/mob_race_parts.yaml")))
     {
         races.emplace(raceId, Row{ static_cast<std::int64_t>(raceId), std::int64_t{ 0 }, std::int64_t{ 0 }, std::int64_t{ 0 }, std::int64_t{ 0 }, std::int64_t{ 0 }, std::int64_t{ 0 }, std::int64_t{ 0 } });
+    }
+    // Startup also requires every class in the speed table to exist in actor_class.
+    for (const auto& [classId, speeds] : bahamut::map::DecodeMonsterSpeeds(bahamut::map::data::ReadFile("data/monster_speeds.yaml")))
+    {
+        classes.emplace(classId, Row{ static_cast<std::int64_t>(classId), std::string("/Chara/Npc/Monster/Lemming/LemmingStandard"), std::int64_t(0), std::int64_t(0), std::string{} });
     }
     std::vector<Row> classRows;
     std::vector<Row> raceRows;

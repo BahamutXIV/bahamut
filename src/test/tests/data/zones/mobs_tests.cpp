@@ -176,6 +176,7 @@ void WriteLootPopulation(LootPopulationFiles& files, std::string_view population
     files.Write("mob_race_parts.yaml", "races: {}\n");
     files.Write("mob_part_rules.yaml", bahamut::map::data::ReadFile("data/mob_part_rules.yaml"));
     files.Write("content_mob_drops.yaml", "classes: {}\n");
+    files.Write("monster_speeds.yaml", "classes: {}\n");
 }
 
 void EnqueueWolfReferences(bahamut::db::testing::FakeDatabase& db)

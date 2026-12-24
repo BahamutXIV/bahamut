@@ -14,6 +14,7 @@
 #include "map_runtime_internal.h"
 #include "mob/mob_behavior.h"
 #include "mob/mob_parts.h"
+#include "mob/monster_speeds.h"
 #include "protocol/game/c2s/0x00cd_set_target.h"
 #include "protocol/game/s2c/0x00ce_set_actor_position.h"
 #include "protocol/game/s2c/0x00cf_move_actor_to_position.h"
@@ -521,26 +522,28 @@ bool MapRuntime::ApplyLuaContentAreaSpawnBattleNpc(
         mob.lastRegenerationMillis.reset();
         mob.lastNormalAttacker.reset();
         mob.lastNormalAttackerWorldGeneration = 0U;
-        mob.movementSpeed                     = MobState{}.movementSpeed;
     }
 
-    mob.owningSessionId     = contentArea->ownerSessionId;
-    mob.owningContentAreaId = contentArea->contentAreaId;
-    mob.loot                = spawnPoint->loot;
-    mob.noExperience        = spawnPoint->noExperience;
-    mob.noAutoAttack        = false;
-    mob.noCast              = false;
-    mob.standbackRange      = MobState{}.standbackRange;
-    mob.isNotorious         = spawnPoint->poolIsNotorious;
-    mob.hpPerMille          = spawnPoint->poolHpPerMille;
-    mob.classId             = actorClassId;
-    mob.poolId              = spawnPoint->battleNpcPoolId;
-    mob.battleNpcId         = spawnPoint->battleNpcId;
-    mob.currentJob          = spawnPoint->currentJob;
-    mob.mobRaceId           = spawnPoint->mobRaceId;
-    mob.zoneId              = contentArea->parentZoneId;
-    mob.homePosition        = spawnPoint->position;
-    mob.position            = spawnPoint->position;
+    mob.owningSessionId         = contentArea->ownerSessionId;
+    mob.owningContentAreaId     = contentArea->contentAreaId;
+    mob.loot                    = spawnPoint->loot;
+    mob.noExperience            = spawnPoint->noExperience;
+    mob.noAutoAttack            = false;
+    mob.noCast                  = false;
+    mob.standbackRange          = MobState{}.standbackRange;
+    mob.isNotorious             = spawnPoint->poolIsNotorious;
+    mob.hpPerMille              = spawnPoint->poolHpPerMille;
+    mob.classId                 = actorClassId;
+    const ActorGaitSpeeds gaits = ResolveActorGaitSpeeds(actorClassId);
+    mob.walkSpeed               = gaits.walk;
+    mob.movementSpeed           = gaits.run;
+    mob.poolId                  = spawnPoint->battleNpcPoolId;
+    mob.battleNpcId             = spawnPoint->battleNpcId;
+    mob.currentJob              = spawnPoint->currentJob;
+    mob.mobRaceId               = spawnPoint->mobRaceId;
+    mob.zoneId                  = contentArea->parentZoneId;
+    mob.homePosition            = spawnPoint->position;
+    mob.position                = spawnPoint->position;
     // A leve mob without loot of its own drops its species' content list.
     if (const auto drops = contentMobDrops_.find(actorClassId); contentArea->guildleveId != 0 && !mob.loot && drops != contentMobDrops_.end())
     {
@@ -1078,25 +1081,21 @@ bool MapRuntime::ApplyLuaContentActorSetMod(
             return FailLuaAction(result, status, "ContentActorSetMod");
         }
 
-        const float speedMultiplier =
-            static_cast<float>(action.modifierValue) /
-            protocol::map::kSetActorSpeedDefaultRun;
-        const PlayerSpeedProfile speed =
-            ScalePlayerSpeedProfile(kDefaultPlayerSpeedProfile, speedMultiplier);
+        const std::uint32_t   classId = mobs_.Get(action.actorId)->classId;
+        const ActorGaitSpeeds gaits   = ResolveActorGaitSpeeds(classId, static_cast<float>(action.modifierValue));
+        // Listed monster classes send three slots.
         std::optional<protocol::SubPacket> packet =
-            protocol::map::BuildSetActorSpeedPacket(
-                action.actorId,
-                speed.stop,
-                speed.walk,
-                speed.run,
-                speed.active);
+            IsListedMonsterSpeedClass(classId)
+                ? protocol::map::BuildSetActorSpeedBandsPacket(action.actorId, std::array<float, 3>{ protocol::map::kSetActorSpeedDefaultStop, gaits.walk, gaits.run })
+                : protocol::map::BuildSetActorSpeedPacket(action.actorId, protocol::map::kSetActorSpeedDefaultStop, gaits.walk, gaits.run, gaits.run);
         if (!packet.has_value())
         {
             return FailLuaAction(result, status, "ContentActorSetMod");
         }
 
-        mobs_.GetOrCreate(action.actorId).movementSpeed =
-            static_cast<double>(action.modifierValue);
+        MobState& mob     = mobs_.GetOrCreate(action.actorId);
+        mob.walkSpeed     = gaits.walk;
+        mob.movementSpeed = static_cast<double>(action.modifierValue);
         if (MapSession* session = sessions_.GetSession(status.sessionId); session != nullptr)
         {
             if (MapContentActorState* contentActor = FindContentActor(*session, action.actorId);

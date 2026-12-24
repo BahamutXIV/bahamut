@@ -17,6 +17,7 @@
 #include "harness/require.h"
 #include "hash/murmur2.h"
 #include "mob/mob_parts.h"
+#include "mob/monster_speeds.h"
 #include "protocol/byte_buffer.h"
 #include "protocol/game/support/lua_params.h"
 #include "protocol/opcodes.h"
@@ -781,4 +782,32 @@ TEST_CASE("Battle NPC init return params carry the parts exists tail", "[map][sc
           expectedTail({ true, false, false, false, false, false, false, false }));
     CHECK(bahamut::map::BuildOpeningNpcInitReturnParams(false) ==
           expectedTail({ false, false, false, false, false, false, false, false }));
+}
+
+// Speeds: xivl-decomp:config/monster_movement_speeds.json
+TEST_CASE("Script actor spawn sends the monster class speed list", "[map][script-actor-spawn]")
+{
+    bahamut::map::SetMonsterSpeeds(bahamut::map::DecodeMonsterSpeeds(bahamut::map::data::ReadFile("data/monster_speeds.yaml")));
+
+    const auto speeds = [](std::uint32_t actorClassId, std::optional<float> authoredRun)
+    {
+        bahamut::map::ScriptActorSpawnDefinition actor = MakeOpeningYshActor();
+        actor.actorClassId                             = actorClassId;
+        actor.movementSpeed                            = authoredRun;
+        const auto plan                                = bahamut::map::BuildScriptActorSpawnPlan(actor);
+        BAHAMUT_REQUIRE(plan.Succeeded(), "script actor spawn plan should succeed");
+        bahamut::protocol::ByteReader reader(plan.entries[1].packet->payload);
+        std::array<float, 3>          result{};
+        for (float& slot : result)
+        {
+            slot = reader.ReadFloat32().value_or(-1.0F);
+            static_cast<void>(reader.ReadUInt32());
+        }
+        return result;
+    };
+
+    CHECK(speeds(2104009U, std::nullopt) == std::array<float, 3>{ 0.0F, 1.2F, 3.7F });
+    CHECK(speeds(2104009U, 7.4F) == std::array<float, 3>{ 0.0F, 2.4F, 7.4F });
+    CHECK(speeds(2104009U, 0.0F) == std::array<float, 3>{ 0.0F, 0.0F, 0.0F });
+    CHECK(speeds(2290001U, std::nullopt) == std::array<float, 3>{ 0.0F, 2.0F, 5.0F });
 }

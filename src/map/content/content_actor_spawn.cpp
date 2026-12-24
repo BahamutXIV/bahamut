@@ -1764,15 +1764,18 @@ MakeContentActorSpawnDefinition(
         definition.propertyFlags = *actor.targetable ? (definition.propertyFlags | 1U)
                                                      : (definition.propertyFlags & ~1U);
     }
-    definition.uniqueId            = actor.uniqueId;
-    definition.zoneId              = contentArea.parentZoneId;
-    definition.zoneName            = zone.zoneName;
-    definition.isPrivateArea       = true;
-    definition.privateAreaLevel    = contentArea.privateAreaType;
-    definition.classPath           = BuildScriptActorClientClassPath(source.ClassPath());
-    definition.className           = BuildScriptActorClassName(definition.classPath);
-    definition.position            = actor.position;
-    definition.movementSpeed       = static_cast<float>(actor.movementSpeed);
+    definition.uniqueId         = actor.uniqueId;
+    definition.zoneId           = contentArea.parentZoneId;
+    definition.zoneName         = zone.zoneName;
+    definition.isPrivateArea    = true;
+    definition.privateAreaLevel = contentArea.privateAreaType;
+    definition.classPath        = BuildScriptActorClientClassPath(source.ClassPath());
+    definition.className        = BuildScriptActorClassName(definition.classPath);
+    definition.position         = actor.position;
+    if (actor.movementSpeed.has_value())
+    {
+        definition.movementSpeed = static_cast<float>(*actor.movementSpeed);
+    }
     definition.actorState          = actor.actorState != 0 ? actor.actorState
                                                            : source.SpawnActorState();
     definition.animationId         = actor.animationId;

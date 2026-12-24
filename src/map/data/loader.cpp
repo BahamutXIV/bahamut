@@ -3,6 +3,7 @@
 #include "db/database.h"
 #include "lua/map_lua_item_data.h"
 #include "mob/mob_parts.h"
+#include "mob/monster_speeds.h"
 #include "yaml_parser.h"
 
 #include <algorithm>
@@ -328,6 +329,24 @@ Population LoadMobPopulation(std::span<const MapLuaItemEntry> itemCatalog, const
     {
         throw std::runtime_error(rulesPath.generic_string() + ": " + error.what());
     }
+    const auto    speedsPath = root / "monster_speeds.yaml";
+    MonsterSpeeds speeds;
+    try
+    {
+        speeds = DecodeMonsterSpeeds(ReadFile(speedsPath));
+        for (const auto& entry : speeds)
+        {
+            if (!result.actorClasses.contains(entry.first))
+            {
+                throw std::runtime_error("unknown actor class " + std::to_string(entry.first));
+            }
+        }
+    }
+    catch (const std::exception& error)
+    {
+        throw std::runtime_error(speedsPath.generic_string() + ": " + error.what());
+    }
+    SetMonsterSpeeds(std::move(speeds));
     SetMobPartRules(std::move(partRules));
     SetRacePartMasks(std::move(partMasks));
     raceAffinities = std::move(loadedAffinities);

@@ -17,6 +17,7 @@ add_library(bahamut_map_core STATIC
     crafting/recipe_support.cpp
     crafting/crafting_facility.cpp
     mob/mob_parts.cpp
+    mob/monster_speeds.cpp
     mob/mob_transitions.cpp
     data/loader.cpp
     data/open_world_coffers.cpp

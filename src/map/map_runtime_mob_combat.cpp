@@ -308,13 +308,8 @@ NpcMovementStepResult AppendNpcMovementStep(
     {
         return NpcMovementStepResult::Continuing;
     }
-    // movementSpeed is the run entry of the mob's speed table; a walk moves at
-    // the table's walk entry.
-    const double gaitScale = walk ? static_cast<double>(protocol::map::kSetActorSpeedDefaultWalk) /
-                                        static_cast<double>(protocol::map::kSetActorSpeedDefaultRun)
-                                  : 1.0;
     const double stepLength =
-        state.movementSpeed * gaitScale * HeavyMobMovementMultiplier(state, nowMillis) *
+        (walk ? state.walkSpeed : state.movementSpeed) * HeavyMobMovementMultiplier(state, nowMillis) *
         (static_cast<double>(deltaMs) / 1000.0);
 
     const CharacterPosition stepStart = state.position;
@@ -475,10 +470,7 @@ std::size_t appendRetailKoBurst(
             sends.push_back(std::move(*text));
         }
     }
-    const PlayerSpeedProfile speed = ScalePlayerSpeedProfile(
-        kDefaultPlayerSpeedProfile,
-        static_cast<float>(state.movementSpeed) / protocol::map::kSetActorSpeedDefaultRun);
-    const std::array<float, 3> bands = { speed.stop, speed.walk, speed.run };
+    const std::array<float, 3> bands = { protocol::map::kSetActorSpeedDefaultStop, static_cast<float>(state.walkSpeed), static_cast<float>(state.movementSpeed) };
     for (int copy = 0; copy < 2; ++copy)
     {
         if (std::optional<protocol::SubPacket> packet = protocol::map::BuildSetActorSpeedBandsPacket(state.actorId, bands))

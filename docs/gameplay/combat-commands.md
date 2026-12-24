@@ -135,6 +135,7 @@ and a cone can miss a target beyond its radius that is still within command
 range. A player command whose cone covers nobody is still spent and sends a
 result with no rows. A monster's own cone skill that covers nobody is dropped
 with no result or cost, and its recast still runs.
+A trust does not choose a weaponskill whose cone would not cover its target.
 
 A weaponskill requested from passive stance draws the weapon only once it is
 admitted. A refused weaponskill leaves the weapon sheathed.

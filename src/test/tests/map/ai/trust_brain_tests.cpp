@@ -601,6 +601,30 @@ TEST_CASE("Weaponskill choice", "[map][trust][trust-brain]")
         CHECK_FALSE(uses(10.0, 0.0));
     }
 
+    SECTION("a targeted cone skill is skipped when its sector would not cover the foe")
+    {
+        const auto uses = [](const double distance, const double rotate, const float bodyRadius)
+        {
+            ActionInfo sweep = Skill(kFastBlade, 10U);
+            sweep.aoeRadius  = 8.0F;
+            sweep.cone       = { 8.0, kPi / 2.0, rotate };
+            Scene scene      = Fight(kPgl, kLeaderId, distance - 3.0);
+            scene.Give(sweep);
+            scene.Give(Skill(5000U));
+            scene.view.self.tp            = 3000U;
+            scene.view.self.rotation      = kPi; // the server turns a targeted cone to the foe
+            scene.view.mobs[0].bodyRadius = bodyRadius;
+            const Intent intent           = scene.Think();
+            // A skipped cone leaves the next skill to use.
+            REQUIRE((Used(intent, kFastBlade) || Used(intent, 5000U)));
+            return Used(intent, kFastBlade);
+        };
+        CHECK(uses(8.0, 0.0, 0.5F));
+        CHECK_FALSE(uses(10.0, 0.0, 0.5F));
+        CHECK(uses(10.0, 0.0, 2.5F));
+        CHECK_FALSE(uses(5.0, kPi, 0.5F));
+    }
+
     SECTION("a melee trust takes the first follow-up on its bar")
     {
         Scene      scene  = Fight(kPgl, kLeaderId);

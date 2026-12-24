@@ -11,6 +11,7 @@
 #include "director/director_spawn.h"
 #include "harness/packet_opcode.h"
 #include "harness/require.h"
+#include "protocol/byte_buffer.h"
 #include "protocol/game/s2c/0x00ce_set_actor_position.h"
 #include "protocol/game/s2c/0x0137_set_actor_property.h"
 #include "protocol/game/support/lua_params.h"
@@ -68,6 +69,8 @@ TEST_CASE("Director spawn plan orders spawn packets then init then event status 
     BAHAMUT_REQUIRE(plan.entries[2].conditionName == "noticeRequest", "director spawn should preserve noticeRequest condition");
     BAHAMUT_REQUIRE(plan.entries[3].conditionName == "reqForChild", "director spawn should preserve reqForChild condition");
     BAHAMUT_REQUIRE(plan.entries[4].kind == bahamut::map::DirectorSpawnEntryKind::SetActorSpeedPacket, "director spawn should send speed after event conditions");
+    bahamut::protocol::ByteReader speedFooter(std::span<const std::uint8_t>(plan.entries[4].packet->payload).subspan(0x80));
+    BAHAMUT_REQUIRE(speedFooter.ReadUInt32() == std::optional<std::uint32_t>(1U), "director should list one speed slot");
     BAHAMUT_REQUIRE(plan.entries[5].kind == bahamut::map::DirectorSpawnEntryKind::SetActorPositionPacket, "director spawn should send position after speed");
     BAHAMUT_REQUIRE(plan.entries[9].kind == bahamut::map::DirectorSpawnEntryKind::ActorInstantiatePacket, "director spawn should finish spawn with ActorInstantiate");
     BAHAMUT_REQUIRE(plan.entries[10].kind == bahamut::map::DirectorSpawnEntryKind::SetActorPropertyPacket, "director init should follow spawn packets");

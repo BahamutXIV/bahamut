@@ -9407,7 +9407,7 @@ static bool HasCraftTerminalReopen(
     std::span<const bahamut::protocol::SubPacket> sends,
     std::uint32_t                                 actorId)
 {
-    for (std::size_t index = 0; index + 6U < sends.size(); ++index)
+    for (std::size_t index = 0; index + 5U < sends.size(); ++index)
     {
         if (HasOpcode(sends[index], bahamut::protocol::MapServerOpcode::SetActorState) &&
             sends[index].header.sourceId == actorId &&
@@ -9416,11 +9416,9 @@ static bool HasCraftTerminalReopen(
             sends[index + 1U].header.sourceId == actorId &&
             HasOpcode(sends[index + 2U], bahamut::protocol::MapServerOpcode::CommandResultX01) &&
             sends[index + 2U].header.sourceId == actorId &&
-            HasOpcode(sends[index + 3U], bahamut::protocol::MapServerOpcode::MoveActorToPosition) &&
-            sends[index + 3U].header.sourceId == actorId &&
-            IsCraftingOrbPair(sends.subspan(index + 4U, 2U), actorId, 0U))
+            IsCraftingOrbPair(sends.subspan(index + 3U, 2U), actorId, 0U))
         {
-            return std::any_of(sends.begin() + static_cast<std::ptrdiff_t>(index + 6U), sends.end(), [](const auto& packet)
+            return std::any_of(sends.begin() + static_cast<std::ptrdiff_t>(index + 5U), sends.end(), [](const auto& packet)
                                {
                                    return HasOpcode(packet, bahamut::protocol::MapServerOpcode::RunEventFunction) &&
                                           PayloadContainsString(packet, "start");

@@ -231,7 +231,7 @@ quest.phases =
             { enpc = bahamut.enpcClass.CNJ_GUILD_TRIGGER, icon = bahamut.questIcon.HIDE, talk = false,           push = true },
             -- Retail floats the "!" over Dokixia once the grove scene has played
             -- (d6EBh9gFSVY 00:09:13).
-            { enpc = bahamut.enpcClass.DOKIXIA,           icon = bahamut.questIcon.HIDE, when = isGroveSceneSeen },
+            { enpc = bahamut.enpcClass.DOKIXIA,           icon = bahamut.questIcon.MAP,  when = isGroveSceneSeen },
         },
 
         markers =
@@ -247,7 +247,7 @@ quest.phases =
         {
             { enpc = bahamut.enpcClass.CNJ_GUILD_TRIGGER, icon = bahamut.questIcon.HIDE, talk = false, push = true },
             -- Retail floats the "!" over Flaxio on the carry (d6EBh9gFSVY 00:13:48).
-            { enpc = bahamut.enpcClass.FLAXIO,            icon = bahamut.questIcon.HIDE },
+            { enpc = bahamut.enpcClass.FLAXIO,            icon = bahamut.questIcon.MAP },
         },
 
         markers = { bahamut.journalMarker.togetherWeStand.FLAXIO },

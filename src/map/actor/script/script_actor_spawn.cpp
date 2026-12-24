@@ -24,6 +24,7 @@
 #include <array>
 #include <iomanip>
 #include <optional>
+#include <span>
 #include <sstream>
 #include <string>
 #include <string_view>
@@ -232,24 +233,19 @@ ScriptActorSpawnPlan BuildScriptActorSpawnPlan(const ScriptActorSpawnDefinition&
         actor.privateAreaLevel);
     const std::string_view customName =
         actor.customDisplayName.has_value() ? std::string_view(*actor.customDisplayName) : std::string_view{};
-    std::optional<protocol::SubPacket> speedPacket;
-    if (actor.movementSpeed.has_value())
-    {
-        const float speedMultiplier =
-            *actor.movementSpeed / protocol::map::kSetActorSpeedDefaultRun;
-        const PlayerSpeedProfile speed =
-            ScalePlayerSpeedProfile(kDefaultPlayerSpeedProfile, speedMultiplier);
-        speedPacket = protocol::map::BuildSetActorSpeedPacket(
-            actor.actorId,
-            speed.stop,
-            speed.walk,
-            speed.run,
-            speed.active);
-    }
-    else
-    {
-        speedPacket = protocol::map::BuildSetActorSpeedPacket(actor.actorId);
-    }
+    const float speedMultiplier =
+        actor.movementSpeed.value_or(protocol::map::kSetActorSpeedDefaultRun) /
+        protocol::map::kSetActorSpeedDefaultRun;
+    const PlayerSpeedProfile speed =
+        ScalePlayerSpeedProfile(kDefaultPlayerSpeedProfile, speedMultiplier);
+    const std::array<float, 4> bands = { speed.stop, speed.walk, speed.run, speed.active };
+    // Slot count by class: xivl-decomp:docs/actor/retail-movement-attribution.md
+    const std::string                  clientClassPath = BuildScriptActorClientClassPath(actor.classPath);
+    const bool                         threeBands      = clientClassPath.starts_with("/chara/npc/monster/") ||
+                                                         clientClassPath.starts_with("/chara/npc/object/") ||
+                                                         clientClassPath.starts_with("/chara/npc/mapobj/");
+    std::optional<protocol::SubPacket> speedPacket     = protocol::map::BuildSetActorSpeedBandsPacket(
+        actor.actorId, std::span<const float>(bands).first(threeBands ? 3U : 4U));
 
     if (!AddSpawnPacketEntry(
             plan,

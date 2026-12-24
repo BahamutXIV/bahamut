@@ -6857,7 +6857,7 @@ local dispatchRows =
                     assert(unseen.icons[enpc.DOKIXIA] == icon.NONE,
                         'before the grove scene Dokixia carries no cue')
                     local seen = derive(20, { flags = { [quest.flags.GroveSceneSeen] = true } })
-                    assert(seen.icons[enpc.DOKIXIA] == icon.HIDE,
+                    assert(seen.icons[enpc.DOKIXIA] == icon.MAP,
                         'after the grove scene Dokixia carries the cue')
                     assert(seen.icons[enpc.FLAXIO] == nil,
                         'Flaxio has no row before the carry')
@@ -6871,7 +6871,7 @@ local dispatchRows =
                                 [quest.flags.CarryingPodling] = true,
                             },
                         })
-                    assert(carry.icons[enpc.FLAXIO] == icon.HIDE,
+                    assert(carry.icons[enpc.FLAXIO] == icon.MAP,
                         'on the carry Flaxio carries the cue')
                     assert(carry.icons[enpc.DOKIXIA] == nil,
                         'on the carry Dokixia has no row')
@@ -8691,7 +8691,7 @@ local dispatchRows =
                 end
 
                 local briefing = derive(quest, 25)
-                assert(briefing.icons[enpc.NANANOBY] == icon.HIDE, 'journal 25 cues Nananoby')
+                assert(briefing.icons[enpc.NANANOBY] == icon.MAP, 'journal 25 cues Nananoby')
                 local settling = derive(quest, 30)
                 assert(settling.icons[enpc.NANANOBY] == nil, 'journal 30 leaves Nananoby\'s cue for the refresh to clear')
             end)

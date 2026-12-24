@@ -152,3 +152,46 @@ describe('Camp favored destination registration', function()
         assert(record.defTalk == nil and #record.stored == 0)
     end)
 end)
+
+describe('Camp gatewarden talk', function()
+    local walkthrough = dofile('scripts/tests/helpers/walkthrough.lua')
+
+    -- Zone and spawn name of every gatewarden, so a per-NPC script cannot hide the camp menu.
+    local wardens =
+    {
+        { 128, 'Didiwai' },
+        { 129, 'Ahldoen' },
+        { 129, 'Guntard' },
+        { 130, 'Brunadier' },
+        { 135, 'Lwonjhali' },
+        { 143, 'Mildthryth' },
+        { 144, 'Panha_Jaab' },
+        { 145, 'Momoroto' },
+        { 147, 'Firmien' },
+        { 148, 'Kleytai' },
+        { 150, 'Manine' },
+        { 151, 'Ahldwaen' },
+        { 152, 'Rdyunbu' },
+        { 153, 'Yayamo' },
+        { 154, 'Hab' },
+        { 170, 'Ludovraint' },
+        { 171, 'Doesfolg' },
+        { 172, 'Ririgeo' },
+        { 173, 'Jdyalani' },
+        { 174, 'Caspar' },
+        { 190, 'Slafborn' },
+        { 190, 'Beltardois' },
+    }
+
+    for _, warden in ipairs(wardens) do
+        local zoneId, uniqueId = warden[1], warden[2]
+        it('opens the camp menu at ' .. uniqueId, function()
+            local actorId = assert(bahamut.test.findActorId(zoneId, uniqueId), 'no spawn for ' .. uniqueId)
+            walkthrough.start({ zoneId = zoneId })
+                :trigger(actorId, 'talkDefault')
+                :expectEventFn('defTalk')
+                :advanceEvent(0)
+                :expectEnd()
+        end)
+    end
+end)

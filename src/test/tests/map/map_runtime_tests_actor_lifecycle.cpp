@@ -894,7 +894,7 @@ TEST_CASE("Tool draw and sheathe publish state and position to visible peers", "
             }
             const auto result = runtime.ChangePlayerState(0x100, state);
             REQUIRE(result.Succeeded());
-            REQUIRE(result.clientSends.size() == 4);
+            REQUIRE(result.clientSends.size() == 3);
             CHECK(owner->character->actorState == state);
             const auto& packets = result.clientSends;
             CHECK(HasOpcode(packets[0], bahamut::protocol::MapServerOpcode::SetActorState));
@@ -908,7 +908,6 @@ TEST_CASE("Tool draw and sheathe publish state and position to visible peers", "
             CHECK(ReadUInt32At(packets[2].payload, bahamut::protocol::map::kCommandResultX01TargetIdOffset) == owner->ActorId());
             CHECK(ReadUInt32At(packets[2].payload, bahamut::protocol::map::kCommandResultX01EffectIdOffset) == 1U);
             CHECK(packets[2].payload[bahamut::protocol::map::kCommandResultX01HitNumOffset] == 1U);
-            CHECK(HasOpcode(packets[3], bahamut::protocol::MapServerOpcode::MoveActorToPosition));
             const auto position = bahamut::protocol::map::BuildMoveActorToPositionPacket(
                 owner->ActorId(),
                 static_cast<float>(owner->character->position.x),
@@ -917,9 +916,11 @@ TEST_CASE("Tool draw and sheathe publish state and position to visible peers", "
                 static_cast<float>(owner->character->position.rotation),
                 owner->moveState);
             REQUIRE(position.has_value());
-            CHECK(packets[3].payload == position->payload);
             const auto peerPackets = runtime.DrainPendingSessionSends(0x200);
-            REQUIRE(peerPackets.size() == packets.size());
+            // Only peers get the 0x00CF.
+            REQUIRE(peerPackets.size() == packets.size() + 1U);
+            CHECK(HasOpcode(peerPackets.back(), bahamut::protocol::MapServerOpcode::MoveActorToPosition));
+            CHECK(peerPackets.back().payload == position->payload);
             for (std::size_t index = 0; index < packets.size(); ++index)
             {
                 CHECK(packets[index].header.sourceId == owner->ActorId());

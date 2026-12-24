@@ -38,6 +38,7 @@
 #include "tests/map/item_change_saves.h"
 #include "weapon_skill.h"
 #include "world_session_key.h"
+#include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
@@ -10267,14 +10268,15 @@ TEST_CASE("Mob knockback skills carry their move code on landed hits", "[map][mo
     {
         std::uint32_t commandId;
         std::uint32_t moveBits;
+        double        units;
     };
 
     constexpr std::array<Knockback, 5> skills = { {
-        { 23079U, 0x1E00U },
-        { 23091U, 0x1E00U },
-        { 23167U, 0x1800U },
-        { 23362U, 0x1E00U },
-        { 23578U, 0x1E00U },
+        { 23079U, 0x1E00U, 10.0 },
+        { 23091U, 0x1E00U, 10.0 },
+        { 23167U, 0x1800U, 3.0 },
+        { 23362U, 0x1E00U, 10.0 },
+        { 23578U, 0x1E00U, 10.0 },
     } };
     const Knockback                    skill  = skills[GENERATE(0U, 1U, 2U, 3U, 4U)];
     CAPTURE(skill.commandId);
@@ -10286,6 +10288,7 @@ TEST_CASE("Mob knockback skills carry their move code on landed hits", "[map][mo
     REQUIRE(player);
     REQUIRE(player->character);
     player->character->parameters.hp = player->character->parameters.hpMax = 500U;
+    player->character->position                                            = { 5.000, 0.000, 0.000, 0.000 };
     RegisterGroundBlastSkill(runtime, skill.commandId, AoeRelation::AllCombatants);
     auto& mob              = SeedGroundBlastCaster(runtime, kActorId, 0x100U);
     mob.activeSkillRequest = MakeGroundBlastRequest(kActorId, 0x100U, skill.commandId, player->character->position);
@@ -10306,6 +10309,7 @@ TEST_CASE("Mob knockback skills carry their move code on landed hits", "[map][mo
     SECTION("a landed hit moves the target")
     {
         CHECK((resolvedEffect() & 0x3E00U) == skill.moveBits);
+        CHECK(player->character->position.x == Catch::Approx(5.0 + skill.units));
     }
     SECTION("a knockback immune target stays put")
     {

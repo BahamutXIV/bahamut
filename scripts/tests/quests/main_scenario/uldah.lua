@@ -4421,7 +4421,7 @@ describe('Man206 Together We Stand walkthrough', function()
 
         p:assertNamedFlag(MAN206, 'GroveSceneSeen', true)
         p:assertPhase(MAN206, 20)
-        p:assertQuestEnpc(MAN206, bahamut.enpcClass.DOKIXIA, bahamut.questIcon.HIDE)
+        p:assertQuestEnpc(MAN206, bahamut.enpcClass.DOKIXIA, bahamut.questIcon.MAP)
         p:assertWaitSignal('man206GroveScene')
     end)
 
@@ -4443,7 +4443,7 @@ describe('Man206 Together We Stand walkthrough', function()
         p:assertPhase(MAN206, 25)
         assert(p.player:getCharVar('Quest[' .. MAN206 .. ']Prog') == 20,
             'the pickup holds the Prog at 20')
-        p:assertQuestEnpc(MAN206, bahamut.enpcClass.FLAXIO, bahamut.questIcon.HIDE)
+        p:assertQuestEnpc(MAN206, bahamut.enpcClass.FLAXIO, bahamut.questIcon.MAP)
         p:assertWaitSignal('man206PodlingDelivered')
     end)
 

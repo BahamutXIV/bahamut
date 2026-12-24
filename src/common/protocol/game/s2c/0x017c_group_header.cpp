@@ -31,6 +31,16 @@ inline constexpr std::uint32_t kGroupHeaderRetailFooterValue = 0x3F3E;
 
 using bahamut::protocol::game::support::WriteAsciiLimitedAtTruncating;
 
+// The client looks a chat token up across the groups that list the player and
+// takes the match with the lowest group id, so each linkshell needs its own.
+// The values are server-authored. World linkshell ids come from a counter, so
+// their low 31 bits differ.
+// xivl-decomp:docs/net/group-store-transaction.md, Chat tokens
+[[nodiscard]] std::uint32_t LinkshellChatToken(std::uint64_t groupId)
+{
+    return 0x80000000U | static_cast<std::uint32_t>(groupId);
+}
+
 } // namespace
 
 std::optional<std::uint32_t> ReadGroupHeaderSelectedEntryToken(
@@ -65,9 +75,12 @@ std::optional<SubPacket> BuildGroupHeaderPacket(
     const std::uint32_t footerValue           = isRetailMonsterParty       ? 0
                                                 : isRetailMultiMemberParty ? kGroupHeaderRetailFooterValue
                                                                            : kGroupHeaderFooterValue;
+    const std::uint32_t chatToken             = group.typeId == support::GROUP_TYPE_LINKSHELL
+                                                    ? LinkshellChatToken(group.groupId)
+                                                    : footerValue;
 
     std::vector<std::uint8_t> payload(kGroupHeaderPayloadSize, 0);
-    if (!WriteUInt64At(payload, support::kGroupHeaderLocationOffset, locationCode) || !WriteUInt64At(payload, support::kGroupSequenceIdOffset, sequenceId) || !WriteUInt64At(payload, 0x10, listControlField) || !WriteUInt64At(payload, 0x18, duplicateGroupIdField) || !WriteUInt64At(payload, 0x20, 0) || !WriteUInt64At(payload, support::kGroupHeaderGroupIdOffset, group.groupId) || !WriteUInt32At(payload, support::kGroupHeaderTypeOffset, group.typeId) || !WriteUInt32At(payload, 0x40, static_cast<std::uint32_t>(group.localizedName)) || !WriteUInt32At(payload, kGroupHeaderSelectedEntryTokenOffset, footerValue) || !WriteUInt32At(payload, kGroupHeaderSelectedEntryTokenOffset + 0x04, footerValue) || !WriteUInt32At(payload, kGroupHeaderSelectedEntryTokenOffset + 0x08, footerValue) || !WriteUInt32At(payload, kGroupHeaderSelectedEntryTokenOffset + 0x0C, footerValue) || !WriteUInt32At(payload, support::kGroupHeaderMemberCountOffset, group.memberCount))
+    if (!WriteUInt64At(payload, support::kGroupHeaderLocationOffset, locationCode) || !WriteUInt64At(payload, support::kGroupSequenceIdOffset, sequenceId) || !WriteUInt64At(payload, 0x10, listControlField) || !WriteUInt64At(payload, 0x18, duplicateGroupIdField) || !WriteUInt64At(payload, 0x20, 0) || !WriteUInt64At(payload, support::kGroupHeaderGroupIdOffset, group.groupId) || !WriteUInt32At(payload, support::kGroupHeaderTypeOffset, group.typeId) || !WriteUInt32At(payload, 0x40, static_cast<std::uint32_t>(group.localizedName)) || !WriteUInt32At(payload, kGroupHeaderSelectedEntryTokenOffset, chatToken) || !WriteUInt32At(payload, kGroupHeaderSelectedEntryTokenOffset + 0x04, chatToken) || !WriteUInt32At(payload, kGroupHeaderSelectedEntryTokenOffset + 0x08, chatToken) || !WriteUInt32At(payload, kGroupHeaderSelectedEntryTokenOffset + 0x0C, chatToken) || !WriteUInt32At(payload, support::kGroupHeaderMemberCountOffset, group.memberCount))
     {
         return std::nullopt;
     }

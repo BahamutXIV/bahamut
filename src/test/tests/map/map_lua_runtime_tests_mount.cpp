@@ -400,6 +400,7 @@ TEST_CASE("Map runtime runs the chocobo rental action before mount projection", 
     BAHAMUT_REQUIRE(startResult.clientSends.size() == 3, "MapRuntime Chocobo rental command should send mount and end projections");
     BAHAMUT_REQUIRE(HasOpcode(startResult.clientSends[0], bahamut::protocol::MapServerOpcode::ChocoboGrade), "MapRuntime Chocobo rental command should send chocobo appearance");
     BAHAMUT_REQUIRE(ReadUInt8At(startResult.clientSends[0].payload, 0x04) == 1, "MapRuntime Chocobo rental command should project rental minutes");
+    BAHAMUT_REQUIRE(ReadUInt8At(startResult.clientSends[0].payload, 0x05) == 0, "an owner's rental should carry grade 0 so the client keeps the timer");
     BAHAMUT_REQUIRE(HasOpcode(startResult.clientSends[1], bahamut::protocol::MapServerOpcode::SetActorSpeed), "rental mount should use the native speed owner");
     BAHAMUT_REQUIRE(ReadFloat32At(startResult.clientSends[1].payload, 0x10) == 9.0F, "rental mount should use the configured default run band");
     BAHAMUT_REQUIRE(HasOpcode(startResult.clientSends[2], bahamut::protocol::MapServerOpcode::EndEvent), "MapRuntime Chocobo rental command should end event");

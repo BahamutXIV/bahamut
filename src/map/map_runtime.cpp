@@ -2279,6 +2279,7 @@ void MapRuntime::TickWorld(const std::uint64_t nowMillis)
         if (session != nullptr && session->character.has_value())
         {
             EventRuntimeResult expired = ExpirePlayerRental(*this, *session, zoneRegistry_, nowMillis / 1000U);
+            MirrorPeerVisibleSends(sessionId, expired.clientSends);
             AppendPendingSessionSends(sessionId, std::move(expired.clientSends));
         }
     }

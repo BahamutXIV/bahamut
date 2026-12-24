@@ -295,6 +295,10 @@ the set. The stored code does not change. A rental needs the fee and a class at
 level 10, and both are checked again before the rental starts. A rental costs 800
 gil and lasts 10 minutes, the figures the client's lender menu states.
 
+A rented mount is sent with grade 0, the plain chocobo, including to a player who
+owns a bird. The client keeps the rental expiry and minutes, and shows its
+timer, only for grade 0 (`xivl-decomp:docs/net/chocobo-rental-state.md`).
+
 A login always arrives dismounted, from an owned mount or a rental, and ends a
 running rental with no refund. A zone change or seamless crossing inside one map
 server puts the rider on foot when it leaves a zone that allows riding for one

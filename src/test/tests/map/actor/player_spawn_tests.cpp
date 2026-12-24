@@ -639,7 +639,13 @@ TEST_CASE("Initial self spawn builds the current chocobo mount packet", "[map][p
     BAHAMUT_REQUIRE(HasOpcode(mount, bahamut::protocol::MapServerOpcode::ChocoboGrade), "current chocobo mount spawn should build SetCurrentMountChocobo");
     BAHAMUT_REQUIRE(ReadUInt32At(mount, 0) == 0x12345678, "current chocobo mount spawn should write rental expiry");
     BAHAMUT_REQUIRE(mount.payload[4] == 9, "current chocobo mount spawn should write rental minutes left");
-    BAHAMUT_REQUIRE(mount.payload[5] == 7, "current chocobo mount spawn should write chocobo appearance");
+    BAHAMUT_REQUIRE(mount.payload[5] == 0, "a rented chocobo mount spawn should write grade 0");
+
+    character.chocobo.rentalExpireTime       = 0;
+    character.chocobo.rentalMinLeft          = 0;
+    const bahamut::map::PlayerSpawnPlan owned = bahamut::map::BuildInitialSelfPlayerSpawnPlan(character);
+    BAHAMUT_REQUIRE(owned.Succeeded(), "owned chocobo mount spawn should build");
+    BAHAMUT_REQUIRE(owned.entries[22].packet->payload[5] == 7, "an owned chocobo mount spawn should write chocobo appearance");
 }
 
 TEST_CASE("Initial self spawn counts down a running chocobo rental", "[map][player-spawn]")

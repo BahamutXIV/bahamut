@@ -1271,7 +1271,7 @@ TEST_CASE("Login zone-in dispatch projects hydrated profile packets in order", "
     BAHAMUT_REQUIRE(packets[8]->payload[0] == 0x80, "profile dispatch should write completed achievement flags");
     BAHAMUT_REQUIRE(HasOpcode(*packets[9], bahamut::protocol::MapServerOpcode::ChocoboGrade), "profile dispatch should send SetCurrentMountChocobo");
     BAHAMUT_REQUIRE((ReadUInt32At(*packets[9], 0).has_value() && *ReadUInt32At(*packets[9], 0) == 0x12345678), "profile dispatch should write mount rental expiry");
-    BAHAMUT_REQUIRE((packets[9]->payload[4] == 9 && packets[9]->payload[5] == 7), "profile dispatch should write mount rental minutes and appearance");
+    BAHAMUT_REQUIRE((packets[9]->payload[4] == 9 && packets[9]->payload[5] == 0), "profile dispatch should write mount rental minutes with grade 0");
 }
 
 TEST_CASE("Login zone-in dispatch expands the loaded item packages", "[map][zone-in-dispatch]")

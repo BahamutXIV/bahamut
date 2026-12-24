@@ -1,3 +1,4 @@
+#include <array>
 #include <catch2/catch_test_macros.hpp>
 
 #include <cstddef>
@@ -313,6 +314,27 @@ TEST_CASE("Group header packet keeps the content shape", "[common][group-packet]
     BAHAMUT_REQUIRE(ReadUInt64At(*packet, 0x18) == group.groupId, "content GroupHeaderPacket should keep the duplicate group id field");
     BAHAMUT_REQUIRE(ReadUInt64At(*packet, 0x28) == group.groupId, "content GroupHeaderPacket should write group id");
     BAHAMUT_REQUIRE((ReadUInt32At(*packet, 0x64) == 0x6D && ReadUInt32At(*packet, 0x68) == 0x6D && ReadUInt32At(*packet, 0x6C) == 0x6D && ReadUInt32At(*packet, 0x70) == 0x6D), "content GroupHeaderPacket should keep the content footer");
+}
+
+TEST_CASE("Group header packet gives each linkshell its own chat token", "[common][group-packet]")
+{
+    const auto tokens = [](std::uint64_t groupId)
+    {
+        bahamut::protocol::map::GroupHeader group;
+        group.groupId     = groupId;
+        group.typeId      = bahamut::protocol::game::support::GROUP_TYPE_LINKSHELL;
+        group.memberCount = 2;
+
+        std::optional<bahamut::protocol::SubPacket> packet =
+            bahamut::protocol::map::BuildGroupHeaderPacket(0x100, 166, 0xAABBCCDD, group, 43);
+        BAHAMUT_REQUIRE(packet.has_value(), "linkshell GroupHeaderPacket should build");
+        return std::array<std::uint32_t, 4>{ ReadUInt32At(*packet, 0x64).value_or(0), ReadUInt32At(*packet, 0x68).value_or(0), ReadUInt32At(*packet, 0x6C).value_or(0), ReadUInt32At(*packet, 0x70).value_or(0) };
+    };
+
+    CHECK(tokens(0x8000000000000001ULL) == std::array<std::uint32_t, 4>{ 0x80000001U, 0x80000001U, 0x80000001U, 0x80000001U });
+    CHECK(tokens(0x8000000000000002ULL) == std::array<std::uint32_t, 4>{ 0x80000002U, 0x80000002U, 0x80000002U, 0x80000002U });
+    // 0x6D is the token of every non-linkshell header except a multi-member party.
+    CHECK(tokens(0x800000000000006DULL)[0] == 0x8000006DU);
 }
 
 TEST_CASE("Group member packets build their shape", "[common][group-packet]")

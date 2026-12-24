@@ -2406,7 +2406,7 @@ TEST_CASE("World client session player linkshell chat uses the emitted tokens", 
     const bahamut::world::WorldSession*                     senderSession = registry.GetZoneSession(4200);
     const std::optional<bahamut::world::WorldPartySnapshot> senderParty =
         registry.GetPartySnapshot(4200);
-    BAHAMUT_REQUIRE((senderSession != nullptr && senderParty.has_value() && senderParty->memberActorIds.size() == 1 && singletonPartyToken == senderToken && !senderSession->partyEntryToken.has_value()), "singleton party state should clear the colliding chat token");
+    BAHAMUT_REQUIRE((senderSession != nullptr && senderParty.has_value() && senderParty->memberActorIds.size() == 1 && singletonPartyToken.has_value() && singletonPartyToken != senderToken && !senderSession->partyEntryToken.has_value()), "singleton party state should hold no chat token, and its header should not share the linkshell token");
 
     std::string utf8Message = "linkshell ";
     utf8Message.append("\xE3\x81\x82", 3);

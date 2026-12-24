@@ -580,6 +580,27 @@ TEST_CASE("Weaponskill choice", "[map][trust][trust-brain]")
         CHECK(Used(large.Think(), kFastBlade));
     }
 
+    SECTION("a self-aimed cone skill waits until the trust faces the mob within its range")
+    {
+        ActionInfo sweep = Skill(kFastBlade);
+        sweep.target     = ActionTarget::Self;
+        sweep.aoeRadius  = 8.0F;
+        sweep.cone       = { 8.0, std::numbers::pi / 2.0 };
+        const auto uses  = [&](const double distance, const double turn)
+        {
+            Scene scene = Fight(kPgl, kLeaderId, distance);
+            scene.Give(sweep);
+            scene.view.self.tp       = 3000U;
+            const auto& self         = scene.view.self.position;
+            const auto& mob          = scene.view.mobs[0].position;
+            scene.view.self.rotation = std::atan2(mob.x - self.x, mob.z - self.z) + turn;
+            return Used(scene.Think(), kFastBlade);
+        };
+        CHECK(uses(2.0, 0.0));
+        CHECK_FALSE(uses(2.0, std::numbers::pi));
+        CHECK_FALSE(uses(10.0, 0.0));
+    }
+
     SECTION("a melee trust takes the first follow-up on its bar")
     {
         Scene      scene  = Fight(kPgl, kLeaderId);

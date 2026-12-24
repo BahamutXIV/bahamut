@@ -697,6 +697,25 @@ struct LiveMpRule
     return spec.tpCost != 0U ? spec.tpCost : kWeaponSkillTpCostStub;
 }
 
+[[nodiscard]] const CharacterPosition* findActorPosition(
+    const MapSessionContainer& sessions, const MobRegistry& mobs, const std::uint32_t actorId)
+{
+    if (const MobState* mob = mobs.Get(actorId))
+    {
+        return &mob->position;
+    }
+    const MapSession* player = sessions.FindSessionByCharacterId(actorId);
+    return player != nullptr && player->character.has_value() ? &player->character->position : nullptr;
+}
+
+// A cone at a target points from the caster to it; one aimed at the caster, or at
+// a target on the same spot, keeps the caster's facing.
+[[nodiscard]] double coneFacing(const CharacterPosition& caster, const CharacterPosition& target) noexcept
+{
+    return caster.x == target.x && caster.z == target.z ? caster.rotation
+                                                        : LookAtRotation(caster.x, caster.z, target.x, target.z);
+}
+
 // The primary target occupies one of the eight area slots.
 std::vector<std::uint32_t> collectAoeTargets(
     const MapSessionContainer&  sessions,
@@ -747,18 +766,21 @@ std::vector<std::uint32_t> collectAoeTargets(
     }
     if (spec.aoeType == 2U && spec.aoeConeAngle > 0.0F)
     {
-        const double angle  = static_cast<double>(spec.aoeConeAngle) * kPi;
-        const double height = battle::HeightBand(spec.rangeHeight);
-        if (hasSnapshot)
+        // The apex is the caster; a queue snapshot already holds the facing.
+        CharacterPosition apex = snapshot;
+        if (!hasSnapshot)
         {
-            found = find.FindWithinConeAtPosition(
-                snapshot, request->aoeOriginFacing, TargetContext::Zone, static_cast<double>(spec.aoeRange), angle, height, filter);
+            const CharacterPosition* caster = findActorPosition(sessions, mobs, casterActorId);
+            const CharacterPosition* target = findActorPosition(sessions, mobs, primaryTargetId);
+            if (caster == nullptr || target == nullptr)
+            {
+                return ids;
+            }
+            apex          = *caster;
+            apex.rotation = coneFacing(*caster, *target);
         }
-        else
-        {
-            found = find.FindWithinCone(
-                primaryTargetId, TargetContext::Zone, static_cast<double>(spec.aoeRange), angle, height, filter);
-        }
+        found = find.FindWithinConeAtPosition(
+            apex, apex.rotation, TargetContext::Zone, CatalogConeArea(spec), battle::HeightBand(spec.rangeHeight), filter);
     }
     else if (spec.aoeType == 3U)
     {
@@ -4186,6 +4208,11 @@ MapCastBattleCommandResult MapRuntime::AdmitBattleCommand(
         request.aoeOriginY      = originPos->y;
         request.aoeOriginZ      = originPos->z;
         request.aoeOriginFacing = aoeSpec.aoeType == 3U ? originPos->rotation : session->character->position.rotation;
+        if (const CharacterPosition* targetPos = findActorPosition(sessions_, mobs_, effectiveTargetActorId);
+            aoeSpec.aoeType == 2U && targetPos != nullptr)
+        {
+            request.aoeOriginFacing = coneFacing(session->character->position, *targetPos);
+        }
     }
 
     // Magic uses the catalog castTimeMs, or 2500 ms when the row carries none.

@@ -1950,7 +1950,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
             if (spec->aoeType == 2U)
             {
                 affected = find.FindWithinConeAtPosition(
-                    point, request.aoeOriginFacing, TargetContext::Zone, spec->aoeRange, static_cast<double>(spec->aoeConeAngle) * kPi, height, resolveFilter);
+                    point, request.aoeOriginFacing, TargetContext::Zone, CatalogConeArea(*spec), height, resolveFilter);
             }
             else
             {
@@ -2014,15 +2014,16 @@ MapMobTickResult MapRuntime::TickMobAtBody(
                 {
                     affected = affectedTargetFind.FindWithinArea(request.targetActorId, TargetContext::Zone, TargetOrigin::Target, behaviorCommand->area.radius, skillTarget, battle::HeightBand(spec->rangeHeight));
                 }
-                else if (behaviorShape == MobBehaviorAreaShape::CatalogCone &&
-                         spec->aoeType == 2U && spec->aoeRange > 0.0)
+                else if (spec->aoeType == 2U && spec->aoeRange > 0.0)
                 {
-                    state.position.rotation = LookAtRotation(
-                        state.position.x, state.position.z, targetPosition->x, targetPosition->z);
-                    AppendMobFacing(tickResult.clientSends, state);
-                    // Catalog cone width is a fraction of pi and rangeHeight is
-                    // total height; the existing native triangle owner is retained.
-                    affected = affectedTargetFind.FindWithinCone(request.targetActorId, TargetContext::Zone, spec->aoeRange, spec->aoeConeAngle * kPi, battle::HeightBand(spec->rangeHeight), skillTarget);
+                    if (!selfTarget && !selfBehavior)
+                    {
+                        state.position.rotation = LookAtRotation(
+                            state.position.x, state.position.z, targetPosition->x, targetPosition->z);
+                        AppendMobFacing(tickResult.clientSends, state);
+                    }
+                    affected = affectedTargetFind.FindWithinConeAtPosition(
+                        state.position, state.position.rotation, TargetContext::Zone, CatalogConeArea(*spec), battle::HeightBand(spec->rangeHeight), resolveFilter);
                 }
                 else if (spec->aoeType == 1U && spec->aoeRange > 0.0)
                 {

@@ -116,6 +116,19 @@ AoE circles and cones are horizontal, reach a candidate's body surface, and
 share the `range_height / 2` band with targeting (a zero `range_height` leaves
 height open).
 
+A catalog cone is a circular sector. Its apex is the area origin, its radius is
+`aoe_range` and its full width is `aoe_cone_angle`, a fraction of pi between 0
+and 1. `aoe_rotate_angle`, also a fraction of pi, turns it from the facing, so
+1 points it behind. `aoe_min_range` cuts out the inner radius. A target is hit
+when its body circle overlaps the sector. A width of 1 or more resolves no
+cone.
+
+A player cone at an enemy points from the caster to the target, taken when the
+command is queued. A self-aimed player cone follows the caster's facing. A
+monster skill with a cone area turns the monster to its target and resolves the
+catalog cone unless its behavior data declares another area. A scripted ground
+blast follows its aimed facing.
+
 A weaponskill requested from passive stance draws the weapon only once it is
 admitted. A refused weaponskill leaves the weapon sheathed.
 

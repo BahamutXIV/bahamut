@@ -2793,6 +2793,50 @@ class DbToolTests(unittest.TestCase):
         expected.update({27277: 53, 27150: 768})
         self.assertEqual(dict(database.execute("SELECT * FROM actions")), expected)
 
+    def test_cone_angle_migration_matches_the_seeds(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "015_cone_angle_pi_fractions.py"
+        )
+        actions = (REPO_ROOT / "sql" / "actions.sql").read_text(encoding="utf-8")
+        seeded = {
+            int(match.group(1)): float(match.group(2))
+            for match in re.finditer(
+                r"VALUES \((\d+), .*@AOE_TYPE_CONE, [\d.]+, [\d.]+, ([\d.]+), ", actions
+            )
+        }
+        for action_id, _, value in module.CHANGES:
+            self.assertEqual(seeded[action_id], value, action_id)
+
+        database = sqlite3.connect(":memory:")
+        database.execute("CREATE TABLE actions (id INTEGER, aoe_cone_angle REAL)")
+        for action_id, radians, _ in module.CHANGES:
+            database.execute("INSERT INTO actions VALUES (?, ?)", (action_id, radians))
+        database.execute("UPDATE actions SET aoe_cone_angle = 0.4 WHERE id = 23022")
+        database.execute("INSERT INTO actions VALUES (23123, 1)")
+        cursor = database.cursor()
+
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        expected = {action_id: value for action_id, _, value in module.CHANGES}
+        expected.update({23022: 0.4, 23123: 1})
+        self.assertEqual(dict(database.execute("SELECT * FROM actions")), expected)
+
+    def test_cone_rows_hold_their_angle_as_a_fraction_of_pi(self) -> None:
+        actions = (REPO_ROOT / "sql" / "actions.sql").read_text(encoding="utf-8")
+        cones = {
+            int(match.group(1)): float(match.group(2))
+            for match in re.finditer(
+                r"VALUES \((\d+), .*@AOE_TYPE_CONE, [\d.]+, [\d.]+, ([\d.]+), ", actions
+            )
+        }
+        self.assertEqual(len(cones), actions.count("@AOE_TYPE_CONE, "))
+        self.assertGreater(len(cones), 40)
+        # Romp holds 1, whose unit is not established.
+        self.assertEqual(cones.pop(23123), 1)
+        for action_id, angle in cones.items():
+            self.assertTrue(0 < angle < 1, (action_id, angle))
+
     def test_load_migration_module_requires_all_four_functions(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / "001_partial.py"

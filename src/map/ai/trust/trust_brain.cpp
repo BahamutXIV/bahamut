@@ -1885,8 +1885,15 @@ private:
     // A self-aimed area passes admission at any distance, so its reach is checked here.
     [[nodiscard]] bool Reaches(const ActionInfo& action, const MobView& mob) const
     {
-        return action.target != ActionTarget::Self || action.aoeRadius <= 0.0F ||
-               HorizontalDistance(self_.position, mob.position) - mob.bodyRadius <= action.aoeRadius;
+        if (action.target != ActionTarget::Self || action.aoeRadius <= 0.0F)
+        {
+            return true;
+        }
+        if (action.cone.angle > 0.0)
+        {
+            return ConeAreaGap(action.cone, self_.rotation, mob.position.x - self_.position.x, mob.position.z - self_.position.z) <= mob.bodyRadius;
+        }
+        return HorizontalDistance(self_.position, mob.position) - mob.bodyRadius <= action.aoeRadius;
     }
 
     // Live combo follow-up first; else an opener: one the target does not carry yet, then one that starts a

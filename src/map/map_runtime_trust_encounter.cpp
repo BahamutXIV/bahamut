@@ -4,6 +4,7 @@
 #include "map_runtime.h"
 
 #include "actor/character_state.h"
+#include "ai/helpers/cone_area.h"
 #include "ai/trust/trust_brain.h"
 #include "battle/battle_command_registry.h"
 #include "battle/battle_command_target_policy.h"
@@ -54,14 +55,15 @@ trust::Hazard MakeCircle(const CharacterPosition& centre, const double radius)
     return hazard;
 }
 
-trust::Hazard MakeCone(const CharacterPosition& apex, const double facing, const double halfAngle, const double reach)
+trust::Hazard MakeCone(const CharacterPosition& apex, const double facing, const ConeArea& cone)
 {
     trust::Hazard hazard;
-    hazard.shape     = trust::HazardShape::Cone;
-    hazard.a         = PointOf(apex);
-    hazard.facing    = facing;
-    hazard.halfAngle = halfAngle;
-    hazard.radius    = reach;
+    hazard.shape       = trust::HazardShape::Cone;
+    hazard.a           = PointOf(apex);
+    hazard.facing      = facing + cone.rotate;
+    hazard.halfAngle   = cone.angle / 2.0;
+    hazard.radius      = cone.range;
+    hazard.innerRadius = cone.minRange;
     return hazard;
 }
 
@@ -260,7 +262,7 @@ void MapRuntime::FillTrustEncounter(const MapSession& trust, trust::View& view, 
             }
             else if (spec->aoeType == 2U)
             {
-                shape = MakeCone(origin, request.aoeOriginFacing, static_cast<double>(spec->aoeConeAngle) * std::numbers::pi / 2.0, reach);
+                shape = MakeCone(origin, request.aoeOriginFacing, CatalogConeArea(*spec));
             }
             else
             {
@@ -272,7 +274,7 @@ void MapRuntime::FillTrustEncounter(const MapSession& trust, trust::View& view, 
             const double facing = behavior->faceTarget && targetPosition.has_value()
                                       ? FacingTo(mob->position.x, mob->position.z, targetPosition->x, targetPosition->z)
                                       : mob->position.rotation;
-            shape               = MakeCone(mob->position, facing, kRadialConeHalfAngle, behavior->area.radius);
+            shape               = MakeCone(mob->position, facing, { behavior->area.radius, kRadialConeHalfAngle * 2.0 });
         }
         else if (behavior != nullptr && behavior->area.shape == MobBehaviorAreaShape::TargetCircle)
         {
@@ -281,16 +283,15 @@ void MapRuntime::FillTrustEncounter(const MapSession& trust, trust::View& view, 
                 shape = MakeCircle(*targetPosition, behavior->area.radius);
             }
         }
-        else if (behavior != nullptr && behavior->area.shape == MobBehaviorAreaShape::CatalogCone && spec->aoeType == 2U &&
-                 spec->aoeRange > 0U)
+        else if (isSkill && spec->aoeType == 2U && spec->aoeRange > 0U)
         {
+            // The mob turns to its target as the skill resolves.
             if (targetPosition.has_value())
             {
                 shape = MakeCone(
                     mob->position,
                     FacingTo(mob->position.x, mob->position.z, targetPosition->x, targetPosition->z),
-                    static_cast<double>(spec->aoeConeAngle) * std::numbers::pi / 2.0,
-                    reach);
+                    CatalogConeArea(*spec));
             }
         }
         else if (spec->aoeType == 1U && spec->aoeRange > 0U)

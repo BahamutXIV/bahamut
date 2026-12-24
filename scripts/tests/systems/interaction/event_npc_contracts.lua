@@ -69,16 +69,30 @@ describe('Populace Special Event Cryer', function()
     local function exchange(choice, items, seals)
         local held = { [crystal] = items[crystal] or 0, [cluster] = items[cluster] or 0, [seal] = seals or 0 }
         local calls = {}
-        local package =
-        {
-            hasItem = function(_, id, quantity) return held[id] >= (quantity or 1) end,
-            getItemCount = function(_, id) return held[id] end,
-            addItem = function(_, id, quantity)
-                held[id] = held[id] + quantity
-                return bahamut.invError.SUCCESS
-            end,
-            removeItem = function(_, id, quantity) held[id] = held[id] - quantity end,
-        }
+        local normal = bahamut.inventoryLocation.NORMAL
+        local function package(location)
+            local function owns(id)
+                return (id == seal) == (location == bahamut.inventoryLocation.CURRENCY)
+            end
+
+            local function count(_, id) return owns(id) and held[id] or 0 end
+
+            return
+            {
+                hasItem = function(_, id, quantity) return count(nil, id) >= (quantity or 1) end,
+                getItemCount = count,
+                addItem = function(_, id, quantity)
+                    assert(owns(id), 'added to the wrong package')
+                    held[id] = held[id] + quantity
+                    return bahamut.invError.SUCCESS
+                end,
+                removeItem = function(_, id, quantity)
+                    assert(owns(id) and location == normal, 'removed from the wrong package')
+                    held[id] = held[id] - quantity
+                end,
+            }
+        end
+
         local entity = loadTemplate('PopulaceSpecialEventCryer', function(_player, name)
             calls[#calls + 1] = name
             if name == 'eventTalkCrystalExchange' then
@@ -89,7 +103,7 @@ describe('Populace Special Event Cryer', function()
             {
                 gcCurrent = company,
                 gcRankLimsa = 11, -- Private Third Class, 10000 seal cap
-                getItemPackage = function() return package end,
+                getItemPackage = function(_, location) return package(location) end,
                 sendMessage = function() end,
                 sendGameMessage = function() end,
                 endEvent = function() end,

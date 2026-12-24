@@ -29,20 +29,23 @@ Files: `scripts/zones/<Zone>/npcs/<unique_id>.lua` and, for a new placement,
 a record in `data/zones/<zone>/spawns.yaml`.
 
 1. Pick the actor class from `sql/actor_class.sql` and add a spawn record with
-   a unique `id`, the `actor_class_id` and a `unique_id`. Copy the `Manine`
+   a unique `id`, the `actor_class_id` and a `unique_id`. Copy the `Pepeli`
    record in `data/zones/central_shroud/spawns.yaml`.
-2. Name the script after the `unique_id`. Copy
-   `scripts/zones/Central_Shroud/npcs/Manine.lua`:
+2. Name the script after the `unique_id`. It replaces the actor class's script
+   under `scripts/actor_templates/`, so add one only when this NPC differs from
+   its class. Copy `scripts/zones/Central_Shroud/npcs/Pepeli.lua`:
 
 ```lua
 -----------------------------------
--- NPC: Manine
--- Actor Class ID: 1500068
+-- NPC: Pepeli
+-- Actor Class ID: 1000670
 -----------------------------------
 
+---@type BahamutActorScript
 local entity = {}
 
 function entity.onEventStarted(player, npc)
+    bahamut.npc.delegateTalk(player, 'DftFst', 'defaultTalkWithPepeli_001', 20)
     player:endEvent()
 end
 

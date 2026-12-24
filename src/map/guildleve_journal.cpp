@@ -69,7 +69,7 @@ struct TransactionAbort
 
 std::optional<CharacterRegionalGuildleve> DecodeRegionalGuildleve(const db::ResultSet& row)
 {
-    for (const auto field : { "slot", "guildleve_id", "abandoned", "completed", "attempt_state", "attempt_count", "difficulty", "start_time", "completion_time", "aim_num1", "aim_num2", "aim_num3", "aim_num4", "aim_num_now1", "aim_num_now2", "aim_num_now3", "aim_num_now4", "reward_claimed", "reward_gil", "reward_exp", "history_bonus" })
+    for (const auto field : { "slot", "guildleve_id", "abandoned", "completed", "attempt_state", "attempt_count", "difficulty", "start_time", "completion_time", "aim_num1", "aim_num2", "aim_num3", "aim_num4", "aim_num_now1", "aim_num_now2", "aim_num_now3", "aim_num_now4", "reward_claimed", "reward_gil", "reward_exp", "history_bonus", "clear_seconds" })
     {
         if (row.IsNull(field))
         {
@@ -96,6 +96,7 @@ std::optional<CharacterRegionalGuildleve> DecodeRegionalGuildleve(const db::Resu
     value.rewardGil      = row.Get<std::uint32_t>("reward_gil");
     value.rewardExp      = row.Get<std::uint32_t>("reward_exp");
     value.historyBonus   = row.Get<std::uint8_t>("history_bonus");
+    value.clearSeconds   = row.Get<std::uint32_t>("clear_seconds");
     if (value.slot >= 8 || value.guildleveId == 0 || value.attemptCount == 0 ||
         value.abandoned != row.Get<bool>("abandoned") || value.completed != row.Get<bool>("completed") ||
         (value.rewardClaimed && value.state != State::Completed))
@@ -202,6 +203,15 @@ CharacterSaveResult SaveRegionalGuildleve(
                                                   throw TransactionAbort{};
                                               }
                                               workResult.rowsAffected = saved->RowsAffected();
+                                              if (completes && guildleve.clearSeconds != 0)
+                                              {
+                                                  auto cleared = db::PreparedStmt(std::string(kSaveRegionalGuildleveClearSecondsSql), guildleve.clearSeconds, rowId, characterId, guildleve.attemptCount);
+                                                  if (cleared == nullptr)
+                                                  {
+                                                      workResult = MakeQueryFailure("save regional guildleve clear time failed");
+                                                      throw TransactionAbort{};
+                                                  }
+                                              }
                                               if (!terminal)
                                               {
                                                   return;
@@ -2880,31 +2890,6 @@ void clearPublisherHistory(std::uint32_t characterId, const std::vector<Publishe
 }
 
 } // namespace
-
-GuildlevePublisherEvaluation EvaluateGuildlevePublisherHistory(std::uint32_t characterId)
-{
-    GuildlevePublisherEvaluation outcome;
-    const bool                   committed = characterId != 0 && RunTransaction([&]()
-                                                                                {
-                                                                  outcome.clearedSlots.clear();
-                                                                  if (!lockGuildleveCharacter(characterId))
-                                                                  {
-                                                                      throw TransactionAbort{};
-                                                                  }
-                                                                  const auto regional = readPublisherRegional(characterId);
-                                                                  if (!regional)
-                                                                  {
-                                                                      throw TransactionAbort{};
-                                                                  }
-                                                                  clearPublisherHistory(characterId, *regional, outcome.clearedSlots);
-                                                                                });
-    if (!committed)
-    {
-        outcome            = {};
-        outcome.saveResult = MakeTransactionFailure({ db::DbError::TransactionFailed, "Guildleve history evaluation failed" });
-    }
-    return outcome;
-}
 
 std::optional<GuildleveHistoryBonus> SelectGuildleveHistoryBonus(
     std::span<const std::uint16_t>                historyIds,

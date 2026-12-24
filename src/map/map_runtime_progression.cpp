@@ -764,9 +764,10 @@ EventRuntimeResult MapRuntime::LearnCommand(
         pendingSends.push_back(std::move(*commandPacket));
     }
 
-    if (const JobAction* action = FindJobAction(commandId))
+    const JobAction* action = FindJobAction(commandId);
+    if (action != nullptr || commandId == kFingerprintsCommandId)
     {
-        const std::array values{ JobActionAcquiredProperty(*action, true) };
+        const std::array values{ action != nullptr ? JobActionAcquiredProperty(*action, true) : FingerprintsAcquiredProperty(true) };
         auto             packet = protocol::map::BuildSetActorPropertyValuesPacket(actorId, "charaWork/additionalCommand", values);
         if (!packet.has_value())
         {

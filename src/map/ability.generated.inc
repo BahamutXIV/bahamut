@@ -140,7 +140,7 @@ const std::array<Ability, 217> kDefinitions = { {
     { 27342U, 23, 10, BattleCommandSpec{ .commandType = BattleCommandType::Ability, .scriptName = "actions/abilities/cleric_stance" } },
     { 27343U, 23, 14, BattleCommandSpec{ .commandType = BattleCommandType::Ability, .scriptName = "actions/abilities/blissful_mind" } },
     { 27344U, 27, 30, BattleCommandSpec{ .commandType = BattleCommandType::Ability, .scriptName = "actions/abilities/presence_of_mind" } },
-    { 27345U, 27, 50, BattleCommandSpec{ .commandType = BattleCommandType::Ability, .scriptName = "actions/abilities/benediction", .targetPolicy = BattleCommandTargetPolicy::FriendlyAlive } },
+    { 27345U, 27, 50, BattleCommandSpec{ .commandType = BattleCommandType::Ability, .scriptName = "actions/abilities/benediction", .targetPolicy = BattleCommandTargetPolicy::Self } },
     { 27402U, 0, 4, BattleCommandSpec{ .commandType = BattleCommandType::Ability, .scriptName = "" } },
     { 27403U, 0, 40, BattleCommandSpec{ .commandType = BattleCommandType::Ability, .scriptName = "" } },
     { 27404U, 0, 99, BattleCommandSpec{ .commandType = BattleCommandType::Ability, .scriptName = "" } },

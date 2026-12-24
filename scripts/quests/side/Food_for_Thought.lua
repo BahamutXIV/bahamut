@@ -141,7 +141,10 @@ local function acceptFromDympna(player, npc)
     return quest:sequence(
         quest:event('processEventOffersStart'):actor(getStaticActor('Etc1l8')):expect(1),
         quest:lambda(function(player)
-            player:addQuest(bahamut.quest.side.FOOD_FOR_THOUGHT)
+            if player:addQuest(bahamut.quest.side.FOOD_FOR_THOUGHT) == false then
+                return true
+            end
+
             npc:setQuestGraphic(player, bahamut.questGraphic.NONE)
             for _, name in ipairs(informants) do
                 local informant = getWorldManager():getActorInWorldByUniqueId(name)

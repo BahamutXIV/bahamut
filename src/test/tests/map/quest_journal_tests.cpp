@@ -1039,56 +1039,6 @@ TEST_CASE("Guildleve allowance restore adds one and stops at the cap", "[map][qu
     }
 }
 
-TEST_CASE("Guildleve history evaluation clears only finished entries", "[map][quest-journal]")
-{
-    using namespace bahamut::map;
-    PublisherDatabase                           database;
-    bahamut::db::testing::ScopedDatabaseInstall install(&database);
-    ConfigurePublisherDatabase(database);
-    database.onUpdate(std::string(kDeletePublisherRegionalSql), 1);
-    SECTION("Failed and claimed Completed entries leave with their receipts")
-    {
-        database.onSelect(std::string(kReadPublisherRegionalSql), publisherRegionalColumns, { PublisherRow{ 0, 12421, 0, 1, 10, 20, 0, 0, 0 }, PublisherRow{ 1, 12422, 1, 1, 10, 20, 1, 0, 0 }, PublisherRow{ 2, 12423, 2, 2, 10, 20, 1, 500, 0 }, PublisherRow{ 3, 12424, 2, 1, 30, 40, 2, 600, 1 }, PublisherRow{ 4, 12425, 3, 3, 50, 60, 1, 700, 0 } });
-        const auto evaluated = EvaluateGuildlevePublisherHistory(7);
-        REQUIRE(evaluated.saveResult.Succeeded());
-        CHECK(evaluated.clearedSlots == std::vector<std::uint16_t>{ 3, 4 });
-        CHECK(PublisherQueryCount(database, kDeletePublisherRegionalSql) == 2);
-        const auto removed = std::find_if(database.calls.begin(), database.calls.end(), [](const auto& call)
-                                          {
-                                              return call.query == kDeletePublisherRegionalSql;
-                                          });
-        REQUIRE(removed != database.calls.end());
-        CHECK(bahamut::db::testing::ParamAs<std::uint16_t>(removed->params[1]) == 3);
-        CHECK(bahamut::db::testing::ParamAs<std::uint16_t>(removed->params[2]) == 12424);
-        CHECK(PublisherQueryCount(database, kSavePublisherTerminalSql) == 2);
-    }
-    SECTION("a receipt already on file is not saved twice")
-    {
-        database.onSelect(std::string(kReadPublisherRegionalSql), publisherRegionalColumns, { PublisherRow{ 4, 12425, 3, 3, 50, 60, 1, 700, 0 } });
-        database.onSelect(std::string(kReadPublisherTerminalSql), { "difficulty", "outcome", "reward_gil", "reward_exp", "claimed" }, { PublisherRow{ 1, 3, 50, 60, 0 } });
-        const auto evaluated = EvaluateGuildlevePublisherHistory(7);
-        REQUIRE(evaluated.saveResult.Succeeded());
-        CHECK(evaluated.clearedSlots.size() == 1);
-        CHECK(PublisherQueryCount(database, kSavePublisherTerminalSql) == 0);
-    }
-    SECTION("live entries alone leave the journal untouched")
-    {
-        database.onSelect(std::string(kReadPublisherRegionalSql), publisherRegionalColumns, { PublisherRow{ 0, 12421, 0, 1, 10, 20, 0, 0, 0 }, PublisherRow{ 2, 12423, 2, 2, 10, 20, 1, 500, 0 } });
-        const auto evaluated = EvaluateGuildlevePublisherHistory(7);
-        REQUIRE(evaluated.saveResult.Succeeded());
-        CHECK(evaluated.clearedSlots.empty());
-        CHECK(PublisherQueryCount(database, kDeletePublisherRegionalSql) == 0);
-    }
-    SECTION("a failed save reports no cleared slot")
-    {
-        database.onSelect(std::string(kReadPublisherRegionalSql), publisherRegionalColumns, { PublisherRow{ 4, 12425, 3, 3, 50, 60, 1, 700, 0 } });
-        database.onFailure("COMMIT", 1);
-        const auto evaluated = EvaluateGuildlevePublisherHistory(7);
-        CHECK_FALSE(evaluated.saveResult.Succeeded());
-        CHECK(evaluated.clearedSlots.empty());
-    }
-}
-
 namespace
 {
 
@@ -1184,6 +1134,14 @@ TEST_CASE("Guildleve history bonus accept clears the history and saves the bonus
         CHECK(bahamut::db::testing::ParamAs<std::uint8_t>(saved->params[0]) == 25);
         CHECK(bahamut::db::testing::ParamAs<std::uint16_t>(saved->params[2]) == 1);
         CHECK(bahamut::db::testing::ParamAs<std::uint16_t>(saved->params[3]) == 201);
+    }
+    SECTION("a receipt already on file is not saved twice")
+    {
+        database.onSelect(std::string(kReadPublisherTerminalSql), { "difficulty", "outcome", "reward_gil", "reward_exp", "claimed" }, { PublisherRow{ 1, 3, 0, 500, 0 } });
+        const auto accepted = AcceptGuildleveHistoryBonus(7, 201, kHistoryCandidates, definitions, 25, 20, 100000, 540 * 60);
+        REQUIRE(accepted.accepted.saveResult.Succeeded());
+        CHECK(accepted.clearedSlots.size() == 6);
+        CHECK(PublisherQueryCount(database, kSavePublisherTerminalSql) == 0);
     }
     SECTION("a leve the history does not offer is refused")
     {

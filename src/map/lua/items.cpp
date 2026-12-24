@@ -185,7 +185,7 @@ namespace
     entry.equipmentLevel        = *level;
     entry.levelType             = readOptionalInt32(rset, "level_type");
     entry.compatibility         = readOptionalInt32(rset, "compatibility");
-    entry.equipTribe            = readOptionalInt32(rset, "equip_tribe");
+    entry.equipTribe            = HasColumn(rset, "equip_tribe") ? readInt32(rset, "equip_tribe").value_or(29) : 29;
     entry.repairSkill           = readOptionalInt32(rset, "repair_skill");
     entry.repairItem            = readOptionalUInt32(rset, "repair_item");
     entry.repairItemQuantity    = readOptionalUInt32(rset, "repair_item_quantity");
@@ -203,6 +203,11 @@ namespace
     entry.isUseable             = readOptionalInt32(rset, "is_usable") != 0;
     entry.effectDurationSeconds = static_cast<std::uint32_t>(std::max(0, readRoundedInt32(rset, "effect_duration")));
     entry.recastSeconds         = static_cast<std::uint32_t>(std::max(0, readRoundedInt32(rset, "recast_time")));
+    if (HasColumn(rset, "param_bonus_type4"))
+    {
+        entry.hqParameterId    = readInt32(rset, "param_bonus_type4").value_or(-1);
+        entry.hqParameterValue = readInt32(rset, "param_bonus_value4").value_or(0);
+    }
     for (std::size_t index = 0; index < entry.wornParameterIds.size(); ++index)
     {
         const std::string suffix = std::to_string(index + 5);

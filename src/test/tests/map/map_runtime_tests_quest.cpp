@@ -4200,8 +4200,20 @@ TEST_CASE("Login runtime routes Lua complete then add quest actions", "[map][map
                                                     "add (journal update + accept + phase) packets");
 }
 
-TEST_CASE("Login runtime skips Lua add quest when scenario slots full", "[map][map-runtime-quest]")
+TEST_CASE("Login runtime refuses Lua add quest when scenario slots full", "[map][map-runtime-quest]")
 {
+    struct Variant
+    {
+        std::uint32_t questId;
+        bool          silent;
+        std::uint32_t recruitCompany;
+        std::size_t   sends;
+    };
+
+    // A held quest re-added at capacity is not a refusal.
+    const Variant variant = GENERATE(Variant{ 110100, false, 0, 1 }, Variant{ 110100, true, 0, 1 }, Variant{ 110100, false, 3, 1 }, Variant{ 110001, false, 0, 0 });
+    CAPTURE(variant.questId, variant.silent, variant.recruitCompany);
+
     bahamut::map::CharacterCore character = MakeCharacter();
     for (std::uint16_t slot = 0; slot < 16; ++slot)
     {
@@ -4215,10 +4227,12 @@ TEST_CASE("Login runtime skips Lua add quest when scenario slots full", "[map][m
     luaRuntime.runtimeActionHook = bahamut::map::MapLuaHookKind::OnLogin;
 
     bahamut::map::MapLuaRuntimeAction addQuest;
-    addQuest.kind             = bahamut::map::MapLuaRuntimeActionKind::PlayerAddQuest;
-    addQuest.actorId          = bahamut::map::kCharacterScenarioQuestPrefix | 110100U;
-    addQuest.questId          = 110100;
-    luaRuntime.runtimeActions = { addQuest };
+    addQuest.kind                = bahamut::map::MapLuaRuntimeActionKind::PlayerAddQuest;
+    addQuest.actorId             = bahamut::map::kCharacterScenarioQuestPrefix | variant.questId;
+    addQuest.questId             = variant.questId;
+    addQuest.questSilent         = variant.silent;
+    addQuest.questRecruitCompany = variant.recruitCompany;
+    luaRuntime.runtimeActions    = { addQuest };
 
     bahamut::map::SeededMapRuntime runtime(zoneRegistry, luaRuntime);
 
@@ -4236,9 +4250,17 @@ TEST_CASE("Login runtime skips Lua add quest when scenario slots full", "[map][m
     const bahamut::map::MapSession* session = runtime.Sessions().GetSession(0x100);
 
     BAHAMUT_REQUIRE(result.Succeeded(), "login Lua full addQuest stream should process");
-    BAHAMUT_REQUIRE((session != nullptr && session->character.has_value() && session->character->scenarioQuests.size() == 16), "login Lua addQuest should no-op when scenario slots are full");
-    BAHAMUT_REQUIRE(result.clientSends.empty(), "login Lua full addQuest should stay packet silent");
+    BAHAMUT_REQUIRE((session != nullptr && session->character.has_value() && session->character->scenarioQuests.size() == 16), "login Lua addQuest should not add a quest when scenario slots are full");
+    BAHAMUT_REQUIRE(session->character->gcRankUldah == 0U, "refused coupled addQuest should not induct");
     BAHAMUT_REQUIRE(SavedScenarioQuestCalls(characterInterface.db).empty(), "login Lua full addQuest should not persist when no slot is free");
+    BAHAMUT_REQUIRE(result.clientSends.size() == variant.sends, "only a new quest at capacity should be answered");
+    if (variant.sends != 0)
+    {
+        const bahamut::protocol::SubPacket& message = result.clientSends[0];
+        BAHAMUT_REQUIRE(message.header.sourceId == bahamut::map::kWorldMasterActorId, "journal full message should come from the world master");
+        BAHAMUT_REQUIRE(ReadUInt16At(message.payload, bahamut::protocol::map::kGameMessageWithoutActorTextIdOffset) == 25234, "journal full message should write its text id");
+        BAHAMUT_REQUIRE(message.payload[bahamut::protocol::map::kGameMessageWithoutActorLogOffset] == bahamut::protocol::map::kMessageTypeSystem, "journal full message should write the system log");
+    }
 }
 
 TEST_CASE("Login runtime stops on Lua quest save failure", "[map][map-runtime-quest]")

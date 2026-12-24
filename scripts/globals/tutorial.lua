@@ -238,8 +238,7 @@ end
 
 local function ensureStarterQuest(player, questId)
     if player:hasQuest(questId) == false and player:hasCompletedQuest(questId) == false then
-        player:addQuest(questId)
-        return true
+        return player:addQuest(questId) ~= false
     end
 
     return false

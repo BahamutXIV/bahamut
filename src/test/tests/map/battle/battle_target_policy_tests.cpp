@@ -125,7 +125,7 @@ TEST_CASE("Leaf scripts declare the action metadata the native catalog reads", "
     };
 
     const std::map<std::uint32_t, Declared> expected = {
-        { 27345U, { BattleCommandTargetPolicy::FriendlyAlive } },
+        { 27345U, { BattleCommandTargetPolicy::Self } },
         { 27349U, { BattleCommandTargetPolicy::FriendlyKO } },
         { 23061U, { BattleCommandTargetPolicy::Self } },
         { 23092U, { BattleCommandTargetPolicy::Self } },
@@ -186,7 +186,7 @@ TEST_CASE("Starter registry specs carry the declared metadata when no database r
     CHECK(policyOf(27100U) == BattleCommandTargetPolicy::Self);
     CHECK(policyOf(27346U) == BattleCommandTargetPolicy::FriendlyAlive);
     CHECK(policyOf(27358U) == BattleCommandTargetPolicy::FriendlyAlive);
-    CHECK(policyOf(27345U) == BattleCommandTargetPolicy::FriendlyAlive);
+    CHECK(policyOf(27345U) == BattleCommandTargetPolicy::Self);
     CHECK(policyOf(27349U) == BattleCommandTargetPolicy::FriendlyKO);
     CHECK(policyOf(27150U) == BattleCommandTargetPolicy::HostileAlive);
     CHECK(registry.Lookup(27346U)->areaConversion);

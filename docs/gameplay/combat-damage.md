@@ -362,7 +362,9 @@ parry or block. After a landed hit roll, a player with a shield (items
 4100000-4109999) in the off hand or `CAN_BLOCK` (118) attempts a block and any
 other player a parry, with one draw. Rear hits are never defended. A defended
 hit skips the crit roll. The shield's item-sheet effect rate adds to
-`BLOCK_RATE` and its effect magnitude to `BLOCK`. Reading those columns as
+`BLOCK_RATE` and its effect magnitude to `BLOCK`, both after the
+[quality and degrade arithmetic](equipment-parameter-projection.md#server-application).
+Reading those columns as
 the shield's block rate and block strength is our interpretation.
 
 ```

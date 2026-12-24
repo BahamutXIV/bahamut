@@ -98,6 +98,10 @@ struct CharacterCore;
     const lua::LuaCallbackTableRecordedCall& call,
     std::uint32_t                            characterId);
 
+[[nodiscard]] std::optional<MapLuaRuntimeAction> MakePlayerSetFavoredAetheryteAction(
+    const lua::LuaCallbackTableRecordedCall& call,
+    std::uint32_t                            characterId);
+
 [[nodiscard]] std::optional<MapLuaRuntimeAction> MakePlayerSetVarAction(
     const lua::LuaCallbackTableRecordedCall& call,
     std::uint32_t                            characterId);

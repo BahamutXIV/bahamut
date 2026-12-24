@@ -710,6 +710,32 @@ void readDefenseResult(ActionResult& row, const MapLuaRuntimeAction& action)
     }
 }
 
+// scripts/enum/modifier.lua KNOCKBACK_IMMUNE.
+inline constexpr std::uint32_t kKnockbackImmuneModifierId = 130U;
+
+struct MobKnockback
+{
+    std::uint32_t moveBits = 0; // 0 moves nothing
+    double        units    = 0.0;
+};
+
+// Effect id move bits and the distance they move (xivl-decomp:docs/actor/forced-displacement.md).
+MobKnockback MobKnockbackFor(const std::uint32_t commandId)
+{
+    switch (commandId)
+    {
+        case 23079U: // Hoofkick
+        case 23091U: // Head Butt
+        case 23362U: // Vulcan Burst
+        case 23578U:
+            return { 0x1E00U, 10.0 };
+        case 23167U: // Head Butt, short
+            return { 0x1800U, 3.0 };
+        default:
+            return {};
+    }
+}
+
 // A player ability on self, or a mob skill whose leaf declares the self target.
 bool TargetsCaster(const BattleCommandSpec& spec, const std::uint32_t commandId)
 {
@@ -1950,7 +1976,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
             if (spec->aoeType == 2U)
             {
                 affected = find.FindWithinConeAtPosition(
-                    point, request.aoeOriginFacing, TargetContext::Zone, spec->aoeRange, static_cast<double>(spec->aoeConeAngle) * kPi, height, resolveFilter);
+                    point, request.aoeOriginFacing, TargetContext::Zone, CatalogConeArea(*spec), height, resolveFilter);
             }
             else
             {
@@ -2014,15 +2040,16 @@ MapMobTickResult MapRuntime::TickMobAtBody(
                 {
                     affected = affectedTargetFind.FindWithinArea(request.targetActorId, TargetContext::Zone, TargetOrigin::Target, behaviorCommand->area.radius, skillTarget, battle::HeightBand(spec->rangeHeight));
                 }
-                else if (behaviorShape == MobBehaviorAreaShape::CatalogCone &&
-                         spec->aoeType == 2U && spec->aoeRange > 0.0)
+                else if (spec->aoeType == 2U && spec->aoeRange > 0.0)
                 {
-                    state.position.rotation = LookAtRotation(
-                        state.position.x, state.position.z, targetPosition->x, targetPosition->z);
-                    AppendMobFacing(tickResult.clientSends, state);
-                    // Catalog cone width is a fraction of pi and rangeHeight is
-                    // total height; the existing native triangle owner is retained.
-                    affected = affectedTargetFind.FindWithinCone(request.targetActorId, TargetContext::Zone, spec->aoeRange, spec->aoeConeAngle * kPi, battle::HeightBand(spec->rangeHeight), skillTarget);
+                    if (!selfTarget && !selfBehavior)
+                    {
+                        state.position.rotation = LookAtRotation(
+                            state.position.x, state.position.z, targetPosition->x, targetPosition->z);
+                        AppendMobFacing(tickResult.clientSends, state);
+                    }
+                    affected = affectedTargetFind.FindWithinConeAtPosition(
+                        state.position, state.position.rotation, TargetContext::Zone, CatalogConeArea(*spec), battle::HeightBand(spec->rangeHeight), resolveFilter);
                 }
                 else if (spec->aoeType == 1U && spec->aoeRange > 0.0)
                 {
@@ -2332,14 +2359,16 @@ MapMobTickResult MapRuntime::TickMobAtBody(
                         }
                     }
                 }
-                // Ifrit's Vulcan Burst pushes each target it hits 10 yalms (KnockbackLv5).
-                if ((request.commandId == 23362U || request.commandId == 23578U) && row.amount > 0U)
+                const MobKnockback knockback = MobKnockbackFor(request.commandId);
+                if (knockback.moveBits != 0U && row.amount > 0U &&
+                    (row.resolution == ActionResolution::Hit || row.resolution == ActionResolution::Critical) &&
+                    GetCombatModifier(sessions_, mobs_, target.actorId, kKnockbackImmuneModifierId) <= 0)
                 {
-                    row.effectId    = (row.effectId & ~0x3E00U) | 0x1E00U;
+                    row.moveBits    = knockback.moveBits;
                     const auto self = TargetFind(sessions_, mobs_, mobActorId, nowMillis).FindSingleTarget(mobActorId, { TargetRelation::Self, TargetLife::Alive });
                     if (!forcedMoveQueued && self)
                     {
-                        row.forcedMove   = BattleForcedMove{ *self, target, 10.0 };
+                        row.forcedMove   = BattleForcedMove{ *self, target, knockback.units };
                         forcedMoveQueued = true;
                     }
                 }
@@ -4356,6 +4385,10 @@ void AbandonCasterCast(
         if (!row.hasResultFields)
         {
             PopulateHitFields(row, ResolveDefenderMaxHp(mobs, sessions, row.targetActorId));
+        }
+        if (row.moveBits != 0U)
+        {
+            row.effectId = (row.effectId & ~0x3E00U) | row.moveBits;
         }
     }
 

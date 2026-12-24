@@ -1109,6 +1109,13 @@ describe('action globals', function()
         end
     end)
 
+    it('gives a broken weapon neither flat potency nor reference weapons', function()
+        for _, path in ipairs({ 'scripts/actions/abilities/jump.lua', 'scripts/actions/abilities/light_shot.lua' }) do
+            local dealt = swing(path, { sourceWeaponDamagePower = 0, sourceWeaponDisabled = 1 })
+            assert(dealt <= 1, path .. ' with a broken weapon dealt ' .. tostring(dealt))
+        end
+    end)
+
     it('Savage Blade deals 1.076 of the base potency on a combo and not 1.25', function()
         -- A Lv27 Gladiator with a 23 damage, 2.5 s sword on a Lv30 mob.
         local function savage(isCombo)

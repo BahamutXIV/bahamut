@@ -83,7 +83,10 @@ local function guincumOfferOnTrigger(player, npc)
     return quest:sequence(
         quest:event('processEventGUINCUMStart'):actor(getStaticActor('Com0l2')):expect(1),
         quest:lambda(function(acceptingPlayer)
-            acceptingPlayer:addQuest(bahamut.quest.grandCompany.maelstrom.TESTING_THE_WATERS)
+            if acceptingPlayer:addQuest(bahamut.quest.grandCompany.maelstrom.TESTING_THE_WATERS) == false then
+                return true
+            end
+
             -- Acceptance inducts the recruit so the seal reward below is admissible.
             acceptingPlayer:inductGrandCompanyRecruit(bahamut.grandCompany.MAELSTROM)
             return completeForGuincum(acceptingPlayer, npc, true)

@@ -73,7 +73,8 @@ the Medicated marker duration, read by both the C++ rule header and Lua.
 decide what a player loses on death, zoning and class or job change.
 
 [`item_compatibility.yaml`](item_compatibility.yaml) owns the promoted class/job
-eligibility matrix. CMake generates its C++ masks from this local source. The
+eligibility matrix and the skills whose cell gives an item its full values.
+CMake generates its C++ masks from this local source. The
 source header records the retail table and equipment-reader findings.
 
 [`aetheryte_topology.yaml`](aetheryte_topology.yaml) owns the aetheryte regions,

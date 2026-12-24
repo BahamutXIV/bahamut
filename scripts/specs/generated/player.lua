@@ -31,7 +31,7 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field addMod fun(modifierId: integer, amount: integer) # Records setMod with current + amount.
 -- Registration: src/map/lua/lua_player_bindings.cpp
----@field addQuest fun(quest: integer|string, silentOrOptions?: boolean|table) # An options table { recruitCompany = n } adds the quest, clears its CharVars, and inducts the recruit in one transaction. That form returns false when the character cannot join company n and true otherwise, including when the quest is already active.
+---@field addQuest fun(quest: integer|string, silentOrOptions?: boolean|table): boolean|nil # Returns false when the journal has no free slot for the quest. An options table { recruitCompany = n } adds the quest, clears its CharVars, and inducts the recruit in one transaction. That form also returns false when the character cannot join company n and returns true otherwise, including when the quest is already active.
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field addRecentRecipe fun(recipeId: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp
@@ -108,8 +108,6 @@
 ---@field enlistGrandCompany fun(company: integer): {applied: boolean, refusal: string, rank: integer, balance: integer}
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field equipAbility fun(widgetSlot: integer, commandId: integer)
--- Registration: src/map/lua/lua_player_bindings.cpp
----@field evaluateGuildleveHistory fun(): table|nil # Only valid during a guildleve publisher event. Returns a table whose cleared field counts the removed plates, or nil when refused.
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field examinePlayer fun(target: BahamutActor|BahamutPlayer|integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp
@@ -438,6 +436,8 @@
 ---@field setCraftingOrb fun(glowId: integer, elementId: integer): boolean
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setEventStatus fun(conditionName: string, enabled: boolean, eventType: integer)
+-- Registration: src/map/lua/lua_player_bindings.cpp
+---@field setFavoredAetheryte fun(slot: integer, aetheryteId: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setGrandCompany fun(company: integer, rank: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp

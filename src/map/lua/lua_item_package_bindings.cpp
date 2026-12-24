@@ -326,10 +326,18 @@ using ProjectedItemAddition = std::tuple<std::uint32_t, std::uint32_t, std::uint
 [[nodiscard]] LuaHandleValue itemStackValue(const CharacterInventoryItem& item, const std::uint16_t slot, const bool preserveUnknownDurability = false)
 {
     const std::string serverItemId = std::to_string(item.serverItemId);
+    // The low byte of a materia slot is its type.
+    const auto materiaCount = item.modifiers.has_value()
+                                  ? std::ranges::count_if(item.modifiers->materia, [](std::uint16_t materia)
+                                                          {
+                                                              return (materia & 0xFFU) != 0;
+                                                          })
+                                  : 0;
     return LuaHandleValue::Table({
         { "itemId", static_cast<double>(item.itemId) },
         { "quantity", static_cast<double>(item.quantity) },
         { "quality", static_cast<double>(item.quality) },
+        { "materiaCount", static_cast<double>(materiaCount) },
         { "durability", !item.modifiers.has_value() && preserveUnknownDurability ? LuaHandleValue() : LuaHandleValue(static_cast<double>(item.modifiers.has_value() ? item.modifiers->durability : 0)) },
         // Package slot identity plus the stable server item id so
         // scripts can target the same instance for package operations

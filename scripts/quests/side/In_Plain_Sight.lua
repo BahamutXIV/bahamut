@@ -56,7 +56,10 @@ local function acceptFromOtopaPottopa(player, npc)
     return quest:sequence(
         quest:event(startEvent):actor(getStaticActor('Etc5g1')):expect(1),
         quest:lambda(function(acceptingPlayer)
-            acceptingPlayer:addQuest(bahamut.quest.side.IN_PLAIN_SIGHT)
+            if acceptingPlayer:addQuest(bahamut.quest.side.IN_PLAIN_SIGHT) == false then
+                return true
+            end
+
             bahamut.questItems.giveNotice(acceptingPlayer, bahamut.item.WANTED_GAUWYN_THE_GANNET)
             npc:setQuestGraphic(acceptingPlayer, bahamut.questGraphic.NONE)
             pointToTheRoost(acceptingPlayer)

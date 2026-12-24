@@ -1333,6 +1333,7 @@ describe('currency and shop production paths', function()
                     gameMessage = bahamut.gameMessage,
                     grandCompany = bahamut.grandCompany,
                     enpcClass = bahamut.enpcClass,
+                    item = bahamut.item,
                     inventoryLocation = { NORMAL = 1, KEYITEMS = 2 },
                     shop =
                     {
@@ -1541,6 +1542,16 @@ describe('currency and shop production paths', function()
             endEvent = function() end,
         }
         function player.getSpecialEventWork() return player.context end
+        function player.getItemPackage(_self, location)
+            assert(location == 2, 'the whistle is a key item')
+            return
+            {
+                hasItem = function(_package, itemId)
+                    return itemId == bahamut.item.CHOCOBO_WHISTLE and options.whistle == true
+                end,
+            }
+        end
+
         local npc = { actorName = 'officer', classId = officerClass[options.company] }
         function npc.getActorClassId() return npc.classId end
 
@@ -1553,6 +1564,7 @@ describe('currency and shop production paths', function()
                     gameMessage = bahamut.gameMessage,
                     grandCompany = bahamut.grandCompany,
                     enpcClass = bahamut.enpcClass,
+                    item = bahamut.item,
                     inventoryLocation = { NORMAL = 1, KEYITEMS = 2 },
                     shop =
                     {
@@ -1583,6 +1595,22 @@ describe('currency and shop production paths', function()
         entity.onEventStarted(player, npc, 'talk')
         return purchases, closes
     end
+
+    it('admits issuance only without the whistle and bardings only with it', function()
+        for company = 1, 3 do
+            local issuanceRow = company * 100000 + 3001
+            local bardingRows = { issuanceRow + 2, issuanceRow + 3, issuanceRow + 4 }
+            for _, whistle in ipairs({ false, true }) do
+                local issued = runGcShop({ company = company, rows = { issuanceRow }, whistle = whistle })
+                assert(#issued == (whistle and 0 or 1), 'issuance with whistle=' .. tostring(whistle))
+
+                for _, row in ipairs(bardingRows) do
+                    local bought = runGcShop({ company = company, rows = { row }, whistle = whistle })
+                    assert(#bought == (whistle and 1 or 0), row .. ' with whistle=' .. tostring(whistle))
+                end
+            end
+        end
+    end)
 
     it('normalizes the raw event work to 8 or 11 and admits rows by threshold', function()
         for _, raw in ipairs({ 0, 1, 7, 9, 10, 12, 18, 255 }) do

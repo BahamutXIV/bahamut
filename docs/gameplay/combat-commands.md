@@ -116,6 +116,19 @@ AoE circles and cones are horizontal, reach a candidate's body surface, and
 share the `range_height / 2` band with targeting (a zero `range_height` leaves
 height open).
 
+A catalog cone is a circular sector. Its apex is the area origin, its radius is
+`aoe_range` and its full width is `aoe_cone_angle`, a fraction of pi between 0
+and 1. `aoe_rotate_angle`, also a fraction of pi, turns it from the facing, so
+1 points it behind. `aoe_min_range` cuts out the inner radius. A target is hit
+when its body circle overlaps the sector. A width of 1 or more resolves no
+cone.
+
+A player cone at an enemy points from the caster to the target, taken when the
+command is queued. A self-aimed player cone follows the caster's facing. A
+monster skill with a cone area turns the monster to its target and resolves the
+catalog cone unless its behavior data declares another area. A scripted ground
+blast follows its aimed facing.
+
 A weaponskill requested from passive stance draws the weapon only once it is
 admitted. A refused weaponskill leaves the weapon sheathed.
 
@@ -403,7 +416,7 @@ members and names no action id.
 
 | Field | Value | Effect |
 |---|---|---|
-| `targetPolicy` | `"self"`, `"friendly"`, `"friendly_ko"`, `"hostile"` | Overrides the policy derived from `main_target` and `valid_target`. Second Wind is `"self"`, Cure, Regen and Benediction `"friendly"`, Raise `"friendly_ko"`. The declaration also serves a command whose `actions` row is absent. |
+| `targetPolicy` | `"self"`, `"friendly"`, `"friendly_ko"`, `"hostile"` | Overrides the policy derived from `main_target` and `valid_target`. Second Wind and Benediction are `"self"`, Cure and Regen `"friendly"`, Raise `"friendly_ko"`. The declaration also serves a command whose `actions` row is absent. |
 | `aoeRelation` | `"hostile"`, `"all_combatants"` | Whom a mob skill's circle strikes. Magitek Cannon strikes every combatant in it. |
 | `areaConversion` | `true` | A held Sacred Prism turns the single-target spell into a 15-yalm area around its target and lengthens its cast by half. |
 | `recastFollowsWeaponDelay` | `true` | The player recast is the equipped weapon's delay, not the catalog seconds. Light Shot. |
@@ -552,6 +565,9 @@ the cast.
 Blizzara (27309) hits enemies in a circle of radius 8 around the caster and
 needs no selected target. A mob casts it at a foe within 8. Protect (27351)
 reaches only party members around its target.
+
+Aura Pulse, War Drum, Steel Cyclone, Whirlwind, Leg Sweep and Ring of Talons
+are aimed at the caster and need no selected target.
 
 Curaga and Protect, including the mob Protect rows (29015 to 29017) and the
 Curaga rows 29046 and 29047, use an area radius of 20. Fire (27310), Flare
@@ -709,7 +725,8 @@ maximum durability, rounded up and clamped at zero remaining condition.
 Levels 1-9 lose nothing. Levels 10-19 halve the loss. Modifier 56,
 `REDUCED_DURABILITY_LOSS`, reduces the percentage before rounding.
 The normal item wear update publishes and saves the new condition.
-Gear that reaches zero condition stops contributing stats. The
+Gear that reaches zero condition stops contributing stats, a broken main hand
+deals no weapon damage and a broken shield gives no block values. The
 player-initiated KO dialog has no captured
 packet contract. The offer props and the accept/refuse reply are
 uncaptured, so revival resolves immediately. Releases run
@@ -752,6 +769,12 @@ Other mob skills use `actions/mobskills/default`, which applies the current
 mob physical damage calculation. Supported shared spells run their spell
 callback with native actor-context validation. Unscripted mob spells
 retain native scaled damage or healing.
+
+Hoofkick 23079 and Head Butt 23091 knock a target back 10 units, Head Butt
+23167 3 units, and Vulcan Burst 10 units, on hits that are not blocked or
+parried. The result row's effect id carries the move. The target is sent no
+position packet, and the server moves its own copy of the target to match. A
+target with `KNOCKBACK_IMMUNE` does not move.
 
 Cure-family mob spells heal mob allies and fizzle when aimed at a player.
 An allied mob picking a healing spell from its list targets the in-range

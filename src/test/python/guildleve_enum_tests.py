@@ -115,7 +115,7 @@ OBJECTIVE_ROUTES = {
     "interact": ("PrivateGLBattleGatherNormal", "Stages"),
     "tutorial": ("PrivateGLBattleTutorial", "Stages"),
     "gather_items": ("PrivateGLBattleGatherNormal", "Fieldcraft"),
-    "gather_points": ("PrivateGLBattleGatherNormal", "Fieldcraft"),
+    "gather_points": ("PrivateGLHarvestFindPoint", "Fieldcraft"),
 }
 # A staged, runner or reveal block adds directed behavior within the same route.
 DIRECTED_BLOCKS = (
@@ -132,6 +132,9 @@ DIRECTED_BLOCKS = (
 # A defense or a content command runs under its own client Director class.
 DEFENSE_ROUTE = ("PrivateGLBattleSurviveNormal", "Battlecraft")
 DETECT_ROUTE = ("PrivateGLBattleDetectNormal", "Battlecraft")
+# A round counts on its own fifth row.
+ROUND_OBJECTIVE = 10081
+ROUND_ROUTE = ("PrivateGLBattleRoundNormal", "Battlecraft")
 # A kill-for-items leve filed under objective 10051 summons on its item counts.
 SUMMON_OBJECTIVE = 10051
 SUMMON_ROUTE = ("PrivateGLBattleOrbNormal", "Battlecraft")
@@ -804,6 +807,8 @@ class GuildleveEnumTests(unittest.TestCase):
                 expected = DEFENSE_ROUTE
             elif "command" in placement.get("supply", {}):
                 expected = DETECT_ROUTE
+            elif catalog[guildleve_id][8] == ROUND_OBJECTIVE:
+                expected = ROUND_ROUTE
             if any(block in placement for block in DIRECTED_BLOCKS):
                 directed += 1
             self.assertEqual(

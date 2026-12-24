@@ -154,7 +154,10 @@ local function acceptFromCharlys(player, npc)
     return quest:sequence(
         quest:event('processEventCharlysStart'):actor(getStaticActor('Cul200')):expect(1),
         quest:lambda(function(acceptingPlayer)
-            acceptingPlayer:addQuest(bahamut.quest.class.culinarian.SHOWDOWN)
+            if acceptingPlayer:addQuest(bahamut.quest.class.culinarian.SHOWDOWN) == false then
+                return true
+            end
+
             npc:setQuestGraphic(acceptingPlayer, bahamut.questGraphic.NONE)
             -- The challenge opens at once, so the dishes held now are the baselines.
             quest:advance('challenge:opened', { from = 0, to = 5 },

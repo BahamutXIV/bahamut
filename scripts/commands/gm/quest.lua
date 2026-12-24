@@ -77,7 +77,11 @@ local function add(player, questArg)
         return
     end
 
-    player:addQuest(actor)
+    if player:addQuest(actor) == false then
+        bahamut.gmCommands.error(player, 'quest add', 'The quest journal is full.')
+        return
+    end
+
     bahamut.gmCommands.info(player, 'quest add',
         string.format('Added quest %s.', bahamut.gmCommands.questLabel(questId)))
 end
@@ -209,7 +213,13 @@ local function resetMsq(player, cityArg)
     end
 
     -- The login hook replays the opening for an opener at phase 0 in its zone.
-    player:addQuest(profile.questId, true)
+    if player:addQuest(profile.questId, true) == false then
+        bahamut.gmCommands.error(player, 'quest reset', string.format(
+            'Cleared %d %s main scenario quests, but the quest journal is full. Abandon a quest and run it again.',
+            cleared, cityName))
+        return
+    end
+
     local pos = profile.position
     getWorldManager():changeZone(player, nil, 0, bahamut.spawn.ANIM1,
         pos.x, pos.y, pos.z, pos.rotation, profile.zoneId)

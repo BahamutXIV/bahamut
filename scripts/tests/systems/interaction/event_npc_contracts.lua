@@ -4,14 +4,25 @@
 
 local walkthrough = require('tests/helpers/walkthrough')
 
-dofile('scripts/enum/item.lua')
-dofile('scripts/enum/grand_company.lua')
-dofile('scripts/enum/enpc_class.lua')
-dofile('scripts/enum/inventory_location.lua')
-dofile('scripts/enum/inv_error.lua')
-dofile('scripts/enum/message_type.lua')
-dofile('scripts/enum/game_message.lua')
-require('globals/grand_company')
+-- Load only what a filtered run is missing. Reloading an enum drops the helpers
+-- that globals add to the same table.
+for table_, file in pairs({
+    item              = 'item',
+    enpcClass         = 'enpc_class',
+    inventoryLocation = 'inventory_location',
+    invError          = 'inv_error',
+    messageType       = 'message_type',
+    gameMessage       = 'game_message',
+}) do
+    if not bahamut[table_] then
+        dofile('scripts/enum/' .. file .. '.lua')
+    end
+end
+
+if not (bahamut.grandCompany and bahamut.grandCompany.checkSeals) then
+    dofile('scripts/enum/grand_company.lua')
+    dofile('scripts/globals/grand_company.lua')
+end
 
 local function loadTemplate(name, callClientFunction)
     local chunk = assert(loadfile('scripts/actor_templates/populace/' .. name .. '.lua'))

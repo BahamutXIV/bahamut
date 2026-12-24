@@ -15,6 +15,7 @@
 #include "actor/player_init.h"
 #include "actor/status_effect_container.h"
 #include "hash/murmur2.h"
+#include "map_runtime_internal.h"
 #include "protocol/byte_buffer.h"
 #include "protocol/game/s2c/0x0137_set_actor_property.h"
 #include "protocol/opcodes.h"
@@ -1262,6 +1263,38 @@ TEST_CASE("Additional action job capacity preserves existing excess entries", "[
             REQUIRE(character.hotbar.entries[slot].recastTime == (slot + 1) * 111);
         }
         REQUIRE(character.hotbar.entries.size() == 5);
+    }
+}
+
+TEST_CASE("Level jump reports every slot that becomes usable", "[map][class-actions][player-init]")
+{
+    using namespace bahamut::map;
+    CommandAcquisition acquisition;
+    auto               character        = MakeCharacter();
+    character.parameters.mainSkill      = bahamut::ClassId::Gla;
+    character.parameters.mainSkillLevel = 30;
+    character.classLevels.gla           = 30;
+    character.hotbar.classId            = bahamut::ClassId::Gla;
+    character.hotbar.entries.clear();
+    for (std::uint16_t slot = 0; slot < kVisibleActionSlotCount; ++slot)
+    {
+        const std::uint32_t command = 21000U + slot;
+        acquisition.availabilityIndex.Add(bahamut::ClassId::Gla, 2, command);
+        character.hotbar.entries.push_back({ slot, command, 0 });
+    }
+
+    std::vector<bahamut::protocol::SubPacket> sends;
+    REQUIRE(runtime_detail::AppendAdditionalActionLevelUpdate(sends, character, acquisition, 1));
+    for (std::uint16_t slot = 0; slot < kVisibleActionSlotCount; ++slot)
+    {
+        CAPTURE(slot);
+        const std::string name    = "charaWork.parameterSave.commandSlot_compatibility[" + std::to_string(slot) + "]";
+        std::size_t       matches = 0;
+        for (const auto& packet : sends)
+        {
+            matches += CountProperty(packet, name);
+        }
+        CHECK(matches == 1);
     }
 }
 

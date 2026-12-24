@@ -19,12 +19,20 @@ for table_, file in pairs({
     end
 end
 
-if not (bahamut.grandCompany and bahamut.grandCompany.checkSeals) then
-    dofile('scripts/enum/grand_company.lua')
-    dofile('scripts/globals/grand_company.lua')
+-- Another spec can reload the enum after this file loads, so this is also checked
+-- right before a template runs.
+local function loadSealHelpers()
+    if not (bahamut.grandCompany and bahamut.grandCompany.checkSeals) then
+        dofile('scripts/enum/grand_company.lua')
+        dofile('scripts/globals/grand_company.lua')
+    end
 end
 
+loadSealHelpers()
+
 local function loadTemplate(name, callClientFunction)
+    loadSealHelpers()
+
     local chunk = assert(loadfile('scripts/actor_templates/populace/' .. name .. '.lua'))
     setfenv(chunk, setmetatable(
         {

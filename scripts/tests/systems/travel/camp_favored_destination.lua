@@ -131,7 +131,7 @@ describe('Camp favored destination registration', function()
         end
     end)
 
-    -- The picker's cancel reaches the server as nil, its "none" answer as 4.
+    -- The picker's cancel reaches the server as nil, and answer 4 arrives unchanged.
     it('keeps a full list when the replacement is declined', function()
         local full = { 1280032, 1280064, 1280092 }
         assertRefused({ slots = full })
@@ -151,6 +151,8 @@ describe('Camp favored destination registration', function()
             assertRefused({ choice = choice })
         end
 
+        -- A picker that fails to open returns 0.
+        assertRefused({ slots = full, choice = 0 })
         assertRefused({ slots = full, choice = 5 })
         assertRefused({ slots = { bahamut.aetheryte.CAMP_BEARDED_ROCK }, choice = 2 })
         assertRefused({ choice = 1, actorClassId = 1000360 })

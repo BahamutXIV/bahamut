@@ -324,7 +324,14 @@ def parse_account_list_page(sub_packet: packets.SubPacket) -> ListPage:
     _require_opcode(sub_packet, OPCODE_ACCOUNT_LIST)
 
     reader = _Reader(sub_packet.payload)
-    sequence, list_tracker, count = _parse_list_header(reader)
+    # The count is one byte here, followed by the region byte, an unknown byte
+    # and a zero dword.
+    sequence = reader.read_uint64()
+    list_tracker = reader.read_uint8()
+    count = reader.read_uint8()
+    reader.read_uint8()
+    reader.read_uint8()
+    reader.read_uint32()
     page = ListPage(sequence=sequence, list_tracker=list_tracker)
     for _ in range(count):
         account_id = reader.read_uint32()

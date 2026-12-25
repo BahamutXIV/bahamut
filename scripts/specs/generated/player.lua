@@ -313,6 +313,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field isDyeRecipe fun(recipeId: integer): boolean
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field isEngaged fun(): boolean
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field isPartyLeader fun(): boolean
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field isReadyForPositionChange fun(): boolean
@@ -438,6 +440,8 @@
 ---@field setEventStatus fun(conditionName: string, enabled: boolean, eventType: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setFavoredAetheryte fun(slot: integer, aetheryteId: integer)
+-- Registration: src/map/lua/lua_player_bindings.cpp
+---@field setGearHidden fun(slot: integer, hidden: boolean)
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setGrandCompany fun(company: integer, rank: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp

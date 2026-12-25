@@ -14257,6 +14257,135 @@ TEST_CASE("Map runtime logout command logs out", "[map][map-lua-runtime-command]
     BAHAMUT_REQUIRE(driven, "LogoutCommand choice 2 should Logout (emit Logout) and end the event");
 }
 
+TEST_CASE("Map runtime logout command counts down for an engaged player", "[map][map-lua-runtime-command]")
+{
+    bahamut::map::MapSession fixtureSession = MakeSession();
+    bahamut::test::TestChar  characterFixture =
+        bahamut::test::TestChar::Create(*fixtureSession.character);
+    bahamut::map::ZoneRegistry   zoneRegistry = MakeZoneRegistry();
+    bahamut::map::ZoneDefinition destination;
+    destination.id        = 24002;
+    destination.zoneName  = "sea0Field02";
+    destination.regionId  = 101;
+    destination.classPath = "/Area/Zone/ZoneMasterSeaS0";
+    REQUIRE(zoneRegistry.AddZone(std::move(destination)) == bahamut::map::ZoneRegistryError::None);
+    bahamut::lua::LuaHost host(ProjectScriptsRoot());
+
+    const std::uint32_t                               commandActorId     = bahamut::map::kStaticActorIdBase | 24219U;
+    const std::vector<bahamut::map::StaticActorEntry> staticActorEntries = {
+        { commandActorId, "LogoutCommand", bahamut::map::StaticActorKind::Command }
+    };
+    const bahamut::map::StaticActorsBuildResult staticActors =
+        bahamut::map::BuildStaticActors(staticActorEntries);
+    REQUIRE(staticActors.Succeeded());
+    bahamut::map::LuaHostMapRuntime luaRuntime(
+        host, bahamut::map::BuildMapLuaStaticActorEntries(staticActors.actors), {});
+    luaRuntime.SetMobSpawnPoints(ProductionMobSpawnPoints());
+    bahamut::map::SeededMapRuntime runtime(zoneRegistry, luaRuntime);
+    runtime.SetMobSpawnPoints(ProductionMobSpawnPoints());
+
+    static_cast<void>(runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ 0x100, true }));
+    bahamut::map::MapSession* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session != nullptr);
+    session->attackTarget        = 0x300U;
+    session->isAutoAttackEnabled = true;
+
+    const auto answer = [&](const std::vector<std::uint8_t>& luaTail)
+    {
+        const auto update = BuildEventUpdatePacket(0x100, commandActorId, 0x431, 0x531, 0x631, 0, luaTail);
+        REQUIRE(update.has_value());
+        return ProcessClientSubPacket(runtime, *update);
+    };
+    const auto tail = [](std::optional<bool> answered, std::optional<std::int32_t> value)
+    {
+        std::vector<std::uint8_t> bytes;
+        if (answered.has_value())
+        {
+            AppendLuaBoolean(bytes, *answered);
+        }
+        if (value.has_value())
+        {
+            AppendLuaNumber(bytes, *value);
+        }
+        AppendLuaEnd(bytes);
+        return bytes;
+    };
+    const auto indexOf = [](const bahamut::map::MapRuntimeResult& result, bahamut::protocol::MapServerOpcode opcode)
+    {
+        const auto found = std::find_if(result.clientSends.begin(), result.clientSends.end(), [opcode](const auto& packet)
+                                        {
+                                            return HasOpcode(packet, opcode);
+                                        });
+        return found == result.clientSends.end() ? std::optional<std::ptrdiff_t>{} : std::optional<std::ptrdiff_t>{ found - result.clientSends.begin() };
+    };
+
+    const std::int32_t choice   = GENERATE(1, 2);
+    const auto         terminal = choice == 1 ? bahamut::protocol::MapServerOpcode::Quit : bahamut::protocol::MapServerOpcode::Logout;
+    const auto         start    = BuildEventStartPacket(0x100, 0x100, commandActorId, 0x430, 0x530, 0, "commandDefault", { 0x0F });
+    REQUIRE(start.has_value());
+    REQUIRE(ProcessClientSubPacket(runtime, *start).Succeeded());
+
+    const auto confirmed = answer(tail(std::nullopt, choice));
+    REQUIRE(confirmed.Succeeded());
+    const auto countdown = indexOf(confirmed, bahamut::protocol::MapServerOpcode::RunEventFunction);
+    REQUIRE(countdown.has_value());
+    const auto&            payload = confirmed.clientSends[static_cast<std::size_t>(*countdown)].payload;
+    const std::string_view method  = "eventCountDown";
+    CHECK(std::search(payload.begin(), payload.end(), method.begin(), method.end()) != payload.end());
+    CHECK_FALSE(indexOf(confirmed, bahamut::protocol::MapServerOpcode::EndEvent).has_value());
+    CHECK_FALSE(indexOf(confirmed, terminal).has_value());
+    session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session != nullptr);
+    REQUIRE(session->eventCoroutineWait.has_value());
+    const std::uint64_t coroutineId = session->eventCoroutineWait->coroutineId;
+    REQUIRE(host.HasCoroutine(coroutineId));
+
+    const auto requireClosed = [&](const bahamut::map::MapRuntimeResult& result, bool leaves)
+    {
+        REQUIRE(result.Succeeded());
+        const auto ended = indexOf(result, bahamut::protocol::MapServerOpcode::EndEvent);
+        const auto left  = indexOf(result, terminal);
+        REQUIRE(ended.has_value());
+        CHECK(left.has_value() == leaves);
+        if (left.has_value())
+        {
+            CHECK(*ended < *left);
+        }
+        const auto* closed = runtime.Sessions().GetSession(0x100);
+        REQUIRE(closed != nullptr);
+        CHECK(closed->currentEventOwner == 0U);
+        CHECK_FALSE(closed->eventCoroutineWait.has_value());
+        CHECK_FALSE(host.HasCoroutine(coroutineId));
+    };
+
+    SECTION("completion leaves")
+    {
+        requireClosed(answer(tail(true, 1)), true);
+    }
+    SECTION("cancel stays")
+    {
+        requireClosed(answer(tail(true, 2)), false);
+    }
+    SECTION("a failed widget stays")
+    {
+        requireClosed(answer(tail(false, std::nullopt)), false);
+    }
+    SECTION("death during the count still closes on the answer")
+    {
+        session->playerState         = bahamut::map::PlayerLifeState::KO;
+        session->attackTarget        = bahamut::protocol::map::kSetTargetNoAttackTarget;
+        session->isAutoAttackEnabled = false;
+        requireClosed(answer(tail(true, 1)), true);
+    }
+    SECTION("a zone change drops the count")
+    {
+        bahamut::map::MapRuntimeResult moved;
+        REQUIRE(runtime.Movement().ChangePlayerZone(
+            moved, 0x100, 24002, bahamut::map::CharacterPosition{ 20.0, 0.0, 20.0, 0.0 }, 0, std::nullopt, 0));
+        requireClosed(moved, false);
+    }
+}
+
 TEST_CASE("Map runtime resolves the logout command from the static actor catalog", "[map][map-lua-runtime-command]")
 {
     bahamut::map::MapSession fixtureSession = MakeSession();
@@ -19756,7 +19885,7 @@ TEST_CASE("friendly Protect replaces a held Protect II and a failed use keeps it
     static_cast<void>(ProcessClientSubPacket(runtime, *packet));
     runtime.TickMobs(1U);
     const auto recipientSends = runtime.ProcessDrainPendingSends(recipientRow.CharacterId()).clientSends;
-    const auto physical = LoadCharacterCore(recipient->ActorId());
+    const auto physical       = LoadCharacterCore(recipient->ActorId());
     REQUIRE(physical.Succeeded());
     if (failure)
     {

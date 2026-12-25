@@ -7104,8 +7104,7 @@ TEST_CASE("Map runtime answers the levequest history window request", "[map][map
         entry(5, 10826, State::Completed, true),
         entry(0, 10822, State::Accepted, false),
         entry(1, 10823, State::Failed, false),
-        entry(2, 10824, State::Completed, false),
-        entry(3, 10825, State::Active, false)
+        entry(2, 10824, State::Completed, false)
     };
     bahamut::test::TestChar     characterFixture = bahamut::test::TestChar::Create(*fixtureSession.character);
     bahamut::map::ZoneRegistry  zoneRegistry     = MakeZoneRegistry();

@@ -2693,10 +2693,10 @@ TEST_CASE("Saving quest transition rolls back when prog write fails", "[map][cha
     BAHAMUT_REQUIRE((fake.db.calls.size() == 4 && fake.db.calls.back().query == "ROLLBACK"), "Prog write failure should roll back before the marker write");
 }
 
-// Broad status saves preserve the seven rows owned by attribute transactions.
+// Broad status saves preserve the eight rows owned by attribute transactions.
 constexpr std::string_view kExpectedNormalStatusDeleteSql =
     "DELETE FROM chara_status_effects WHERE character_id = ? AND status_id NOT IN "
-    "(300005,300007,300008,300010,300011,300014,300015)";
+    "(300005,300007,300008,300009,300010,300011,300014,300015)";
 
 TEST_CASE("Saving player status effects empty input clears rows", "[map][character-persistence]")
 {

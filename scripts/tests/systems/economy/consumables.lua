@@ -311,7 +311,7 @@ describe('consumable item globals', function()
         for _, itemId in ipairs(
             {
                 3020511, 3020512, 3020513, 3020514, 3020515, 3020516, 3020517,
-                3020521, 3020522, 3020523, 3020524, 3020525, 3020526,
+                3020518, 3020519, 3020520, 3020521, 3020522, 3020523, 3020524, 3020525, 3020526,
                 3020527, 3020528, 3020529, 3020536, 3020537,
             }) do
             local player, calls = makePlayer({ itemId = itemId })
@@ -344,17 +344,6 @@ describe('consumable item globals', function()
         env.bahamut.itemUse.dispatch(player, 3020537, { actorId = 0x100, itemPackage = 1, slot = 4 }, nil)
         assert(findCall(calls, 'addStatusEffect') == nil and findCall(calls, 'addMod') == nil)
         assert(findCall(calls, 'removeItemAtSlot') == nil and findCall(calls, 'playAnimation') == nil)
-    end)
-
-    it('preserves the three held DEX Accuracy profiles without effects or debit', function()
-        local env = loadConsumables()
-        for _, itemId in ipairs({ 3020518, 3020519, 3020520 }) do
-            local player, calls = makePlayer({ itemId = itemId })
-            env.bahamut.itemUse.dispatch(player, itemId, { actorId = 0x100, itemPackage = 1, slot = 4 }, nil)
-            assert(findCall(calls, 'useAttributeMedicine') == nil)
-            assert(findCall(calls, 'addStatusEffect') == nil and findCall(calls, 'addMod') == nil)
-            assert(findCall(calls, 'removeItemAtSlot') == nil and findCall(calls, 'playAnimation') == nil)
-        end
     end)
 
     it('prepares the exact instance for native food use without Lua effects or debit', function()

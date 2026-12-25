@@ -41,6 +41,16 @@ struct MapSession;
 [[nodiscard]] MapLuaBazaarPurchasePreparation PrepareBazaarPurchase(
     const CharacterCore& buyer, const CharacterCore& seller, const MapLuaBazaarPurchaseRequest& request, const MapLuaItemEntry& itemCatalog, const MapLuaItemEntry& gilCatalog);
 
+// None when the caller's open trade can offer the item. The Lua binding and
+// AddTradeItem share it so a reply matches what the runtime applies.
+[[nodiscard]] EventRuntimeError CheckTradeItem(
+    const MapSession&                         session,
+    std::uint16_t                             tradeSlot,
+    std::uint16_t                             sourcePackageId,
+    std::uint16_t                             sourceSlot,
+    std::uint32_t                             tradeQuantity,
+    const std::function<bool(std::uint32_t)>& isExclusive);
+
 // Trade, bazaar, armoire, repair, crafting, gathering, materia and item-use
 // state. It reaches the session store and the shared send helpers through the
 // owning MapRuntime.
@@ -159,6 +169,9 @@ private:
     friend class MapRuntimeMovement;
     friend struct MapRuntimeInventoryTestAccess;
 
+    [[nodiscard]] EventRuntimeResult CloseTrade(std::uint32_t sessionId, std::uint16_t cancelTextId);
+    // Tells both traders once per relation. The peer always reads the plain cancel line.
+    void AppendTradeCancelTexts(std::vector<protocol::SubPacket>& callerSends, MapSession& session, std::uint16_t callerTextId);
     void CancelSeparatedTrade(MapRuntimeResult& result, MapSession& session);
 
     [[nodiscard]] bool ApplyGatheringAction(MapRuntimeResult& result, std::uint32_t sessionId);

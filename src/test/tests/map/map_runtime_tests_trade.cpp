@@ -1,3 +1,4 @@
+#include "common/db/fake_database.h"
 #include "harness/require.h"
 #include "harness/starter_actions.h"
 #include "harness/test_game_messages.h"
@@ -48,6 +49,60 @@ static void StartHydratedSession(
 
     session->character->id   = actorId;
     session->character->name = std::string(name);
+}
+
+// Applies the COMMIT and reports its reply lost, so the save outcome is unknown.
+class LostCommitDatabase final : public bahamut::db::Database
+{
+public:
+    explicit LostCommitDatabase(bahamut::db::Database& production)
+    : production_(production)
+    {
+    }
+
+    std::unique_ptr<bahamut::db::ResultSet> Execute(const std::string& sql, const std::vector<bahamut::db::BoundValue>& params) override
+    {
+        auto actual = production_.Execute(sql, params);
+        if (sql == "COMMIT" && actual)
+        {
+            bahamut::db::detail::SetLastErrorNumber(2013);
+            return nullptr;
+        }
+        return actual;
+    }
+
+    std::string GetVersion() override
+    {
+        return production_.GetVersion();
+    }
+
+    std::string GetDriverVersion() override
+    {
+        return production_.GetDriverVersion();
+    }
+
+private:
+    bahamut::db::Database& production_;
+};
+
+// Every line a trader can read when a trade ends.
+template <typename Sends>
+static std::size_t CountTradeEndTexts(const Sends& sends)
+{
+    std::size_t count = 0;
+    for (const std::uint16_t textId : { std::uint16_t{ 25039 }, std::uint16_t{ 25040 }, std::uint16_t{ 25041 }, std::uint16_t{ 25102 } })
+    {
+        count += bahamut::test::CountGameMessages(sends, textId);
+    }
+    return count;
+}
+
+template <typename Sends>
+static void CheckOnlyTradeEndText(const Sends& sends, std::uint16_t textId)
+{
+    INFO("trade text " << textId);
+    CHECK(bahamut::test::CountGameMessages(sends, textId) == 1);
+    CHECK(CountTradeEndTexts(sends) == 1);
 }
 
 static std::uint32_t CurrencyQuantity(const bahamut::map::MapSession* session)
@@ -176,7 +231,9 @@ TEST_CASE("Map runtime finishes trade transaction", "[map][map-runtime-trade]")
         runtime.Inventory().GetTradeTransaction(0x200);
 
     BAHAMUT_REQUIRE(finishHost.Succeeded(), "trade finish should succeed");
-    BAHAMUT_REQUIRE(finishHost.clientSends.size() == 4, "trade finish should send local offering package cleanup");
+    BAHAMUT_REQUIRE(finishHost.clientSends.size() == 5, "trade finish should send local offering package cleanup and the cancel text");
+    CheckOnlyTradeEndText(finishHost.clientSends, 25041);
+    CheckOnlyTradeEndText(runtime.DrainPendingSessionSends(0x200), 25040);
     BAHAMUT_REQUIRE(HasOpcode(finishHost.clientSends[0], bahamut::protocol::MapServerOpcode::InventoryBeginChange), "trade finish should begin local offering cleanup");
     BAHAMUT_REQUIRE(HasOpcode(finishHost.clientSends[1], bahamut::protocol::MapServerOpcode::InventorySetBegin), "trade finish should begin local trade package cleanup");
     BAHAMUT_REQUIRE(ReadUInt16At(finishHost.clientSends[1].payload, 6) == bahamut::map::kTradeOfferingPackageId, "trade finish should cleanup trade package");
@@ -257,6 +314,14 @@ TEST_CASE("Map runtime completes accepted trade exactly once", "[map][map-runtim
     BAHAMUT_REQUIRE(guestDrain.clientSends.size() > 0, "accepted trade should queue guest inventory and tray updates");
     CheckTradeSourceRows(complete.clientSends, 0x100, { { 0, 5001, 1, 0 }, { 1, 5002, 2, 0 } });
     BAHAMUT_REQUIRE(completionTextBeforeEmptyOffer(complete.clientSends), "accepted trade should tell the host the trade is complete before the empty offer");
+    CheckOnlyTradeEndText(complete.clientSends, 25039);
+    CheckOnlyTradeEndText(guestDrain.clientSends, 25039);
+    for (const std::uint32_t id : { 0x100U, 0x200U })
+    {
+        CHECK(CountTradeEndTexts(runtime.Inventory().CloseTradeTransaction(id).clientSends) == 0);
+        CHECK(CountTradeEndTexts(runtime.Inventory().CancelTradeTransaction(id).clientSends) == 0);
+        CHECK(CountTradeEndTexts(runtime.DrainPendingSessionSends(id)) == 0);
+    }
     BAHAMUT_REQUIRE(completionTextBeforeEmptyOffer(guestDrain.clientSends), "accepted trade should tell the guest the trade is complete before the empty offer");
 }
 
@@ -276,10 +341,17 @@ TEST_CASE("Map runtime cancel never completes an accepted trade", "[map][map-run
     (void)runtime.Inventory().AcceptTrade(0x100, true);
     (void)runtime.Inventory().AcceptTrade(0x200, true);
 
+    // Cancel is the server closing the trade, so neither trader reads "you cancel".
+    static_cast<void>(runtime.DrainPendingSessionSends(0x100));
+    static_cast<void>(runtime.DrainPendingSessionSends(0x200));
     const bahamut::map::EventRuntimeResult cancelHost  = runtime.Inventory().CancelTradeTransaction(0x100);
     const bahamut::map::EventRuntimeResult cancelGuest = runtime.Inventory().CancelTradeTransaction(0x200);
-    const bahamut::map::MapSession*        host        = runtime.Sessions().GetSession(0x100);
-    const bahamut::map::MapSession*        guest       = runtime.Sessions().GetSession(0x200);
+    CheckOnlyTradeEndText(cancelHost.clientSends, 25040);
+    CHECK(CountTradeEndTexts(cancelGuest.clientSends) == 0);
+    CheckOnlyTradeEndText(runtime.DrainPendingSessionSends(0x200), 25040);
+    CHECK(CountTradeEndTexts(runtime.DrainPendingSessionSends(0x100)) == 0);
+    const bahamut::map::MapSession* host  = runtime.Sessions().GetSession(0x100);
+    const bahamut::map::MapSession* guest = runtime.Sessions().GetSession(0x200);
     BAHAMUT_REQUIRE((cancelHost.Succeeded() && cancelGuest.Succeeded()), "trade cancellation should close both accepted transactions");
     BAHAMUT_REQUIRE((host != nullptr && guest != nullptr && host->character.has_value() && guest->character.has_value()), "trade cancellation should retain both characters");
 
@@ -388,15 +460,12 @@ TEST_CASE("Map runtime trade completion failure unwinds both peers", "[map][map-
     CheckTradeSourceRows(finish.clientSends, 0x100, { { 0, 5001, 2, 0 } });
     REQUIRE(HasOpcode(finish.clientSends[6], bahamut::protocol::MapServerOpcode::InventorySetBegin));
     CHECK(ReadUInt16At(finish.clientSends[6].payload, 6) == bahamut::map::kTradeOfferingPackageId);
-    BAHAMUT_REQUIRE((ContainsOpcode(finish, bahamut::protocol::MapServerOpcode::SendMessage) && PayloadMatchesString(*std::find_if(finish.clientSends.begin(), finish.clientSends.end(), [](const bahamut::protocol::SubPacket& packet)
-                                                                                                                                   {
-                                                                                                                                       return HasOpcode(packet, bahamut::protocol::MapServerOpcode::SendMessage);
-                                                                                                                                   }),
-                                                                                                                     bahamut::protocol::map::kSendMessageTextOffset,
-                                                                                                                     "Trade failed.")),
-                    "trade completion failure should message the local player");
     BAHAMUT_REQUIRE(ContainsOpcode(peerCleanup, bahamut::protocol::MapServerOpcode::InventoryBeginChange), "trade completion failure should queue peer tray cleanup");
-    BAHAMUT_REQUIRE(ContainsOpcode(peerCleanup, bahamut::protocol::MapServerOpcode::SendMessage), "trade completion failure should queue a peer failure message");
+    // The guest's bag is full, so only the guest reads that the item cannot be received.
+    CheckOnlyTradeEndText(finish.clientSends, 25040);
+    CheckOnlyTradeEndText(peerCleanup.clientSends, 25102);
+    CHECK_FALSE(ContainsOpcode(finish, bahamut::protocol::MapServerOpcode::SendMessage));
+    CHECK_FALSE(ContainsOpcode(peerCleanup, bahamut::protocol::MapServerOpcode::SendMessage));
     BAHAMUT_REQUIRE((peerFinish.Succeeded() && peerFinish.clientSends.empty()), "trade completion failure should leave the peer CloseTradeTransaction call as a no-op");
     BAHAMUT_REQUIRE((hostEnd.Succeeded() && guestEnd.Succeeded() && host->currentEventName.empty() && guest->currentEventName.empty()), "trade completion failure should let both clients end their events");
 }
@@ -479,6 +548,82 @@ void TestRuntimeTradeUsesDistinctItemIdNamespaces()
     BAHAMUT_REQUIRE(hostReceived->serverItemId != guestReceived->serverItemId, "two-sided trade should allocate distinct server item ids");
     BAHAMUT_REQUIRE((hostReceived->modifiers.has_value() && hostReceived->modifiers->durability == 0), "two-sided trade should preserve explicitly broken condition");
     BAHAMUT_REQUIRE((guestReceived->modifiers.has_value() && guestReceived->modifiers->durability == 111), "two-sided trade should preserve worn condition");
+}
+
+TEST_CASE("Trade unique item conflict names the trader who cannot receive", "[map][trade][map-runtime-trade]")
+{
+    for (const std::uint32_t receiver : { 0x100U, 0x200U })
+    {
+        INFO(receiver);
+        const std::uint32_t                  giver = receiver == 0x100U ? 0x200U : 0x100U;
+        std::vector<bahamut::test::TestChar> characterFixtures;
+        characterFixtures.push_back(bahamut::test::TestChar::Create(MakeCharacterWithTwoNormalItems()));
+        FakeMapLuaRuntime luaRuntime;
+        luaRuntime.itemData                         = bahamut::map::MapLuaItemEntry{ .itemId = 6002, .maxStack = 1, .isRare = true };
+        bahamut::map::ZoneRegistry     zoneRegistry = MakeZoneRegistry();
+        bahamut::map::SeededMapRuntime runtime(zoneRegistry, luaRuntime);
+        StartHydratedSession(characterFixtures, runtime, 0x100, "Bahamut Host");
+        StartHydratedSession(characterFixtures, runtime, 0x200, "Bahamut Guest");
+        REQUIRE(runtime.Inventory().StartTradeTransaction(0x8000000000000042ULL, 0x100, 0x200).Succeeded());
+        REQUIRE(runtime.Inventory().AddTradeItem(giver, 0, bahamut::map::kCharacterItemPackageNormal, 1, 1).Succeeded());
+        REQUIRE(runtime.Inventory().AcceptTrade(0x100, true).Succeeded());
+        REQUIRE(runtime.Inventory().AcceptTrade(0x200, true).Succeeded());
+        static_cast<void>(runtime.DrainPendingSessionSends(0x200));
+
+        const auto finish = runtime.Inventory().CloseTradeTransaction(0x100);
+        CHECK(finish.error == bahamut::map::EventRuntimeError::AlreadyHasUnique);
+        CheckOnlyTradeEndText(finish.clientSends, receiver == 0x100U ? 25102 : 25040);
+        CheckOnlyTradeEndText(runtime.DrainPendingSessionSends(0x200), receiver == 0x200U ? 25102 : 25040);
+    }
+}
+
+TEST_CASE("Trade names both traders when neither can receive", "[map][trade][map-runtime-trade]")
+{
+    std::vector<bahamut::test::TestChar> characterFixtures;
+    characterFixtures.push_back(bahamut::test::TestChar::Create(MakeCharacterWithTwoNormalItems()));
+    FakeMapLuaRuntime luaRuntime;
+    luaRuntime.itemData = bahamut::map::MapLuaItemEntry{ .itemId = 6002, .maxStack = 1, .isRare = true };
+    luaRuntime.itemDataEntries.push_back(bahamut::map::MapLuaItemEntry{ .itemId = 6001, .maxStack = 1, .isRare = true });
+    bahamut::map::ZoneRegistry     zoneRegistry = MakeZoneRegistry();
+    bahamut::map::SeededMapRuntime runtime(zoneRegistry, luaRuntime);
+    StartHydratedSession(characterFixtures, runtime, 0x100, "Bahamut Host");
+    StartHydratedSession(characterFixtures, runtime, 0x200, "Bahamut Guest");
+    REQUIRE(runtime.Inventory().StartTradeTransaction(0x8000000000000043ULL, 0x100, 0x200).Succeeded());
+    REQUIRE(runtime.Inventory().AddTradeItem(0x100, 0, bahamut::map::kCharacterItemPackageNormal, 0, 1).Succeeded());
+    REQUIRE(runtime.Inventory().AddTradeItem(0x200, 0, bahamut::map::kCharacterItemPackageNormal, 1, 1).Succeeded());
+    REQUIRE(runtime.Inventory().AcceptTrade(0x100, true).Succeeded());
+    REQUIRE(runtime.Inventory().AcceptTrade(0x200, true).Succeeded());
+    static_cast<void>(runtime.DrainPendingSessionSends(0x200));
+
+    const auto finish = runtime.Inventory().CloseTradeTransaction(0x100);
+    CHECK_FALSE(finish.Succeeded());
+    CheckOnlyTradeEndText(finish.clientSends, 25102);
+    CheckOnlyTradeEndText(runtime.DrainPendingSessionSends(0x200), 25102);
+}
+
+TEST_CASE("Trade with an unknown save outcome reports no result", "[map][trade][map-runtime-trade]")
+{
+    std::vector<bahamut::test::TestChar> characterFixtures;
+    characterFixtures.push_back(bahamut::test::TestChar::Create(MakeCharacterWithTwoNormalItems()));
+    bahamut::map::ZoneRegistry     zoneRegistry = MakeZoneRegistry();
+    bahamut::map::SeededMapRuntime runtime(zoneRegistry);
+    StartHydratedSession(characterFixtures, runtime, 0x100, "Bahamut Host");
+    StartHydratedSession(characterFixtures, runtime, 0x200, "Bahamut Guest");
+    REQUIRE(runtime.Inventory().StartTradeTransaction(0x8000000000000044ULL, 0x100, 0x200).Succeeded());
+    REQUIRE(runtime.Inventory().AddTradeItem(0x100, 0, bahamut::map::kCharacterItemPackageNormal, 1, 1).Succeeded());
+    REQUIRE(runtime.Inventory().AcceptTrade(0x100, true).Succeeded());
+    REQUIRE(runtime.Inventory().AcceptTrade(0x200, true).Succeeded());
+    static_cast<void>(runtime.DrainPendingSessionSends(0x200));
+
+    LostCommitDatabase                          backend(bahamut::db::GetDatabase());
+    bahamut::db::testing::ScopedDatabaseInstall installed(&backend);
+    const auto                                  finish = runtime.Inventory().CloseTradeTransaction(0x100);
+
+    CHECK(finish.error == bahamut::map::EventRuntimeError::CharacterRepositoryFailed);
+    CHECK(CountTradeEndTexts(finish.clientSends) == 0);
+    CHECK(CountTradeEndTexts(runtime.DrainPendingSessionSends(0x200)) == 0);
+    CHECK_FALSE(runtime.Sessions().GetSession(0x100)->activeTradeTransaction.has_value());
+    CHECK_FALSE(runtime.Sessions().GetSession(0x200)->activeTradeTransaction.has_value());
 }
 
 TEST_CASE("Map runtime trade uses distinct item id namespaces", "[map][map-runtime-trade]")
@@ -783,6 +928,8 @@ TEST_CASE("Map runtime trade rejects currency overflow atomically", "[map][map-r
     BAHAMUT_REQUIRE((!complete.Succeeded() && complete.error == bahamut::map::EventRuntimeError::InventoryFull), "currency overflow should fail trade completion");
     BAHAMUT_REQUIRE((CurrencyQuantity(host) == maxQuantity - 10 && CurrencyQuantity(guest) == maxQuantity - 10), "currency overflow should leave both inventories unchanged");
     BAHAMUT_REQUIRE((!runtime.Inventory().IsTrading(0x100) && !runtime.Inventory().IsTrading(0x200)), "currency overflow should close both failed trade transactions");
+    CheckOnlyTradeEndText(complete.clientSends, 25040);
+    CheckOnlyTradeEndText(runtime.DrainPendingSessionSends(0x200), 25102);
 }
 
 TEST_CASE("Map runtime trade currency capacity includes outgoing offer", "[map][map-runtime-trade]")
@@ -1093,7 +1240,7 @@ TEST_CASE("Map runtime restores current source rows when closing trade", "[map][
 
         const auto cancel = runtime.Inventory().CancelTradeTransaction(0x100);
         REQUIRE(cancel.Succeeded());
-        REQUIRE(cancel.clientSends.size() == 9);
+        REQUIRE(cancel.clientSends.size() == 10);
         CheckTradeSourceRows(cancel.clientSends, 0x100, { { 1, 5002, 1, 0 } });
         CHECK(bag->tradeQuantities.empty());
     }
@@ -1157,7 +1304,7 @@ TEST_CASE("Map runtime restores current source rows when closing trade", "[map][
         CHECK(bahamut::map::BuildInventoryItemPacketData(*bag, 0).dealingAttached3 == 0);
         const auto cancel = runtime.Inventory().CancelTradeTransaction(0x100);
         REQUIRE(cancel.Succeeded());
-        REQUIRE(cancel.clientSends.size() == 4);
+        REQUIRE(cancel.clientSends.size() == 5);
         CHECK(ReadUInt16At(cancel.clientSends[1].payload, 6) == bahamut::map::kTradeOfferingPackageId);
         CHECK(bag->items[0].serverItemId == 6201);
         CHECK(bag->tradeQuantities.empty());
@@ -1424,6 +1571,7 @@ struct TradeRangeFixture
                                   return HasOpcode(packet, bahamut::protocol::MapServerOpcode::InventorySetBegin) &&
                                          ReadUInt16At(packet.payload, 6) == bahamut::map::kTradeOfferingPackageId;
                               }));
+            CheckOnlyTradeEndText(sends, 25040);
             CHECK(runtime.Inventory().CloseTradeTransaction(id).clientSends.empty());
         }
     }
@@ -1701,7 +1849,7 @@ TEST_CASE("Accepted trade scope transfer cancels both offers before confirmation
     const auto                        guestBefore = runtime.Sessions().GetSession(0x200)->character->itemPackages;
     static constexpr std::string_view kExpectedNormalStatusDeleteSql =
         "DELETE FROM chara_status_effects WHERE character_id = ?"
-        " AND status_id NOT IN (300005,300007,300008,300010,300011,300014,300015)";
+        " AND status_id NOT IN (300005,300007,300008,300009,300010,300011,300014,300015)";
     bahamut::db::testing::ScopedKeyedFakeDatabase noSavedTransfer;
     noSavedTransfer.db.onUpdate(std::string(bahamut::map::kSavePlayerPlayTimeSql), 1);
     noSavedTransfer.db.onUpdate(std::string(bahamut::map::kSavePlayerPositionSql), 1);

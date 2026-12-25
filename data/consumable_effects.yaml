@@ -1,5 +1,5 @@
 schema_version: 1
-identity_domains: {item_id: Stable 1.23b client item catalog ID., client_parameter_id: Stable client text-parameter ID; runtime modifiers map separately., status_effect_id: Stable 1.23b client status-effect ID.}
+identity_domains: {item_id: Stable 1.23b client item catalog ID., client_parameter_id: Stable client text-parameter ID; runtime modifiers map separately., status_effect_id: 'Stable 1.23b client status-effect ID, except the attribute_medicine_families keys, which are internal keys with no client status row.'}
 evidence:
   class: CALIBRATION
   repository: https://github.com/XIVLegacy/xivl-captures
@@ -13,6 +13,7 @@ attribute_medicine_families:
 - {status_effect_id: 300005, duration_seconds: 60, primary_modifier: 7, secondary_modifier: 24, primary_cap: 40, secondary_cap: 80}
 - {status_effect_id: 300007, duration_seconds: 30, primary_modifier: 3, secondary_modifier: 17, primary_cap: 40, secondary_cap: 125}
 - {status_effect_id: 300008, duration_seconds: 60, primary_modifier: 4, secondary_modifier: 18, primary_cap: 40, secondary_cap: 125}
+- {status_effect_id: 300009, duration_seconds: 40, primary_modifier: 5, secondary_modifier: 15, primary_cap: 40, secondary_cap: 80}
 - {status_effect_id: 300010, duration_seconds: 30, primary_modifier: 6, secondary_modifier: 23, primary_cap: 40, secondary_cap: 80}
 - {status_effect_id: 300011, duration_seconds: 60, primary_modifier: 8, secondary_modifier: 28, primary_cap: 40, secondary_cap: 80}
 - {status_effect_id: 300014, duration_seconds: 600, primary_modifier: 0, secondary_modifier: null, primary_cap: 300, secondary_cap: 0}
@@ -1564,7 +1565,8 @@ items:
   family: medicine
   recast_seconds: 220
   duration_seconds: 40
-  use_family: none
+  use_family: attribute
+  attribute_family_status_id: 300009
   effects:
   - {kind: attribute_bonus, client_parameter_id: 15006, magnitude_percent: 22, magnitude_flat: null, cap_amount: 20}
   - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 24, magnitude_flat: null, cap_amount: 40}
@@ -1573,7 +1575,8 @@ items:
   family: medicine
   recast_seconds: 230
   duration_seconds: 40
-  use_family: none
+  use_family: attribute
+  attribute_family_status_id: 300009
   effects:
   - {kind: attribute_bonus, client_parameter_id: 15006, magnitude_percent: 18, magnitude_flat: null, cap_amount: 30}
   - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 20, magnitude_flat: null, cap_amount: 60}
@@ -1582,7 +1585,8 @@ items:
   family: medicine
   recast_seconds: 240
   duration_seconds: 40
-  use_family: none
+  use_family: attribute
+  attribute_family_status_id: 300009
   effects:
   - {kind: attribute_bonus, client_parameter_id: 15006, magnitude_percent: 14, magnitude_flat: null, cap_amount: 40}
   - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 16, magnitude_flat: null, cap_amount: 80}

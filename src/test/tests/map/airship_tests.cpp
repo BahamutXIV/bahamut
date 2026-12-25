@@ -7019,7 +7019,7 @@ TEST_CASE("Airship saved wait binds one ordered pair before native transfer", "[
         static_cast<void>(ProcessClientPacket(runtime, AirshipTestNotice(fixture.Id(), 2, route.departureScene)));
         CHECK_FALSE(session->airshipTravel);
         MapRuntimeAirshipTestAccess::TickJourney(runtime, fixture.Id(), departure);
-        CHECK(runtime.DrainPendingSessionSends(fixture.Id()).size() == 3);
+        CHECK(runtime.DrainPendingSessionSends(fixture.Id()).size() == 2);
         MapRuntimeAirshipTestAccess::TickJourney(runtime, fixture.Id(), departure + 1);
         CHECK(runtime.DrainPendingSessionSends(fixture.Id()).empty());
         const auto actor   = actors.Entries().front().actorId;
@@ -7131,21 +7131,19 @@ TEST_CASE("Airship flight invitation binds DftSrt before a type 5 airshipTravel 
     REQUIRE(paid.Succeeded());
     MapRuntimeAirshipTestAccess::TickJourney(runtime, fixture.Id(), paid.booking->departureUtcMillis);
     const auto sends = runtime.DrainPendingSessionSends(fixture.Id());
-    REQUIRE(sends.size() == 3);
+    REQUIRE(sends.size() == 2);
     using bahamut::protocol::MapServerOpcode;
-    // Condition, then the DftSrt bind, then the kick that starts the flight.
-    REQUIRE(HasOpcode(sends[0], MapServerOpcode::SetNoticeEventCondition));
-    REQUIRE(HasOpcode(sends[1], MapServerOpcode::ActorInstantiate));
-    REQUIRE(HasOpcode(sends[2], MapServerOpcode::KickEvent));
+    // The DftSrt bind, then the kick that starts the flight. No condition is registered late.
+    REQUIRE(HasOpcode(sends[0], MapServerOpcode::ActorInstantiate));
+    REQUIRE(HasOpcode(sends[1], MapServerOpcode::KickEvent));
     const auto text = [](const bahamut::protocol::SubPacket& packet, const std::size_t offset)
     {
         return std::string(reinterpret_cast<const char*>(packet.payload.data() + offset));
     };
-    CHECK(text(sends[0], 2) == "airshipTravel");
-    CHECK(text(sends[1], 0x04) == "DftSrt");
-    CHECK(text(sends[1], 0x24) == "DftSrt");
-    CHECK(sends[2].payload[8] == 5);
-    CHECK(text(sends[2], 0x10) == "airshipTravel");
+    CHECK(text(sends[0], 0x04) == "DftSrt");
+    CHECK(text(sends[0], 0x24) == "DftSrt");
+    CHECK(sends[1].payload[8] == 5);
+    CHECK(text(sends[1], 0x10) == "airshipTravel");
     REQUIRE(fixture.Cleanup());
 }
 
@@ -7771,7 +7769,7 @@ TEST_CASE("Airship booked and playing disconnects recover loaded obligations", "
         {
             REQUIRE(session->airshipScene);
             CHECK(session->airshipScene->phase == AirshipSceneReceipt::Phase::Invited);
-            CHECK(runtime.DrainPendingSessionSends(fixture.Id()).size() == 3);
+            CHECK(runtime.DrainPendingSessionSends(fixture.Id()).size() == 2);
             CHECK(Gil(*LoadCharacterCore(fixture.Id()).character) == 6500);
         }
         REQUIRE(fixture.Cleanup());

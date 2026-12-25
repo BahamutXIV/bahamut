@@ -293,7 +293,10 @@ is stored. The client does not range-check the code against the player's barding
 set, so the lender sends the set's base code in place of a stored code outside
 the set. The stored code does not change. A rental needs the fee and a class at
 level 10, and both are checked again before the rental starts. A rental costs 800
-gil and lasts 10 minutes, the figures the client's lender menu states.
+gil and lasts 10 minutes, the figures the client's lender menu states. A city
+lender warps the renter to its city exit. A lender without one, such as the
+Western Thanalan stop, reloads the player at the current position and facing, a
+calibration.
 
 A rented mount is sent with grade 0, the plain chocobo, including to a player who
 owns a bird. The client keeps the rental expiry and minutes, and shows its

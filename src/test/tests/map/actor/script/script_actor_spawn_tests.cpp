@@ -811,3 +811,28 @@ TEST_CASE("Script actor spawn sends the monster class speed list", "[map][script
     CHECK(speeds(2104009U, 0.0F) == std::array<float, 3>{ 0.0F, 0.0F, 0.0F });
     CHECK(speeds(2290001U, std::nullopt) == std::array<float, 3>{ 0.0F, 2.0F, 5.0F });
 }
+
+TEST_CASE("An airborne class keeps one of its captured hover heights", "[map][script-actor-spawn]")
+{
+    bahamut::map::SetMonsterSpeeds(bahamut::map::DecodeMonsterSpeeds(bahamut::map::data::ReadFile("data/monster_speeds.yaml")));
+    for (std::uint32_t actorId = 0x400; actorId < 0x410; ++actorId)
+    {
+        const float height = bahamut::map::ResolveActorHoverHeight(2104102, actorId);
+        CHECK((height == 1.3F || height == 1.5F || height == 1.6F));
+        CHECK(bahamut::map::ResolveActorHoverHeight(2104102, actorId) == height);
+    }
+    CHECK(bahamut::map::ResolveActorHoverHeight(2104006, 0x400) == 0.0F);
+    CHECK(bahamut::map::ResolveActorHoverHeight(0, 0x400) == 0.0F);
+
+    bahamut::map::ScriptActorSpawnDefinition actor = MakeOpeningYshActor();
+    actor.actorClassId                             = 2104102;
+    const auto plan                                = bahamut::map::BuildScriptActorSpawnPlan(actor);
+    REQUIRE(plan.Succeeded());
+    const auto move = std::find_if(plan.entries.begin(), plan.entries.end(), [](const auto& entry)
+                                   {
+                                       return entry.kind == bahamut::map::ScriptActorSpawnEntryKind::MoveActorToPositionPacket;
+                                   });
+    REQUIRE(move != plan.entries.end());
+    bahamut::protocol::ByteReader reader(std::span{ move->packet->payload }.subspan(0x24));
+    CHECK(reader.ReadFloat32().value_or(0.0F) == bahamut::map::ResolveActorHoverHeight(2104102, actor.actorId));
+}

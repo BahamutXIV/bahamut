@@ -13,12 +13,12 @@ ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
 # Baseline battle_commands metadata: id -> (action_type, base_potency,
-# status_id, status_duration, status_chance).
+# status_id, status_duration, status_chance, tp_cost).
 COMMANDS = {
-    23144: (2, 100, 0, 0, 0.5),
-    23311: (2, 100, 0, 0, 0.5),
-    23312: (2, 100, 0, 0, 0.5),
-    23315: (4, 100, 223015, 5, 0.35),
+    23144: (2, 100, 0, 0, 0.5, 1000),
+    23311: (2, 100, 0, 0, 0.5, 1000),
+    23312: (2, 100, 0, 0, 0.5, 1000),
+    23315: (4, 100, 223015, 5, 0.35, 1000),
 }
 
 
@@ -50,6 +50,7 @@ class CombatActionGapTests(unittest.TestCase):
                     int(actual[indexes["status_id"]]),
                     int(actual[indexes["status_duration"]]),
                     float(actual[indexes["status_chance"]]),
+                    int(actual[indexes["tp_cost"]]),
                 ),
                 expected,
             )

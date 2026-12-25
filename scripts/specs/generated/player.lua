@@ -37,7 +37,7 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field addTP fun(amount: integer) # Records setTP with current + amount.
 -- Registration: src/map/lua/lua_player_bindings.cpp
----@field addTradeItem fun(tradeSlot: integer, itemRef: BahamutItemReference, quantity: integer)
+---@field addTradeItem fun(tradeSlot: integer, itemRef: BahamutItemReference, quantity: integer): boolean
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field aetheryteGateCosts table
 -- Registration: src/map/lua/lua_player_bindings.cpp
@@ -180,6 +180,8 @@
 ---@field getFactionCredits fun(factionId: integer): integer|nil # Returns the player's faction credits with faction 1 (Broken Blade), 2 (Azeyma's Shields) or 3 (Horn and Hand), or nil for another faction or a failed read.
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field getGmLevel fun(): integer # The live player's GM level, the value a GM command's permission is checked against.
+-- Registration: src/map/lua/lua_player_bindings.cpp
+---@field getGuildleveAllowance fun(): integer|nil # Returns the player's accrued guildleve allowances without spending one, or nil for a failed read.
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field getGuildleveDirector fun(): BahamutDirector|nil
 -- Registration: src/map/lua/lua_player_bindings.cpp

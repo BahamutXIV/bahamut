@@ -708,7 +708,7 @@ struct CharacterCore
     std::uint16_t                           activeLinkshellCrest                    = 0;
     // Reversed before derivation; the persisted Well Fed Extra owns the profile.
     std::vector<CharacterFoodBonus>                foodBonuses;
-    std::array<CharacterAttributeMedicineBonus, 7> attributeMedicineBonuses{};
+    std::array<CharacterAttributeMedicineBonus, 8> attributeMedicineBonuses{};
     // Set while inside a content area; trails the struct for positional initializers.
     std::optional<CharacterContentReturn> contentReturn;
     // Persistent GM nameplate badge (chara.gm_badge); trails the struct for the same reason.

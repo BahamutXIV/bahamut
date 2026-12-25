@@ -10,6 +10,21 @@ host, guest, trade command, and projected work values. The request starts one
 transaction on map for each player. The host is told the request was sent and
 the guest is told who wants to trade.
 
+A refused offer creates no relation and tells only the offering player why:
+
+| Row | Cause |
+| ---: | --- |
+| 25042 | The target is out of range, in another area, offline, or on another map |
+| 25043 | The target is the player |
+| 25044 | The target is already in a trade relation |
+| 25045 | The player is already in a trade relation |
+| 25038 | Any other relation failure |
+
+Map checks area and range because world holds no positions. World decides the
+rest. The rows come from
+`xivl-decomp:docs/script/player-trade-refusals-and-gates.md#worldmaster-rows`.
+That the server sends them, and which row answers which cause, is INFERRED.
+
 The guest accepts through `ConfirmTradeCommand`. The script ends the ask dialog
 and waits before asking world to accept, because the dialog and the trade
 widget share a client widget slot. The retained partner handle binds the request
@@ -42,6 +57,13 @@ slot and offered quantity.
 Editing an offer clears acceptance through the trade command flow. Finishing
 the transaction clears the offering package, acceptance state, and peer link.
 
+Map tells each trader once that a trade ended without a transfer. A player who
+cancels the tray, withdraws the invitation, or declines it reads row 25041 and
+the other trader reads row 25040. When distance, an area change, a KO, or a
+session end closes the trade, both read row 25040. World sends no cancel text,
+because it receives the same terminal cancel after a completed trade. Which
+trader reads which row is INFERRED from the same evidence page.
+
 The map state lives in
 [`map_runtime_trade.cpp`](../../src/map/map_runtime_trade.cpp), together with the
 offering cache rules. The inventory packet helpers live under
@@ -64,6 +86,12 @@ client never pushes a widget operation. The script replies `targetfix` or
 `reedit` only when the partner's acceptance changes, and it closes the tray
 before leaving on cancel or when the partner's transaction ends.
 
+`player:addTradeItem` returns whether the item can be offered. The script
+answers `set` when it can and `cantset` when it cannot, for example when an
+unfinished synthesis has claimed the item. Both replies clear the client's
+reservation, as described in
+`xivl-client-scripts:docs/player-trade-lifecycle.md#reply-and-readiness-ordering`.
+
 The Lua script is canonical for operation numbers and reply names.
 
 ## Completion boundary
@@ -73,6 +101,13 @@ must validate capacity, item restrictions, currency limits, and both players'
 current offers before applying one atomic transfer. After the transfer each
 player receives the inventory changes, the trade-complete message, and then an
 empty offer package.
+
+A failed settlement closes both trays. A trader who has no room for an offered
+item or amount, or already holds a unique one, reads row 25102. A partner who
+could receive reads row 25040. For every other failure that moves nothing, both
+read row 25040. A save whose outcome is unknown closes the trays without a
+result row, and the reloaded saved rows decide ownership. This use of row 25102
+is INFERRED.
 
 A traded item keeps the giver's current condition, quality, and materia. Its
 spiritbond resets to zero for the recipient within the same transfer. The reset

@@ -320,12 +320,27 @@ TEST_CASE("A monster spell area is centred on its target", "[map][lua][mob][mob-
     auto                  statuses = LoadStatusEffectCatalog();
     REQUIRE(statuses.Succeeded());
     runtime.SetStatusEffectCatalog(std::move(statuses.catalog));
-    PrimeLoggedInRuntime(runtime);
-    auto* primary = runtime.Sessions().GetSession(kCommandPlayerId);
-    REQUIRE(primary != nullptr);
-    primary->character->parameters.hp = primary->character->parameters.hpMax = 20000U;
-    primary->character->position                                             = { 0.0, 0.0, 0.0, 0.0 };
-    AddAreaBystanders(runtime, characters, -3.0, -9.0);
+    // The harness login helper does not run against the production Lua host.
+    const auto join = [&](std::uint32_t sessionId, double x)
+    {
+        if (sessionId != kCommandPlayerId)
+        {
+            CharacterCore other = MakeCharacter();
+            other.id            = sessionId;
+            characters.push_back(bahamut::test::TestChar::Create(std::move(other)));
+        }
+        REQUIRE(runtime.ProcessSessionBegin({ sessionId, true }).Succeeded());
+        auto* player = runtime.Sessions().GetSession(sessionId);
+        REQUIRE(player != nullptr);
+        player->character->parameters.hp = player->character->parameters.hpMax = 20000U;
+        player->character->position                                            = { x, 0.0, 0.0, 0.0 };
+        const auto plan                                                        = PlanLoginZoneIn(*player, zones);
+        REQUIRE(plan.Succeeded());
+        REQUIRE(runtime.Players().AddOrMovePlayer(*player, plan).Succeeded());
+    };
+    join(kCommandPlayerId, 0.0);
+    join(0x200U, -3.0);
+    join(0x300U, -9.0);
 
     const bool          deals    = GENERATE(false, true);
     const std::uint16_t spellId  = deals ? kBlizzard : kSilence;
@@ -378,7 +393,7 @@ TEST_CASE("A monster spell area is centred on its target", "[map][lua][mob][mob-
 
     const auto* nearby  = runtime.Sessions().GetSession(0x200U);
     const auto* outside = runtime.Sessions().GetSession(0x300U);
-    primary             = runtime.Sessions().GetSession(kCommandPlayerId);
+    const auto* primary = runtime.Sessions().GetSession(kCommandPlayerId);
     REQUIRE((primary != nullptr && nearby != nullptr && outside != nullptr));
     if (deals)
     {

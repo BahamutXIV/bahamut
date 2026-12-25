@@ -15,6 +15,12 @@ result in one persisted inventory batch. Cancellation and failed synthesis do
 not consume ingredients. Dyeing uses the selected item identity and preserves
 its modifiers.
 
+CALIBRATION: a recipe uses its exact rank where the Gamer Escape tables give a
+single rank for the same class inside the ten-rank band of the recipe, and the
+first rank of the band otherwise. The source is
+`xivl-captures:studies/gamerescape-tables/derived/items.csv`. The quest recipes
+keep their own ranks.
+
 CALIBRATION: a declined confirm sends the recipe list again. A list the client
 had shown reopens, and backing out of it returns to the start widget. The client
 shows no list for a single candidate with nothing preselected, or when a

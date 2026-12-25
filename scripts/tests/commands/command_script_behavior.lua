@@ -166,6 +166,26 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
         end)
     end)
 
+    describe('RequestInformationCommand history', function()
+        it('sends eight positional leve ids after one dropped value', function()
+            local log = {}
+            local player =
+            {
+                getGuildleveHistoryIds = function() return { 10822, 3201 } end,
+                sendUserData = function(_self, ...) table.insert(log, { ... }) end,
+                endEvent = function() table.insert(log, 'endEvent') end,
+            }
+            local command = loadCommand('scripts/commands/client/RequestInformationCommand.lua')
+            command.onEventStarted(player, nil, 'commandRequest', 'glHist')
+            assert(#log == 2 and log[2] == 'endEvent')
+            local expected = { 'requestedData', 'glHist', 0, 10822, 3201, 0, 0, 0, 0, 0, 0 }
+            assert(#log[1] == #expected)
+            for index, value in ipairs(expected) do
+                assert(log[1][index] == value, 'history reply value ' .. index)
+            end
+        end)
+    end)
+
     describe('linkshell invite command targets', function()
         it('unwraps the invited actor reference and preserves the linkshell name', function()
             local calls = {}

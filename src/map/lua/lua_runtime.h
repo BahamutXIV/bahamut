@@ -741,6 +741,7 @@ enum class MapLuaRuntimeActionKind
     DirectorSyncGuildleve,
     DirectorUpdateCaravan,
     DirectorCompleteCaravan,
+    DirectorSetCaravanStep,
     PlayerClaimCaravanReward,
     PlayerReleaseCofferLoot,
     DirectorUpdateGuildleveAim,
@@ -961,7 +962,6 @@ struct MapLuaRuntimeAction
     // Set for a target mark, absent for the player's own sign.
     std::optional<std::uint32_t> partySignTargetActorId;
     bool                         away              = false;
-    bool                         caravanInitialize = false;
     std::uint32_t                caravanCargo      = 0;
     std::uint32_t                caravanCompany    = 0;
     std::uint32_t                caravanNameOffset = 0;
@@ -969,6 +969,7 @@ struct MapLuaRuntimeAction
     std::uint8_t                 caravanProgress   = 0;
     std::uint8_t                 caravanStatus     = 0;
     std::uint8_t                 caravanHpStatus   = 0;
+    std::uint8_t                 caravanStep       = 0;
     std::string                  eventConditionName;
     std::string                  eventFunctionName;
     std::string                  eventName;

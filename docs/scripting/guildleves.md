@@ -374,6 +374,15 @@ leves of catalog objective 10081 send `roundNumber` and `roundNumberMax`, the
 locations reached and their total. The Director class and the counted values are
 inferences from the row layout, and no retail capture covers the row.
 
+`PrivateGLBattleHuntNormal` adds a fifth row that shows the item of label index
+4 and `searchNumber`
+(`xivl-client-scripts:docs/guildleve-objective-rows-by-director.md`, Row 5).
+Guildleves 10929 and 11729 have a supply without a content command, whose
+charge opens the search points, and their catalog rows carry that item. They
+run on this Director and send the held charges, starting at 0. The Director
+class (`xivl-client-data:docs/guildleve-objective-columns.md`, Inferred layout
+fit) and the counted value are inferences, and no retail capture covers the row.
+
 ## Active-run menu
 
 Choosing a star level at the camp creates the Director at that level. Each
@@ -527,6 +536,15 @@ zero detail values and a false stage-icon flag. Every request ends its event.
 The positional client contract is
 `xivl-client-scripts:docs/guildleve-journal-lifecycle.md`, "Type-1 detail payload",
 and `xivl-client-scripts:docs/quest-event-client-contracts.md:958-968`.
+
+The Journal's history button sends `commandRequest('glHist')` alone. The 0x0133
+reply is `requestedData, glHist, 0, id1, ..., id8`. The client drops the value
+after the tag and fills its eight buttons from the ids, with 0 for an empty one
+(`xivl-client-scripts:docs/guildleve-history-window-contract.md`, Reply route).
+`player:getGuildleveHistoryIds()` lists the Failed and claimed Completed
+entries in journal slot order, the same entries the publisher's history bonus
+counts. Listing those entries in that order is an inference, since the client
+fixes neither.
 
 `startGuildleve`, objective progress, `endGuildleve`, and `abandonGuildleve`
 resolve the exact character, slot, Guildleve identity, and attempt under a

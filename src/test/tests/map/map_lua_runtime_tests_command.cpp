@@ -7086,6 +7086,65 @@ TEST_CASE("Map runtime runs a requested data command event", "[map][map-lua-runt
     BAHAMUT_REQUIRE((session != nullptr && session->currentEventOwner == 0 && session->currentEventType == 0 && session->currentEventName.empty()), "MapRuntime requested-data command should release the event lock");
 }
 
+TEST_CASE("Map runtime answers the levequest history window request", "[map][map-lua-runtime-command]")
+{
+    using State                             = bahamut::map::CharacterRegionalGuildleve::AttemptState;
+    bahamut::map::MapSession fixtureSession = MakeSession();
+    const auto               entry          = [](std::uint16_t slot, std::uint16_t guildleveId, State state, bool claimed)
+    {
+        bahamut::map::CharacterRegionalGuildleve row;
+        row.slot          = slot;
+        row.guildleveId   = guildleveId;
+        row.state         = state;
+        row.completed     = state == State::Completed;
+        row.rewardClaimed = claimed;
+        return row;
+    };
+    fixtureSession.character->regionalGuildleves = {
+        entry(5, 10826, State::Completed, true),
+        entry(0, 10822, State::Accepted, false),
+        entry(1, 10823, State::Failed, false),
+        entry(2, 10824, State::Completed, false),
+        entry(3, 10825, State::Active, false)
+    };
+    bahamut::test::TestChar     characterFixture = bahamut::test::TestChar::Create(*fixtureSession.character);
+    bahamut::map::ZoneRegistry  zoneRegistry     = MakeZoneRegistry();
+    SingleCommandRuntimeBuilder commandBuilder(ProjectScriptsRoot(), bahamut::map::kStaticActorIdBase | 0x00005E94U, "RequestInformationCommand");
+    REQUIRE(commandBuilder.staticActors.Succeeded());
+    bahamut::map::LuaHostMapRuntime luaRuntime = commandBuilder.BuildRuntime();
+    bahamut::map::SeededMapRuntime  runtime(zoneRegistry, luaRuntime);
+
+    std::vector<std::uint8_t> requestParams;
+    AppendLuaStringParam(requestParams, "glHist");
+    AppendLuaEnd(requestParams);
+    requestParams.resize(128, 0);
+    const auto eventStart = BuildEventStartPacket(0x100, 0x100, commandBuilder.commandActorId, 0x410, 0x510, 2, "commandRequest", requestParams);
+    REQUIRE(eventStart);
+    REQUIRE(runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ 0x100, true }).Succeeded());
+    const auto started = ProcessClientSubPacket(runtime, *eventStart);
+    REQUIRE(started.Succeeded());
+    const auto reply = std::find_if(started.clientSends.begin(), started.clientSends.end(), [](const auto& packet)
+                                    {
+                                        return HasOpcode(packet, bahamut::protocol::MapServerOpcode::UserData);
+                                    });
+    REQUIRE(reply != started.clientSends.end());
+    CHECK(PayloadContainsString(*reply, "requestedData"));
+    CHECK(PayloadContainsString(*reply, "glHist"));
+    const auto decoded = bahamut::map::DecodeLuaParams(reply->payload);
+    REQUIRE(decoded.Succeeded());
+    REQUIRE(decoded.arguments.size() == 11);
+    constexpr std::array<double, 9> expected{ 0, 10823, 10826, 0, 0, 0, 0, 0, 0 };
+    for (std::size_t index = 0; index < expected.size(); ++index)
+    {
+        INFO(index);
+        CHECK(decoded.arguments[index + 2].type == bahamut::map::MapLuaRuntimeActionArgumentType::Number);
+        CHECK(decoded.arguments[index + 2].numberValue == expected[index]);
+    }
+    const auto* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session);
+    CHECK(session->currentEventOwner == 0);
+}
+
 TEST_CASE("Lua host runtime captures linkshell command bridges", "[map][map-lua-runtime-command]")
 {
     bahamut::lua::LuaHost host(CommandScriptsRoot());

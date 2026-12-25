@@ -38,3 +38,20 @@ Client presentation follows
 retained caravan timer, progress, movement, HP and marker fields. Walking
 and stopped statuses do not satisfy the client's escaped-marker gate. No
 actor-attached circle or guildleve objective is synthesized for the route.
+
+The Director's `step` work value drives the banners and the HUD
+(`xivl-client-scripts:docs/director-duty-presentation.md`, Caravan escort
+steps):
+
+| Step | Sent | Client result |
+| ---: | --- | --- |
+| 40 | First update after the owner arrives | Commencement banner of the route's town |
+| 70 | Right after step 40 | Caravan HUD |
+| 80 | Successful arrival, before the area closes | Completion banner of the route's town |
+| 90 | Escort destroyed, timeout or owner KO, before the area closes | Failure banner |
+
+Each loaded participant is sent the same steps, and one that loads after the
+owner takes steps 40 and 70 with the next update. Abandonment and owner zone
+exit send no closing step, so the client shows its own abandon banner. The
+moment each step is sent is an inference from the client's handling, and no
+retail capture covers it.

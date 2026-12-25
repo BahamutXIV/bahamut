@@ -185,6 +185,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field getGuildleveHistoryBonus fun(): table|nil # Only valid during a guildleve publisher event. Returns the history bonus candidate as guildleveId, bonus, rewardItem1, rewardQuantity1, rewardItem2, rewardQuantity2, faction and previouslyCompleted, or nil when the history holds fewer than 6 or more than 8 entries or no candidate fits.
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field getGuildleveHistoryIds fun(): integer[] # Up to eight Regional Levequest ids of the Failed and claimed Completed journal entries, in slot order.
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field getHP fun(): integer
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field getHPP fun(): number # HP percentage 0-100.

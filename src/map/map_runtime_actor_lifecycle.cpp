@@ -1,5 +1,6 @@
 #include "map_runtime.h"
 #include "map_runtime_internal.h"
+#include "mob/monster_speeds.h"
 
 #include "protocol/game/s2c/0x0007_delete_all_actors.h"
 #include "protocol/game/s2c/0x000f_unknown_0xf.h"
@@ -184,7 +185,9 @@ EventRuntimeResult MapRuntime::MoveActorToPosition(
             static_cast<float>(position.y),
             static_cast<float>(position.z),
             static_cast<float>(position.rotation),
-            moveState);
+            moveState,
+            0,
+            mobs_.Get(actorId) ? ResolveActorHoverHeight(mobs_.Get(actorId)->classId, actorId) : 0.0F);
     runtime_detail::AppendEventPacket(result, std::move(packet));
     return result;
 }

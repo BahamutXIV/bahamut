@@ -7,6 +7,7 @@
 #include "map_runtime_movement.h"
 #include "map_runtime_social.h"
 #include "mob/mob_parts.h"
+#include "mob/monster_speeds.h"
 #include "navigation/navmesh_loader.h"
 #include "zone/aetheryte_spawn.h"
 
@@ -3763,7 +3764,9 @@ void MapRuntime::TickOnUpdate(const std::uint64_t nowMillis)
                     static_cast<float>(entity->position.y),
                     static_cast<float>(entity->position.z),
                     static_cast<float>(entity->position.rotation),
-                    kMoveActorStateRunning);
+                    kMoveActorStateRunning,
+                    0,
+                    mobs_.Get(entity->actorId) ? ResolveActorHoverHeight(mobs_.Get(entity->actorId)->classId, entity->actorId) : 0.0F);
             if (move.has_value())
             {
                 std::vector<protocol::SubPacket> sends;

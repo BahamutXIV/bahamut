@@ -22,7 +22,8 @@ struct TitleFixture
     {
         session.character = dbInterface.db.character();
         REQUIRE(bahamut::db::PreparedStmt(
-            "INSERT INTO chara_achievements (character_id, achievement_id, completed_at, progress) VALUES (?, 197, 1, 1), (?, 198, NULL, 1)",
+            "INSERT INTO chara_achievements (character_id, achievement_id, completed_at, progress, title_claimed_at) "
+            "VALUES (?, 197, 1, 1, 1), (?, 198, NULL, 1, NULL)",
             session.character->id,
             session.character->id));
     }
@@ -463,15 +464,40 @@ TEST_CASE("Selecting an unavailable title is refused and keeps the saved title",
     CHECK(fixture.dbInterface.db.callsMatching(kSaveSelectedPlayerTitleSql).size() == 1);
 }
 
-TEST_CASE("A completed listed achievement makes its parent's title selectable", "[map][database][player-title-selection]")
+TEST_CASE("A listed achievement makes its parent's title selectable once collected", "[map][database][player-title-selection]")
 {
     TitleFixture fixture;
     CHECK(SelectPlayerTitle(fixture.session, 400U).status == PlayerTitleSelectionStatus::Refused);
     REQUIRE(bahamut::db::PreparedStmt(
         "INSERT INTO chara_achievements (character_id, achievement_id, completed_at, progress) VALUES (?, 226, 1, 1)",
         fixture.session.character->id));
+    CHECK(SelectPlayerTitle(fixture.session, 400U).status == PlayerTitleSelectionStatus::Refused);
+    REQUIRE(bahamut::db::PreparedStmt(
+        "UPDATE chara_achievements SET title_claimed_at = 1 WHERE character_id = ? AND achievement_id = 226",
+        fixture.session.character->id));
     CHECK(SelectPlayerTitle(fixture.session, 400U).status == PlayerTitleSelectionStatus::Applied);
     CHECK(fixture.StoredTitle() == 400U);
+}
+
+TEST_CASE("Titles completed before title claims stay selected and selectable", "[map][database][player-title-selection]")
+{
+    TitleFixture fixture;
+    const auto   id = fixture.session.character->id;
+    // 106 was never selected. 226 holds the stored title 400.
+    REQUIRE(bahamut::db::PreparedStmt(
+        "INSERT INTO chara_achievements (character_id, achievement_id, completed_at, progress) VALUES (?, 106, 1, 1), (?, 226, 1, 1)",
+        id,
+        id));
+    REQUIRE(bahamut::db::PreparedStmt(std::string(kSaveSelectedPlayerTitleSql), 400U, id));
+    // The row update of tools/migrations/033_achievement_title_claims.py, on this character.
+    REQUIRE(bahamut::db::PreparedStmt(
+        "UPDATE chara_achievements SET title_claimed_at = UNIX_TIMESTAMP() "
+        "WHERE completed_at IS NOT NULL AND title_claimed_at IS NULL AND character_id = ?",
+        id));
+    REQUIRE(NormalizeLoadedPlayerTitle(*fixture.session.character).Succeeded());
+    CHECK(fixture.session.character->currentTitle == 400U);
+    CHECK(fixture.StoredTitle() == 400U);
+    CHECK(SelectPlayerTitle(fixture.session, 200U).status == PlayerTitleSelectionStatus::Applied);
 }
 
 TEST_CASE("A failed title save holds selection until a reload recovers it", "[map][database][player-title-selection]")

@@ -42,7 +42,7 @@ inline constexpr std::string_view kGetLatestAchievementsSql =
     "ORDER BY completed_at DESC, chara_achievements.id DESC LIMIT 8";
 
 inline constexpr std::string_view kGetCompletedAchievementOffsetsSql =
-    "SELECT packet_offset_id FROM chara_achievements "
+    "SELECT packet_offset_id, title_claimed_at IS NOT NULL AS title_collected FROM chara_achievements "
     "INNER JOIN achievement "
     "ON chara_achievements.achievement_id = achievement.achievement_id "
     "WHERE character_id = ? AND completed_at IS NOT NULL";
@@ -51,16 +51,21 @@ inline constexpr std::string_view kGetCompletedAchievementIdsSql =
     "SELECT achievement_id FROM chara_achievements "
     "WHERE character_id = ? AND completed_at IS NOT NULL";
 
-inline constexpr std::string_view kGetUnclaimedAchievementRewardsSql =
-    "SELECT chara_achievements.achievement_id, achievement_reward_item.item_id FROM chara_achievements "
-    "INNER JOIN achievement_reward_item "
+inline constexpr std::string_view kGetAchievementRewardStateSql =
+    "SELECT chara_achievements.achievement_id, achievement_reward_item.item_id, "
+    "reward_claimed_at IS NOT NULL AS reward_claimed, title_claimed_at IS NOT NULL AS title_collected "
+    "FROM chara_achievements LEFT JOIN achievement_reward_item "
     "ON chara_achievements.achievement_id = achievement_reward_item.achievement_id "
-    "WHERE character_id = ? AND completed_at IS NOT NULL AND reward_claimed_at IS NULL "
+    "WHERE character_id = ? AND completed_at IS NOT NULL "
     "ORDER BY chara_achievements.achievement_id";
 
 inline constexpr std::string_view kClaimAchievementRewardSql =
     "UPDATE chara_achievements SET reward_claimed_at = UNIX_TIMESTAMP() "
     "WHERE character_id = ? AND achievement_id = ? AND completed_at IS NOT NULL AND reward_claimed_at IS NULL";
+
+inline constexpr std::string_view kClaimAchievementTitleSql =
+    "UPDATE chara_achievements SET title_claimed_at = UNIX_TIMESTAMP() "
+    "WHERE character_id = ? AND achievement_id = ? AND completed_at IS NOT NULL AND title_claimed_at IS NULL";
 
 inline constexpr std::string_view kGetStartedAchievementIdsSql =
     "SELECT achievement_id FROM chara_achievements "
@@ -107,20 +112,24 @@ struct AchievementSummaryResult
 // Every achievement the character completed, or nothing when the read failed.
 [[nodiscard]] std::optional<std::vector<std::uint32_t>> GetCompletedAchievementIds(std::uint32_t characterId);
 
+// An item reward sets itemId. A title reward sets titleId and parentAchievementId.
 struct AchievementReward
 {
-    std::uint32_t achievementId = 0;
-    std::uint32_t itemId        = 0;
+    std::uint32_t achievementId       = 0;
+    std::uint32_t itemId              = 0;
+    std::uint32_t titleId             = 0;
+    std::uint32_t parentAchievementId = 0;
 };
 
 struct AchievementRewardResult
 {
     bool                             loaded = false;
-    std::optional<AchievementReward> reward;
+    std::optional<AchievementReward> item;
+    std::optional<AchievementReward> title;
 };
 
-// The lowest unclaimed item reward of the category, none while it is locked.
-[[nodiscard]] AchievementRewardResult GetUnclaimedAchievementReward(
+// The lowest unclaimed item and title rewards of the category, none while it is locked.
+[[nodiscard]] AchievementRewardResult GetUnclaimedAchievementRewards(
     std::uint32_t characterId,
     std::uint32_t categoryId);
 

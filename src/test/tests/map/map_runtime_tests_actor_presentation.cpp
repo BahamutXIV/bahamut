@@ -604,7 +604,7 @@ TEST_CASE("Map runtime updates self title and achievement points", "[map][map-ru
     const auto                                                zones = MakeZoneRegistry();
     bahamut::map::SeededMapRuntime                            runtime(zones);
     REQUIRE(bahamut::db::PreparedStmt(
-        "INSERT INTO chara_achievements (character_id, achievement_id, completed_at, progress) VALUES (?, 197, 1, 1)", 0x100U));
+        "INSERT INTO chara_achievements (character_id, achievement_id, completed_at, progress, title_claimed_at) VALUES (?, 197, 1, 1, 1)", 0x100U));
     PrimeLoggedInRuntime(runtime);
 
     bahamut::map::EventRuntimeResult title =

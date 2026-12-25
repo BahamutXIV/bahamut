@@ -847,11 +847,11 @@ void RegisterAchievementSummaryFixture(
     completedRows.reserve(completedPacketOffsets.size());
     for (std::uint32_t offset : completedPacketOffsets)
     {
-        completedRows.push_back(Row{ static_cast<std::int64_t>(offset) });
+        completedRows.push_back(Row{ static_cast<std::int64_t>(offset), std::int64_t{ 1 } });
     }
 
     db.onSelect(std::string(bahamut::map::kGetLatestAchievementsSql), { "achievement_id" }, latestRows);
-    db.onSelect(std::string(bahamut::map::kGetCompletedAchievementOffsetsSql), { "packet_offset_id" }, completedRows);
+    db.onSelect(std::string(bahamut::map::kGetCompletedAchievementOffsetsSql), { "packet_offset_id", "title_collected" }, completedRows);
 }
 
 bahamut::map::ZoneDefinition MakeZone(std::uint32_t id, std::string zoneName)

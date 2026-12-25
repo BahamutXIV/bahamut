@@ -1034,6 +1034,56 @@ templates:
       despawn_on_condition_loss: true
 
 
+  guildleve_11643_coblyn_calibration:
+    id: 16116431
+    pool: guildleve_calibration_2202102
+    script: bnpc_1249
+    attributes:
+      private_area_name: SimpleContentGL11643
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_11643_spriggan_calibration:
+    id: 16116432
+    pool: guildleve_calibration_2206201
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL11643
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
   guildleve_11643_circle_anchor:
     id: 18011643
     pool: ring
@@ -6293,6 +6343,41 @@ spawns:
     unique_id: guildleve_11642_circle_2
     roams: false
 
+
+  61643003:
+    template: guildleve_11643_coblyn_calibration
+    at: [1234.900, 264.000, -546.200, 0.000]
+    level: [10, 10]
+    unique_id: guildleve_11643_coblyn_1
+    roams: false
+
+  61643004:
+    template: guildleve_11643_coblyn_calibration
+    at: [1237.900, 264.000, -547.200, 0.000]
+    level: [10, 10]
+    unique_id: guildleve_11643_coblyn_2
+    roams: false
+
+  61643005:
+    template: guildleve_11643_coblyn_calibration
+    at: [1240.900, 264.000, -546.200, 0.000]
+    level: [10, 10]
+    unique_id: guildleve_11643_coblyn_3
+    roams: false
+
+  61643006:
+    template: guildleve_11643_spriggan_calibration
+    at: [1260.900, 264.000, -546.200, 0.000]
+    level: [10, 10]
+    unique_id: guildleve_11643_spriggan_1
+    roams: false
+
+  61643007:
+    template: guildleve_11643_spriggan_calibration
+    at: [1263.900, 264.000, -547.200, 0.000]
+    level: [10, 10]
+    unique_id: guildleve_11643_spriggan_2
+    roams: false
 
   61643000:
     template: guildleve_11643_circle_anchor

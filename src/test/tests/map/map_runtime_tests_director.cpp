@@ -4341,7 +4341,7 @@ TEST_CASE("Guildleve ordered events use exact live sources and hold the terminal
     const bool          collection  = guildleveId == 10863 || guildleveId == 10864;
     const std::uint32_t zoneId      = tutorial ? 128 : collection ? 130
                                                                   : 129;
-    std::ifstream       input(tutorial ? "data/guildleves/lower_la_noscea/" + std::to_string(guildleveId) + ".yaml" : collection ? "data/guildleves/eastern_la_noscea/" + std::to_string(guildleveId) + ".yaml"
+    std::ifstream       input(tutorial ? "data/guildleves/lower_la_noscea/" + std::to_string(guildleveId) + ".yaml" : collection ? bahamut::test::CollectGuildlevePlacementPath(guildleveId)
                                                                                                                                  : "data/guildleves/western_la_noscea/" + std::to_string(guildleveId) + ".yaml");
     REQUIRE(input);
     const std::string    text((std::istreambuf_iterator<char>(input)), std::istreambuf_iterator<char>());
@@ -4390,7 +4390,11 @@ TEST_CASE("Guildleve ordered events use exact live sources and hold the terminal
     bahamut::lua::LuaHost                                     host(std::filesystem::path("scripts"));
     LuaHostMapRuntime                                         luaRuntime(host, {}, {}, items, {}, {}, {}, { entry });
     REQUIRE(luaRuntime.FindGuildleveDefinition(guildleveId));
-    sol::state_view   state(host.RawState());
+    sol::state_view state(host.RawState());
+    if (collection)
+    {
+        state["bahamut"]["guildleve"]["_byId"][guildleveId]["contentScript"] = "content/Stages";
+    }
     const sol::object sourceKey = state["bahamut"]["guildleve"]["_byId"][guildleveId]["_source"];
     REQUIRE(sourceKey.get_type() == sol::type::string);
     CHECK(sourceKey.as<std::string>() == "scripts/guildleves/regional.lua");

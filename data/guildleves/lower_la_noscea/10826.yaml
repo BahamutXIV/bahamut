@@ -4,6 +4,17 @@ content_area_name: SimpleContentGL10826
 # Catalog display target 3203901 (Bark Weevil) uses actor class 2203901
 # (BugStandard), the class of that name, as a calibration.
 target_actor_classes: [2203901]
+target_battle_npc_ids_by_aim:
+  - [60826000, 60826001, 60826002, 60826003, 60826004]
+  - []
+  - []
+  - []
+# Waves follow the retail objective text, a calibration.
+stages:
+  - [60826000, 60826001]
+  - [60826002]
+  - [60826003, 60826004]
+stage_markers: [0, 1, 2]
 markers:
   # Bahamut-authored encounter centers near Camp Bearded Rock.
   - index: 0

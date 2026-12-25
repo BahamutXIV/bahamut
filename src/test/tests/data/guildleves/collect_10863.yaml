@@ -1,0 +1,49 @@
+guildleve_id: 10863
+objective_mode: collect
+content_area_name: SimpleContentGL10863
+# Collection fixture: no shipped leve uses the collect mode.
+markers:
+  - index: 0
+    zone_id: 130
+    x: 1146.280
+    y: 46.116
+    z: -753.401
+    radius: 15.0
+    anchor_battle_npc_id: 60863000
+  - index: 1
+    zone_id: 130
+    x: 1156.280
+    y: 46.116
+    z: -753.401
+    radius: 15.0
+    anchor_battle_npc_id: 60863001
+  - index: 2
+    zone_id: 130
+    x: 1151.280
+    y: 46.116
+    z: -748.401
+    radius: 15.0
+    anchor_battle_npc_id: 60863002
+# Generic existing PopulaceStandard actor class 1000001; unique IDs are Bahamut source identities.
+interaction_sources:
+  - stage_index: 0
+    actor_class_id: 1000001
+    unique_id: guildleve_10863_evidence_00
+    marker_index: 0
+    aim_slot: 0
+    item_id: 12000058
+    quantity: 1
+  - stage_index: 1
+    actor_class_id: 1000001
+    unique_id: guildleve_10863_evidence_01
+    marker_index: 1
+    aim_slot: 0
+    item_id: 12000058
+    quantity: 1
+  - stage_index: 2
+    actor_class_id: 1000001
+    unique_id: guildleve_10863_evidence_02
+    marker_index: 2
+    aim_slot: 0
+    item_id: 12000058
+    quantity: 1

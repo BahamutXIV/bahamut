@@ -2138,13 +2138,16 @@ class GuildleveEnemyActorClassTests(unittest.TestCase):
         for number, module in (
             ("008", "008_guildleve_enemy_actor_class_flags"),
             ("009", "009_guildleve_exact_name_actor_classes"),
+            ("021", "021_guildleve_highwayman_actor_class"),
         ):
             path = ROOT / f"tools/migrations/{module}.py"
             spec = importlib.util.spec_from_file_location(f"migration_{number}", path)
             migration = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(migration)
             paths = getattr(migration, "CLASS_PATHS", None) or {
-                class_id: migration.CLASS_PATH for class_id in migration.CLASS_IDS
+                class_id: migration.CLASS_PATH
+                for class_id in getattr(migration, "CLASS_IDS", None)
+                or (migration.CLASS_ID,)
             }
             for class_id, class_path in paths.items():
                 with self.subTest(migration=number, class_id=class_id):
@@ -2161,6 +2164,7 @@ class GuildleveEnemyActorClassTests(unittest.TestCase):
             2210701: "arges",
             2210702: "brontes",
             2280101: "amateur footpad",
+            2280103: "amateur highwayman",
             2280105: "amateur raider",
             2280147: "toadsquatter femomo",
             9111237: "leve dodo",

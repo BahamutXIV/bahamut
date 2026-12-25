@@ -292,6 +292,11 @@ Soiled Promissory Note option.
 That the server charges the stated payment and refuses a shortfall with
 `eventTalkStep0_1` is inferred.
 
+A player listing in
+`xivl-captures:studies/gamerescape-tables/derived/npcs.csv` also names crafted
+materials for each runestone piece. The server takes the runestone alone, as the
+client states. Whether retail asked for more is not established.
+
 ## Request wardens
 
 The selected client contracts are

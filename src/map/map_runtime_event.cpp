@@ -1419,11 +1419,12 @@ bool MapRuntime::ApplyEventEndRequest(MapRuntimeResult& result, std::uint32_t se
     {
         ShowInfoFmt("end request left a script parked on a kicked event: owner={} event={} sessionId={}", owner, name, sessionId);
     }
-    // The trade and gathering scripts close their offer or session only after their waits.
-    const bool keepsScript = owner == (kStaticActorIdBase | static_cast<std::uint32_t>(bahamut::Command::TradeExecute)) ||
-                             IsDolReadyOwner(owner, static_cast<std::uint16_t>(owner));
+    // The trade script closes the offer only after its poll wait.
+    const bool tradeScript = owner == (kStaticActorIdBase | static_cast<std::uint32_t>(bahamut::Command::TradeExecute));
+    // A gathering script closes its gathering session only after its waits.
+    const bool gatheringScript = IsDolReadyOwner(owner, static_cast<std::uint16_t>(owner));
     if (awaitingClient ||
-        (serverWait && (keepsScript || session->endRequestType != protocol::map::kCommandEndRequestEventType)))
+        (serverWait && (tradeScript || gatheringScript || session->endRequestType != protocol::map::kCommandEndRequestEventType)))
     {
         return true;
     }

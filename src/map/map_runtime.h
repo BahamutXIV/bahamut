@@ -406,12 +406,6 @@ public:
         std::uint32_t    actorId,
         std::string_view conditionName,
         bool             nonBlocking = false);
-    [[nodiscard]] EventRuntimeResult SetNoticeEventCondition(
-        std::uint32_t    sessionId,
-        std::uint32_t    actorId,
-        std::string_view conditionName,
-        std::uint8_t     unknown1,
-        std::uint8_t     unknown2);
     [[nodiscard]] EventRuntimeResult SetEmoteEventCondition(
         std::uint32_t    sessionId,
         std::uint32_t    actorId,

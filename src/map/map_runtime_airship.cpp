@@ -1705,21 +1705,21 @@ bool MapRuntimeMovement::InviteTransportScene(
     {
         return false;
     }
-    // The notice kick needs the attendant's matching condition and a bound director, then a leading True.
+    // The notice kick needs a bound director and a leading True. The attendant's actor class registers the
+    // matching condition, which the client only takes before it binds the actor's script.
     // xivl-decomp:docs/event/kick-order-event-receiver.md
     std::vector<std::uint8_t> kickParams;
     protocol::game::support::AppendLuaBoolean(kickParams, true);
     protocol::game::support::AppendLuaEnd(kickParams);
     const auto director   = runtime_.luaRuntime_->AirshipSceneDirectorActorId();
-    auto       condition  = runtime_.SetNoticeEventCondition(id, attendantActorId, receipt.eventName, 0, 0);
     auto       bind       = runtime_.ActorInstantiate(id, director, kAirshipSceneDirectorName, kAirshipSceneDirectorName);
     auto       invitation = runtime_.KickEvent(id, attendantActorId, receipt.eventName, receipt.eventType, kickParams);
-    if (!condition.Succeeded() || !bind.Succeeded() || !invitation.Succeeded())
+    if (!bind.Succeeded() || !invitation.Succeeded())
     {
         return false;
     }
     std::vector<protocol::SubPacket> sends;
-    for (auto* part : { &condition, &bind, &invitation })
+    for (auto* part : { &bind, &invitation })
     {
         for (auto& packet : part->clientSends)
         {

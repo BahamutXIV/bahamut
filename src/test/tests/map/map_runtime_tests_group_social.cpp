@@ -1943,6 +1943,54 @@ TEST_CASE("Achievement request reads persisted state", "[map][map-runtime-group-
     CHECK(reader.ReadUInt32() == 5);
 }
 
+TEST_CASE("Achievement request marks the done steps of a meta", "[map][map-runtime-group-social]")
+{
+    using namespace bahamut::map;
+    auto fixture = bahamut::test::TestChar::Create(MakeCharacter());
+    REQUIRE(fixture.Error().empty());
+    // Four of the five level 50 steps of 226. Two camps of 1065, one with a single Behest.
+    const std::vector<AchievementProgressChange> changes{
+        { 205, 1, 0, 1, false },
+        { 210, 1, 0, 1, false },
+        { 215, 1, 0, 1, false },
+        { 225, 1, 0, 1, false },
+        { 1066, 1, 0, 10, true },
+        { 1068, 10, 0, 10, true },
+        { 1070, 0, 0, 10, true },
+    };
+    REQUIRE(SaveCharacterAchievementProgress(fixture.CharacterId(), changes).save.Succeeded());
+    auto             zones = MakeZoneRegistry();
+    SeededMapRuntime runtime(zones);
+    PrimeLoggedInRuntime(runtime);
+    const auto stepMask = [&](std::uint32_t achievementId)
+    {
+        const auto request = BuildAchievementRateRequestPacket(0x100, achievementId);
+        REQUIRE(request);
+        const auto result = ProcessClientPacket(runtime, *request);
+        REQUIRE(result.clientSends.size() == 1);
+        return ReadUInt32At(result.clientSends.front().payload, 8);
+    };
+    CHECK(stepMask(226) == 0x17);
+    CHECK(stepMask(1065) == 0x5);
+    CHECK(stepMask(1073) == 0x4);
+}
+
+TEST_CASE("Achievement summary keeps the eight newest", "[map][map-runtime-group-social]")
+{
+    using namespace bahamut::map;
+    auto fixture = bahamut::test::TestChar::Create(MakeCharacter());
+    REQUIRE(fixture.Error().empty());
+    std::vector<AchievementProgressChange> changes;
+    for (std::uint32_t id = 205; id <= 213; ++id)
+    {
+        changes.push_back({ id, 1, 0, 1, false });
+    }
+    REQUIRE(SaveCharacterAchievementProgress(fixture.CharacterId(), changes).save.Succeeded());
+    const auto result = GetAchievementSummary(fixture.CharacterId());
+    REQUIRE(result.Succeeded());
+    CHECK(result.summary->latestAchievementIds.size() == 8);
+}
+
 TEST_CASE("Achievement request with an unknown key replies zero", "[map][map-runtime-group-social]")
 {
     auto fixture = bahamut::test::TestChar::Create(MakeCharacter());

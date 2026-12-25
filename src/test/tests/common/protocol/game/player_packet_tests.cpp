@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <optional>
 #include <span>
@@ -353,7 +354,7 @@ TEST_CASE("Chocobo and mount packets build their shapes", "[common][player-packe
 
 TEST_CASE("Achievement list packets build their shapes", "[common][player-packet]")
 {
-    const std::uint32_t                         latest[]           = { 101, 202, 303, 404, 505, 606 };
+    const std::uint32_t                         latest[]           = { 101, 202, 303, 404, 505, 606, 707, 808, 909 };
     const std::uint32_t                         completedOffsets[] = { 0, 7, 8, 1023, 1024 };
     std::optional<bahamut::protocol::SubPacket> latestPacket =
         bahamut::protocol::map::BuildSetLatestAchievementsPacket(0x100, latest);
@@ -364,7 +365,17 @@ TEST_CASE("Achievement list packets build their shapes", "[common][player-packet
 
     BAHAMUT_REQUIRE(HasOpcode(*latestPacket, bahamut::protocol::MapServerOpcode::SetLatestAchievements), "SetLatestAchievements should preserve opcode");
     BAHAMUT_REQUIRE(latestPacket->payload.size() == bahamut::protocol::map::kSetLatestAchievementsPayloadSize, "SetLatestAchievements should preserve payload size");
-    BAHAMUT_REQUIRE((ReadUInt32At(*latestPacket, 0) == 101 && ReadUInt32At(*latestPacket, 4) == 202 && ReadUInt32At(*latestPacket, 16) == 505 && ReadUInt32At(*latestPacket, 20) == 0), "SetLatestAchievements should write five ids and zero-pad the tail");
+    for (std::size_t slot = 0; slot < 8; ++slot)
+    {
+        CAPTURE(slot);
+        CHECK(ReadUInt32At(*latestPacket, slot * 4) == latest[slot]);
+    }
+    const auto shortPacket = bahamut::protocol::map::BuildSetLatestAchievementsPacket(0x100, std::span{ latest }.first(2));
+    REQUIRE(shortPacket.has_value());
+    CHECK(shortPacket->payload.size() == bahamut::protocol::map::kSetLatestAchievementsPayloadSize);
+    CHECK(ReadUInt32At(*shortPacket, 4) == 202);
+    CHECK(ReadUInt32At(*shortPacket, 8) == 0);
+    CHECK(ReadUInt32At(*shortPacket, 28) == 0);
     BAHAMUT_REQUIRE(HasOpcode(*completedPacket, bahamut::protocol::MapServerOpcode::SetCompletedAchievements), "SetCompletedAchievements should preserve opcode");
     BAHAMUT_REQUIRE(completedPacket->payload.size() == bahamut::protocol::map::kSetCompletedAchievementsPayloadSize, "SetCompletedAchievements should preserve payload size");
     BAHAMUT_REQUIRE(completedPacket->payload[0] == 0x81, "SetCompletedAchievements should pack offsets 0 and 7 into the first byte");

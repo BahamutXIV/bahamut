@@ -316,9 +316,15 @@ MapSessionPlan MapSessionContainer::ApplyAchievementRateRequest(
         plan.error = MapSessionError::AchievementProgressLoadFailed;
         return plan;
     }
+    const auto stepMask = GetAchievementStepMask(found->second.character->id, parsed.packet->achievementId);
+    if (!stepMask)
+    {
+        plan.error = MapSessionError::AchievementProgressLoadFailed;
+        return plan;
+    }
     // xivl-client-structs:docs/achievement-rate-consumer.md: one routed update fills the cache.
     auto reply = protocol::map::BuildAchievementAchievedCountPacket(
-        found->second.character->id, progress.progress->achievementId, progress.progress->progress, progress.progress->progressFlags);
+        found->second.character->id, progress.progress->achievementId, progress.progress->progress, progress.progress->progressFlags | *stepMask);
     if (!reply)
     {
         plan.error = MapSessionError::PacketBuildFailed;

@@ -89,6 +89,8 @@ function content.onCreate(player, area, director)
             engaged = {},
             commenced = false,
         })
+    -- Only a created run uses up the route's start interval.
+    bahamut.caravan.startedAt[managerClass] = now
 end
 
 function content.onUpdate(player, area, director)

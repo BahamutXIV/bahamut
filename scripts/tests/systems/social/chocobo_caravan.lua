@@ -444,4 +444,62 @@ describe('chocobo caravan lifecycle', function()
         content.onDestroy(player, otherArea, director)
         assert(content:runOf(otherArea) == nil)
     end)
+
+    local function prepareStart(zoneId, now)
+        local starter = setmetatable(
+            {
+                getZoneId = function() return zoneId end,
+                getServerTime = function() return now end,
+                getPrivateArea = function() return nil end,
+                addDirector = function() end,
+                getZone = function()
+                    return { createContentArea = function() return area end }
+                end,
+            }, { __index = player })
+        director.startDirector = function() end
+        _G.getWorldManager = function()
+            return
+            {
+                spawnBattleNpcById = function() return { actorId = 0x2000, hp = 1 } end,
+                changeZoneContent = function() end,
+            }
+        end
+
+        return starter
+    end
+
+    local function createRun(zoneId, now)
+        local created = setmetatable({ runId = nextRunId + 5000 }, { __index = area })
+        content.onCreate(prepareStart(zoneId, now), created, director)
+    end
+
+    it('starts a high route once per interval for every player', function()
+        bahamut.caravan.startedAt = {}
+        createRun(129, 5000)
+
+        local early = prepareStart(129, 5899)
+        assert(bahamut.caravan.start(early, { actorClassId = 1500284 }) == false)
+        early.actorId = 0x200
+        assert(bahamut.caravan.start(early, { actorClassId = 1500284 }) == false)
+        assert(bahamut.caravan.start(prepareStart(129, 5900), { actorClassId = 1500284 }) == true)
+    end)
+
+    it('leaves low routes without a start interval', function()
+        bahamut.caravan.startedAt = {}
+        createRun(130, 5000)
+        assert(bahamut.caravan.start(prepareStart(130, 5000), { actorClassId = 1500213 }) == true)
+    end)
+
+    it('keeps the interval free when the run is not created', function()
+        bahamut.caravan.startedAt = {}
+        assert(bahamut.caravan.start(prepareStart(129, 5000), { actorClassId = 1500284 }) == true)
+
+        local broken = setmetatable(
+            {
+                runId = nextRunId + 6000,
+                spawnActor = function() return nil end,
+            }, { __index = area })
+        assert(not pcall(content.onCreate, prepareStart(129, 5000), broken, director))
+        assert(bahamut.caravan.startedAt[1500284] == nil)
+    end)
 end)

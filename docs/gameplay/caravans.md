@@ -70,8 +70,16 @@ cannot be made never keeps the failed area open.
 
 The following are defaults without retail evidence: full payment to each
 player, seals on the answer that declines the return, direct greens payment to
-downed players, and collection of refused greens at the manager. No start
-frequency limit applies.
+downed players, and collection of refused greens at the manager.
+
+## Start frequency
+
+A high-level route starts once every 15 minutes for all players, as the
+official 1.20 notes give for the mission. Low-level routes have no limit. The
+interval is `startInterval` on the route's reward table. That the limit is per
+route, runs from a successful start whatever the outcome, and clears on a map
+restart is CALIBRATION. A start inside the interval gets the manager's usual
+join refusal, since no line for a caravan that is not ready is identified.
 
 ## Persistence
 

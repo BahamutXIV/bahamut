@@ -8,7 +8,9 @@ bahamut.caravan = bahamut.caravan or {}
 
 -- Published rewards: seals by packs delivered 0-2, 3-5, 6-8 and 9, and Gysahl Greens on failure.
 local low = { seals = { 15, 25, 35, 50 }, greens = 8 }
-local high = { seals = { 50, 75, 100, 150 }, greens = 12 }
+-- startInterval: seconds between starts of one route, for all players. Its per-route
+-- scope and timing from a successful start are CALIBRATION.
+local high = { seals = { 50, 75, 100, 150 }, greens = 12, startInterval = 900 }
 
 -- Route identity, placement, level, party cap and UI labels.
 -- leader is the caravan leader's actor class. Which leader serves which route is an inference

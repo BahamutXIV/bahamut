@@ -2866,6 +2866,64 @@ class DbToolTests(unittest.TestCase):
         for action_id, angle in cones.items():
             self.assertTrue(0 < angle < 1, (action_id, angle))
 
+    def test_monster_command_migration_matches_the_seeds(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "019_monster_command_sheet_values.py"
+        )
+        columns = {"cast_time": 31, "tp_cost": 34}
+        seeded = {}
+        for line in (REPO_ROOT / "sql" / "actions.sql").read_text().splitlines():
+            prefix = "INSERT INTO `actions` VALUES ("
+            if line.startswith(prefix):
+                row = line[len(prefix) : line.rindex(")")].split(", ")
+                seeded[int(row[0])] = row
+        self.assertEqual(len(module.CHANGES), 44)
+        for action_id, column, previous, value in module.CHANGES:
+            self.assertEqual(int(seeded[action_id][columns[column]]), value)
+            self.assertNotEqual(previous, value)
+
+        database = sqlite3.connect(":memory:")
+        database.execute(
+            "CREATE TABLE actions (id INTEGER, cast_time INTEGER, tp_cost INTEGER)"
+        )
+        rows = {
+            action_id: {
+                column: int(seeded[action_id][index])
+                for column, index in columns.items()
+            }
+            for action_id, _, _, _ in module.CHANGES
+        }
+        for action_id, row in rows.items():
+            database.execute(
+                "INSERT INTO actions VALUES (?, ?, ?)",
+                (action_id, row["cast_time"], row["tp_cost"]),
+            )
+        cursor = database.cursor()
+        cursor.execute("SELECT * FROM actions ORDER BY id")
+        target = cursor.fetchall()
+        # The seed shape is the target shape.
+        self.assertFalse(module.needs_to_run(cursor))
+
+        for action_id, column, previous, _ in module.CHANGES:
+            database.execute(
+                f"UPDATE actions SET {column} = ? WHERE id = ?", (previous, action_id)
+            )
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        cursor.execute("SELECT * FROM actions ORDER BY id")
+        self.assertEqual(cursor.fetchall(), target)
+
+        database.execute("UPDATE actions SET cast_time = 1234 WHERE id = 28636")
+        database.execute("UPDATE actions SET tp_cost = 500 WHERE id = 23311")
+        database.execute("INSERT INTO actions VALUES (23002, 3000, 0)")
+        cursor.execute("SELECT * FROM actions ORDER BY id")
+        custom = cursor.fetchall()
+        self.assertFalse(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        cursor.execute("SELECT * FROM actions ORDER BY id")
+        self.assertEqual(cursor.fetchall(), custom)
+
     def test_load_migration_module_requires_all_four_functions(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / "001_partial.py"

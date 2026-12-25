@@ -236,6 +236,8 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
             dynamicFields["transferRetainerItem"]               = LuaHandleValue::Method("transferRetainerItem");
             dynamicFields["discardRetainerItem"]                = LuaHandleValue::Method("discardRetainerItem");
             dynamicFields["retainerTradeSnapshot"]              = LuaHandleValue::Method("retainerTradeSnapshot");
+            dynamicFields["getRetainerBazaarModeling"]          = LuaHandleValue::Method("getRetainerBazaarModeling");
+            dynamicFields["setRetainerBazaarModeling"]          = LuaHandleValue::Method("setRetainerBazaarModeling");
             dynamicFields["quoteGrandCompanyPromotion"]         = LuaHandleValue::Method("quoteGrandCompanyPromotion");
             dynamicFields["getAllSaintsWakeState"]              = LuaHandleValue::Method("getAllSaintsWakeState");
             dynamicFields["allSaintsWake"]                      = LuaHandleValue::Method("allSaintsWake");
@@ -430,6 +432,8 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
         method("transferRetainerItem");
         method("discardRetainerItem");
         method("retainerTradeSnapshot");
+        method("getRetainerBazaarModeling");
+        method("setRetainerBazaarModeling");
         for (std::string_view name : { "getAllSaintsWakeState", "allSaintsWake", "quoteGrandCompanyPromotion", "promoteGrandCompany", "enlistGrandCompany", "deliverGrandCompanySupply", "getSecondsToWeeklyReset" })
         {
             method(name);

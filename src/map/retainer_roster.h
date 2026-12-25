@@ -135,4 +135,11 @@ struct RetainerReleaseResult
 // and retainers rows when no other character is linked to the retainer.
 [[nodiscard]] RetainerReleaseResult ReleaseRetainer(std::uint32_t characterId, std::uint32_t retainerId);
 
+// The stored bazaar modeling choice of a retainer the character is linked to.
+// nullopt on a repository failure or a missing link.
+[[nodiscard]] std::optional<bool> GetRetainerBazaarModeling(std::uint32_t characterId, std::uint32_t retainerId);
+
+// False on a repository failure. A retainer the character is not linked to is left unchanged.
+[[nodiscard]] bool SetRetainerBazaarModeling(std::uint32_t characterId, std::uint32_t retainerId, bool enabled);
+
 } // namespace bahamut::map

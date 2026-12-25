@@ -1,6 +1,7 @@
 #include "player_spawn.h"
 
 #include "actor_status_update.h"
+#include "map_settings.h"
 #include "protocol/game/s2c/0x000f_unknown_0xf.h"
 #include "protocol/game/s2c/0x00ca_add_actor.h"
 #include "protocol/game/s2c/0x00cc_actor_instantiate.h"
@@ -381,7 +382,7 @@ inline constexpr CommandPalettePacketDefinition kCommandPalettePackets[] = {
     if (!AddSpawnPacketEntry(
             plan,
             PlayerSpawnEntryKind::SetSpecialEventWorkPacket,
-            protocol::map::BuildSetSpecialEventWorkPacket(character.id)))
+            protocol::map::BuildSetSpecialEventWorkPacket(character.id, ActiveSpecialEventWork())))
     {
         return false;
     }

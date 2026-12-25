@@ -22,10 +22,11 @@ inline constexpr std::size_t kSetSpecialEventWorkPayloadSize = 0x18;
 
 std::optional<SubPacket> BuildSetSpecialEventWorkPacket(
     std::uint32_t sourceActorId,
+    std::uint16_t work,
     std::uint32_t timestamp)
 {
     ByteWriter payload(kSetSpecialEventWorkPayloadSize);
-    if (!payload.WriteUInt16(0) || !payload.WriteUInt16(kSetSpecialEventWorkBombFestival))
+    if (!payload.WriteUInt16(0) || !payload.WriteUInt16(work))
     {
         return std::nullopt;
     }

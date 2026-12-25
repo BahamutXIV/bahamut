@@ -10,7 +10,8 @@ entity.init = function(npc)
 end
 
 entity.onEventStarted = function(player, npc, triggerName)
-    local gysahlPrice = 20
+    -- One bunch. CALIBRATION from era wiki evidence.
+    local gysahlPrice = 2250
     local choice = callClientFunction(player, 'adviserAsk')
 
     -- A nil result already closed the talk turn. adviserBuyNG is the text-free close.
@@ -19,7 +20,10 @@ entity.onEventStarted = function(player, npc, triggerName)
     elseif choice == 2 then
         local purchaseChoice = callClientFunction(player, 'adviserSales', gysahlPrice)
 
-        if purchaseChoice == 1 then
+        local bought = purchaseChoice == 1 and bahamut.shop.purchaseItem(player, bahamut.inventoryLocation.NORMAL,
+            bahamut.item.GYSAHL_GREENS, 1, 1, gysahlPrice, bahamut.item.GIL)
+
+        if bought then
             callClientFunction(player, 'adviserBuy')
         elseif purchaseChoice ~= nil then
             callClientFunction(player, 'adviserBuyNG')

@@ -1,6 +1,7 @@
 #include "zone/aetheryte_spawn.h"
 
 #include "data/enums/aetheryte_topology.h"
+#include "map_settings.h"
 
 #include <algorithm>
 #include <array>
@@ -14,6 +15,8 @@ namespace
 
 // The client's teleport list shows cost 0 for these (xivl-client-scripts:docs/aetheryte-list-widget-contract.md).
 constexpr std::array<std::uint32_t, 5> kFreeTeleportAetherytes{ 1280035U, 1280094U, 1280095U, 1280121U, 1280122U };
+// Free only in Calamity mode, per the same page.
+constexpr std::array<std::uint32_t, 5> kCalamityFreeAetherytes{ 1280032U, 1280034U, 1280064U, 1280065U, 1280092U };
 
 [[nodiscard]] std::uint8_t aetheryteRegion(const std::uint32_t aetheryteId) noexcept
 {
@@ -91,6 +94,12 @@ std::uint16_t GetAetheryteTravelCost(
     }
     if (std::find(kFreeTeleportAetherytes.begin(), kFreeTeleportAetherytes.end(), destinationAetheryteId) !=
         kFreeTeleportAetherytes.end())
+    {
+        return 0U;
+    }
+    if (ActiveMapSettings().calamityMode &&
+        std::find(kCalamityFreeAetherytes.begin(), kCalamityFreeAetherytes.end(), destinationAetheryteId) !=
+            kCalamityFreeAetherytes.end())
     {
         return 0U;
     }

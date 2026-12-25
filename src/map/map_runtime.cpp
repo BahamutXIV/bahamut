@@ -2284,6 +2284,7 @@ void MapRuntime::TickWorld(const std::uint64_t nowMillis)
         }
     }
     ReconcileAllSaintsWake();
+    static_cast<void>(ReconcileSpecialEventWork());
     ReconcileOpenWorldCoffers(nowMillis);
     seamlessPeerRetentionTickMillis_              = nowMillis;
     const auto                 retentionNowMillis = SeamlessPeerRetentionNowMillis();
@@ -4993,6 +4994,13 @@ bool MapRuntime::ApplyLuaRuntimeAction(
                     status.characterId,
                     action.dalamudLevel),
                 "SetDalamud");
+        case MapLuaRuntimeActionKind::PlayerSetCalamityMode:
+            if (!SetCalamityMode(action.calamityMode))
+            {
+                result.error = MapRuntimeError::PacketBuildFailed;
+                return false;
+            }
+            return true;
         case MapLuaRuntimeActionKind::ZoneCreateDirector:
             return ApplyLuaDirectorCreate(
                 result,

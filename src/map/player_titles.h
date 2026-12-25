@@ -405,6 +405,7 @@ inline constexpr std::array<PlayerTitleAchievement, 208> kPlayerTitleAchievement
 
 // Listed rows that link no title themselves and hold it on their parent row.
 // xivl-decomp:docs/script/achievement-reward-parents-and-list-steps.md, reward parents.
+// Ordinals: xivl-decomp:config/achievement_completion_ordinals.json.
 inline constexpr std::array<PlayerTitleAchievement, 2> kUnlinkedTitleRewards = { {
     { 905, 555, false, 997, 565 },
     { 914, 564, false, 998, 566 },

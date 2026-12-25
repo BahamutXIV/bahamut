@@ -176,6 +176,10 @@ TEST_CASE("social list requests select the page at the requested offset", "[map]
         REQUIRE(blacklistPlan.clientSends.size() == 1);
         CHECK(ReadUInt32At(friendPlan.clientSends[0].payload, bahamut::protocol::map::kSendFriendlistCountOffset) == friendExpected);
         CHECK(ReadUInt32At(blacklistPlan.clientSends[0].payload, bahamut::protocol::map::kSendBlacklistCountOffset) == expected);
+        const std::size_t friendNext = offset + friendExpected < 52 ? offset + friendExpected : 0;
+        const std::size_t listNext   = offset + expected < 52 ? offset + expected : 0;
+        CHECK(ReadUInt32At(friendPlan.clientSends[0].payload, 0) == friendNext);
+        CHECK(ReadUInt32At(blacklistPlan.clientSends[0].payload, 0) == listNext);
         if (expected > 0)
         {
             const std::string first = "Saved" + std::to_string(offset);
@@ -273,6 +277,123 @@ TEST_CASE("social save and removal failures publish no success or World change",
             CHECK(bahamut::db::testing::ParamAs<std::uint32_t>(call->params[1]) == 9);
         }
     }
+}
+
+TEST_CASE("social replies name the stored entry the client holds", "[map][social][saved-social]")
+{
+    for (const bool friends : { false, true })
+    {
+        INFO(friends);
+        auto                              character = bahamut::test::TestChar::Create(MakeCharacter());
+        auto                              zones     = MakeZoneRegistry();
+        bahamut::map::MapSessionContainer registry;
+        REQUIRE(registry.ApplySessionBegin({ 0x100, true }, zones).Succeeded());
+        ScopedKeyedFakeDatabase repository;
+        SetRows(repository, friends, { Row{ std::uint64_t(101), std::uint64_t(9), std::string("SavedTarget"), std::uint64_t(5000) } });
+        repository.db.onUpdate(std::string(friends ? kRemoveFriend : kRemoveBlacklist), 1);
+        const auto opcode     = friends ? bahamut::protocol::MapClientOpcode::RemoveFriendlist : bahamut::protocol::MapClientOpcode::RemoveBlacklist;
+        const auto removeName = [&](const std::string& typed)
+        {
+            const auto remove = BuildAddRemoveSocialPacket(0x100, opcode, typed);
+            REQUIRE(remove.has_value());
+            const auto plan = friends ? registry.ApplyRemoveFriendlist(*remove) : registry.ApplyRemoveBlacklist(*remove);
+            REQUIRE(plan.clientSends.size() == 1);
+            const auto& payload = plan.clientSends[0].payload;
+            return std::pair{ payload.at(0), std::string(reinterpret_cast<const char*>(payload.data()) + 1) };
+        };
+
+        CHECK(removeName("Nobody") == std::pair{ std::uint8_t{ 0 }, std::string("Nobody") });
+        CHECK(removeName("savedtarget") == std::pair{ std::uint8_t{ 1 }, std::string("SavedTarget") });
+    }
+}
+
+TEST_CASE("friend status pages from the requested offset", "[map][social][saved-social]")
+{
+    auto                              character = bahamut::test::TestChar::Create(MakeCharacter());
+    auto                              zones     = MakeZoneRegistry();
+    bahamut::map::MapSessionContainer registry;
+    REQUIRE(registry.ApplySessionBegin({ 0x100, true }, zones).Succeeded());
+    ScopedKeyedFakeDatabase repository;
+    std::vector<Row>        friends;
+    for (std::uint64_t i = 0; i < 105; ++i)
+    {
+        friends.push_back({ std::uint64_t(101 + i), std::uint64_t(3 + i), "Saved" + std::to_string(i), std::uint64_t(5000 + i) });
+    }
+    SetRows(repository, true, friends);
+
+    for (const std::uint32_t offset : { 0u, 101u })
+    {
+        INFO(offset);
+        bahamut::protocol::ByteWriter body(sizeof(std::uint32_t));
+        REQUIRE(body.WriteUInt32(offset));
+        const auto request = bahamut::protocol::MakeGameMessageSubPacket(
+            static_cast<std::uint16_t>(bahamut::protocol::MapClientOpcode::FriendStatusRequest), 0x100, body.Bytes());
+        REQUIRE(request.has_value());
+        const auto pending  = registry.ApplyFriendStatusRequest(*request);
+        const auto presence = std::get<bahamut::ipc::SocialPresenceRequest>(pending.backendSends.at(0));
+        const auto reply    = registry.ApplySocialPresenceResult(
+            { 0x100, presence.sessionGeneration, presence.requestId, std::vector<std::uint8_t>(105, 0) });
+        REQUIRE(reply.clientSends.size() == 1);
+        const auto& payload = reply.clientSends[0].payload;
+        CHECK(ReadUInt32At(payload, 0) == (offset == 0 ? 101U : 0U));
+        CHECK(ReadUInt32At(payload, bahamut::protocol::map::kFriendStatusCountOffset) == (offset == 0 ? 101U : 4U));
+        CHECK(ReadUInt64At(payload, bahamut::protocol::map::kFriendStatusEntriesOffset) == 101U + offset);
+    }
+}
+
+TEST_CASE("blacklist add names the stored entry and refuses a second case", "[map][social][saved-social]")
+{
+    auto                              character = bahamut::test::TestChar::Create(MakeCharacter());
+    auto                              zones     = MakeZoneRegistry();
+    bahamut::map::MapSessionContainer registry;
+    REQUIRE(registry.ApplySessionBegin({ 0x100, true }, zones).Succeeded());
+    ScopedKeyedFakeDatabase repository;
+    SetRows(repository, false);
+    repository.db.onSelect(std::string(bahamut::social::kResolveTargetSql),
+                           { "id", "name" },
+                           { Row{ std::uint64_t(5000), std::string("SavedTarget") } });
+    repository.db.onUpdate(std::string(kInsertBlacklist), 1);
+    repository.db.onSelect("SELECT LAST_INSERT_ID() AS id", { "id" }, { Row{ std::uint64_t(101) } });
+
+    const auto add = BuildAddRemoveSocialPacket(0x100, bahamut::protocol::MapClientOpcode::AddBlacklist, "savedtarget");
+    REQUIRE(add.has_value());
+    const auto stored = bahamut::protocol::map::BuildBlacklistAddedPacket(0x100, true, "SavedTarget");
+    const auto listed = bahamut::protocol::map::BuildBlacklistAddedPacket(0x100, false, "savedtarget");
+    REQUIRE(stored.has_value());
+    REQUIRE(listed.has_value());
+    CHECK(registry.ApplyAddBlacklist(*add).clientSends.at(0).payload == stored->payload);
+    CHECK(registry.ApplyAddBlacklist(*add).clientSends.at(0).payload == listed->payload);
+    CHECK(registry.GetSession(0x100)->blacklistEntries.size() == 1);
+}
+
+TEST_CASE("the status sent with a friend add names no next page", "[map][social][saved-social]")
+{
+    auto                              character = bahamut::test::TestChar::Create(MakeCharacter());
+    auto                              zones     = MakeZoneRegistry();
+    bahamut::map::MapSessionContainer registry;
+    REQUIRE(registry.ApplySessionBegin({ 0x100, true }, zones).Succeeded());
+    ScopedKeyedFakeDatabase repository;
+    std::vector<Row>        friends;
+    for (std::uint64_t i = 0; i < 105; ++i)
+    {
+        friends.push_back({ std::uint64_t(101 + i), std::uint64_t(3 + i), "Saved" + std::to_string(i), std::uint64_t(5000 + i) });
+    }
+    SetRows(repository, true, friends);
+    repository.db.onSelect(std::string(bahamut::social::kResolveTargetSql),
+                           { "id", "name" },
+                           { Row{ std::uint64_t(9000), std::string("SavedTarget") } });
+    repository.db.onUpdate(std::string(kInsertFriend), 1);
+    repository.db.onSelect("SELECT LAST_INSERT_ID() AS id", { "id" }, { Row{ std::uint64_t(900) } });
+
+    const auto add = BuildAddRemoveSocialPacket(0x100, bahamut::protocol::MapClientOpcode::AddFriendlist, "SavedTarget");
+    REQUIRE(add.has_value());
+    const auto added    = registry.ApplyAddFriendlist(*add);
+    const auto presence = std::get<bahamut::ipc::SocialPresenceRequest>(added.backendSends.at(0));
+    const auto reply    = registry.ApplySocialPresenceResult(
+        { 0x100, presence.sessionGeneration, presence.requestId, std::vector<std::uint8_t>(presence.targetCharacterIds.size(), 0) });
+    REQUIRE(reply.clientSends.size() == 2);
+    CHECK(HasOpcode(reply.clientSends[1], bahamut::protocol::MapServerOpcode::FriendStatus));
+    CHECK(ReadUInt32At(reply.clientSends[1].payload, 0) == 0);
 }
 
 TEST_CASE("friend replies use opaque saved IDs and reject removed or stale requests", "[map][social][saved-social]")

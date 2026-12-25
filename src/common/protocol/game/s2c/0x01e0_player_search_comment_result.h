@@ -14,7 +14,7 @@ namespace bahamut::protocol::map
 namespace support = bahamut::protocol::game::support;
 
 inline constexpr std::size_t kPlayerSearchCommentResultPayloadSize         = 0x268;
-inline constexpr std::size_t kPlayerSearchCommentResultMaxCommentSize      = 596;
+inline constexpr std::size_t kPlayerSearchCommentResultMaxCommentSize      = 595;
 inline constexpr std::size_t kPlayerSearchCommentResultHeaderSize          = 0x0C;
 inline constexpr std::size_t kPlayerSearchCommentResultBlockSize           = 600;
 inline constexpr std::size_t kPlayerSearchCommentResultEntryHeaderSize     = 3;

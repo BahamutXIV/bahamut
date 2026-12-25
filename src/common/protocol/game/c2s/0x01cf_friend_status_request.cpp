@@ -1,5 +1,6 @@
 #include "protocol/game/c2s/0x01cf_friend_status_request.h"
 
+#include "protocol/byte_buffer.h"
 #include "protocol/opcodes.h"
 
 #include <cstdint>
@@ -20,7 +21,11 @@ FriendStatusRequestPacketParseResult ParseFriendStatusRequestPacket(const SubPac
         return { std::nullopt, PacketParseError::InvalidOpcode };
     }
 
-    return { FriendStatusRequestPacket{}, PacketParseError::None };
+    FriendStatusRequestPacket packet;
+    ByteReader                reader(subPacket.payload);
+    packet.offset = reader.ReadUInt32().value_or(0);
+
+    return { packet, PacketParseError::None };
 }
 
 } // namespace bahamut::protocol::map

@@ -180,14 +180,18 @@ TEST_CASE("Their Finest Hour Earthbreaker walkthrough lowers the same golem's at
     }
 
     // Both debuffs wear off after 30 s and take their modifiers with them.
-    const StatusEffect* refreshed = golem->statusEffects.Get(ToEffectId(23034U));
+    const StatusEffect* refreshed        = golem->statusEffects.Get(ToEffectId(23034U));
+    const StatusEffect* refreshedDefense = golem->statusEffects.Get(ToEffectId(23038U));
     REQUIRE(refreshed != nullptr);
-    const std::uint64_t expiresAt = refreshed->appliedAt + refreshed->durationMs;
-    REQUIRE(app.Runtime().TickMobAt(golemId, expiresAt - 1U).Succeeded());
+    REQUIRE(refreshedDefense != nullptr);
+    // The two debuffs are applied one after the other and can differ by a millisecond.
+    const std::uint64_t attackExpiresAt  = refreshed->appliedAt + refreshed->durationMs;
+    const std::uint64_t defenseExpiresAt = refreshedDefense->appliedAt + refreshedDefense->durationMs;
+    REQUIRE(app.Runtime().TickMobAt(golemId, std::min(attackExpiresAt, defenseExpiresAt) - 1U).Succeeded());
     golem = app.Runtime().Mobs().Get(golemId);
     REQUIRE(golem);
     CHECK(golem->statusEffects.Get(ToEffectId(23034U)) != nullptr);
-    REQUIRE(app.Runtime().TickMobAt(golemId, expiresAt + 1U).Succeeded());
+    REQUIRE(app.Runtime().TickMobAt(golemId, std::max(attackExpiresAt, defenseExpiresAt) + 1U).Succeeded());
     golem = app.Runtime().Mobs().Get(golemId);
     REQUIRE(golem);
     CHECK(golem->statusEffects.Get(ToEffectId(23034U)) == nullptr);

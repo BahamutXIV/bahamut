@@ -11142,7 +11142,7 @@ void RunCraftCapacityScenario(const CraftCapacityScenario& scenario)
     const bahamut::map::MapLuaRecipeEntry recipe            = *recipeRow;
     const std::array<std::uint32_t, 8>    expectedMaterials = { kCopperItemId, kCopperItemId, kTinItemId, 0, 0, 0, 0, 0 };
     REQUIRE(recipe.job == "B");
-    REQUIRE(recipe.level == 1U);
+    REQUIRE(recipe.level == 3U);
     REQUIRE(recipe.resultItemId == kResultItemId);
     REQUIRE(recipe.resultQuantity == 1U);
     REQUIRE(recipe.materials == expectedMaterials);

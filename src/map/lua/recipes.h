@@ -15,7 +15,7 @@ namespace bahamut::map
 inline constexpr std::string_view kGetRecipesSql =
     "SELECT id, crafted_item, crafted_quantity, crystal0_id, crystal0_quantity, "
     "crystal1_id, crystal1_quantity, material0, material1, material2, material3, "
-    "material4, material5, material6, material7, job, level "
+    "material4, material5, material6, material7, job, level, recipe_rank "
     "FROM recipe "
     "ORDER BY id";
 

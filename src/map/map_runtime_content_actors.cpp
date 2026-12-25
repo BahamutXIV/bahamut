@@ -929,7 +929,11 @@ bool MapRuntime::ApplyLuaContentActorMoveTo(
                   static_cast<float>(action.destinationPosition.y),
                   static_cast<float>(action.destinationPosition.z),
                   static_cast<float>(action.destinationPosition.rotation),
-                  static_cast<std::uint16_t>(action.actorState));
+                  static_cast<std::uint16_t>(action.actorState),
+                  0,
+                  ResolveActorHoverHeight(mob ? mob->classId : contentActor ? contentActor->actorClassId
+                                                                            : scriptActorLookup_->FindByActorId(action.actorId)->spawn.actorClassId,
+                                          action.actorId));
     if (move.has_value())
     {
         result.clientSends.push_back(std::move(*move));

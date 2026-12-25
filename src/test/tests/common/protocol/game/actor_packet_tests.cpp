@@ -689,6 +689,17 @@ TEST_CASE("Set actor position packet round-trips", "[common][actor-packet]")
     BAHAMUT_REQUIRE((isZoningPlayer.has_value() && *isZoningPlayer == 1), "SetActorPositionPacket should preserve zoning-player flag");
 }
 
+TEST_CASE("Move actor to position writes the hover height in the second vector", "[common][actor-packet]")
+{
+    const auto packet = bahamut::protocol::map::BuildMoveActorToPositionPacket(0x100, 1.0F, 2.0F, 3.0F, 4.0F, 2, 0, 1.5F);
+    REQUIRE(packet.has_value());
+    bahamut::protocol::ByteReader reader(packet->payload);
+    (void)reader.ReadBytes(0x20);
+    CHECK(reader.ReadFloat32() == 0.0F);
+    CHECK(reader.ReadFloat32() == 1.5F);
+    CHECK(reader.ReadFloat32() == 0.0F);
+}
+
 TEST_CASE("Move actor to position packet round-trips", "[common][actor-packet]")
 {
     std::optional<bahamut::protocol::SubPacket> packet =

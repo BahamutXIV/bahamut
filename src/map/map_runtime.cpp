@@ -859,6 +859,10 @@ MapRuntimeResult MapRuntime::ProcessClientSubPacket(const protocol::SubPacket& s
             }
         }
     }
+    if (auto search = ProcessItemSearchRequest(subPacket))
+    {
+        return std::move(*search);
+    }
     // Reserved backend opcodes must never enter the client dispatch path.
     if (std::optional<std::uint16_t> gameOpcode = subPacket.GameOpcode();
         gameOpcode.has_value() && *gameOpcode >= protocol::kReservedBackendOpcodeFloor)

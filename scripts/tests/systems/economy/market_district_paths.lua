@@ -107,6 +107,7 @@ describe('market district selection', function()
                 sendUserData = function(_player, _kind, _sender, _text, _message, key)
                     record.labelKey = key
                 end,
+                setCharVar = function(_player, name, value) record.var = { name, value } end,
                 endEvent = function() record.ended = record.ended + 1 end,
             },
             { getActorClassId = function() return bahamut.enpcClass.LIMSA_MARKET_WARD_ENTRANCE end },
@@ -119,6 +120,8 @@ describe('market district selection', function()
         assert(record.menus == 2 and record.destination == 1 and record.ended == 1 and
             record.messageKey == 1280 and record.labelKey == 1280,
             '1281 must reopen the menu and 1280 must enter the existing Limsa ward')
+        assert(record.var[1] == 'marketDistrict' and record.var[2] == 20,
+            'entry must record the district ordinal')
         assert(record.range[1] == 1261 and record.range[2] == 20 and record.range[3] == 0 and
             record.validation.region == 202 and record.validation.placeKey == 1280,
             'entrance selection must use the shared district identities and validator')

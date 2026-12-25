@@ -245,3 +245,30 @@ Settlement runs as one atomic transfer of item and gil between buyer and seller
 and runs once per dispatch. A replayed start is a new dispatch, so it either buys
 again from the remaining listing or fails. It never repeats the first purchase's
 writes.
+
+## Item search
+
+[CL] The item search widget sends list, text, price and history requests. Its
+layouts are in
+`xivl-decomp:docs/net/item-search-exchange.md`. The market entrance menu does
+not offer the widget, and direct purchase from it has no handler.
+
+A search covers the player Bazaar listings of sellers standing in the public
+market wards of the searcher's current city. The city is derived from the region
+of the searcher's zone, and a request naming another city is answered with no
+listings. A seller is listed under the district they last chose at a market
+entrance, stored in the `marketDistrict` character variable. A seller with no
+district, or with the twentieth district, which the client cannot name, is left
+out. Sellers served by another map process and retainer listings are not
+searched. The city scope and these exclusions are server policy.
+
+| Request | Reply | Server policy |
+| --- | --- | --- |
+| List by district and item kind | Begin, item IDs, end | Each item once, in ID order, with a second value of 1. Districts 7 to 9 also test the item level |
+| List by text | Begin, item IDs, end | ASCII case-insensitive substring of the English item name |
+| Price | Begin, listing rows, end | Cheapest unit price first, at most 20 rows |
+| History | One packet with no rows that ends the stream | Sales are not recorded |
+
+Every request is answered to its end, including an empty result. A price row
+carries the listing price and quantity, the set-sale flag of a whole lot, the
+quality and the seller name. The remaining row bytes are zero.

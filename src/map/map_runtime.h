@@ -3321,6 +3321,8 @@ private:
     [[nodiscard]] bool LootExclusiveBlocked(std::uint32_t characterId, std::uint32_t itemId) const;
     [[nodiscard]] bool ApplyLootListTransfer(MapRuntimeResult& result, MapSession& session, const MapLuaRuntimeParamDecodeResult& input);
     std::uint64_t      partyLootSequence_ = 0U;
+    // nullopt for any other opcode. Each handled request gets its terminating reply.
+    [[nodiscard]] std::optional<MapRuntimeResult> ProcessItemSearchRequest(const protocol::SubPacket& packet);
 
     struct LootListEntry
     {

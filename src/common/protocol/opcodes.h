@@ -89,8 +89,12 @@ enum class MapClientOpcode : std::uint16_t
     GMTicketRequest           = 0x01D4,
     GMSupportTicket           = 0x01D5,
     EndGMTicketRequest        = 0x01D6,
+    ItemSearchListRequest     = 0x01D8,
+    ItemSearchPriceRequest    = 0x01D9,
+    ItemSearchHistoryRequest  = 0x01DA,
     PlayerSearchProfile       = 0x01DC,
-    PlayerSearchRequest       = 0x01DD
+    PlayerSearchRequest       = 0x01DD,
+    ItemSearchTextRequest     = 0x01DF
 };
 
 enum class MapServerOpcode : std::uint16_t

@@ -43,8 +43,12 @@ target_sources(bahamut_common
         game/c2s/0x01d4_gm_ticket_request.cpp
         game/c2s/0x01d5_gm_support_ticket.cpp
         game/c2s/0x01d6_end_gm_ticket_request.cpp
+        game/c2s/0x01d8_item_search_list_request.cpp
+        game/c2s/0x01d9_item_search_price_request.cpp
+        game/c2s/0x01da_item_search_history_request.cpp
         game/c2s/0x01dc_player_search_profile.cpp
         game/c2s/0x01dd_player_search_request.cpp
+        game/c2s/0x01df_item_search_text_request.cpp
         game/s2c/0x0001_pong.cpp
         game/s2c/0x0002_unknown_0x02.cpp
         game/s2c/0x0003_send_message.cpp

@@ -117,6 +117,8 @@ entity.onEventStarted = function(player, npc, triggerName)
                 player:sendGameMessage(player, worldMaster, bahamut.gameMessage.MOVING_TO_PLACE, bahamut.messageType.SYSTEM, wardSelect)
                 local playerRot = math.randomFloat(-3.14, 3.14)
                 wait(1)
+                -- Item search shows a seller under this district.
+                player:setCharVar('marketDistrict', wardSelect - wardListStart + 1)
                 bahamut.teleport.toMarketWard(player, npcCity, playerRot)
                 player:sendUserData('attention', worldMaster, '', bahamut.gameMessage.ID_60003, wardSelect)
 

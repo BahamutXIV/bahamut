@@ -12,7 +12,7 @@ bahamut.settings = bahamut.settings or {}
 
 bahamut.settings.main =
 {
-    -- World name for network.WORLD_SERVER_ID. Use at most 14 ASCII characters.
+    -- World name for network.WORLD_SERVER_ID. Use at most 15 ASCII characters.
     SERVER_NAME = 'Bahamut',
 
     -- Entire login message. {SERVER_NAME} inserts the name above.

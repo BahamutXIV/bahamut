@@ -60,7 +60,7 @@ SELECT_CHARACTER_CONFIRM_PAYLOAD_SIZE = 0x98
 
 ACCOUNT_NAME_SIZE = 0x40
 CHARACTER_NAME_SIZE = 0x20
-CHARACTER_WORLD_NAME_SIZE = 0x0E
+CHARACTER_WORLD_NAME_SIZE = 0x10
 CHARACTER_LIST_ENTRY_SIZE = 0x1D0
 SESSION_TOKEN_CONFIRM_SIZE = 0x42
 WORLD_ADDRESS_SIZE = 0x38
@@ -153,19 +153,6 @@ class _Reader:
 
     def read_uint64(self) -> int:
         return struct.unpack("<Q", self.read(8))[0]
-
-    def read_seven_bit_encoded_uint32(self) -> int:
-        value = 0
-        shift = 0
-        while True:
-            byte = self.read_uint8()
-            value |= (byte & 0x7F) << shift
-            if (byte & 0x80) == 0:
-                return value
-
-            shift += 7
-            if shift >= 32:
-                raise LobbyError("seven-bit length prefix overflowed 32 bits")
 
 
 def _decode_null_trimmed_ascii(data: bytes) -> str:
@@ -365,7 +352,9 @@ def parse_character_list_page(sub_packet: packets.SubPacket) -> ListPage:
             world_name = _decode_null_trimmed_ascii(
                 reader.read(CHARACTER_WORLD_NAME_SIZE)
             )
-            appearance = reader.read(reader.read_seven_bit_encoded_uint32())
+            appearance = reader.read(
+                CHARACTER_LIST_ENTRY_SIZE - (reader.position - entry_start)
+            ).partition(b"\x00")[0]
             page.characters.append(
                 CharacterListEntry(
                     id=character_id,

@@ -13,7 +13,7 @@ std::optional<SubPacket> BuildCharaCreatorPacket(
     std::uint32_t             timestamp)
 {
     ByteWriter writer(kCharaCreatorPayloadSize);
-    if (!writer.WriteUInt64(packet.sequence) || !writer.WriteUInt8(1) || !writer.WriteUInt8(1) || !writer.WriteUInt16(packet.command) || !writer.WriteUInt32(0) || !writer.WriteUInt32(packet.pid) || !writer.WriteUInt32(packet.cid) || !writer.WriteUInt32(kCharaCreatorType) || !writer.WriteUInt32(packet.ticket) || !WritePaddedAscii(writer, packet.characterName, kLobbyCharaCreatorNameSize) || !WritePaddedAscii(writer, packet.worldName, kLobbyCharaCreatorWorldNameSize) || !PadPayload(writer))
+    if (!writer.WriteUInt64(packet.sequence) || !writer.WriteUInt8(1) || !writer.WriteUInt8(1) || !writer.WriteUInt16(packet.command) || !writer.WriteUInt32(0) || !writer.WriteUInt32(packet.pid) || !writer.WriteUInt32(packet.cid) || !writer.WriteUInt8(packet.slot) || !writer.WriteUInt8(packet.flags) || !writer.WriteUInt16(0) || !writer.WriteUInt32(packet.ticket) || !WritePaddedAscii(writer, packet.characterName, kLobbyCharaCreatorNameSize) || !WritePaddedAscii(writer, packet.worldName, kLobbyCharaCreatorWorldNameSize) || !PadPayload(writer))
     {
         return std::nullopt;
     }

@@ -86,7 +86,6 @@ LobbyCharaMakeMutationResult ApplyReserveCommand(
 
     LobbyCharaMakeMutationResult result;
     result.dbStatus  = reserved.dbStatus;
-    result.pid       = 0;
     result.cid       = reserved.characterId;
     result.name      = command.packet.characterName;
     result.worldName = world.name;
@@ -112,6 +111,7 @@ LobbyCharaMakeMutationResult ApplyRenameCommand(
 
     LobbyCharaMakeMutationResult result;
     result.dbStatus  = renamed.dbStatus;
+    result.cid       = command.packet.characterId;
     result.name      = command.packet.characterName;
     result.worldName = world.name;
     return result;
@@ -133,6 +133,7 @@ LobbyCharaMakeMutationResult ApplyDeleteCommand(
             deleted.dbStatus);
     }
 
+    // The client shows the reply record in the emptied slot, and id 0 marks it empty.
     LobbyCharaMakeMutationResult result;
     result.dbStatus  = deleted.dbStatus;
     result.name      = command.packet.characterName;
@@ -222,7 +223,7 @@ LobbyCharaMakeMutationResult ApplyCharacterModifyMutation(
     }
 
     std::uint32_t worldId = command.packet.worldId;
-    if (worldId == 0)
+    if (worldId == 0 && command.action == LobbyCharaMakeAction::Make)
     {
         worldId = context.pendingCharacterWorldId;
     }

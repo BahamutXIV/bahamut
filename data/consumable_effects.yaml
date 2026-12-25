@@ -7,7 +7,7 @@ evidence:
   effect_values: [derived/food-effects.csv, derived/medicine-effects.csv]
   hq_multiplier: 'xivl-client-data:docs/hq-food-magic-critical.md (equipment sheet column 78; a row value replaces the rules default; medicine is an extrapolation)'
   client_timing_verdict: derived/evidence-map.md
-  note: Effect magnitudes come from the eLeMeN 1.x tables. Item IDs, names, duration, and recast are client-crosschecked; nine conflicting remedy recasts use the client values.
+  note: Effect magnitudes come from the eLeMeN 1.x tables. Item IDs, names, duration, and recast are client-crosschecked; nine conflicting remedy recasts use the client values. Where an eLeMeN stat or flat bonus conflicts with the client equipment row in sql/equipment.sql, the client row wins.
 rules: {medicated_marker_seconds: 60, food_experience_bonus_percent: 3, hq_effect_multiplier_percent: 110, hq_duration_multiplier_percent: 110}
 attribute_medicine_families:
 - {status_effect_id: 300005, duration_seconds: 60, primary_modifier: 7, secondary_modifier: 24, primary_cap: 40, secondary_cap: 80}
@@ -17,7 +17,7 @@ attribute_medicine_families:
 - {status_effect_id: 300011, duration_seconds: 60, primary_modifier: 8, secondary_modifier: 28, primary_cap: 40, secondary_cap: 80}
 - {status_effect_id: 300014, duration_seconds: 600, primary_modifier: 0, secondary_modifier: null, primary_cap: 300, secondary_cap: 0}
 - {status_effect_id: 300015, duration_seconds: 40, primary_modifier: 17, secondary_modifier: 23, primary_cap: 90, secondary_cap: 60}
-summary: {item_profiles: 173, effects: 538}
+summary: {item_profiles: 173, effects: 539}
 items:
 - item_id: 3010001
   name: Meat Miq'abob
@@ -107,7 +107,7 @@ items:
   - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
   - {kind: experience_bonus, magnitude_percent: 3}
   - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 11, magnitude_flat: null, cap_amount: 22}
-  - {kind: attribute_bonus, client_parameter_id: 15009, magnitude_percent: 5, magnitude_flat: null, cap_amount: 4}
+  - {kind: attribute_bonus, client_parameter_id: 15006, magnitude_percent: 5, magnitude_flat: null, cap_amount: 4}
 - item_id: 3010010
   name: Shepherd's Pie
   family: food
@@ -241,6 +241,7 @@ items:
   - {kind: apply_status, status_effect_id: 223999, duration_seconds: 1800}
   - {kind: experience_bonus, magnitude_percent: 3}
   - {kind: attribute_bonus, client_parameter_id: 15001, magnitude_percent: 5, magnitude_flat: null, cap_amount: 230}
+  - {kind: attribute_bonus, client_parameter_id: 15005, magnitude_percent: null, magnitude_flat: 10, cap_amount: null}
 - item_id: 3010101
   name: Grilled Carp
   family: food
@@ -1566,7 +1567,7 @@ items:
   use_family: none
   effects:
   - {kind: attribute_bonus, client_parameter_id: 15006, magnitude_percent: 22, magnitude_flat: null, cap_amount: 20}
-  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 24, magnitude_flat: null, cap_amount: 40}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 24, magnitude_flat: null, cap_amount: 40}
 - item_id: 3020519
   name: Hi-potion of Dexterity
   family: medicine
@@ -1575,7 +1576,7 @@ items:
   use_family: none
   effects:
   - {kind: attribute_bonus, client_parameter_id: 15006, magnitude_percent: 18, magnitude_flat: null, cap_amount: 30}
-  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 20, magnitude_flat: null, cap_amount: 60}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 20, magnitude_flat: null, cap_amount: 60}
 - item_id: 3020520
   name: Mega-potion of Dexterity
   family: medicine
@@ -1584,7 +1585,7 @@ items:
   use_family: none
   effects:
   - {kind: attribute_bonus, client_parameter_id: 15006, magnitude_percent: 14, magnitude_flat: null, cap_amount: 40}
-  - {kind: attribute_bonus, client_parameter_id: 15018, magnitude_percent: 16, magnitude_flat: null, cap_amount: 80}
+  - {kind: attribute_bonus, client_parameter_id: 15016, magnitude_percent: 16, magnitude_flat: null, cap_amount: 80}
 - item_id: 3020521
   name: Potion of Intelligence
   family: medicine

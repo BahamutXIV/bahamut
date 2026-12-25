@@ -23,6 +23,7 @@ function commandObject.onEventStarted(player, actor, triggerName, rewardItem, se
         if type(result) == 'table' and result.error == 'damaged' then
             message = bahamut.gameMessage.M25_ITEMS_LESS_THAN_MINT_CONDITION_25115
         end
+
         player:sendGameMessage(player, getWorldMaster(), message, bahamut.messageType.SYSTEM)
     end
 

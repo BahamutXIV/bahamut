@@ -1268,7 +1268,7 @@ ArmResult CallEntityScope::CallPlayerServiceArms() const
         }
         const auto quote      = QuoteGrandCompanyPromotion(*character, *company);
         const bool admissible = quote.error == GrandCompanyProgressError::None || quote.error == GrandCompanyProgressError::InsufficientSeals;
-        return MakeHandleTable({ { "rank", static_cast<double>(quote.rank) }, { "nextRank", static_cast<double>(quote.nextRank) }, { "cost", static_cast<double>(quote.sealCost) }, { "affordable", quote.Affordable() }, { "admissible", admissible } });
+        return MakeHandleTable({ { "rank", static_cast<double>(quote.rank) }, { "nextRank", static_cast<double>(quote.nextRank) }, { "cost", static_cast<double>(quote.sealCost) }, { "affordable", quote.Affordable() }, { "admissible", admissible }, { "prerequisiteMissing", quote.prerequisiteMissing } });
     }
     if (isPlayer && name == "getSecondsToWeeklyReset")
     {

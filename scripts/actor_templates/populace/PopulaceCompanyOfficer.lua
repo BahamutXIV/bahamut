@@ -44,7 +44,11 @@ entity.onEventStarted = function(player, npc, triggerName)
             -- The client returns 1 only after its rank-up choice succeeds.
             if choice == 1 and quote.admissible then
                 local outcome = player:promoteGrandCompany(npcCompany, quote.rank)
-                if outcome.applied then
+                if outcome.applied and outcome.rank == quote.rank then
+                    -- The seals bought a medal and the duty grants the rank.
+                    callClientFunction(player, 'eventRankCategoryUpBefore', quote.nextRank)
+                    callClientFunction(player, 'eventRankCategoryUpAfter')
+                elseif outcome.applied then
                     callClientFunction(player, 'eventDoRankUp', outcome.rank, outcome.rank)
                     callClientFunction(player, 'eventRankUpDone', outcome.rank, outcome.balance)
                 elseif outcome.refusal == 'insufficient_seals' then
@@ -52,6 +56,12 @@ entity.onEventStarted = function(player, npc, triggerName)
                     local refusalRows = { 39, 40, 41 }
                     player:sendGameMessage(npc, refusalRows[npcCompany], bahamut.messageType.SYSTEM)
                 end
+            end
+
+            -- The client text names the quest required for rank 31 only.
+            -- When retail played it within the talk is INFERRED.
+            if quote.rank == 27 and quote.prerequisiteMissing then
+                callClientFunction(player, 'eventTalkQuestUncomplete')
             end
         end
 

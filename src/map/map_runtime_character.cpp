@@ -429,6 +429,9 @@ MapLuaGrandCompanyPromotionHandler MapRuntime::MakeGrandCompanyPromotionHandlerF
                 case GrandCompanyProgressError::DutyIncomplete:
                     outcome.refusal = "duty_incomplete";
                     break;
+                case GrandCompanyProgressError::PrerequisiteIncomplete:
+                    outcome.refusal = "prerequisite_incomplete";
+                    break;
                 default:
                     outcome.refusal = "not_saved";
                     break;
@@ -443,11 +446,12 @@ MapLuaGrandCompanyPromotionHandler MapRuntime::MakeGrandCompanyPromotionHandlerF
             outcome.refusal                               = "unknown";
             return outcome;
         }
-        session->character->itemPackages   = std::move(copy.itemPackages);
-        session->character->gcCurrent      = copy.gcCurrent;
-        session->character->gcRankLimsa    = copy.gcRankLimsa;
-        session->character->gcRankGridania = copy.gcRankGridania;
-        session->character->gcRankUldah    = copy.gcRankUldah;
+        session->character->itemPackages                   = std::move(copy.itemPackages);
+        session->character->nextGeneratedServerItemIdFloor = copy.nextGeneratedServerItemIdFloor;
+        session->character->gcCurrent                      = copy.gcCurrent;
+        session->character->gcRankLimsa                    = copy.gcRankLimsa;
+        session->character->gcRankGridania                 = copy.gcRankGridania;
+        session->character->gcRankUldah                    = copy.gcRankUldah;
         result.clientSends.insert(result.clientSends.end(), promoted.inventory.clientSends.begin(), promoted.inventory.clientSends.end());
         auto peerPacket         = *packet;
         packet->header.targetId = id;

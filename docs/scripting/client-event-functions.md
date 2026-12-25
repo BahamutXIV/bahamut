@@ -122,7 +122,13 @@ eventDoRankUp(joinStatus, rankEffect)           The officer passes saved newRank
 eventRankUpDone(joinStatus, sealBalance)        The officer passes saved newRank and balance.
 eventTalkJoinedOnly()                           The officer caller passes no arguments.
 eventTalkStepBreak()                            The officer caller passes no arguments.
+eventRankCategoryUpBefore(nextRank)             The officer passes 21 or 31 after a medal payment.
+eventRankCategoryUpAfter()                      Follows the scene above.
+eventTalkQuestUncomplete()                      Rank 27 with the required quest incomplete.
 ```
+
+A payment that leaves the rank unchanged plays the two category scenes in place
+of the rank-up callbacks. Other values than 21 and 31 select the Maelstrom rows.
 
 The officer obtains current rank, next rank, cost, affordability and admission
 from `player:quoteGrandCompanyPromotion(company)`. Affordability is the boolean

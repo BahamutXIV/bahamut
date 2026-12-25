@@ -3582,6 +3582,87 @@ class RetainerOffsetWidthMigrationTests(unittest.TestCase):
         self.assertIn("`cd_id_offset` smallint(5) unsigned NOT NULL DEFAULT 0", sql)
 
 
+class RecipeRankMigrationTests(unittest.TestCase):
+    MIGRATION = REPO_ROOT / "tools" / "migrations" / "030_recipe_exact_ranks.py"
+
+    class _Cursor:
+        """SQLite cursor that answers the MariaDB metadata and DDL statements."""
+
+        def __init__(self, database: sqlite3.Connection) -> None:
+            self.cursor = database.cursor()
+
+        def execute(self, query: str, params=()) -> None:
+            if "information_schema.tables" in query:
+                query = "SELECT 1 FROM sqlite_master WHERE name = ?"
+            elif "information_schema.columns" in query:
+                query = "SELECT 1 FROM pragma_table_info(?) WHERE name = ?"
+            elif query.startswith("ALTER TABLE"):
+                query = "ALTER TABLE `recipe` ADD COLUMN `recipe_rank` INTEGER"
+            self.cursor.execute(query, params)
+
+        def fetchone(self):
+            return self.cursor.fetchone()
+
+    def SeedRows(self) -> list[list[str]]:
+        return _seed_rows(REPO_ROOT / "sql" / "recipe.sql", "recipe")
+
+    def MigrationRanks(self, module) -> dict[int, int]:
+        ranks: dict[int, int] = {}
+        for rank, ids in module.RANK_RECIPE_IDS.items():
+            for recipe_id in map(int, ids.split()):
+                self.assertNotIn(recipe_id, ranks)
+                ranks[recipe_id] = rank
+        return ranks
+
+    def test_recipe_rank_seed_matches_the_migration(self) -> None:
+        module = dbtool.LoadMigrationModule(self.MIGRATION)
+        rows = self.SeedRows()
+        self.assertEqual(len(rows), 5389)
+        seeded = {int(row[0]): int(row[-1]) for row in rows if row[-1] != "NULL"}
+        self.assertEqual(len(seeded), 3257)
+        for row in rows:
+            recipe_id, band = int(row[0]), int(row[4])
+            if recipe_id >= 5385:
+                self.assertEqual(row[-1], "NULL", recipe_id)
+            elif recipe_id in seeded:
+                self.assertIn(
+                    seeded[recipe_id], range(band * 10 - 9, band * 10 + 1), recipe_id
+                )
+        self.assertEqual(self.MigrationRanks(module), seeded)
+
+    def test_recipe_rank_migration_fills_once(self) -> None:
+        module = dbtool.LoadMigrationModule(self.MIGRATION)
+        ranks = self.MigrationRanks(module)
+        database = sqlite3.connect(":memory:", isolation_level=None)
+        database.execute("CREATE TABLE recipe (id INTEGER, level INTEGER)")
+        database.executemany(
+            "INSERT INTO recipe VALUES (?, ?)",
+            [(int(row[0]), int(row[4])) for row in self.SeedRows()],
+        )
+        database.execute("UPDATE recipe SET level = 6 WHERE id = 122")
+        cursor = self._Cursor(database)
+
+        def filled() -> dict[int, int]:
+            return dict(
+                database.execute(
+                    "SELECT id, recipe_rank FROM recipe WHERE recipe_rank IS NOT NULL"
+                )
+            )
+
+        expected = {key: value for key, value in ranks.items() if key != 122}
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertEqual(filled(), expected)
+        self.assertFalse(module.needs_to_run(cursor))
+
+        database.execute("UPDATE recipe SET recipe_rank = NULL")
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertEqual(filled(), expected)
+        self.assertFalse(module.needs_to_run(cursor))
+
+
 class SqlSchemaNamingTests(unittest.TestCase):
     RETIRED_TABLES = (
         "accessory",

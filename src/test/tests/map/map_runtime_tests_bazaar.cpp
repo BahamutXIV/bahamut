@@ -97,7 +97,9 @@ const CharacterItemPackage& BzPack(const CharacterCore& core, std::uint16_t id)
 
 std::uint32_t BzGil(const CharacterCore& core)
 {
-    return BzPack(core, kCharacterItemPackageCurrencyCrystals).items.front().quantity;
+    // Spending the last gil removes the stack.
+    const auto& items = BzPack(core, kCharacterItemPackageCurrencyCrystals).items;
+    return items.empty() ? 0U : items.front().quantity;
 }
 
 std::uint32_t BzTotalOf(const CharacterCore& core, std::uint16_t package, std::uint32_t itemId)

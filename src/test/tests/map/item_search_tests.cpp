@@ -169,7 +169,11 @@ TEST_CASE("item search refuses a city other than the requester's", "[map][search
     ZoneDefinition gridania = MakeZone(150);
     gridania.regionId       = 103;
     REQUIRE(market.primed.zoneRegistry.AddZone(gridania) == ZoneRegistryError::None);
-    REQUIRE(RegisterZonePlayer(market.primed.runtime, market.primed.zoneRegistry, 0x101, 134));
+    CharacterCore other = MakeCharacter();
+    other.id            = 0x101;
+    std::vector<bahamut::test::TestChar> fixtures;
+    fixtures.push_back(bahamut::test::TestChar::Create(std::move(other)));
+    PrimeSecondSession(fixtures, market.primed.runtime, 0x101);
     MapSession* seller = market.primed.runtime.Sessions().GetSession(0x101);
     REQUIRE(seller);
     StandInWards(*seller, 1, { Listed(1, kSwordItem, 1, 900, 11) });

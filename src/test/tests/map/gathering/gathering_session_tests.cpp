@@ -129,7 +129,7 @@ struct LandBeginRuntime final : bahamut::map::IMapLuaRuntime
         if (itemId == kQuarryOffhandItemId)
         {
             item.category  = "Normal/ToolItem";
-            item.mainSkill = bahamut::map::gathering::kClassMiner;
+            item.mainSkill = static_cast<std::int32_t>(bahamut::ClassIdValue(bahamut::map::gathering::kClassMiner));
             item.kind      = 6104;
         }
         return item;
@@ -1034,7 +1034,7 @@ TEST_CASE("A secondary point keeps its count across commands", "[map][gathering]
     // A yield that fails to save costs nothing.
     roll      = 0.0;
     saveError = "persistenceFailed";
-    static_cast<void>(swing());
+    CHECK(std::get<std::string>(swing().AsTable()->fields.at("error").value) == "persistenceFailed");
     roll = 0.99;
     for (int expected = 4; expected >= 0; --expected)
     {

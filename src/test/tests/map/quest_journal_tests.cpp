@@ -1235,8 +1235,41 @@ TEST_CASE("Guildleve clear packet blanks one journal slot", "[map][quest-journal
     REQUIRE(packet.has_value());
     CHECK(HasOpcode(*packet, bahamut::protocol::MapServerOpcode::SetActorProperty));
     CHECK(packet->header.sourceId == 0x100);
+    CHECK(bahamut::protocol::map::IsSetActorPropertyTarget(*packet, "work/guildleve"));
     CHECK_FALSE(BuildRegionalGuildleveClearPacket(0, 3).has_value());
     CHECK_FALSE(BuildRegionalGuildleveClearPacket(0x100, 8).has_value());
+}
+
+TEST_CASE("Regional Guildleve update closes with the guildleve work target", "[map][quest-journal]")
+{
+    bahamut::map::CharacterRegionalGuildleve row;
+    row.slot          = 3;
+    row.guildleveId   = 12421;
+    const auto packet = bahamut::map::BuildRegionalGuildleveUpdatePacket(0x100, row);
+    REQUIRE(packet.has_value());
+    CHECK(bahamut::protocol::map::IsSetActorPropertyTarget(*packet, "work/guildleve"));
+}
+
+TEST_CASE("Local Guildleve packets close the journal and work values with separate targets", "[map][quest-journal]")
+{
+    using namespace bahamut::map;
+    const CharacterLocalGuildleve row{ 3, 120007, false, false, CharacterLocalGuildleveAttempt{ 1, 0x100000001ULL, CharacterLocalGuildleveAttempt::State::Accepted, 2 } };
+    for (const auto& packet : { BuildLocalGuildleveUpdatePacket(0x100, row), BuildLocalGuildleveStatePacket(0x100, row), BuildLocalGuildleveClearPacket(0x100, 3) })
+    {
+        REQUIRE(packet.has_value());
+        CHECK(packet->payload[0] == 62U);
+        CHECK(packet->payload[1] == 4U);
+        CHECK(ReadUInt32At(packet->payload, 2) == bahamut::hash::MurmurHash2("playerWork.questGuildleve[3]"));
+        CHECK(packet->payload[10] == 0x94U);
+        CHECK(PayloadMatchesString(*packet, 11, "playerWork/journal"));
+        CHECK(packet->payload[29] == 2U);
+        CHECK(ReadUInt32At(packet->payload, 30) == bahamut::hash::MurmurHash2("work.guildleveId[11]"));
+        CHECK(ReadUInt32At(packet->payload, 37) == bahamut::hash::MurmurHash2("work.guildleveDone[11]"));
+        CHECK(ReadUInt32At(packet->payload, 43) == bahamut::hash::MurmurHash2("work.guildleveChecked[11]"));
+        CHECK(packet->payload[48] == 0x90U);
+        CHECK(PayloadMatchesString(*packet, 49, "work/guildleve"));
+        CHECK(packet->payload[63] == 0U);
+    }
 }
 
 TEST_CASE("Local Guildleve acceptance and Failed Retry keep exact variant and paid generation", "[map][guildleve][quest-journal]")

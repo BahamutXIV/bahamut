@@ -2283,15 +2283,14 @@ LocalGuildlevePublisherAcceptance RetryLocalGuildleveAttempt(
 namespace
 {
 
-std::optional<protocol::SubPacket> buildLocalGuildleveProjection(std::uint32_t actorId, const CharacterLocalGuildleve& guildleve)
+// A null row clears the slot.
+std::optional<protocol::SubPacket> buildLocalGuildleveProjection(std::uint32_t actorId, std::uint16_t slot, const CharacterLocalGuildleve* guildleve)
 {
-    auto values = std::vector<protocol::map::SetActorPropertyValue>{ protocol::map::MakeSetActorPropertyUInt32(
-        hash::MurmurHash2("playerWork.questGuildleve[" + std::to_string(guildleve.slot) + "]"), guildleve.PackedQuestId()) };
-    for (auto& value : BuildLocalGuildleveWorkValues(guildleve.slot, &guildleve))
-    {
-        values.push_back(std::move(value));
-    }
-    return protocol::map::BuildSetActorPropertyValuesPacket(actorId, kQuestJournalTargetName, values, false, false);
+    const std::array<protocol::map::SetActorPropertyValue, 1> journalValues = { protocol::map::MakeSetActorPropertyUInt32(
+        hash::MurmurHash2("playerWork.questGuildleve[" + std::to_string(slot) + "]"), guildleve != nullptr ? guildleve->PackedQuestId() : 0) };
+    const auto                                                workValues    = BuildLocalGuildleveWorkValues(slot, guildleve);
+    const std::array<protocol::map::SetActorPropertyGroup, 2> groups        = { { { kQuestJournalTargetName, journalValues }, { kGuildleveJournalTargetName, workValues } } };
+    return protocol::map::BuildSetActorPropertyGroupsPacket(actorId, std::span(groups).first(workValues.empty() ? 1U : 2U));
 }
 
 } // namespace
@@ -2305,7 +2304,7 @@ std::optional<protocol::SubPacket> BuildLocalGuildleveUpdatePacket(
     {
         return std::nullopt;
     }
-    return buildLocalGuildleveProjection(actorId, guildleve);
+    return buildLocalGuildleveProjection(actorId, guildleve.slot, &guildleve);
 }
 
 std::optional<protocol::SubPacket> BuildLocalGuildleveStatePacket(
@@ -2315,7 +2314,7 @@ std::optional<protocol::SubPacket> BuildLocalGuildleveStatePacket(
     {
         return std::nullopt;
     }
-    return buildLocalGuildleveProjection(actorId, guildleve);
+    return buildLocalGuildleveProjection(actorId, guildleve.slot, &guildleve);
 }
 
 std::optional<protocol::SubPacket> BuildLocalGuildleveClearPacket(std::uint32_t actorId, std::uint16_t slot)
@@ -2324,13 +2323,7 @@ std::optional<protocol::SubPacket> BuildLocalGuildleveClearPacket(std::uint32_t 
     {
         return std::nullopt;
     }
-    auto values = std::vector<protocol::map::SetActorPropertyValue>{ protocol::map::MakeSetActorPropertyUInt32(
-        hash::MurmurHash2("playerWork.questGuildleve[" + std::to_string(slot) + "]"), 0) };
-    for (auto& value : BuildLocalGuildleveWorkValues(slot, nullptr))
-    {
-        values.push_back(std::move(value));
-    }
-    return protocol::map::BuildSetActorPropertyValuesPacket(actorId, kQuestJournalTargetName, values, false, false);
+    return buildLocalGuildleveProjection(actorId, slot, nullptr);
 }
 
 LocalGuildlevePublisherSnapshot OpenLocalGuildlevePublisher(
@@ -3107,7 +3100,7 @@ std::optional<protocol::SubPacket> BuildRegionalGuildleveUpdatePacket(
         protocol::map::MakeSetActorPropertyByte(hash::MurmurHash2("work.guildleveDone" + suffix), guildleve.abandoned ? 1 : 0),
         protocol::map::MakeSetActorPropertyByte(hash::MurmurHash2("work.guildleveChecked" + suffix), guildleve.completed ? 1 : 0)
     };
-    return protocol::map::BuildSetActorPropertyValuesPacket(actorId, kQuestJournalTargetName, values, false, false);
+    return protocol::map::BuildSetActorPropertyValuesPacket(actorId, kGuildleveJournalTargetName, values, false, false);
 }
 
 std::optional<protocol::SubPacket> BuildRegionalGuildleveClearPacket(
@@ -3123,7 +3116,7 @@ std::optional<protocol::SubPacket> BuildRegionalGuildleveClearPacket(
         protocol::map::MakeSetActorPropertyByte(hash::MurmurHash2("work.guildleveDone" + suffix), 0),
         protocol::map::MakeSetActorPropertyByte(hash::MurmurHash2("work.guildleveChecked" + suffix), 0)
     };
-    return protocol::map::BuildSetActorPropertyValuesPacket(actorId, kQuestJournalTargetName, values, false, false);
+    return protocol::map::BuildSetActorPropertyValuesPacket(actorId, kGuildleveJournalTargetName, values, false, false);
 }
 
 } // namespace bahamut::map

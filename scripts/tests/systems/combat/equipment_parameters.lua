@@ -329,12 +329,14 @@ describe('equipment parameter projection', function()
     end
 
     it('fills the critical, support magic, defensive and Store TP slots', function()
-        local totals = totalsFor({
-            gear({
-                ids = { 15021, 15022, 15023, 15026, 15027, 15038, 15040, 15041, 15041, 15051 },
-                values = { 1, 2, 3, 4, 5, 6, 7, 2, 10, 9 },
-            }),
-        })
+        local totals = totalsFor(
+            {
+                gear(
+                    {
+                        ids = { 15021, 15022, 15023, 15026, 15027, 15038, 15040, 15041, 15041, 15051 },
+                        values = { 1, 2, 3, 4, 5, 6, 7, 2, 10, 9 },
+                    }),
+            })
         local expected = { 1, 2, 3, 4, 5, 6, 7, 12, 9 }
         for index = 1, 29 do
             assert(totals[index] == 0, 'slot ' .. index)
@@ -379,10 +381,11 @@ describe('equipment parameter projection', function()
     end)
 
     it('ignores conditional stats without a slot and unknown conditions', function()
-        assertAllZero(totalsFor({
-            conditional(16010, 1, 15052, -15),
-            conditional(16010, 1, 15036, 35),
-            conditional(16004, 1, 15018, 30),
-        }, true))
+        assertAllZero(totalsFor(
+            {
+                conditional(16010, 1, 15052, -15),
+                conditional(16010, 1, 15036, 35),
+                conditional(16004, 1, 15018, 30),
+            }, true))
     end)
 end)

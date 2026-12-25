@@ -18298,7 +18298,7 @@ TEST_CASE("Medicine lookups admit exactly the ids of their native family", "[map
     REQUIRE(built.Succeeded());
     LuaHostMapRuntime                   lua(host, BuildMapLuaStaticActorEntries(built.actors), {}, {});
     const std::array<std::uint32_t, 22> resource{ 3020001U, 3020002U, 3020003U, 3020006U, 3020007U, 3020008U, 3020009U, 3020010U, 3020011U, 3020101U, 3020102U, 3020103U, 3020105U, 3020106U, 3020107U, 3020108U, 3020109U, 3020110U, 3020201U, 3020202U, 3020203U, 3020204U };
-    const std::array<std::uint32_t, 18> attribute{ 3020511U, 3020512U, 3020513U, 3020514U, 3020515U, 3020516U, 3020517U, 3020521U, 3020522U, 3020523U, 3020524U, 3020525U, 3020526U, 3020527U, 3020528U, 3020529U, 3020536U, 3020537U };
+    const std::array<std::uint32_t, 21> attribute{ 3020511U, 3020512U, 3020513U, 3020514U, 3020515U, 3020516U, 3020517U, 3020518U, 3020519U, 3020520U, 3020521U, 3020522U, 3020523U, 3020524U, 3020525U, 3020526U, 3020527U, 3020528U, 3020529U, 3020536U, 3020537U };
     const std::array<std::uint32_t, 1>  tonic{ 3020412U };
     const std::array<std::uint32_t, 7>  harmful{ 3020301U, 3020302U, 3020303U, 3020304U, 3020306U, 3020307U, 3020308U };
     const std::array<std::uint32_t, 8>  cleanse{ 3020401U, 3020402U, 3020403U, 3020404U, 3020406U, 3020407U, 3020408U, 3020409U };
@@ -18307,7 +18307,7 @@ TEST_CASE("Medicine lookups admit exactly the ids of their native family", "[map
     {
         return std::find(ids.begin(), ids.end(), id) != ids.end();
     };
-    // Held rows (Dexterity, Expectorant, Lunar Curtain) and the enmity drops
+    // Held rows (Expectorant, Lunar Curtain) and the enmity drops
     // reach no typed lookup.
     for (std::uint32_t id = 3020000U; id < 3021000U; ++id)
     {

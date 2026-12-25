@@ -33,6 +33,7 @@
 #include "inventory/retainer_storage.h"
 #include "lua/lua_host_runtime.h"
 #include "map_runtime_internal.h"
+#include "map_runtime_inventory.h"
 #include "map_static_data.h"
 #include "protocol/byte_buffer.h"
 #include "protocol/game/s2c/0x0003_send_message.h"
@@ -777,6 +778,25 @@ TEST_CASE("Bazaar plans refuse equipped items and modified items and full invent
         CHECK_FALSE(plan.deleteDealingFor);
         CHECK(plan.copy.nextGeneratedServerItemIdFloor > plan.insertDealing->first);
     }
+}
+
+TEST_CASE("A rare item in the buyer's own Bazaar refuses a second copy", "[map][bazaar][map-runtime-bazaar]")
+{
+    auto seller = BzSeed("Rare Seller", 0, {}, { BzListed(12, kStackItem, 1, 20, 11) });
+    auto buyer  = BzSeed("Rare Buyer", 1000, {}, { BzListed(13, kStackItem, 1, 30, 11) });
+    seller.id   = 1;
+    buyer.id    = 2;
+    for (auto* core : { &seller, &buyer })
+    {
+        core->itemPackages[2].items[0].serverItemId = 20 + core->id;
+    }
+    auto       catalog = BzCatalog();
+    auto&      item    = catalog.front();
+    const auto request = BzTradeRequest(seller.id, 0, 20, 1, kStackItem);
+
+    CHECK(PrepareBazaarPurchase(buyer, seller, request, item, catalog.back()).pending);
+    item.isRare = true;
+    CHECK(PrepareBazaarPurchase(buyer, seller, request, item, catalog.back()).error == "buyer_inventory_full");
 }
 
 TEST_CASE("Another player's Bazaar package can be requested and nothing else", "[map][bazaar][database][map-runtime-bazaar]")
@@ -3328,4 +3348,169 @@ TEST_CASE("Player repair real sol2 spec passes for the request and Bazaar flows"
         FAIL(error.what());
     }
     world.reset();
+}
+
+namespace
+{
+
+// The zone registry with the Limsa market ward, which takes the low Bazaar tax.
+ZoneRegistry BzWardRegistry()
+{
+    auto zones  = MakeZoneRegistry();
+    auto ward   = MakeZone(134);
+    ward.isWard = true;
+    REQUIRE(zones.AddZone(ward) == ZoneRegistryError::None);
+    return zones;
+}
+
+// Makes the seller a market ward seller of the Limsa search.
+void BzStandInWards(Shop& shop)
+{
+    auto* session                              = shop.runtime.Sessions().GetSession(shop.sellerId);
+    session->zoneId                            = 134;
+    session->character->currentPrivateArea     = std::nullopt;
+    session->character->currentPrivateAreaType = 0;
+    session->character->vars.push_back({ "marketDistrict", 2, 0 });
+    // Deal told the zone about the seller sign.
+    static_cast<void>(shop.runtime.DrainPendingSessionSends(shop.sellerId));
+    static_cast<void>(shop.runtime.DrainPendingSessionSends(shop.buyerId));
+}
+
+struct BzSearchRow
+{
+    std::uint64_t listingId       = 0;
+    std::uint32_t price           = 0;
+    std::uint32_t listingQuantity = 0;
+    bool          setSale         = false;
+};
+
+std::vector<bahamut::protocol::SubPacket> BzSearchBuy(Shop& shop, std::uint32_t session, const BzSearchRow& row, std::uint32_t quantity)
+{
+    std::vector<std::uint8_t> payload(0x40, 0);
+    const auto                write = [&](std::size_t offset, std::uint64_t value, std::size_t width)
+    {
+        for (std::size_t i = 0; i != width; ++i)
+        {
+            payload[offset + i] = static_cast<std::uint8_t>(value >> (8 * i));
+        }
+    };
+    write(0x00, row.listingId, 8);
+    write(0x08, kStackItem, 4);
+    write(0x10, row.price, 4);
+    write(0x14, row.listingQuantity, 4);
+    write(0x18, quantity, 4);
+    write(0x1C, row.setSale ? 1 : 0, 1);
+    write(0x1D, 1, 1);
+    const auto packet = bahamut::protocol::MakeGameMessageSubPacket(0x01DE, session, payload);
+    REQUIRE(packet);
+    const auto result = ProcessClientPacket(shop.runtime, *packet);
+    REQUIRE(result.Succeeded());
+    return result.clientSends;
+}
+
+// A refusal is one message line and then the search close.
+void BzExpectSearchRefusal(const std::vector<bahamut::protocol::SubPacket>& sends, std::uint16_t textId)
+{
+    REQUIRE(sends.size() == 2U);
+    CHECK(sends[0].GameOpcode() == std::uint16_t{ 0x0166 });
+    CHECK((sends[0].payload[4] | (sends[0].payload[5] << 8)) == textId);
+    CHECK(sends[1].GameOpcode() == std::uint16_t{ 0x01E1 });
+}
+
+} // namespace
+
+TEST_CASE("Item search direct purchase charges the buyer a fee and closes the search", "[map][bazaar][search][item-search][database][map-runtime-bazaar]")
+{
+    FakeMapLuaRuntime lua;
+    lua.itemDataEntries = BzCatalog();
+    Shop shop(lua, BzSeed("Search Vendor", 200, { BzItem(0, kStackItem, 10) }), BzSeed("Search Shopper", 10000, {}), BzWardRegistry());
+    BzDispatch(lua, shop, shop.sellerId, kDealCommand, shop.DealParams(0, 12, 5, 1000), [&](const auto& handler)
+               {
+                   REQUIRE(handler(BzDealRequest(shop.sellerId, 0, 12, 5, 1000)).applied);
+               });
+    const BzSearchRow row{ shop.DisplayedId(kCharacterItemPackageBazaar, 0), 5000, 5 };
+
+    // Refused while the seller is outside the wards.
+    static_cast<void>(shop.runtime.DrainPendingSessionSends(shop.buyerId));
+    BzExpectSearchRefusal(BzSearchBuy(shop, shop.buyerId, row, 2), 25111);
+    BzStandInWards(shop);
+    BzExpectSearchRefusal(BzSearchBuy(shop, shop.buyerId, { row.listingId + 1000, 5000, 5 }, 2), 25111);
+    BzExpectSearchRefusal(BzSearchBuy(shop, shop.buyerId, { row.listingId, 4999, 5 }, 2), 25111);
+    BzExpectSearchRefusal(BzSearchBuy(shop, shop.buyerId, row, 0), 25111);
+    BzExpectSearchRefusal(BzSearchBuy(shop, shop.buyerId, row, 6), 25111);
+    BzExpectSearchRefusal(BzSearchBuy(shop, shop.sellerId, row, 2), 25111);
+    CHECK(BzGil(shop.Buyer()) == 10000);
+    CHECK(BzGil(shop.Seller()) == 200);
+    CHECK(BzTotalOf(shop.Seller(), kCharacterItemPackageBazaar, kStackItem) == 5);
+
+    const auto sends = BzSearchBuy(shop, shop.buyerId, row, 2);
+    REQUIRE(sends.size() > 1U);
+    CHECK(sends.back().GameOpcode() == std::uint16_t{ 0x01E1 });
+    CHECK(CountOpcode(sends, bahamut::protocol::MapServerOpcode::InventoryBeginChange) == 1U);
+    CHECK(BzGil(shop.Buyer()) == 7900);
+    CHECK(BzGil(shop.Seller()) == 2100);
+    CHECK(BzTotalOf(shop.Buyer(), kCharacterItemPackageNormal, kStackItem) == 2);
+    CHECK(BzTotalOf(shop.Seller(), kCharacterItemPackageBazaar, kStackItem) == 3);
+    BzExpectSaved(shop.Buyer(), shop.buyerId);
+    BzExpectSaved(shop.Seller(), shop.sellerId);
+
+    // The same request again echoes a row that no longer exists.
+    BzExpectSearchRefusal(BzSearchBuy(shop, shop.buyerId, row, 2), 25111);
+    CHECK(BzGil(shop.Buyer()) == 7900);
+    shop.Finish();
+}
+
+TEST_CASE("Item search direct purchase takes the fee and the tax from a ward sale", "[map][bazaar][search][item-search][database][map-runtime-bazaar]")
+{
+    FakeMapLuaRuntime lua;
+    lua.itemDataEntries = BzCatalog();
+    Shop shop(lua, BzSeed("Search Dealer", 200, { BzItem(0, kStackItem, 1) }), BzSeed("Search Patron", 20000, {}), BzWardRegistry());
+    BzDispatch(lua, shop, shop.sellerId, kDealCommand, shop.DealParams(0, 12, 1, 10000), [&](const auto& handler)
+               {
+                   REQUIRE(handler(BzDealRequest(shop.sellerId, 0, 12, 1, 10000)).applied);
+               });
+    BzStandInWards(shop);
+    const BzSearchRow row{ shop.DisplayedId(kCharacterItemPackageBazaar, 0), 10000, 1 };
+
+    const auto sends = BzSearchBuy(shop, shop.buyerId, row, 1);
+    REQUIRE(sends.size() > 1U);
+    CHECK(BzGil(shop.Buyer()) == 20000 - 10500);
+    CHECK(BzGil(shop.Seller()) == 200 + 9500);
+    CHECK(BzGil(shop.Buyer()) + BzGil(shop.Seller()) == 20200 - 1000);
+    BzExpectSaved(shop.Buyer(), shop.buyerId);
+    BzExpectSaved(shop.Seller(), shop.sellerId);
+    shop.Finish();
+}
+
+TEST_CASE("Item search direct purchase caps the fee and sells a lot only whole", "[map][bazaar][search][item-search][database][map-runtime-bazaar]")
+{
+    FakeMapLuaRuntime lua;
+    lua.itemDataEntries     = BzCatalog();
+    const std::uint32_t gil = GENERATE(103999U, 104001U);
+    Shop                shop(lua, BzSeed("Search Lot", 200, { BzItem(0, kStackItem, 5) }), BzSeed("Search Rich", gil, {}), BzWardRegistry());
+    BzDispatch(lua, shop, shop.sellerId, kDealCommand, shop.DealParams(0, 13, 5, 100000), [&](const auto& handler)
+               {
+                   REQUIRE(handler(BzDealRequest(shop.sellerId, 0, 13, 5, 100000)).applied);
+               });
+    BzStandInWards(shop);
+    const BzSearchRow row{ shop.DisplayedId(kCharacterItemPackageBazaar, 0), 100000, 5, true };
+
+    BzExpectSearchRefusal(BzSearchBuy(shop, shop.buyerId, row, 2), 25111);
+    const auto sends = BzSearchBuy(shop, shop.buyerId, row, 5);
+    if (gil < 104000U)
+    {
+        BzExpectSearchRefusal(sends, 40252);
+        CHECK(BzGil(shop.Buyer()) == gil);
+        CHECK(BzGil(shop.Seller()) == 200);
+    }
+    else
+    {
+        CHECK(BzGil(shop.Buyer()) == 1);
+        CHECK(BzGil(shop.Seller()) == 95200);
+        CHECK(BzPack(shop.Seller(), kCharacterItemPackageBazaar).items.empty());
+        CHECK(BzTotalOf(shop.Buyer(), kCharacterItemPackageNormal, kStackItem) == 5);
+    }
+    BzExpectSaved(shop.Buyer(), shop.buyerId);
+    BzExpectSaved(shop.Seller(), shop.sellerId);
+    shop.Finish();
 }

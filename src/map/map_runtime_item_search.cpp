@@ -1,11 +1,16 @@
 #include "map_runtime.h"
 
+#include "actor/player_init.h"
+#include "actor/system_actor_spawn.h"
 #include "inventory/bazaar.h"
 #include "map_packet_processor.h"
 #include "map_runtime_internal.h"
+#include "map_runtime_inventory.h"
+#include "protocol/game/c2s/0x0003_chat.h"
 #include "protocol/game/c2s/0x01d8_item_search_list_request.h"
 #include "protocol/game/c2s/0x01d9_item_search_price_request.h"
 #include "protocol/game/c2s/0x01da_item_search_history_request.h"
+#include "protocol/game/c2s/0x01de_item_search_purchase_request.h"
 #include "protocol/game/c2s/0x01df_item_search_text_request.h"
 #include "protocol/game/s2c/0x01d7_item_search_results_begin.h"
 #include "protocol/game/s2c/0x01d8_item_search_results_body.h"
@@ -14,6 +19,7 @@
 #include "protocol/game/s2c/0x01db_retainer_result_body.h"
 #include "protocol/game/s2c/0x01dc_retainer_result_update.h"
 #include "protocol/game/s2c/0x01dd_retainer_search_history.h"
+#include "protocol/game/s2c/0x01e1_item_search_close.h"
 #include "protocol/opcodes.h"
 
 #include <algorithm>
@@ -38,25 +44,29 @@ struct MarketSeller
     std::uint32_t     districtIndex = 0;
 };
 
+// The city selector of the requester's region, or 0.
+// xivl-decomp:docs/net/item-search-market-districts.md#city-selector
+std::uint32_t HomeCity(const ZoneRegistry& zones, const MapSession& requester)
+{
+    const ZoneDefinition* zone   = zones.GetZone(requester.zoneId);
+    const std::uint32_t   region = zone ? zone->regionId : 0U;
+    return region == 101 || region == 202   ? 202U
+           : region == 103 || region == 204 ? 204U
+           : region == 104 || region == 205 ? 205U
+                                            : 0U;
+}
+
 // The one place that decides whose listings a search covers: players standing in
 // the market wards of the requester's own city, under the district they entered by.
 // The city scope is an unruled choice. Districts without a client name are left out.
 std::vector<MarketSeller> MarketSellers(const MapSessionContainer& sessions, const ZoneRegistry& zones, const MapSession& requester, std::uint32_t city)
 {
-    // City selectors: xivl-decomp:docs/net/item-search-market-districts.md#city-selector
-    const std::uint32_t wardZone = city == 202   ? 134U
-                                   : city == 204 ? 160U
-                                   : city == 205 ? 180U
-                                                 : 0U;
-    // The region-to-selector mapping is the client's, from the same section.
-    const ZoneDefinition*     zone   = zones.GetZone(requester.zoneId);
-    const std::uint32_t       region = zone ? zone->regionId : 0U;
-    const std::uint32_t       home   = region == 101 || region == 202   ? 202U
-                                       : region == 103 || region == 204 ? 204U
-                                       : region == 104 || region == 205 ? 205U
-                                                                        : 0U;
+    const std::uint32_t       wardZone = city == 202   ? 134U
+                                         : city == 204 ? 160U
+                                         : city == 205 ? 180U
+                                                       : 0U;
     std::vector<MarketSeller> sellers;
-    if (wardZone == 0 || city != home)
+    if (wardZone == 0 || city != HomeCity(zones, requester))
     {
         return sellers;
     }
@@ -82,7 +92,9 @@ std::vector<MarketSeller> MarketSellers(const MapSessionContainer& sessions, con
 
 struct MarketListing
 {
-    std::uint32_t                     itemId = 0;
+    std::uint32_t                     itemId          = 0;
+    std::uint32_t                     sellerSessionId = 0;
+    std::uint16_t                     slot            = 0;
     protocol::map::ItemSearchPriceRow row;
 };
 
@@ -98,9 +110,10 @@ std::vector<MarketListing> MarketListings(const MapSessionContainer& sessions, c
         {
             continue;
         }
-        for (const auto& item : package->items)
+        for (std::size_t slot = 0; slot < package->items.size(); ++slot)
         {
-            if (!item.dealing || item.quantity == 0 || item.quality == 0)
+            const auto& item = package->items[slot];
+            if (!item.dealing || item.serverItemId == 0 || item.quantity == 0 || item.quality == 0)
             {
                 continue;
             }
@@ -122,6 +135,9 @@ std::vector<MarketListing> MarketListings(const MapSessionContainer& sessions, c
             }
             MarketListing listing;
             listing.itemId            = item.itemId;
+            listing.sellerSessionId   = seller.session->sessionId;
+            listing.slot              = static_cast<std::uint16_t>(slot);
+            listing.row.listingId     = item.serverItemId;
             listing.row.itemId        = item.itemId;
             listing.row.districtIndex = seller.districtIndex;
             listing.row.price         = static_cast<std::int32_t>(price);
@@ -197,14 +213,103 @@ void AppendItemList(MapSessionPlan& plan, std::uint32_t actorId, const std::vect
     Append(plan, protocol::map::BuildItemSearchResultsEndPacket(actorId));
 }
 
+// The fee the client adds to its displayed price.
+// xivl-decomp:docs/net/item-search-market-districts.md#direct-purchase-checks
+std::uint32_t PurchaseFee(std::uint32_t price)
+{
+    return std::min(price / 20U, 4000U);
+}
+
 } // namespace
+
+std::string MapRuntime::PurchaseFromItemSearch(std::uint32_t sessionId, const protocol::map::ItemSearchPurchaseRequest& request)
+{
+    if (!luaRuntime_ || outerGenericVars_)
+    {
+        return "unavailable";
+    }
+    // Catalog reads come first so no session pointer is held across them.
+    const auto item  = luaRuntime_->FindItemData(request.itemId);
+    const auto gil   = luaRuntime_->FindItemData(kGilItemId);
+    auto*      buyer = sessions_.GetSession(sessionId);
+    if (!item || !gil || !buyer || !buyer->character || !buyer->zoneInComplete || !AirshipInventoryReady(*buyer) || buyer->activeTradeTransaction)
+    {
+        return "unavailable";
+    }
+
+    // The echoed listing id only selects among the listings a search would show.
+    const auto listings = MarketListings(sessions_, zoneRegistry_, *buyer, HomeCity(zoneRegistry_, *buyer));
+    const auto listing  = std::find_if(listings.begin(), listings.end(), [&](const auto& value)
+                                       {
+                                          return value.row.listingId == request.listingId;
+                                       });
+    if (listing == listings.end() || listing->itemId != request.itemId || listing->row.price != request.price ||
+        listing->row.quantity != request.listingQuantity || listing->row.setSale != request.setSale ||
+        listing->row.quality != request.quality)
+    {
+        return "stale_listing";
+    }
+    const auto listed = static_cast<std::uint32_t>(listing->row.quantity);
+    if (request.quantity == 0 || request.quantity > listed || (listing->row.setSale && request.quantity != listed))
+    {
+        return "invalid_quantity";
+    }
+    auto* seller = sessions_.GetSession(listing->sellerSessionId);
+    if (!seller || !seller->character || seller == buyer || !AirshipInventoryReady(*seller) || seller->activeTradeTransaction)
+    {
+        return "unavailable";
+    }
+
+    const auto price = static_cast<std::uint32_t>(listing->row.price);
+    const auto total = request.quantity == listed ? price : request.quantity * (price / listed);
+
+    MapLuaBazaarPurchaseRequest purchase;
+    purchase.sellerActorId = seller->character->id;
+    purchase.packageId     = kCharacterItemPackageBazaar;
+    purchase.slot          = listing->slot;
+    purchase.quantity      = request.quantity;
+    purchase.quotedTotal   = total;
+    purchase.itemId        = request.itemId;
+    const auto* zone    = zoneRegistry_.GetZone(seller->zoneId);
+    auto        pending = PrepareBazaarPurchase(*buyer->character, *seller->character, purchase, *item, *gil, BazaarTaxPercent(zone && (zone->isInn || zone->isWard)), PurchaseFee(total));
+    if (!pending.pending)
+    {
+        return pending.error;
+    }
+    if ((buyer->synthesisTransaction && !buyer->synthesisTransaction->transaction.PreservesClaims(pending.buyerCopy)) ||
+        (seller->synthesisTransaction && !seller->synthesisTransaction->transaction.PreservesClaims(pending.sellerCopy)))
+    {
+        return "unavailable";
+    }
+
+    BazaarPurchaseTransaction transaction;
+    transaction.buyerBefore       = *buyer->character;
+    transaction.sellerBefore      = *seller->character;
+    transaction.buyerAfter        = pending.buyerCopy;
+    transaction.sellerAfter       = pending.sellerCopy;
+    transaction.buyerChanges      = pending.buyerChanges;
+    transaction.sellerChanges     = pending.sellerChanges;
+    transaction.listingInstanceId = pending.listing.serverItemId;
+    transaction.quantity          = purchase.quantity;
+    transaction.total             = total;
+
+    const auto reserved                               = std::max(transaction.buyerAfter.nextGeneratedServerItemIdFloor, transaction.sellerAfter.nextGeneratedServerItemIdFloor);
+    buyer->character->nextGeneratedServerItemIdFloor  = std::max(buyer->character->nextGeneratedServerItemIdFloor, reserved);
+    seller->character->nextGeneratedServerItemIdFloor = std::max(seller->character->nextGeneratedServerItemIdFloor, reserved);
+    const auto settled                                = Inventory().SettleBazaar(transaction,
+                                                                                 { buyer->sessionId, buyer->registrationGeneration, buyer->worldRegistrationGeneration },
+                                                                                 { seller->sessionId, seller->registrationGeneration, seller->worldRegistrationGeneration },
+                                                                                 std::move(pending));
+    return settled.applied ? std::string() : settled.error;
+}
 
 std::optional<MapRuntimeResult> MapRuntime::ProcessItemSearchRequest(const protocol::SubPacket& packet)
 {
     using Opcode      = protocol::MapClientOpcode;
     const auto opcode = static_cast<Opcode>(packet.GameOpcode().value_or(0));
     if (opcode != Opcode::ItemSearchListRequest && opcode != Opcode::ItemSearchTextRequest &&
-        opcode != Opcode::ItemSearchPriceRequest && opcode != Opcode::ItemSearchHistoryRequest)
+        opcode != Opcode::ItemSearchPriceRequest && opcode != Opcode::ItemSearchHistoryRequest &&
+        opcode != Opcode::ItemSearchPurchaseRequest)
     {
         return std::nullopt;
     }
@@ -307,6 +412,39 @@ std::optional<MapRuntimeResult> MapRuntime::ProcessItemSearchRequest(const proto
             }
         }
         Append(plan, protocol::map::BuildRetainerResultUpdatePacket(actorId));
+    }
+    else if (opcode == Opcode::ItemSearchPurchaseRequest)
+    {
+        const auto request = protocol::map::ParseItemSearchPurchaseRequestPacket(packet);
+        if (!request)
+        {
+            plan.error = MapSessionError::InvalidPacket;
+            return run();
+        }
+        const std::uint32_t sessionId = packet.header.sourceId;
+        const std::string   error     = PurchaseFromItemSearch(sessionId, *request);
+        // CALIBRATION: a refusal answers with the Bazaar trade refusal lines.
+        // An unconfirmed save may have committed, so the inventory reload reports it.
+        if (!error.empty() && error != "purchase_unknown")
+        {
+            const std::uint16_t textId  = error == "insufficient_gil" ? std::uint16_t{ 40252 }  // INSUFFICIENT_GIL
+                                                                      : std::uint16_t{ 25111 }; // TRANSACTION_FAILED
+            auto                message = SendGameMessage(sessionId, kWorldMasterActorId, kWorldMasterActorId, textId, protocol::map::kMessageTypeSystem);
+            AppendPendingSessionSends(sessionId, std::move(message.clientSends));
+        }
+        // INFERRED: 0x01E1 ends every answer. The client arms no reply wait and closes
+        // itself only in a private market area of the listing's district, which the
+        // one market area type here never is.
+        // xivl-decomp:docs/net/item-search-exchange.md#after-the-send
+        auto close = protocol::map::BuildItemSearchClosePacket(actorId);
+        if (!close)
+        {
+            plan.error = MapSessionError::PacketBuildFailed;
+            return run();
+        }
+        AppendPendingSessionSends(sessionId, { std::move(*close) });
+        // Drained here so the close follows the inventory updates.
+        plan.clientSends = DrainPendingSessionSends(sessionId);
     }
     else
     {

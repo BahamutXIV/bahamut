@@ -24,6 +24,7 @@ inline constexpr std::size_t kItemSearchPriceRowsPerPacket = 7;
 
 struct ItemSearchPriceRow
 {
+    std::uint64_t listingId     = 0; // not displayed, echoed by a direct purchase
     std::uint32_t itemId        = 0;
     std::uint32_t districtIndex = 0;
     std::int32_t  price         = 0; // whole listing

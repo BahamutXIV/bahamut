@@ -94,6 +94,7 @@ enum class MapClientOpcode : std::uint16_t
     ItemSearchHistoryRequest  = 0x01DA,
     PlayerSearchProfile       = 0x01DC,
     PlayerSearchRequest       = 0x01DD,
+    ItemSearchPurchaseRequest = 0x01DE,
     ItemSearchTextRequest     = 0x01DF
 };
 

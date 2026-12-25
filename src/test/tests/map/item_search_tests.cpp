@@ -203,6 +203,8 @@ TEST_CASE("item search price rows carry the listing and are ordered by unit pric
     {
         return ReadUInt32At(body, 0x10 + index * 0x80 + offset);
     };
+    CHECK(row(0, 0x00) == 3U);
+    CHECK(row(0, 0x04) == 0U);
     CHECK(row(0, 0x08) == kSwordItem);
     CHECK(row(0, 0x0C) == 1U);
     CHECK(row(0, 0x10) == 100U);
@@ -238,6 +240,16 @@ TEST_CASE("item search history ends without rows", "[map][search][item-search]")
     REQUIRE(Opcodes(packets) == std::vector<std::uint16_t>{ 0x01DD });
     CHECK(packets[0].payload[0x0C] == 0);
     CHECK(packets[0].payload[0x0E] == 2);
+}
+
+TEST_CASE("item search purchase answers a listing that is not there with a refusal and a close", "[map][search][item-search]")
+{
+    Market market({});
+    // Without a gil entry the request would stop before the listing lookup.
+    market.primed.luaRuntime.itemDataEntries.push_back(Catalog(1000001, "Gil", 0, 0));
+    static_cast<void>(market.primed.runtime.DrainPendingSessionSends(0x100));
+    const auto packets = market.Request(0x01DE, 64, { { 0, 77 }, { 8, kSwordItem }, { 24, 1 } });
+    CHECK(Opcodes(packets) == std::vector<std::uint16_t>{ 0x0166, 0x01E1 });
 }
 
 TEST_CASE("item search price rows refuse a zero quantity", "[map][search][item-search]")

@@ -15,6 +15,7 @@ namespace support = bahamut::protocol::game::support;
 
 using support::MakeMapServerPacket;
 using support::WriteUInt32At;
+using support::WriteUInt64At;
 
 std::optional<SubPacket> BuildRetainerResultBodyPacket(
     std::uint32_t                       sourceActorId,
@@ -31,6 +32,7 @@ std::optional<SubPacket> BuildRetainerResultBodyPacket(
     for (const ItemSearchPriceRow& row : rows)
     {
         if (row.quantity < 1 ||
+            !WriteUInt64At(payload, base, row.listingId) ||
             !WriteUInt32At(payload, base + 0x08, row.itemId) ||
             !WriteUInt32At(payload, base + 0x0C, row.districtIndex) ||
             !WriteUInt32At(payload, base + 0x10, static_cast<std::uint32_t>(row.price)) ||

@@ -120,7 +120,7 @@ Regenerate with `python -m tools.codegen.build_opcode_reference`.
 | `0x01DB` |  |  |
 | `0x01DC` | PlayerSearchProfile | [`src/common/protocol/game/c2s/0x01dc_player_search_profile.h`](../../src/common/protocol/game/c2s/0x01dc_player_search_profile.h) |
 | `0x01DD` | PlayerSearchRequest | [`src/common/protocol/game/c2s/0x01dd_player_search_request.h`](../../src/common/protocol/game/c2s/0x01dd_player_search_request.h) |
-| `0x01DE` |  |  |
+| `0x01DE` | ItemSearchPurchaseRequest | [`src/common/protocol/game/c2s/0x01de_item_search_purchase_request.h`](../../src/common/protocol/game/c2s/0x01de_item_search_purchase_request.h) |
 | `0x01DF` | ItemSearchTextRequest | [`src/common/protocol/game/c2s/0x01df_item_search_text_request.h`](../../src/common/protocol/game/c2s/0x01df_item_search_text_request.h) |
 
 ## Map clientbound

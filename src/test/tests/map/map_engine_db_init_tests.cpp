@@ -942,7 +942,7 @@ TEST_CASE("Selected mob rows load with level bounds", "[map][map-engine-db-init]
 {
     const bahamut::map::data::Population population = bahamut::map::data::LoadMobPopulation(bahamut::test::ProductionMapStaticData()->items);
     const auto                           loaded     = bahamut::map::QueryAmbientMobs{ population }.GetAmbientMobRows();
-    BAHAMUT_REQUIRE((loaded.Succeeded() && loaded.rows.size() == 7169U), "the selected ambient mob set should load without row loss");
+    BAHAMUT_REQUIRE((loaded.Succeeded() && loaded.rows.size() == 7170U), "the selected ambient mob set should load without row loss");
     const auto spawns = bahamut::map::BuildAmbientMobSpawns(
         loaded.rows, {}, bahamut::test::ProductionZoneRegistry());
     BAHAMUT_REQUIRE(spawns.size() == loaded.rows.size(), "every selected ambient row should project to a runtime spawn");

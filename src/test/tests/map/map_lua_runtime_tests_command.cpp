@@ -9975,6 +9975,10 @@ void TestMapRuntimeCraftCommandEntryAndCleanup()
     hammerCatalog.maxStack   = 1;
     hammerCatalog.mainSkill  = 30;
     hammerCatalog.durability = 97600;
+    // The bag holds no repair material.
+    hammerCatalog.isRepairable       = true;
+    hammerCatalog.repairItem         = 10001006;
+    hammerCatalog.repairItemQuantity = 1;
 
     bahamut::map::LuaHostMapRuntime luaRuntime(
         host,
@@ -10103,6 +10107,11 @@ void TestMapRuntimeCraftCommandEntryAndCleanup()
         afterRepair != nullptr &&
         !afterRepair->eventCoroutineWait.has_value() &&
         afterRepair->currentEventOwner == 0;
+    const bool missingMaterialReported = std::ranges::any_of(
+        repairResult.luaRuntimeStatus.runtimeActions, [](const bahamut::map::MapLuaRuntimeAction& action)
+        {
+            return action.kind == bahamut::map::MapLuaRuntimeActionKind::SendGameMessage && action.textId == 40241U;
+        });
 
     bool materiaCommandsInactive = true;
     for (const std::uint16_t commandId : std::array<std::uint16_t, 2>{ 22015U, 22016U })
@@ -10204,6 +10213,7 @@ void TestMapRuntimeCraftCommandEntryAndCleanup()
     BAHAMUT_REQUIRE(cancelCleaned, "cancelling a parked craft should clear the coroutine, actor state, music, and event");
     BAHAMUT_REQUIRE(brokenToolRejected, "a zero-condition tool should end the command without opening a modal");
     BAHAMUT_REQUIRE(repairResolvedCleanly, "self-repair should resolve its item reference through CraftCommand and end cleanly");
+    BAHAMUT_REQUIRE(missingMaterialReported, "self-repair without its material should report row 40241");
     BAHAMUT_REQUIRE(materiaCommandsInactive, "unready materia commands should end without opening synthesis or retaining a craft transaction");
     BAHAMUT_REQUIRE(materializeRefused, "enabled own-conversion must refuse an ineligible reference without a result or inventory operation");
     BAHAMUT_REQUIRE(catalogCraftCommandsCleaned, "every catalog CraftCommand id should receive craft teardown");
@@ -14750,6 +14760,11 @@ TEST_CASE("Map runtime logout command counts down for an engaged player", "[map]
     SECTION("a failed widget stays")
     {
         requireClosed(answer(tail(false, std::nullopt)), false);
+    }
+    SECTION("a disconnect during the count ends the session")
+    {
+        CHECK(runtime.ProcessSessionEnd({ 0x100 }).Succeeded());
+        CHECK(runtime.Sessions().GetSession(0x100) == nullptr);
     }
     SECTION("death during the count still closes on the answer")
     {

@@ -39,10 +39,9 @@ function commandObject.onEventStarted(player, actor, triggerName, itemReference,
         return
     end
 
-    local itemData = getItemData(stack.itemId)
-    if itemData == nil or itemData.isRepairable ~= true then
-        player:sendMessage(bahamut.messageType.SYSTEM_ERROR, '[Repair] ',
-            'That item cannot be repaired.')
+    local refusal = bahamut.crafting.selfRepairRefusal(player, stack, getItemData(stack.itemId))
+    if refusal ~= nil then
+        player:sendGameMessage(player, getWorldMaster(), refusal, bahamut.messageType.SYSTEM)
         player:endEvent()
         return
     end

@@ -2846,7 +2846,7 @@ class DbToolTests(unittest.TestCase):
             if line.startswith(prefix):
                 row = line[len(prefix) : line.rindex(")")].split(", ")
                 seeded[int(row[0])] = row
-        self.assertEqual(len(module.CHANGES), 32)
+        self.assertEqual(len(module.CHANGES), 44)
         for action_id, column, previous, value in module.CHANGES:
             self.assertEqual(int(seeded[action_id][columns[column]]), value)
             self.assertNotEqual(previous, value)

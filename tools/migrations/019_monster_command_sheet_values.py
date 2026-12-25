@@ -25,6 +25,21 @@ SKILL_TP_COSTS = (
     (23311, 0, 1000),
     (23312, 0, 1000),
     (23315, 0, 1000),
+    (23526, 1000, 0),
+    (23528, 1000, 0),
+    (23530, 1000, 0),
+)
+# Ability rows no live behaviour was found to use.
+ABILITY_CAST_TIMES = (
+    (23012, 3000, 2000),
+    (23017, 3000, 1000),
+    (23018, 3000, 1000),
+    (23019, 3000, 1000),
+    (23046, 3000, 2000),
+    (23133, 3000, 0),
+    (23142, 3000, 2000),
+    (23152, 3000, 2000),
+    (23223, 3000, 0),
 )
 # Mob skills seeded at 3000 ms whose sheet cast time is 0.
 INSTANT_SKILLS = (
@@ -48,7 +63,7 @@ INSTANT_SKILLS = (
 CHANGES = (
     tuple(
         (action_id, "cast_time", previous, value)
-        for action_id, previous, value in SPELL_CAST_TIMES
+        for action_id, previous, value in SPELL_CAST_TIMES + ABILITY_CAST_TIMES
     )
     + tuple(
         (action_id, "tp_cost", previous, value)

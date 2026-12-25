@@ -213,8 +213,10 @@ withdrawn or sold.
 
 The listing window shows a surcharge percent from
 `charaWork.eventSave.bazaarTax`. Every arrival and peer spawn sends 5 for a
-character in an inn room and 10 for one elsewhere, the split read from
+character in an inn room or a market ward and 10 for one elsewhere. The inn room
+split is read from
 `xivl-captures:studies/property-stream-hash-catalog/derived/property-records.csv`.
+The ward value is CALIBRATION.
 The value is display only. Settlement charges the listed total and deducts nothing.
 
 A purchase quotes and settles from live state. The native handler reprices the

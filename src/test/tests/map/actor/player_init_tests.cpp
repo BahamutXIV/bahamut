@@ -1036,7 +1036,7 @@ TEST_CASE("Player init lowers the bazaar tax in an inn room", "[map][player-init
     const bahamut::map::CharacterCore    character = MakeCharacter();
     const bool                           isInn     = GENERATE(false, true);
     bahamut::map::PlayerInitSessionFacts facts;
-    facts.isInn = isInn;
+    facts.lowBazaarTax = isInn;
 
     for (const bahamut::map::PlayerInitPlan& plan : { bahamut::map::BuildInitialPlayerInitPlan(character, 1000, facts),
                                                       bahamut::map::BuildPeerPlayerInitPlan(character, 1000, nullptr, isInn) })

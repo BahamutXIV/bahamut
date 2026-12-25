@@ -13,14 +13,14 @@ namespace bahamut::map
 
 inline constexpr std::string_view kGetMapZoneDefinitionsSql =
     "SELECT id, zone_name, place_name, region_id, class_path, day_music, night_music, battle_music, "
-    "is_isolated, is_inn, can_ride_chocobo, can_stealth, is_instance_raid, load_nav_mesh "
+    "is_isolated, is_inn, can_ride_chocobo, can_stealth, is_instance_raid, load_nav_mesh, is_ward "
     "FROM zones "
     "WHERE zone_name IS NOT NULL AND server_ip = ? AND server_port = ? "
     "ORDER BY id";
 
 inline constexpr std::string_view kGetAllMapZoneDefinitionsSql =
     "SELECT id, zone_name, place_name, region_id, class_path, day_music, night_music, battle_music, "
-    "is_isolated, is_inn, can_ride_chocobo, can_stealth, is_instance_raid, load_nav_mesh "
+    "is_isolated, is_inn, can_ride_chocobo, can_stealth, is_instance_raid, load_nav_mesh, is_ward "
     "FROM zones "
     "WHERE zone_name IS NOT NULL "
     "ORDER BY id";

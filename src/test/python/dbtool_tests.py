@@ -2360,6 +2360,48 @@ class DbToolTests(unittest.TestCase):
         )
         self.assertIn("`clear_seconds` int unsigned NOT NULL DEFAULT 0", sql)
 
+    def test_zone_ward_flag_migration_marks_the_seeded_wards_once(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "029_zone_ward_flag.py"
+        )
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.statements: list[tuple[str, tuple]] = []
+                self.added = False
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if query.startswith(("ALTER TABLE", "UPDATE")):
+                    self.statements.append((query, params))
+                    self.added = True
+                elif "information_schema.columns" in query:
+                    self.row = (1,) if self.added else None
+                else:
+                    self.row = (1,)
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertIn("AFTER `is_inn`", cursor.statements[0][0])
+        self.assertFalse(module.needs_to_run(cursor))
+
+        sql = (REPO_ROOT / "sql" / "zones.sql").read_text(encoding="utf-8")
+        columns = re.findall(r"^  `(\w+)`", sql, flags=re.MULTILINE)
+        ward_column = columns.index("is_ward")
+        seeded = set()
+        for row in re.findall(
+            r"^INSERT INTO zones VALUES \((.*)\);$", sql, re.MULTILINE
+        ):
+            values = re.findall(r"'(?:[^']|'')*'|[^,\s]+", row)
+            if values[ward_column] == "1":
+                seeded.add(int(values[0]))
+        self.assertEqual(seeded, set(cursor.statements[1][1]))
+
     def test_gear_visibility_migration_adds_missing_columns_once(self) -> None:
         module = dbtool.LoadMigrationModule(
             REPO_ROOT / "tools" / "migrations" / "017_chara_gear_visibility.py"

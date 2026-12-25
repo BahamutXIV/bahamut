@@ -544,7 +544,8 @@ after the tag and fills its eight buttons from the ids, with 0 for an empty one
 `player:getGuildleveHistoryIds()` lists the Failed and claimed Completed
 entries in journal slot order, the same entries the publisher's history bonus
 counts. Listing those entries in that order is an inference, since the client
-fixes neither.
+fixes neither. Local leve ids are left out of the reply. The client can draw
+ids above 120000, but no evidence shows whether retail history held them.
 
 `startGuildleve`, objective progress, `endGuildleve`, and `abandonGuildleve`
 resolve the exact character, slot, Guildleve identity, and attempt under a

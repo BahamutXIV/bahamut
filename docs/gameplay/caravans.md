@@ -54,4 +54,10 @@ Each loaded participant is sent the same steps, and one that loads after the
 owner takes steps 40 and 70 with the next update. Abandonment and owner zone
 exit send no closing step, so the client shows its own abandon banner. The
 moment each step is sent is an inference from the client's handling, and no
-retail capture covers it.
+retail packet capture covers it.
+
+One era video shows the completion banner at arrival
+(`xivl-captures:studies/grand-company-caravan-escort-video-breakdown/derived/evidence-map.md`,
+Observed order). It also shows participants staying at the destination for the
+reward talk and an optional return prompt. Bahamut closes the run and returns
+participants at once.

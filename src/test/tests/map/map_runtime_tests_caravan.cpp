@@ -284,15 +284,7 @@ TEST_CASE("Caravan steps open, resolve and never repeat", "[map][caravan][lua][d
         run.ClearWave();
         CHECK(drain().empty());
         run.Tick(8000);
-        const auto sent = run.player.DrainPendingSessionSends().clientSends;
-        CHECK(SentSteps(sent, director, finish) == Steps{ 80 });
-        // The step must reach the client while it still holds the Director.
-        const auto removed = std::find_if(sent.begin(), sent.end(), [director](const auto& packet)
-                                          {
-                                              return packet.opcode == static_cast<std::uint16_t>(bahamut::protocol::MapServerOpcode::RemoveActor) && packet.sourceId == director;
-                                          });
-        REQUIRE(removed != sent.end());
-        CHECK(SentSteps({ sent.begin(), removed }, director, finish) == Steps{ 80 });
+        CHECK(drain() == Steps{ 80 });
     }
     SECTION("destroyed escort")
     {

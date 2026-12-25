@@ -898,6 +898,53 @@ TEST_CASE("Mount family and rental expiry reach visible peers", "[map][mount][ma
     CHECK_FALSE(received(seen, bahamut::protocol::MapServerOpcode::SetHasChocobo));
 }
 
+TEST_CASE("Passive recovery and TP decay reach visible peers", "[map][map-runtime-actor-lifecycle]")
+{
+    std::vector<bahamut::test::TestChar> characters;
+    auto                                 first  = MakeCharacter();
+    auto                                 second = first;
+    second.id                                   = 0x200U;
+    second.name                                 = "Naoki";
+    characters.push_back(bahamut::test::TestChar::Create(std::move(first)));
+    characters.push_back(bahamut::test::TestChar::Create(std::move(second)));
+    bahamut::map::ZoneRegistry     zones = MakeZoneRegistry();
+    bahamut::map::SeededMapRuntime runtime(zones);
+    PrimeLoggedInRuntime(runtime);
+    PrimeSecondSession(characters, runtime, 0x200);
+    for (const std::uint32_t sessionId : { 0x100U, 0x200U })
+    {
+        const auto arrived = BuildZoneInCompletePacket(sessionId, 1, 0);
+        REQUIRE(arrived.has_value());
+        REQUIRE(ProcessClientPacket(runtime, *arrived).Succeeded());
+    }
+    auto* owner    = runtime.Sessions().GetSession(0x100);
+    auto* observer = runtime.Sessions().GetSession(0x200);
+    REQUIRE(owner != nullptr);
+    REQUIRE(observer != nullptr);
+    observer->knownPlayerActorIds = { owner->ActorId() };
+    static_cast<void>(runtime.DrainPendingSessionSends(0x100));
+    static_cast<void>(runtime.DrainPendingSessionSends(0x200));
+
+    const auto quickStates = [owner](const auto& packets)
+    {
+        return std::count_if(packets.begin(), packets.end(), [owner](const auto& packet)
+                             {
+                                 return packet.header.sourceId == owner->ActorId() &&
+                                        bahamut::protocol::map::IsSetActorPropertyTarget(packet, "charaWork/stateAtQuicklyForAll");
+                             });
+    };
+    owner->character->actorState       = bahamut::protocol::map::kSetActorStatePassive;
+    owner->character->parameters.hpMax = 100;
+    owner->SetHp(1);
+    runtime.TickPassiveRegen(1000U);
+    CHECK(quickStates(runtime.DrainPendingSessionSends(0x200)) == 1);
+    CHECK(quickStates(runtime.DrainPendingSessionSends(0x100)) == 1);
+
+    owner->character->parameters.tp = 250;
+    runtime.TickPassiveTpDecay(2000U);
+    CHECK(quickStates(runtime.DrainPendingSessionSends(0x200)) == 1);
+}
+
 TEST_CASE("Tool draw and sheathe publish state and position to visible peers", "[map][gathering][crafting][map-runtime-actor-lifecycle]")
 {
     std::vector<bahamut::test::TestChar> characters;

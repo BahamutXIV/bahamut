@@ -35,6 +35,16 @@ half up and happens before equipment. A one-millionth epsilon keeps exact
 halves on the high side despite binary rounding. The allocation budget and per-attribute
 cap come from `exp_level_growth` and are enforced when the allocation is stored.
 
+Stored points only go up. A guild shop's undo choice calls
+`player:resetBonusPointAllocation()`, which takes one Keeper's Hymn from the
+normal package and clears the current class's points in one transaction. Other
+classes keep theirs. Without a Hymn or spent points it does nothing and the menu
+continues. The menu and its item check are in
+`xivl-client-scripts:docs/npc-shop-transaction-contract.md#guild-shop-menu`, and
+the current-class scope is the client dialogue in
+`xivl-captures:studies/gamerescape-tables/derived/materia-notes.md#what-else-is-in-the-file`.
+The item debit and the full reset are inferred.
+
 ATTR_CURVE is piecewise linear over these anchors. It plateaus at level 50.
 
 | Level | 1 | 8 | 9 | 20 | 30 | 40 | 50 |

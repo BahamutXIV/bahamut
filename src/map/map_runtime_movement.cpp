@@ -365,7 +365,7 @@ EventRuntimeResult MapRuntimeMovement::SetActorSpeed(
         session->character.has_value() && actorId == session->character->id;
     const PlayerSpeedProfile           profile{ stopSpeed, walkSpeed, runSpeed, activeSpeed, isSessionPlayer ? session->speedProfile.absoluteSpeed : std::nullopt };
     const PlayerSpeedProfile           speed  = isSessionPlayer
-                                                    ? ProjectPlayerSpeedProfile(profile, StatusPlayerSpeedMultiplier(*session->character, session->speedMultiplier))
+                                                    ? ProjectSelfPlayerSpeed(profile, *session->character, session->speedMultiplier)
                                                     : profile;
     std::optional<protocol::SubPacket> packet = protocol::map::BuildSetActorSpeedPacket(
         actorId,
@@ -413,7 +413,7 @@ EventRuntimeResult MapRuntimeMovement::SetPlayerMovementSpeed(
     profile.absoluteSpeed = absoluteSpeed.has_value()
                                 ? std::optional<float>{ *absoluteSpeed / 10.0F }
                                 : std::nullopt;
-    const auto speed      = ProjectPlayerSpeedProfile(profile, StatusPlayerSpeedMultiplier(*session->character, 1.0F));
+    const auto speed      = ProjectSelfPlayerSpeed(profile, *session->character, 1.0F);
     auto       packet     = protocol::map::BuildSetActorSpeedPacket(actorId, speed.stop, speed.walk, speed.run, speed.active);
     if (!packet.has_value())
     {
@@ -450,7 +450,7 @@ EventRuntimeResult MapRuntimeMovement::SetPlayerSpeedMultiplier(
     }
 
     const PlayerSpeedProfile speed =
-        ProjectPlayerSpeedProfile(session->speedProfile, StatusPlayerSpeedMultiplier(*session->character, multiplier));
+        ProjectSelfPlayerSpeed(session->speedProfile, *session->character, multiplier);
     std::optional<protocol::SubPacket> packet = protocol::map::BuildSetActorSpeedPacket(
         actorId,
         speed.stop,
@@ -791,8 +791,8 @@ bool MapRuntimeMovement::ApplyPositionUpdate(
         return false;
     }
 
-    if (session->updatesLocked ||
-        session->statusEffects.HasActiveStatus(static_cast<std::uint32_t>(bahamut::StatusEffect::Stun), CurrentMillisecondsUtc()))
+    const PlayerMovementLock movementLock = PlayerMovementLockFor(session->statusEffects, CurrentMillisecondsUtc());
+    if (session->updatesLocked || movementLock == PlayerMovementLock::Full)
     {
         return true;
     }
@@ -807,7 +807,11 @@ bool MapRuntimeMovement::ApplyPositionUpdate(
         return true;
     }
 
-    InterruptPlayerCastOnMovement(*session, result.clientSends, CurrentMillisecondsUtc());
+    // A bound player's report only turns them.
+    if (movementLock == PlayerMovementLock::None)
+    {
+        InterruptPlayerCastOnMovement(*session, result.clientSends, CurrentMillisecondsUtc());
+    }
     static_cast<void>(StagePositionPersistence(*session));
     PlayerRegistryResult playerResult = runtime_.players_.UpdatePlayerPosition(*session);
     if (!playerResult.Succeeded())

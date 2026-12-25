@@ -19,6 +19,7 @@
 #include "protocol/game/s2c/0x000c_set_music.h"
 #include "protocol/game/s2c/0x000d_set_weather.h"
 #include "protocol/game/s2c/0x0010_set_dalamud.h"
+#include "protocol/game/s2c/0x00ce_set_actor_position.h"
 #include "protocol/game/s2c/0x00cf_move_actor_to_position.h"
 #include "protocol/game/s2c/0x0131_end_event.h"
 #include "protocol/game/s2c/0x0134_set_actor_state.h"
@@ -66,6 +67,28 @@ namespace
     const ZoneDefinition* source      = zones.GetZone(sourceZoneId);
     const ZoneDefinition* destination = zones.GetZone(destinationZoneId);
     return source != nullptr && destination != nullptr && source->canRideChocobo && !destination->canRideChocobo;
+}
+
+// Queues packets to each other session that holds the mover spawned and passes canReceive.
+template <typename CanReceive>
+void SendToKnowers(
+    MapRuntime&                             runtime,
+    const MapSession&                       mover,
+    const std::vector<protocol::SubPacket>& packets,
+    const CanReceive&                       canReceive)
+{
+    const std::uint32_t actorId = mover.ActorId();
+    for (const std::uint32_t peerSessionId : runtime.Sessions().SessionIds())
+    {
+        const MapSession* peer = runtime.Sessions().GetSession(peerSessionId);
+        if (peerSessionId == mover.sessionId || peer == nullptr || !canReceive(*peer) ||
+            std::ranges::find(peer->knownPlayerActorIds, actorId) == peer->knownPlayerActorIds.end())
+        {
+            continue;
+        }
+
+        runtime.AppendPendingSessionSends(peerSessionId, std::vector<protocol::SubPacket>(packets));
+    }
 }
 
 } // namespace
@@ -337,7 +360,32 @@ SameZoneMoveRuntimeResult MapRuntimeMovement::MovePlayerWithinZone(
 
     // A teleport moves the player without a position update, so peers must
     // learn the new spot and visibility must re-diff for the destination.
-    BroadcastPlayerMove(*session);
+    if (!moved)
+    {
+        BroadcastPlayerMove(*session);
+    }
+    else if (runtime_.IsReadyPlayerVisibilitySession(*session))
+    {
+        const std::uint32_t actorId  = session->ActorId();
+        const auto          x        = static_cast<float>(position.x);
+        const auto          y        = static_cast<float>(position.y);
+        const auto          z        = static_cast<float>(position.z);
+        const auto          rotation = static_cast<float>(position.rotation);
+        auto                place    = protocol::map::BuildSetActorPositionPacket(
+            actorId, actorId, x, y, z, rotation, protocol::map::kSetActorPositionSpawnTypeImmediate, false);
+        auto hold = protocol::map::BuildMoveActorToPositionPacket(actorId, x, y, z, rotation, 0U);
+        if (place.has_value() && hold.has_value())
+        {
+            // 0x00CF only sets a chase target, so 0x00CE places the actor and the 0x00CF replaces the old target:
+            // xivl-decomp:docs/actor/remote-actor-chase-gate.md#who-chases
+            SendToKnowers(
+                runtime_, *session, { std::move(*place), std::move(*hold) }, [this, session](const MapSession& peer)
+                {
+                    return runtime_.IsReadyPlayerVisibilitySession(peer) &&
+                           (peer.zoneId == session->zoneId || runtime_.HasRetainedSeamlessPeer(*session, peer));
+                });
+        }
+    }
     static_cast<void>(runtime_.SyncPlayerVisibility(*session));
 
     result.plan = std::move(plan);
@@ -891,26 +939,12 @@ void MapRuntimeMovement::BroadcastPlayerMove(const MapSession& session)
     }
 
     // See docs/server/player-visibility.md for movement ordering.
-    for (const std::uint32_t peerSessionId : runtime_.sessions_.SessionIds())
-    {
-        if (peerSessionId == session.sessionId)
+    SendToKnowers(
+        runtime_, session, { std::move(*move) }, [this, &session](const MapSession& peer)
         {
-            continue;
-        }
-
-        const MapSession* peerSession = runtime_.sessions_.GetSession(peerSessionId);
-        if (peerSession == nullptr || !runtime_.IsReadyPlayerVisibilitySession(*peerSession) ||
-            (peerSession->zoneId != session.zoneId && !runtime_.HasRetainedSeamlessPeer(session, *peerSession)) ||
-            std::find(
-                peerSession->knownPlayerActorIds.begin(),
-                peerSession->knownPlayerActorIds.end(),
-                player->actorId) == peerSession->knownPlayerActorIds.end())
-        {
-            continue;
-        }
-
-        runtime_.AppendPendingSessionSends(peerSessionId, { *move });
-    }
+            return runtime_.IsReadyPlayerVisibilitySession(peer) &&
+                   (peer.zoneId == session.zoneId || runtime_.HasRetainedSeamlessPeer(session, peer));
+        });
 }
 
 bool MapRuntimeMovement::ApplyZoneLineCheck(

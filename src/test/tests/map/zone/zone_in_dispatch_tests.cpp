@@ -1070,6 +1070,7 @@ TEST_CASE("Private area transfer uses the private area day music", "[map][zone-i
     const std::optional<std::uint16_t> musicId = ReadUInt16At(*musicPacket, 0);
 
     BAHAMUT_REQUIRE((musicId.has_value() && *musicId == expected), "private-area transfer should resolve mount then private-area music");
+    CHECK(ReadUInt16At(*musicPacket, 2) == bahamut::protocol::map::kSetMusicEffectFadeIn);
 }
 
 TEST_CASE("Zone-in dispatch packets reject a missing zone", "[map][zone-in-dispatch]")
@@ -1746,6 +1747,10 @@ TEST_CASE("Instance entry text ships on content and private area warps", "[map][
             bahamut::map::PlanContentTransferZoneIn(contentSession, contentRegistry));
     bahamut::map::ZoneInDispatchPacketPlan contentPackets =
         bahamut::map::BuildZoneInDispatchPackets(contentDispatch.intents, contentRegistry, nullptr, nullptr, 0, nullptr);
+
+    const bahamut::protocol::SubPacket* contentMusic = FindMusicPacket(contentPackets);
+    REQUIRE(contentMusic != nullptr);
+    CHECK(ReadUInt16At(*contentMusic, 2) == bahamut::protocol::map::kSetMusicEffectFadeIn);
 
     const bool contentTextLeads =
         !contentDispatch.intents.empty() && contentDispatch.intents[0].kind == bahamut::map::ZoneInDispatchIntentKind::WorldMasterInstanceEntryTextPacket;

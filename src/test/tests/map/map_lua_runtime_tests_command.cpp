@@ -18027,6 +18027,15 @@ TEST_CASE("item use publishes the shown time of every status slot it moves", "[m
         }
         return shown;
     };
+    std::vector<std::uint32_t> movedIds;
+    for (const auto& send : sends)
+    {
+        if (HasOpcode(send, bahamut::protocol::MapServerOpcode::SetActorStatus) && ReadUInt16At(send.payload, 0U) == 1U)
+        {
+            movedIds.push_back(ReadUInt16At(send.payload, 2U));
+        }
+    }
+    CHECK(movedIds == std::vector<std::uint32_t>{ 0U, 23006U });
     CHECK_FALSE(shownTime(0U).has_value());
     CHECK(shownTime(1U) == static_cast<std::uint32_t>(shifted->ExpiresAt() / 1000U));
     CHECK(shownTime(2U) == static_cast<std::uint32_t>(applied->ExpiresAt() / 1000U));
@@ -18499,7 +18508,7 @@ TEST_CASE("Mob getMod covers modifier ids up to 5057", "[map][lua][map-lua-runti
 TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcomes", "[map][lua][Tonic][medicine][inventory][status][database][map-lua-runtime-command]")
 {
     using namespace bahamut::map;
-    const std::string_view mode         = GENERATE("known", "failure", "lostAck", "allPRE", "mixedHP", "staleBrink", "relog", "capacityRemove", "capacityExpiry", "foodLegacyRuntime", "foodLegacyRegistry", "foodProfileRuntime", "foodProfileRegistry");
+    const std::string_view mode         = GENERATE("known", "failure", "lostAck", "allPRE", "mixedHP", "staleBrink", "relog", "capacityRemove", "capacityExpiry", "foodLegacyRuntime", "foodLegacyRegistry", "foodProfileRuntime", "foodProfileRegistry", "weakened");
     const bool             capacityMode = mode == "capacityRemove" || mode == "capacityExpiry";
     const bool             foodMode     = mode.starts_with("food");
     const bool             profiledFood = mode.starts_with("foodProfile");
@@ -18518,6 +18527,10 @@ TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcome
     if (mode == "staleBrink")
     {
         recipientSeed.character->statusEffects.push_back({ 223197U, 1U, 100U, 0U, 0U, 0U });
+    }
+    if (mode == "weakened")
+    {
+        recipientSeed.character->statusEffects = { { 223165U, 180U, 100U, 0U, 0U, 0U }, { 223005U, 3600U, 0U, 0U, 1U, 0U } };
     }
     if (foodMode)
     {
@@ -18564,6 +18577,11 @@ TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcome
     }
     const auto physicalPre = LoadCharacterCore(recipient->ActorId());
     REQUIRE(physicalPre.Succeeded());
+    if (mode == "weakened")
+    {
+        // Load order is not application order.
+        recipient->character->statusEffects = recipientSeed.character->statusEffects;
+    }
     recipient->SetHp(5U);
     REQUIRE(runtime.DamagePlayer(recipientSeed.sessionId, 0x300U, 999999U, 1000U).Succeeded());
     REQUIRE(recipient->playerState == PlayerLifeState::KO);
@@ -18835,6 +18853,21 @@ TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcome
     CHECK(savedSource.character->itemPackages.front().items.front().quantity == 1U);
     CHECK(recipient->playerState == PlayerLifeState::Normal);
     CHECK(recipient->character->actorState == bahamut::protocol::map::kSetActorStatePassive);
+    if (mode == "weakened")
+    {
+        // Brink of Death replaces Weakness, so the held status moves down to slot 0.
+        std::vector<std::pair<std::uint32_t, std::uint32_t>> slotWrites;
+        for (const auto& send : recipientSends)
+        {
+            if (HasOpcode(send, bahamut::protocol::MapServerOpcode::SetActorStatus))
+            {
+                slotWrites.emplace_back(ReadUInt16At(send.payload, 0U), ReadUInt16At(send.payload, 2U));
+            }
+        }
+        CHECK(slotWrites == std::vector<std::pair<std::uint32_t, std::uint32_t>>{ { 0U, 0U }, { 0U, 23005U }, { 1U, 0U }, { 1U, 23197U } });
+        CHECK(TonicSelectedRow(*savedRecipient.character, 223197U));
+        return;
+    }
     const std::uint16_t raisedHp = profiledFood ? 561U : 531U;
     const auto          raisedMp = std::min<std::uint32_t>(before.mp, 254U);
     CHECK(recipient->character->parameters.hpMax == raisedHp);
@@ -19722,6 +19755,7 @@ TEST_CASE("friendly Protect replaces a held Protect II and a failed use keeps it
     REQUIRE(packet);
     static_cast<void>(ProcessClientSubPacket(runtime, *packet));
     runtime.TickMobs(1U);
+    const auto recipientSends = runtime.ProcessDrainPendingSends(recipientRow.CharacterId()).clientSends;
     const auto physical = LoadCharacterCore(recipient->ActorId());
     REQUIRE(physical.Succeeded());
     if (failure)
@@ -19742,6 +19776,15 @@ TEST_CASE("friendly Protect replaces a held Protect II and a failed use keeps it
     CHECK(TonicSelectedRow(*physical.character, 223129U));
     CHECK_FALSE(TonicSelectedRow(*physical.character, 223239U));
     CHECK(FriendlyProtectDefense(*recipient) == 10);
+    std::vector<std::uint16_t> firstSlotIds;
+    for (const auto& send : recipientSends)
+    {
+        if (HasOpcode(send, bahamut::protocol::MapServerOpcode::SetActorStatus) && ReadUInt16At(send.payload, 0x00) == 0U)
+        {
+            firstSlotIds.push_back(ReadUInt16At(send.payload, 0x02));
+        }
+    }
+    CHECK(firstSlotIds == std::vector<std::uint16_t>{ 0U, 23129U });
 }
 
 TEST_CASE("Protect medicine decides the catalog overwrite rule when pending", "[map][lua][Protect][medicine][status][overwrite][database][map-lua-runtime-command]")

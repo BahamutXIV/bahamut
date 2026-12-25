@@ -32,7 +32,6 @@ namespace
 {
 
 inline constexpr std::uint16_t kInstanceEntryTextId = 34108;
-inline constexpr std::uint32_t kZoneMusicEffect     = 0x01;
 
 inline constexpr std::array<std::uint16_t, 6> kZoneInItemPackageOrder = {
     kCharacterItemPackageNormal,
@@ -79,7 +78,11 @@ void addSendZoneInPackets(std::vector<ZoneInDispatchIntent>& intents, const Zone
     intents.push_back(makeIntent(ZoneInDispatchIntentKind::SetActorIsZoningPacket, plan));
     intents.push_back(makeIntent(
         ZoneInDispatchIntentKind::SetDalamudPacket, plan, ArrivalDalamudLevel()));
-    intents.push_back(makeIntent(ZoneInDispatchIntentKind::SetMusicPacket, plan, kZoneMusicEffect));
+    // Login carries mode 1 and zone changes mode 4: xivl-decomp:docs/resource/music-song-names.md#packet-observations
+    intents.push_back(makeIntent(
+        ZoneInDispatchIntentKind::SetMusicPacket,
+        plan,
+        plan.kind == ZoneInKind::Login ? protocol::map::kSetMusicEffectImmediate : protocol::map::kSetMusicEffectFadeIn));
     intents.push_back(makeIntent(
         ZoneInDispatchIntentKind::SetWeatherPacket, plan, ArrivalWeatherTransition()));
     intents.push_back(makeIntent(ZoneInDispatchIntentKind::SetMapPacket, plan));

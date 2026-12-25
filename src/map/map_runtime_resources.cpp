@@ -910,13 +910,15 @@ std::optional<TonicRaisePresentation> MapRuntime::PrepareTonicRaisePresentation(
     // This ordered copy is only a wire projection. No character or live status
     // owner is applied, and unrelated rows are never frozen into the outcome.
     auto       rows         = recipient.character->statusEffects;
-    const auto appendStatus = [&](std::size_t slot, std::uint16_t id, std::uint32_t shownTime)
+    const auto appendStatus = [&](std::size_t slot, std::uint16_t id, std::uint32_t shownTime, bool replacesHeld = false)
     {
         if (slot >= protocol::map::kSetActorStatusAllCount)
         {
             return false;
         }
-        auto plan = BuildActorStatusUpdatePlan(actorId, static_cast<std::uint16_t>(slot), id, shownTime);
+        const auto wireSlot = static_cast<std::uint16_t>(slot);
+        auto       plan     = replacesHeld ? BuildActorStatusReplacementPlan(actorId, wireSlot, id, shownTime)
+                                           : BuildActorStatusUpdatePlan(actorId, wireSlot, id, shownTime);
         if (!plan.Succeeded())
         {
             return false;
@@ -969,7 +971,7 @@ std::optional<TonicRaisePresentation> MapRuntime::PrepareTonicRaisePresentation(
         {
             const auto clientId = rows[position].PresentedStatusId();
             if (clientId &&
-                !appendStatus(slot++, *clientId, StatusShownTime(&recipient.statusEffects, rows[position], pending.pendingAt)))
+                !appendStatus(slot++, *clientId, StatusShownTime(&recipient.statusEffects, rows[position], pending.pendingAt), true))
             {
                 return false;
             }

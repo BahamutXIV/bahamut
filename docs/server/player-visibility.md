@@ -64,7 +64,15 @@ movement, and removal packets for an actor in order.
 
 Movement relays to exactly the sessions that hold the mover spawned, through
 the same queue, so a move never reaches a client before the actor's spawn or
-after its removal.
+after its removal. A position report relays as `0x00CF`, which gives the
+client a point to walk the actor toward. A teleport within the same zone sends
+`0x00CE` spawn type 0, which places the actor at once, and then `0x00CF` with
+state 0 at the same point, so the actor does not walk back to its earlier
+target.
+
+A player's own `0x00D0` goes out as a zone broadcast when a mount, a status or
+a script changes its speed, because the client walks other actors at the speeds
+of the last `0x00D0`.
 
 Zone broadcasts originating from a session carry the sender's private area name and
 type plus content instance identity. A receiver accepts the packet only when

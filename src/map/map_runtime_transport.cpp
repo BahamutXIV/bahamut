@@ -874,7 +874,8 @@ void MapRuntime::MirrorPeerVisibleSends(
                        is(MapServerOpcode::CommandResultX10) || is(MapServerOpcode::CommandResultX18) ||
                        is(MapServerOpcode::CommandResultX00) || is(MapServerOpcode::Unknown0xDA) ||
                        is(MapServerOpcode::SetActorSubStat) || is(MapServerOpcode::ChocoboGrade) ||
-                       is(MapServerOpcode::SetCurrentMountGoobbue);
+                       is(MapServerOpcode::SetCurrentMountGoobbue) ||
+                       (is(MapServerOpcode::SetActorSpeed) && sourceId == session->character->id);
         if (!visible && is(MapServerOpcode::SetActorProperty))
         {
             const auto& payload = packet.payload;

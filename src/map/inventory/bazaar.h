@@ -60,6 +60,7 @@ struct BazaarListingCatalog
     bool          isRare         = false;
     bool          isExclusive    = false;
     bool          normalCategory = false;
+    std::uint32_t durability     = 0;
 };
 
 // The dealing row of a purchasable listing: tag 0xc9, value 0, mode 2, the unit
@@ -77,8 +78,8 @@ inline constexpr std::uint8_t kBazaarAttachedTag = 0xca;
 
 // One seller-side Deal or Undeal pending on a copy of the seller. The refusal
 // codes are invalid_input, invalid_item, invalid_listing, invalid_quantity,
-// ineligible, equipped, held_modified_partial, bazaar_full, normal_full, unique
-// and unavailable. Nothing is persisted or published by planning.
+// ineligible, equipped, damaged, held_modified_partial, bazaar_full,
+// normal_full, unique and unavailable. Nothing is persisted or published by planning.
 struct BazaarListingPlan
 {
     std::string             error;

@@ -18,7 +18,12 @@ function commandObject.onEventStarted(player, actor, triggerName, rewardItem, se
     end
 
     if type(result) ~= 'table' or not result.applied then
-        player:sendGameMessage(player, getWorldMaster(), bahamut.gameMessage.TRANSACTION_FAILED, bahamut.messageType.SYSTEM)
+        local message = bahamut.gameMessage.TRANSACTION_FAILED
+        -- INFERRED: the server answers a damaged listing with this row.
+        if type(result) == 'table' and result.error == 'damaged' then
+            message = bahamut.gameMessage.M25_ITEMS_LESS_THAN_MINT_CONDITION_25115
+        end
+        player:sendGameMessage(player, getWorldMaster(), message, bahamut.messageType.SYSTEM)
     end
 
     player:endEvent()

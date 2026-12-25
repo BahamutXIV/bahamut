@@ -88,8 +88,12 @@ before leaving on cancel or when the partner's transaction ends.
 
 `player:addTradeItem` returns whether the item can be offered. The script
 answers `set` when it can and `cantset` when it cannot, for example when an
-unfinished synthesis has claimed the item. Both replies clear the client's
-reservation, as described in
+unfinished synthesis has claimed the item. Gear below full condition also gets
+`cantset`, and the offering player alone reads row 25199. Items without
+durability are unaffected. Settlement checks condition again, and gear that
+wore after it was offered ends the trade with nothing moved. The client ships
+the row and leaves the check to the server, so the refusal is INFERRED. Both
+replies clear the client's reservation, as described in
 `xivl-client-scripts:docs/player-trade-lifecycle.md#reply-and-readiness-ordering`.
 
 The Lua script is canonical for operation numbers and reply names.
@@ -181,8 +185,10 @@ The seller commands run in the seller's own session:
 - Deal lists an item from the bag in one of those kinds. The quantity may be part
   of a stack. The Bazaar actor operand must be the player. Deal refuses another
   mode, an exclusive, equipped, or non-`Normal/` item, a quantity above the
-  stack, a price or total above int32, a partial stack that carries modifiers,
-  and a full Bazaar.
+  stack, a price or total above int32, gear below full condition, a partial
+  stack that carries modifiers, and a full Bazaar. A damaged refusal reads row
+  25115 here and for a retainer Bazaar listing (INFERRED). Repair requests
+  accept worn gear.
 - Deal and Undeal act on the item instance the client displayed. [CL] The client
   appends tag `09` with the first eight bytes of each referenced item record,
   which the server writes as the item's server id. The command is refused when

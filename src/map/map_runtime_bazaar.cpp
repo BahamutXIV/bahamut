@@ -637,7 +637,7 @@ MapLuaBazaarPurchaseHandler MapRuntimeInventory::MakeBazaarListingHandlerForSess
             {
                 return remember(false, "unavailable");
             }
-            const BazaarListingCatalog catalog{ entry->itemId, entry->maxStack, entry->isRare, entry->isExclusive, entry->category.starts_with("Normal/") };
+            const BazaarListingCatalog catalog{ entry->itemId, entry->maxStack, entry->isRare, entry->isExclusive, entry->category.starts_with("Normal/"), entry->durability };
             auto                       plan = deal ? PlanBazaarDeal(seller, request.slot, request.mode, request.quantity, request.unitPrice, catalog)
                                                    : PlanBazaarUndeal(seller, request.slot, catalog);
             if (!plan.Succeeded())
@@ -760,6 +760,7 @@ MapLuaBazaarPurchaseHandler MapRuntimeInventory::MakeBazaarListingHandlerForSess
         catalog.isRare         = entry->isRare;
         catalog.isExclusive    = entry->isExclusive;
         catalog.normalCategory = entry->category.starts_with("Normal/");
+        catalog.durability     = entry->durability;
         const auto plan        = deal ? PlanBazaarDeal(*session->character, request.slot, request.mode, request.quantity, request.unitPrice, catalog)
                                       : PlanBazaarUndeal(*session->character, request.slot, catalog);
         if (!plan.Succeeded())

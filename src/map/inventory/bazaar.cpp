@@ -358,6 +358,11 @@ BazaarListingPlan PlanBazaarDeal(
     {
         return refuse("equipped");
     }
+    // Repair requests do not list through this planner and stay open to worn gear.
+    if (IsDamagedGear(item, catalog.durability))
+    {
+        return refuse("damaged");
+    }
     const bool whole = quantity == item.quantity;
     // A split copy would have to clone the modifier row; stackable items carry none.
     if (!whole && item.modifiers)

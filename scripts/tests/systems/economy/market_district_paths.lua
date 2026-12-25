@@ -89,6 +89,7 @@ describe('market district selection', function()
                         if menuChoice == 'none' then
                             return nil
                         end
+
                         return menuChoice or 1093
                     end
 

@@ -21,6 +21,7 @@ local function watchRun(player, thisDirector, noticeOpen)
     if noticeOpen then
         player:endEvent()
     end
+
     local signal = waitForSignalOr(bahamut.guildleve.completeSignal, bahamut.guildleve.timeoutSignal)
     guildleve = player:getGuildleveDirector()
     assert(guildleve ~= nil and guildleve.actorId == id and guildleve.attemptCount == attempt,

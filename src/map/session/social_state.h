@@ -24,6 +24,7 @@ struct MapFriendPresenceRequest
     std::uint64_t                     requestId = 0;
     std::vector<MapFriendlistEntry>   entries;
     std::optional<MapFriendlistEntry> added;
+    std::size_t                       offset = 0;
     bahamut::ipc::IpcScope            scope;
 };
 

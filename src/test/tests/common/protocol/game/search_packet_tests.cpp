@@ -398,9 +398,15 @@ TEST_CASE("player search comments encode big endian NUL inclusive records", "[co
     REQUIRE(full);
     CHECK(full->payload[4] == 1);
     CHECK(full->payload[13] == 2);
-    CHECK(full->payload[14] == 0x55);
-    CHECK(full->payload[610] == 'x');
-    CHECK(full->payload[611] == 0);
+    CHECK(full->payload[14] == 0x54);
+    CHECK(full->payload[609] == 'x');
+    CHECK(full->payload[610] == 0);
+    // Two entries totalling the block size exactly do not both fit.
+    rows[0].comment.assign(296, 'x');
+    rows[1].comment.assign(296, 'y');
+    CHECK(map::PlayerSearchCommentChunkCount(rows, 0) == 1);
+    rows[1].comment.assign(295, 'y');
+    CHECK(map::PlayerSearchCommentChunkCount(rows, 0) == 2);
 }
 
 TEST_CASE("player search comments bound the signed count", "[common][search][search-packet]")

@@ -35,6 +35,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <optional>
+#include <span>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -137,7 +139,7 @@ namespace
     return entries;
 }
 
-void queueFriendPresence(MapSessionPlan& plan, MapSession& session, std::optional<MapFriendlistEntry> added = {})
+void queueFriendPresence(MapSessionPlan& plan, MapSession& session, std::optional<MapFriendlistEntry> added = {}, std::size_t offset = 0)
 {
     MapFriendPresenceRequest pending;
     pending.scope     = session.ipcScope;
@@ -145,6 +147,7 @@ void queueFriendPresence(MapSessionPlan& plan, MapSession& session, std::optiona
     pending.requestId = session.nextFriendPresenceRequestId++;
     pending.entries   = session.friendlistEntries;
     pending.added     = std::move(added);
+    pending.offset    = offset;
     bahamut::ipc::SocialPresenceRequest request;
     request.sessionId         = session.sessionId;
     request.sessionGeneration = session.registrationGeneration;
@@ -427,8 +430,14 @@ MapSessionPlan MapSessionContainer::ApplyAddBlacklist(const protocol::SubPacket&
             session->blacklistEntries.push_back(*saved);
             session->blacklistNames.push_back(saved->name);
         }
+        else if (saved->name != parsed.packet->name)
+        {
+            // The client appends a successful name unconditionally and compares bytes, so
+            // confirming a listed name typed in another case would duplicate the row.
+            succeeded = false;
+        }
     }
-    const auto response = protocol::map::BuildBlacklistAddedPacket(sessionId, succeeded, parsed.packet->name);
+    const auto response = protocol::map::BuildBlacklistAddedPacket(sessionId, succeeded, succeeded ? saved->name : parsed.packet->name);
     if (!response.has_value())
     {
         plan.error = MapSessionError::PacketBuildFailed;
@@ -463,15 +472,18 @@ MapSessionPlan MapSessionContainer::ApplyRemoveBlacklist(const protocol::SubPack
     session->lastBlacklistName = parsed.packet->name;
     const bool loaded          = ensureSocialLoaded(*session, false);
     bool       succeeded       = false;
+    // The client erases only the row whose name equals the reply byte for byte.
+    std::string removedName = parsed.packet->name;
     if (loaded)
     {
         auto row  = std::find_if(session->blacklistEntries.begin(), session->blacklistEntries.end(), [&](const auto& entry)
                                  {
                                     return equalsIgnoreAsciiCase(entry.name, parsed.packet->name);
                                  });
-        succeeded = row == session->blacklistEntries.end() || social::Remove(session->character->id, false, row->slot);
-        if (succeeded && row != session->blacklistEntries.end())
+        succeeded = row != session->blacklistEntries.end() && social::Remove(session->character->id, false, row->slot);
+        if (succeeded)
         {
+            removedName = row->name;
             session->blacklistEntries.erase(row);
         }
     }
@@ -483,7 +495,7 @@ MapSessionPlan MapSessionContainer::ApplyRemoveBlacklist(const protocol::SubPack
             session->blacklistNames.push_back(row.name);
         }
     }
-    const auto response = protocol::map::BuildBlacklistRemovedPacket(sessionId, succeeded, parsed.packet->name);
+    const auto response = protocol::map::BuildBlacklistRemovedPacket(sessionId, succeeded, removedName);
     if (!response.has_value())
     {
         plan.error = MapSessionError::PacketBuildFailed;
@@ -620,19 +632,22 @@ MapSessionPlan MapSessionContainer::ApplyRemoveFriendlist(const protocol::SubPac
     session->lastFriendlistName = parsed.packet->name;
     const bool loaded           = ensureSocialLoaded(*session, true);
     bool       succeeded        = false;
+    // The client erases only the row whose name equals the reply byte for byte.
+    std::string removedName = parsed.packet->name;
     if (loaded)
     {
         auto row  = std::find_if(session->friendlistEntries.begin(), session->friendlistEntries.end(), [&](const auto& entry)
                                  {
                                     return equalsIgnoreAsciiCase(entry.name, parsed.packet->name);
                                  });
-        succeeded = row == session->friendlistEntries.end() || social::Remove(session->character->id, true, row->slot);
-        if (succeeded && row != session->friendlistEntries.end())
+        succeeded = row != session->friendlistEntries.end() && social::Remove(session->character->id, true, row->slot);
+        if (succeeded)
         {
+            removedName = row->name;
             session->friendlistEntries.erase(row);
         }
     }
-    const auto response = protocol::map::BuildFriendlistRemovedPacket(sessionId, succeeded, parsed.packet->name);
+    const auto response = protocol::map::BuildFriendlistRemovedPacket(sessionId, succeeded, removedName);
     if (!response.has_value())
     {
         plan.error = MapSessionError::PacketBuildFailed;
@@ -712,7 +727,7 @@ MapSessionPlan MapSessionContainer::ApplyFriendStatusRequest(const protocol::Sub
         plan.error = MapSessionError::CharacterLoadFailed;
         return plan;
     }
-    queueFriendPresence(plan, *session);
+    queueFriendPresence(plan, *session, {}, parsed.packet->offset);
     return plan;
 }
 
@@ -778,14 +793,19 @@ MapSessionPlan MapSessionContainer::ApplySocialPresenceResult(const bahamut::ipc
     {
         return plan;
     }
-    auto status = protocol::map::BuildFriendStatusPacket(message.sessionId, statuses);
+    const std::size_t first = std::min(pending.offset, statuses.size());
+    const std::size_t count = std::min(statuses.size() - first, protocol::map::kFriendStatusMaxEntries);
+    // The status sent with a friend add is unsolicited, so it must not start a paging chain.
+    const std::size_t next   = !pending.added.has_value() && first + count < statuses.size() ? first + count : 0;
+    auto              status = protocol::map::BuildFriendStatusPacket(
+        message.sessionId, std::span(statuses).subspan(first, count), static_cast<std::uint32_t>(next));
     if (!status.has_value())
     {
         plan.error = MapSessionError::PacketBuildFailed;
         return plan;
     }
     plan.clientSends.push_back(std::move(*status));
-    session->lastFriendStatusResponseCount = std::min(statuses.size(), protocol::map::kFriendStatusMaxEntries);
+    session->lastFriendStatusResponseCount = count;
     return plan;
 }
 

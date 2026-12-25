@@ -4240,7 +4240,7 @@ TEST_CASE("normal party disconnect does not duplicate invite cancellation", "[wo
     CHECK(fixture.Controls(ipc::kRecruitmentStatusRelease).size() == 2);
 }
 
-TEST_CASE("normal party cancellation preserves replacement recruitment resets", "[world][ipc][party][lua][database][ipc-server]")
+TEST_CASE("normal party cancellation pushes no recruiter state", "[world][ipc][party][lua][database][ipc-server]")
 {
     using namespace bahamut;
     RecruitmentRuntimePair pair;
@@ -4258,13 +4258,7 @@ TEST_CASE("normal party cancellation preserves replacement recruitment resets", 
     world::WorldClientSessionRegistryTestAccess::Parties(fixture.registry).EndRecruitment(4200);
     const auto canceled = world::WorldClientSessionRegistryTestAccess::Cancel(fixture.registry, *prepared.candidate, world::RecruitmentTime{ std::chrono::milliseconds(fixture.now) });
     REQUIRE(canceled.Succeeded());
-    REQUIRE(canceled.clientPacketSends.size() == 1);
-    CHECK(canceled.clientPacketSends.front().targetSessionId == 4200);
-    CHECK(canceled.clientPacketSends.front().packet.GameOpcode() == static_cast<std::uint16_t>(protocol::MapServerOpcode::RecruiterState));
-    const auto& payload = canceled.clientPacketSends.front().packet.payload;
-    REQUIRE(payload.size() >= 14);
-    CHECK(payload[12] == 0);
-    CHECK(payload[13] == 0);
+    CHECK(canceled.clientPacketSends.empty());
 }
 
 TEST_CASE("normal party capacity race retains the full party text", "[world][ipc][party][ipc-server]")

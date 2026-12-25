@@ -303,7 +303,9 @@ WorldBackendSessionPlan WorldClientSessionRegistry::ApplyBackendSocialQuery(
             const auto key   = state.has_value() ? static_cast<std::uint64_t>(state->key[0]) |
                                                        (static_cast<std::uint64_t>(state->key[1]) << 32)
                                                  : 0;
-            answer           = protocol::map::BuildRecruiterStatePacket(sessionId, state.has_value(), state.has_value() && state->key[2] == sessionId, key);
+            // Reply-only: 0x01C5 overwrites the client's shared operation word.
+            // xivl-decomp:docs/net/recruitment-request-reply-contract.md#one-operation-word
+            answer = protocol::map::BuildRecruiterStatePacket(sessionId, state.has_value(), state.has_value() && state->key[2] == sessionId, key);
             break;
         }
         case protocol::MapClientOpcode::RecruitingAccepted:
@@ -357,12 +359,7 @@ WorldBackendSessionPlan WorldClientSessionRegistry::ApplyBackendSocialQuery(
     {
         error = AppendClientPacket(*this, plan, sessionId, BuildWorldGameMessage(kRecruitmentPostContentRefusedTextId));
     }
-    if (error == WorldBackendSessionError::None)
-    {
-        // The client has one recruitment operation word, so a push would overwrite the reply.
-        // xivl-decomp:docs/net/recruitment-request-reply-contract.md#one-operation-word
-        error = AppendRecruitmentStateResets(plan, std::chrono::steady_clock::now(), sessionId);
-    }
+    partyManager_.PurgeRecruitment(std::chrono::steady_clock::now());
     return error == WorldBackendSessionError::None ? plan : MakeBackendError(error, sessionId);
 }
 
@@ -979,13 +976,10 @@ WorldBackendSessionPlan WorldClientSessionRegistry::BuildPartyBackendPlan(
     RecruitmentTime         now)
 {
     WorldBackendSessionPlan plan;
-    plan.action                 = ToBackendSessionAction(partyResult.operation);
-    plan.sessionId              = sessionId;
-    const auto recruitmentError = AppendRecruitmentStateResets(plan, now);
-    if (recruitmentError != WorldBackendSessionError::None)
-    {
-        return MakeBackendError(recruitmentError, sessionId);
-    }
+    plan.action    = ToBackendSessionAction(partyResult.operation);
+    plan.sessionId = sessionId;
+    // A listing must end at the party change that invalidates it.
+    partyManager_.PurgeRecruitment(now);
 
     // Expired relations close before any replacement offer reaches either client.
     for (const WorldPartyInviteRelation& relation : partyResult.expiredInviteRelations)

@@ -6,6 +6,7 @@ dofile('scripts/enum/message_type.lua')
 dofile('scripts/enum/music.lua')
 dofile('scripts/enum/mount_state.lua')
 dofile('scripts/enum/actor_state.lua')
+dofile('scripts/enum/equipment.lua')
 dofile('scripts/tests/helpers/log_sandbox.lua')
 
 describe('confirmation answer commands', function()

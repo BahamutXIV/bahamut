@@ -13,6 +13,7 @@ inline constexpr char kGuildleveResetUtcOffsetMinutesKey[] = "GUILDLEVE_RESET_UT
 inline constexpr char kWeeklyResetUtcOffsetMinutesKey[]    = "WEEKLY_RESET_UTC_OFFSET_MINUTES";
 inline constexpr char kTeleportAnimaRequiredKey[]          = "TELEPORT_ANIMA_REQUIRED";
 inline constexpr char kAirshipRequireLevel50Key[]          = "AIRSHIP_REQUIRE_LEVEL_50";
+inline constexpr char kCalamityModeKey[]                   = "CALAMITY_MODE";
 inline constexpr char kArrivalWeatherDalamudKey[]          = "ARRIVAL_WEATHER_DALAMUD";
 inline constexpr char kUnendingJourneyUnlockedKey[]        = "UNENDING_JOURNEY_UNLOCKED";
 inline constexpr char kArrivalDalamudMoonKey[]             = "ARRIVAL_DALAMUD_MOON";
@@ -69,6 +70,8 @@ struct MapSettings
     // Future successful crafts only; stored increments never rescale on refresh.
     double localGuildleveAppraisalMult = 1.0;
     bool   teleportAnimaRequired       = true;
+    // Frees five camps and sends the matching special-event work.
+    bool calamityMode = false;
     // Arrival weather is clear or the Dalamud sky observed in retail 1.23b captures.
     bool arrivalWeatherDalamud = false;
     // False sends clear-all; true sends retail Dalamud level 0.
@@ -126,6 +129,9 @@ struct MapSettings
 // The process snapshot retains struct defaults until startup sets it.
 void                             SetActiveMapSettings(const MapSettings& settings);
 [[nodiscard]] const MapSettings& ActiveMapSettings();
+
+// The special-event work the client is told and Lua reads.
+[[nodiscard]] std::uint16_t ActiveSpecialEventWork();
 
 // Refreshes process settings and reapplies the live logger pattern.
 void RefreshProcessSettingsViews();

@@ -1686,6 +1686,47 @@ describe('GM commands wired through the dispatcher', function()
             'dalamud echo text mismatch')
     end)
 
+    local function eventWorkOf(clientSends)
+        local packet = findByOpcode(clientSends, 0x0196)
+        return packet and packet.payload[3]
+    end
+
+    it('!calamity toggles the special-event work for the caller', function()
+        local app = bahamut.test.newApplication()
+        local player = app:newPlayer({ sessionId = sessionId, gmLevel = 4 })
+        local loginResult = player:login()
+        assert(loginResult.succeeded,
+            'calamity dispatch login should succeed (error=' .. loginResult.errorName .. ')')
+
+        for _, case in ipairs(
+            {
+                { chat = '!calamity on',  echo = 'Calamity mode set to on.',  work = 20 },
+                { chat = '!calamity',     echo = 'Calamity mode is on.' },
+                { chat = '!calamity off', echo = 'Calamity mode set to off.', work = 18 },
+                { chat = '!calamity',     echo = 'Calamity mode is off.' },
+            }) do
+            local chatResult = player:sendChat(case.chat)
+            assert(chatResult.succeeded, case.chat .. ' should process (error=' .. chatResult.errorName .. ')')
+            local echo = findByOpcode(chatResult.clientSends, 0x0003)
+            assert(echo ~= nil and textAt(echo.payload, 0x24, 0x100) == case.echo, case.chat .. ' echo mismatch')
+            assert(eventWorkOf(chatResult.clientSends) == case.work, case.chat .. ' event work mismatch')
+        end
+    end)
+
+    it('denies !calamity below the permission-4 gate', function()
+        local app = bahamut.test.newApplication()
+        local player = app:newPlayer({ sessionId = sessionId, gmLevel = 3 })
+        local loginResult = player:login()
+        assert(loginResult.succeeded,
+            'calamity denial login should succeed (error=' .. loginResult.errorName .. ')')
+
+        local chatResult = player:sendChat('!calamity on')
+        assert(chatResult.succeeded,
+            'calamity denial chat should process (error=' .. chatResult.errorName .. ')')
+        assert(findByOpcode(chatResult.clientSends, 0x0196) == nil,
+            'calamity denial must not send event work')
+    end)
+
     it('denies !dalamud below the permission-3 gate', function()
         local app = bahamut.test.newApplication()
         local player = app:newPlayer({ sessionId = sessionId, gmLevel = 0 })

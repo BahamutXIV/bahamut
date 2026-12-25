@@ -25,6 +25,7 @@ Angle brackets mark a required argument and square brackets an optional one.
 | `!behest` | 1 | `status \| signup \| start \| reset` | Runs a Behest verb at the caller's registered site, or at the nearest warden within reach. |
 | `!bring` | 4 | `<player>` | Moves a connected player to the caller's position and zone. |
 | `!bringparty` | 4 | `[leader]` | Moves each member of the leader's party, else the caller's, to the caller. |
+| `!calamity` | 4 | `[on\|off]` | Reports or toggles Calamity mode for every player on this map process. |
 | `!checkinstance` | 1 | `[player]` | Reports a player's content group, private area, zone and director. |
 | `!checklocalvar` | 1 | `<name> [player]` | Prints one local variable from a named, selected, or calling player. |
 | `!cutscene` | 3 | `<catalog-name>` | Plays an allowlisted cutscene. Interrupting a progressed event wedges the client event machine, `!release` does not clear it, and only a relog does. |

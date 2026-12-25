@@ -122,6 +122,7 @@ inline constexpr std::string_view kBlockInformationRequestsFunction   = "blockIn
 inline constexpr std::string_view kResetMusicFunction                 = "resetMusic";
 inline constexpr std::string_view kPlayAnimationFunction              = "playAnimation";
 inline constexpr std::string_view kReloadGlobalFunction               = "reloadGlobal";
+inline constexpr std::string_view kSetCalamityModeFunction            = "setCalamityMode";
 inline constexpr std::string_view kReloadScriptFunction               = "reloadScript";
 inline constexpr std::string_view kLogoutFunction                     = "logout";
 inline constexpr std::string_view kQuitGameFunction                   = "quitGame";

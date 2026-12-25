@@ -3,16 +3,21 @@
 -----------------------------------
 
 dofile('scripts/enum/class_name.lua')
+dofile('scripts/enum/message_type.lua')
 
 describe('local Guildleve publisher menus', function()
     local originalCall
+    local originalWorldMaster
 
     before_each(function()
         originalCall = callClientFunction
+        originalWorldMaster = getWorldMaster
+        getWorldMaster = function() return 'world' end
     end)
 
     after_each(function()
         callClientFunction = originalCall
+        getWorldMaster = originalWorldMaster
     end)
 
     local function runOffer(retry, refused)
@@ -46,6 +51,10 @@ describe('local Guildleve publisher menus', function()
                 return { allowance = 7 }
             end,
             endEvent = function(self) self.ended = true end,
+            sendGameMessage = function(_, sender, id, channel, value)
+                assert(sender == 'world' and channel == bahamut.messageType.SYSTEM)
+                calls[#calls + 1] = id .. ':' .. value
+            end,
         }
         callClientFunction = function(_, name, ...)
             local args = { ... }
@@ -81,6 +90,14 @@ describe('local Guildleve publisher menus', function()
         dofile('scripts/actor_templates/populace/PopulacePassiveGLPublisher.lua').onEventStarted(player, {})
         assert(player.ended and calls[#calls] == 'finishTalkTurn')
         assert(accepted == (refused and 0 or 1))
+        local trace = table.concat(calls, ',')
+        if refused then
+            assert(not trace:find('50152', 1, true) and not trace:find('50141', 1, true),
+                'a refused offer logs nothing')
+        else
+            assert(trace:find('50152:120202,talkOfferDecide,50141:7', 1, true),
+                'the accept is named before the clerk answers, then the allowance')
+        end
         local acknowledgements = 0
         local refusals = 0
         for _, name in ipairs(calls) do

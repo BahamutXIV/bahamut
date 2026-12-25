@@ -607,12 +607,22 @@ CALIBRATION.
 ## Regional publisher menu
 
 The regional publisher answers each paid accept in the order card, detail,
-`eventTalkAfterOffer`, then worldMaster message 50141 with the remaining
-allowance. An empty allowance sends message 50142. A full eight-slot journal
+worldMaster message 50152 naming the leve, `eventTalkAfterOffer`, then message
+50141 with the remaining allowance (`xivl-captures:derived/payload_samples.json`,
+0x0167). A paid retry sends the same lines, which no capture covers. An empty allowance sends message 50142. A full eight-slot journal
 answers `talkOfferMaxOver`. Only a saved native acceptance charges or
 announces a balance. The GM accept charges the same one allowance and refuses
 the same way, and the GM reset restores one allowance after abandoning a running
 attempt.
+
+The clerk speaks its own `populaceGuildlevePublisher` rows in the log with log
+type 35 and its display name: row 13 before the first card list of a pack, row
+14 before the first detail, row 21 in place of row 13 when every card has been
+taken, and row 20 on closing the menu after a paid accept. A paid accept empties
+the card, which is then sent as 0. `eventTalkType` argument 2 is true only on
+the first menu, so the opening speech plays once. Speaking these rows for
+faction, Fieldcraft and tutorial packs, and row 20 after a menu that a capture
+does not cover, extends the retail observation.
 
 The history evaluation results (4 and 5) first ask
 `player:getGuildleveHistoryBonus()`. With six to eight history entries it offers
@@ -774,6 +784,8 @@ mappings and callback signatures.
 `askOfferQuest` receives eight IDs with zero-filled holes and unused argument 2
 set to 2. A positive result identifies its original card slot after client detail
 confirmation. Nil backs out one menu, while -1 declines detail without acceptance.
+An accept sends worldMaster 50152 naming the leve before `talkOfferDecide` and
+50141 with the remaining allowance after it.
 Slots 1-4 and 5-8 retain variant selectors 1-4. Native presentation binds each
 card to its exact persisted class/level pack, variant slot and generation.
 

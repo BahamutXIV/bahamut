@@ -5,8 +5,21 @@
 ---@type BahamutActorScript
 local entity = {}
 
--- worldMaster rows: 50141 reports the remaining allowance after a paid accept.
+-- worldMaster rows sent around a paid accept: 50152 names the leve, 50141 the remaining allowance.
+local MSG_LEVE_ACCEPTED = 50152
 local MSG_LEVE_ALLOWANCE_REMAINING = 50141
+
+-- populaceGuildlevePublisher rows spoken while browsing.
+local SAY_CARDS = 13
+local SAY_DETAIL = 14
+local SAY_FAREWELL = 20
+local SAY_NO_MORE_CARDS = 21
+local SPEAKER =
+{
+    [1000457] = bahamut.displayName.GONTRANT,
+    [1001371] = bahamut.displayName.TOTONAWA,
+    [1500001] = bahamut.displayName.PIRALNAUT,
+}
 
 -- eventTalkType results the publisher handles. 7 (Information) and 8 (Quit)
 -- end the event: the client presents the information pages itself.
@@ -67,6 +80,13 @@ local function evaluateHistory(player)
     return false
 end
 
+local function say(player, npc, row)
+    local speaker = SPEAKER[npc:getActorClassId()]
+    if speaker ~= nil then
+        player:sendGameMessageLocalizedDisplayName(npc, row, bahamut.messageType.NPC_DIALOGUE, speaker)
+    end
+end
+
 entity.init = function(npc)
     return false, false, 0, 0
 end
@@ -81,6 +101,10 @@ entity.onEventStarted = function(player, npc)
 
     local allowance = visit.allowance
     local accepted = {}
+    -- Cards a paid accept took off the shelf.
+    local emptied = {}
+    local paidAccept = false
+    local firstMenu = true
     player:sendMessage(bahamut.messageType.SYSTEM, '', string.format(
         'Guildleve allowances: %d. Next reset in %d seconds.', allowance, math.max(0, visit.nextBoundaryUtc - player:getServerTime())))
     -- The client does not label the menu's credit slots, so the balances are also reported in chat.
@@ -95,11 +119,30 @@ entity.onEventStarted = function(player, npc)
     -- Returns true when a returned leve refreshed the visit, which ends the caller's browsing.
     -- A failed refresh leaves visit nil and the menu loop closes the event.
     local function browseCards(packId, pack)
+        local saidCards = false
+        local saidDetail = false
         while true do
-            -- Nil holes retain their original client argument positions.
+            -- Nil holes retain their original client argument positions. The client reads 0 as no card.
             local cards = {}
+            local anyCard = false
             for position = 1, 8 do
-                cards[position] = pack[position] ~= nil and pack[position].guildleveId or nil
+                local id = pack[position] ~= nil and pack[position].guildleveId or nil
+                if id ~= nil and emptied[id] then
+                    cards[position] = 0
+                elseif id ~= nil then
+                    cards[position] = id
+                    anyCard = true
+                end
+            end
+
+            if not anyCard then
+                say(player, npc, SAY_NO_MORE_CARDS)
+                for position = 1, 8 do
+                    cards[position] = 0
+                end
+            elseif not saidCards then
+                say(player, npc, SAY_CARDS)
+                saidCards = true
             end
 
             local position = callClientFunction(player, 'eventTalkCard', cards[1], cards[2], cards[3], cards[4], cards[5], cards[6], cards[7], cards[8])
@@ -108,7 +151,12 @@ entity.onEventStarted = function(player, npc)
             end
 
             local offer = pack[position]
-            if offer ~= nil then
+            if offer ~= nil and not emptied[offer.guildleveId] then
+                if not saidDetail then
+                    say(player, npc, SAY_DETAIL)
+                    saidDetail = true
+                end
+
                 local confirmation = callClientFunction(player, 'eventTalkDetail', offer.guildleveId, offer.faction,
                     offer.rewardItem1, offer.rewardQuantity1, offer.rewardItem2, offer.rewardQuantity2,
                     0, offer.previouslyCompleted, nil)
@@ -163,6 +211,10 @@ entity.onEventStarted = function(player, npc)
                             end
 
                             if outcome.charged then
+                                emptied[offer.guildleveId] = true
+                                paidAccept = true
+                                player:sendGameMessage(getWorldMaster(), MSG_LEVE_ACCEPTED,
+                                    bahamut.messageType.SYSTEM, offer.guildleveId)
                                 callClientFunction(player, 'eventTalkAfterOffer')
                                 player:sendGameMessage(getWorldMaster(), MSG_LEVE_ALLOWANCE_REMAINING,
                                     bahamut.messageType.SYSTEM, allowance)
@@ -231,8 +283,10 @@ entity.onEventStarted = function(player, npc)
         local showTutorial = (visit.tutorialPack or 0) ~= 0
         local credits = visit.credits or {}
         -- A1 is the player's level and A3-A5 the three faction balances.
-        local menuChoice, factionLevel = callClientFunction(player, 'eventTalkType', player:getLevel(), true,
+        -- A truthy A2 plays the opening speech.
+        local menuChoice, factionLevel = callClientFunction(player, 'eventTalkType', player:getLevel(), firstMenu,
             credits[1] or 0, credits[2] or 0, credits[3] or 0, showTutorial, 0, nil, allowance, 0, 0, 0)
+        firstMenu = false
         if MENU_EVALUATE_HISTORY[menuChoice] then
             if evaluateHistory(player) then
                 local refreshed = player:visitGuildlevePublisher()
@@ -240,6 +294,7 @@ entity.onEventStarted = function(player, npc)
                     visit = refreshed
                     allowance = refreshed.allowance
                     accepted = {}
+                    emptied = {}
                 end
             end
         elseif menuChoice == MENU_TUTORIAL then
@@ -267,6 +322,10 @@ entity.onEventStarted = function(player, npc)
         else
             break
         end
+    end
+
+    if paidAccept then
+        say(player, npc, SAY_FAREWELL)
     end
 
     player:endEvent()

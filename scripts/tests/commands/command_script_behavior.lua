@@ -58,7 +58,17 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
         end
 
         -- Real message-channel vocabulary; converted commands read it at run time.
-        env.bahamut = { log = bahamut.test.log.new(), messageType = bahamut.messageType, gameMessage = bahamut.gameMessage, musicMode = bahamut.musicMode, musicSong = bahamut.musicSong, mountState = bahamut.mountState, actorState = bahamut.actorState, equipmentSlot = bahamut.equipmentSlot }
+        env.bahamut =
+        {
+            log = bahamut.test.log.new(),
+            messageType = bahamut.messageType,
+            gameMessage = bahamut.gameMessage,
+            musicMode = bahamut.musicMode,
+            musicSong = bahamut.musicSong,
+            mountState = bahamut.mountState,
+            actorState = bahamut.actorState,
+            equipmentSlot = bahamut.equipmentSlot,
+        }
         env._G = env
 
         local enumChunk, enumErr = loadfile('scripts/enum/emote.lua')

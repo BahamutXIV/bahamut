@@ -93,6 +93,7 @@ inline constexpr std::string_view kSetTpFunction                      = "setTP";
 inline constexpr std::string_view kSetClassJobFunction                = "setClassJob";
 inline constexpr std::string_view kChangeJobFunction                  = "changeJob";
 inline constexpr std::string_view kSetBonusPointAllocationFunction    = "setBonusPointAllocation";
+inline constexpr std::string_view kResetBonusPointAllocationFunction  = "resetBonusPointAllocation";
 inline constexpr std::string_view kRaiseFunction                      = "raise";
 inline constexpr std::string_view kOfferRaiseFunction                 = "offerRaise";
 inline constexpr std::string_view kResetRecastsFunction               = "resetRecasts";

@@ -1067,14 +1067,9 @@ void WorldPartyManager::EndRecruitment(std::uint32_t actorId)
 
 void WorldPartyManager::RemovePartyRecruitment(std::uint64_t groupId)
 {
-    std::erase_if(recruitment_, [this, groupId](const auto& entry)
+    std::erase_if(recruitment_, [groupId](const auto& entry)
                   {
-                      if (entry.second.partyGroupId != groupId)
-                      {
-                          return false;
-                      }
-                      RecordRecruitmentRemoval(entry.second);
-                      return true;
+                      return entry.second.partyGroupId == groupId;
                   });
     std::erase_if(recruitmentJoins_, [this](const auto& entry)
                   {
@@ -1088,54 +1083,19 @@ void WorldPartyManager::PurgeRecruitment(RecruitmentTime now)
                   {
                       const auto&  listing = entry.second;
                       const Party* party   = FindPartyForMember(listing.ownerActorId);
-                      const bool   removed = now - listing.started >= kRecruitmentLifetime ||
-                                             !HasSession(listing.ownerActorId) || party == nullptr ||
-                                             registrationGenerations_.at(listing.ownerActorId) != listing.ownerGeneration ||
-                                             party->groupId != listing.partyGroupId ||
-                                             party->leaderActorId != listing.ownerActorId ||
-                                             party->leadershipGeneration != listing.leadershipGeneration ||
-                                             party->memberActorIds.size() >= listing.targetSize ||
-                                             party->memberActorIds.size() >= kPartyMemberLimit;
-                      if (removed)
-                      {
-                          RecordRecruitmentRemoval(listing);
-                      }
-                      return removed;
+                      return now - listing.started >= kRecruitmentLifetime ||
+                             !HasSession(listing.ownerActorId) || party == nullptr ||
+                             registrationGenerations_.at(listing.ownerActorId) != listing.ownerGeneration ||
+                             party->groupId != listing.partyGroupId ||
+                             party->leaderActorId != listing.ownerActorId ||
+                             party->leadershipGeneration != listing.leadershipGeneration ||
+                             party->memberActorIds.size() >= listing.targetSize ||
+                             party->memberActorIds.size() >= kPartyMemberLimit;
                   });
     std::erase_if(recruitmentJoins_, [this, now](const auto& entry)
                   {
                       return entry.second.expires <= now || !recruitment_.contains(entry.second.key);
                   });
-}
-
-void WorldPartyManager::RecordRecruitmentRemoval(const RecruitmentListing& listing)
-{
-    recruitmentStateResets_.push_back(listing.ownerActorId);
-    const auto party = parties_.find(listing.partyGroupId);
-    if (party != parties_.end())
-    {
-        recruitmentStateResets_.insert(recruitmentStateResets_.end(),
-                                       party->second.memberActorIds.begin(),
-                                       party->second.memberActorIds.end());
-    }
-}
-
-std::vector<std::uint32_t> WorldPartyManager::TakeRecruitmentStateResets(RecruitmentTime now)
-{
-    PurgeRecruitment(now);
-    auto resets = std::exchange(recruitmentStateResets_, {});
-    std::sort(resets.begin(), resets.end());
-    resets.erase(std::unique(resets.begin(), resets.end()), resets.end());
-    // A replacement listing or a new recruiting party supersedes the queued reset.
-    std::erase_if(resets, [this](std::uint32_t actorId)
-                  {
-                      const Party* party = FindPartyForMember(actorId);
-                      return std::any_of(recruitment_.begin(), recruitment_.end(), [party](const auto& entry)
-                                         {
-                                             return party != nullptr && party->groupId == entry.second.partyGroupId;
-                                         });
-                  });
-    return resets;
 }
 
 protocol::map::RecruitmentSearchRow WorldPartyManager::RecruitmentRow(
@@ -1148,7 +1108,7 @@ protocol::map::RecruitmentSearchRow WorldPartyManager::RecruitmentRow(
     // xivl-client-structs:docs/search-recruitment-wire-contract.md#recruitment-list-and-answer
     row.key           = { static_cast<std::uint32_t>(listing.key), static_cast<std::uint32_t>(listing.key >> 32), listing.ownerActorId, static_cast<std::uint32_t>(listing.partyGroupId), static_cast<std::uint32_t>(listing.partyGroupId >> 32) };
     row.purposeId     = listing.details.purposeId;
-    row.locationId    = listing.details.subTaskId != 0 ? listing.details.subTaskId : listing.details.locationId;
+    row.locationId    = listing.details.locationId;
     row.discipleId    = requirement.discipleId;
     row.classjobId    = requirement.classjobId;
     row.demand        = static_cast<std::uint8_t>(listing.targetSize);
@@ -1470,7 +1430,6 @@ void WorldPartyManager::RemoveRecruitmentListing(std::uint64_t key, std::uint64_
     {
         return;
     }
-    RecordRecruitmentRemoval(listing->second);
     recruitment_.erase(listing);
     std::erase_if(recruitmentJoins_, [key](const auto& entry)
                   {

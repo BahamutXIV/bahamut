@@ -1,3 +1,4 @@
+#include "battle/combat_status.h"
 #include "map_session_container.h"
 #include "session_lifecycle.h"
 
@@ -84,9 +85,10 @@ MapSessionPlan MapSessionContainer::ApplyPositionUpdate(const protocol::SubPacke
     const auto nowMillis = static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::milliseconds>(
                                                           std::chrono::system_clock::now().time_since_epoch())
                                                           .count());
-    // Stun prevents movement and turning; authoritative scripted warps retain
-    // their separate native owner and never pass through this client input.
-    if (found->second.statusEffects.HasActiveStatus(static_cast<std::uint32_t>(bahamut::StatusEffect::Stun), nowMillis))
+    // Authoritative scripted warps have their own native owner and never pass
+    // through this client input.
+    const PlayerMovementLock movementLock = PlayerMovementLockFor(found->second.statusEffects, nowMillis);
+    if (movementLock == PlayerMovementLock::Full)
     {
         return plan;
     }
@@ -124,17 +126,20 @@ MapSessionPlan MapSessionContainer::ApplyPositionUpdate(const protocol::SubPacke
         found->second.pendingReposition.reset();
     }
 
-    if (found->second.character->position.x != parsed.packet->x ||
-        found->second.character->position.y != parsed.packet->y ||
-        found->second.character->position.z != parsed.packet->z)
+    found->second.positionUpdateTimestamp = parsed.packet->timestamp;
+    found->second.moveState               = parsed.packet->moveState;
+    if (movementLock == PlayerMovementLock::None)
     {
-        found->second.naturalRecoveryMoved = true;
+        if (found->second.character->position.x != parsed.packet->x ||
+            found->second.character->position.y != parsed.packet->y ||
+            found->second.character->position.z != parsed.packet->z)
+        {
+            found->second.naturalRecoveryMoved = true;
+        }
+        found->second.character->position.x = parsed.packet->x;
+        found->second.character->position.y = parsed.packet->y;
+        found->second.character->position.z = parsed.packet->z;
     }
-    found->second.positionUpdateTimestamp      = parsed.packet->timestamp;
-    found->second.moveState                    = parsed.packet->moveState;
-    found->second.character->position.x        = parsed.packet->x;
-    found->second.character->position.y        = parsed.packet->y;
-    found->second.character->position.z        = parsed.packet->z;
     found->second.character->position.rotation = parsed.packet->rotation;
     return plan;
 }

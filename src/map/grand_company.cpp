@@ -18,6 +18,8 @@ namespace
 {
 
 // These quest scripts contain identity headers only. Completion rows cannot enable unauthored duties.
+// The last duty of a step follows the seal payment and grants the rank, so it
+// must do that before it is marked authored. Earlier ones come before payment.
 constexpr std::array<std::array<GrandCompanyPromotionDuty, 1>, 3> kPettyOfficerDuties = { {
     { { { 111428U, false } } },
     { { { 111628U, false } } },
@@ -28,6 +30,35 @@ constexpr std::array<std::array<GrandCompanyPromotionDuty, 2>, 3> kOfficerDuties
     { { { 111632U, false }, { 111634U, false } } },
     { { { 111832U, false }, { 111834U, false } } },
 } };
+
+// Medal key items per company for ranks 17 and 27.
+constexpr std::array<std::array<std::uint32_t, 2>, 3> kPromotionMedals = { {
+    { 2001009U, 2001028U },
+    { 2001010U, 2001029U },
+    { 2001011U, 2001030U },
+} };
+
+bool allPlayable(std::span<const GrandCompanyPromotionDuty> duties)
+{
+    return std::all_of(duties.begin(), duties.end(), [](const auto& duty)
+                       {
+                           return duty.authored;
+                       });
+}
+
+std::span<const GrandCompanyPromotionDuty> prerequisitesOf(std::span<const GrandCompanyPromotionDuty> duties)
+{
+    return duties.empty() ? duties : duties.first(duties.size() - 1U);
+}
+
+bool holdsKeyItem(const CharacterCore& character, std::uint32_t itemId)
+{
+    const auto* package = FindCharacterItemPackage(character, kCharacterItemPackageKeyItems);
+    return package != nullptr && std::any_of(package->items.begin(), package->items.end(), [itemId](const auto& item)
+                                             {
+                                                 return item.itemId == itemId && item.quantity != 0U;
+                                             });
+}
 
 void setRank(CharacterCore& character, std::uint32_t company, std::uint32_t rank)
 {
@@ -60,15 +91,11 @@ CharacterSaveResult readGrandCompany(CharacterCore& copy)
     return {};
 }
 
-CharacterSaveResult revalidateDutiesInCurrentTransaction(
-    const CharacterCore& character, std::uint32_t company, std::uint32_t rank, GrandCompanyProgressResult& result)
+CharacterSaveResult revalidatePrerequisitesInCurrentTransaction(
+    const CharacterCore& character, std::span<const GrandCompanyPromotionDuty> duties, GrandCompanyProgressResult& result)
 {
-    for (const auto& duty : GrandCompanyPromotionDuties(company, rank))
+    for (const auto& duty : prerequisitesOf(duties))
     {
-        if (!duty.authored)
-        {
-            return refuse(result, GrandCompanyProgressError::DutyIncomplete);
-        }
         auto rows = db::PreparedStmt(
             "SELECT quest_id FROM chara_quest_completed WHERE character_id = ? AND quest_id = ? FOR UPDATE",
             character.id,
@@ -79,7 +106,7 @@ CharacterSaveResult revalidateDutiesInCurrentTransaction(
         }
         if (!rows->Next())
         {
-            return refuse(result, GrandCompanyProgressError::DutyIncomplete);
+            return refuse(result, GrandCompanyProgressError::PrerequisiteIncomplete);
         }
     }
     return {};
@@ -131,17 +158,13 @@ std::span<const GrandCompanyPromotionDuty> GrandCompanyPromotionDuties(std::uint
     return {};
 }
 
-bool HasGrandCompanyPromotionDuties(const CharacterCore& character, std::uint32_t company, std::uint32_t rank)
+std::uint32_t GrandCompanyPromotionMedal(std::uint32_t company, std::uint32_t rank)
 {
-    if (company < 1U || company > 3U)
+    if (company < 1U || company > 3U || (rank != 17U && rank != 27U))
     {
-        return false;
+        return 0U;
     }
-    const auto duties = GrandCompanyPromotionDuties(company, rank);
-    return std::all_of(duties.begin(), duties.end(), [&](const auto& duty)
-                       {
-                           return duty.authored && std::find(character.completedQuests.begin(), character.completedQuests.end(), duty.questId) != character.completedQuests.end();
-                       });
+    return kPromotionMedals[company - 1U][rank == 17U ? 0U : 1U];
 }
 
 std::uint32_t GrandCompanyRank(const CharacterCore& character, std::uint32_t company)
@@ -171,6 +194,12 @@ std::uint64_t GrandCompanySealBalance(const CharacterCore& character, std::uint3
 
 GrandCompanyPromotionQuote QuoteGrandCompanyPromotion(const CharacterCore& character, std::uint32_t company)
 {
+    return QuoteGrandCompanyPromotion(character, company, GrandCompanyPromotionDuties(company, GrandCompanyRank(character, company)));
+}
+
+GrandCompanyPromotionQuote QuoteGrandCompanyPromotion(
+    const CharacterCore& character, std::uint32_t company, std::span<const GrandCompanyPromotionDuty> duties)
+{
     GrandCompanyPromotionQuote quote;
     quote.company   = company;
     const auto item = GrandCompanySealItemId(company);
@@ -193,11 +222,27 @@ GrandCompanyPromotionQuote QuoteGrandCompanyPromotion(const CharacterCore& chara
         quote.error = GrandCompanyProgressError::NotPromotable;
         return quote;
     }
-    quote.nextRank = step->nextRank;
-    quote.sealCost = step->sealCost;
-    if (!HasGrandCompanyPromotionDuties(character, company, quote.rank))
+    quote.nextRank    = step->nextRank;
+    quote.sealCost    = step->sealCost;
+    quote.medalItemId = GrandCompanyPromotionMedal(company, quote.rank);
+    // Paid already: the duty is outstanding and nothing more is charged.
+    if (quote.medalItemId != 0U && holdsKeyItem(character, quote.medalItemId))
     {
         quote.error = GrandCompanyProgressError::DutyIncomplete;
+        return quote;
+    }
+    const auto prerequisites  = prerequisitesOf(duties);
+    quote.prerequisiteMissing = !std::all_of(prerequisites.begin(), prerequisites.end(), [&](const auto& duty)
+                                             {
+                                                 return duty.authored && std::find(character.completedQuests.begin(), character.completedQuests.end(), duty.questId) != character.completedQuests.end();
+                                             });
+    if (!allPlayable(duties))
+    {
+        quote.error = GrandCompanyProgressError::DutyIncomplete;
+    }
+    else if (quote.prerequisiteMissing)
+    {
+        quote.error = GrandCompanyProgressError::PrerequisiteIncomplete;
     }
     else if (!quote.Affordable())
     {
@@ -208,8 +253,14 @@ GrandCompanyPromotionQuote QuoteGrandCompanyPromotion(const CharacterCore& chara
 
 GrandCompanyProgressResult PromoteCharacterGrandCompany(CharacterCore& character, std::uint32_t expectedCompany, std::uint32_t expectedRank)
 {
+    return PromoteCharacterGrandCompany(character, expectedCompany, expectedRank, GrandCompanyPromotionDuties(expectedCompany, expectedRank));
+}
+
+GrandCompanyProgressResult PromoteCharacterGrandCompany(
+    CharacterCore& character, std::uint32_t expectedCompany, std::uint32_t expectedRank, std::span<const GrandCompanyPromotionDuty> duties)
+{
     GrandCompanyProgressResult result;
-    const auto                 quote = QuoteGrandCompanyPromotion(character, expectedCompany);
+    const auto                 quote = QuoteGrandCompanyPromotion(character, expectedCompany, duties);
     if (!quote.Succeeded() || quote.rank != expectedRank)
     {
         result.error = quote.Succeeded() ? GrandCompanyProgressError::StaleState : quote.error;
@@ -228,12 +279,12 @@ GrandCompanyProgressResult PromoteCharacterGrandCompany(CharacterCore& character
         {
             return refuse(result, GrandCompanyProgressError::StaleState);
         }
-        const auto current = QuoteGrandCompanyPromotion(copy, expectedCompany);
+        const auto current = QuoteGrandCompanyPromotion(copy, expectedCompany, duties);
         if (!current.Succeeded())
         {
             return refuse(result, current.error);
         }
-        saved = revalidateDutiesInCurrentTransaction(copy, expectedCompany, expectedRank, result);
+        saved = revalidatePrerequisitesInCurrentTransaction(copy, duties, result);
         if (!saved.Succeeded())
         {
             return saved;
@@ -244,7 +295,21 @@ GrandCompanyProgressResult PromoteCharacterGrandCompany(CharacterCore& character
         debit.itemId    = current.sealItemId;
         debit.quantity  = current.sealCost;
         debit.quality   = 1U;
-        inventory       = ApplyInventoryOperations(copy, character.id, std::span(&debit, 1U));
+        std::vector<InventoryOperation> operations{ debit };
+        if (current.medalItemId != 0U)
+        {
+            InventoryOperation medal;
+            medal.kind        = InventoryOperationKind::AddItem;
+            medal.packageId   = kCharacterItemPackageKeyItems;
+            medal.itemId      = current.medalItemId;
+            medal.quantity    = 1U;
+            medal.quality     = 1U;
+            medal.maxStack    = 1U;
+            medal.isRare      = true;
+            medal.isExclusive = true;
+            operations.push_back(medal);
+        }
+        inventory = ApplyInventoryOperations(copy, character.id, operations);
         if (!inventory.Succeeded() ||
             GrandCompanySealBalance(copy, expectedCompany) + current.sealCost != current.sealBalance)
         {
@@ -255,7 +320,7 @@ GrandCompanyProgressResult PromoteCharacterGrandCompany(CharacterCore& character
             change.guardItemIdentity = true;
         }
         saved = WriteItemChangesInCurrentTransaction(character.id, inventory.stateChanges);
-        if (!saved.Succeeded())
+        if (!saved.Succeeded() || current.medalItemId != 0U)
         {
             return saved;
         }
@@ -273,10 +338,11 @@ GrandCompanyProgressResult PromoteCharacterGrandCompany(CharacterCore& character
     if (result.Succeeded())
     {
         applyGrandCompany(character, copy);
-        character.itemPackages = std::move(copy.itemPackages);
-        result.rank            = GrandCompanyRank(character, expectedCompany);
-        result.sealBalance     = GrandCompanySealBalance(character, expectedCompany);
-        result.inventory       = std::move(inventory);
+        character.itemPackages                   = std::move(copy.itemPackages);
+        character.nextGeneratedServerItemIdFloor = std::max(character.nextGeneratedServerItemIdFloor, copy.nextGeneratedServerItemIdFloor);
+        result.rank                              = GrandCompanyRank(character, expectedCompany);
+        result.sealBalance                       = GrandCompanySealBalance(character, expectedCompany);
+        result.inventory                         = std::move(inventory);
     }
     return result;
 }

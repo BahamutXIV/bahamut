@@ -13,9 +13,19 @@ the owner and zone peers. Login and peer spawns also include unaffiliated
 recruit ranks.
 
 `grand_company.cpp` owns paid promotion from rank 11 through rank 31. It saves
-the selected company's seal debit and rank in one guarded transaction.
-Advancement from 17 to 21 and 27 to 31 requires the company's duties and refuses
-while those quests are unauthored. Promotion never switches company.
+the selected company's seal debit with the rank or medal in one guarded
+transaction.
+Promotion never switches company.
+
+Advancement from 17 to 21 and 27 to 31 takes the seals first and then requires a
+duty. The seals buy a medal key item and the rank stays unchanged until the duty
+quest grants it. Rank 27 also requires the company's United We Stand quest
+before any seals are taken. A character who holds the medal is not charged
+again.
+
+The duty quests are not playable, so both steps refuse and take nothing. At rank
+27 the officer says which quest is required. A duty quest must grant the new
+rank before it is marked playable.
 
 Lua obtains a native quote, presents the officer menu and submits the quoted
 company and rank after confirmation. Native code revalidates the request,

@@ -3,6 +3,7 @@
 #include "lobby_client_session.h"
 #include "net/tcp_listener.h"
 
+#include <cstddef>
 #include <cstdint>
 #include <optional>
 #include <span>
@@ -12,6 +13,10 @@
 
 namespace bahamut::lobby
 {
+
+// The client keeps the connection alive with its own records, so no frame
+// count may end it. Zero is unlimited.
+inline constexpr std::size_t kLobbyUnlimitedFollowUpReads = 0;
 
 // Touched only from the listener thread, so it takes no lock.
 struct LobbySessionStore
@@ -37,5 +42,11 @@ void ForgetLobbySessionOnTerminalEvent(
     LobbySessionStore&            sessionStore);
 
 void LogLobbyListenerEvent(const bahamut::net::TcpListenerEvent& event);
+
+// sessionStore must outlive the listener built from the config.
+[[nodiscard]] bahamut::net::TcpListenerConfig BuildLobbyListenerConfig(
+    std::string        address,
+    std::uint16_t      port,
+    LobbySessionStore& sessionStore);
 
 } // namespace bahamut::lobby

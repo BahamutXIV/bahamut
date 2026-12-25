@@ -684,7 +684,7 @@ TEST_CASE("Map runtime sets player achievement packets", "[map][map-runtime-acto
     PrimedMapRuntime          primed(MakeCharacter());
     bahamut::map::MapRuntime& runtime = primed.runtime;
 
-    const std::uint32_t              latest[]           = { 101, 202, 303, 404, 505, 606 };
+    const std::uint32_t              latest[]           = { 101, 202, 303, 404, 505, 606, 707, 808, 909 };
     const std::uint32_t              completedOffsets[] = { 0, 7, 8, 1023, 1024 };
     bahamut::map::EventRuntimeResult specialEventWork =
         runtime.SetSpecialEventWork(0x100, 0x300);
@@ -717,8 +717,7 @@ TEST_CASE("Map runtime sets player achievement packets", "[map][map-runtime-acto
     BAHAMUT_REQUIRE(latestAchievements.clientSends[0].payload.size() == bahamut::protocol::map::kSetLatestAchievementsPayloadSize, "runtime latest achievements should write payload size");
     BAHAMUT_REQUIRE(ReadUInt32At(latestAchievements.clientSends[0].payload, 0x00) == 101, "runtime latest achievements should write first id");
     BAHAMUT_REQUIRE(ReadUInt32At(latestAchievements.clientSends[0].payload, 0x04) == 202, "runtime latest achievements should write second id");
-    BAHAMUT_REQUIRE(ReadUInt32At(latestAchievements.clientSends[0].payload, 0x10) == 505, "runtime latest achievements should write fifth id");
-    BAHAMUT_REQUIRE(ReadUInt32At(latestAchievements.clientSends[0].payload, 0x14) == 0, "runtime latest achievements should zero-pad ignored ids");
+    BAHAMUT_REQUIRE(ReadUInt32At(latestAchievements.clientSends[0].payload, 0x1C) == 808, "runtime latest achievements should write eighth id");
     BAHAMUT_REQUIRE(completedAchievements.Succeeded(), "runtime completed achievements should succeed");
     BAHAMUT_REQUIRE(completedAchievements.clientSends.size() == 1, "runtime completed achievements should send one packet");
     BAHAMUT_REQUIRE(HasOpcode(completedAchievements.clientSends[0], bahamut::protocol::MapServerOpcode::SetCompletedAchievements), "runtime completed achievements should send SetCompletedAchievements");

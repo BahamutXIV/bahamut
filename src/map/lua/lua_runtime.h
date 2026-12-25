@@ -587,6 +587,7 @@ enum class MapLuaRuntimeActionKind
     PlayerInductGrandCompanyRecruit,
     PlayerChangeJob,
     PlayerSetBonusPointAllocation,
+    PlayerResetBonusPointAllocation,
     PlayerRaise,
     PlayerOfferRaise,
     PlayerResetRecasts,

@@ -3850,7 +3850,9 @@ MapCastBattleCommandResult MapRuntime::AdmitBattleCommand(
                                 !session->activeBattleCommand.IsExecuting() && !inResultFloor;
     if (session->activeBattleCommand.IsExecuting() || inResultFloor || (waitingForStop && allowBuffer))
     {
-        if (!playerInput || !allowBuffer || !pendingType)
+        // The stop wait is not priority input, so the setting leaves it alone.
+        if (!playerInput || !allowBuffer || !pendingType ||
+            (!waitingForStop && !session->character->actionQueueEnabled))
         {
             result.error = MapCastBattleCommandError::CommandSlotBusy;
             return result;
@@ -4991,6 +4993,39 @@ MapCastBattleCommandResult MapRuntime::ProcessPlayerCommandRequest(
     }
 
     return AdmitBattleCommand(sessionId, commandId, targetActorId, nowMillis, true, allowBuffer, probe);
+}
+
+bool MapRuntime::ApplyLuaPlayerSetActionQueueEnabled(
+    MapRuntimeResult&          result,
+    const MapLuaRuntimeStatus& status,
+    const MapLuaRuntimeAction& action)
+{
+    MapSession* session = sessions_.GetSession(status.sessionId);
+    if (session == nullptr || !session->character.has_value())
+    {
+        result.error = MapRuntimeError::MissingSession;
+        return false;
+    }
+
+    CharacterCore& character = *session->character;
+    if (character.actionQueueEnabled == action.actionQueueOn)
+    {
+        return true;
+    }
+    if (!SaveActionQueueEnabled(character.id, action.actionQueueOn).Succeeded())
+    {
+        result.error                    = MapRuntimeError::CharacterSaveFailed;
+        result.characterRepositoryError = CharacterRepositoryError::TransactionFailed;
+        return false;
+    }
+    character.actionQueueEnabled = action.actionQueueOn;
+
+    // A cast waiting for a stop is not priority input.
+    if (!character.actionQueueEnabled && !session->castWaitingForStopSince.has_value())
+    {
+        session->activeBattleCommand.ClearPendingPlayerCommand();
+    }
+    return true;
 }
 
 bool MapRuntime::ApplyCommandRequest(

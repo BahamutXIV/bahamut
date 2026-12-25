@@ -4,6 +4,7 @@
 
 #include "harness/require.h"
 #include "harness/scoped_ipc_fixture.h"
+#include "harness/test_game_messages.h"
 #include "map/map_runtime_movement.h"
 #include "map_runtime_tests_common.h"
 #include "parameter_data.h"
@@ -3937,4 +3938,112 @@ TEST_CASE("Display command 12013 hides the requested part", "[map][lua][map-runt
     CHECK(session->character->mainHandHidden);
     request(3, 0);
     CHECK(session->character->mainHandHidden);
+}
+
+TEST_CASE("Priority input command 12016 saves and reports the setting", "[map][lua][map-runtime-session]")
+{
+    using namespace bahamut::map;
+    using bahamut::test::map_lua_runtime::ProcessClientSubPacket;
+    using bahamut::test::map_lua_runtime::ProjectScriptsRoot;
+    using bahamut::test::map_lua_runtime::ProjectStaticActors;
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase database(MakeCharacter());
+    ZoneRegistry                                              zones = MakeZoneRegistry();
+    bahamut::lua::LuaHost                                     host(ProjectScriptsRoot());
+    LuaHostMapRuntime                                         lua(host, ProjectStaticActors());
+    SeededMapRuntime                                          runtime(zones, lua);
+    REQUIRE(runtime.ProcessSessionBegin({ 0x100, true }).Succeeded());
+    MapSession* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE((session != nullptr && session->character.has_value()));
+    REQUIRE(session->character->actionQueueEnabled);
+
+    // xivl-client-scripts:docs/text-command-clause-census.md#display-and-queue-operands
+    constexpr std::uint32_t                commandActorId = kStaticActorIdBase | 12016U;
+    constexpr std::array<std::uint16_t, 4> replies        = { 25338U, 25339U, 25340U, 25341U };
+    const auto                             send           = [&](std::vector<std::uint8_t> operands)
+    {
+        const auto packet = BuildEventStartPacket(
+            0x100, 0x100, commandActorId, 0U, 0U, 2U, "commandForced", std::move(operands));
+        REQUIRE(packet.has_value());
+        auto result = ProcessClientSubPacket(runtime, *packet);
+        INFO(result.luaRuntimeStatus.message);
+        CHECK(CountOpcode(result.clientSends, bahamut::protocol::MapServerOpcode::EndEvent) == 1U);
+        CHECK(session->currentEventOwner == 0U);
+        return result;
+    };
+    // Zero expects no reply at all.
+    const auto request = [&](std::vector<std::uint8_t> operands, const std::uint16_t expectedText)
+    {
+        const auto result = send(std::move(operands));
+        REQUIRE(result.Succeeded());
+        CHECK(result.luaRuntimeStatus.scriptPath.ends_with("commands/client/ReserveInputOperationCommand"));
+        for (const std::uint16_t textId : replies)
+        {
+            CAPTURE(textId);
+            CHECK(bahamut::test::CountGameMessages(result.clientSends, textId) == (textId == expectedText ? 1U : 0U));
+        }
+    };
+    const auto saves = [&]()
+    {
+        return database.db.callsMatching(kSaveActionQueueSql).size();
+    };
+    const auto holdPress = [&]()
+    {
+        PendingPlayerBattleCommand input;
+        input.commandType = BattleCommandType::Magic;
+        REQUIRE(session->activeBattleCommand.ReplacePendingPlayerCommand(std::move(input)));
+    };
+
+    SECTION("each operand answers by the saved state")
+    {
+        request(LuaNumberTail({ 0 }), 25340U);
+        CHECK(saves() == 0U);
+        request(LuaNumberTail({ 1 }), 25339U);
+        CHECK_FALSE(session->character->actionQueueEnabled);
+        CHECK(saves() == 1U);
+        const CharacterLoadResult reloaded = LoadCharacterCore(0x100);
+        REQUIRE(reloaded.Succeeded());
+        CHECK_FALSE(reloaded.character->actionQueueEnabled);
+
+        request(LuaNumberTail({ 0 }), 25341U);
+        request(LuaNumberTail({ 3 }), 0U);
+        request({ 0x0F }, 0U);
+        CHECK_FALSE(session->character->actionQueueEnabled);
+        CHECK(saves() == 1U);
+
+        request(LuaNumberTail({ 2 }), 25338U);
+        CHECK(session->character->actionQueueEnabled);
+        CHECK(saves() == 2U);
+        // Repeating a choice answers again without a write.
+        request(LuaNumberTail({ 2 }), 25338U);
+        CHECK(saves() == 2U);
+    }
+    SECTION("turning it off drops a waiting priority press")
+    {
+        holdPress();
+        request(LuaNumberTail({ 1 }), 25339U);
+        CHECK_FALSE(session->activeBattleCommand.HasPendingPlayerCommand());
+    }
+    SECTION("turning it off keeps a cast waiting for a stop")
+    {
+        holdPress();
+        session->castWaitingForStopSince = 1000U;
+        request(LuaNumberTail({ 1 }), 25339U);
+        CHECK(session->activeBattleCommand.HasPendingPlayerCommand());
+    }
+    SECTION("a failed save still ends the event and confirms nothing")
+    {
+        database.db.onFailure(std::string(kSaveActionQueueSql), 1);
+        const auto result = send(LuaNumberTail({ 1 }));
+        CHECK_FALSE(result.Succeeded());
+        CHECK(session->character->actionQueueEnabled);
+        for (const std::uint16_t textId : replies)
+        {
+            CHECK_FALSE(bahamut::test::HasGameMessage(result.clientSends, textId));
+        }
+    }
+    SECTION("a KO player is still answered")
+    {
+        session->playerState = PlayerLifeState::KO;
+        request(LuaNumberTail({ 1 }), 25339U);
+    }
 }

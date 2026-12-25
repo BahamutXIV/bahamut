@@ -600,7 +600,7 @@ constexpr std::array<const char*, kCharacterTimerCount> kTimerColumns = {
 
 [[nodiscard]] std::optional<CharacterCore> makeCharacterCore(const db::ResultSet& rset)
 {
-    if (rset.IsNull("id") || rset.IsNull("name") || rset.IsNull("position_x") || rset.IsNull("position_y") || rset.IsNull("position_z") || rset.IsNull("rotation") || rset.IsNull("actor_state") || rset.IsNull("current_zone_id") || rset.IsNull("destination_zone_id") || rset.IsNull("destination_spawn_type") || rset.IsNull("current_private_area_type") || rset.IsNull("guardian") || rset.IsNull("birth_day") || rset.IsNull("birth_month") || rset.IsNull("initial_town") || rset.IsNull("tribe") || rset.IsNull("gc_current") || rset.IsNull("gc_limsa_rank") || rset.IsNull("gc_gridania_rank") || rset.IsNull("gc_uldah_rank") || rset.IsNull("current_title") || rset.IsNull("current_job") || rset.IsNull("rest_bonus") || rset.IsNull("rest_bonus_checkpoint") || rset.IsNull("achievement_points") || rset.IsNull("play_time") || rset.IsNull("homepoint") || rset.IsNull("homepoint_inn") || rset.IsNull("hp") || rset.IsNull("mp") || rset.IsNull("main_skill") || rset.IsNull("gm_level") || rset.IsNull("gm_badge") || rset.IsNull("head_hidden") || rset.IsNull("main_hand_hidden"))
+    if (rset.IsNull("id") || rset.IsNull("name") || rset.IsNull("position_x") || rset.IsNull("position_y") || rset.IsNull("position_z") || rset.IsNull("rotation") || rset.IsNull("actor_state") || rset.IsNull("current_zone_id") || rset.IsNull("destination_zone_id") || rset.IsNull("destination_spawn_type") || rset.IsNull("current_private_area_type") || rset.IsNull("guardian") || rset.IsNull("birth_day") || rset.IsNull("birth_month") || rset.IsNull("initial_town") || rset.IsNull("tribe") || rset.IsNull("gc_current") || rset.IsNull("gc_limsa_rank") || rset.IsNull("gc_gridania_rank") || rset.IsNull("gc_uldah_rank") || rset.IsNull("current_title") || rset.IsNull("current_job") || rset.IsNull("rest_bonus") || rset.IsNull("rest_bonus_checkpoint") || rset.IsNull("achievement_points") || rset.IsNull("play_time") || rset.IsNull("homepoint") || rset.IsNull("homepoint_inn") || rset.IsNull("hp") || rset.IsNull("mp") || rset.IsNull("main_skill") || rset.IsNull("gm_level") || rset.IsNull("gm_badge") || rset.IsNull("head_hidden") || rset.IsNull("main_hand_hidden") || rset.IsNull("action_queue_enabled"))
     {
         return std::nullopt;
     }
@@ -677,6 +677,7 @@ constexpr std::array<const char*, kCharacterTimerCount> kTimerColumns = {
     character.gmBadge             = rset.Get<std::uint8_t>("gm_badge") != 0U;
     character.headHidden          = rset.Get<std::uint8_t>("head_hidden") != 0U;
     character.mainHandHidden      = rset.Get<std::uint8_t>("main_hand_hidden") != 0U;
+    character.actionQueueEnabled  = rset.Get<std::uint8_t>("action_queue_enabled") != 0U;
     // A return point needs all five columns; a partial one is ignored.
     if (!rset.IsNull("content_return_zone_id") && !rset.IsNull("content_return_x") &&
         !rset.IsNull("content_return_y") && !rset.IsNull("content_return_z") &&
@@ -2002,6 +2003,13 @@ CharacterSaveResult SaveGearVisibility(std::uint32_t characterId, bool headHidde
         db::PreparedStmt(
             std::string(kSaveGearVisibilitySql), headHidden ? 1 : 0, mainHandHidden ? 1 : 0, characterId),
         "save gear visibility failed");
+}
+
+CharacterSaveResult SaveActionQueueEnabled(std::uint32_t characterId, bool enabled)
+{
+    return MakeSaveResult(
+        db::PreparedStmt(std::string(kSaveActionQueueSql), enabled ? 1 : 0, characterId),
+        "save action queue failed");
 }
 
 CharacterSaveResult WriteGrandCompanyRankInCurrentTransaction(

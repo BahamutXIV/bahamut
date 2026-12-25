@@ -734,6 +734,7 @@ enum class MapLuaRuntimeActionKind
     PlayerGraphicChange,
     PlayerSendAppearance,
     PlayerSetGearHidden,
+    PlayerSetActionQueueEnabled,
     AddDirector,
     SetLoginDirector,
     DirectorStartDirector,
@@ -967,6 +968,7 @@ struct MapLuaRuntimeAction
     bool                         away              = false;
     std::uint16_t                gearSlot          = 0;
     bool                         gearHidden        = false;
+    bool                         actionQueueOn     = false;
     bool                         caravanInitialize = false;
     std::uint32_t                caravanCargo      = 0;
     std::uint32_t                caravanCompany    = 0;

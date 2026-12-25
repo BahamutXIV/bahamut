@@ -1476,6 +1476,57 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                 end
             end)
         end)
+
+        describe('ReserveInputOperationCommand', function()
+            it('ends the event first, then saves and answers by operand', function()
+                local cases =
+                {
+                    { operand = 2, set = true,    text = 25338 },
+                    { operand = 1, set = false,   text = 25339 },
+                    { operand = 0, state = true,  text = 25340 },
+                    { operand = 0, state = false, text = 25341 },
+                    { operand = 3 },
+                    {},
+                }
+                for _, case in ipairs(cases) do
+                    local calls = {}
+                    local player =
+                    {
+                        isActionQueueEnabled = function()
+                            assert(case.operand == 0, 'only a query should read the setting')
+                            return case.state
+                        end,
+                        setActionQueueEnabled = function(_self, enabled)
+                            table.insert(calls, { 'setActionQueueEnabled', enabled })
+                        end,
+                        sendGameMessage = function(_self, sender, textId, messageType)
+                            table.insert(calls, { 'sendGameMessage', sender, textId, messageType })
+                        end,
+                        endEvent = function() table.insert(calls, { 'endEvent' }) end,
+                    }
+                    local command, env = loadCommand('scripts/commands/client/ReserveInputOperationCommand.lua')
+                    env.getWorldMaster = function() return 'worldMaster' end
+
+                    command.onEventStarted(player, nil, 'commandForced', case.operand)
+
+                    if case.text == nil then
+                        assertOnlyEndEvent(calls, 'ignored priority input operand')
+                    else
+                        assert(calls[1][1] == 'endEvent', 'the event should end before the save')
+                        if case.set ~= nil then
+                            assert(calls[2][1] == 'setActionQueueEnabled' and calls[2][2] == case.set,
+                                'on and off should save the choice')
+                        end
+
+                        assert(#calls == (case.set ~= nil and 3 or 2), 'one reply should follow')
+                        local reply = calls[#calls]
+                        assert(reply[1] == 'sendGameMessage' and reply[2] == 'worldMaster' and
+                            reply[3] == case.text and reply[4] == bahamut.messageType.SYSTEM,
+                            'the reply should match the operand and state')
+                    end
+                end
+            end)
+        end)
     end)
 
     describe('aetheryte teleport command', function()

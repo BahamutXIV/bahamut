@@ -720,6 +720,8 @@ struct CharacterCore
     // Persistent /display choices; appearance keeps the worn graphics.
     bool headHidden     = false;
     bool mainHandHidden = false;
+    // Persistent /actionqueue choice (chara.action_queue_enabled).
+    bool actionQueueEnabled = true;
 
     [[nodiscard]] bool IsSexMale() const;
 

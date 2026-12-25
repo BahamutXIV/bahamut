@@ -2400,6 +2400,50 @@ class DbToolTests(unittest.TestCase):
             sql,
         )
 
+    def test_action_queue_migration_defaults_on_once(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "018_chara_action_queue.py"
+        )
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.columns = {"main_hand_hidden"}
+                self.altered: list[str] = []
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if query.startswith("ALTER TABLE"):
+                    self.altered.append(query)
+                    self.columns.add(query.split("ADD COLUMN `")[1].split("`")[0])
+                elif "information_schema.columns" in query:
+                    self.row = (1,) if params[1] in self.columns else None
+                else:
+                    self.row = (1,)
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertEqual(
+            cursor.altered,
+            [
+                "ALTER TABLE `chara` ADD COLUMN `action_queue_enabled` tinyint(1) unsigned "
+                "NOT NULL DEFAULT 1 AFTER `main_hand_hidden`"
+            ],
+        )
+
+        sql = (REPO_ROOT / "sql" / "chara.sql").read_text(encoding="utf-8")
+        self.assertIn(
+            "  `main_hand_hidden` tinyint(1) unsigned NOT NULL DEFAULT 0,\n"
+            "  `action_queue_enabled` tinyint(1) unsigned NOT NULL DEFAULT 1,\n",
+            sql,
+        )
+
     def test_support_area_radius_migration_updates_only_seeded_rows_once(self) -> None:
         path = REPO_ROOT / "tools" / "migrations" / "002_player_support_area_radius.py"
         module = dbtool.LoadMigrationModule(path)

@@ -9839,7 +9839,7 @@ void TestMapRuntimeCraftCommandEntryAndCleanup()
         afterRepair->currentEventOwner == 0;
 
     bool materiaCommandsInactive = true;
-    for (const std::uint16_t commandId : std::array<std::uint16_t, 3>{ 22014U, 22015U, 22016U })
+    for (const std::uint16_t commandId : std::array<std::uint16_t, 2>{ 22015U, 22016U })
     {
         const auto materiaStart = BuildEventStartPacket(
             0x100, 0x100, bahamut::map::kStaticActorIdBase | commandId, 0x414, 0x514, 2, "commandForced", { 0x0F });

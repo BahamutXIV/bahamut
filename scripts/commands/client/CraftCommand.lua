@@ -9,6 +9,8 @@
 local commandObject = {}
 
 local SELF_REPAIR_COMMAND_ID = bahamut.command.CRAFT_22013
+local MELD_COMMAND_ID = 22014
+local FIRST_MELD_RATE = 100
 
 local MENU_CANCEL, MENU_MAINHAND, MENU_OFFHAND, MENU_REQUEST = 0, 1, 2, 3
 local MENU_RECENT, MENU_AWARDED, MENU_RECENT_DETAILED, MENU_AWARDED_DETAILED = 7, 8, 9, 10
@@ -115,6 +117,30 @@ local function resolveRepairItem(player, itemRef)
     end
 
     return item
+end
+
+-- Only the first materia slot melds, and it always succeeds.
+local function meldFirstMateria(player, commandactor, equipmentRef, materiaRef)
+    local offer = player:checkMateriaMeld(equipmentRef, materiaRef)
+    if type(offer) ~= 'table' or offer.ok ~= true then
+        if type(offer) == 'table' and offer.error == 'occupied' then
+            player:sendGameMessage(getWorldMaster(),
+                bahamut.gameMessage.M40_UNABLE_MELD_MATERIA_HAVE_PROPER, bahamut.messageType.SYSTEM)
+        end
+        return
+    end
+
+    local craftJudge = getStaticActor('CraftJudge')
+    local accepted = callClientFunction(player, 'delegateCommand', craftJudge,
+        'askJoinMateria', commandactor, FIRST_MELD_RATE)
+    if accepted ~= true then return end
+
+    local result = player:meldMateria(equipmentRef, materiaRef)
+    if type(result) ~= 'table' or result.ok ~= true then return end
+
+    -- Success, equipment, materia, attached count and the spiritbond badge.
+    callClientFunction(player, 'delegateCommand', craftJudge, 'askJoinResult', commandactor,
+        true, result.equipmentItemId, 1, result.materiaItemId, 1, result.polishMax)
 end
 
 -- Decodes the material selection returned by the CraftJudge start widget
@@ -1173,11 +1199,19 @@ function commandObject.onEventStarted(
         return
     end
 
+    -- xivl-client-scripts:docs/materia-meld-client-contract.md, command 22014:
+    -- the operands are the equipment then the materia.
+    if commandActorId ~= nil and commandActorId % 0x10000 == MELD_COMMAND_ID then
+        meldFirstMateria(player, commandactor, arg1, arg2)
+        player:endEvent()
+        return
+    end
+
     -- These materia commands share the client CraftCommand class. Keep them
     -- inactive until their own item authority and transaction are available.
     if commandActorId ~= nil then
         local commandId = commandActorId % 0x10000
-        if commandId == 22014 or commandId == bahamut.command.CRAFT_22015 or commandId == 22016 then
+        if commandId == bahamut.command.CRAFT_22015 or commandId == 22016 then
             player:endEvent()
             return
         end

@@ -48,6 +48,34 @@ Paid Retry preserves the variant and resets attempts, so the next local craft
 again needs no inventory materials or crystals. There is no supply grant or
 leftover inventory state.
 
+## Materia melding
+
+The player's own meld command puts a materia into the first materia slot of a
+piece of equipment. The client contract is
+`xivl-client-scripts:docs/materia-meld-client-contract.md`. No client callsite
+binds the command to a confirm callback, so the server's use of
+`askJoinMateria` and `askJoinResult` is an inference. The second creation value
+of the result's equipment item is passed as 1, the value the client uses for
+the materia item.
+
+The server admits a meld on the client's own requirements
+(`xivl-client-scripts:docs/materia-meld-fit-and-fee.md`): unequipped equipment
+with bind permission, a materia that fits it and is not above its item level,
+the equipment's crafting class and level, and the materia's catalyst. Listed
+stacks are refused.
+
+The first meld always succeeds and charges no gil. It consumes one materia and
+one catalyst in the same save that attaches the materia. The guaranteed success
+and the consumed catalyst come from the client's materia book text
+(`xivl-client-data:derived/materia_book.csv` rows 40 and 48). CALIBRATION: one catalyst is
+consumed, and no melder item is required.
+
+CALIBRATION: the stored grade is four times the materia item's tier plus its
+quality less one.
+
+A second materia is refused with `worldMaster` row 40238. The success rate
+query and melding another player's equipment are not served.
+
 ## NPC repair
 
 An item repairer restores any damaged item that the item data marks repairable,

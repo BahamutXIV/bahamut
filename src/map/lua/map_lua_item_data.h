@@ -76,6 +76,8 @@ struct MapLuaItemEntry
     std::int32_t                kind             = 0;
     std::int32_t                materializeTable = 0;
     std::int32_t                materiaRowId     = 0;
+    // Equipment column 138, the meld permission.
+    bool materiaBindPermission = false;
     // weapon.ammo_virtual_damage_power: the ammunition damage a bow adds to a
     // weaponskill. Zero for every other item.
     std::uint16_t ammoVirtualDamagePower = 0;

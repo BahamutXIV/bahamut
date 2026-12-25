@@ -382,6 +382,37 @@ TEST_CASE("Player init builds general parameter properties", "[map][player-init]
     BAHAMUT_REQUIRE((generalParameter18Packet != nullptr && generalParameter18.has_value() && ReadUInt16At(generalParameter18Packet->payload, generalParameter18->valueOffset) == 222), "general parameter init should include nonzero battleTemp general parameters");
 }
 
+TEST_CASE("Player potencial follows the level table", "[map][player-init]")
+{
+    constexpr std::array<std::pair<std::uint16_t, float>, 12> kExpected = { { { std::uint16_t{ 0 }, 1.0F },
+                                                                              { std::uint16_t{ 1 }, 1.0F },
+                                                                              { std::uint16_t{ 3 }, 1.5F },
+                                                                              { std::uint16_t{ 4 }, 1.75F },
+                                                                              { std::uint16_t{ 5 }, 2.0F },
+                                                                              { std::uint16_t{ 26 }, 6.6F },
+                                                                              { std::uint16_t{ 27 }, 6.8F },
+                                                                              { std::uint16_t{ 31 }, 7.6F },
+                                                                              { std::uint16_t{ 50 }, 11.4F },
+                                                                              { std::uint16_t{ 97 }, 20.8F },
+                                                                              { std::uint16_t{ 98 }, 21.0F },
+                                                                              { std::uint16_t{ 99 }, 21.0F } } };
+    for (const auto& [level, expected] : kExpected)
+    {
+        CAPTURE(level);
+        CHECK(bahamut::map::PlayerPotencial(level) == expected);
+
+        bahamut::map::CharacterCore character = MakeCharacter();
+        character.parameters.mainSkillLevel   = level;
+        for (const auto& plan : { bahamut::map::BuildInitialPlayerInitPlan(character), bahamut::map::BuildPeerPlayerInitPlan(character) })
+        {
+            std::optional<PropertyView> potencial;
+            const auto*                 packet = FindPacketWithProperty(plan, "charaWork.battleSave.potencial", potencial);
+            REQUIRE(packet != nullptr);
+            CHECK(ReadFloat32At(packet->payload, potencial->valueOffset) == expected);
+        }
+    }
+}
+
 TEST_CASE("Player init carries the remaining bonus point flag", "[map][player-init]")
 {
     bahamut::map::CharacterCore character = MakeCharacter();

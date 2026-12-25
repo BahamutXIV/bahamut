@@ -119,6 +119,12 @@ struct PlayerInitSessionFacts
 [[nodiscard]] std::array<protocol::map::SetActorPropertyValue, 2> AdditionalActionProperties(
     const AdditionalActionLayout& layout);
 
+inline constexpr std::string_view kPlayerConsoleTrayTarget = "playerWork/consoleTray";
+
+// Player value of the client's calcPotencial level table.
+[[nodiscard]] float                              PlayerPotencial(std::uint16_t level);
+[[nodiscard]] std::optional<protocol::SubPacket> BuildPlayerPotencialPacket(std::uint32_t actorId, std::uint16_t level);
+
 [[nodiscard]] PlayerInitPlan BuildInitialPlayerInitPlan(
     const CharacterCore&          character,
     std::uint32_t                 currentUnixTimeUtc = 0,

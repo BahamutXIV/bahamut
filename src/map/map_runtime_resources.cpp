@@ -1,6 +1,7 @@
 #include "map_runtime.h"
 
 #include "actor/attribute_medicine.h"
+#include "actor/player_init.h"
 #include "ai/helpers/target_find.h"
 #include "battle/battle_entity.h"
 #include "battle/combat_status.h"
@@ -1629,12 +1630,7 @@ bool MapRuntime::AppendPlayerStatProperties(
     {
         return false;
     }
-    // playerWork.isRemainBonusPoint (0xd22a70b1). xivl-captures:
-    // studies/property-stream-hash-catalog/derived/property-records.csv
-    // record 23 shows it 0 right after a STR allocation; records 850, 1996,
-    // 3537, 4426, 5120 show it 1 in the zone-in stream.
-    const std::uint8_t                                         isRemainBonusPoint = HasUnspentBonusPoints(*session) ? 1 : 0;
-    const std::array<protocol::map::SetActorPropertyValue, 13> values             = {
+    const std::array<protocol::map::SetActorPropertyValue, 12> values = {
         protocol::map::MakeSetActorPropertyUInt16(hash::MurmurHash2("charaWork.battleTemp.generalParameter[3]"), parameters.strength),
         protocol::map::MakeSetActorPropertyUInt16(hash::MurmurHash2("charaWork.battleTemp.generalParameter[4]"), parameters.vitality),
         protocol::map::MakeSetActorPropertyUInt16(hash::MurmurHash2("charaWork.battleTemp.generalParameter[5]"), parameters.dexterity),
@@ -1647,7 +1643,6 @@ bool MapRuntime::AppendPlayerStatProperties(
         protocol::map::MakeSetActorPropertyUInt16(hash::MurmurHash2("charaWork.battleTemp.generalParameter[12]"), parameters.earthResistance),
         protocol::map::MakeSetActorPropertyUInt16(hash::MurmurHash2("charaWork.battleTemp.generalParameter[13]"), parameters.lightningResistance),
         protocol::map::MakeSetActorPropertyUInt16(hash::MurmurHash2("charaWork.battleTemp.generalParameter[14]"), parameters.waterResistance),
-        protocol::map::MakeSetActorPropertyByte(hash::MurmurHash2("playerWork.isRemainBonusPoint"), isRemainBonusPoint),
     };
     std::optional<protocol::SubPacket> packet =
         protocol::map::BuildSetActorPropertyValuesPacket(
@@ -1697,9 +1692,21 @@ bool MapRuntime::AppendPlayerStatProperties(
     {
         return false;
     }
+    // xivl-captures:studies/property-stream-hash-catalog/derived/property-records.csv, records 24, 667 and 8461.
+    const std::uint8_t isRemainBonusPoint = HasUnspentBonusPoints(*session) ? 1 : 0;
+    const std::array   consoleTray        = {
+        protocol::map::MakeSetActorPropertyByte(hash::MurmurHash2("playerWork.isRemainBonusPoint"), isRemainBonusPoint)
+    };
+    auto consoleTrayPacket = protocol::map::BuildSetActorPropertyValuesPacket(
+        actorId, kPlayerConsoleTrayTarget, consoleTray);
+    if (!consoleTrayPacket.has_value())
+    {
+        return false;
+    }
     sends.push_back(std::move(*packet));
     sends.push_back(std::move(*ratingPacket));
     sends.push_back(std::move(*craftGatherPacket));
+    sends.push_back(std::move(*consoleTrayPacket));
     return true;
 }
 

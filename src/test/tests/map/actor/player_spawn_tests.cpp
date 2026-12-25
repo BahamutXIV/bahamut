@@ -1,4 +1,5 @@
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <algorithm>
 #include <array>
@@ -747,7 +748,39 @@ TEST_CASE("Initial self spawn builds inn packets when requested", "[map][player-
     BAHAMUT_REQUIRE(PayloadMatchesString(cutsceneBook, bahamut::protocol::map::kSetCutsceneBookNpcNameOffset, "<Path Companion>"), "inn player spawn should fall back to the path companion name");
     BAHAMUT_REQUIRE((cutsceneBook.payload[4] == 1 && cutsceneBook.payload[6] == 1 && cutsceneBook.payload[7] == 1), "inn player spawn without a companion should ship the companion defaults");
     BAHAMUT_REQUIRE(HasOpcode(playerDream, bahamut::protocol::MapServerOpcode::SetPlayerDream), "inn player spawn should build SetPlayerDream");
-    BAHAMUT_REQUIRE((playerDream.payload[0] == 0x16 && playerDream.payload[1] == 3), "inn player spawn should write dream id and Limsa inn code");
+    BAHAMUT_REQUIRE((playerDream.payload[0] == 0x16 && playerDream.payload[1] == 3), "inn player spawn should write dream id and Ul'dah inn code");
+}
+
+TEST_CASE("Inn dream follows the inn room at the first self spawn only", "[map][player-spawn]")
+{
+    struct InnRoom
+    {
+        double       coordinate;
+        std::uint8_t code;
+    };
+
+    const InnRoom room  = GENERATE(InnRoom{ -160.0, 1 }, InnRoom{ 160.0, 2 }, InnRoom{ 0.0, 3 });
+    const bool    first = GENERATE(true, false);
+    CAPTURE(room.coordinate, first);
+
+    bahamut::map::CharacterCore character = MakeCharacter();
+    character.position.x                  = static_cast<decltype(character.position.x)>(room.coordinate);
+    character.position.z                  = static_cast<decltype(character.position.z)>(room.coordinate);
+    bahamut::map::PlayerSpawnContext context;
+    context.isInn            = true;
+    context.isFirstSelfSpawn = first;
+
+    const bahamut::map::PlayerSpawnPlan plan =
+        bahamut::map::BuildInitialSelfPlayerSpawnPlan(character, context);
+    REQUIRE(plan.Succeeded());
+    CHECK(HasEntryKind(plan, bahamut::map::PlayerSpawnEntryKind::SetCutsceneBookPacket));
+    REQUIRE(HasEntryKind(plan, bahamut::map::PlayerSpawnEntryKind::SetPlayerDreamPacket) == first);
+    if (first)
+    {
+        const bahamut::protocol::SubPacket& dream = *plan.entries[23].packet;
+        CHECK(dream.payload[0] == 0x16);
+        CHECK(dream.payload[1] == room.code);
+    }
 }
 
 TEST_CASE("Inn replay flags include only completed quests", "[map][player-spawn]")

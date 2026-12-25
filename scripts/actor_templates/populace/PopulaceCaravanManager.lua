@@ -35,6 +35,11 @@ entity.onEventStarted = function(player, npc, triggerName)
         return
     end
 
+    -- Greens a full bag refused; any company may collect them here.
+    if player.pendingCaravanGreens > 0 then
+        player:claimCaravanReward(true)
+    end
+
     if player.gcCurrent ~= route.company then
         callClientFunction(player, 'caravanGuardOther', route.company)
         player:endEvent()

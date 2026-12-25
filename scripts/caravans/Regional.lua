@@ -28,7 +28,12 @@ end
 
 local function fail(player, area, state)
     state.outcome = false
-    area:getContentDirector():setCaravanStep(step.FAILURE)
+    local director = area:getContentDirector()
+    director:setCaravanStep(step.FAILURE)
+    if area.warpComplete then
+        director:failCaravan(state.route.reward.greens)
+    end
+
     close(player, area, state)
 end
 
@@ -37,7 +42,8 @@ local function succeed(area, state)
     state.outcome = true
     local route = state.route
     local director = area:getContentDirector()
-    director:completeCaravan(route.cargo, route.company, route.offset)
+    director:completeCaravan(route.cargo, route.company, route.offset,
+        bahamut.caravan.sealsFor(route, route.cargo))
     director:setCaravanStep(step.SUCCESS)
     -- CALIBRATION: the leader stands at the destination, facing the arriving caravan.
     area:spawnActor(route.leader, 'Caravan_Leader', route.x + math.sin(route.rot) * route.distance, route.y,

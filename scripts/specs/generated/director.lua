@@ -15,13 +15,15 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field addMember fun(member: BahamutActor|BahamutPlayer|BahamutDirector|BahamutContentActor|integer)
 -- Registration: src/map/lua/lua_director_bindings.cpp
----@field completeCaravan fun(cargo: integer, company: integer, nameOffset: integer) # Stores one pending protected-cargo claim per eligible admitted player.
+---@field completeCaravan fun(cargo: integer, company: integer, nameOffset: integer, seals: integer) # Credits cargo and company seals to each eligible admitted player of a successful run.
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field completionTime integer
 -- Registration: src/map/lua/lua_director_bindings.cpp
 ---@field endDirector fun()
 -- Registration: src/map/lua/lua_director_bindings.cpp
 ---@field endGuildleve fun(succeeded: boolean)
+-- Registration: src/map/lua/lua_director_bindings.cpp
+---@field failCaravan fun(greens: integer) # Credits Gysahl Greens to the owner and each loaded member of a failed run, once, and pays what fits.
 -- Registration: src/map/lua/lua_director_bindings.cpp
 ---@field getPlayerMembers fun(): BahamutActor[]
 -- Registration: src/map/lua/lua_player_bindings.cpp

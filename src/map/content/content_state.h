@@ -240,7 +240,9 @@ struct MapContentAreaState
     // A raid run's retry timer if it is abandoned: held from its start to its outcome.
     std::optional<RaidLockout> abandonLockout;
 
+    // Members already credited with this run's success or failure.
     std::vector<std::uint32_t> caravanCompletedActorIds;
+    bool                       caravanFailed     = false;
     std::uint32_t              caravanFinishTime = 0;
     std::uint8_t               caravanProgress   = 0;
     std::uint8_t               caravanStep       = 0;

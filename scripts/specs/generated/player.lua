@@ -69,7 +69,7 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field claimBehestReward fun(wardenActorId: integer, cycle: integer, gil: integer, experience: integer): boolean # Pays the reward amounts the content script names, once per participant and cycle.
 -- Registration: src/map/lua/lua_player_bindings.cpp
----@field claimCaravanReward fun() # Saves pending cargo through the achievement owner, then clears the session result.
+---@field claimCaravanReward fun(greensOnly?: boolean) # Pays the pending cargo, seals and greens that can be taken now. greensOnly limits the payment to greens.
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field className string
 -- Registration: src/map/lua/lua_player_bindings.cpp
@@ -354,6 +354,12 @@
 ---@field ownsContentArea fun(): boolean # True when the live player's first unfinished content area is the one it stands in, the one zone:contentFailed ends. A party participant's session holds none.
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field parameterSave table
+-- Registration: src/map/lua/lua_player_bindings.cpp
+---@field pendingCaravanGreens integer # Unpaid caravan Gysahl Greens.
+-- Registration: src/map/lua/lua_player_bindings.cpp
+---@field pendingCaravanRunCargo integer # Packs delivered by the latest successful caravan run.
+-- Registration: src/map/lua/lua_player_bindings.cpp
+---@field pendingCaravanSeals integer # Unpaid caravan company seals.
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field playAnimation fun(animationId: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp

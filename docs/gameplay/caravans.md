@@ -10,14 +10,15 @@ admission owner.
 
 The escort advances by elapsed server tick time and stops for each ambush.
 Destroying the escort, owner KO, abandonment, timeout or owner zone exit
-before arrival finishes the area without a completion reward. Session teardown
+before arrival finishes the area without a success reward. Session teardown
 removes the actors, releases the instance slot and destroys the Lua run state.
 Participant departures use the content area's existing detach and return
 behavior. Only the owner can abandon the whole run through its private
 manager.
 
 All route placement, movement speed, waves, HP, warning thresholds, entry
-rules and cargo quantities are CALIBRATION. The route table in
+rules and cargo quantities are CALIBRATION. Every successful run delivers 9
+cargo packs. The route table in
 `scripts/data/caravan_routes.lua` owns the four short forward paths. The
 population YAML owns the escort and attacker placements and parameters.
 
@@ -25,9 +26,9 @@ population YAML owns the escort and attacker placements and parameters.
 
 Arrival stores a pending result for each living admitted player still in the
 run and places the route's caravan leader at the destination. The area stays
-open. The leader plays `caravanGuardReward`, then the native achievement owner
-records the protected cargo (default 9) toward achievements 1558-1562 and
-clears the result. Its closing prompt offers the return to the issuing NPC and
+open. The leader plays `caravanGuardReward` with the latest run's packs, then
+the claim records the protected cargo (default 9) toward achievements
+1558-1562 and pays the seals. Its closing prompt offers the return to the issuing NPC and
 moves only the player who answers yes. A later talk repeats the reward lines
 so the prompt stays reachable, and records nothing.
 
@@ -42,14 +43,43 @@ names recorded as Chocobo Caravan Leaders
 `PopulaceCaravanGuide`, the route each one serves, the leader's position and
 the repeated reward lines are inferences.
 
-Completion grants no EXP, items or seals. The published seal amounts are not
-implemented. Escort mob kill EXP uses the normal combat owner.
+The same claim pays company seals of the player's own current company, after
+the return prompt is answered with either answer. A player with no company
+gets cargo progress only. A payment that would pass the rank's seal cap is
+refused whole and stays pending while cargo progress is saved. Caravans grant
+no EXP. Escort mob kill EXP uses the normal combat owner.
 
-Claims use absolute progress targets so a retry cannot count the cargo twice
-after an uncertain save. Pending results last for the session and are lost on
-disconnect. Claimed achievement progress persists in `chara_achievements`.
-A later successful run adds its cargo to an unclaimed result. Failed and aborted runs
-create no claim or cargo progress.
+## Rewards
+
+| Route level | Seals for 0-2, 3-5, 6-8, 9 packs | Gysahl Greens on failure |
+| --- | --- | ---: |
+| Low (difficulty 35) | 15, 25, 35, 50 | 8 |
+| High (difficulty 45) | 50, 75, 100, 150 | 12 |
+
+The amounts are from the official 1.20 patch notes. The published rules
+(`xivl-captures:docs/caravan-published-rules.md`) name the caravan NPC and the
+player's own company for seals. Each eligible player receives the full amount,
+once per run.
+
+A destroyed escort, owner KO or timeout after the owner arrives is a failed
+run. The owner and each loaded participant, downed ones included, are paid
+Gysahl Greens as the run fails. Greens that do not fit stay pending, and the
+issuing manager or a later caravan leader pays them. Abandonment, owner zone
+exit, disconnect and a client that never arrived pay nothing. A payment that
+cannot be made never keeps the failed area open.
+
+The following are defaults without retail evidence: full payment to each
+player, seals on the answer that declines the return, direct greens payment to
+downed players, and collection of refused greens at the manager. No start
+frequency limit applies.
+
+## Persistence
+
+Seals, greens and cargo progress are saved in one transaction with the
+`caravan.claim` character variable, so a retry after an unconfirmed save pays
+nothing twice. Pending rewards last for the session and are lost on
+disconnect. Later successful runs add their cargo and seals to an unpaid
+result. Claimed achievement progress persists in `chara_achievements`.
 
 Client presentation follows
 `xivl-client-scripts:docs/content-director-ui-contracts.md` and

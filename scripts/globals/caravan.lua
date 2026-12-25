@@ -33,6 +33,12 @@ function caravan.routeForZone(zoneId)
     end
 end
 
+function caravan.sealsFor(route, cargo)
+    assert(cargo >= 0 and cargo <= 9, 'caravan cargo out of range')
+    local tier = cargo == 9 and 4 or math.floor(cargo / 3) + 1
+    return route.reward.seals[tier]
+end
+
 function caravan.start(player, npc)
     local route = caravan.routes[npc.actorClassId]
     if not route or player:getZoneId() ~= route.zone or player:getContentGroupId() ~= 0 or

@@ -16,14 +16,21 @@ entity.onEventStarted = function(player, npc, triggerName)
     local route = private and private.name == bahamut.caravan.areaName and
         bahamut.caravan.routeForZone(player:getZoneId())
     local cargo = player.pendingCaravanCargo
+    local pending = cargo > 0 or player.pendingCaravanSeals > 0
     local company, offset = player.pendingCaravanCompany, player.pendingCaravanOffset
     local kills = player.pendingCaravanKills
-    -- A claimed player hears the reward lines again: their prompt is the way back. Inferred.
-    if route and cargo == 0 then
-        cargo, company, offset, kills = route.cargo, route.company, route.offset, 4
+    -- Greens alone start no reward lines: cargo 0 reads as nothing delivered.
+    if not pending and player.pendingCaravanGreens > 0 then
+        player:claimCaravanReward(true)
     end
 
-    if cargo == 0 then
+    -- The line follows the latest run, not the unpaid total.
+    if pending then
+        cargo = player.pendingCaravanRunCargo
+    elseif route then
+        -- A claimed player hears the reward lines again: their prompt is the way back. Inferred.
+        cargo, company, offset, kills = route.cargo, route.company, route.offset, 4
+    else
         callClientFunction(player, 'caravanGuardOffer', 1, 3, player.gcCurrent)
         player:endEvent()
         return
@@ -31,7 +38,7 @@ entity.onEventStarted = function(player, npc, triggerName)
 
     local choice = callClientFunction(player, 'caravanGuardReward', cargo, nil, company, player.gcCurrent,
         kills, offset)
-    if player.pendingCaravanCargo > 0 then
+    if pending then
         player:claimCaravanReward()
     end
 

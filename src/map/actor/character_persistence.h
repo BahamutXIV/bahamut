@@ -128,6 +128,11 @@ enum class LevequestKind
 [[nodiscard]] AchievementSaveResult SaveCharacterAchievementProgress(
     std::uint32_t characterId, std::span<const AchievementProgressChange> changes);
 
+// The same writes inside the caller's character transaction. result takes the
+// earned ids and points, which hold only if that transaction commits.
+[[nodiscard]] CharacterSaveResult SaveCharacterAchievementProgressInCurrentTransaction(
+    std::uint32_t characterId, std::span<const AchievementProgressChange> changes, AchievementSaveResult& result);
+
 inline constexpr std::string_view kGetCharacterCoreSql =
     "SELECT chara.id, name, position_x, position_y, position_z, rotation, actor_state, "
     "current_zone_id, destination_zone_id, destination_spawn_type, current_private_area, "

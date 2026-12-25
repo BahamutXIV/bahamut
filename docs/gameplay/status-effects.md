@@ -303,18 +303,28 @@ control status prevents at admission and resolution:
 
 | Status | Prevents |
 |---|---|
-| Petrification, Stun, Daze, Sleep | Spells, weaponskills, abilities, auto-attacks, mob movement and turning |
+| Petrification, Stun, Sleep | Spells, weaponskills, abilities, auto-attacks, movement and turning |
+| Daze | Spells, weaponskills, abilities, auto-attacks, mob movement and turning |
 | Silence, Mute | Spells |
 | Pacification | Weaponskills and ranged commands |
 | Amnesia | Abilities |
-| Bind | Mob movement |
+| Bind | Movement |
 | Transfixion | Targeting the bearer by other actors |
 
 Ranged commands use the weaponskill gate. No control status prevents
 item use, so a player can cure their own Sleep or Petrification.
-Movement and turning gates apply to mob AI. Player movement is driven by
-client position updates. Transfixion leaves self-targeting available and
-rejects other actors' single-target, area, and auto-attack targeting.
+Movement and turning gates apply to mob AI. For players the server drops the
+client's position reports under Stun, Petrification and Sleep. Under Bind it
+keeps the stored position and still accepts a new facing. Daze does not hold a
+player, and Enduring March cancels Bind.
+
+A held player's own client is sent zero movement speeds (`0x00D0`). The normal
+speeds, including mount speed and speed statuses, return once nothing holds
+the player. This hold is CALIBRATION: no retail evidence shows it and its
+on-screen effect is unverified.
+
+Transfixion leaves self-targeting available and rejects other actors'
+single-target, area, and auto-attack targeting.
 
 Every control status from any source, whether a player spell, a mob spell, or
 a mob weapon skill, diminishes through the holder's resistance ladder. Eleven

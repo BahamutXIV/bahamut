@@ -232,6 +232,66 @@ describe('Populace Special Event Cryer', function()
     end)
 end)
 
+describe('Populace Black Marketeer coin trade', function()
+    local function trade(rank, seals)
+        loadGameTables()
+
+        local company = bahamut.grandCompany.IMMORTAL_FLAMES
+        local coin = bahamut.item.COMMEMORATIVE_COIN
+        local seal = bahamut.grandCompany.sealItem[company]
+        local state = { coins = 1, seals = seals, messages = {} }
+        local entity = loadTemplate('PopulaceBlackMarketeer', function(_player, name, _, _, value)
+            if name == 'eventSellItemAsk' then
+                state.offered = value
+                return 2
+            end
+        end)
+        entity.onEventStarted(
+            {
+                gcCurrent = company,
+                gcRankUldah = rank,
+                getItemPackage = function(_, location)
+                    return
+                    {
+                        hasItem = function() return state.coins > 0 end,
+                        getItemCount = function() return state.seals end,
+                        addItem = function(_, id, quantity)
+                            assert(id == seal and location == bahamut.inventoryLocation.CURRENCY)
+                            state.seals = state.seals + quantity
+                            return bahamut.invError.SUCCESS
+                        end,
+                        removeItem = function(_, id, quantity)
+                            assert(id == coin and location == bahamut.inventoryLocation.NORMAL)
+                            state.coins = state.coins - quantity
+                        end,
+                    }
+                end,
+                sendGameMessage = function(_, _, _, message) state.messages[#state.messages + 1] = message end,
+                endEvent = function() end,
+            },
+            { getActorClassId = function() return bahamut.enpcClass.LALAROON end },
+            'talkDefault')
+
+        return state
+    end
+
+    it('pays 30000 seals for the coin', function()
+        local state = trade(21, 0) -- Sergeant Third Class, 30000 seal cap
+        assert(state.offered == 30000 and state.seals == 30000 and state.coins == 0)
+        assert(#state.messages == 1 and state.messages[1] == bahamut.gameMessage.TRADE_ITEM)
+    end)
+
+    it('keeps the coin when the seals do not fit under the rank cap', function()
+        -- One seal too many, a 25000 cap and a 10000 cap.
+        for _, case in ipairs({ { 21, 1 }, { 17, 0 }, { 11, 0 } }) do
+            local state = trade(case[1], case[2])
+            assert(state.coins == 1 and state.seals == case[2], 'rank ' .. case[1])
+            assert(#state.messages == 1 and
+                state.messages[1] == bahamut.gameMessage.M25_CANNOT_CARRY_ANY_MORE_ITEMS, 'rank ' .. case[1])
+        end
+    end)
+end)
+
 describe('Populace Hamlet Breeder', function()
     it('talks and ends the event', function()
         local actorId = assert(bahamut.test.findActorId(171, 'Adeldreda'), 'no spawn for Adeldreda')

@@ -1175,6 +1175,32 @@ TEST_CASE("Login zone-in dispatch expands the known player spawn packets", "[map
     BAHAMUT_REQUIRE(HasOpcode(inventoryEnd, bahamut::protocol::MapServerOpcode::InventoryEndChange), "expanded dispatch should materialize inventory end");
 }
 
+TEST_CASE("Login zone-in dispatch sends Calamity event work", "[map][zone-in-dispatch]")
+{
+    const bahamut::map::MapSettings prior    = bahamut::map::ActiveMapSettings();
+    bahamut::map::MapSettings       settings = prior;
+    settings.calamityMode                    = true;
+    bahamut::map::SetActiveMapSettings(settings);
+
+    bahamut::map::MapSession   session      = MakeSession(MakeCharacter());
+    bahamut::map::ZoneRegistry zoneRegistry = MakeZoneRegistry();
+    const auto                 plan =
+        bahamut::map::BuildZoneInDispatchPlan(bahamut::map::PlanLoginZoneIn(session, zoneRegistry));
+    const auto packets = bahamut::map::BuildZoneInDispatchPackets(
+        plan.intents, zoneRegistry, &*session.character, nullptr, 0, nullptr);
+    bahamut::map::SetActiveMapSettings(prior);
+
+    std::vector<std::uint16_t> work;
+    for (const auto& packet : packets.clientSends)
+    {
+        if (HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetSpecialEventWork))
+        {
+            work.push_back(ReadUInt16At(packet, 2).value_or(0));
+        }
+    }
+    CHECK(work == std::vector<std::uint16_t>{ 20U });
+}
+
 TEST_CASE("Login zone-in dispatch projects hydrated profile packets in order", "[map][zone-in-dispatch]")
 {
     bahamut::map::CharacterCore character = MakeCharacter();

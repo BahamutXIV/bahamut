@@ -1167,5 +1167,89 @@ class CatalogEnumTests(unittest.TestCase):
             self.assertEqual(generate_consumable_main(["--root", str(root)]), 1)
 
 
+class ItemAndShopDataTests(unittest.TestCase):
+    def test_consumable_stats_match_the_client_equipment_rows(self) -> None:
+        client = {}
+        for line in (
+            (REPO_ROOT / "sql" / "equipment.sql").read_text("utf-8").splitlines()
+        ):
+            if not line.startswith("INSERT INTO equipment VALUES ("):
+                continue
+            values = [int(v) for v in line.partition("(")[2].rstrip(");").split(",")]
+            stats = set()
+            # Bonus pairs 5-7 hold the stats, pairs 8-10 their caps.
+            for index in (11, 13, 15):
+                parameter, value = values[index], values[index + 1]
+                if parameter < 0:
+                    continue
+                percent = parameter > 1_000_000
+                cap = values[index + 7]
+                stats.add(
+                    (
+                        parameter % 1_000_000,
+                        value if percent else None,
+                        None if percent else value,
+                        cap or None,
+                    )
+                )
+            client[values[0]] = stats
+
+        catalog = load_yaml(REPO_ROOT / "data" / "consumable_effects.yaml")
+        dexterity_medicines = {3020518, 3020519, 3020520}
+        differing = []
+        for profile in catalog["items"]:
+            item_id = profile["item_id"]
+            if profile["family"] != "food" and item_id not in dexterity_medicines:
+                continue
+            stats = {
+                (
+                    effect["client_parameter_id"],
+                    effect["magnitude_percent"],
+                    effect["magnitude_flat"],
+                    effect["cap_amount"],
+                )
+                for effect in profile["effects"]
+                if effect["kind"] == "attribute_bonus"
+            }
+            if stats != client[item_id]:
+                differing.append(item_id)
+        self.assertEqual(differing, [])
+
+    def test_every_spawned_salesman_has_a_shop(self) -> None:
+        script = (
+            REPO_ROOT / "scripts/actor_templates/populace/shop/PopulaceShopSalesman.lua"
+        ).read_text("utf-8")
+        shops = {
+            name: (int(category), int(pack))
+            for name, category, pack in re.findall(
+                r"\[bahamut\.enpcClass\.(\w+)\]\s*=\s*"
+                r"\{\s*-?\d+,\s*-?\d+,\s*(\d+),\s*(\d+)\s*\}",
+                script,
+            )
+        }
+        ranges = {
+            int(pack)
+            for pack in re.findall(r"^\s*\[(\d+)\]\s*=\s*\{", script, re.MULTILINE)
+        }
+        enum = load_yaml(REPO_ROOT / "data" / "enums" / "enpc_class.yaml")["values"]
+        configured = {
+            enum[name]
+            for name, (category, pack) in shops.items()
+            # Categories 1-4 are the class, weapon, armor and hamlet menus.
+            if category in (1, 2, 3, 4) or pack in ranges
+        }
+        salesmen = {
+            int(class_id)
+            for class_id in re.findall(
+                r"^INSERT INTO actor_class VALUES \((\d+), @POPULACE_SHOP_SALESMAN,",
+                (REPO_ROOT / "sql" / "actor_class.sql").read_text("utf-8"),
+                re.MULTILINE,
+            )
+        }
+        spawned = {row[1] for row in read_spawn_rows()} & salesmen
+        self.assertTrue(spawned)
+        self.assertEqual(sorted(spawned - configured), [])
+
+
 if __name__ == "__main__":
     unittest.main()

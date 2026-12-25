@@ -1626,6 +1626,8 @@ describe('currency and shop production paths', function()
             'threshold-zero normal stock stays open at every context')
         assert(not productionShop.eventStockOpen(8, 18) and not productionShop.eventStockOpen(8, 0),
             'threshold 8 is closed at raw 18 and 0')
+        assert(productionShop.eventStockOpen(0, 20) and not productionShop.eventStockOpen(8, 20)
+            and not productionShop.eventStockOpen(11, 20), 'Calamity raw 20 opens no event stock')
         assert(productionShop.eventStockOpen(8, 8) and productionShop.eventStockOpen(8, 11),
             'threshold 8 passes at contexts 8 and 11')
         assert(not productionShop.eventStockOpen(11, 8) and not productionShop.eventStockOpen(11, 18),

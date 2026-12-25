@@ -9,7 +9,6 @@
 #include "protocol/game/c2s/0x01c8_recruitment_details_request.h"
 #include "protocol/game/c2s/0x01c9_add_blacklist.h"
 #include "protocol/game/s2c/0x0143_delete_group.h"
-#include "protocol/game/s2c/0x01c5_recruiter_state.h"
 #include "protocol/game/s2c/0x01c6_recruitment_acceptance_answer.h"
 #include "route/character_zone.h"
 #include "settings.h"
@@ -61,8 +60,8 @@ WorldBackendSessionPlan WorldClientSessionRegistry::CompleteRecruitmentDecision(
         WorldBackendSessionPlan plan;
         plan.sessionId = candidate.applicantActorId;
         plan.action    = WorldBackendSessionAction::PartyInviteResultHandled;
-        plan.error     = AppendRecruitmentStateResets(plan, now);
-        if (plan.error != WorldBackendSessionError::None || !result.inviteRelation)
+        partyManager_.PurgeRecruitment(now);
+        if (!result.inviteRelation)
         {
             return plan;
         }
@@ -104,28 +103,8 @@ WorldBackendSessionPlan WorldClientSessionRegistry::CompleteRecruitmentDecision(
     {
         error = AppendClientPacket(*this, plan, plan.sessionId, BuildWorldGameMessage(kRecruitmentJoinContentRefusedTextId));
     }
-    if (error == WorldBackendSessionError::None)
-    {
-        error = AppendRecruitmentStateResets(plan, now);
-    }
+    partyManager_.PurgeRecruitment(now);
     return error == WorldBackendSessionError::None ? plan : MakeBackendError(error, plan.sessionId);
-}
-
-WorldBackendSessionError WorldClientSessionRegistry::AppendRecruitmentStateResets(WorldBackendSessionPlan& plan, RecruitmentTime now, std::uint32_t excludedActorId)
-{
-    for (std::uint32_t actorId : partyManager_.TakeRecruitmentStateResets(now))
-    {
-        if (actorId == excludedActorId || !zoneSessions_.contains(actorId))
-        {
-            continue;
-        }
-        const auto error = AppendClientPacket(*this, plan, actorId, protocol::map::BuildRecruiterStatePacket(actorId, false, false, 0));
-        if (error != WorldBackendSessionError::None)
-        {
-            return error;
-        }
-    }
-    return WorldBackendSessionError::None;
 }
 
 } // namespace bahamut::world

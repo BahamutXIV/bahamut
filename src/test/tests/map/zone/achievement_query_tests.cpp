@@ -149,3 +149,44 @@ TEST_CASE("Achievement persisted count stays nonnegative on the wire", "[map][ac
     CHECK(result.progress->progress == 0x7FFFFFFF);
     CHECK(result.progress->progressFlags == 0x80000000);
 }
+
+TEST_CASE("Achievement step mask follows the client step order", "[map][achievement-query]")
+{
+    struct StepCase
+    {
+        std::uint32_t    achievementId;
+        std::vector<Row> done;
+        std::uint32_t    mask;
+        std::string_view sql;
+    };
+
+    const std::vector<StepCase> cases{
+        { 226, { MakeSingleUInt32Row(225), MakeSingleUInt32Row(205), MakeSingleUInt32Row(210), MakeSingleUInt32Row(220), MakeSingleUInt32Row(101) }, 0x1B, bahamut::map::kGetCompletedAchievementIdsSql },
+        { 238, { MakeSingleUInt32Row(226), MakeSingleUInt32Row(237) }, 0x3, bahamut::map::kGetCompletedAchievementIdsSql },
+        // Camps 1280007, 1280082, 1280032 and 1280036 are steps 2, 13, 15 and 21.
+        { 1065, { MakeSingleUInt32Row(1067), MakeSingleUInt32Row(1079), MakeSingleUInt32Row(1082), MakeSingleUInt32Row(1088) }, 0x105002, bahamut::map::kGetStartedAchievementIdsSql },
+    };
+    for (const auto& step : cases)
+    {
+        CAPTURE(step.achievementId);
+        ScopedFakeDatabase fake;
+        fake.db.enqueueSelect(kLatestColumns, step.done);
+        CHECK(bahamut::map::GetAchievementStepMask(0x100, step.achievementId) == step.mask);
+        REQUIRE(fake.db.calls.size() == 1);
+        CHECK(fake.db.calls[0].query == step.sql);
+    }
+}
+
+TEST_CASE("Achievement step mask runs no query for an achievement without steps", "[map][achievement-query]")
+{
+    ScopedFakeDatabase fake;
+    CHECK(bahamut::map::GetAchievementStepMask(0x100, 101) == 0U);
+    CHECK(fake.db.calls.empty());
+}
+
+TEST_CASE("Achievement step mask reports a failed read", "[map][achievement-query]")
+{
+    ScopedFakeDatabase fake;
+    fake.db.enqueueFailure(0);
+    CHECK_FALSE(bahamut::map::GetAchievementStepMask(0x100, 226).has_value());
+}

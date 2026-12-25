@@ -30,7 +30,11 @@ std::optional<SubPacket> BuildSendBlacklistPacket(
                                       : 0;
     const std::size_t count     = std::min(available, kSendBlacklistMaxNames);
 
-    if (!payload.WriteUInt32(0) || !payload.WriteUInt32(static_cast<std::uint32_t>(count)))
+    // A nonzero first word is the offset the client asks for next, and zero ends the list.
+    const std::size_t sent = offset + count;
+    const std::size_t next = sent < blacklistedNames.size() ? sent : 0;
+
+    if (!payload.WriteUInt32(static_cast<std::uint32_t>(next)) || !payload.WriteUInt32(static_cast<std::uint32_t>(count)))
     {
         return std::nullopt;
     }

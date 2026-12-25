@@ -46,7 +46,8 @@ enum class WorldClientOpcode : std::uint16_t
 
 enum class WorldServerOpcode : std::uint16_t
 {
-    SelectedGroupChat = 0x00C9
+    SelectedGroupChat = 0x00C9,
+    TellUndelivered   = 0x00CA
 };
 
 enum class MapClientOpcode : std::uint16_t

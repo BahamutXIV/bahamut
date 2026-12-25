@@ -892,6 +892,29 @@ TEST_CASE("Login runtime zero cost aetheryte warp recovers elapsed anima", "[map
     BAHAMUT_REQUIRE((saves.size() == 1 && bahamut::tests::harness::CharacterInterfaceDatabase::ParamAt<std::uint8_t>(saves[0], 0) == 4U && bahamut::tests::harness::CharacterInterfaceDatabase::ParamAt<std::uint32_t>(saves[0], 1) == base + bahamut::map::kCharacterAnimaRecoveryInterval), "a zero-cost teleport should persist the recovered anima once");
 }
 
+TEST_CASE("Login runtime aetheryte warp charges a Calamity camp only outside Calamity mode", "[map][map-runtime-world-manager]")
+{
+    const bool                 calamity = GENERATE(false, true);
+    ScopedTeleportAnimaSetting setting(true);
+    bahamut::map::MapSettings  settings = bahamut::map::ActiveMapSettings();
+    settings.calamityMode               = calamity;
+    bahamut::map::SetActiveMapSettings(settings);
+    bahamut::map::CharacterCore character = MakeCharacter(230U);
+    character.anima                       = 10U;
+    character.animaRecoveryTime           = AnimaTestNowSeconds() - 60U;
+    character.unlockedAetherytes          = { 1280032U };
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(std::move(character));
+
+    const AetheryteActionOutcome outcome = RunAetheryteAction(
+        MakeAetheryteWarp(1280032U),
+        { 230U, 170U },
+        MakeAetheryteSpawn(1280032U, 170U));
+
+    CHECK(outcome.result.Succeeded());
+    REQUIRE((outcome.session.has_value() && outcome.session->character.has_value()));
+    CHECK(outcome.session->character->anima == (calamity ? 10U : 4U));
+}
+
 TEST_CASE("Login runtime zero cost aetheryte commit failure restores stored anima", "[map][map-runtime-world-manager]")
 {
     ScopedTeleportAnimaSetting  setting(false);

@@ -175,21 +175,34 @@ TEST_CASE("Player title admission map is ordered and consistent with its parents
     REQUIRE(digest == 2892990908U);
 }
 
-TEST_CASE("Admitted title completions produce the available titles", "[map][player-titles]")
+TEST_CASE("Saved title completions produce the available titles", "[map][player-titles]")
 {
     using bahamut::map::AvailablePlayerTitles;
-    INFO("Sheet links and predicate parents alone do not admit a title");
-    const std::array<std::uint32_t, 6> rejected = { 106, 279, 0, 101, 200, 0xFFFFFFFFU };
+    INFO("Absent links never offer a title");
+    const std::array<std::uint32_t, 4> rejected = { 0, 101, 200, 0xFFFFFFFFU };
     REQUIRE(AvailablePlayerTitles(rejected).empty());
     REQUIRE(AvailablePlayerTitles({}).empty());
     const std::array<std::uint32_t, 1> exterminator = { 197 };
     const std::array<std::uint32_t, 1> hunter       = { 198 };
     REQUIRE(AvailablePlayerTitles(exterminator) == std::vector{ PlayerTitle::TheExterminator });
     REQUIRE(AvailablePlayerTitles(hunter) == std::vector{ PlayerTitle::NotoriousMonsterHunter });
+    INFO("Listed rows offer the title their parent row holds");
+    const std::array<std::uint32_t, 2> listed = { 106, 279 };
+    REQUIRE(AvailablePlayerTitles(listed) == std::vector{ PlayerTitle::TheExterminator, PlayerTitle::BuilderOfTheRealm });
+    const std::array<std::uint32_t, 2> unlinked = { 914, 905 };
+    REQUIRE(AvailablePlayerTitles(unlinked) == std::vector{ PlayerTitle::CarrierOfTheCauldron, PlayerTitle::TheAssimilator });
     INFO("Unordered repeated completions yield unique ascending title IDs");
     const std::array<std::uint32_t, 8> completed = { 392, 198, 197, 390, 197, 391, 279, 106 };
     const std::vector                  expected  = { PlayerTitle::TheExterminator, PlayerTitle::NotoriousMonsterHunter, PlayerTitle::Warmonger, PlayerTitle::Archmage, PlayerTitle::BuilderOfTheRealm };
     REQUIRE(AvailablePlayerTitles(completed) == expected);
+}
+
+TEST_CASE("Completed listed rows add their title parent bits", "[map][player-titles]")
+{
+    INFO("106, 905 and 1561 add parents 197, 997 and 1697. Parent and unrelated bits add nothing");
+    std::vector<std::uint32_t> offsets = { 6, 555, 881, 19, 0, 65535 };
+    bahamut::map::AppendTitleParentOffsets(offsets);
+    REQUIRE(offsets == std::vector<std::uint32_t>{ 6, 555, 881, 19, 0, 65535, 18, 565, 912 });
 }
 
 } // namespace

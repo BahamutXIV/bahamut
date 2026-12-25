@@ -49,6 +49,7 @@ target_sources(bahamut_common
         game/s2c/0x0002_unknown_0x02.cpp
         game/s2c/0x0003_send_message.cpp
         game/s2c/0x00c9_selected_group_chat.cpp
+        game/s2c/tell_undelivered.cpp
         game/s2c/0x0005_set_map.cpp
         game/s2c/0x0006_mass_delete_actor_start.cpp
         game/s2c/0x0007_delete_all_actors.cpp

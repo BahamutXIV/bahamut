@@ -56,6 +56,7 @@ Regenerate with `python -m tools.codegen.build_opcode_reference`.
 | `0x0003` | SendMessage | [`src/common/protocol/game/s2c/0x0003_send_message.h`](../../src/common/protocol/game/s2c/0x0003_send_message.h) |
 | `0x00C8` |  |  |
 | `0x00C9` | SelectedGroupChat | [`src/common/protocol/game/s2c/0x00c9_selected_group_chat.h`](../../src/common/protocol/game/s2c/0x00c9_selected_group_chat.h) |
+| `0x00CA` | TellUndelivered | [`src/common/protocol/game/s2c/tell_undelivered.cpp`](../../src/common/protocol/game/s2c/tell_undelivered.cpp) |
 | `0x017A` | SynchGroupWorkValues | [`src/common/protocol/game/s2c/0x017a_synch_group_work_values.h`](../../src/common/protocol/game/s2c/0x017a_synch_group_work_values.h) |
 | `0x017C` | GroupHeader | [`src/common/protocol/game/s2c/0x017c_group_header.h`](../../src/common/protocol/game/s2c/0x017c_group_header.h) |
 | `0x017D` | GroupMembersBegin | [`src/common/protocol/game/s2c/0x017d_group_members_begin.h`](../../src/common/protocol/game/s2c/0x017d_group_members_begin.h) |

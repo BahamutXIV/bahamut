@@ -744,6 +744,7 @@ bahamut.enpcClass =
     LOGEDANREL                          = 1600122,
     HIHIYAJA                            = 1600125,
     HAWU_BAJIHRI                        = 1600126,
+    HAHS_PANIPAHR                       = 1600127,
     GANELON                             = 1600129,
     FOLCARD                             = 1600130,
     ETGAR                               = 1600133,

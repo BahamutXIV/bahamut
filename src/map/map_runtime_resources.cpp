@@ -1416,6 +1416,8 @@ void MapRuntime::TickPassiveRegen(const std::uint64_t /*nowMillis*/)
         {
             std::vector<protocol::SubPacket> sends;
             static_cast<void>(AppendActorStateAtQuicklyForAll(sends, session->character->id));
+            // Queued sends are not mirrored on the way out, and peers' party gauges read this work.
+            MirrorPeerVisibleSends(sessionId, sends);
             AppendPendingSessionSends(sessionId, std::move(sends));
         }
     }
@@ -1448,6 +1450,7 @@ void MapRuntime::TickPassiveTpDecay(const std::uint64_t /*nowMillis*/)
         }
         if (!tpResult.clientSends.empty())
         {
+            MirrorPeerVisibleSends(sessionId, tpResult.clientSends);
             AppendPendingSessionSends(sessionId, std::move(tpResult.clientSends));
         }
     }

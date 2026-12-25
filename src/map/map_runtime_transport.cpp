@@ -648,12 +648,14 @@ void MapRuntime::FanStatusToParty(
     {
         return;
     }
-    // The stat sheet is the holder's alone.
+    // The stat sheet and a movement hold are the holder's alone.
     std::vector<protocol::SubPacket> shared = sends;
-    std::erase_if(shared, [](const protocol::SubPacket& packet)
+    std::erase_if(shared, [owner](const protocol::SubPacket& packet)
                   {
                       return protocol::map::IsSetActorPropertyTarget(packet, protocol::map::kCharaBattleParameterName) ||
-                             protocol::map::IsSetActorPropertyTarget(packet, kPlayerConsoleTrayTarget);
+                             protocol::map::IsSetActorPropertyTarget(packet, kPlayerConsoleTrayTarget) ||
+                             (packet.header.targetId == owner->sessionId &&
+                              packet.GameOpcode() == static_cast<std::uint16_t>(protocol::MapServerOpcode::SetActorSpeed));
                   });
     for (const std::uint32_t memberActorId : owner->currentParty->memberActorIds)
     {

@@ -17152,6 +17152,19 @@ TEST_CASE("owned food saves its native profile and recovers only authoritative W
         }
     }
     CHECK(ready == 106U);
+    const auto foodStats = [&](std::uint32_t foodId)
+    {
+        std::vector<std::array<std::int32_t, 4>> stats;
+        const auto                               profile = lua.FindFoodData(foodId).value();
+        for (const auto& attribute : profile.attributes)
+        {
+            stats.push_back({ static_cast<std::int32_t>(attribute.modifierId), attribute.flat.value_or(0), attribute.percent.value_or(0), attribute.cap.value_or(0) });
+        }
+        return stats;
+    };
+    // modifier, flat, percent, cap
+    CHECK(foodStats(3010009U) == std::vector<std::array<std::int32_t, 4>>{ { 17, 0, 11, 22 }, { 5, 0, 5, 4 } });
+    CHECK(foodStats(3010023U) == std::vector<std::array<std::int32_t, 4>>{ { 0, 0, 5, 230 }, { 4, 10, 0, 0 } });
     SeededMapRuntime runtime(zones, lua);
     REQUIRE(runtime.ProcessSessionBegin({ seed.sessionId, true }).Succeeded());
     auto* player = runtime.Sessions().GetSession(seed.sessionId);

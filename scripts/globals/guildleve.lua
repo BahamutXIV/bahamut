@@ -204,7 +204,7 @@ function bahamut.guildleve.claimPendingRegionalReward(player, finished)
         local wanted = finished == nil or
             (reward.guildleveId == finished.guildleveId and reward.attemptCount == finished.attemptCount)
         if wanted and player:claimGuildleveReward(reward.guildleveId, reward.attemptCount) == true then
-            bahamut.guildleve.showRegionalReward(player, reward)
+            bahamut.guildleve.showRegionalReward(player, reward, 'eventGLReward')
             return true
         end
     end
@@ -282,8 +282,9 @@ end
 -- faction, faction bonus gil, credits, two item slots and the stars, 1 to 5. The levequest
 -- gil fills the first item slot as the gil item. EXP is granted by the native claim transaction.
 -- xivl-client-scripts:docs/reward-widget-result-contracts.md, "Retained received value".
-function bahamut.guildleve.showRegionalReward(player, reward)
-    callClientFunction(player, 'eventGuildleveReward', reward.guildleveId, reward.elapsedSeconds or 0,
+-- The name must exist on the event owner's class: eventGLReward on an aetheryte.
+function bahamut.guildleve.showRegionalReward(player, reward, functionName)
+    callClientFunction(player, functionName or 'eventGuildleveReward', reward.guildleveId, reward.elapsedSeconds or 0,
         reward.completionGil or 0, reward.difficultyBonusGil or 0, reward.factionId or 0,
         reward.factionBonusGil or 0, reward.factionCredit or 0, reward.rewardItem1 or 0,
         reward.rewardQuantity1 or 0, reward.rewardItem2 or 0, reward.rewardQuantity2 or 0,

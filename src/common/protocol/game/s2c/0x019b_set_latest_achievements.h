@@ -10,7 +10,9 @@
 namespace bahamut::protocol::map
 {
 
-inline constexpr std::size_t kSetLatestAchievementSlots        = 5;
+// The client replaces its eight-entry recent list with all eight dwords.
+// xivl-decomp:docs/script/player-achievement-titles.md#the-0x019b-vector
+inline constexpr std::size_t kSetLatestAchievementSlots        = 8;
 inline constexpr std::size_t kSetLatestAchievementsPayloadSize = 0x20;
 
 [[nodiscard]] std::optional<SubPacket> BuildSetLatestAchievementsPacket(

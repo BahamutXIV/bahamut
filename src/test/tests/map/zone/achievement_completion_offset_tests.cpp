@@ -42,3 +42,19 @@ TEST_CASE("Unproven achievement completion offsets do not project into the compl
         }
     }
 }
+
+TEST_CASE("The completed packet carries the title parent of a listed achievement", "[map][player-titles]")
+{
+    bahamut::db::testing::ScopedFakeDatabase fake;
+    fake.db.enqueueSelect({ "achievement_id" }, {});
+    fake.db.enqueueSelect({ "packet_offset_id" }, { bahamut::db::testing::Row{ std::int64_t{ 6 } } });
+
+    const auto summary = bahamut::map::GetAchievementSummary(0x100);
+    REQUIRE(summary.Succeeded());
+    const auto packet = bahamut::protocol::map::BuildSetCompletedAchievementsPacket(
+        0x100, summary.summary->completedPacketOffsets);
+    REQUIRE(packet.has_value());
+    // Ordinal 6 is row 106 and ordinal 18 is its parent 197, most significant bit first.
+    CHECK(packet->payload[0] == 0x02);
+    CHECK(packet->payload[2] == 0x20);
+}

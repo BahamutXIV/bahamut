@@ -599,7 +599,8 @@ inline constexpr std::uint32_t kRestedExperiencePerMinute      = 2;
 inline constexpr std::string_view kContentGroupInitTarget = "/_init";
 inline constexpr std::string_view kContentGroupDirectorProperty =
     "contentGroupWork._globalTemp.director";
-inline constexpr std::string_view kContentGroupReadyProperty =
+// Lua index 1, which locks the client's party commands and player search.
+inline constexpr std::string_view kContentGroupPartyLockProperty =
     "contentGroupWork.property[0]";
 inline constexpr std::string_view kMainFunctionName                 = "main";
 inline constexpr std::string_view kOnCreateFunctionName             = "onCreate";

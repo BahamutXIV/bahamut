@@ -48,7 +48,7 @@ using runtime_detail::FindContentGroup;
 using runtime_detail::HasMapServerOpcode;
 using runtime_detail::kContentGroupDirectorProperty;
 using runtime_detail::kContentGroupInitTarget;
-using runtime_detail::kContentGroupReadyProperty;
+using runtime_detail::kContentGroupPartyLockProperty;
 using runtime_detail::ReadPayloadUInt32At;
 
 namespace runtime_detail
@@ -1293,14 +1293,24 @@ bool MapRuntimeSocial::ApplyGroupInitIntent(
 
     const std::uint64_t directorValue =
         static_cast<std::uint64_t>(contentGroup->directorActorId) << 32;
-    const std::vector<protocol::map::GroupWorkValue> workValues = {
+    std::vector<protocol::map::GroupWorkValue> workValues = {
         protocol::map::MakeGroupWorkUInt64(
             hash::MurmurHash2(kContentGroupDirectorProperty),
-            directorValue),
-        protocol::map::MakeGroupWorkByte(
-            hash::MurmurHash2(kContentGroupReadyProperty),
-            1)
+            directorValue)
     };
+    // A levequest leaves the party free to change, and retail sent only its director.
+    // xivl-captures:studies/group-combat-wire-contracts/derived/group-work.csv
+    const bool levequest =
+        (session->contentParticipation && session->contentParticipation->guildleveId != 0 &&
+         session->contentParticipation->directorActorId == contentGroup->directorActorId) ||
+        std::any_of(session->contentAreas.begin(), session->contentAreas.end(), [contentGroup](const MapContentAreaState& area)
+                    {
+                        return area.guildleveId != 0 && area.directorActorId == contentGroup->directorActorId;
+                    });
+    if (!levequest)
+    {
+        workValues.push_back(protocol::map::MakeGroupWorkByte(hash::MurmurHash2(kContentGroupPartyLockProperty), 1));
+    }
     std::optional<protocol::SubPacket> initWork =
         protocol::map::BuildSynchGroupWorkValuesPacket(
             session->sessionId,

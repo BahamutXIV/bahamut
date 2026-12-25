@@ -1108,7 +1108,7 @@ protocol::map::RecruitmentSearchRow WorldPartyManager::RecruitmentRow(
     // xivl-client-structs:docs/search-recruitment-wire-contract.md#recruitment-list-and-answer
     row.key           = { static_cast<std::uint32_t>(listing.key), static_cast<std::uint32_t>(listing.key >> 32), listing.ownerActorId, static_cast<std::uint32_t>(listing.partyGroupId), static_cast<std::uint32_t>(listing.partyGroupId >> 32) };
     row.purposeId     = listing.details.purposeId;
-    row.locationId    = listing.details.subTaskId != 0 ? listing.details.subTaskId : listing.details.locationId;
+    row.locationId    = listing.details.locationId;
     row.discipleId    = requirement.discipleId;
     row.classjobId    = requirement.classjobId;
     row.demand        = static_cast<std::uint8_t>(listing.targetSize);

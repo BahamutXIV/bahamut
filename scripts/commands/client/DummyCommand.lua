@@ -194,6 +194,7 @@ function commandObject.onEventStarted(
                 bahamut.gameMessage.GATHERING_VICINITY_ATTEMPTS_REMAINING,
                 bahamut.messageType.SYSTEM, result.attemptsRemaining)
         end
+
         finishEvent(player, commandActor, harvestJudge, commandId, sessionId, false,
             result, 'secondary-gathering-finished')
         return

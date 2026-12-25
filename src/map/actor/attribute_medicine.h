@@ -8,9 +8,13 @@
 #include <cstdint>
 #include <limits>
 #include <optional>
+#include <tuple>
 
 namespace bahamut::map
 {
+
+// One bonus slot per family, indexed by family order.
+static_assert(std::tuple_size_v<decltype(CharacterCore::attributeMedicineBonuses)> == kAttributeMedicineFamilies.size());
 
 [[nodiscard]] constexpr const AttributeMedicineFamily* FindAttributeMedicineFamily(
     const std::uint32_t statusId) noexcept

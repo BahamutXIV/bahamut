@@ -7,6 +7,7 @@
 #include "map_runtime_inventory.h"
 #include "map_runtime_movement.h"
 #include "protocol/game/c2s/0x0003_chat.h"
+#include "protocol/game/c2s/0x012d_event_start.h"
 #include "protocol/game/s2c/0x012f_kick_event.h"
 #include "protocol/game/s2c/0x0130_run_event_function.h"
 #include "protocol/game/s2c/0x0131_end_event.h"

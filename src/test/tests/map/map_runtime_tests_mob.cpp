@@ -8890,7 +8890,7 @@ TEST_CASE("Bee93 preserves zero TP cost cast and recast", "[map][mob][Bee93][map
     REQUIRE(selected != skillRows.end());
     CHECK(selected->battle.tpCost == 0U);
     CHECK(selected->battle.mpCost == 0U);
-    CHECK(selected->battle.castTimeMs == 3000U);
+    CHECK(selected->battle.castTimeMs == 0U);
     CHECK(selected->battle.recastSeconds == 10U);
     CHECK(selected->battle.range == 8U);
     REQUIRE(runtime.BattleCommands().Register(23001U, selected->battle));
@@ -8986,18 +8986,17 @@ TEST_CASE("Bee93 preserves zero TP cost cast and recast", "[map][mob][Bee93][map
         CHECK(mob.activeSkillRequest->commandId == 23001U);
         CHECK(mob.activeSkillRequest->nominalTpQuote == 0U);
         CHECK(mob.activeSkillRequest->validMobPoolId == 101119U);
-        CHECK(mob.skillResolveMillis == 4000U);
-        REQUIRE(runtime.TickMobAt(actor, 3999).Succeeded());
+        CHECK(mob.skillResolveMillis == 1000U);
         CHECK(lua.requests.empty());
-        REQUIRE(runtime.TickMobAt(actor, 4000).Succeeded());
+        REQUIRE(runtime.TickMobAt(actor, 1001).Succeeded());
         REQUIRE(lua.requests.size() == 1U);
         CHECK(lua.requests.front().commandId == 23001U);
         CHECK(player->character->parameters.hp == 993U);
         CHECK(mob.tp == 1000U);
         CHECK_FALSE(mob.activeSkillRequest);
-        CHECK(mob.skillReadyAt.at(23001U) == 14000U);
+        CHECK(mob.skillReadyAt.at(23001U) == 11001U);
         CHECK(mob.nextSkillMillis == 2000U);
-        REQUIRE(runtime.TickMobAt(actor, 14000).Succeeded());
+        REQUIRE(runtime.TickMobAt(actor, 11001).Succeeded());
         CHECK(mob.activeSkillRequest.has_value());
     }
 }
@@ -9794,6 +9793,7 @@ TEST_CASE("Normal readies publish and control clears them", "[map][mob][readies]
     // A readies motion turns on the chant and the begin-cast line.
     BattleCommandSpec spec = selected->battle;
     spec.castType          = 13U;
+    spec.castTimeMs        = 3000U;
     REQUIRE(runtime.BattleCommands().Register(23001U, spec));
     MobSkillListCatalog lists;
     lists.Add(93U, 23001U);
@@ -13093,6 +13093,7 @@ TEST_CASE("A chant start during incapacitation keeps the breakage bit", "[map][m
     REQUIRE(selected != skillRows.end());
     BattleCommandSpec spec = selected->battle;
     spec.castType          = 13U;
+    spec.castTimeMs        = 3000U;
     REQUIRE(runtime.BattleCommands().Register(23001U, spec));
     MobSkillListCatalog lists;
     lists.Add(93U, 23001U);
@@ -15470,7 +15471,8 @@ TEST_CASE("mob notorious Shadowsear from the catalog deals damage", "[map][mob][
         "math.random = function() index = index + 1; return values[index] or 0.99 end",
         sol::script_pass_on_error);
     REQUIRE(installRandom.valid());
-    REQUIRE(runtime.TickMobAt(mobActorId, 200U).Succeeded());
+    CHECK(mob.castMs == 4000U);
+    REQUIRE(runtime.TickMobAt(mobActorId, 100U + mob.castMs).Succeeded());
     const bool          resolved = !mob.casting;
     const std::uint32_t hpAfter  = target->character->parameters.hp;
     static_cast<void>(lua.safe_script(

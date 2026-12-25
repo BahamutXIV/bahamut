@@ -252,19 +252,16 @@ quest.offers =
             ['Inn_Limsa_Bed'] =
             {
                 onSpawnGraphic = bahamut.questGraphic.MAP_ONLY,
-                onTrigger = quest:noAction(),
             },
 
             ['Inn_Grid_Bed'] =
             {
                 onSpawnGraphic = bahamut.questGraphic.MAP_ONLY,
-                onTrigger = quest:noAction(),
             },
 
             ['Inn_Uld_Bed'] =
             {
                 onSpawnGraphic = bahamut.questGraphic.MAP_ONLY,
-                onTrigger = quest:noAction(),
             },
         },
     },

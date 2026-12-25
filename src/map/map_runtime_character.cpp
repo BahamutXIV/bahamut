@@ -177,9 +177,43 @@ EventRuntimeResult MapRuntime::SetSpecialEventWork(
     }
 
     std::optional<protocol::SubPacket> packet =
-        protocol::map::BuildSetSpecialEventWorkPacket(actorId);
+        protocol::map::BuildSetSpecialEventWorkPacket(actorId, ActiveSpecialEventWork());
     runtime_detail::AppendEventPacket(result, std::move(packet));
     return result;
+}
+
+bool MapRuntime::ReconcileSpecialEventWork()
+{
+    const std::uint16_t work = ActiveSpecialEventWork();
+    if (work == publishedSpecialEventWork_)
+    {
+        return true;
+    }
+    for (const std::uint32_t sessionId : sessions_.SessionIds())
+    {
+        const MapSession* session = sessions_.GetSession(sessionId);
+        if (session == nullptr || session->isClientless || !session->character)
+        {
+            continue;
+        }
+        std::optional<protocol::SubPacket> packet =
+            protocol::map::BuildSetSpecialEventWorkPacket(session->character->id, work);
+        if (!packet)
+        {
+            return false;
+        }
+        AppendPendingSessionSends(sessionId, { std::move(*packet) });
+    }
+    publishedSpecialEventWork_ = work;
+    return true;
+}
+
+bool MapRuntime::SetCalamityMode(const bool enabled)
+{
+    MapSettings settings  = ActiveMapSettings();
+    settings.calamityMode = enabled;
+    SetActiveMapSettings(settings);
+    return ReconcileSpecialEventWork();
 }
 
 EventRuntimeResult MapRuntime::SetAchievementPoints(

@@ -108,6 +108,31 @@ describe('shop sale', function()
         return record, stayed
     end
 
+    it('opens shop pack 1005 for Hahs Panipahr', function()
+        local salesman, player, record = newSale({})
+        local modeCalls = 0
+        local welcome
+        local opened
+        getfenv(salesman.onEventStarted).callClientFunction = function(_player, name, ...)
+            if name == 'welcomeTalk' then
+                welcome = ...
+            elseif name == 'selectMode' then
+                modeCalls = modeCalls + 1
+                return modeCalls == 1 and 1 or -3
+            elseif name == 'openShopBuy' then
+                opened = select(2, ...)
+            elseif name == 'selectShopBuy' then
+                return 0
+            end
+        end
+        local npc = { getActorClassId = function() return 1600127 end }
+
+        salesman.onEventStarted(player, npc, 'talkDefault')
+
+        assert(welcome == 281 and opened == 1005)
+        assert(record.ended == 1)
+    end)
+
     it('sells a shard from client package 100', function()
         local record, stayed = runSale({ { 'item', 1, 1, 100, 2 }, { 'item', 5, nil, 100, 2 } })
 

@@ -233,7 +233,7 @@ TEST_CASE("Send blacklist packet builds its shape", "[common][social-packet]")
 
     BAHAMUT_REQUIRE(HasOpcode(*packet, bahamut::protocol::MapServerOpcode::SendBlacklist), "send blacklist should preserve opcode");
     BAHAMUT_REQUIRE(packet->payload.size() == bahamut::protocol::map::kSendBlacklistPayloadSize, "send blacklist should use payload size");
-    BAHAMUT_REQUIRE((packet->payload[0] == 0 && packet->payload[1] == 0), "send blacklist should write zero prefix");
+    BAHAMUT_REQUIRE((packet->payload[0] == 51 && packet->payload[1] == 0), "send blacklist should name the next offset");
     BAHAMUT_REQUIRE(packet->payload[countOffset] == bahamut::protocol::map::kSendBlacklistMaxNames, "send blacklist should cap names per packet");
     BAHAMUT_REQUIRE(packet->payload[namesOffset] == 'N', "send blacklist should write first requested name");
     BAHAMUT_REQUIRE(packet->payload[namesOffset + 4] == '1', "send blacklist should honor offset");
@@ -358,7 +358,10 @@ TEST_CASE("Send friendlist packet builds its shape", "[common][social-packet]")
     BAHAMUT_REQUIRE(entrySize == 0x28, "send friendlist entries should be 0x28 bytes");
     BAHAMUT_REQUIRE(HasOpcode(*packet, bahamut::protocol::MapServerOpcode::SendFriendlist), "send friendlist should preserve opcode");
     BAHAMUT_REQUIRE(packet->payload.size() == bahamut::protocol::map::kSendFriendlistPayloadSize, "send friendlist should use payload size");
-    BAHAMUT_REQUIRE((packet->payload[0] == 0 && packet->payload[1] == 0), "send friendlist should write zero prefix");
+    BAHAMUT_REQUIRE((packet->payload[0] == 1 + bahamut::protocol::map::kSendFriendlistMaxNames && packet->payload[1] == 0), "send friendlist should name the next offset");
+
+    const auto lastFriends = bahamut::protocol::map::BuildSendFriendlistPacket(0x100, friends, 40);
+    BAHAMUT_REQUIRE((lastFriends.has_value() && lastFriends->payload[0] == 0), "the last friendlist page should end the list");
     BAHAMUT_REQUIRE(packet->payload[countOffset] == bahamut::protocol::map::kSendFriendlistMaxNames, "send friendlist should cap names per packet");
     BAHAMUT_REQUIRE(packet->payload[entriesOffset] == 'F', "send friendlist should write first requested name");
     BAHAMUT_REQUIRE(packet->payload[entriesOffset + 1] == '1', "send friendlist should honor offset");

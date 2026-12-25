@@ -156,6 +156,8 @@ local shopInfo =
     [bahamut.enpcClass.LOGEDANREL] = { 281, -8, 0, 3008 },
     [bahamut.enpcClass.HIHIYAJA] = { 281, -8, 0, 1005 },
     [bahamut.enpcClass.HAWU_BAJIHRI] = { 281, -8, 0, 3008 },
+    -- Welcome text 281 follows the other field merchants (CALIBRATION).
+    [bahamut.enpcClass.HAHS_PANIPAHR] = { 281, -8, 0, 1005 },
     [bahamut.enpcClass.GANELON] = { 281, -1, 3, 0 },
     [bahamut.enpcClass.FOLCARD] = { 281, -8, 0, 4001 },
     [bahamut.enpcClass.ETGAR] = { 281, -1, 2, 0 },

@@ -262,7 +262,7 @@ TEST_CASE("Core player packets build their shapes", "[common][player-packet]")
     std::optional<bahamut::protocol::SubPacket> playerTitle =
         bahamut::protocol::map::BuildSetPlayerTitlePacket(0x100, 99);
     std::optional<bahamut::protocol::SubPacket> specialEventWork =
-        bahamut::protocol::map::BuildSetSpecialEventWorkPacket(0x100);
+        bahamut::protocol::map::BuildSetSpecialEventWorkPacket(0x100, bahamut::protocol::map::kSetSpecialEventWorkBombFestival);
     std::optional<bahamut::protocol::SubPacket> achievementPoints =
         bahamut::protocol::map::BuildSetAchievementPointsPacket(0x100, 1234);
 

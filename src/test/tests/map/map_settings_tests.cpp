@@ -109,6 +109,7 @@ TEST_CASE("Map settings default when no Map domain is present", "[map][map-setti
     const bahamut::map::MapSettings settings = bahamut::map::LoadMapSettingsFromProcessSettings();
 
     BAHAMUT_REQUIRE(settings.teleportAnimaRequired, "teleport should require anima by default");
+    BAHAMUT_REQUIRE(!settings.calamityMode, "Calamity mode should default off");
     BAHAMUT_REQUIRE(!settings.arrivalWeatherDalamud, "Dalamud weather should default off");
     BAHAMUT_REQUIRE(!settings.arrivalDalamudMoon, "Dalamud moon should default off");
     BAHAMUT_REQUIRE(settings.auditGmCmd == 0U, "GM command auditing should default off");
@@ -121,6 +122,7 @@ TEST_CASE("Map settings fields populate from the Map domain", "[map][map-setting
 {
     ResetSettingsMap();
     bahamut::settings::Set("main.TELEPORT_ANIMA_REQUIRED", false);
+    bahamut::settings::Set("main.CALAMITY_MODE", true);
     bahamut::settings::Set("map.ARRIVAL_WEATHER_DALAMUD", true);
     bahamut::settings::Set("map.ARRIVAL_DALAMUD_MOON", true);
     bahamut::settings::Set("map.AUDIT_GM_CMD", 3.0);
@@ -128,6 +130,7 @@ TEST_CASE("Map settings fields populate from the Map domain", "[map][map-setting
     const bahamut::map::MapSettings settings = bahamut::map::LoadMapSettingsFromProcessSettings();
 
     BAHAMUT_REQUIRE(!settings.teleportAnimaRequired, "TELEPORT_ANIMA_REQUIRED should load");
+    BAHAMUT_REQUIRE(settings.calamityMode, "CALAMITY_MODE should load");
     BAHAMUT_REQUIRE(settings.arrivalWeatherDalamud, "ARRIVAL_WEATHER_DALAMUD should load");
     BAHAMUT_REQUIRE(settings.arrivalDalamudMoon, "ARRIVAL_DALAMUD_MOON should load");
     BAHAMUT_REQUIRE(settings.auditGmCmd == 3U, "AUDIT_GM_CMD should load");

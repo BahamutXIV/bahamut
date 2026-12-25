@@ -11,6 +11,7 @@
 
 #include <algorithm>
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 #include <memory>
 #include <set>
 #include <sol/sol.hpp>
@@ -2708,6 +2709,12 @@ TEST_CASE("CompanyShop refuses retained event rows at raw 18 and sells normal st
 
 TEST_CASE("CompanyShop reads the shared native event work through the current handle", "[map][lua][map-lua-runtime-shop-bridge]")
 {
+    const bool                      calamity = GENERATE(false, true);
+    const bahamut::map::MapSettings prior    = bahamut::map::ActiveMapSettings();
+    bahamut::map::MapSettings       settings = prior;
+    settings.calamityMode                    = calamity;
+    bahamut::map::SetActiveMapSettings(settings);
+
     GcShopRun       run(kGcShopCompanies[0]);
     sol::state_view state(run.host.RawState());
     REQUIRE(state.safe_script(R"lua(
@@ -2725,7 +2732,8 @@ TEST_CASE("CompanyShop reads the shared native event work through the current ha
     const sol::object seen = state["seenEventWork"];
     INFO("raw work seen by the resumed script through the player table, whose method comes from the callback descriptor");
     REQUIRE(seen.is<double>());
-    REQUIRE(static_cast<std::uint16_t>(seen.as<double>()) == bahamut::protocol::map::kSetSpecialEventWorkBombFestival);
+    bahamut::map::SetActiveMapSettings(prior);
+    REQUIRE(static_cast<std::uint16_t>(seen.as<double>()) == (calamity ? 20U : 18U));
     REQUIRE(run.Mutations().empty());
 }
 

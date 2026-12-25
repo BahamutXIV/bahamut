@@ -582,7 +582,8 @@ TEST_CASE("Trade names both traders when neither can receive", "[map][trade][map
     std::vector<bahamut::test::TestChar> characterFixtures;
     characterFixtures.push_back(bahamut::test::TestChar::Create(MakeCharacterWithTwoNormalItems()));
     FakeMapLuaRuntime luaRuntime;
-    luaRuntime.itemData                         = bahamut::map::MapLuaItemEntry{ .itemId = 6002, .maxStack = 1, .isRare = true };
+    luaRuntime.itemData = bahamut::map::MapLuaItemEntry{ .itemId = 6002, .maxStack = 1, .isRare = true };
+    luaRuntime.itemDataEntries.push_back(bahamut::map::MapLuaItemEntry{ .itemId = 6001, .maxStack = 1, .isRare = true });
     bahamut::map::ZoneRegistry     zoneRegistry = MakeZoneRegistry();
     bahamut::map::SeededMapRuntime runtime(zoneRegistry, luaRuntime);
     StartHydratedSession(characterFixtures, runtime, 0x100, "Bahamut Host");

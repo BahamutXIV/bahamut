@@ -10640,6 +10640,15 @@
     },
     {
       "owner": "BahamutPlayer",
+      "name": "getGuildleveAllowance",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [],
+      "returns": [{ "type": "integer|nil" }],
+      "notes": "Returns the player's accrued guildleve allowances without spending one, or nil for a failed read."
+    },
+    {
+      "owner": "BahamutPlayer",
       "name": "hasClaimedGuildleve",
       "kind": "function",
       "source": "src/map/lua/lua_player_bindings.cpp",

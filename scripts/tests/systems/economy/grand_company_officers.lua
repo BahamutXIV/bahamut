@@ -74,6 +74,38 @@ describe('grand company officer replies', function()
         assert(talkSanction(1, 0, 127) == silent)
     end)
 
+    it('greets only enlisted members at the company leve officer', function()
+        local own = bahamut.grandCompany.MAELSTROM
+        local function talk(company, rank, allowance)
+            local calls = {}
+            local entity, npc = loadOfficer('PopulaceCompanyGLPublisher', bahamut.enpcClass.STORM_SERGEANT_STERNN,
+                function(_player, name, count)
+                    calls[#calls + 1] = count and (name .. ':' .. count) or name
+                end)
+
+            entity.onEventStarted(
+                {
+                    gcCurrent = company,
+                    gcRankLimsa = rank,
+                    gcRankGridania = rank,
+                    gcRankUldah = rank,
+                    getGuildleveAllowance = function() return allowance end,
+                    endEvent = function() calls[#calls + 1] = 'endEvent' end,
+                }, npc, 'talk')
+
+            return table.concat(calls, ' ')
+        end
+
+        local member = 'talkOfferWelcome:4 finishTalkTurn endEvent'
+        local outsider = 'talkOutsider finishTalkTurn endEvent'
+        assert(talk(own, 11, 4) == member)
+        assert(talk(own, 111, 4) == member)
+        assert(talk(own, 127, 4) == outsider, 'recruits are outsiders')
+        assert(talk(bahamut.grandCompany.TWIN_ADDER, 31, 4) == outsider)
+        assert(talk(0, 0, 4) == outsider)
+        assert(talk(own, 11, nil) == 'finishTalkTurn endEvent', 'a failed allowance read prints no count')
+    end)
+
     it('names the officer company in the supply status reply', function()
         for classId, company in pairs(
             {

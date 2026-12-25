@@ -181,6 +181,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field getGmLevel fun(): integer # The live player's GM level, the value a GM command's permission is checked against.
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field getGuildleveAllowance fun(): integer|nil # Returns the player's accrued guildleve allowances without spending one, or nil for a failed read.
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field getGuildleveDirector fun(): BahamutDirector|nil
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field getGuildleveHistoryBonus fun(): table|nil # Only valid during a guildleve publisher event. Returns the history bonus candidate as guildleveId, bonus, rewardItem1, rewardQuantity1, rewardItem2, rewardQuantity2, faction and previouslyCompleted, or nil when the history holds fewer than 6 or more than 8 entries or no candidate fits.

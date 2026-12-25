@@ -2326,6 +2326,46 @@ class DbToolTests(unittest.TestCase):
         )
         self.assertIn("`clear_seconds` int unsigned NOT NULL DEFAULT 0", sql)
 
+    def test_gear_visibility_migration_adds_missing_columns_once(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "017_chara_gear_visibility.py"
+        )
+
+        class _Cursor:
+            def __init__(self, columns: set[str]) -> None:
+                self.columns = set(columns)
+                self.altered: list[str] = []
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if query.startswith("ALTER TABLE"):
+                    self.altered.append(query)
+                    self.columns.add(query.split("ADD COLUMN `")[1].split("`")[0])
+                elif "information_schema.columns" in query:
+                    self.row = (1,) if params[1] in self.columns else None
+                else:
+                    self.row = (1,)
+
+            def fetchone(self):
+                return self.row
+
+        for present, expected in (({"gm_badge"}, 2), ({"gm_badge", "head_hidden"}, 1)):
+            cursor = _Cursor(present)
+            self.assertTrue(module.check_preconditions(cursor))
+            self.assertTrue(module.needs_to_run(cursor))
+            module.migrate(cursor, None)
+            self.assertEqual(len(cursor.altered), expected)
+            self.assertIn("AFTER `head_hidden`", cursor.altered[-1])
+            self.assertFalse(module.needs_to_run(cursor))
+
+        sql = (REPO_ROOT / "sql" / "chara.sql").read_text(encoding="utf-8")
+        self.assertIn(
+            "  `gm_badge` tinyint(1) unsigned NOT NULL DEFAULT 0,\n"
+            "  `head_hidden` tinyint(1) unsigned NOT NULL DEFAULT 0,\n"
+            "  `main_hand_hidden` tinyint(1) unsigned NOT NULL DEFAULT 0,\n",
+            sql,
+        )
+
     def test_support_area_radius_migration_updates_only_seeded_rows_once(self) -> None:
         path = REPO_ROOT / "tools" / "migrations" / "002_player_support_area_radius.py"
         module = dbtool.LoadMigrationModule(path)

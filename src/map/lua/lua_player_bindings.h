@@ -140,6 +140,8 @@ struct CharacterCore;
 [[nodiscard]] MapLuaRuntimeAction                MakePlayerDisengageAction();
 [[nodiscard]] std::optional<MapLuaRuntimeAction> MakePlayerSetAwayAction(
     const lua::LuaCallbackTableRecordedCall& call);
+[[nodiscard]] std::optional<MapLuaRuntimeAction> MakePlayerSetGearHiddenAction(
+    const lua::LuaCallbackTableRecordedCall& call);
 
 [[nodiscard]] MapLuaRuntimeAction MakePlayerEngageAction(
     const lua::LuaCallbackTableRecordedCall& call);

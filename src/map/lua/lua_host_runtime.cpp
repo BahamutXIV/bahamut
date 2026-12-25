@@ -2704,6 +2704,10 @@ void applyRecordedRuntimeActions(
         {
             action = MakePlayerSetAwayAction(call);
         }
+        else if (call.name == kSetGearHiddenFunction)
+        {
+            action = MakePlayerSetGearHiddenAction(call);
+        }
         else if (call.name == kDisengageFunction)
         {
             action = MakePlayerDisengageAction();

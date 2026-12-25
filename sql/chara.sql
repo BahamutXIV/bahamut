@@ -8,6 +8,8 @@ CREATE TABLE IF NOT EXISTS `chara` (
   `state` smallint(5) unsigned NOT NULL DEFAULT 0,
   `gm_level` smallint(3) unsigned NOT NULL DEFAULT 0,
   `gm_badge` tinyint(1) unsigned NOT NULL DEFAULT 0,
+  `head_hidden` tinyint(1) unsigned NOT NULL DEFAULT 0,
+  `main_hand_hidden` tinyint(1) unsigned NOT NULL DEFAULT 0,
   `creation_date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `is_legacy` smallint(1) unsigned DEFAULT 0,
   `rename_required` smallint(1) unsigned DEFAULT 0,

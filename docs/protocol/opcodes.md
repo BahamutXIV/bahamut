@@ -167,7 +167,7 @@ Regenerate with `python -m tools.codegen.build_opcode_reference`.
 | `0x00E1` | Unknown0xE1 | [`src/common/protocol/game/s2c/0x00e1_unknown_0xe1.h`](../../src/common/protocol/game/s2c/0x00e1_unknown_0xe1.h) |
 | `0x00E2` | Unknown0xE2 | [`src/common/protocol/game/s2c/0x00e2_unknown_0xe2.h`](../../src/common/protocol/game/s2c/0x00e2_unknown_0xe2.h) |
 | `0x00E3` | SetActorQuestGraphic | [`src/common/protocol/game/s2c/0x00e3_set_actor_quest_graphic.h`](../../src/common/protocol/game/s2c/0x00e3_set_actor_quest_graphic.h) |
-| `0x00E4` |  |  |
+| `0x00E4` | SetSheathedWeaponHidden | [`src/common/protocol/game/s2c/0x00e4_set_sheathed_weapon_hidden.h`](../../src/common/protocol/game/s2c/0x00e4_set_sheathed_weapon_hidden.h) |
 | `0x00E5` | StartCountdown | [`src/common/protocol/game/s2c/0x00e5_start_countdown.h`](../../src/common/protocol/game/s2c/0x00e5_start_countdown.h) |
 | `0x012C` |  |  |
 | `0x012E` | SetTalkEventCondition | [`src/common/protocol/game/s2c/0x012e_set_talk_event_condition.h`](../../src/common/protocol/game/s2c/0x012e_set_talk_event_condition.h) |

@@ -128,6 +128,7 @@ inline constexpr std::string_view kLogoutFunction                     = "logout"
 inline constexpr std::string_view kQuitGameFunction                   = "quitGame";
 inline constexpr std::string_view kDisengageFunction                  = "disengage";
 inline constexpr std::string_view kSetAwayFunction                    = "setAway";
+inline constexpr std::string_view kSetGearHiddenFunction              = "setGearHidden";
 inline constexpr std::string_view kEngageFunction                     = "engage";
 inline constexpr std::string_view kSetMountStateFunction              = "setMountState";
 inline constexpr std::string_view kChangeSpeedFunction                = "changeSpeed";

@@ -1314,11 +1314,12 @@ bool MapRuntimeMovement::AppendSeamlessResyncBundle(
         return false;
     }
 
-    static constexpr std::array<PlayerSpawnEntryKind, 6> kResyncKindsBeforeGroup = {
+    static constexpr std::array<PlayerSpawnEntryKind, 7> kResyncKindsBeforeGroup = {
         PlayerSpawnEntryKind::AddActorPacket,
         PlayerSpawnEntryKind::CommandPalettePackets,
         PlayerSpawnEntryKind::SetActorSpeedPacket,
         PlayerSpawnEntryKind::AppearancePacket,
+        PlayerSpawnEntryKind::SheathedWeaponHiddenPacket,
         PlayerSpawnEntryKind::SetDisplayNamePacket,
         PlayerSpawnEntryKind::Unknown0xFPacket
     };

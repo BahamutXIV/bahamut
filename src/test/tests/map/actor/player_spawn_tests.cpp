@@ -5,6 +5,7 @@
 #include <array>
 #include <chrono>
 #include <cstdint>
+#include <iterator>
 #include <optional>
 #include <span>
 #include <string_view>
@@ -17,6 +18,7 @@
 #include "protocol/game/s2c/0x00ca_add_actor.h"
 #include "protocol/game/s2c/0x00ce_set_actor_position.h"
 #include "protocol/game/s2c/0x00d6_set_actor_appearance.h"
+#include "protocol/game/s2c/0x00e4_set_sheathed_weapon_hidden.h"
 #include "protocol/game/s2c/0x0134_set_actor_state.h"
 #include "protocol/game/s2c/0x013d_set_display_name.h"
 #include "protocol/game/s2c/0x0145_set_actor_icon.h"
@@ -893,6 +895,49 @@ TEST_CASE("Peer spawn plan preserves order", "[map][player-spawn]")
     {
         BAHAMUT_REQUIRE(plan.entries[index].kind == expectedOrder[index], "peer player spawn plan should preserve order");
         BAHAMUT_REQUIRE(plan.entries[index].HasPacket(), "peer player spawn plan should materialize every entry");
+    }
+}
+
+TEST_CASE("Self and peer spawns apply hidden gear", "[map][player-spawn]")
+{
+    constexpr std::size_t mainHand  = 5;
+    constexpr std::size_t head      = 12;
+    const auto            slotValue = [](const bahamut::map::PlayerSpawnEntry& entry, std::size_t slot)
+    {
+        return ReadUInt32At(*entry.packet, 0x08 + (slot * 8));
+    };
+
+    bahamut::map::CharacterCore character        = MakeCharacter();
+    character.appearance.appearanceIds[mainHand] = 0x50;
+    character.appearance.appearanceIds[head]     = 0x60;
+    for (const bool hidden : { false, true })
+    {
+        character.headHidden     = hidden;
+        character.mainHandHidden = hidden;
+        const std::array<bahamut::map::PlayerSpawnPlan, 2> plans{
+            bahamut::map::BuildInitialSelfPlayerSpawnPlan(character),
+            bahamut::map::BuildPeerPlayerSpawnPlan(character, {})
+        };
+        for (const bahamut::map::PlayerSpawnPlan& plan : plans)
+        {
+            REQUIRE(plan.Succeeded());
+            const auto appearance = std::find_if(plan.entries.begin(), plan.entries.end(), [](const auto& entry)
+                                                 {
+                                                     return entry.kind == bahamut::map::PlayerSpawnEntryKind::AppearancePacket;
+                                                 });
+            REQUIRE(appearance != plan.entries.end());
+            CHECK(slotValue(*appearance, head) == (hidden ? 0U : 0x60U));
+            CHECK(slotValue(*appearance, mainHand) == 0x50U);
+
+            CHECK(HasEntryKind(plan, bahamut::map::PlayerSpawnEntryKind::SheathedWeaponHiddenPacket) == hidden);
+            if (hidden)
+            {
+                const auto weapon = std::next(appearance);
+                REQUIRE(weapon->kind == bahamut::map::PlayerSpawnEntryKind::SheathedWeaponHiddenPacket);
+                CHECK(weapon->packet->payload[0] == bahamut::protocol::map::kSheathedWeaponHiddenKind);
+                CHECK(weapon->packet->payload[1] == 1);
+            }
+        }
     }
 }
 

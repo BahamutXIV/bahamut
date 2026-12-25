@@ -7,6 +7,7 @@
 #include "protocol/game/s2c/0x00ce_set_actor_position.h"
 #include "protocol/game/s2c/0x00d0_set_actor_speed.h"
 #include "protocol/game/s2c/0x00d6_set_actor_appearance.h"
+#include "protocol/game/s2c/0x00e4_set_sheathed_weapon_hidden.h"
 #include "protocol/game/s2c/0x0132_unknown_0x132.h"
 #include "protocol/game/s2c/0x0134_set_actor_state.h"
 #include "protocol/game/s2c/0x013d_set_display_name.h"
@@ -103,6 +104,16 @@ inline constexpr CommandPalettePacketDefinition kCommandPalettePackets[] = {
     }
 
     return true;
+}
+
+// A new client actor shows its weapon, so only a hidden one needs the packet.
+[[nodiscard]] bool addSheathedWeaponHiddenEntry(PlayerSpawnPlan& plan, const CharacterCore& character)
+{
+    return !character.mainHandHidden ||
+           AddSpawnPacketEntry(
+               plan,
+               PlayerSpawnEntryKind::SheathedWeaponHiddenPacket,
+               protocol::map::BuildSetSheathedWeaponHiddenPacket(character.id, true));
 }
 
 [[nodiscard]] bool addInitStatusEntry(PlayerSpawnPlan& plan, const CharacterCore& character)
@@ -536,7 +547,12 @@ PlayerSpawnPlan BuildInitialSelfPlayerSpawnPlan(
             protocol::map::BuildSetActorAppearancePacket(
                 character.id,
                 character.appearance.modelId,
-                character.appearance.appearanceIds)))
+                character.ShownAppearanceIds())))
+    {
+        return plan;
+    }
+
+    if (!addSheathedWeaponHiddenEntry(plan, character))
     {
         return plan;
     }
@@ -676,7 +692,12 @@ PlayerSpawnPlan BuildPeerPlayerSpawnPlan(
             protocol::map::BuildSetActorAppearancePacket(
                 character.id,
                 character.appearance.modelId,
-                character.appearance.appearanceIds)))
+                character.ShownAppearanceIds())))
+    {
+        return plan;
+    }
+
+    if (!addSheathedWeaponHiddenEntry(plan, character))
     {
         return plan;
     }

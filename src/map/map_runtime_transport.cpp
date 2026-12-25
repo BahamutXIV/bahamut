@@ -10,6 +10,7 @@
 #include "actor/character_session_owner.h"
 #include "actor/character_state.h"
 #include "actor/player_init.h"
+#include "actor/static_actors.h"
 #include "actor/status_effect.h"
 #include "actor/status_effect_container.h"
 #include "battle/combo_presentation.h"
@@ -47,6 +48,9 @@ namespace
 
 constexpr double kAreaOfInterestRadiusYalms = 50.0;
 
+// LogoutCommand: xivl-client-data:manifests/staticactor_class_paths.json
+constexpr std::uint32_t kLogoutCommandOwner = kStaticActorIdBase | 24219U;
+
 bool canBroadcastToRetainedPeer(const protocol::SubPacket& packet)
 {
     const auto opcode = packet.GameOpcode();
@@ -68,6 +72,7 @@ bool canBroadcastToRetainedPeer(const protocol::SubPacket& packet)
         case MapServerOpcode::SetActorSpeed:
         case MapServerOpcode::MoveActorToPosition:
         case MapServerOpcode::SetActorAppearance:
+        case MapServerOpcode::SetSheathedWeaponHidden:
         case MapServerOpcode::SetDisplayName:
             return true;
         case MapServerOpcode::SetActorPosition:
@@ -1933,6 +1938,20 @@ bool MapRuntime::ApplyZoneInIntent(
         {
             result.clientSends.push_back(std::move(packet));
         }
+
+        // The arrival drops the client's logout widget, so a parked logout can get no answer.
+        if (session->eventCoroutineWait.has_value() && session->eventCoroutineWait->eventOwner == kLogoutCommandOwner)
+        {
+            if (session->currentEventOwner == kLogoutCommandOwner)
+            {
+                EventRuntimeResult ended = EndCurrentEvent(sessionId);
+                result.clientSends.insert(
+                    result.clientSends.end(),
+                    std::make_move_iterator(ended.clientSends.begin()),
+                    std::make_move_iterator(ended.clientSends.end()));
+            }
+            ClearLuaEventCoroutineWait(*session, MapCoroutineWaitSlot::Foreground, "logout-zone-change");
+        }
     }
     PlayerRegistryResult playerResult = players_.AddOrMovePlayer(*session, plan);
     if (!playerResult.Succeeded())
@@ -2030,6 +2049,8 @@ bool MapRuntime::ApplyZoneInIntent(
     PlayerInitSessionFacts initFacts;
     initFacts.hasUnspentBonusPoints = HasUnspentBonusPoints(*session);
     initFacts.statusEffects         = &session->statusEffects;
+    const ZoneDefinition* initZone  = zoneRegistry_.GetZone(plan.zoneId);
+    initFacts.isInn                 = initZone != nullptr && initZone->isInn;
     if (character != nullptr)
     {
         initFacts.learnedCommandIds = LearnedCommandIds(*character);

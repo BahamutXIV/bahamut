@@ -837,6 +837,25 @@
     },
     {
       "owner": "BahamutPlayer",
+      "name": "setGearHidden",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        {
+          "name": "slot",
+          "type": "integer",
+          "optional": false
+        },
+        {
+          "name": "hidden",
+          "type": "boolean",
+          "optional": false
+        }
+      ],
+      "returns": []
+    },
+    {
+      "owner": "BahamutPlayer",
       "name": "setAway",
       "kind": "function",
       "source": "src/map/lua/lua_player_bindings.cpp",
@@ -3682,6 +3701,18 @@
     {
       "owner": "BahamutPlayer",
       "name": "isDiscipleOfWar",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [],
+      "returns": [
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "owner": "BahamutPlayer",
+      "name": "isEngaged",
       "kind": "function",
       "source": "src/map/lua/lua_player_bindings.cpp",
       "parameters": [],

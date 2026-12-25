@@ -2974,6 +2974,9 @@ TEST_CASE("A staged command under a parked script", "[map][map-runtime-event]")
 
     if (selector == 2)
     {
+        bahamut::map::MapLuaRuntimeStatus complete;
+        complete.executed = true;
+        luaRuntime.eventResumeStatuses.push_back(complete);
         REQUIRE(StartClientEvent(runtime, kEndRequestCommandActor, 0, "commandJudgeMode").Succeeded());
         REQUIRE(luaRuntime.eventResumeCalls.size() == 1);
         CHECK(luaRuntime.eventResumeCalls[0].coroutineId == 0xE02);

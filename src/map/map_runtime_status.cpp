@@ -1782,6 +1782,14 @@ void MapRuntime::TickStatusEffects(const std::uint64_t nowMillis)
         MapStatusTickResult tick = TickStatusEffectsAt(sessionId, nowMillis);
         if (!tick.clientSends.empty())
         {
+            // Peers walk this player at the last speed they were sent, so an expiry has to reach them too.
+            std::vector<protocol::SubPacket> speeds;
+            std::copy_if(tick.clientSends.begin(), tick.clientSends.end(), std::back_inserter(speeds),
+                         [](const protocol::SubPacket& packet)
+                         {
+                             return packet.GameOpcode() == static_cast<std::uint16_t>(protocol::MapServerOpcode::SetActorSpeed);
+                         });
+            MirrorPeerVisibleSends(sessionId, speeds);
             AppendPendingSessionSends(sessionId, std::move(tick.clientSends));
         }
     }

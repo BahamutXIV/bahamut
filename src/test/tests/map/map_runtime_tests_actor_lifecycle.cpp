@@ -924,6 +924,15 @@ TEST_CASE("Mount family and rental expiry reach visible peers", "[map][mount][ma
     CHECK(received(seen, bahamut::protocol::MapServerOpcode::SetActorState));
     CHECK_FALSE(received(seen, bahamut::protocol::MapServerOpcode::SetHasChocobo));
     CHECK(runSpeeds(seen, owner->ActorId()) == std::vector<float>{ footRun });
+
+    // A speed status restores the peers' speed when its timer runs out.
+    const auto& rule    = bahamut::kSpeedRules.front();
+    const auto  applied = runtime.AddActorStatusEffect(0x100, owner->ActorId(), rule.id, 1U, 0U, 60U, 0U);
+    REQUIRE(applied.Succeeded());
+    runtime.MirrorPeerVisibleSends(0x100, applied.clientSends);
+    CHECK(runSpeeds(runtime.DrainPendingSessionSends(0x200), owner->ActorId()) != std::vector<float>{ footRun });
+    runtime.TickStatusEffects(std::numeric_limits<std::uint64_t>::max());
+    CHECK(runSpeeds(runtime.DrainPendingSessionSends(0x200), owner->ActorId()) == std::vector<float>{ footRun });
 }
 
 TEST_CASE("Tool draw and sheathe publish state and position to visible peers", "[map][gathering][crafting][map-runtime-actor-lifecycle]")

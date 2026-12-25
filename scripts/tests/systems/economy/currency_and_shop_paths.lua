@@ -803,7 +803,7 @@ describe('currency and shop production paths', function()
     it('charges the marketeer gil price from gil and the seal price from seals', function()
         local rows =
         {
-            { row = 2001, gil = 10000, seal = 100, location = 0 },
+            { row = 2001, gil = 10000,  seal = 100,  location = 0 },
             { row = 2101, gil = 150000, seal = 1500, location = 0 },
             { row = 2301, gil = 400000, seal = 4000, location = 1 },
         }

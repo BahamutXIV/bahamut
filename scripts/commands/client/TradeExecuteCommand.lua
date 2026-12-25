@@ -74,6 +74,7 @@ function commandObject.onEventStarted(player, actor, triggerName)
             else
                 callClientFunction(player, 'delegateCommand', tradeCommand, 'processTradeCommandReply', 'cantset')
             end
+
             -- Offer gil.
         elseif chosenOperation == 4 then
             local reply = player:addTradeItem(tradeSlot - 1, itemActor, quantity) and 'set' or 'cantset'

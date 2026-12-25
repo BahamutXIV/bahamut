@@ -393,7 +393,7 @@ static void SetTradeSourceQuantities(CharacterCore& owner, const MapTradeOfferin
         result.clientSends.push_back(std::move(*closeTray));
     }
 
-    return session.activeTradeTransaction->cancelTextSent || AppendTradeText(result, textId);
+    return textId == 0 || session.activeTradeTransaction->cancelTextSent || AppendTradeText(result, textId);
 }
 
 [[nodiscard]] bool AppendTradeOfferRemovalOperations(
@@ -1061,17 +1061,17 @@ EventRuntimeResult MapRuntimeInventory::CloseTrade(std::uint32_t sessionId, std:
                                                           otherSession->activeTradeTransaction->otherTraderActorId == session->ActorId();
 
     // The trader who cannot receive reads why. The partner reads only that the
-    // trade was canceled.
-    const auto failCompletion = [&](bool ownCannotReceive = false, bool otherCannotReceive = false) -> EventRuntimeResult
+    // trade was canceled. Text 0 closes the trays without a row.
+    const auto failCompletion = [&](bool ownCannotReceive = false, bool otherCannotReceive = false, std::uint16_t otherwise = kTradeCanceledTextId) -> EventRuntimeResult
     {
         const EventRuntimeError        failureError                    = result.error;
         const CharacterRepositoryError failureCharacterRepositoryError = result.characterRepositoryError;
 
-        static_cast<void>(AppendTradeFailureCleanup(result, *session, ownCannotReceive ? kTradeCannotReceiveTextId : kTradeCanceledTextId));
+        static_cast<void>(AppendTradeFailureCleanup(result, *session, ownCannotReceive ? kTradeCannotReceiveTextId : otherwise));
         if (otherRelationMatches)
         {
             EventRuntimeResult otherCleanup;
-            static_cast<void>(AppendTradeFailureCleanup(otherCleanup, *otherSession, otherCannotReceive ? kTradeCannotReceiveTextId : kTradeCanceledTextId));
+            static_cast<void>(AppendTradeFailureCleanup(otherCleanup, *otherSession, otherCannotReceive ? kTradeCannotReceiveTextId : otherwise));
             runtime_.AppendPendingSessionSends(
                 otherSession->sessionId,
                 std::move(otherCleanup.clientSends));
@@ -1250,21 +1250,15 @@ EventRuntimeResult MapRuntimeInventory::CloseTrade(std::uint32_t sessionId, std:
             ownCharacter,
             ownCharacter.id,
             std::span<const InventoryOperation>(ownChanges.data(), ownChanges.size()));
-    if (!ownTransaction.Succeeded())
-    {
-        result.error = ToEventRuntimeError(ownTransaction.error);
-        return failCompletion(cannotReceive(ownTransaction.error), false);
-    }
-
     InventoryOperationResult otherTransaction =
         ApplyInventoryOperations(
             otherCharacter,
             otherCharacter.id,
             std::span<const InventoryOperation>(otherChanges.data(), otherChanges.size()));
-    if (!otherTransaction.Succeeded())
+    if (!ownTransaction.Succeeded() || !otherTransaction.Succeeded())
     {
-        result.error = ToEventRuntimeError(otherTransaction.error);
-        return failCompletion(false, cannotReceive(otherTransaction.error));
+        result.error = ToEventRuntimeError(ownTransaction.Succeeded() ? otherTransaction.error : ownTransaction.error);
+        return failCompletion(cannotReceive(ownTransaction.error), cannotReceive(otherTransaction.error));
     }
 
     if ((session->synthesisTransaction && !session->synthesisTransaction->transaction.PreservesClaims(ownCharacter)) ||
@@ -1334,7 +1328,7 @@ EventRuntimeResult MapRuntimeInventory::CloseTrade(std::uint32_t sessionId, std:
         result.characterRepositoryError = saved.save.error == CharacterRepositoryError::None
                                               ? CharacterRepositoryError::TransactionFailed
                                               : saved.save.error;
-        return failCompletion();
+        return failCompletion(false, false, saved.outcome == InventorySaveResult::Unknown ? std::uint16_t{ 0 } : kTradeCanceledTextId);
     }
 
     *session->character      = std::move(ownCharacter);

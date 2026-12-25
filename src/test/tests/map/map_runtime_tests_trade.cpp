@@ -1,3 +1,4 @@
+#include "common/db/fake_database.h"
 #include "harness/require.h"
 #include "harness/starter_actions.h"
 #include "harness/test_game_messages.h"
@@ -50,12 +51,46 @@ static void StartHydratedSession(
     session->character->name = std::string(name);
 }
 
+// Applies the COMMIT and reports its reply lost, so the save outcome is unknown.
+class LostCommitDatabase final : public bahamut::db::Database
+{
+public:
+    explicit LostCommitDatabase(bahamut::db::Database& production)
+    : production_(production)
+    {
+    }
+
+    std::unique_ptr<bahamut::db::ResultSet> Execute(const std::string& sql, const std::vector<bahamut::db::BoundValue>& params) override
+    {
+        auto actual = production_.Execute(sql, params);
+        if (sql == "COMMIT" && actual)
+        {
+            bahamut::db::detail::SetLastErrorNumber(2013);
+            return nullptr;
+        }
+        return actual;
+    }
+
+    std::string GetVersion() override
+    {
+        return production_.GetVersion();
+    }
+
+    std::string GetDriverVersion() override
+    {
+        return production_.GetDriverVersion();
+    }
+
+private:
+    bahamut::db::Database& production_;
+};
+
 // Every line a trader can read when a trade ends.
 template <typename Sends>
 static std::size_t CountTradeEndTexts(const Sends& sends)
 {
     std::size_t count = 0;
-    for (const std::uint16_t textId : { 25039, 25040, 25041, 25102 })
+    for (const std::uint16_t textId : { std::uint16_t{ 25039 }, std::uint16_t{ 25040 }, std::uint16_t{ 25041 }, std::uint16_t{ 25102 } })
     {
         count += bahamut::test::CountGameMessages(sends, textId);
     }
@@ -540,6 +575,54 @@ TEST_CASE("Trade unique item conflict names the trader who cannot receive", "[ma
         CheckOnlyTradeEndText(finish.clientSends, receiver == 0x100U ? 25102 : 25040);
         CheckOnlyTradeEndText(runtime.DrainPendingSessionSends(0x200), receiver == 0x200U ? 25102 : 25040);
     }
+}
+
+TEST_CASE("Trade names both traders when neither can receive", "[map][trade][map-runtime-trade]")
+{
+    std::vector<bahamut::test::TestChar> characterFixtures;
+    characterFixtures.push_back(bahamut::test::TestChar::Create(MakeCharacterWithTwoNormalItems()));
+    FakeMapLuaRuntime luaRuntime;
+    luaRuntime.itemData                         = bahamut::map::MapLuaItemEntry{ .itemId = 6002, .maxStack = 1, .isRare = true };
+    bahamut::map::ZoneRegistry     zoneRegistry = MakeZoneRegistry();
+    bahamut::map::SeededMapRuntime runtime(zoneRegistry, luaRuntime);
+    StartHydratedSession(characterFixtures, runtime, 0x100, "Bahamut Host");
+    StartHydratedSession(characterFixtures, runtime, 0x200, "Bahamut Guest");
+    REQUIRE(runtime.Inventory().StartTradeTransaction(0x8000000000000043ULL, 0x100, 0x200).Succeeded());
+    REQUIRE(runtime.Inventory().AddTradeItem(0x100, 0, bahamut::map::kCharacterItemPackageNormal, 0, 1).Succeeded());
+    REQUIRE(runtime.Inventory().AddTradeItem(0x200, 0, bahamut::map::kCharacterItemPackageNormal, 1, 1).Succeeded());
+    REQUIRE(runtime.Inventory().AcceptTrade(0x100, true).Succeeded());
+    REQUIRE(runtime.Inventory().AcceptTrade(0x200, true).Succeeded());
+    static_cast<void>(runtime.DrainPendingSessionSends(0x200));
+
+    const auto finish = runtime.Inventory().CloseTradeTransaction(0x100);
+    CHECK_FALSE(finish.Succeeded());
+    CheckOnlyTradeEndText(finish.clientSends, 25102);
+    CheckOnlyTradeEndText(runtime.DrainPendingSessionSends(0x200), 25102);
+}
+
+TEST_CASE("Trade with an unknown save outcome reports no result", "[map][trade][map-runtime-trade]")
+{
+    std::vector<bahamut::test::TestChar> characterFixtures;
+    characterFixtures.push_back(bahamut::test::TestChar::Create(MakeCharacterWithTwoNormalItems()));
+    bahamut::map::ZoneRegistry     zoneRegistry = MakeZoneRegistry();
+    bahamut::map::SeededMapRuntime runtime(zoneRegistry);
+    StartHydratedSession(characterFixtures, runtime, 0x100, "Bahamut Host");
+    StartHydratedSession(characterFixtures, runtime, 0x200, "Bahamut Guest");
+    REQUIRE(runtime.Inventory().StartTradeTransaction(0x8000000000000044ULL, 0x100, 0x200).Succeeded());
+    REQUIRE(runtime.Inventory().AddTradeItem(0x100, 0, bahamut::map::kCharacterItemPackageNormal, 1, 1).Succeeded());
+    REQUIRE(runtime.Inventory().AcceptTrade(0x100, true).Succeeded());
+    REQUIRE(runtime.Inventory().AcceptTrade(0x200, true).Succeeded());
+    static_cast<void>(runtime.DrainPendingSessionSends(0x200));
+
+    LostCommitDatabase                          backend(bahamut::db::GetDatabase());
+    bahamut::db::testing::ScopedDatabaseInstall installed(&backend);
+    const auto                                  finish = runtime.Inventory().CloseTradeTransaction(0x100);
+
+    CHECK(finish.error == bahamut::map::EventRuntimeError::CharacterRepositoryFailed);
+    CHECK(CountTradeEndTexts(finish.clientSends) == 0);
+    CHECK(CountTradeEndTexts(runtime.DrainPendingSessionSends(0x200)) == 0);
+    CHECK_FALSE(runtime.Sessions().GetSession(0x100)->activeTradeTransaction.has_value());
+    CHECK_FALSE(runtime.Sessions().GetSession(0x200)->activeTradeTransaction.has_value());
 }
 
 TEST_CASE("Map runtime trade uses distinct item id namespaces", "[map][map-runtime-trade]")

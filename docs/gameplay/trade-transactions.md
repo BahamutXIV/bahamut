@@ -102,10 +102,12 @@ current offers before applying one atomic transfer. After the transfer each
 player receives the inventory changes, the trade-complete message, and then an
 empty offer package.
 
-A failed settlement moves nothing and closes both trays. A trader who has no
-room for an offered item, or already holds a unique one, reads row 25102 and the
-partner reads row 25040. For every other failure both read row 25040. This use
-of row 25102 is INFERRED.
+A failed settlement closes both trays. A trader who has no room for an offered
+item or amount, or already holds a unique one, reads row 25102. A partner who
+could receive reads row 25040. For every other failure that moves nothing, both
+read row 25040. A save whose outcome is unknown closes the trays without a
+result row, and the reloaded saved rows decide ownership. This use of row 25102
+is INFERRED.
 
 A traded item keeps the giver's current condition, quality, and materia. Its
 spiritbond resets to zero for the recipient within the same transfer. The reset

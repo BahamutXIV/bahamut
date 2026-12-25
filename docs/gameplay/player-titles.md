@@ -5,6 +5,17 @@ title. Selection accepts an available title ID or zero to clear it, using the
 authenticated character's saved achievements. Script and GM selection use
 the same transaction owner.
 
+Some listed achievements hold their title on an unlisted parent row. A saved
+completion of the listed row makes that title available, and the completed
+list sent to the client also sets the parent row's bit. No parent completion
+is saved and no points are added. The client reads the completed list when its
+actor initializes, so such a title enters its title list at the next
+zone-in. The parent joins are established by
+`xivl-decomp:docs/script/player-achievement-titles.md`, "`_hasAchievementTitle`
+argument boundary", and
+`xivl-decomp:docs/script/achievement-reward-parents-and-list-steps.md`, "Reward
+parents". When retail set the parent bit is not established.
+
 The server saves `chara.current_title` before changing live state or sending
 the actor-addressed `0x019D`. The requester and visible peers that already know
 the actor receive the saved title, including zero. Peer delivery uses the

@@ -403,19 +403,52 @@ inline constexpr std::array<PlayerTitleAchievement, 208> kPlayerTitleAchievement
     return nullptr;
 }
 
-// Input IDs must represent saved completions. Parent mappings do not award achievements.
+// Listed rows that link no title themselves and hold it on their parent row.
+// xivl-decomp:docs/script/achievement-reward-parents-and-list-steps.md, reward parents.
+// Ordinals: xivl-decomp:config/achievement_completion_ordinals.json.
+inline constexpr std::array<PlayerTitleAchievement, 2> kUnlinkedTitleRewards = { {
+    { 905, 555, false, 997, 565 },
+    { 914, 564, false, 998, 566 },
+} };
+
+// The client admits titles from parent rows only, so a saved listed completion also
+// sets its parent's bit in the completed list. No parent achievement is awarded.
+inline void AppendTitleParentOffsets(std::vector<std::uint32_t>& completedOffsets)
+{
+    const std::size_t saved = completedOffsets.size();
+    for (std::size_t index = 0; index < saved; ++index)
+    {
+        const auto offset = completedOffsets[index];
+        const auto append = [&](const auto& rows)
+        {
+            for (const auto& row : rows)
+            {
+                if (row.completionOrdinal == offset && row.predicateParentId != 0)
+                {
+                    completedOffsets.push_back(row.predicateParentOrdinal);
+                }
+            }
+        };
+        append(kPlayerTitleAchievements);
+        append(kUnlinkedTitleRewards);
+    }
+}
+
+// Input IDs must represent saved completions. A listed row offers its parent's title.
 [[nodiscard]] inline std::vector<PlayerTitle> AvailablePlayerTitles(std::span<const std::uint32_t> completedAchievementIds)
 {
     std::vector<PlayerTitle> titles;
     for (const auto achievementId : completedAchievementIds)
     {
-        const auto* entry = FindPlayerTitleAchievement(achievementId);
-        if (entry != nullptr && entry->eligibleForAvailableTitle)
+        if (FindPlayerTitleAchievement(achievementId) != nullptr)
         {
-            const auto title = PlayerTitleForAchievement(achievementId);
-            if (title != PlayerTitle::None)
+            titles.push_back(PlayerTitleForAchievement(achievementId));
+        }
+        for (const auto& reward : kUnlinkedTitleRewards)
+        {
+            if (reward.achievementId == achievementId)
             {
-                titles.push_back(title);
+                titles.push_back(PlayerTitleForAchievement(reward.predicateParentId));
             }
         }
     }

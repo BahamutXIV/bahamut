@@ -1,4 +1,5 @@
 #include "achievement_data.h"
+#include "player_titles.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -120,6 +121,7 @@ AchievementSummaryResult GetAchievementSummary(std::uint32_t characterId)
             std::nullopt
         };
     }
+    AppendTitleParentOffsets(*completedPacketOffsets);
 
     return {
         AchievementRepositoryError::None,

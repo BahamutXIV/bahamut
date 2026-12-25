@@ -10086,7 +10086,9 @@ static std::uint32_t EnterRegionalGuildleve(bahamut::test::TestApplication& app,
     REQUIRE(campRow);
     REQUIRE(campRow->Next());
     // The leve's own placement file must load.
-    static_cast<void>(bahamut::map::data::guildleves::Decode(bahamut::map::data::ReadFile("data/guildleves/" + placementFolder + "/" + std::to_string(guildleveId) + ".yaml")));
+    const auto placement = bahamut::map::data::guildleves::Decode(bahamut::map::data::ReadFile("data/guildleves/" + placementFolder + "/" + std::to_string(guildleveId) + ".yaml"));
+    // A faction leve offers no star choice and always starts at one star.
+    const bool                fixed      = placement.faction.has_value();
     const bool                fieldcraft = catalog->Get<std::uint32_t>("class_type") == 2;
     bahamut::test::PlayerSpec spec;
     spec.sessionId      = player.SessionId();
@@ -10127,15 +10129,18 @@ static std::uint32_t EnterRegionalGuildleve(bahamut::test::TestApplication& app,
     REQUIRE(player.UpdateEvent(camp, 2, { 0x00, 0xff, 0xff, 0xff, 0xff, 0x0f }).succeeded);
     REQUIRE(player.UpdateEvent(camp, 2, { 0x00, 0, 0, 0, 0, 0x00, 0, 0, static_cast<std::uint8_t>(guildleveId >> 8), static_cast<std::uint8_t>(guildleveId & 0xff), 0x0f }).succeeded);
     REQUIRE(player.UpdateEvent(camp, 2, { 0x00, 0, 0, 0, 0, 0x03, 0x0f }).succeeded);
-    REQUIRE(player.UpdateEvent(camp, 2, { 0x00, 0, 0, 0, 3, 0x0f }).succeeded);
+    if (!fixed)
+    {
+        REQUIRE(player.UpdateEvent(camp, 2, { 0x00, 0, 0, 0, 3, 0x0f }).succeeded);
+    }
     if (beforeStart)
     {
         return 0;
     }
-    REQUIRE(player.UpdateEvent(camp, 2, { 0x00, 0, 0, 0, 3, 0x0f }).succeeded);
+    REQUIRE(player.UpdateEvent(camp, 2, { 0x00, 0, 0, 0, static_cast<std::uint8_t>(fixed ? 1 : 3), 0x0f }).succeeded);
     // The Director class follows the leve's objective.
     std::uint32_t master = 0;
-    for (const char* name : { "Guildleve/PrivateGLBattleSweepNormal", "Guildleve/PrivateGLBattleGatherNormal", "Guildleve/PrivateGLBattleOrbNormal", "Guildleve/PrivateGLBattleSurviveNormal", "Guildleve/PrivateGLBattleDetectNormal", "Guildleve/PrivateGLHarvestFindPoint", "Guildleve/PrivateGLBattleRoundNormal", "Guildleve/PrivateGLBattleHuntNormal" })
+    for (const char* name : { "Guildleve/PrivateGLBattleSweepNormal", "Guildleve/PrivateGLBattleGatherNormal", "Guildleve/PrivateGLBattleOrbNormal", "Guildleve/PrivateGLBattleSurviveNormal", "Guildleve/PrivateGLBattleDetectNormal", "Guildleve/PrivateGLHarvestFindPoint", "Guildleve/PrivateGLBattleRoundNormal", "Guildleve/PrivateGLBattleHuntNormal", "Guildleve/PrivateGLBattleSweepEscort", "Guildleve/PrivateGLBattleSweepEpicInTime" })
     {
         if (master == 0)
         {
@@ -10313,6 +10318,78 @@ TEST_CASE("Guildleve kill-for-item parties drop the leve item until the aim is m
     CHECK(journal().aimCurrent[0] == items);
     // The leve items stack to one, so a kill yields at most one.
     CHECK(kills >= std::size_t{ items });
+}
+
+static const bahamut::map::MapDirectorState& HeldDirector(const bahamut::map::MapSession& session, const std::uint32_t actorId)
+{
+    const auto found = std::find_if(session.directors.begin(), session.directors.end(), [actorId](const auto& row)
+                                    {
+                                        return row.actorId == actorId;
+                                    });
+    REQUIRE(found != session.directors.end());
+    REQUIRE(found->guildleve);
+    return *found;
+}
+
+TEST_CASE("Escort Guildleve shows the ally row with its HP percent", "[map][guildleve][lua][database][map-runtime-content]")
+{
+    bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    bahamut::test::TestPlayer      player(app, 0x100);
+    const auto                     master  = EnterRegionalGuildleve(app, player, 1117, 1280103, "Weepingvale_Aetherytegate", "coerthas_eastern_lowlands");
+    const auto*                    session = app.Runtime().Sessions().GetSession(0x100);
+    REQUIRE(session);
+    const auto& director = HeldDirector(*session, master);
+    CHECK(director.scriptPath == "Guildleve/PrivateGLBattleSweepEscort");
+    CHECK((director.guildleve->uiState == std::array<std::uint8_t, 4>{ 0, 0, 0, 1 }));
+    REQUIRE(director.guildleve->npcHp);
+    CHECK(*director.guildleve->npcHp == 100);
+
+    ContentBeat(player);
+    std::uint32_t allyId = 0;
+    for (const auto& actor : session->contentAreas.front().spawnedActors)
+    {
+        if (actor.battleNpcId == 64117001)
+        {
+            allyId = actor.actorId;
+        }
+    }
+    REQUIRE(allyId != 0);
+    auto& ally = app.Runtime().Mobs().GetOrCreate(allyId);
+    ally.SetHp(ally.HpMax() / 2);
+    ContentBeat(player);
+    const auto damaged = *director.guildleve->npcHp;
+    CHECK(damaged >= 49);
+    CHECK(damaged <= 51);
+    ally.SetHp(ally.HpMax());
+    ContentBeat(player);
+    CHECK(*director.guildleve->npcHp == 100);
+}
+
+TEST_CASE("Stolen tome Guildleve shows only its item row and credits it on the last kill", "[map][guildleve][lua][database][map-runtime-content]")
+{
+    using State = bahamut::map::CharacterRegionalGuildleve::AttemptState;
+    bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    bahamut::test::TestPlayer      player(app, 0x100);
+    const auto                     master  = EnterRegionalGuildleve(app, player, 1114, 1280012, "Tigerhelm_Aetherytegate");
+    const auto*                    session = app.Runtime().Sessions().GetSession(0x100);
+    REQUIRE(session);
+    const auto& director = HeldDirector(*session, master);
+    const auto& journal  = session->character->regionalGuildleves.front();
+    CHECK(director.scriptPath == "Guildleve/PrivateGLBattleSweepEpicInTime");
+    CHECK((director.guildleve->uiState == std::array<std::uint8_t, 4>{ 0, 0, 0, 1 }));
+
+    ContentBeat(player);
+    for (const std::uint32_t id : { 64114000U, 64114001U, 64114002U, 64114003U, 64114004U })
+    {
+        KillBattleNpc(app, 0x100, id);
+    }
+    CHECK(journal.aimCurrent[3] == 0);
+    ContentBeat(player);
+    KillBattleNpc(app, 0x100, 64114005);
+    CHECK((journal.aimCurrent == std::array<std::uint8_t, 4>{ 5, 1, 0, 1 }));
+    CHECK(director.guildleve->uiState[3] == 2);
+    ContentBeat(player);
+    CHECK(journal.state == State::Completed);
 }
 
 TEST_CASE("Staged Guildleve shows its next wave only after the shown wave falls", "[map][guildleve][lua][database][map-runtime-content]")

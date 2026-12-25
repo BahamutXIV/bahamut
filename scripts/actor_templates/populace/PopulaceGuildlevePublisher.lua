@@ -109,9 +109,11 @@ entity.onEventStarted = function(player, npc)
 
             local offer = pack[position]
             if offer ~= nil then
+                -- Slot 7 is the sheet's evaluation value.
+                local sheet = getGuildleveData(offer.guildleveId)
                 local confirmation = callClientFunction(player, 'eventTalkDetail', offer.guildleveId, offer.faction,
                     offer.rewardItem1, offer.rewardQuantity1, offer.rewardItem2, offer.rewardQuantity2,
-                    0, offer.previouslyCompleted, nil)
+                    sheet and sheet.favorCount or 0, offer.previouslyCompleted, nil)
                 if confirmation == true then
                     local retry = false
                     local returned = false

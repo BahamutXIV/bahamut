@@ -21518,7 +21518,7 @@ TEST_CASE("Cleanse ItemCommand owns one no-marker debit and only its frozen reci
         "WHERE character_id=? AND status_id=? FOR UPDATE";
     const std::string normalStatusDeleteSql =
         "DELETE FROM chara_status_effects WHERE character_id = ? AND status_id NOT IN "
-        "(300005,300007,300008,300010,300011,300014,300015)";
+        "(300005,300007,300008,300009,300010,300011,300014,300015)";
     auto seed                                                 = FriendlyProtectSource();
     seed.character->itemPackages.front().items.front().itemId = profile.itemId;
     seed.character->statusEffects                             = { { 223129U, 300U, 10U, 0U, 1U, 0U } };

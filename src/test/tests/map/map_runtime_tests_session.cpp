@@ -33,7 +33,7 @@ using bahamut::db::testing::Cell;
 
 static constexpr std::string_view kExpectedNormalStatusDeleteSql =
     "DELETE FROM chara_status_effects WHERE character_id = ? AND status_id NOT IN "
-    "(300005,300007,300008,300010,300011,300014,300015)";
+    "(300005,300007,300008,300009,300010,300011,300014,300015)";
 
 TEST_CASE("Map confirms logout only after successful saves", "[map][session][ipc][map-runtime-session]")
 {

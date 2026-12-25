@@ -1701,7 +1701,7 @@ TEST_CASE("Accepted trade scope transfer cancels both offers before confirmation
     const auto                        guestBefore = runtime.Sessions().GetSession(0x200)->character->itemPackages;
     static constexpr std::string_view kExpectedNormalStatusDeleteSql =
         "DELETE FROM chara_status_effects WHERE character_id = ?"
-        " AND status_id NOT IN (300005,300007,300008,300010,300011,300014,300015)";
+        " AND status_id NOT IN (300005,300007,300008,300009,300010,300011,300014,300015)";
     bahamut::db::testing::ScopedKeyedFakeDatabase noSavedTransfer;
     noSavedTransfer.db.onUpdate(std::string(bahamut::map::kSavePlayerPlayTimeSql), 1);
     noSavedTransfer.db.onUpdate(std::string(bahamut::map::kSavePlayerPositionSql), 1);

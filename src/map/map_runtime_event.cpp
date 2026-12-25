@@ -1442,22 +1442,24 @@ bool MapRuntime::ApplyLuaEventStarted(
     }
 
     constexpr std::uint8_t kServerOrderTalkType   = 51;
+    constexpr std::uint8_t kServerOrderEmoteType  = 53;
     constexpr std::uint8_t kServerOrderNoticeType = 55;
     constexpr std::uint8_t kAdmitPendingEvent     = 2;
     // A kicked pushCommand notice with no waiter, such as a lift menu, admits the same way.
-    if ((session->currentEventType == kServerOrderTalkType ||
+    if ((session->currentEventType == kServerOrderTalkType || session->currentEventType == kServerOrderEmoteType ||
          (session->currentEventType == kServerOrderNoticeType && session->currentEventName == "pushCommand")) &&
         IsZoneNpcActorId(session->currentEventOwner, zoneId) &&
         !session->eventCoroutineWait.has_value())
     {
         DebugEventsFmt(
-            "trace-events action=ADMIT_TALK owner={} type={} name={} sessionId={}",
+            "trace-events action=ADMIT_PENDING owner={} type={} name={} sessionId={}",
             session->currentEventOwner,
             static_cast<unsigned int>(session->currentEventType),
             session->currentEventName,
             sessionId);
-        // Admit the pending client block before its normal talk callback.
+        // Admit the pending client block before its normal talk or emote callback.
         // xivl-decomp:docs/event/server-order-talk-admission.md#endevent-selector
+        // xivl-decomp:docs/event/npc-emote-condition-wire.md#admission
         EventRuntimeResult admission = EndCurrentEvent(sessionId, kAdmitPendingEvent);
         result.clientSends.insert(
             result.clientSends.end(),

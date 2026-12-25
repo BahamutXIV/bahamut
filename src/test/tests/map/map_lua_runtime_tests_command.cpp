@@ -11521,7 +11521,10 @@ void RunCraftCapacityScenario(const CraftCapacityScenario& scenario)
         REQUIRE(experienceTexts.size() == 1U);
         CHECK(completions[0].index < experienceTexts[0]);
 
-        const CraftCapacityState liveNow = CaptureCraftCapacityState(*liveSession().character);
+        // The completion recalculates stats from gear, replacing the hand-set ones.
+        liveSession().character->parameters.craftsmanship      = 10000;
+        liveSession().character->parameters.magicCraftsmanship = 10000;
+        const CraftCapacityState liveNow                       = CaptureCraftCapacityState(*liveSession().character);
         ExpectSameLines("live items after the craft", liveNow.items, expectedItems(preterminal, *liveSession().character));
         CHECK(liveNow.idFloor == (scenario.outcome == CraftCapacityOutcome::NewRow ? outputId + 1U : liveBaseline.idFloor));
         CraftCapacityState expectedLive = liveBaseline;

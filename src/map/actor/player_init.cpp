@@ -170,7 +170,7 @@ inline constexpr std::array<bahamut::Command, 16> kStarterCommandIds            
     std::vector<protocol::map::SetActorPropertyValue> values;
     values.reserve(
         19 + kCharacterGeneralParameterCount + std::min(character.statusEffects.size(), protocol::map::kSetActorStatusAllCount));
-    values.push_back(ByteProperty("charaWork.eventSave.bazaarTax", facts.lowBazaarTax ? kLowBazaarTax : kBazaarTax));
+    values.push_back(ByteProperty("charaWork.eventSave.bazaarTax", BazaarTaxPercent(facts.lowBazaarTax)));
     values.push_back(Float32Property("charaWork.battleSave.potencial", PlayerPotencial(character.parameters.mainSkillLevel)));
     values.push_back(ByteProperty("charaWork.property[0]", kVisibleProperty));
     values.push_back(ByteProperty("charaWork.property[1]", kVisibleProperty));
@@ -756,6 +756,11 @@ void appendPropertyGroup(
 }
 
 } // namespace
+
+std::uint8_t BazaarTaxPercent(const bool lowBazaarTax) noexcept
+{
+    return lowBazaarTax ? kLowBazaarTax : kBazaarTax;
+}
 
 protocol::map::SetActorPropertyValue JobActionAcquiredProperty(const JobAction& action, bool learned)
 {

@@ -5728,9 +5728,10 @@ TEST_CASE("Bazaar same-event owner fences two characters and resyncs a lost save
         return pack->items.front().quantity;
     };
     CHECK(currency(*buyerLoaded.character) == 1000U - paid);
-    CHECK(currency(*sellerLoaded.character) == 200U + paid);
+    // A field zone takes a tenth from the seller.
+    CHECK(currency(*sellerLoaded.character) == 200U + paid - paid / 10U);
     CHECK(currency(*runtime.Sessions().GetSession(buyerId)->character) == 1000U - paid);
-    CHECK(currency(*runtime.Sessions().GetSession(sellerId)->character) == 200U + paid);
+    CHECK(currency(*runtime.Sessions().GetSession(sellerId)->character) == 200U + paid - paid / 10U);
     const auto normal = std::find_if(buyerLoaded.character->itemPackages.begin(), buyerLoaded.character->itemPackages.end(), [](const auto& row)
                                      {
                                          return row.packageId == kCharacterItemPackageNormal;

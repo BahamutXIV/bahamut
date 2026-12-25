@@ -17,6 +17,9 @@ namespace bahamut::map
 
 class StatusEffectContainer;
 
+// The bazaar tax percent the client is told, lower in inn rooms and market wards.
+[[nodiscard]] std::uint8_t BazaarTaxPercent(bool lowBazaarTax) noexcept;
+
 struct JobAction
 {
     ClassId          jobId;

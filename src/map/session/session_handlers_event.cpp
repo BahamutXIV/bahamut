@@ -180,6 +180,7 @@ MapSessionPlan MapSessionContainer::ApplyEventStart(const protocol::SubPacket& s
         parsed.packet->eventType == protocol::map::kEventEndRequestEventType)
     {
         found->second.endRequestOwner = owner;
+        found->second.endRequestType  = parsed.packet->eventType;
         found->second.endRequestName  = std::move(parsed.packet->eventName);
 
         MapSessionPlan plan;

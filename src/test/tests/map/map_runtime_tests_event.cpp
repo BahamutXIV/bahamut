@@ -2782,6 +2782,7 @@ TEST_CASE("An end request ends only the open event it names", "[map][map-runtime
     REQUIRE(ended.Succeeded());
     REQUIRE(ended.clientSends.size() == 1);
     CHECK(HasOpcode(ended.clientSends[0], bahamut::protocol::MapServerOpcode::EndEvent));
+    CHECK(ended.clientSends[0].payload[4] == 1);
     CHECK(ended.clientSends[0].payload[8] == 1);
     CHECK(PayloadMatchesString(ended.clientSends[0], 9, "talkDefault"));
     CHECK(runtime.Sessions().GetSession(0x100)->currentEventName.empty());
@@ -2830,9 +2831,69 @@ TEST_CASE("An end request during a save closes the event afterwards", "[map][map
     const auto queued = runtime.DrainPendingSessionSends(0x100);
     CHECK(std::count_if(queued.begin(), queued.end(), [](const auto& packet)
                         {
-                            return HasOpcode(packet, bahamut::protocol::MapServerOpcode::EndEvent) && packet.payload[8] == 1;
+                            return HasOpcode(packet, bahamut::protocol::MapServerOpcode::EndEvent) && packet.payload[4] == 1 &&
+                                   packet.payload[8] == 1;
                         }) == 1);
     CHECK(session->currentEventName.empty());
+}
+
+TEST_CASE("A command end request stops a script on a timed wait", "[map][map-runtime-event]")
+{
+    PrimedMapRuntime<FakeMapLuaRuntime> primed(MakeCharacter());
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+    luaRuntime.eventCoroutineId                                 = 0xE03;
+    luaRuntime.eventCoroutineActorId                            = 0x100;
+    luaRuntime.eventCoroutineWaitKind                           = bahamut::map::MapCoroutineWaitKind::Time;
+    luaRuntime.eventCoroutineWaitSeconds                        = 5.0;
+    REQUIRE(StartClientEvent(runtime, kEndRequestCommandActor, 0, "commandContent").Succeeded());
+    auto* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session->backgroundCoroutineWait.has_value());
+
+    const auto talk = StartClientEvent(runtime, kEndRequestCommandActor, 101, "commandContent");
+    CHECK(talk.clientSends.empty());
+    REQUIRE(session->backgroundCoroutineWait.has_value());
+
+    const auto ended = StartClientEvent(runtime, kEndRequestCommandActor, 100, "commandContent");
+
+    REQUIRE(ended.Succeeded());
+    REQUIRE(CountEndEvents(ended) == 1);
+    const auto end = std::find_if(ended.clientSends.begin(), ended.clientSends.end(), [](const auto& packet)
+                                  {
+                                      return HasOpcode(packet, bahamut::protocol::MapServerOpcode::EndEvent);
+                                  });
+    CHECK(end->payload[4] == 1);
+    CHECK(end->payload[8] == 0);
+    CHECK(PayloadMatchesString(*end, 9, "commandContent"));
+    CHECK(session->currentEventName.empty());
+    CHECK_FALSE(session->backgroundCoroutineWait.has_value());
+    CHECK(luaRuntime.releasedCoroutines == std::vector<std::uint64_t>{ 0xE03 });
+    runtime.TickEventCoroutines(1000);
+    runtime.TickEventCoroutines(100000);
+    CHECK(luaRuntime.eventResumeCalls.empty());
+    CHECK(StartClientEvent(runtime, kEndRequestCommandActor, 100, "commandContent").clientSends.empty());
+
+    REQUIRE(StartClientEvent(runtime, kEndRequestCommandActor, 0, "commandContent").Succeeded());
+    CHECK(luaRuntime.eventHookCalls.size() == 2);
+}
+
+TEST_CASE("A command end request leaves a pending client reply alone", "[map][map-runtime-event]")
+{
+    PrimedMapRuntime<FakeMapLuaRuntime> primed(MakeCharacter());
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+    luaRuntime.eventCoroutineId                                 = 0xE04;
+    luaRuntime.eventCoroutineActorId                            = 0x100;
+    REQUIRE(StartClientEvent(runtime, kEndRequestCommandActor, 0, "commandContent").Succeeded());
+    auto* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session->eventCoroutineWait.has_value());
+
+    const auto held = StartClientEvent(runtime, kEndRequestCommandActor, 100, "commandContent");
+
+    REQUIRE(held.Succeeded());
+    CHECK(held.clientSends.empty());
+    CHECK(luaRuntime.releasedCoroutines.empty());
+    REQUIRE(session->eventCoroutineWait.has_value());
+    CHECK(session->eventCoroutineWait->coroutineId == 0xE04);
+    CHECK(session->currentEventName == "commandContent");
 }
 
 TEST_CASE("A staged command is admitted without running", "[map][map-runtime-event]")

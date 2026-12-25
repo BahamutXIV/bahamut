@@ -174,6 +174,7 @@ struct MapSession : public BattleEntity
     std::vector<std::uint8_t> currentEventLuaParams;
     // The event the client last asked the server to end.
     std::uint32_t endRequestOwner = 0;
+    std::uint8_t  endRequestType  = 0;
     std::string   endRequestName;
     // The kick the client last refused, until the runtime handles it.
     std::optional<std::uint8_t> refusedKickKind;
@@ -610,6 +611,7 @@ struct MapSession : public BattleEntity
         std::uint32_t owner = 0;
         std::uint8_t  type  = 0;
         std::string   name;
+        std::uint8_t  teardownSelector = 0;
     };
 
     std::optional<PendingLuaFailureClose> pendingLuaFailureClose;

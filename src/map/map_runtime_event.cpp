@@ -305,10 +305,10 @@ namespace
            session.resourceMedicineSaving || (session.tonicMedicineSaving || session.friendlyProtectMedicineSaving || session.cleanseMedicineSaving);
 }
 
-void deferLuaFailureClose(MapSession& session, const std::uint32_t owner, const std::uint8_t type, const std::string& name)
+void deferLuaFailureClose(MapSession& session, const std::uint32_t owner, const std::uint8_t type, const std::string& name, const std::uint8_t teardownSelector = 0)
 {
     // The refused close would leave the client stuck in the event.
-    session.pendingLuaFailureClose = MapSession::PendingLuaFailureClose{ owner, type, name };
+    session.pendingLuaFailureClose = MapSession::PendingLuaFailureClose{ owner, type, name, teardownSelector };
 }
 
 struct LuaEventFailureContext
@@ -1374,12 +1374,16 @@ bool MapRuntime::ArmRefusedGuildleveNotice(
     return true;
 }
 
-// INFERRED: a cancel native keeps the client's record until the server ends it. A parked script
-// still ends its own event, and an unmatched request gets no EndEvent because the client matches
-// one by name only.
+// INFERRED: a cancel native keeps the client's record until the server ends it, with teardown
+// selector 1. A command request also stops a script parked on a time or signal wait, while a script
+// awaiting the client still ends its own event. An unmatched request gets no EndEvent because the
+// client matches one by name only.
 // xivl-decomp:docs/script/command-admission-records.md#end-request
+// xivl-decomp:docs/event/npcsay-window-chain.md#endevent-and-the-client-reply
 bool MapRuntime::ApplyEventEndRequest(MapRuntimeResult& result, std::uint32_t sessionId)
 {
+    constexpr std::uint8_t kEndRequestTeardownSelector = 1;
+
     MapSession* session = sessions_.GetSession(sessionId);
     if (session == nullptr)
     {
@@ -1395,26 +1399,46 @@ bool MapRuntime::ApplyEventEndRequest(MapRuntimeResult& result, std::uint32_t se
     {
         return wait.has_value() && wait->eventName == name && ResolveDirectorActorId(*session, wait->eventOwner) == owner;
     };
-    const bool waiting = parked(session->eventCoroutineWait) || parked(session->backgroundCoroutineWait) ||
-                         parked(session->timedCoroutineWait);
+    // A foreground park awaits a client reply or a kicked EventStart. The others wait server side.
+    const bool awaitingClient = parked(session->eventCoroutineWait);
+    const bool serverWait     = parked(session->backgroundCoroutineWait) || parked(session->timedCoroutineWait);
     DebugEventsFmt(
-        "trace-events action=END_REQUEST owner={} event={} open={} parked={} sessionId={}",
+        "trace-events action=END_REQUEST type={} owner={} event={} open={} awaitingClient={} serverWait={} sessionId={}",
+        session->endRequestType,
         owner,
         name,
         open,
-        waiting,
+        awaitingClient,
+        serverWait,
         sessionId);
-    if (!open || waiting)
+    if (!open)
     {
         return true;
+    }
+    if (awaitingClient && session->eventCoroutineWait->expectedEventStart.has_value())
+    {
+        ShowInfoFmt("end request left a script parked on a kicked event: owner={} event={} sessionId={}", owner, name, sessionId);
+    }
+    if (awaitingClient || (serverWait && session->endRequestType != protocol::map::kCommandEndRequestEventType))
+    {
+        return true;
+    }
+    // Timed goes first, or clearing Background would promote it.
+    if (parked(session->timedCoroutineWait))
+    {
+        ClearLuaEventCoroutineWait(*session, MapCoroutineWaitSlot::Timed, "end-request");
+    }
+    if (parked(session->backgroundCoroutineWait))
+    {
+        ClearLuaEventCoroutineWait(*session, MapCoroutineWaitSlot::Background, "end-request");
     }
     if (eventEndBlockedBySave(*session))
     {
-        deferLuaFailureClose(*session, session->currentEventOwner, session->currentEventType, session->currentEventName);
+        deferLuaFailureClose(*session, session->currentEventOwner, session->currentEventType, session->currentEventName, kEndRequestTeardownSelector);
         return true;
     }
 
-    EventRuntimeResult ended = EndCurrentEvent(sessionId);
+    EventRuntimeResult ended = EndCurrentEvent(sessionId, kEndRequestTeardownSelector);
     if (!ended.Succeeded())
     {
         result.error                    = MapRuntimeError::CharacterSaveFailed;
@@ -3010,7 +3034,7 @@ void MapRuntime::TickEventCoroutines(const std::uint64_t nowMillis)
             if (HasCurrentEvent(*session) && session->currentEventOwner == pending.owner &&
                 session->currentEventType == pending.type && session->currentEventName == pending.name)
             {
-                EventRuntimeResult ended = EndCurrentEvent(sessionId);
+                EventRuntimeResult ended = EndCurrentEvent(sessionId, pending.teardownSelector);
                 if (ended.Succeeded())
                 {
                     MirrorPeerVisibleSends(sessionId, ended.clientSends);

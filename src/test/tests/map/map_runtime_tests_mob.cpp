@@ -15483,7 +15483,7 @@ TEST_CASE("mob notorious Shadowsear from the catalog deals damage", "[map][mob][
     CHECK(started);
     CHECK(resolved);
     CHECK(hpAfter < 50000U);
-    CHECK(mob.spellReadyAt.at(kShadowsearId) == 100U + 180000U);
+    CHECK(mob.spellReadyAt.at(kShadowsearId) == 100U + 4000U + 180000U);
 }
 
 TEST_CASE("mob notorious damage-over-time and Scourge II spells land their status", "[map][mob][spell][map-runtime-mob]")

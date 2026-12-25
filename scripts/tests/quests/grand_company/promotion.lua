@@ -121,6 +121,7 @@ describe('Grand Company officer promotion', function()
         for _, entry in ipairs(calls) do
             if entry[1] == name then found = found + 1 end
         end
+
         return found
     end
 

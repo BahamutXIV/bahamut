@@ -344,10 +344,10 @@ TEST_CASE("Grand Company titles are paid only by the player's company NPC", "[ma
 {
     const bool        own = GENERATE(false, true);
     AchievementNpcRun run(232, "Storm_Rhof", { 169.200, 0.000, -182.200, -1.500 }, false, static_cast<std::uint8_t>(own ? 1 : 2));
-    // Listed 1506 has parent 1671 and title 886.
+    // Listed 1506 has parent 1671 and title 1000.
     Meet({ 1506 });
     const auto unlocked = run.Talk();
     CHECK(std::count(unlocked.begin(), unlocked.end(), 1500U) == (own ? 1 : 0));
     CHECK(run.Talk() == (own ? std::vector<std::uint32_t>{ 1671 } : std::vector<std::uint32_t>{}));
-    CHECK(run.Selectable(886) == own);
+    CHECK(run.Selectable(1000) == own);
 }

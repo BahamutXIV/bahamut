@@ -1709,7 +1709,9 @@ describe('GM commands wired through the dispatcher', function()
             assert(chatResult.succeeded, case.chat .. ' should process (error=' .. chatResult.errorName .. ')')
             local echo = findByOpcode(chatResult.clientSends, 0x0003)
             assert(echo ~= nil and textAt(echo.payload, 0x24, 0x100) == case.echo, case.chat .. ' echo mismatch')
-            assert(eventWorkOf(chatResult.clientSends) == case.work, case.chat .. ' event work mismatch')
+            -- Event work is queued for every session, not returned with the chat.
+            local queued = player:drainPendingSessionSends()
+            assert(eventWorkOf(queued.clientSends) == case.work, case.chat .. ' event work mismatch')
         end
     end)
 
@@ -1725,6 +1727,8 @@ describe('GM commands wired through the dispatcher', function()
             'calamity denial chat should process (error=' .. chatResult.errorName .. ')')
         assert(findByOpcode(chatResult.clientSends, 0x0196) == nil,
             'calamity denial must not send event work')
+        assert(findByOpcode(player:drainPendingSessionSends().clientSends, 0x0196) == nil,
+            'calamity denial must not queue event work')
     end)
 
     it('denies !dalamud below the permission-3 gate', function()

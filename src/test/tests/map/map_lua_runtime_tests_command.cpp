@@ -11615,7 +11615,10 @@ void RunCraftCapacityScenario(const CraftCapacityScenario& scenario)
         REQUIRE(experienceTexts.size() == 1U);
         CHECK(completions[0].index < experienceTexts[0]);
 
-        const CraftCapacityState liveNow = CaptureCraftCapacityState(*liveSession().character);
+        // The completion recalculates stats from gear, replacing the hand-set ones.
+        liveSession().character->parameters.craftsmanship      = 10000;
+        liveSession().character->parameters.magicCraftsmanship = 10000;
+        const CraftCapacityState liveNow                       = CaptureCraftCapacityState(*liveSession().character);
         ExpectSameLines("live items after the craft", liveNow.items, expectedItems(preterminal, *liveSession().character));
         CHECK(liveNow.idFloor == (scenario.outcome == CraftCapacityOutcome::NewRow ? outputId + 1U : liveBaseline.idFloor));
         CraftCapacityState expectedLive = liveBaseline;
@@ -15274,6 +15277,100 @@ TEST_CASE("production equipment catalog applies and clears armor stats", "[map][
     CHECK(session->character->parameters.attackMagicPotencyBonus == 0);
     CHECK(session->attackMagicPotencyBonus == 0);
     CHECK(session->character->battleTemp.generalParameters[18] == base.defense);
+}
+
+TEST_CASE("production equipment catalog projects tool, gear and materia stats", "[map][map-lua-runtime-command]")
+{
+    bahamut::map::QueryItems query;
+    const auto               catalog = query.GetItems();
+    REQUIRE(catalog.Succeeded());
+
+    bahamut::test::TestApplication  application{ bahamut::test::ProductionMapStaticData() };
+    bahamut::lua::LuaHost           host(ProjectScriptsRoot());
+    bahamut::map::LuaHostMapRuntime policy(host, {}, {}, catalog.entries);
+    auto                            character = *MakeSession().character;
+    character.tribe                           = 1;
+    character.currentJob                      = bahamut::kNoClassId;
+    character.statusEffects.clear();
+
+    struct Worn
+    {
+        std::uint16_t slot;
+        std::uint32_t itemId;
+        std::uint8_t  quality = 1;
+        std::uint16_t materia = 0;
+        bool          broken  = false;
+    };
+
+    const auto wear = [&](const bahamut::ClassId classId, const std::uint16_t level, const std::vector<Worn>& worn)
+    {
+        character.parameters.mainSkill = classId;
+        REQUIRE(character.classLevels.SetLevelForClassId(classId, level));
+        character.itemPackages.clear();
+        character.activeEquipment.entries.clear();
+        bahamut::map::CharacterItemPackage normal;
+        normal.packageId = bahamut::map::kCharacterItemPackageNormal;
+        for (const auto& row : worn)
+        {
+            const auto data = std::ranges::find(catalog.entries, row.itemId, &bahamut::map::MapLuaItemEntry::itemId);
+            REQUIRE(data != catalog.entries.end());
+            auto item                  = MakeInventoryItem(5100U + normal.items.size(), row.itemId, 1, row.quality);
+            item.modifiers             = bahamut::map::CharacterItemModifiers{};
+            item.modifiers->durability = row.broken ? 0U : data->durability;
+            item.modifiers->materia[0] = row.materia;
+            character.activeEquipment.entries.push_back({ row.slot, item.serverItemId, item.itemId, normal.items.size() });
+            normal.items.push_back(item);
+        }
+        character.itemPackages.push_back(normal);
+        const auto bonuses = policy.CalculateEquipmentBonuses(character);
+        REQUIRE(bonuses.has_value());
+        REQUIRE(bahamut::map::RecalculatePlayerParameters(character, *bonuses));
+    };
+    const auto craftGather = [&]()
+    {
+        std::array<std::int32_t, 6> values{};
+        for (std::size_t index = 0; index < values.size(); ++index)
+        {
+            values[index] = character.battleTemp.generalParameters[29U + index];
+        }
+        return values;
+    };
+    using Stats = std::array<std::int32_t, 6>;
+
+    // 7020002 hatchet, 7020108 scythe, 6060006 needle.
+    wear(bahamut::ClassId::Btn, 1, { { 0, 7020002 } });
+    CHECK(craftGather() == Stats{ 0, 0, 0, 9, 8, 7 });
+    wear(bahamut::ClassId::Btn, 1, { { 0, 7020002 }, { 1, 7020108 } });
+    CHECK(craftGather() == Stats{ 0, 0, 0, 9, 8, 7 });
+    wear(bahamut::ClassId::Btn, 1, { { 0, 7020002, 1, 0, true } });
+    CHECK(craftGather() == Stats{});
+    wear(bahamut::ClassId::Btn, 1, { { 0, 7020002, 1, 37 } });
+    CHECK(craftGather() == Stats{ 0, 0, 0, 10, 8, 7 });
+    wear(bahamut::ClassId::Wvr, 1, { { 0, 6060006 } });
+    CHECK(craftGather() == Stats{ 9, 8, 7, 0, 0, 0 });
+    wear(bahamut::ClassId::Wvr, 1, { { 0, 6060006, 2 } });
+    CHECK(craftGather() == Stats{ 10, 9, 8, 0, 0, 0 });
+    wear(bahamut::ClassId::Wvr, 1, { { 0, 6060006, 1, 40 } });
+    CHECK(craftGather() == Stats{ 10, 8, 7, 0, 0, 0 });
+    wear(bahamut::ClassId::Wvr, 1, {});
+    CHECK(craftGather() == Stats{});
+
+    // 8010101 is a level 6 hat with Magic Craftsmanship 3 and Control 1.
+    wear(bahamut::ClassId::Wvr, 6, { { 8, 8010101 } });
+    CHECK(craftGather() == Stats{ 0, 3, 1, 0, 0, 0 });
+
+    // 9050074 is a ring with Earth Resistance 10.
+    wear(bahamut::ClassId::Wvr, 1, {});
+    const auto base = character.parameters;
+    wear(bahamut::ClassId::Wvr, 1, { { 21, 9050074 } });
+    CHECK(character.battleTemp.generalParameters[12] == base.earthResistance + 10);
+    CHECK(character.parameters.fireResistance == base.fireResistance);
+    CHECK(character.parameters.iceResistance == base.iceResistance);
+    CHECK(character.parameters.windResistance == base.windResistance);
+    CHECK(character.parameters.lightningResistance == base.lightningResistance);
+    CHECK(character.parameters.waterResistance == base.waterResistance);
+    wear(bahamut::ClassId::Wvr, 1, { { 21, 9050074, 1, 25 } });
+    CHECK(character.parameters.earthResistance == base.earthResistance + 11);
 }
 
 TEST_CASE("chat-granted consumed item instances leave with their fixture", "[map][lua][database][fixture][map-lua-runtime-command]")

@@ -7820,6 +7820,8 @@ TEST_CASE("Combo chain opens from a best range command only at that distance", "
     fixture.Use(kChainFirstId);
     CHECK(fixture.ChainOpen());
     target.position = { 0.0, 0.0, 5.0, 0.0 };
+    // Recasts run on the wall clock, not the fixture clock.
+    fixture.session->battleCommandReadyAt.clear();
     fixture.Use(kChainFirstId);
     CHECK_FALSE(fixture.ChainOpen());
     fixture.Use(kChainSecondId);

@@ -48,6 +48,9 @@ eventGuildleveReward(
 )
 ```
 
+An aetheryte parent or child has no `eventGuildleveReward`. A claim there
+calls `eventGLReward` with the same slots in the same order.
+
 `eventTalkGuildleveWarp(returnAetheryteId1, returnAetheryteId2)` opens the
 choice menu for return aetherytes and returns the selected choice value.
 

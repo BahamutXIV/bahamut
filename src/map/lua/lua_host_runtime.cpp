@@ -1957,6 +1957,14 @@ void applyRecordedRuntimeActions(
         {
             action = makeSendGameMessageAction(call);
         }
+        else if (call.name == kBroadcastGameMessageFunction)
+        {
+            action = makeSendGameMessageAction(call);
+            if (action.has_value())
+            {
+                action->kind = MapLuaRuntimeActionKind::BroadcastGameMessage;
+            }
+        }
         else if (call.name == kSendGameMessageCustomSenderFunction)
         {
             action = makeCustomSenderGameMessageAction(call);

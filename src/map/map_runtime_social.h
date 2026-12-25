@@ -256,6 +256,13 @@ private:
         const MapLuaRuntimeStatus& status,
         const MapLuaRuntimeAction& action);
 
+    // Sends the text to the other players in Say range of the script's player.
+    [[nodiscard]] bool ApplyLuaBroadcastGameMessage(
+        MapRuntimeResult&             result,
+        const MapLuaRuntimeStatus&    status,
+        const MapLuaRuntimeAction&    action,
+        std::span<const std::uint8_t> encodedLuaParams);
+
     [[nodiscard]] bool AppendPreWarpContentGroupKickEvent(
         MapRuntimeResult&          result,
         MapSession&                session,

@@ -559,6 +559,7 @@ enum class MapLuaRuntimeActionKind
 {
     SendSignal,
     SendGameMessage,
+    BroadcastGameMessage,
     SendGameMessageCustomSender,
     SendGameMessageDisplayIdSender,
     SendMessage,

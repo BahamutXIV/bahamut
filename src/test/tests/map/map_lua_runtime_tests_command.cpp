@@ -9428,7 +9428,7 @@ static bool HasCraftTerminalReopen(
     return false;
 }
 
-TEST_CASE("crafting orb publishes one ordered pair to known visible peers", "[map][lua][craft][map-lua-runtime-command]")
+TEST_CASE("crafting orb publishes one ordered pair to visible peers", "[map][lua][craft][map-lua-runtime-command]")
 {
     using namespace bahamut::map;
     auto                    seed          = MakeSession();
@@ -9450,12 +9450,13 @@ TEST_CASE("crafting orb publishes one ordered pair to known visible peers", "[ma
     const auto ownerCharacter     = *owner->character;
     const auto savedPeerCharacter = *peer->character;
     const auto actorId            = owner->character->id;
+    const auto ownerPlan          = PlanLoginZoneIn(*owner, zones);
     for (std::uint32_t scenario = 0; scenario < 11U; ++scenario)
     {
         INFO("visibility scenario " << scenario);
         *owner->character            = ownerCharacter;
         *peer->character             = savedPeerCharacter;
-        const auto basePlan          = PlanLoginZoneIn(*peer, zones);
+        auto peerPlan                = PlanLoginZoneIn(*peer, zones);
         owner->currentContentGroupId = 0U;
         peer->currentContentGroupId  = 0U;
         peer->zoneInComplete         = true;
@@ -9463,7 +9464,7 @@ TEST_CASE("crafting orb publishes one ordered pair to known visible peers", "[ma
         peer->knownPlayerActorIds    = { actorId };
         if (scenario == 1U)
         {
-            peer->knownPlayerActorIds.clear();
+            peer->character->position.x += 49.9;
         }
         if (scenario == 2U)
         {
@@ -9476,6 +9477,7 @@ TEST_CASE("crafting orb publishes one ordered pair to known visible peers", "[ma
         if (scenario == 4U)
         {
             peer->character->currentZoneId += 1U;
+            peerPlan.zoneId += 1U;
         }
         if (scenario == 5U)
         {
@@ -9493,7 +9495,7 @@ TEST_CASE("crafting orb publishes one ordered pair to known visible peers", "[ma
         {
             peer->currentContentGroupId = 1U;
         }
-        if (scenario >= 9U)
+        if (scenario == 9U)
         {
             peer->character->position.x += 50.001;
         }
@@ -9504,13 +9506,10 @@ TEST_CASE("crafting orb publishes one ordered pair to known visible peers", "[ma
             owner->character->currentContentInstanceId = peer->character->currentContentInstanceId = 11U;
             owner->currentContentGroupId = peer->currentContentGroupId = 22U;
         }
-        // Peer visibility admits only a ready sender and viewer registered in their current area.
-        // An edited zone may have no plan; the stale registration then keeps the peer unready.
-        const auto plan       = PlanLoginZoneIn(*peer, zones);
         owner->zoneInComplete = true;
         owner->updatesLocked  = false;
-        REQUIRE(runtime.Players().AddOrMovePlayer(*owner, PlanLoginZoneIn(*owner, zones)).Succeeded());
-        REQUIRE(runtime.Players().AddOrMovePlayer(*peer, plan.Succeeded() ? plan : basePlan).Succeeded());
+        REQUIRE(runtime.Players().AddOrMovePlayer(*owner, ownerPlan).Succeeded());
+        REQUIRE(runtime.Players().AddOrMovePlayer(*peer, peerPlan).Succeeded());
         static_cast<void>(runtime.DrainPendingSessionSends(0x100U));
         static_cast<void>(runtime.DrainPendingSessionSends(0x200U));
         for (const std::uint8_t chantId : { std::uint8_t{ 65 }, std::uint8_t{ 0 }, std::uint8_t{ 0 } })
@@ -9519,8 +9518,10 @@ TEST_CASE("crafting orb publishes one ordered pair to known visible peers", "[ma
             REQUIRE(result.Succeeded());
             REQUIRE(IsCraftingOrbPair(result.clientSends, actorId, chantId));
             CHECK(runtime.DrainPendingSessionSends(0x100U).empty());
+            // The packet entry point mirrors the finished result once.
+            runtime.MirrorPeerVisibleSends(0x100U, result.clientSends);
             const auto peerSends = runtime.DrainPendingSessionSends(0x200U);
-            if (scenario == 0U || scenario == 10U)
+            if (scenario <= 1U || scenario == 10U)
             {
                 REQUIRE(IsCraftingOrbPair(peerSends, actorId, chantId));
                 for (std::size_t index = 0; index < 2U; ++index)
@@ -20842,9 +20843,125 @@ struct MapRuntimeInventoryTestAccess
     {
         runtime.Inventory().RetryResourceMedicines(now);
     }
+
+    static void RequireCraftReload(MapRuntime& runtime, const MapSession& session)
+    {
+        runtime.Inventory().RequireInventoryReloadForCraftEvent(session, *session.character);
+    }
 };
 
 } // namespace bahamut::map
+
+TEST_CASE("Dice roll reaches the roller and players in Say range once", "[map][lua][map-lua-runtime-command]")
+{
+    using namespace bahamut::map;
+    constexpr std::uint16_t              kDiceRollText = 25342U;
+    auto                                 seed          = MakeSession();
+    std::vector<bahamut::test::TestChar> rows;
+    rows.push_back(bahamut::test::TestChar::Create(*seed.character));
+    for (const std::uint32_t characterId : { 0x200U, 0x300U, 0x400U })
+    {
+        auto listener = *seed.character;
+        listener.id   = characterId;
+        listener.name = "DiceListener" + std::to_string(characterId);
+        rows.push_back(bahamut::test::TestChar::Create(std::move(listener)));
+    }
+    auto                  zones = MakeZoneRegistry();
+    bahamut::lua::LuaHost host(ProjectScriptsRoot());
+    REQUIRE(host.StartupSucceeded());
+    LuaHostMapRuntime lua(host, ProjectStaticActors(), {}, {});
+    SeededMapRuntime  runtime(zones, lua);
+    for (const std::uint32_t sessionId : { 0x100U, 0x200U, 0x300U, 0x400U })
+    {
+        REQUIRE(runtime.ProcessSessionBegin({ sessionId, true }).Succeeded());
+        auto* session = runtime.Sessions().GetSession(sessionId);
+        REQUIRE((session != nullptr && session->character.has_value()));
+        const auto plan         = PlanLoginZoneIn(*session, zones);
+        session->zoneInComplete = true;
+        session->updatesLocked  = false;
+        if (sessionId == 0x300U)
+        {
+            session->character->position.x += 50.001;
+        }
+        if (sessionId == 0x400U)
+        {
+            session->character->currentPrivateArea = "DiceArea";
+        }
+        REQUIRE(runtime.Players().AddOrMovePlayer(*session, plan).Succeeded());
+    }
+    for (const std::uint32_t sessionId : { 0x200U, 0x300U, 0x400U })
+    {
+        static_cast<void>(runtime.DrainPendingSessionSends(sessionId));
+    }
+
+    const auto start = BuildEventStartPacket(0x100U, 0x100U, kStaticActorIdBase | 24242U, 0U, 0U, 0U, "commandRequest", LuaNumberTail({ 500 }));
+    REQUIRE(start.has_value());
+    const auto rolled = ProcessClientSubPacket(runtime, *start);
+    REQUIRE(rolled.Succeeded());
+    REQUIRE(bahamut::test::CountGameMessages(rolled.clientSends, kDiceRollText) == 1);
+    const auto nearby = runtime.DrainPendingSessionSends(0x200U);
+    REQUIRE(bahamut::test::CountGameMessages(nearby, kDiceRollText) == 1);
+    const auto isRoll = [](const auto& packet)
+    {
+        const auto view = bahamut::test::ReadGameMessage(packet);
+        return view.has_value() && view->textId == kDiceRollText;
+    };
+    const auto own  = std::find_if(rolled.clientSends.begin(), rolled.clientSends.end(), isRoll);
+    const auto seen = std::find_if(nearby.begin(), nearby.end(), isRoll);
+    CHECK(own->GameOpcode() == seen->GameOpcode());
+    CHECK(own->payload == seen->payload);
+    CHECK(bahamut::test::CountGameMessages(runtime.DrainPendingSessionSends(0x300U), kDiceRollText) == 0);
+    CHECK(bahamut::test::CountGameMessages(runtime.DrainPendingSessionSends(0x400U), kDiceRollText) == 0);
+}
+
+TEST_CASE("Craft event end and synthesis reload clear a peer's crafting orb once", "[map][lua][craft][map-lua-runtime-command]")
+{
+    using namespace bahamut::map;
+    const bool              reload        = GENERATE(false, true);
+    auto                    seed          = MakeSession();
+    bahamut::test::TestChar ownerRow      = bahamut::test::TestChar::Create(*seed.character);
+    auto                    peerCharacter = *seed.character;
+    peerCharacter.id                      = 0x200U;
+    peerCharacter.name                    = "CraftOrbPeer";
+    bahamut::test::TestChar peerRow       = bahamut::test::TestChar::Create(peerCharacter);
+    auto                    zones         = MakeZoneRegistry();
+    SeededMapRuntime        runtime(zones);
+    for (const std::uint32_t sessionId : { 0x100U, 0x200U })
+    {
+        REQUIRE(runtime.ProcessSessionBegin({ sessionId, true }).Succeeded());
+        auto* session = runtime.Sessions().GetSession(sessionId);
+        REQUIRE((session != nullptr && session->character.has_value()));
+        session->zoneInComplete = true;
+        session->updatesLocked  = false;
+        REQUIRE(runtime.Players().AddOrMovePlayer(*session, PlanLoginZoneIn(*session, zones)).Succeeded());
+    }
+    auto*      owner   = runtime.Sessions().GetSession(0x100U);
+    const auto actorId = owner->ActorId();
+    // The peer already knows the crafter.
+    runtime.Sessions().GetSession(0x200U)->knownPlayerActorIds = { actorId };
+    owner->currentEventOwner                                   = kStaticActorIdBase | 22001U;
+    owner->currentEventName                                    = "commandRequest";
+    static_cast<void>(runtime.DrainPendingSessionSends(0x200U));
+
+    if (reload)
+    {
+        MapRuntimeInventoryTestAccess::RequireCraftReload(runtime, *owner);
+        runtime.TickEventCoroutines(1000U);
+    }
+    else
+    {
+        const auto ended = runtime.EndCurrentEvent(0x100U);
+        REQUIRE(ended.Succeeded());
+        runtime.MirrorPeerVisibleSends(0x100U, ended.clientSends);
+    }
+    CHECK(owner->currentEventOwner == 0U);
+    const auto peerSends = runtime.DrainPendingSessionSends(0x200U);
+    CHECK(HasCraftingOrbClear(peerSends, actorId));
+    CHECK(std::count_if(peerSends.begin(), peerSends.end(), [](const auto& packet)
+                        {
+                            return HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorSubStat);
+                        }) == 1);
+}
 
 TEST_CASE("Finished resource medicine records are erased once the session event moves on", "[map][lua][medicine][map-lua-runtime-command]")
 {

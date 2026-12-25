@@ -385,6 +385,7 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
         {
             method(name);
         }
+        method("broadcastGameMessage");
         method("offerRaise");
         method("resolveRaiseOffer");
         method("resolvePartyTeleportOffer");
@@ -4346,6 +4347,8 @@ lua::LuaCallbackArgument BuildMapLuaPlayerDescriptor(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kSendMessageFunction)));
     functions.push_back(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kSendGameMessageFunction)));
+    functions.push_back(
+        lua::LuaCallbackTableFunction::RecordCall(std::string(kBroadcastGameMessageFunction)));
     functions.push_back(
         lua::LuaCallbackTableFunction::RecordCall(
             std::string(kSendGameMessageCustomSenderFunction)));

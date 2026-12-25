@@ -2514,6 +2514,7 @@ bool MapRuntimeMovement::ApplyLuaWorldManagerReleasePlayer(
     }
     else
     {
+        runtime_.MirrorPeerVisibleSends(target->sessionId, releaseSends);
         runtime_.AppendPendingSessionSends(target->sessionId, std::move(releaseSends));
     }
     return true;

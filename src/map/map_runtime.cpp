@@ -4565,6 +4565,8 @@ bool MapRuntime::ApplyLuaRuntimeAction(
             return Inventory().ApplyLuaPlayerUseFood(result, status, action);
         case MapLuaRuntimeActionKind::SendGameMessage:
             return ApplyLuaSendGameMessage(result, status, action, *encodedLuaParams);
+        case MapLuaRuntimeActionKind::BroadcastGameMessage:
+            return Social().ApplyLuaBroadcastGameMessage(result, status, action, *encodedLuaParams);
         case MapLuaRuntimeActionKind::SendGameMessageCustomSender:
             return ApplyLuaSendGameMessageCustomSender(result, status, action, *encodedLuaParams);
         case MapLuaRuntimeActionKind::SendGameMessageDisplayIdSender:

@@ -2875,6 +2875,7 @@ void MapRuntime::TickEventCoroutines(const std::uint64_t nowMillis)
                 EventRuntimeResult ended = EndCurrentEvent(sessionId);
                 if (ended.Succeeded())
                 {
+                    MirrorPeerVisibleSends(sessionId, ended.clientSends);
                     // Node removal packets queued by the close follow the EndEvent, as in the immediate close.
                     ended.clientSends.insert(
                         ended.clientSends.end(),
@@ -3171,6 +3172,7 @@ void MapRuntime::StoreLuaEventCoroutineWait(
             EventRuntimeResult endResult = EndCurrentEvent(session.sessionId);
             if (endResult.Succeeded() && !endResult.clientSends.empty())
             {
+                MirrorPeerVisibleSends(session.sessionId, endResult.clientSends);
                 AppendPendingSessionSends(
                     session.sessionId,
                     std::move(endResult.clientSends));

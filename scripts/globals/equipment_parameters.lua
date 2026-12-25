@@ -153,6 +153,7 @@ function bahamut.equipmentParameters.calculateWornBonuses(items, level, mainSkil
     for index = 1, 29 do
         totals[index] = 0
     end
+
     local slots =
     {
         [bahamut.equipmentParameter.HP] = 1,

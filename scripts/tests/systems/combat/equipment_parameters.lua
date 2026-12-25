@@ -230,10 +230,12 @@ describe('equipment parameter projection', function()
             ids[#ids + 1] = 15010 + index
             values[#values + 1] = 1 + index
         end
+
         for index = 0, 5 do
             ids[#ids + 1] = 15030 + index
             values[#values + 1] = 11 + index
         end
+
         local totals =
         {
             projection.calculateWornBonuses(

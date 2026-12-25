@@ -463,6 +463,17 @@ TEST_CASE("Selecting an unavailable title is refused and keeps the saved title",
     CHECK(fixture.dbInterface.db.callsMatching(kSaveSelectedPlayerTitleSql).size() == 1);
 }
 
+TEST_CASE("A completed listed achievement makes its parent's title selectable", "[map][database][player-title-selection]")
+{
+    TitleFixture fixture;
+    CHECK(SelectPlayerTitle(fixture.session, 400U).status == PlayerTitleSelectionStatus::Refused);
+    REQUIRE(bahamut::db::PreparedStmt(
+        "INSERT INTO chara_achievements (character_id, achievement_id, completed_at, progress) VALUES (?, 226, 1, 1)",
+        fixture.session.character->id));
+    CHECK(SelectPlayerTitle(fixture.session, 400U).status == PlayerTitleSelectionStatus::Applied);
+    CHECK(fixture.StoredTitle() == 400U);
+}
+
 TEST_CASE("A failed title save holds selection until a reload recovers it", "[map][database][player-title-selection]")
 {
     const bool   lostSaveReply = GENERATE(false, true);

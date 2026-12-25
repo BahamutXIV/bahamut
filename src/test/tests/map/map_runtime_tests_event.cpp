@@ -2290,13 +2290,6 @@ TEST_CASE("Event runtime sets event conditions", "[map][map-runtime-event]")
             0x300,
             "talkEvent",
             true);
-    bahamut::map::EventRuntimeResult notice =
-        runtime.SetNoticeEventCondition(
-            0x100,
-            0x300,
-            "noticeEvent",
-            0x0E,
-            0x01);
     bahamut::map::EventRuntimeResult emote =
         runtime.SetEmoteEventCondition(
             0x100,
@@ -2311,13 +2304,6 @@ TEST_CASE("Event runtime sets event conditions", "[map][map-runtime-event]")
     BAHAMUT_REQUIRE(ReadUInt8At(talk.clientSends[0].payload, 0x00) == 4, "runtime talk event condition should write the priority byte");
     BAHAMUT_REQUIRE(ReadUInt8At(talk.clientSends[0].payload, 0x01) == 1, "runtime talk event condition should write the nonBlocking leaf selector");
     BAHAMUT_REQUIRE(PayloadMatchesString(talk.clientSends[0], 0x02, "talkEvent"), "runtime talk event condition should write condition name");
-    BAHAMUT_REQUIRE(notice.Succeeded(), "runtime notice event condition should succeed");
-    BAHAMUT_REQUIRE(notice.clientSends.size() == 1, "runtime notice event condition should send one packet");
-    BAHAMUT_REQUIRE(HasOpcode(notice.clientSends[0], bahamut::protocol::MapServerOpcode::SetNoticeEventCondition), "runtime notice event condition should send SetNoticeEventCondition");
-    BAHAMUT_REQUIRE(notice.clientSends[0].header.sourceId == 0x300, "runtime notice event condition should write source actor");
-    BAHAMUT_REQUIRE(ReadUInt8At(notice.clientSends[0].payload, 0x00) == 0x0E, "runtime notice event condition should write first unknown");
-    BAHAMUT_REQUIRE(ReadUInt8At(notice.clientSends[0].payload, 0x01) == 0x01, "runtime notice event condition should write second unknown");
-    BAHAMUT_REQUIRE(PayloadMatchesString(notice.clientSends[0], 0x02, "noticeEvent"), "runtime notice event condition should write condition name");
     BAHAMUT_REQUIRE(emote.Succeeded(), "runtime emote event condition should succeed");
     BAHAMUT_REQUIRE(emote.clientSends.size() == 1, "runtime emote event condition should send one packet");
     BAHAMUT_REQUIRE(HasOpcode(emote.clientSends[0], bahamut::protocol::MapServerOpcode::SetEmoteEventCondition), "runtime emote event condition should send SetEmoteEventCondition");

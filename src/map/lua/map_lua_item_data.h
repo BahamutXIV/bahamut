@@ -82,6 +82,13 @@ struct MapLuaItemEntry
     // weapon.frequency: base hits per auto-attack swing (fists swing twice).
     // Zero for a nonweapon; combat treats it as one.
     std::uint16_t weaponFrequency = 0;
+    // Tool columns of the weapon sheet; only a primary tool contributes them.
+    std::uint16_t toolCraftsmanship      = 0;
+    std::uint16_t toolMagicCraftsmanship = 0;
+    std::uint16_t toolControl            = 0;
+    std::uint16_t toolGathering          = 0;
+    std::uint16_t toolOutput             = 0;
+    std::uint16_t toolPerception         = 0;
     // item.rarity catalog column; gathering selectors weigh it with item level.
     std::int32_t rarity = 0;
     // item.is_usable and the item-sheet effect duration / recast, in seconds.

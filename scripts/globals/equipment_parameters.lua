@@ -149,7 +149,10 @@ function bahamut.equipmentParameters.getParameterValue(parameterIds, parameterVa
 end
 
 function bahamut.equipmentParameters.calculateWornBonuses(items, level, mainSkill)
-    local totals = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
+    local totals = {}
+    for index = 1, 29 do
+        totals[index] = 0
+    end
     local slots =
     {
         [bahamut.equipmentParameter.HP] = 1,
@@ -169,6 +172,18 @@ function bahamut.equipmentParameters.calculateWornBonuses(items, level, mainSkil
         [bahamut.equipmentParameter.CRITICAL_HIT_RATING] = 15,
         [bahamut.equipmentParameter.ATTACK_MAGIC_POTENCY] = 16,
         [bahamut.equipmentParameter.HEALING_MAGIC_POTENCY] = 17,
+        [bahamut.equipmentParameter.FIRE_RESISTANCE] = 18,
+        [bahamut.equipmentParameter.ICE_RESISTANCE] = 19,
+        [bahamut.equipmentParameter.WIND_RESISTANCE] = 20,
+        [bahamut.equipmentParameter.EARTH_RESISTANCE] = 21,
+        [bahamut.equipmentParameter.LIGHTNING_RESISTANCE] = 22,
+        [bahamut.equipmentParameter.WATER_RESISTANCE] = 23,
+        [bahamut.equipmentParameter.CRAFTSMANSHIP] = 24,
+        [bahamut.equipmentParameter.MAGIC_CRAFTSMANSHIP] = 25,
+        [bahamut.equipmentParameter.CONTROL] = 26,
+        [bahamut.equipmentParameter.GATHERING] = 27,
+        [bahamut.equipmentParameter.OUTPUT] = 28,
+        [bahamut.equipmentParameter.PERCEPTION] = 29,
     }
     for _, item in ipairs(items) do
         if item.fullEffect and item.level >= 0 and itemMainSkillMatches(item, mainSkill) then

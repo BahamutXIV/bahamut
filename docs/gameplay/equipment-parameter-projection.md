@@ -12,6 +12,10 @@ Evidence:
 - quality arithmetic (xivl-client-scripts:docs/item-quality-spiritbond-materia-totals.md)
 - degrade factor (xivl-client-scripts:docs/equipment-degrade-rate-contract.md)
 - equip gates (xivl-client-scripts:docs/item-equip-tribe-level-gates.md)
+- tool columns (xivl-client-scripts:docs/weapon-and-armor-stat-accessors.md)
+- parameter slots (xivl-client-scripts:docs/general-parameter-index-map.md)
+- tool captures (xivl-captures:studies/property-stream-hash-catalog/derived/property-records.csv, records 61-63 and 8170-8172)
+- materia magnitudes (xivl-captures:studies/gamerescape-tables/derived/materia-decoded.csv)
 
 Bahamut exposes the supported retail client display arithmetic through
 `bahamut.equipmentParameters`. Its display helpers preserve recovered client
@@ -43,6 +47,7 @@ pair, and the values below become `max(value + 1, ceil(value * factor))`.
 | Armor and accessory Defense | 1.05 |
 | Weapon damage power | 1.05 |
 | Shield block rate and block strength | 1.03 |
+| Primary tool crafting and gathering values | 1.03 |
 
 The same values are then multiplied by the degrade factor and rounded up. With
 a level factor from [the table below](#applied-arithmetic) and a compatibility
@@ -92,6 +97,25 @@ Lua owns the overridable contribution policy. C++ owns catalog access,
 instance validation, runtime calculation, persistence boundaries, and wire
 updates. Item growth, condition-dependent effects, and other parameter families
 remain outside this subset.
+
+## Crafting, gathering and resistance
+
+The item in equipment slot 0 with equip point 39 adds its own
+Craftsmanship, Magic Craftsmanship, Control, Gathering, Output and
+Perception from the weapon sheet. Secondary tools add none of these weapon
+values. The tool is subject to the same condition, class, tribe and
+unknown-field gates as other gear. An absent value stays 0 at high quality.
+The quality and degrade steps on these values are server policy built on
+client display arithmetic.
+
+Parameter ids 15010-15015 add to the six elemental resistances on top of
+the tribe values, and 15030-15035 add to the six crafting and gathering
+values. They apply to worn pairs, quality pairs and materia under the item
+level gate. Adding these pairs is inferred. Captured tool values and a
+captured Earth Resistance difference support it, but no retail formula is
+recovered. Resistances take the Brink of Death layer after gear. The six
+crafting and gathering values use `generalParameter[29]` to
+`generalParameter[34]`, and food percentages use them as their base.
 
 ## Applied arithmetic
 

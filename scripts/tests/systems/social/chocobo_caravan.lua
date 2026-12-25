@@ -502,4 +502,13 @@ describe('chocobo caravan lifecycle', function()
         assert(not pcall(content.onCreate, prepareStart(129, 5000), broken, director))
         assert(bahamut.caravan.startedAt[1500284] == nil)
     end)
+
+    it('frees the interval when the area is destroyed before its first tick', function()
+        bahamut.caravan.startedAt = {}
+        local starter = prepareStart(129, 5000)
+        local refused = setmetatable({ runId = nextRunId + 7000 }, { __index = area })
+        content.onCreate(starter, refused, director)
+        content.onDestroy(starter, refused, director)
+        assert(bahamut.caravan.startedAt[1500284] == nil)
+    end)
 end)

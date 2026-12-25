@@ -88,9 +88,23 @@ function content.onCreate(player, area, director)
             waiting = false,
             engaged = {},
             commenced = false,
+            managerClass = managerClass,
+            previousStart = bahamut.caravan.startedAt[managerClass],
         })
     -- Only a created run uses up the route's start interval.
     bahamut.caravan.startedAt[managerClass] = now
+end
+
+-- The spawns queued by onCreate can still be refused, which destroys the area before
+-- its first tick. That run gives the start interval back.
+local destroy = content.onDestroy
+function content.onDestroy(player, area, director)
+    local state = content:runOf(area)
+    if state and state.managerClass and not state.ticked then
+        bahamut.caravan.startedAt[state.managerClass] = state.previousStart
+    end
+
+    return destroy(player, area, director)
 end
 
 function content.onUpdate(player, area, director)
@@ -98,6 +112,8 @@ function content.onUpdate(player, area, director)
     if not state then
         return
     end
+
+    state.ticked = true
 
     local now = area.runElapsedSeconds
     if state.outcome then

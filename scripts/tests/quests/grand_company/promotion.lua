@@ -116,6 +116,36 @@ describe('Grand Company officer promotion', function()
         end
     end)
 
+    local function count(name)
+        local found = 0
+        for _, entry in ipairs(calls) do
+            if entry[1] == name then found = found + 1 end
+        end
+        return found
+    end
+
+    it('plays the unfinished quest line at rank 27 only, without promoting', function()
+        quote.admissible = false
+        quote.prerequisiteMissing = true
+        for _, rank in ipairs({ 27, 17 }) do
+            calls = {}
+            quote.rank = rank
+            officer.onEventStarted(player, npc, 'talkDefault')
+            assert(count('eventTalkQuestUncomplete') == (rank == 27 and 1 or 0))
+            assert(attempts == 0)
+        end
+    end)
+
+    it('plays the medal scenes when the seals leave the rank unchanged', function()
+        quote.rank = 11
+        quote.nextRank = 21
+        outcome.rank = 11
+        officer.onEventStarted(player, npc, 'talkDefault')
+        assert(calls[4][1] == 'eventRankCategoryUpBefore' and calls[4][2] == 21)
+        assert(calls[5][1] == 'eventRankCategoryUpAfter')
+        assert(count('eventDoRankUp') == 0 and count('eventRankUpDone') == 0)
+    end)
+
     it('keeps other companies exclusive', function()
         player.gcCurrent = 2
         officer.onEventStarted(player, npc, 'talkDefault')

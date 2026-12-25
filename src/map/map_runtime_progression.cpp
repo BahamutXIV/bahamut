@@ -87,6 +87,10 @@ using runtime_detail::PrepareClassHotbar;
 namespace runtime_detail
 {
 
+// "charaWork/commandDetailForSelf" plus fifteen byte properties fills the 0x7D
+// running-byte budget BuildSetActorPropertyValuesPacket enforces.
+inline constexpr std::size_t kSlotCompatibilityValuesPerPacket = 15;
+
 [[nodiscard]] bool AppendAdditionalActionLevelUpdate(
     std::vector<protocol::SubPacket>& sends,
     const CharacterCore&              character,
@@ -121,10 +125,14 @@ namespace runtime_detail
                 after.compatibility[slot]));
         }
     }
-    if (!compatibilityValues.empty())
+    for (std::size_t start = 0; start < compatibilityValues.size(); start += kSlotCompatibilityValuesPerPacket)
     {
+        const std::size_t count =
+            std::min(kSlotCompatibilityValuesPerPacket, compatibilityValues.size() - start);
         auto packet = protocol::map::BuildSetActorPropertyValuesPacket(
-            character.id, "charaWork/commandDetailForSelf", compatibilityValues);
+            character.id,
+            "charaWork/commandDetailForSelf",
+            std::span<const protocol::map::SetActorPropertyValue>(compatibilityValues).subspan(start, count));
         if (!packet.has_value())
         {
             return false;

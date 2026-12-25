@@ -5813,6 +5813,20 @@
     },
     {
       "owner": "BahamutPlayer",
+      "name": "setLoginDream",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        {
+          "name": "code",
+          "type": "integer",
+          "optional": false
+        }
+      ],
+      "returns": []
+    },
+    {
+      "owner": "BahamutPlayer",
       "name": "setMP",
       "kind": "function",
       "source": "src/map/lua/lua_player_bindings.cpp",

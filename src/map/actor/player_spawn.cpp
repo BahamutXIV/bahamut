@@ -345,7 +345,7 @@ inline constexpr CommandPalettePacketDefinition kCommandPalettePackets[] = {
            AddSpawnPacketEntry(
                plan,
                PlayerSpawnEntryKind::SetPlayerDreamPacket,
-               protocol::map::BuildSetPlayerDreamPacket(character.id, kInnDreamId, innCode(character)));
+               protocol::map::BuildSetPlayerDreamPacket(character.id, context.loginDreamCode != 0 ? context.loginDreamCode : kInnDreamId, innCode(character)));
 }
 
 [[nodiscard]] bool addJobGrandCompanyTitleEntries(

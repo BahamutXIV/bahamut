@@ -4931,6 +4931,12 @@ bool MapRuntime::ApplyLuaRuntimeAction(
                 status,
                 Quit(status.sessionId, status.characterId),
                 "QuitGame");
+        case MapLuaRuntimeActionKind::PlayerSetLoginDream:
+            if (MapSession* session = sessions_.GetSession(status.sessionId))
+            {
+                session->loginDreamCode = action.loginDreamCode;
+            }
+            return true;
         case MapLuaRuntimeActionKind::PlayerSetMountState:
             return AppendLuaActionResult(
                 result,

@@ -54,6 +54,7 @@ ZoneInPlan PlanZoneIn(
     plan.sessionId            = session.sessionId;
     plan.spawnType            = spawnType;
     plan.loginDirectorActorId = session.loginDirectorActorId;
+    plan.loginDreamCode       = session.loginDreamCode;
     plan.speedProfile         = session.speedProfile;
     plan.speedMultiplier      = session.speedMultiplier;
     plan.netStatus            = PlayerNetStatus(session);

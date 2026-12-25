@@ -169,6 +169,10 @@
 -- Registration: src/map/lua/lua_battle_command.cpp
 ---@field targetForesight integer # Zero or one.
 -- Registration: src/map/lua/lua_battle_command.cpp
+---@field targetHasSourceEnmity integer # Zero or one.
+-- Registration: src/map/lua/lua_battle_command.cpp
+---@field targetIsAttackingSource integer # Zero or one.
+-- Registration: src/map/lua/lua_battle_command.cpp
 ---@field targetLevel integer
 -- Registration: src/map/lua/lua_battle_command.cpp
 ---@field targetMagicEvasion integer

@@ -2998,6 +2998,32 @@ class DbToolTests(unittest.TestCase):
         cursor.execute("SELECT * FROM actions ORDER BY id")
         self.assertEqual(cursor.fetchall(), custom)
 
+    def test_rain_of_death_stun_migration_matches_the_seed_and_runs_once(
+        self,
+    ) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "028_rain_of_death_combo_stun.py"
+        )
+        actions = (REPO_ROOT / "sql" / "actions.sql").read_text(encoding="utf-8")
+        row = next(
+            line
+            for line in actions.splitlines()
+            if line.startswith("INSERT INTO `actions` VALUES (27232,")
+        )
+        self.assertIn(", 223015, 5, 0, ", row)
+
+        database = sqlite3.connect(":memory:")
+        database.execute("CREATE TABLE actions (id INTEGER, status_chance REAL)")
+        database.execute("INSERT INTO actions VALUES (27232, 0.75), (27273, 0.75)")
+        cursor = database.cursor()
+
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        self.assertEqual(
+            dict(database.execute("SELECT * FROM actions")), {27232: 0, 27273: 0.75}
+        )
+
     def test_load_migration_module_requires_all_four_functions(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / "001_partial.py"

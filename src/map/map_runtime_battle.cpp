@@ -1746,6 +1746,9 @@ MapBattleCommandTickResult MapRuntime::ResolveWeaponSkillOrAbility(
                 dispatchStats.targetStatusEffects.assign(
                     target->statusEffects.Effects().begin(), target->statusEffects.Effects().end());
                 dispatchStats.targetElementalAffinity = data::FindMobRaceAffinity(target->mobRaceId).multipliers;
+                dispatchStats.targetHasSourceEnmity =
+                    target->enmity.EnmityForEntity(prevRequest.sourceActorId).value_or(0.0) > 0.0;
+                dispatchStats.targetIsAttackingSource = target->enmity.TopTarget() == prevRequest.sourceActorId;
                 for (std::size_t index = 0; index < dispatchStats.targetAilmentResistance.size(); ++index)
                 {
                     dispatchStats.targetAilmentResistance[index] = GetMobModifier(
@@ -2774,7 +2777,7 @@ MapBattleCommandTickResult MapRuntime::ResolveWeaponSkillOrAbility(
                             });
             const bool opensCombo =
                 landed && comboSession->Hp() > 0U && spec.has_value() && spec->comboStep > 0 && (spec->comboId1 != 0U || spec->comboId2 != 0U) &&
-                (spec->comboStep == 1 || comboNow);
+                (spec->comboStep == 1 || comboNow) && prevRequest.comboDistanceMet;
 
             const auto         comboStatusId = static_cast<std::uint32_t>(bahamut::StatusEffect::Combo);
             EventRuntimeResult comboResult =
@@ -3924,6 +3927,7 @@ MapCastBattleCommandResult MapRuntime::AdmitBattleCommand(
         return result;
     }
 
+    bool comboDistanceMet = true;
     if (spec->range > 0U)
     {
         // Player and mob targets use the same range and height validation.
@@ -3947,6 +3951,7 @@ MapCastBattleCommandResult MapRuntime::AdmitBattleCommand(
                 session->character->id, casterPosition, effectiveTargetActorId, *targetPosition);
             const double factor     = resonanceRangeFactor(session->statusEffects, spec->commandType, nowMillis);
             const double halfHeight = static_cast<double>(spec->rangeHeight) * factor / 2.0;
+            comboDistanceMet        = spec->bestRange == 0U || gap >= static_cast<double>(spec->bestRange);
 
             if (gap > static_cast<double>(spec->range) * factor)
             {
@@ -4117,6 +4122,7 @@ MapCastBattleCommandResult MapRuntime::AdmitBattleCommand(
     request.scriptName          = spec->scriptName;
     request.enmityCutMax        = spec->enmityCutMax;
     request.partyEnmity         = spec->partyEnmity;
+    request.comboDistanceMet    = comboDistanceMet;
     request.effectiveMpQuote    = effectiveMpQuote;
     request.parsimonyGeneration = parsimonyGeneration;
     request.nominalTpQuote      = nominalTpQuote;

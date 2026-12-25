@@ -9338,6 +9338,22 @@
     },
     {
       "owner": "BahamutBattleCommand",
+      "name": "targetHasSourceEnmity",
+      "kind": "field",
+      "source": "src/map/lua/lua_battle_command.cpp",
+      "type": "integer",
+      "notes": "Zero or one."
+    },
+    {
+      "owner": "BahamutBattleCommand",
+      "name": "targetIsAttackingSource",
+      "kind": "field",
+      "source": "src/map/lua/lua_battle_command.cpp",
+      "type": "integer",
+      "notes": "Zero or one."
+    },
+    {
+      "owner": "BahamutBattleCommand",
       "name": "targetForcedMiss",
       "kind": "field",
       "source": "src/map/lua/lua_battle_command.cpp",

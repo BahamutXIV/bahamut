@@ -94,6 +94,8 @@ local function buildParams(command)
         targetLevel = num(command.targetLevel, 1),
         sourceIsNotorious = num(command.sourceIsNotorious, 0) ~= 0,
         targetCount = num(command.targetCount, 0),
+        targetHasSourceEnmity = num(command.targetHasSourceEnmity, 0) ~= 0,
+        targetIsAttackingSource = num(command.targetIsAttackingSource, 0) ~= 0,
     }
 end
 

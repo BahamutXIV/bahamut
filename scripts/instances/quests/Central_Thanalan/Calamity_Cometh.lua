@@ -42,7 +42,9 @@ local greinfarrBarkSeconds = 40
 local dustLureRangeYalms = 10.0
 local dustLureSeconds = 20
 
--- Client man2u0 rows 176-178 are absent from data/quest_texts.yaml; request layout is unverified.
+-- Client man2u0 rows 176-178 are absent from data/quest_texts.yaml. The rows
+-- embed the item, and only row 177 reads an argument, the target's display name.
+-- xivl-client-scripts:docs/quest-text-and-menu-operands.md#man2u0-fixed-item-messages
 local textDustNeedsCloseTarget = 176
 local textDustNoEffect = 177
 local textDustWearsOff = 178
@@ -154,15 +156,8 @@ local function say(area, textId)
     area:sendGameMessage(questActorId, textId, bahamut.messageType.SYSTEM)
 end
 
-local function sayDust(area, textId)
-    area:sendGameMessage(questActorId, textId, bahamut.messageType.SYSTEM,
-        bahamut.item.NIELLEFRESNES_GOLD_DUST)
-end
-
--- Row 177's display-name parameter follows the item id; the layout is unverified.
 local function sayDustAt(area, textId, displayNameId)
-    area:sendGameMessage(questActorId, textId, bahamut.messageType.SYSTEM,
-        bahamut.item.NIELLEFRESNES_GOLD_DUST, displayNameId)
+    area:sendGameMessage(questActorId, textId, bahamut.messageType.SYSTEM, displayNameId)
 end
 
 -- Journal phase 10 keeps the quest's re-entry talk armed for retry.
@@ -326,7 +321,7 @@ local function resolveLureRequest(state, area, starterPlayer, owner, liveMobs, e
         if refusedName ~= nil then
             sayDustAt(area, textDustNoEffect, refusedName)
         else
-            sayDust(area, textDustNeedsCloseTarget)
+            say(area, textDustNeedsCloseTarget)
         end
 
         return
@@ -335,7 +330,7 @@ local function resolveLureRequest(state, area, starterPlayer, owner, liveMobs, e
     if not bahamut.utils.hasLivePosition(target) or not bahamut.utils.hasLivePosition(owner)
         or bahamut.utils.horizontalDistance(target.positionX, target.positionZ,
             owner.positionX, owner.positionZ) > dustLureRangeYalms then
-        sayDust(area, textDustNeedsCloseTarget)
+        say(area, textDustNeedsCloseTarget)
         return
     end
 
@@ -358,7 +353,7 @@ local function holdLure(state, area, owner, niellefresne, greinfarr, liveMobs, e
     if elapsed >= state.lure.untilSeconds then
         local live = state.liveSlots[state.lure.slot]
         state.lure = nil
-        sayDust(area, textDustWearsOff)
+        say(area, textDustWearsOff)
         -- Nothing else hands the enmity back, so the beast returns to the target
         -- its own wave was seeded on.
         if live ~= nil then

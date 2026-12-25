@@ -2077,6 +2077,10 @@ void applyRecordedRuntimeActions(
         {
             action = MakePlayerSetBonusPointAllocationAction(call);
         }
+        else if (call.name == kResetBonusPointAllocationFunction)
+        {
+            action.emplace().kind = MapLuaRuntimeActionKind::PlayerResetBonusPointAllocation;
+        }
         else if (call.name == kRaiseFunction)
         {
             action = MakePlayerRaiseAction(call, status.characterId);

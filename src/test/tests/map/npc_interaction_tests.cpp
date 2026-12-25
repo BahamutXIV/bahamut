@@ -5828,3 +5828,134 @@ TEST_CASE("production gil shop purchase reports a lost save reply as unknown unt
     REQUIRE(Session(app).airshipInventoryStatus == AirshipInventoryStatus::Current);
     CheckShopState(app, kGil, 96U, 2U);
 }
+
+namespace
+{
+
+constexpr std::uint32_t kKeepersHymn = 3020410U;
+
+CharacterCore HymnSeed(std::uint32_t hymns)
+{
+    auto core                = MatureCharacter(175U, PublicNpc(175U, "Moruith").position);
+    core.attributeAllocation = { 2U, 3U, 0U, 4U, 0U, 1U };
+    if (hymns != 0U)
+    {
+        auto* normal = FindCharacterItemPackage(core, kCharacterItemPackageNormal);
+        REQUIRE(normal);
+        normal->items.push_back(fixtures::MakeInventoryItem(0U, kKeepersHymn, hymns));
+    }
+    return core;
+}
+
+void OpenMoruithMenu(TestPlayer& player)
+{
+    REQUIRE(HasCall(StartTalk(player, PublicNpc(175U, "Moruith").actorId), "welcomeTalk"));
+    REQUIRE(HasCall(Reply(player), "selectMode"));
+}
+
+CharacterAttributeAllocation SavedAllocation(bahamut::ClassId classId)
+{
+    const auto loaded = LoadCharacterAttributeAllocation(kSessionId, classId);
+    REQUIRE(loaded.Succeeded());
+    return loaded.allocation;
+}
+
+} // namespace
+
+TEST_CASE("guild shop undo spends one Keeper's Hymn and clears only the current class", "[map][lua][npc][inventory][shop][database][npc-interaction]")
+{
+    TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    Login(app, HymnSeed(2U));
+    const CharacterAttributeAllocation other{ 0U, 0U, 0U, 0U, 5U, 0U };
+    REQUIRE(SaveCharacterAttributeAllocation(kSessionId, bahamut::ClassId::Cnj, other).Succeeded());
+    const auto spent = Session(app).character->parameters;
+    TestPlayer player(app, kSessionId);
+    OpenMoruithMenu(player);
+    ShopPurchaseDatabase backend(bahamut::db::GetDatabase());
+    EventCallResult      undone;
+    {
+        bahamut::db::testing::ScopedDatabaseInstall installed(&backend);
+        undone = Reply(player, { 3 });
+    }
+    REQUIRE(HasCall(undone, "selectMode"));
+    const auto statements = backend.Statements();
+    CHECK(std::count(statements.begin(), statements.end(), std::string("COMMIT")) == 1);
+    CHECK(RepairOpcodeCount(undone, bahamut::protocol::MapServerOpcode::InventoryBeginChange) == 1);
+
+    const auto& character = *Session(app).character;
+    CHECK(character.attributeAllocation.AllZero());
+    CHECK(character.parameters.strength == spent.strength - 2U);
+    CHECK(character.parameters.vitality == spent.vitality - 3U);
+    CHECK(character.parameters.intelligence == spent.intelligence - 4U);
+    CHECK(character.parameters.hpMax < spent.hpMax);
+    CHECK(character.parameters.hp <= character.parameters.hpMax);
+    CHECK(character.parameters.mp <= character.parameters.mpMax);
+    CHECK(NormalCount(character, kKeepersHymn) == 1U);
+    CHECK(SavedAllocation(bahamut::ClassId::Thm).AllZero());
+    CHECK(SavedAllocation(bahamut::ClassId::Cnj).mind == 5U);
+    const auto saved = LoadCharacterCore(kSessionId);
+    REQUIRE(saved.Succeeded());
+    CHECK(NormalCount(*saved.character, kKeepersHymn) == 1U);
+
+    // With nothing left to undo the second Hymn stays.
+    REQUIRE(HasCall(Reply(player, { 3 }), "selectMode"));
+    CHECK(NormalCount(*Session(app).character, kKeepersHymn) == 1U);
+}
+
+TEST_CASE("guild shop undo without a Keeper's Hymn changes nothing and keeps the menu", "[map][lua][npc][inventory][shop][database][npc-interaction]")
+{
+    TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    Login(app, HymnSeed(0U));
+    TestPlayer player(app, kSessionId);
+    OpenMoruithMenu(player);
+    ShopPurchaseDatabase backend(bahamut::db::GetDatabase());
+    EventCallResult      refused;
+    {
+        bahamut::db::testing::ScopedDatabaseInstall installed(&backend);
+        refused = Reply(player, { 3 });
+    }
+    REQUIRE(HasCall(refused, "selectMode"));
+    CHECK(backend.writes.load() == 0U);
+    CHECK(Session(app).character->attributeAllocation.intelligence == 4U);
+    CHECK(SavedAllocation(bahamut::ClassId::Thm).intelligence == 4U);
+}
+
+TEST_CASE("guild shop undo rolls back the Keeper's Hymn when the allocation save fails", "[map][lua][npc][inventory][shop][database][npc-interaction]")
+{
+    TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    Login(app, HymnSeed(1U));
+    TestPlayer player(app, kSessionId);
+    OpenMoruithMenu(player);
+    ShopPurchaseDatabase backend(bahamut::db::GetDatabase());
+    backend.failOnce = std::string(kDeleteCharacterAttributeAllocationSql);
+    {
+        bahamut::db::testing::ScopedDatabaseInstall installed(&backend);
+        static_cast<void>(Reply(player, { 3 }));
+    }
+    CHECK(backend.failOnce.empty());
+    CHECK(Session(app).character->attributeAllocation.intelligence == 4U);
+    CHECK(NormalCount(*Session(app).character, kKeepersHymn) == 1U);
+    CHECK(SavedAllocation(bahamut::ClassId::Thm).intelligence == 4U);
+    const auto saved = LoadCharacterCore(kSessionId);
+    REQUIRE(saved.Succeeded());
+    CHECK(NormalCount(*saved.character, kKeepersHymn) == 1U);
+}
+
+TEST_CASE("guild shop undo with a lost save reply recovers the cleared allocation", "[map][lua][npc][inventory][shop][database][npc-interaction]")
+{
+    TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    Login(app, HymnSeed(1U));
+    TestPlayer player(app, kSessionId);
+    OpenMoruithMenu(player);
+    ShopPurchaseDatabase backend(bahamut::db::GetDatabase());
+    backend.lostAck = true;
+    bahamut::db::testing::ScopedDatabaseInstall installed(&backend);
+    static_cast<void>(Reply(player, { 3 }));
+    CHECK_FALSE(backend.lostAck);
+    CHECK(Session(app).character->attributeAllocation.intelligence == 4U);
+    REQUIRE(Session(app).airshipInventoryStatus == AirshipInventoryStatus::CacheResyncRequired);
+    app.Runtime().TickInventoryReload();
+    REQUIRE(Session(app).airshipInventoryStatus == AirshipInventoryStatus::Current);
+    CHECK(Session(app).character->attributeAllocation.AllZero());
+    CHECK(NormalCount(*Session(app).character, kKeepersHymn) == 0U);
+}

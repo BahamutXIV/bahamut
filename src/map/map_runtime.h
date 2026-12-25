@@ -2266,6 +2266,12 @@ private:
         const MapLuaRuntimeStatus& status,
         const MapLuaRuntimeAction& action);
 
+    // Spends one Keeper's Hymn to clear the current class's allocation. A
+    // refusal changes nothing and still succeeds, so the calling event continues.
+    [[nodiscard]] bool ApplyLuaPlayerResetBonusPointAllocation(
+        MapRuntimeResult&          result,
+        const MapLuaRuntimeStatus& status);
+
     [[nodiscard]] bool ApplyLuaWorldManagerToggleImmortal(
         MapRuntimeResult&          result,
         const MapLuaRuntimeStatus& status,

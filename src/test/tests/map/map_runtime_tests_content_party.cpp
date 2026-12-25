@@ -1983,6 +1983,30 @@ TEST_CASE("A reserved status slot defers the party bonus until it frees", "[map]
     CHECK(party.Holds(0, kComradery));
 }
 
+TEST_CASE("A knocked-out member keeps the party bonus through an in-place Raise", "[map][status][database][party][map-runtime-content-party]")
+{
+    BonusParty party(4);
+    party.Runtime().SetStatusEffectCatalog(bahamut::map::LoadStatusEffectCatalog().catalog);
+    party.Sync(4);
+    REQUIRE(party.Holds(0, kComradery));
+    const auto boostedHpMax = party.Session(0).character->parameters.hpMax;
+    const auto boostedMpMax = party.Session(0).character->parameters.mpMax;
+
+    REQUIRE(party.Runtime().DamagePlayer(BonusParty::Id(0), 0x300U, 65535U, 1000U).Succeeded());
+    REQUIRE(party.Session(0).IsKO());
+    CHECK(party.Holds(0, kComradery));
+
+    REQUIRE(party.Runtime().OfferRaise(BonusParty::Id(0), party.Session(1).ActorId(), true));
+    REQUIRE(party.Session(0).pendingRaiseOffer.has_value());
+    const auto raised = party.Runtime().ResolveConfirmationOffer(
+        BonusParty::Id(0), false, party.Session(0).pendingRaiseOffer->variation, 1U);
+    REQUIRE(raised.error == bahamut::map::MapRuntimeError::None);
+    REQUIRE_FALSE(party.Session(0).IsKO());
+    CHECK(party.Holds(0, kComradery));
+    CHECK(party.Session(0).character->parameters.hpMax == boostedHpMax);
+    CHECK(party.Session(0).character->parameters.mpMax == boostedMpMax);
+}
+
 TEST_CASE("World leave and disband end the bonus while members are in content", "[map][status][database][party][map-runtime-content-party]")
 {
     BonusParty party(4);

@@ -47,6 +47,11 @@ food stat bonuses with them. A pending food or medicine save refuses the
 removal. These two never delay a Raise or Return, so one held at the moment
 of a revive outlasts that KO.
 
+Comradery and Strength in Numbers outlast a KO, and Synthesis Support is lost on
+one. Both follow the client status classes
+(`xivl-client-scripts:docs/status-class-predicates.md#death`). That the server
+used the same rule is inferred.
+
 Dispatched leaves cover Aero's Regen Down, Hallowed Ground's
 damage-taken-down, Sanguine Rite III (damage taken down), Rampart
 and Defense Down (defense), Protect (defense, floor(magnitude / 4.5)), Protect II

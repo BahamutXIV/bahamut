@@ -29,6 +29,7 @@
 #include "protocol/game/c2s/0x012d_event_start.h"
 #include "protocol/game/s2c/0x0003_send_message.h"
 #include "protocol/game/s2c/0x017c_group_header.h"
+#include "protocol/game/s2c/tell_undelivered.h"
 #include "protocol/opcodes.h"
 #include "protocol/sub_packet.h"
 #include "route/character_zone.h"
@@ -1807,17 +1808,27 @@ void StartTellSessions(
     registry.SetSessionName(kTellTargetId, kTellTargetName);
 }
 
-bool IsTellSystemError(const bahamut::world::WorldClientPacketSend& send)
+void StartChatSession(
+    bahamut::world::WorldClientSessionRegistry& registry,
+    const bahamut::world::RouteTable&           routeTable,
+    std::uint32_t                               sessionId)
+{
+    std::optional<bahamut::protocol::SubPacket> sessionFrame = MakeSessionIdSubPacket(sessionId);
+    REQUIRE(sessionFrame.has_value());
+    std::optional<std::vector<std::uint8_t>> bytes =
+        MakeRequestBytes(bahamut::protocol::ConnectionType::Chat, { *sessionFrame });
+    REQUIRE(bytes.has_value());
+    REQUIRE(bahamut::world::ProcessWorldClientBasePacket(*bytes, registry, routeTable, 0, std::nullopt).Succeeded());
+    REQUIRE(registry.Contains(bahamut::world::WorldClientChannel::Chat, sessionId));
+}
+
+bool IsTellUndelivered(const bahamut::world::WorldClientPacketSend& send)
 {
     return send.targetSessionId == kTellSenderId &&
-           send.packet.GameOpcode() == static_cast<std::uint16_t>(bahamut::protocol::MapServerOpcode::SendMessage) &&
-           ReadUInt32At(send.packet, bahamut::protocol::map::kSendMessageTypeOffset) ==
-               bahamut::protocol::map::kMessageTypeSystemError &&
-           send.packet.payload[0] == 0 &&
-           PayloadMatchesString(
-               send.packet,
-               bahamut::protocol::map::kSendMessageTextOffset,
-               "Unable to send tell. Player not found.");
+           send.targetChannel == bahamut::world::WorldClientChannel::Chat &&
+           send.packet.GameOpcode() == static_cast<std::uint16_t>(bahamut::protocol::WorldServerOpcode::TellUndelivered) &&
+           send.packet.header.sourceId == kTellSenderId &&
+           send.packet.payload == std::vector<std::uint8_t>(bahamut::protocol::world::kTellUndeliveredNameSize, 0);
 }
 
 } // namespace
@@ -1879,7 +1890,32 @@ TEST_CASE("world tell delivers to the named target only", "[world][tell][world-p
     }
 }
 
-TEST_CASE("world tell to an offline name answers the sender with a system error", "[world][tell][world-packet-processor]")
+TEST_CASE("world tell to an offline name sends the sender the undelivered notice", "[world][tell][world-packet-processor]")
+{
+    bahamut::world::RouteTable                 routeTable = MakeRouteTable();
+    bahamut::world::WorldClientSessionRegistry registry;
+    StartTellSessions(registry, routeTable);
+    StartChatSession(registry, routeTable, kTellSenderId);
+
+    std::optional<bahamut::protocol::SubPacket> tell =
+        MakeTellSubPacket(kTellSenderId, "Nobody Online", "hi");
+    REQUIRE(tell.has_value());
+
+    const bahamut::world::WorldPacketProcessorResult result = ProcessFromPeer(
+        registry,
+        routeTable,
+        bahamut::protocol::ConnectionType::Zone,
+        bahamut::world::WorldClientChannel::Zone,
+        kTellSenderId,
+        *tell);
+
+    REQUIRE(result.Succeeded());
+    CHECK(result.backendSends.empty());
+    REQUIRE(result.clientPacketSends.size() == 1);
+    CHECK(IsTellUndelivered(result.clientPacketSends[0]));
+}
+
+TEST_CASE("world tell drops the undelivered notice without a Chat connection", "[world][tell][world-packet-processor]")
 {
     bahamut::world::RouteTable                 routeTable = MakeRouteTable();
     bahamut::world::WorldClientSessionRegistry registry;
@@ -1898,9 +1934,9 @@ TEST_CASE("world tell to an offline name answers the sender with a system error"
         *tell);
 
     REQUIRE(result.Succeeded());
+    CHECK(result.handledPacket);
     CHECK(result.backendSends.empty());
-    REQUIRE(result.clientPacketSends.size() == 1);
-    CHECK(IsTellSystemError(result.clientPacketSends[0]));
+    CHECK(result.clientPacketSends.empty());
 }
 
 TEST_CASE("world tell honors the target's saved blacklist", "[world][tell][world-packet-processor]")
@@ -1910,6 +1946,7 @@ TEST_CASE("world tell honors the target's saved blacklist", "[world][tell][world
     bahamut::world::RouteTable                 routeTable = MakeRouteTable();
     bahamut::world::WorldClientSessionRegistry registry;
     StartTellSessions(registry, routeTable);
+    StartChatSession(registry, routeTable, kTellSenderId);
 
     std::optional<bahamut::protocol::SubPacket> block = MakeSocialNameSubPacket(
         kTellTargetId, bahamut::protocol::MapClientOpcode::AddBlacklist, kTellSenderName);
@@ -1943,7 +1980,23 @@ TEST_CASE("world tell honors the target's saved blacklist", "[world][tell][world
         *tell);
     REQUIRE(refused.Succeeded());
     REQUIRE(refused.clientPacketSends.size() == 1);
-    CHECK(IsTellSystemError(refused.clientPacketSends[0]));
+    CHECK(IsTellUndelivered(refused.clientPacketSends[0]));
+
+    // Blocked and offline targets get the same notice.
+    std::optional<bahamut::protocol::SubPacket> offlineTell =
+        MakeTellSubPacket(kTellSenderId, "Nobody Online", "hi");
+    REQUIRE(offlineTell.has_value());
+    const bahamut::world::WorldPacketProcessorResult offline = ProcessFromPeer(
+        registry,
+        routeTable,
+        bahamut::protocol::ConnectionType::Zone,
+        bahamut::world::WorldClientChannel::Zone,
+        kTellSenderId,
+        *offlineTell);
+    REQUIRE(offline.clientPacketSends.size() == 1);
+    CHECK(offline.clientPacketSends[0].packet.payload == refused.clientPacketSends[0].packet.payload);
+    CHECK(offline.clientPacketSends[0].packet.GameOpcode() == refused.clientPacketSends[0].packet.GameOpcode());
+    CHECK(offline.clientPacketSends[0].packet.header.sourceId == refused.clientPacketSends[0].packet.header.sourceId);
 
     const bahamut::world::WorldPacketProcessorResult unblocked = ProcessFromPeer(
         registry,

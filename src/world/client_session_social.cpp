@@ -27,6 +27,7 @@
 #include "protocol/game/s2c/0x01c5_recruiter_state.h"
 #include "protocol/game/s2c/0x01c7_recruitment_search_results.h"
 #include "protocol/game/s2c/0x01c8_current_recruitment_details.h"
+#include "protocol/game/s2c/tell_undelivered.h"
 #include "protocol/game/support/group_wire.h"
 #include "protocol/game/support/lua_params.h"
 #include "protocol/opcodes.h"
@@ -83,10 +84,6 @@ inline constexpr std::uint8_t     kTradeExecuteEventType        = 0;
 inline constexpr std::int32_t     kTradeExecuteWidgetArg        = 16;
 inline constexpr std::uint16_t    kTradeOfferingPackageId       = 0x00FD;
 inline constexpr std::uint16_t    kTradeOfferingPackageCapacity = 4;
-// Server calibration: server-selected text. Offline and blocking targets
-// share it so a block is not disclosed.
-
-inline constexpr std::string_view kTellUndeliverableText = "Unable to send tell. Player not found.";
 
 [[nodiscard]] bool EqualsIgnoreAsciiCase(std::string_view left, std::string_view right)
 {
@@ -1649,16 +1646,21 @@ WorldBackendSessionPlan WorldClientSessionRegistry::BuildTellPlan(
     plan.sessionId = sessionId;
     if (!targetId.has_value() || IsBlacklistedBy(*targetId, senderName, sessionId))
     {
-        plan.action                    = WorldBackendSessionAction::TellRejected;
-        WorldBackendSessionError error = AppendClientPacket(*this,
-                                                            plan,
-                                                            sessionId,
-                                                            protocol::map::BuildSendMessagePacket(
-                                                                sessionId,
-                                                                protocol::map::kMessageTypeSystemError,
-                                                                "",
-                                                                kTellUndeliverableText));
-        return error == WorldBackendSessionError::None ? plan : MakeBackendError(error, sessionId);
+        plan.action = WorldBackendSessionAction::TellRejected;
+        // INFERRED: 0x00CA answers both cases, so a block is not disclosed.
+        if (!Contains(WorldClientChannel::Chat, sessionId))
+        {
+            ShowWarningFmt("chat: dropped undelivered tell notice for session {} without a Chat connection", sessionId);
+            return plan;
+        }
+        const WorldBackendSessionError error =
+            AppendClientPacket(*this, plan, sessionId, protocol::world::BuildTellUndeliveredPacket(sessionId));
+        if (error != WorldBackendSessionError::None)
+        {
+            return MakeBackendError(error, sessionId);
+        }
+        plan.clientPacketSends.back().targetChannel = WorldClientChannel::Chat;
+        return plan;
     }
 
     // The target sees the sender's actor id and name. Nothing echoes to the sender.

@@ -3,6 +3,7 @@
 #include "first_packet.h"
 #include "lobby_packet_processor.h"
 #include "log/log.h"
+#include "net/base_packet_frame.h"
 #include "protocol/packet_diagnostics.h"
 #include "session/secure_acknowledgement.h"
 
@@ -19,6 +20,11 @@ namespace
 {
 
 using bahamut::protocol::diagnostics::WordListSummary;
+
+inline constexpr std::size_t kLobbyFirstReadLimit    = 1024;
+inline constexpr std::size_t kLobbyFollowUpReadLimit = 2048;
+// packetSize is a uint16, so a single base packet frame never exceeds this.
+inline constexpr std::size_t kLobbyFrameBufferByteLimit = 0x10000;
 
 [[nodiscard]] std::string HexPreview(std::span<const std::uint8_t> bytes)
 {
@@ -347,6 +353,48 @@ void LogLobbyListenerEvent(const bahamut::net::TcpListenerEvent& event)
             ShowInfoFmt("listener: stopped: {}", bahamut::net::FormatTcpPeer(event.peer));
             break;
     }
+}
+
+bahamut::net::TcpListenerConfig BuildLobbyListenerConfig(
+    std::string        address,
+    std::uint16_t      port,
+    LobbySessionStore& sessionStore)
+{
+    bahamut::net::TcpListenerConfig listenerConfig;
+    listenerConfig.address               = std::move(address);
+    listenerConfig.port                  = port;
+    listenerConfig.firstReadByteLimit    = kLobbyFirstReadLimit;
+    listenerConfig.followUpReadByteLimit = kLobbyFollowUpReadLimit;
+    listenerConfig.maxFollowUpReads      = kLobbyUnlimitedFollowUpReads;
+    listenerConfig.onEvent =
+        [&sessionStore](const bahamut::net::TcpListenerEvent& event)
+    {
+        ForgetLobbySessionOnTerminalEvent(sessionStore, event);
+        LogLobbyListenerEvent(event);
+    };
+
+    // TCP reads can coalesce or split base packets, so buffer to packet
+    // boundaries and dispatch each once, in order.
+    listenerConfig.frameDecoder         = bahamut::net::MeasureBasePacketTcpFrame;
+    listenerConfig.frameBufferByteLimit = kLobbyFrameBufferByteLimit;
+
+    listenerConfig.firstReadResponder =
+        [&sessionStore](
+            const bahamut::net::TcpPeer&  peer,
+            std::span<const std::uint8_t> bytes)
+        -> std::optional<std::vector<std::uint8_t>>
+    {
+        return BuildLobbyFirstReadResponse(peer, bytes, sessionStore);
+    };
+    listenerConfig.followUpResponder =
+        [&sessionStore](
+            const bahamut::net::TcpPeer&  peer,
+            std::span<const std::uint8_t> bytes) -> std::optional<std::vector<std::uint8_t>>
+    {
+        return BuildLobbyFollowUpResponse(peer, bytes, sessionStore);
+    };
+
+    return listenerConfig;
 }
 
 } // namespace bahamut::lobby

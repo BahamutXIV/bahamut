@@ -4020,12 +4020,13 @@ TEST_CASE("production local Guildleve classes compose publisher offer and craft 
         flow.app.Runtime().EnableAchievementLookup();
         db.onSelect("SELECT achievement_points FROM chara WHERE id = ?", { "achievement_points" }, { { std::uint64_t{ 0 } } });
         db.onSelect("SELECT achievement.reward_points, state.completed_at, "
-                    "COALESCE(state.progress, 0) AS progress, COALESCE(state.progress_flags, 0) AS progress_flags "
+                    "COALESCE(state.progress, 0) AS progress, COALESCE(state.progress_flags, 0) AS progress_flags, "
+                    "EXISTS (SELECT 1 FROM chara_achievements WHERE character_id = ? AND achievement_id = ? AND completed_at IS NOT NULL) AS unlocked "
                     "FROM achievement LEFT JOIN chara_achievements AS state "
                     "ON state.achievement_id = achievement.achievement_id AND state.character_id = ? "
                     "WHERE achievement.achievement_id = ?",
-                    { "reward_points", "completed_at", "progress", "progress_flags" },
-                    { { std::uint64_t{ 5 }, std::monostate{}, std::uint64_t{ 0 }, std::uint64_t{ 0 } } });
+                    { "reward_points", "completed_at", "progress", "progress_flags", "unlocked" },
+                    { { std::uint64_t{ 5 }, std::monostate{}, std::uint64_t{ 0 }, std::uint64_t{ 0 }, std::uint64_t{ 1 } } });
         const std::string progressInsert =
             "INSERT INTO chara_achievements (character_id, achievement_id, progress, progress_flags, completed_at) "
             "VALUES (?, ?, ?, ?, IF(?, UNIX_TIMESTAMP(), NULL)) ON DUPLICATE KEY UPDATE "

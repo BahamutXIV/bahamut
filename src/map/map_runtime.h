@@ -1285,6 +1285,17 @@ private:
         MapSession&                                session,
         std::span<const AchievementProgressChange> changes,
         std::vector<protocol::SubPacket>&          sends);
+    // True when this call unlocked the category, false when it already was.
+    [[nodiscard]] std::optional<bool> UnlockAchievementCategory(
+        MapSession&                       session,
+        std::uint32_t                     categoryId,
+        std::vector<protocol::SubPacket>& sends);
+    // A table of achievementId and itemId once granted, false when the bag
+    // cannot take the item, nil when there is nothing to grant.
+    [[nodiscard]] lua::LuaHandleValue ClaimAchievementReward(
+        MapSession&                       session,
+        std::uint32_t                     categoryId,
+        std::vector<protocol::SubPacket>& sends);
     // Appends the saved points and lists, then one notice per earned id, all
     // addressed to the session. False when a packet could not be built.
     [[nodiscard]] bool PublishEarnedAchievements(

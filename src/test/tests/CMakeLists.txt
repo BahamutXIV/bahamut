@@ -191,6 +191,7 @@ set(BAHAMUT_NATIVE_TEST_SOURCES
     map/behest_tests.cpp
     map/map_runtime_tests_ally.cpp
     map/map_runtime_tests_content.cpp
+    map/map_runtime_tests_achievement_npc.cpp
     map/map_runtime_tests_caravan.cpp
     map/map_runtime_tests_content_party.cpp
     map/map_runtime_tests_director.cpp

@@ -2,6 +2,7 @@
 #include "actor/character_persistence.h"
 #include "ai/helpers/target_find.h"
 #include "fixtures/map_engine_test_access.h"
+#include "harness/achievement_categories.h"
 #include "harness/behest_harness.h"
 #include "harness/character_interface_database.h"
 #include "harness/level_growth_harness.h"
@@ -2345,6 +2346,7 @@ TEST_CASE("Behest completion grants a region meta when its last camp lands", "[m
 {
     BehestHarness fixture;
     fixture.app.Runtime().EnableAchievementLookup();
+    bahamut::test::UnlockAchievementCategories(0x100, { 1000 });
     // Every other La Noscea camp served ten times, and Bearded Rock nine.
     std::vector<bahamut::map::AchievementProgressChange> seeded;
     for (std::uint32_t campId = 1066; campId <= 1072; ++campId)

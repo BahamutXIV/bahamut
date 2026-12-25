@@ -25,7 +25,8 @@ struct GrandCompanyPromotionDuty
 [[nodiscard]] std::optional<GrandCompanyPromotionStep>   GrandCompanyNextPromotion(std::uint32_t rank);
 [[nodiscard]] std::span<const GrandCompanyPromotionDuty> GrandCompanyPromotionDuties(
     std::uint32_t company, std::uint32_t rank);
-[[nodiscard]] bool          HasGrandCompanyPromotionDuties(const CharacterCore& character, std::uint32_t company, std::uint32_t rank);
+// Key item taken with the seals at ranks 17 and 27, 0 at other ranks.
+[[nodiscard]] std::uint32_t GrandCompanyPromotionMedal(std::uint32_t company, std::uint32_t rank);
 [[nodiscard]] std::uint32_t GrandCompanyRank(const CharacterCore& character, std::uint32_t company);
 [[nodiscard]] std::uint64_t GrandCompanySealBalance(const CharacterCore& character, std::uint32_t company);
 
@@ -55,6 +56,9 @@ struct GrandCompanyPromotionQuote
     std::uint32_t             sealItemId  = 0;
     std::uint32_t             sealCost    = 0;
     std::uint64_t             sealBalance = 0;
+    std::uint32_t             medalItemId = 0;
+    // A quest required before the seals are taken is not complete.
+    bool prerequisiteMissing = false;
 
     [[nodiscard]] bool Affordable() const
     {
@@ -68,6 +72,9 @@ struct GrandCompanyPromotionQuote
 };
 
 [[nodiscard]] GrandCompanyPromotionQuote QuoteGrandCompanyPromotion(const CharacterCore& character, std::uint32_t company);
+// The duties of the character's current rank, passed in so tests can mark them playable.
+[[nodiscard]] GrandCompanyPromotionQuote QuoteGrandCompanyPromotion(
+    const CharacterCore& character, std::uint32_t company, std::span<const GrandCompanyPromotionDuty> duties);
 
 struct GrandCompanyProgressResult
 {
@@ -86,10 +93,13 @@ struct GrandCompanyProgressResult
 inline constexpr std::string_view kLoadGrandCompanyForUpdateSql =
     "SELECT gc_current, gc_limsa_rank, gc_gridania_rank, gc_uldah_rank FROM chara WHERE id = ? FOR UPDATE";
 
-// Revalidates the menu's company/rank, saves debit and rank together, then applies live state.
+// Revalidates the menu's company/rank, saves the debit with the medal (ranks 17 and 27,
+// rank unchanged) or with the next rank, then applies live state.
 // An Unknown result has no live changes or publication; the caller must reload before continuing.
 [[nodiscard]] GrandCompanyProgressResult PromoteCharacterGrandCompany(
     CharacterCore& character, std::uint32_t expectedCompany, std::uint32_t expectedRank);
+[[nodiscard]] GrandCompanyProgressResult PromoteCharacterGrandCompany(
+    CharacterCore& character, std::uint32_t expectedCompany, std::uint32_t expectedRank, std::span<const GrandCompanyPromotionDuty> duties);
 
 // Storage interface for the official quest owner, which must enforce its quest prerequisites.
 [[nodiscard]] GrandCompanyProgressResult EnlistCharacterGrandCompany(CharacterCore& character, std::uint32_t company);

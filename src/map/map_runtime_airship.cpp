@@ -1074,6 +1074,8 @@ AirshipRepositoryResult MapRuntimeMovement::EnsureAirshipRecovered(std::uint32_t
     {
         projected.emplace(*session);
         ApplyAirshipInventory(*projected->character, *result.character, reserved);
+        // A lost save reply may have cleared the allocation with its item debit.
+        projected->character->attributeAllocation = result.character->attributeAllocation;
         // Fenced recovery closes Trade before sending the inventory snapshot.
         for (auto& package : projected->character->itemPackages)
         {
@@ -1179,6 +1181,7 @@ AirshipRepositoryResult MapRuntimeMovement::EnsureAirshipRecovered(std::uint32_t
     applyStarterArcherArrowsMarker(*session->character, *result.character);
     if (projected)
     {
+        session->character->attributeAllocation      = projected->character->attributeAllocation;
         session->character->parameters               = projected->character->parameters;
         session->character->battleTemp               = projected->character->battleTemp;
         session->character->foodBonuses              = std::move(projected->character->foodBonuses);

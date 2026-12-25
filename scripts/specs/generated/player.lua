@@ -389,6 +389,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field repairRequestedEquipment fun(): { applied: boolean, error: string }
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field resetBonusPointAllocation fun()
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field resetMusic fun()
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field resetRecasts fun()

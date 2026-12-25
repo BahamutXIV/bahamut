@@ -479,6 +479,8 @@ Directors and the duty content group, which is also what makes the client draw
 the duty nameplate icon (`xivl-decomp:docs/actor/player-nameplate-icons.md`),
 and it holds every live enemy at any distance. The owner receives the same
 content group when the area starts. Only the run's party may engage the enemies.
+The levequest content group carries only its Director, so the client's party
+commands and player search stay available during the run.
 
 CALIBRATION: an entrant who links its matching accepted journal from the camp
 menu starts its own attempt and receives shared progress and a terminal result.

@@ -171,4 +171,30 @@ describe('guild shop purchase', function()
                 'malformed input, another pack or a wrapped total must not settle')
         end
     end)
+
+    it('undoes the point allotment once and returns to the menu', function()
+        local choices = { 3, 4 }
+        local menus = 0
+        local resets = 0
+        local env = setmetatable(
+            {
+                bahamut = { item = bahamut.item, enpcClass = bahamut.enpcClass },
+                callClientFunction = function(_player, name)
+                    if name == 'selectMode' then
+                        menus = menus + 1
+                        assert(resets == menus - 1, 'the reset must run before the menu returns')
+                        return choices[menus]
+                    end
+                end,
+            }, { __index = _G })
+        local chunk = assert(loadfile('scripts/actor_templates/populace/shop/PopulaceGuildShop.lua'))
+        setfenv(chunk, env)
+        chunk().onEventStarted(
+            {
+                resetBonusPointAllocation = function() resets = resets + 1 end,
+                endEvent = function() end,
+            },
+            { getActorClassId = function() return bahamut.enpcClass.MORUITH end })
+        assert(resets == 1 and menus == 2, 'choice 3 must reset once and show the menu again')
+    end)
 end)

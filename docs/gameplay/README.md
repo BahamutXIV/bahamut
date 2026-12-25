@@ -10,6 +10,7 @@ services.
 - [Crafting, gathering, and fishing](crafting-gathering-fishing.md): client command events paired with server-owned catalogs and transactions.
 - [Equipment parameter projection](equipment-parameter-projection.md): client display arithmetic and the server policy for worn bonuses.
 - [Actor resources](actor-resources.md): how player attributes, HP, and MP derive from class, allocation, and equipment, and how mob resources are composed.
+- [Achievements](achievements.md): the recent list and the progress reply with its step mask.
 - [Player titles](player-titles.md): title availability, selection, and its transaction owner.
 - [Grand Companies](grand-companies.md): recruit induction, paid promotion, and the officer flow.
 - [Chocobo caravans](caravans.md): the caravan manager, shared lifecycle, and Director.

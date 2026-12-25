@@ -165,19 +165,23 @@ constexpr std::uint32_t kStatusGainAnimationId = 0x7C000062U;
 constexpr std::uint32_t kMpRecoveryTextId   = 33011U;
 constexpr std::uint32_t kMpRecoveryEffectId = 0x30000300U;
 
-bool appendStatusPlayerSpeed(std::vector<protocol::SubPacket>& sends, const MapSession& session)
+// `character` carries the status rows, which may be a planned copy of the session's.
+bool appendStatusPlayerSpeed(std::vector<protocol::SubPacket>& sends, const MapSession& session, const CharacterCore& character)
 {
-    if (!session.character)
-    {
-        return false;
-    }
-    const auto speed = ProjectPlayerSpeedProfile(
-        session.speedProfile, StatusPlayerSpeedMultiplier(*session.character, session.speedMultiplier));
-    auto packet = protocol::map::BuildSetActorSpeedPacket(
+    // Trusts are not held: their walking is server driven.
+    const auto speed  = session.isClientless
+                            ? ProjectPlayerSpeedProfile(session.speedProfile, StatusPlayerSpeedMultiplier(character, session.speedMultiplier))
+                            : ProjectSelfPlayerSpeed(session.speedProfile, character, session.speedMultiplier);
+    auto       packet = protocol::map::BuildSetActorSpeedPacket(
         session.ActorId(), speed.stop, speed.walk, speed.run, speed.active);
     if (!packet)
     {
         return false;
+    }
+    // A stamped packet is not broadcast to peers, who would miss the holder-only restore.
+    if (!session.isClientless && IsPlayerMovementHeld(character))
+    {
+        packet->header.targetId = session.sessionId;
     }
     sends.push_back(std::move(*packet));
     return true;
@@ -866,7 +870,7 @@ EventRuntimeResult MapRuntime::AddActorStatusEffect(
         }
     }
     if (ChangesPlayerSpeed(statusEffectId) &&
-        !appendStatusPlayerSpeed(packetResult.clientSends, *session))
+        !appendStatusPlayerSpeed(packetResult.clientSends, *session, character))
     {
         packetResult.error = EventRuntimeError::PacketBuildFailed;
         return packetResult;
@@ -1121,7 +1125,7 @@ EventRuntimeResult MapRuntime::EraseStatusEffectAndResyncTail(
         {
             owner = sessions_.FindSessionByCharacterId(actorId);
         }
-        if (owner == nullptr || !appendStatusPlayerSpeed(result.clientSends, *owner))
+        if (owner == nullptr || !appendStatusPlayerSpeed(result.clientSends, *owner, character))
         {
             result.error = EventRuntimeError::PacketBuildFailed;
             return result;
@@ -1573,7 +1577,7 @@ EventRuntimeResult MapRuntime::ReplaceActorStatusEffect(
     }
 
     if ((ChangesPlayerSpeed(statusEffectId) || ChangesPlayerSpeed(replacementStatusEffectId)) &&
-        !appendStatusPlayerSpeed(packetResult.clientSends, *session))
+        !appendStatusPlayerSpeed(packetResult.clientSends, *session, character))
     {
         packetResult.error = EventRuntimeError::PacketBuildFailed;
         return packetResult;

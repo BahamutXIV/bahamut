@@ -8488,7 +8488,7 @@ void ExerciseGuildleveCampEntry(const std::uint16_t guildleveId, const bool prob
                                             }
                                             const auto name  = packet.payload.begin() + 0x29;
                                             const auto limit = std::find(name, name + 0x20, std::uint8_t{ 0 });
-                                            return std::string(name, limit) == "eventGuildleveReward";
+                                            return std::string(name, limit) == "eventGLReward";
                                         });
         REQUIRE(shown != talk.clientSends.end());
         const auto shownArgs = bahamut::map::DecodeLuaParams(std::span<const std::uint8_t>(shown->payload).subspan(0x49));

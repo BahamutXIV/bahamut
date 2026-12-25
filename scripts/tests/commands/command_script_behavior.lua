@@ -3044,7 +3044,7 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                 },
             }
             env.callClientFunction = function(_, method, ...)
-                assert(method == 'eventGuildleveReward')
+                assert(method == 'eventGLReward')
                 local args = { ... }
                 assert(args[3] == 9 and args[4] == 0 and args[5] == 0 and args[6] == 0)
                 assert(args[8] == 1000001 and args[9] == 50 and args[10] == 0 and args[11] == 0)
@@ -3063,6 +3063,54 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
             assert(env.bahamut.guildleve.claimPendingRegionalReward(player))
             assert(ids[1][1] == 10801 and ids[1][2] == 2 and ids[2][1] == 10823 and ids[2][2] == 4)
             assert(#displayed == 1 and displayed[1] == 10823)
+        end)
+
+        it('uses the aetheryte reward function ahead of the camp menu', function()
+            for _, path in ipairs(
+                {
+                    'scripts/actor_templates/object/aetheryte/AetheryteParent.lua',
+                    'scripts/actor_templates/object/aetheryte/AetheryteChild.lua',
+                }) do
+                local entity, env = loadCommand(path)
+                env.bahamut.aetheryte.attune = function() end
+                env.bahamut.quest = { mainScenario = {} }
+                local calls = {}
+                env.callClientFunction = function(_, method, ...)
+                    calls[#calls + 1] = method
+                    assert(select('#', ...) == 12)
+                    local args = { ... }
+                    for slot, value in ipairs({ 10801, 14, 500, 600, 1, 277, 10, 1000001, 1010, 3020001, 5, 4 }) do
+                        assert(args[slot] == value, 'reward slot ' .. slot)
+                    end
+                end
+                entity.doNormalMenu = function() calls[#calls + 1] = 'menu' end
+                local reward =
+                {
+                    guildleveId = 10801,
+                    attemptCount = 2,
+                    elapsedSeconds = 14,
+                    completionGil = 500,
+                    difficultyBonusGil = 600,
+                    factionId = 1,
+                    factionBonusGil = 277,
+                    factionCredit = 10,
+                    rewardItem1 = 1000001,
+                    rewardQuantity1 = 1010,
+                    rewardItem2 = 3020001,
+                    rewardQuantity2 = 5,
+                    difficulty = 3,
+                }
+                local player =
+                {
+                    hasQuest = function() return false end,
+                    getGuildleveDirector = function() return nil end,
+                    getPendingGuildleveRewards = function() return { reward } end,
+                    claimGuildleveReward = function() return true end,
+                    endEvent = function() end,
+                }
+                entity.onEventStarted(player, { getActorClassId = function() return 1280002 end })
+                assert(table.concat(calls, ',') == 'eventGLReward,menu', path)
+            end
         end)
     end)
 

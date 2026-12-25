@@ -54,6 +54,31 @@ enum class ControlPrevent : std::uint32_t
     return false;
 }
 
+enum class PlayerMovementLock : std::uint8_t
+{
+    None,
+    Position, // Bind: turning stays free.
+    Full,
+};
+
+// Gate on client position reports. Daze is deliberately absent.
+[[nodiscard]] inline PlayerMovementLock PlayerMovementLockFor(
+    const StatusEffectContainer& statuses, const std::uint64_t nowMs)
+{
+    const auto live = [&](const bahamut::StatusEffect id)
+    {
+        const auto* effect = FindCombatStatus(statuses, static_cast<std::uint32_t>(id));
+        return effect != nullptr && !effect->IsExpired(nowMs);
+    };
+    if (live(bahamut::StatusEffect::Stun) || live(bahamut::StatusEffect::Petrification) || live(bahamut::StatusEffect::Sleep))
+    {
+        return PlayerMovementLock::Full;
+    }
+    return live(bahamut::StatusEffect::Bind) && !live(bahamut::StatusEffect::EnduringMarch)
+               ? PlayerMovementLock::Position
+               : PlayerMovementLock::None;
+}
+
 // True when any live effect carries the flag. Unlike ControlPrevents, this
 // scans the container's effects directly rather than a fixed status table.
 [[nodiscard]] inline bool HasLiveStatusFlag(

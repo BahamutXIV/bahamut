@@ -57,6 +57,17 @@ CharacterCore PromotionSeed(std::uint32_t company, std::uint32_t seals)
     return character;
 }
 
+std::vector<GrandCompanyPromotionDuty> PlayableDuties(std::uint32_t company, std::uint32_t rank)
+{
+    const auto                             source = GrandCompanyPromotionDuties(company, rank);
+    std::vector<GrandCompanyPromotionDuty> duties(source.begin(), source.end());
+    for (auto& duty : duties)
+    {
+        duty.authored = true;
+    }
+    return duties;
+}
+
 bahamut::test::TestChar PromotionFixture(std::uint32_t company, std::uint32_t seals)
 {
     auto seed = PromotionSeed(company, seals);
@@ -187,19 +198,18 @@ TEST_CASE("Grand company promotion quote uses allegiance seals and rejects a sta
             {
                 CHECK(duties.back().questId == 111234U + company * 200U);
             }
-            CHECK_FALSE(HasGrandCompanyPromotionDuties(character, company, step.rank));
             CHECK(QuoteGrandCompanyPromotion(character, company).error == GrandCompanyProgressError::DutyIncomplete);
             for (const auto& duty : duties)
             {
                 CHECK_FALSE(duty.authored);
                 character.completedQuests.push_back(duty.questId);
             }
-            CHECK_FALSE(HasGrandCompanyPromotionDuties(character, company, step.rank));
+            CHECK(QuoteGrandCompanyPromotion(character, company).error == GrandCompanyProgressError::DutyIncomplete);
         }
         else
         {
             CHECK(duties.empty());
-            CHECK(HasGrandCompanyPromotionDuties(character, company, step.rank));
+            CHECK(GrandCompanyPromotionMedal(company, step.rank) == 0U);
             CHECK(QuoteGrandCompanyPromotion(character, company).Succeeded());
         }
     }
@@ -209,6 +219,91 @@ TEST_CASE("Grand company promotion quote uses allegiance seals and rejects a sta
     CHECK(QuoteGrandCompanyPromotion(character, company).error == GrandCompanyProgressError::NotPromotable);
     CHECK_FALSE(GrandCompanySealItemId(0U));
     CHECK_FALSE(GrandCompanySealItemId(4U));
+}
+
+TEST_CASE("grand company duty ranks take no seals while the duty is not playable", "[map][grandcompany][grand-company]")
+{
+    const auto company   = GENERATE(1U, 2U, 3U);
+    const auto rank      = GENERATE(17U, 27U);
+    auto       character = PromotionSeed(company, 50000U);
+    SetTestRank(character, company, rank);
+    for (const auto& duty : GrandCompanyPromotionDuties(company, rank))
+    {
+        character.completedQuests.push_back(duty.questId);
+    }
+    bahamut::db::testing::ScopedFakeDatabase fake;
+    const auto                               result = PromoteCharacterGrandCompany(character, company, rank);
+    CHECK(result.error == GrandCompanyProgressError::DutyIncomplete);
+    CHECK(fake.db.calls.empty());
+    CHECK(GrandCompanySealBalance(character, company) == 50000U);
+    CHECK(GrandCompanyRank(character, company) == rank);
+
+    // A playable, completed prerequisite does not open payment on its own.
+    if (rank == 27U)
+    {
+        auto duties            = PlayableDuties(company, rank);
+        duties.back().authored = false;
+        CHECK(PromoteCharacterGrandCompany(character, company, rank, duties).error == GrandCompanyProgressError::DutyIncomplete);
+        CHECK(fake.db.calls.empty());
+    }
+}
+
+TEST_CASE("grand company officer rank asks for United We Stand before the seals", "[map][grandcompany][grand-company]")
+{
+    const auto company   = GENERATE(1U, 2U, 3U);
+    auto       character = PromotionSeed(company, 50000U);
+    SetTestRank(character, company, 27U);
+    auto duties = PlayableDuties(company, 27U);
+    CHECK(QuoteGrandCompanyPromotion(character, company, duties).error == GrandCompanyProgressError::PrerequisiteIncomplete);
+    character.completedQuests.push_back(duties.front().questId);
+    const auto quote = QuoteGrandCompanyPromotion(character, company, duties);
+    CHECK(quote.Succeeded());
+    CHECK_FALSE(quote.prerequisiteMissing);
+    CHECK(quote.sealCost == 25000U);
+}
+
+TEST_CASE("grand company duty rank trades the seals for a medal once", "[map][grandcompany][database][grand-company]")
+{
+    const auto company = GENERATE(1U, 2U, 3U);
+    const auto rank    = GENERATE(17U, 27U);
+    auto       seed    = PromotionSeed(company, 30000U);
+    SetTestRank(seed, company, rank);
+    seed.id = 0U;
+    for (auto& item : seed.itemPackages.front().items)
+    {
+        item.serverItemId = 0U;
+    }
+    const auto duties = PlayableDuties(company, rank);
+    if (rank == 27U)
+    {
+        seed.completedQuests.push_back(duties.front().questId);
+    }
+    auto fixture = bahamut::test::TestChar::Create(std::move(seed));
+    REQUIRE(fixture.Error().empty());
+    auto live = LoadCharacterCore(fixture.CharacterId());
+    REQUIRE(live.Succeeded());
+    const auto cost   = rank == 17U ? 2500U : 25000U;
+    const auto result = PromoteCharacterGrandCompany(*live.character, company, rank, duties);
+    REQUIRE(result.Succeeded());
+    CHECK(result.rank == rank);
+    const auto* held = FindCharacterItemPackage(*live.character, kCharacterItemPackageKeyItems);
+    REQUIRE(held != nullptr);
+    REQUIRE(held->items.size() == 1U);
+    CHECK(live.character->nextGeneratedServerItemIdFloor > held->items.front().serverItemId);
+
+    auto reloaded = LoadCharacterCore(fixture.CharacterId());
+    REQUIRE(reloaded.Succeeded());
+    CHECK(GrandCompanyRank(*reloaded.character, company) == rank);
+    CHECK(GrandCompanySealBalance(*reloaded.character, company) == 30000U - cost);
+    const auto* keyItems = FindCharacterItemPackage(*reloaded.character, kCharacterItemPackageKeyItems);
+    REQUIRE(keyItems != nullptr);
+    CHECK(std::count_if(keyItems->items.begin(), keyItems->items.end(), [&](const auto& item)
+                        {
+                            return item.itemId == GrandCompanyPromotionMedal(company, rank);
+                        }) == 1);
+    CHECK(PromoteCharacterGrandCompany(*reloaded.character, company, rank, duties).error == GrandCompanyProgressError::DutyIncomplete);
+    CHECK(GrandCompanySealBalance(*reloaded.character, company) == 30000U - cost);
+    REQUIRE(fixture.Cleanup());
 }
 
 TEST_CASE("grand company promotion counts only allegiance seals in the currency package", "[map][grandcompany][grand-company]")

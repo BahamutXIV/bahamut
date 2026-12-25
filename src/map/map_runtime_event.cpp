@@ -1375,9 +1375,9 @@ bool MapRuntime::ArmRefusedGuildleveNotice(
 }
 
 // INFERRED: a cancel native keeps the client's record until the server ends it, with teardown
-// selector 1. A command request also stops a script parked on a time or signal wait, while a script
-// awaiting the client still ends its own event. An unmatched request gets no EndEvent because the
-// client matches one by name only.
+// selector 1. A command request also stops a script parked on a time or signal wait, except trade
+// and gathering scripts, which clean up after their waits. A script awaiting the client still ends
+// its own event. An unmatched request gets no EndEvent because the client matches one by name only.
 // xivl-decomp:docs/script/command-admission-records.md#end-request
 // xivl-decomp:docs/event/npcsay-window-chain.md#endevent-and-the-client-reply
 bool MapRuntime::ApplyEventEndRequest(MapRuntimeResult& result, std::uint32_t sessionId)
@@ -1419,7 +1419,11 @@ bool MapRuntime::ApplyEventEndRequest(MapRuntimeResult& result, std::uint32_t se
     {
         ShowInfoFmt("end request left a script parked on a kicked event: owner={} event={} sessionId={}", owner, name, sessionId);
     }
-    if (awaitingClient || (serverWait && session->endRequestType != protocol::map::kCommandEndRequestEventType))
+    // The trade and gathering scripts close their offer or session only after their waits.
+    const bool keepsScript = owner == (kStaticActorIdBase | static_cast<std::uint32_t>(bahamut::Command::TradeExecute)) ||
+                             IsDolReadyOwner(owner, static_cast<std::uint16_t>(owner));
+    if (awaitingClient ||
+        (serverWait && (keepsScript || session->endRequestType != protocol::map::kCommandEndRequestEventType)))
     {
         return true;
     }

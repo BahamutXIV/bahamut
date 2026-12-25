@@ -1,3 +1,4 @@
+#include "data/enums/command.h"
 #include "harness/require.h"
 #include "harness/starter_actions.h"
 #include "map/map_runtime_movement.h"
@@ -2874,6 +2875,29 @@ TEST_CASE("A command end request stops a script on a timed wait", "[map][map-run
 
     REQUIRE(StartClientEvent(runtime, kEndRequestCommandActor, 0, "commandContent").Succeeded());
     CHECK(luaRuntime.eventHookCalls.size() == 2);
+}
+
+TEST_CASE("A command end request keeps a script that cleans up after its wait", "[map][map-runtime-event]")
+{
+    PrimedMapRuntime<FakeMapLuaRuntime> primed(MakeCharacter());
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+    luaRuntime.eventCoroutineId                                 = 0xE05;
+    luaRuntime.eventCoroutineActorId                            = 0x100;
+    luaRuntime.eventCoroutineWaitKind                           = bahamut::map::MapCoroutineWaitKind::Time;
+    luaRuntime.eventCoroutineWaitSeconds                        = 0.1;
+    const std::uint32_t owner                                   = bahamut::map::kStaticActorIdBase | static_cast<std::uint32_t>(bahamut::Command::TradeExecute);
+    REQUIRE(StartClientEvent(runtime, owner, 0, "commandContent").Succeeded());
+    auto* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session->backgroundCoroutineWait.has_value());
+
+    const auto held = StartClientEvent(runtime, owner, 100, "commandContent");
+
+    REQUIRE(held.Succeeded());
+    CHECK(held.clientSends.empty());
+    CHECK(luaRuntime.releasedCoroutines.empty());
+    REQUIRE(session->backgroundCoroutineWait.has_value());
+    CHECK(session->backgroundCoroutineWait->coroutineId == 0xE05);
+    CHECK(session->currentEventName == "commandContent");
 }
 
 TEST_CASE("A command end request leaves a pending client reply alone", "[map][map-runtime-event]")

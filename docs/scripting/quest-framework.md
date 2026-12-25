@@ -327,9 +327,11 @@ Some EventStart types start no event and run no hook:
   owner and name match the open event, the server answers with an EndEvent that
   keeps the start's type and name and carries teardown selector 1. A type-100
   request also stops a coroutine parked on a time or signal wait, so the rest of
-  the script does not run. A coroutine waiting for a client reply or a kicked
-  EventStart stays parked and ends its own event, as does any parked coroutine
-  under a type-101 request. An unmatched request gets no reply, because the
+  the script does not run. The trade and gathering command scripts are not
+  stopped, because they close their trade offer or gathering session after a
+  wait. A coroutine waiting for a client reply or a kicked EventStart stays
+  parked and ends its own event, as does any parked coroutine under a type-101
+  request. An unmatched request gets no reply, because the
   client matches an EndEvent by name only. The reply and its selector are
   inferred from the client keeping its record after a cancel and from its
   EndEvent routines (`xivl-decomp:docs/script/command-admission-records.md`,

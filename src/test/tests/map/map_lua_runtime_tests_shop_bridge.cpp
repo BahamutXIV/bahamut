@@ -1705,7 +1705,7 @@ TEST_CASE("Cold zone Populace event runs the base template", "[map][map-lua-runt
 TEST_CASE("Black Marketeer gil shop charges the gil price", "[map][map-lua-runtime-shop-bridge]")
 {
     const std::uint32_t                                       actorId = bahamut::map::MakeNpcActorId(23001, 7);
-    bahamut::map::MapSession                                  session = MakeGcShopSession(0, 150, 0);
+    bahamut::map::MapSession                                  session = MakeGcShopSession(0, 15000, 0);
     bahamut::tests::harness::ScopedCharacterInterfaceDatabase characterInterface(*session.character);
     bahamut::lua::LuaHost                                     host(ProjectScriptsRoot());
     bahamut::map::LuaHostMapRuntime                           luaRuntime(
@@ -1753,7 +1753,7 @@ TEST_CASE("Black Marketeer gil shop charges the gil price", "[map][map-lua-runti
 
     BAHAMUT_REQUIRE(buyResult.Succeeded(), "gil shop purchase should process");
     BAHAMUT_REQUIRE(operations.size() == 2, "gil shop purchase should persist gil debit + item add");
-    BAHAMUT_REQUIRE((operations[0].kind == bahamut::map::ItemChangeKind::UpdateItemQuantity && operations[0].packageId == bahamut::map::kCharacterItemPackageCurrencyCrystals && operations[0].item.itemId == 1000001 && operations[0].item.quantity == 50), "gil shop should charge gilPrice 100 (column [2]), leaving 50");
+    BAHAMUT_REQUIRE((operations[0].kind == bahamut::map::ItemChangeKind::UpdateItemQuantity && operations[0].packageId == bahamut::map::kCharacterItemPackageCurrencyCrystals && operations[0].item.itemId == 1000001 && operations[0].item.quantity == 5000), "gil shop should charge gilPrice 10000 (column [2]), leaving 5000");
     BAHAMUT_REQUIRE((operations[1].kind == bahamut::map::ItemChangeKind::AddItem && operations[1].packageId == bahamut::map::kCharacterItemPackageNormal && operations[1].item.itemId == 3020202 && operations[1].item.quantity == 1), "gil shop should add the purchased item");
     BAHAMUT_REQUIRE(ContainsGameMessageWithActorTextId(buyResult, 25061), "gil shop should emit the gil purchase message");
 }
@@ -1761,7 +1761,7 @@ TEST_CASE("Black Marketeer gil shop charges the gil price", "[map][map-lua-runti
 TEST_CASE("Black Marketeer seal shop charges the seal price", "[map][map-lua-runtime-shop-bridge]")
 {
     const std::uint32_t                                       actorId = bahamut::map::MakeNpcActorId(23001, 7);
-    bahamut::map::MapSession                                  session = MakeGcShopSession(1, 0, 15000);
+    bahamut::map::MapSession                                  session = MakeGcShopSession(1, 0, 150);
     bahamut::tests::harness::ScopedCharacterInterfaceDatabase characterInterface(*session.character);
     bahamut::lua::LuaHost                                     host(ProjectScriptsRoot());
     bahamut::map::LuaHostMapRuntime                           luaRuntime(
@@ -1810,7 +1810,7 @@ TEST_CASE("Black Marketeer seal shop charges the seal price", "[map][map-lua-run
 
     BAHAMUT_REQUIRE(buyResult.Succeeded(), "seal shop purchase should process");
     BAHAMUT_REQUIRE(operations.size() == 2, "seal shop purchase should persist seal debit + item add");
-    BAHAMUT_REQUIRE((operations[0].kind == bahamut::map::ItemChangeKind::UpdateItemQuantity && operations[0].packageId == bahamut::map::kCharacterItemPackageCurrencyCrystals && operations[0].item.itemId == 1000201 && operations[0].item.quantity == 5000), "seal shop should charge sealPrice 10000 (column [3]), leaving 5000");
+    BAHAMUT_REQUIRE((operations[0].kind == bahamut::map::ItemChangeKind::UpdateItemQuantity && operations[0].packageId == bahamut::map::kCharacterItemPackageCurrencyCrystals && operations[0].item.itemId == 1000201 && operations[0].item.quantity == 50), "seal shop should charge sealPrice 100 (column [3]), leaving 50");
     BAHAMUT_REQUIRE((operations[1].kind == bahamut::map::ItemChangeKind::AddItem && operations[1].item.itemId == 3020202 && operations[1].item.quantity == 1), "seal shop should add the purchased item");
     BAHAMUT_REQUIRE(ContainsGameMessageWithActorTextId(buyResult, 25275), "seal shop should emit the GC-seal exchange message");
 }

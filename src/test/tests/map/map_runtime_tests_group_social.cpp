@@ -10,6 +10,7 @@
 #include "protocol/game/s2c/0x01c8_current_recruitment_details.h"
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <algorithm>
 #include <array>
@@ -1481,6 +1482,55 @@ TEST_CASE("Group runtime sends content group init packets", "[map][map-runtime-g
     BAHAMUT_REQUIRE((ReadUInt8At(initWork.payload, 0x16) == 1 && ReadUInt32At(initWork.payload, 0x17) == readyPropertyId && ReadUInt8At(initWork.payload, 0x1B) == 1), "runtime content group init should write ready property");
     BAHAMUT_REQUIRE(ReadUInt8At(initWork.payload, 0x1C) == 0x88, "runtime content group init should write target marker");
     BAHAMUT_REQUIRE(PayloadMatchesString(initWork, 0x1D, "/_init"), "runtime content group init should write target");
+}
+
+TEST_CASE("A levequest content group does not lock the party", "[map][map-runtime-group-social]")
+{
+    bahamut::test::TestChar        characterFixture = bahamut::test::TestChar::Create(MakeCharacter());
+    bahamut::map::ZoneRegistry     zoneRegistry     = MakeZoneRegistry();
+    bahamut::map::SeededMapRuntime runtime(zoneRegistry);
+    PrimeLoggedInRuntime(runtime);
+    auto* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session != nullptr);
+
+    const std::uint32_t                directorActorId = bahamut::map::MakeDirectorActorId(23001, 0);
+    bahamut::map::MapContentGroupState group;
+    group.groupId         = bahamut::map::kFirstContentGroupId;
+    group.ownerSessionId  = 0x100;
+    group.directorActorId = directorActorId;
+    group.memberActorIds  = { 0x100, directorActorId };
+    group.isStarted       = true;
+    session->contentGroups.push_back(std::move(group));
+    session->currentContentGroupId = bahamut::map::kFirstContentGroupId;
+    // The owner holds the levequest's content area, a joined player a participation record.
+    if (GENERATE(true, false))
+    {
+        bahamut::map::MapContentAreaState area;
+        area.guildleveId     = 1;
+        area.directorActorId = directorActorId;
+        session->contentAreas.push_back(std::move(area));
+    }
+    else
+    {
+        bahamut::map::MapContentParticipation participation;
+        participation.guildleveId     = 1;
+        participation.directorActorId = directorActorId;
+        session->contentParticipation = participation;
+    }
+
+    const auto packet = BuildGroupWorkUpdatePacket(0x100, bahamut::map::kFirstContentGroupId, "/_init");
+    REQUIRE(packet.has_value());
+    const auto bytes = MakeStream({ *packet });
+    REQUIRE(bytes.has_value());
+    const auto result = runtime.ProcessClientPacketStream(*bytes);
+    REQUIRE(result.Succeeded());
+    REQUIRE(result.clientSends.size() == 1);
+
+    const auto& initWork = result.clientSends[0];
+    CHECK(ReadUInt8At(initWork.payload, 0x08) == 0x14);
+    CHECK(ReadUInt32At(initWork.payload, 0x0A) == bahamut::hash::MurmurHash2("contentGroupWork._globalTemp.director"));
+    CHECK(ReadUInt8At(initWork.payload, 0x16) == 0x88);
+    CHECK(PayloadMatchesString(initWork, 0x17, "/_init"));
 }
 
 // Retail opening capture: each NPC party member's stateAtQuicklyForAll

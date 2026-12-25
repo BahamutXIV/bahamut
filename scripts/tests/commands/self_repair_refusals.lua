@@ -55,9 +55,9 @@ describe('Self repair refusals', function()
         it(name .. ' reports each refusal with its client row', function()
             for _, case in ipairs(
                 {
-                    { { isRepairable = false, durability = 1000 }, 500, 2, 40213 },
-                    { repairable, 1000, 2, 40214 },
-                    { repairable, 500, 1, 40241 },
+                    { { isRepairable = false, durability = 1000 }, 500,  2, 40213 },
+                    { repairable,                                  1000, 2, 40214 },
+                    { repairable,                                  500,  1, 40241 },
                 }) do
                 local rec = run(path, case[1], case[2], case[3])
                 assert(#rec.rows == 1 and rec.rows[1] == case[4],

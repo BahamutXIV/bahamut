@@ -203,6 +203,14 @@ void RegisterMakeCharacterSuccess(KeyedFakeDatabase& db)
     db.onUpdate(std::string(bahamut::lobby::kInsertMakeCharacterHotbarSql), 1);
 }
 
+void RegisterReservedCharacter(KeyedFakeDatabase& db, const std::vector<Row>& rows)
+{
+    db.onSelect(
+        std::string(bahamut::lobby::kGetReservedCharacterByIdSql),
+        { "id", "slot", "server_id", "name" },
+        rows);
+}
+
 void WritePaddedAscii(std::vector<std::uint8_t>& destination, std::string_view value)
 {
     for (std::size_t index = 0; index < value.size() && index < destination.size(); ++index)
@@ -887,6 +895,119 @@ TEST_CASE("Make character uses the pending reservation context", "[lobby][lobby-
     BAHAMUT_REQUIRE(session.Context().pendingCharacterId == 0, "make success should clear pending character id");
     BAHAMUT_REQUIRE(session.Context().pendingCharacterWorldId == 0, "make success should clear pending world id");
     BAHAMUT_REQUIRE(session.Context().pendingCharacterName.empty(), "make success should clear pending name");
+}
+
+TEST_CASE("Make character resumes the reservation on a new connection", "[lobby][lobby-client-session]")
+{
+    bahamut::settings::Set("lobby.NEW_CHARACTER_GM_LEVEL_5", false);
+    bahamut::settings::Set("lobby.SHARED_LINKSHELL_ENABLED", false);
+    constexpr std::string_view kEncodedCharaInfo =
+        "wAQAAOonIyMMUDQSBQYHCAndzLuqCgELDA0CA1YERDMiEXgGqwkODAYVFwBAMCAQgHBgUMCwoJAAAAAAAAAAAAAAAAAAAAAAAg==";
+
+    ScopedKeyedFakeDatabase fake;
+    RegisterActiveSession(fake.db, 42);
+    RegisterCharacterModifyWorld(fake.db);
+    RegisterReserveCharacterSuccess(fake.db);
+    RegisterMakeCharacterSuccess(fake.db);
+    RegisterReservedCharacter(fake.db, { Row{ static_cast<std::int64_t>(0x200), static_cast<std::int64_t>(3), static_cast<std::int64_t>(9), std::string("Aldric Prime") } });
+
+    bahamut::lobby::LobbyClientSession          firstSession;
+    bahamut::lobby::LobbyClientSession          secondSession;
+    std::optional<bahamut::protocol::SubPacket> reserve =
+        MakeCharacterModifySubPacket(bahamut::protocol::lobby::kCharacterModifyCommandReserve);
+    std::optional<bahamut::protocol::SubPacket> make = MakeCharacterModifySubPacket(
+        bahamut::protocol::lobby::kCharacterModifyCommandMake,
+        0x200,
+        0,
+        kEncodedCharaInfo,
+        "");
+
+    BAHAMUT_REQUIRE(AcknowledgeSession(firstSession), "resume setup should acknowledge the first session");
+    BAHAMUT_REQUIRE((reserve.has_value() && make.has_value()), "resume subpackets should build");
+    BAHAMUT_REQUIRE(firstSession.ApplyPacket(*reserve, 44).Succeeded(), "reserve on the first session should succeed");
+    BAHAMUT_REQUIRE(AcknowledgeSession(secondSession), "resume setup should acknowledge the second session");
+
+    bahamut::lobby::LobbyClientSessionResult result = secondSession.ApplyPacket(*make, 45);
+
+    BAHAMUT_REQUIRE((result.characterModifyMutation.has_value() && result.characterModifyMutation->Succeeded()), "resumed make should succeed");
+    BAHAMUT_REQUIRE(result.characterModifyMutation->cid == 0x200, "resumed make should report the reserved id");
+    BAHAMUT_REQUIRE(result.characterModifyMutation->name == "Aldric Prime", "resumed make should report the stored name");
+    BAHAMUT_REQUIRE(result.packets.size() == 1, "resumed make should emit one response packet");
+    BAHAMUT_REQUIRE(result.packets[0].GameOpcode() == static_cast<std::uint16_t>(bahamut::protocol::LobbyOpcode::CharaCreator), "resumed make should emit CharaCreator");
+    BAHAMUT_REQUIRE(CountCalls(fake.db.calls, bahamut::lobby::kMakeCharacterCoreSql) == 1, "resumed make should write once");
+
+    const KeyedFakeDatabase::RecordedCall* lookup = FindCall(fake.db.calls, bahamut::lobby::kGetReservedCharacterByIdSql);
+    const KeyedFakeDatabase::RecordedCall* core   = FindCall(fake.db.calls, bahamut::lobby::kMakeCharacterCoreSql);
+    BAHAMUT_REQUIRE((lookup != nullptr && ParamAs<std::uint32_t>(lookup->params[0]) == 0x200 && ParamAs<std::uint32_t>(lookup->params[1]) == 42), "lookup should bind the character and account");
+    BAHAMUT_REQUIRE((core != nullptr && ParamAs<std::uint32_t>(core->params[10]) == 42 && ParamAs<std::uint32_t>(core->params[11]) == 0x200), "core write should bind the account and reserved id");
+    BAHAMUT_REQUIRE((secondSession.Context().pendingCharacterId == 0 && secondSession.Context().pendingCharacterWorldId == 0 && secondSession.Context().pendingCharacterName.empty()), "resumed make should clear the pending reservation");
+}
+
+TEST_CASE("Make character cannot resume a row the account has not reserved", "[lobby][lobby-client-session]")
+{
+    bahamut::settings::Set("lobby.NEW_CHARACTER_GM_LEVEL_5", false);
+    bahamut::settings::Set("lobby.SHARED_LINKSHELL_ENABLED", false);
+    ScopedKeyedFakeDatabase fake;
+    RegisterActiveSession(fake.db, 42);
+    RegisterReservedCharacter(fake.db, {});
+
+    bahamut::lobby::LobbyClientSession          session;
+    std::optional<bahamut::protocol::SubPacket> make = MakeCharacterModifySubPacket(
+        bahamut::protocol::lobby::kCharacterModifyCommandMake,
+        0x200,
+        0);
+
+    BAHAMUT_REQUIRE(AcknowledgeSession(session), "refused resume setup should acknowledge session");
+    BAHAMUT_REQUIRE(make.has_value(), "refused resume subpacket should build");
+
+    bahamut::lobby::LobbyClientSessionResult result = session.ApplyPacket(*make, 44);
+
+    BAHAMUT_REQUIRE((result.characterModifyMutation.has_value() && result.characterModifyMutation->error == bahamut::lobby::LobbyCharaMakeMutationError::MissingReservation), "refused resume should report a missing reservation");
+    BAHAMUT_REQUIRE(result.packets.empty(), "refused resume should not reply");
+    BAHAMUT_REQUIRE(FindCall(fake.db.calls, bahamut::lobby::kMakeCharacterCoreSql) == nullptr, "refused resume should not write");
+    BAHAMUT_REQUIRE(session.Context().pendingCharacterId == 0, "refused resume should hold no reservation");
+
+    const KeyedFakeDatabase::RecordedCall* lookup = FindCall(fake.db.calls, bahamut::lobby::kGetReservedCharacterByIdSql);
+    BAHAMUT_REQUIRE((lookup != nullptr && ParamAs<std::uint32_t>(lookup->params[1]) == 42), "lookup should bind the authenticated account");
+}
+
+TEST_CASE("Make character resume needs an authenticated session", "[lobby][lobby-client-session]")
+{
+    ScopedKeyedFakeDatabase fake;
+
+    bahamut::lobby::LobbyClientSession          session;
+    std::optional<bahamut::protocol::SubPacket> make = MakeCharacterModifySubPacket(
+        bahamut::protocol::lobby::kCharacterModifyCommandMake,
+        0x200,
+        0);
+
+    BAHAMUT_REQUIRE(make.has_value(), "unauthenticated make subpacket should build");
+
+    bahamut::lobby::LobbyClientSessionResult result = session.ApplyPacket(*make, 44);
+
+    BAHAMUT_REQUIRE(result.error == bahamut::lobby::LobbyError::MissingAuthenticatedSession, "unauthenticated make should be refused");
+    BAHAMUT_REQUIRE(fake.db.calls.empty(), "unauthenticated make should not query");
+}
+
+TEST_CASE("A failed reservation lookup does not emit a chara creator response", "[lobby][lobby-client-session]")
+{
+    ScopedKeyedFakeDatabase fake;
+    RegisterActiveSession(fake.db, 42);
+    fake.db.onFailure(std::string(bahamut::lobby::kGetReservedCharacterByIdSql), 0);
+
+    bahamut::lobby::LobbyClientSession          session;
+    std::optional<bahamut::protocol::SubPacket> make = MakeCharacterModifySubPacket(
+        bahamut::protocol::lobby::kCharacterModifyCommandMake,
+        0x200,
+        0);
+
+    BAHAMUT_REQUIRE((AcknowledgeSession(session) && make.has_value()), "lookup failure setup should build");
+
+    bahamut::lobby::LobbyClientSessionResult result = session.ApplyPacket(*make, 44);
+
+    BAHAMUT_REQUIRE(result.error == bahamut::lobby::LobbyError::QueryFailed, "failed lookup should report query failure");
+    BAHAMUT_REQUIRE(result.packets.empty(), "failed lookup should not reply");
+    BAHAMUT_REQUIRE(FindCall(fake.db.calls, bahamut::lobby::kMakeCharacterCoreSql) == nullptr, "failed lookup should not write");
 }
 
 TEST_CASE("A failed make character does not emit a chara creator response", "[lobby][lobby-client-session]")

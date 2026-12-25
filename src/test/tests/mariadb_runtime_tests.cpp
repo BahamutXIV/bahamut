@@ -2524,6 +2524,54 @@ TEST_CASE("Database make character repository persists the new character rows", 
     linkshellCleanup.Release();
 }
 
+TEST_CASE("Database make character only finishes the account's own reservation", "[core][database][misc][mariadb-runtime]")
+{
+    InitializeDatabaseCase();
+    // The GM level variant carries its own state guard.
+    bahamut::settings::Set("lobby.NEW_CHARACTER_GM_LEVEL_5", false);
+    ScopedDatabaseCleanup fixtureCleanup([]
+                                         {
+                                             CleanupCharacterAfterFailure(kSeedMakeCharacterId);
+                                             CleanupNamedCharactersAfterFailure(kSeedMakeCharacterName);
+                                         });
+    SeedMakeCharacterReservation();
+
+    bahamut::lobby::LobbyReservedCharacterResult reserved =
+        bahamut::lobby::GetReservedCharacter(kSeedMakeCharacterUserId, kSeedMakeCharacterId);
+    BAHAMUT_REQUIRE(reserved.Succeeded(), "database reservation lookup should find the account's reserved row");
+    BAHAMUT_REQUIRE((reserved.characterId == kSeedMakeCharacterId && reserved.slot == 13 && reserved.worldId == kSeedMakeCharacterServerId && reserved.name == kSeedMakeCharacterName), "database reservation lookup should return the stored row");
+    BAHAMUT_REQUIRE(
+        bahamut::lobby::GetReservedCharacter(kSeedMakeCharacterUserId + 1, kSeedMakeCharacterId).error == bahamut::lobby::LobbyCharaMakeQueryError::NotFound,
+        "database reservation lookup should refuse another account");
+
+    ExecuteQuery(
+        "UPDATE chara SET state = 2 WHERE id = ?",
+        "database make-character fixture should activate the row",
+        kSeedMakeCharacterId);
+    BAHAMUT_REQUIRE(
+        bahamut::lobby::GetReservedCharacter(kSeedMakeCharacterUserId, kSeedMakeCharacterId).error == bahamut::lobby::LobbyCharaMakeQueryError::NotFound,
+        "database reservation lookup should refuse a finished character");
+
+    std::optional<bahamut::protocol::lobby::CharaInfo> charaInfo = MakeDatabaseCreateCharaInfo();
+    BAHAMUT_REQUIRE(charaInfo.has_value(), "database make-character CharaInfo should be source-shaped");
+
+    bahamut::lobby::LobbyCharaMakeResult made = bahamut::lobby::MakeCharacter(
+        kSeedMakeCharacterUserId,
+        kSeedMakeCharacterId,
+        *charaInfo);
+    BAHAMUT_REQUIRE(made.error == bahamut::lobby::LobbyCharaMakeQueryError::NotFound, "database make-character should refuse a finished character");
+
+    std::optional<std::uint64_t> untouchedRows = QueryUInt64Scalar(
+        "SELECT COUNT(*) FROM chara WHERE id = ? AND current_zone_id = 0 AND initial_town = 0 AND tribe = 0 "
+        "AND birth_day = 0 AND birth_month = 0",
+        "database make-character should count untouched rows",
+        kSeedMakeCharacterId);
+    BAHAMUT_REQUIRE((untouchedRows.has_value() && *untouchedRows == 1), "database make-character should leave a finished character unchanged");
+
+    BAHAMUT_REQUIRE(CleanupMakeCharacterFixture(), "database make-character fixture should be cleaned up");
+    fixtureCleanup.Release();
+}
+
 TEST_CASE("Database reserve character name enforces name uniqueness", "[core][database][misc][mariadb-runtime]")
 {
     InitializeDatabaseCase();

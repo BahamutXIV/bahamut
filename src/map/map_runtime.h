@@ -2178,6 +2178,10 @@ private:
         const MapLuaRuntimeAction&    action,
         const bahamut::ipc::IpcScope& actionScope);
 
+    [[nodiscard]] bool ApplyLuaWorldManagerRequestTradeCancel(
+        MapRuntimeResult&             result,
+        const MapLuaRuntimeStatus&    status,
+        const bahamut::ipc::IpcScope& actionScope);
     [[nodiscard]] bool ApplyLuaWorldManagerRequestTradeAccept(
         MapRuntimeResult&             result,
         const MapLuaRuntimeStatus&    status,

@@ -4713,12 +4713,7 @@ bool MapRuntime::ApplyLuaRuntimeAction(
         case MapLuaRuntimeActionKind::WorldManagerRequestTradeOffer:
             return ApplyLuaWorldManagerRequestTradeOffer(result, status, action, actionScope);
         case MapLuaRuntimeActionKind::WorldManagerRequestTradeCancel:
-            if (const MapSession* session = sessions_.GetSession(status.sessionId);
-                session != nullptr && session->activeTradeTransaction.has_value())
-            {
-                AppendMapBackendSend(result, actionScope, bahamut::ipc::TradeCancel{ status.sessionId, session->activeTradeTransaction->relationGroupId });
-            }
-            return true;
+            return ApplyLuaWorldManagerRequestTradeCancel(result, status, actionScope);
         case MapLuaRuntimeActionKind::WorldManagerRequestTradeAccept:
             return ApplyLuaWorldManagerRequestTradeAccept(result, status, action, actionScope);
         case MapLuaRuntimeActionKind::PlayerSetPartySign:

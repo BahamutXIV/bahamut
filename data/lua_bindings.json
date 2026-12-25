@@ -1342,7 +1342,11 @@
           "optional": false
         }
       ],
-      "returns": []
+      "returns": [
+        {
+          "type": "boolean"
+        }
+      ]
     },
     {
       "owner": "BahamutItemOfferings",

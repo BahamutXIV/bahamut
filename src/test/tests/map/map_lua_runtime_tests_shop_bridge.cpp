@@ -1817,8 +1817,8 @@ TEST_CASE("Black Marketeer seal shop charges the seal price", "[map][map-lua-run
 
 TEST_CASE("Black Marketeer refuses a held aetherpass without a charge", "[map][map-lua-runtime-shop-bridge]")
 {
-    const std::uint32_t                                       actorId = bahamut::map::MakeNpcActorId(23001, 7);
-    bahamut::map::MapSession                                  session = MakeGcShopSession(0, 500000, 0);
+    const std::uint32_t                actorId = bahamut::map::MakeNpcActorId(23001, 7);
+    bahamut::map::MapSession           session = MakeGcShopSession(0, 500000, 0);
     bahamut::map::CharacterItemPackage keyItems;
     keyItems.packageId = bahamut::map::kCharacterItemPackageKeyItems;
     keyItems.items.push_back(MakeInventoryItem(0x600002, 2001015, 1));

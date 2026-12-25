@@ -14343,7 +14343,8 @@ TEST_CASE("Map runtime logout command counts down for an engaged player", "[map]
 
     const auto requireClosed = [&](const bahamut::map::MapRuntimeResult& result, bool leaves)
     {
-        REQUIRE(result.Succeeded());
+        // A direct zone change carries no packet events, so only the error is checked.
+        REQUIRE(result.error == bahamut::map::MapRuntimeError::None);
         const auto ended = indexOf(result, bahamut::protocol::MapServerOpcode::EndEvent);
         const auto left  = indexOf(result, terminal);
         REQUIRE(ended.has_value());

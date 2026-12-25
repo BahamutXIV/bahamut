@@ -1,4 +1,5 @@
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <array>
 #include <cstdint>
@@ -332,21 +333,41 @@ TEST_CASE("A single item package builds one inventory list packet", "[map][item-
     BAHAMUT_REQUIRE((slot.has_value() && *slot == 0), "single item package should assign slot by package order");
 }
 
-TEST_CASE("A large item package sends X64 then X08 then X01 list chunks", "[map][item-package]")
+TEST_CASE("A large item package sends X32 then X08 then X01 list chunks", "[map][item-package]")
 {
     bahamut::map::CharacterItemPackage itemPackage =
         MakePackage(bahamut::map::kCharacterItemPackageNormal, 73);
     bahamut::map::ItemPackagePlan plan =
         bahamut::map::BuildFullItemPackagePlan(0x100, itemPackage);
     BAHAMUT_REQUIRE(plan.Succeeded(), "large item package plan should succeed");
-    BAHAMUT_REQUIRE(plan.entries.size() == 5, "large item package plan should emit three list chunks plus envelope");
+    BAHAMUT_REQUIRE(plan.entries.size() == 6, "large item package plan should emit four list chunks plus envelope");
 
-    BAHAMUT_REQUIRE(HasOpcode(*plan.entries[1].packet, bahamut::protocol::MapServerOpcode::InventoryListX64), "large item package should start with X64 chunk");
-    BAHAMUT_REQUIRE((plan.entries[1].firstSlot == 0 && plan.entries[1].itemCount == 64), "large item package X64 chunk should cover first 64 slots");
-    BAHAMUT_REQUIRE(HasOpcode(*plan.entries[2].packet, bahamut::protocol::MapServerOpcode::InventoryListX08), "large item package should continue with X08 chunk");
-    BAHAMUT_REQUIRE((plan.entries[2].firstSlot == 64 && plan.entries[2].itemCount == 8), "large item package X08 chunk should cover next eight slots");
-    BAHAMUT_REQUIRE(HasOpcode(*plan.entries[3].packet, bahamut::protocol::MapServerOpcode::InventoryListX01), "large item package should finish list data with X01 chunk");
-    BAHAMUT_REQUIRE((plan.entries[3].firstSlot == 72 && plan.entries[3].itemCount == 1), "large item package X01 chunk should cover final slot");
+    BAHAMUT_REQUIRE(HasOpcode(*plan.entries[1].packet, bahamut::protocol::MapServerOpcode::InventoryListX32), "large item package should start with X32 chunk");
+    BAHAMUT_REQUIRE((plan.entries[1].firstSlot == 0 && plan.entries[1].itemCount == 32), "first X32 chunk should cover first 32 slots");
+    BAHAMUT_REQUIRE(HasOpcode(*plan.entries[2].packet, bahamut::protocol::MapServerOpcode::InventoryListX32), "large item package should repeat the X32 chunk");
+    BAHAMUT_REQUIRE((plan.entries[2].firstSlot == 32 && plan.entries[2].itemCount == 32), "second X32 chunk should cover next 32 slots");
+    BAHAMUT_REQUIRE(HasOpcode(*plan.entries[3].packet, bahamut::protocol::MapServerOpcode::InventoryListX08), "large item package should continue with X08 chunk");
+    BAHAMUT_REQUIRE((plan.entries[3].firstSlot == 64 && plan.entries[3].itemCount == 8), "large item package X08 chunk should cover next eight slots");
+    BAHAMUT_REQUIRE(HasOpcode(*plan.entries[4].packet, bahamut::protocol::MapServerOpcode::InventoryListX01), "large item package should finish list data with X01 chunk");
+    BAHAMUT_REQUIRE((plan.entries[4].firstSlot == 72 && plan.entries[4].itemCount == 1), "large item package X01 chunk should cover final slot");
+}
+
+TEST_CASE("Full package chunks fit the client assembly buffer", "[map][item-package]")
+{
+    const std::size_t                  count = GENERATE(std::size_t{ 64 }, std::size_t{ 150 }, std::size_t{ 200 });
+    bahamut::map::CharacterItemPackage itemPackage =
+        MakePackage(bahamut::map::kCharacterItemPackageNormal, count);
+    bahamut::map::ItemPackagePlan plan =
+        bahamut::map::BuildFullItemPackagePlan(0x100, itemPackage);
+    BAHAMUT_REQUIRE(plan.Succeeded(), "full item package plan should succeed");
+    CAPTURE(count);
+    CHECK(plan.entries.size() == 2 + count / 32 + (count % 32 != 0 ? 1 : 0));
+    for (const auto& entry : plan.entries)
+    {
+        CHECK_FALSE(HasOpcode(*entry.packet, bahamut::protocol::MapServerOpcode::InventoryListX64));
+        // The world adds a 0x10 container header around each subpacket.
+        CHECK(entry.packet->header.subpacketSize + 0x10 <= 0x1000);
+    }
 }
 
 TEST_CASE("Item package keeps modifiers in the inventory rows", "[map][item-package]")

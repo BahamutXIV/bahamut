@@ -92,12 +92,9 @@ inline constexpr std::uint32_t kFirstModifierBlockItemId = 3'000'000;
 {
     std::uint16_t                      itemCount = 0;
     std::optional<protocol::SubPacket> packet;
-    if (items.size() >= 64)
-    {
-        itemCount = 64;
-        packet    = protocol::map::BuildInventoryListX64Packet(actorId, items.first(64));
-    }
-    else if (items.size() >= 32)
+    // X32 is the largest block sent: an X64 container overruns the client's
+    // 0x1000-byte assembly buffer.
+    if (items.size() >= 32)
     {
         itemCount = 32;
         packet    = protocol::map::BuildInventoryListX32Packet(actorId, items.first(32));

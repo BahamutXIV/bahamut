@@ -17,6 +17,8 @@ describe('chocobo caravan lifecycle', function()
     local steps
     local finished
     local publicWarps
+    local leader
+    local members
 
     setup(function()
         previousWorldManager = _G.getWorldManager
@@ -38,6 +40,8 @@ describe('chocobo caravan lifecycle', function()
         steps = {}
         finished = 0
         publicWarps = 0
+        leader = nil
+        members = {}
         local private = { name = bahamut.caravan.areaName }
         player =
         {
@@ -100,7 +104,14 @@ describe('chocobo caravan lifecycle', function()
             getAllies = function() return escort and escort.hp > 0 and { escort } or {} end,
             getMobs = function() return enemies end,
             getContentDirector = function() return director end,
-            spawnActor = function() return newActor() end,
+            spawnActor = function(_, classId, uniqueId, x, y, z)
+                if uniqueId == 'Caravan_Leader' then
+                    leader = { classId = classId, x = x, y = y, z = z }
+                end
+
+                return newActor()
+            end,
+            getPlayers = function() return members end,
             contentFinished = function()
                 finished = finished + 1
                 content.onDestroy(player, area, director)
@@ -169,38 +180,84 @@ describe('chocobo caravan lifecycle', function()
         enemies = {}
         tick(18)
         tick(26)
-        assert(completionCalls == 1 and finished == 1 and publicWarps == 1)
+        assert(completionCalls == 1 and finished == 0 and publicWarps == 0)
         tick(27)
-        assert(completionCalls == 1 and finished == 1)
+        assert(completionCalls == 1 and finished == 0)
         assert(sentSteps() == '40,70,80')
         assert(player.pendingCaravanCargo == 9)
     end)
 
-    it('plays the guide dialogue before claiming cargo and claims once', function()
-        succeed()
+    local function useGuide(answer)
         local guide = dofile('scripts/actor_templates/populace/PopulaceCaravanGuide.lua')
-        local claimedCargo = 0
-        local rewardDialogues = 0
-        _G.callClientFunction = function(owner, name, cargo, seals, company, playerCompany, kills, offset)
-            if name == 'caravanGuardReward' then
-                assert(claimedCargo == 0)
-                assert(cargo == 9 and seals == nil and company == 1 and playerCompany == 1 and kills == 4 and offset == 0)
-                rewardDialogues = rewardDialogues + 1
-            end
+        local dialogues = 0
+        _G.callClientFunction = function(_, name, cargo, seals, company, playerCompany, kills, offset)
+            assert(name == 'caravanGuardReward')
+            assert(cargo == 9 and seals == nil and company == 1 and playerCompany == 1 and kills == 4 and offset == 0)
+            dialogues = dialogues + 1
+            return answer
         end
+        guide.onEventStarted(player, {}, 'talkDefault')
+        assert(dialogues == 1)
+    end
+
+    it('pays the claim once and returns the player only on yes', function()
+        succeed()
+        assert(leader.classId == 1500290)
+        assert(math.abs(leader.x - (1121.300 + math.sin(1.100) * 120)) < 0.001)
+        local claims = 0
         player.claimCaravanReward = function(self)
-            assert(rewardDialogues == 1)
-            claimedCargo = claimedCargo + self.pendingCaravanCargo
+            claims = claims + 1
             self.pendingCaravanCargo = 0
         end
-        guide.onEventStarted(player, {}, 'talkDefault')
-        assert(claimedCargo == 9 and player.pendingCaravanCargo == 0)
-        guide.onEventStarted(player, {}, 'talkDefault')
-        assert(claimedCargo == 9 and rewardDialogues == 1)
+        useGuide(2)
+        assert(claims == 1 and publicWarps == 0)
+        useGuide(2)
+        assert(claims == 1 and publicWarps == 0)
+        useGuide(1)
+        assert(claims == 1 and publicWarps == 1)
+        tick(25)
+        assert(finished == 1 and publicWarps == 1)
+    end)
+
+    it('closes a successful run when the clock runs out', function()
+        succeed()
+        tick(299)
+        assert(finished == 0 and publicWarps == 0)
+        tick(300)
+        assert(finished == 1 and publicWarps == 1 and completionCalls == 1)
+        assert(sentSteps() == '40,70,80')
+    end)
+
+    it('does not fail a successful run on owner KO', function()
+        succeed()
+        player.dead = true
+        tick(25)
+        assert(finished == 0 and sentSteps() == '40,70,80')
+    end)
+
+    it('waits for the members still in the area after the owner leaves', function()
+        succeed()
+        members = { player, { actorId = 0x200 } }
+        player.getPrivateArea = function() return nil end
+        tick(25)
+        assert(finished == 0)
+        members = { player }
+        tick(26)
+        assert(finished == 1 and publicWarps == 0)
+    end)
+
+    it('offers no abandon at the manager after success', function()
+        succeed()
+        local manager = dofile('scripts/actor_templates/populace/PopulaceCaravanManager.lua')
+        player.getDirector = function() return director end
+        _G.callClientFunction = function() error('no dialogue expected') end
+        manager.onEventStarted(player, { actorClassId = 1500213 }, 'talkDefault')
+        assert(finished == 0)
     end)
 
     it('admits signup with pending cargo and forwards the route initializer', function()
         succeed()
+        _G.getWorldManager().warpToPublicArea()
         local created = false
         local warped = false
         player.getZone = function()

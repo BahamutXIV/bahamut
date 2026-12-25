@@ -2138,6 +2138,7 @@ class GuildleveEnemyActorClassTests(unittest.TestCase):
         for number, module in (
             ("008", "008_guildleve_enemy_actor_class_flags"),
             ("009", "009_guildleve_exact_name_actor_classes"),
+            ("026", "026_bind_caravan_leader_actor_classes"),
         ):
             path = ROOT / f"tools/migrations/{module}.py"
             spec = importlib.util.spec_from_file_location(f"migration_{number}", path)

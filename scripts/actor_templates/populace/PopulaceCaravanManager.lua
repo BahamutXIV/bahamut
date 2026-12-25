@@ -22,7 +22,7 @@ entity.onEventStarted = function(player, npc, triggerName)
     if private and private.name == bahamut.caravan.areaName then
         local director = player:getDirector(bahamut.caravan.directorPath)
         local state = director and bahamut.caravan.getDirectorRun(director)
-        if state and state.ownerId == player.actorId then
+        if state and not state.outcome and state.ownerId == player.actorId then
             local choice = callClientFunction(player, 'caravanGuardCancel', nil, player.gcCurrent)
             if choice == 1 then
                 player:endEvent()

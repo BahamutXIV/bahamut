@@ -23,6 +23,9 @@ struct NormalLootTransaction;
 inline constexpr std::uint64_t kContentGroupIdBase  = 0x3000000000000000ULL;
 inline constexpr std::uint64_t kFirstContentGroupId = kContentGroupIdBase | 1ULL;
 
+// xivl-client-scripts:docs/director-duty-presentation.md, Caravan escort steps.
+inline constexpr std::uint8_t kCaravanStepSuccess = 80;
+
 // Content group ids mix the owning session below the type nibble so two
 // sessions can never allocate the same id: 0x3 nibble | session << 16 | ordinal.
 [[nodiscard]] inline constexpr std::uint64_t MakeSessionContentGroupId(

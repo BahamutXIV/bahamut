@@ -5,8 +5,6 @@
 #include "harness/test_player.h"
 
 #include "actor/achievement_data.h"
-#include "actor/script/script_actors.h"
-#include "db/database.h"
 #include "hash/murmur2.h"
 #include "ipc_structs.h"
 #include "map/map_runtime_social.h"
@@ -26,72 +24,11 @@
 namespace
 {
 
-class CaravanGuideCatalog
-{
-public:
-    explicit CaravanGuideCatalog(bool enabled)
-    {
-        if (!enabled)
-        {
-            return;
-        }
-        static_cast<void>(bahamut::test::ProductionMapStaticData());
-        classInserted_ = bahamut::db::PreparedStmt(
-                             "INSERT INTO actor_class (id, class_path, property_flags, event_conditions) "
-                             "VALUES (?, '/Chara/Npc/Populace/PopulaceCaravanGuide', 1, ?)",
-                             kId,
-                             std::string(R"({"talkEventConditions":[{"unknown1":4,"unknown2":0,"conditionName":"talkDefault"}]})")) != nullptr;
-        if (classInserted_)
-        {
-            graphicInserted_ = bahamut::db::PreparedStmt("INSERT INTO actor_class_graphic (id) VALUES (?)", kId) != nullptr;
-        }
-        if (graphicInserted_)
-        {
-            const auto spawn = bahamut::db::PreparedStmt(
-                "INSERT INTO actor_spawn_locations (id, actor_class_id, unique_id, zone_id, position_x, position_y, position_z, rotation) "
-                "SELECT ?, ?, 'Test_Caravan_Guide', zone_id, position_x, position_y, position_z, rotation "
-                "FROM actor_spawn_locations WHERE zone_id = 130 AND unique_id = 'Storm_Friont' AND private_area_name = ''",
-                kId,
-                kId);
-            spawnInserted_ = spawn != nullptr && spawn->RowsAffected() == 1;
-        }
-    }
-
-    CaravanGuideCatalog(const CaravanGuideCatalog&)            = delete;
-    CaravanGuideCatalog& operator=(const CaravanGuideCatalog&) = delete;
-
-    ~CaravanGuideCatalog()
-    {
-        if (spawnInserted_)
-        {
-            static_cast<void>(bahamut::db::PreparedStmt("DELETE FROM actor_spawn_locations WHERE id = ?", kId));
-        }
-        if (graphicInserted_)
-        {
-            static_cast<void>(bahamut::db::PreparedStmt("DELETE FROM actor_class_graphic WHERE id = ?", kId));
-        }
-        if (classInserted_)
-        {
-            static_cast<void>(bahamut::db::PreparedStmt("DELETE FROM actor_class WHERE id = ?", kId));
-        }
-    }
-
-private:
-    // High fixture ids keep the temporary catalog rows clear of production rows.
-    static constexpr std::uint32_t kId              = 4230000000U;
-    bool                           classInserted_   = false;
-    bool                           graphicInserted_ = false;
-    bool                           spawnInserted_   = false;
-};
-
 class CaravanRun
 {
-    CaravanGuideCatalog guideCatalog_;
-
 public:
-    explicit CaravanRun(bool bindGuide = true)
-    : guideCatalog_(bindGuide)
-    , app(bahamut::test::ProductionMapStaticData())
+    CaravanRun()
+    : app(bahamut::test::ProductionMapStaticData())
     , player(app, 0x100)
     {
         bahamut::test::PlayerSpec spec;
@@ -108,11 +45,6 @@ public:
         app.Runtime().EnableAchievementLookup();
         manager = bahamut::test::ProductionScriptActorId(130, "Storm_Friont");
         REQUIRE(manager != 0);
-        if (bindGuide)
-        {
-            guide = bahamut::test::ProductionScriptActorId(130, "Test_Caravan_Guide");
-            REQUIRE(guide != 0);
-        }
     }
 
     bahamut::map::MapSession& Session()
@@ -214,20 +146,45 @@ public:
         Tick(8000);
         ClearWave();
         Tick(8000);
-        REQUIRE_FALSE(Running());
+        REQUIRE(Running());
+        Leader();
     }
 
-    void Claim(bahamut::test::TestPlayer& claimant)
+    const bahamut::map::MapContentActorState& Leader()
     {
-        REQUIRE(guide != 0);
-        REQUIRE(claimant.StartEvent(guide, "talkDefault", 1).succeeded);
-        REQUIRE(claimant.UpdateEvent().succeeded);
+        for (const auto& actor : Area().spawnedActors)
+        {
+            if (actor.uniqueId == "Caravan_Leader")
+            {
+                return actor;
+            }
+        }
+        FAIL("caravan has no leader");
+        return Area().spawnedActors.front();
+    }
+
+    // Lets the clock close a successful run, then lands the owner.
+    void RunOutClock()
+    {
+        Tick(300000);
+        REQUIRE_FALSE(Running());
+        REQUIRE(player.CompleteZoneIn().succeeded);
+    }
+
+    // Talks to the leader. Answering the return prompt with yes leaves the area.
+    bahamut::test::EventCallResult Claim(bahamut::test::TestPlayer& claimant, bool leave = false)
+    {
+        const auto leader = Leader().actorId;
+        REQUIRE(claimant.StartEvent(leader, "talkDefault", 1).succeeded);
+        const std::vector<std::uint8_t> answer{ 0, 0, 0, 0, static_cast<std::uint8_t>(leave ? 1 : 2) };
+        auto                            answered = claimant.UpdateEvent(0, std::nullopt, answer);
+        REQUIRE(answered.succeeded);
+        return answered;
     }
 
     bahamut::test::TestApplication app;
     bahamut::test::TestPlayer      player;
     std::uint32_t                  manager = 0;
-    std::uint32_t                  guide   = 0;
     std::uint64_t                  now     = 1000;
 };
 
@@ -285,6 +242,8 @@ TEST_CASE("Caravan steps open, resolve and never repeat", "[map][caravan][lua][d
         CHECK(drain().empty());
         run.Tick(8000);
         CHECK(drain() == Steps{ 80 });
+        run.Tick(300000);
+        CHECK(drain().empty());
     }
     SECTION("destroyed escort")
     {
@@ -370,52 +329,59 @@ TEST_CASE("Caravan manager starts and advances an owned escort", "[map][caravan]
     CHECK(run.Area().spawnedActors.size() == 2);
 }
 
-TEST_CASE("Caravan guide claims cargo once after success", "[map][caravan][lua][database][map-runtime-caravan]")
+TEST_CASE("Caravan leader pays cargo once and returns a player on request", "[map][caravan][lua][database][map-runtime-caravan]")
 {
     CaravanRun run;
     run.Start();
     const auto escort = run.Escort();
-    run.Tick(8000);
-    run.ClearWave();
-    run.Tick(8000);
-    run.ClearWave();
     const auto before = run.Experience();
-    run.Tick(8000);
-    CHECK_FALSE(run.Running());
+    run.Succeed();
+    CHECK(run.Leader().actorClassId == 1500290U);
+    CHECK(run.player.CurrentPrivateAreaName() == "SimpleContentCaravan");
     CHECK(run.Experience() == before);
     REQUIRE(run.Session().pendingCaravanResult);
     CHECK(run.Session().pendingCaravanResult->cargo == 9);
     CHECK(run.Cargo() == 0);
-    CHECK(run.app.Runtime().Mobs().Get(escort) == nullptr);
-    run.Tick(1000);
-    CHECK(run.Experience() == before);
-    CHECK(run.player.CurrentPrivateAreaName().empty());
-    REQUIRE(run.player.CompleteZoneIn().succeeded);
+
     run.Claim(run.player);
     CHECK_FALSE(run.Session().pendingCaravanResult);
     for (std::uint32_t id = 1558; id <= 1562; ++id)
     {
         CHECK(run.Cargo(id) == 9);
     }
-    CHECK(run.Experience() == before);
-    run.Claim(run.player);
-    CHECK(run.Cargo() == 9);
-}
+    run.Tick(1000);
+    CHECK(run.Running());
+    CHECK(run.player.CurrentPrivateAreaName() == "SimpleContentCaravan");
 
-TEST_CASE("Production caravans leave cargo pending without a guide", "[map][caravan][lua][database][map-runtime-caravan]")
-{
-    CaravanRun run(false);
-    const auto actors = bahamut::map::QueryScriptActors{}.GetActorSpawnDefinitions(bahamut::test::ProductionZoneRegistry());
-    REQUIRE(actors.Succeeded());
-    CHECK(std::none_of(actors.definitions.begin(), actors.definitions.end(), [](const auto& actor)
-                       {
-                           return actor.classPath.ends_with("/PopulaceCaravanGuide");
-                       }));
-    run.Start();
-    run.Succeed();
-    REQUIRE(run.player.CompleteZoneIn().succeeded);
+    const auto director = run.Area().directorActorId;
+    const auto left     = run.Claim(run.player, true);
+    CHECK(run.Cargo() == 9);
+    CHECK(run.Experience() == before);
+    CHECK(run.player.CurrentPrivateAreaName().empty());
+    const auto landed = run.player.CompleteZoneIn();
+    REQUIRE(landed.succeeded);
+    // The public zone-in must not bring the caravan Director back.
+    for (const auto* packets : { &left.clientSends, &left.zoneInClientSends, &landed.clientSends, &landed.zoneInClientSends })
+    {
+        CHECK(std::none_of(packets->begin(), packets->end(), [director](const auto& packet)
+                           {
+                               return packet.opcode == static_cast<std::uint16_t>(bahamut::protocol::MapServerOpcode::ActorInstantiate) &&
+                                      packet.sourceId == director;
+                           }));
+    }
     run.Tick(1000);
     CHECK_FALSE(run.Running());
+    CHECK(run.app.Runtime().Mobs().Get(escort) == nullptr);
+}
+
+TEST_CASE("Caravan success keeps the area open until the clock runs out", "[map][caravan][lua][database][map-runtime-caravan]")
+{
+    CaravanRun run;
+    run.Start();
+    run.Succeed();
+    run.Tick(1000);
+    CHECK(run.Running());
+    run.RunOutClock();
     CHECK(run.player.CurrentPrivateAreaName().empty());
     REQUIRE(run.Session().pendingCaravanResult);
     CHECK(run.Session().pendingCaravanResult->cargo == 9);
@@ -426,7 +392,6 @@ TEST_CASE("Production caravans leave cargo pending without a guide", "[map][cara
     }
     run.Start();
     run.Succeed();
-    REQUIRE(run.player.CompleteZoneIn().succeeded);
     REQUIRE(run.Session().pendingCaravanResult);
     CHECK(run.Session().pendingCaravanResult->cargo == 18);
     CHECK_FALSE(run.Session().pendingCaravanResult->achievementTargets);
@@ -442,7 +407,6 @@ TEST_CASE("Caravan cargo claims complete achievement tiers", "[map][caravan][lua
     REQUIRE(bahamut::map::SaveCharacterAchievementProgress(0x100, seed).save.Succeeded());
     run.Start();
     run.Succeed();
-    REQUIRE(run.player.CompleteZoneIn().succeeded);
     run.Claim(run.player);
     CHECK(run.Cargo(id) == thresholds[tier]);
     const auto summary = bahamut::map::GetAchievementSummary(0x100);
@@ -464,7 +428,6 @@ TEST_CASE("Caravan retry reuses cargo targets after an uncertain save", "[map][c
         saved[index] = { 1558 + static_cast<std::uint32_t>(index), 9, 0, 0, false };
     }
     REQUIRE(bahamut::map::SaveCharacterAchievementProgress(0x100, saved).save.Succeeded());
-    REQUIRE(run.player.CompleteZoneIn().succeeded);
     run.Claim(run.player);
     CHECK_FALSE(run.Session().pendingCaravanResult);
     for (std::uint32_t id = 1558; id <= 1562; ++id)
@@ -480,7 +443,6 @@ TEST_CASE("Caravan disconnect drops unclaimed results and retains claimed cargo"
     run.Start();
     run.Succeed();
     REQUIRE(run.Session().pendingCaravanResult);
-    REQUIRE(run.player.CompleteZoneIn().succeeded);
     if (claim)
     {
         run.Claim(run.player);
@@ -653,6 +615,7 @@ TEST_CASE("Caravan party participants share rewards and teardown", "[map][carava
             run.ClearWave();
             run.Tick(8000);
             CHECK(drain() == Steps{ 80 });
+            run.Tick(300000);
         }
         SECTION("failure with the member down")
         {
@@ -668,19 +631,40 @@ TEST_CASE("Caravan party participants share rewards and teardown", "[map][carava
         auto* member = run.app.Runtime().Sessions().GetSession(0x200);
         REQUIRE(member != nullptr);
         run.Succeed();
-        CHECK_FALSE(run.Running());
-        CHECK_FALSE(member->contentParticipation.has_value());
+        CHECK(member->contentParticipation.has_value());
         REQUIRE(member->pendingCaravanResult);
         CHECK(member->pendingCaravanResult->cargo == 9);
         CHECK(run.Cargo(1558, 0x200) == 0);
-        REQUIRE(helper.CompleteZoneIn().succeeded);
         run.Claim(helper);
         CHECK_FALSE(member->pendingCaravanResult);
         CHECK(run.Cargo(1558, 0x200) == 9);
         CHECK(run.Cargo() == 0);
         REQUIRE(run.Session().pendingCaravanResult);
+        run.Claim(helper, true);
+        CHECK_FALSE(member->contentParticipation.has_value());
+        CHECK(helper.CurrentPrivateAreaName().empty());
         run.Tick(1000);
+        CHECK(run.Running());
         CHECK(run.Cargo(1558, 0x200) == 9);
+    }
+    SECTION("the owner leaving keeps a participant at the leader")
+    {
+        auto* member = run.app.Runtime().Sessions().GetSession(0x200);
+        REQUIRE(member != nullptr);
+        run.Succeed();
+        run.Claim(run.player, true);
+        CHECK(run.player.CurrentPrivateAreaName().empty());
+        REQUIRE(run.player.CompleteZoneIn().succeeded);
+        run.Tick(1000);
+        CHECK(run.Running());
+        CHECK(member->contentParticipation.has_value());
+        CHECK(helper.CurrentPrivateAreaName() == "SimpleContentCaravan");
+        run.Claim(helper, true);
+        CHECK(run.Cargo(1558, 0x200) == 9);
+        CHECK(helper.CurrentPrivateAreaName().empty());
+        REQUIRE(helper.CompleteZoneIn().succeeded);
+        run.Tick(1000);
+        CHECK_FALSE(run.Running());
     }
     SECTION("pending owner and participant cargo accumulate on another escort")
     {
@@ -691,7 +675,7 @@ TEST_CASE("Caravan party participants share rewards and teardown", "[map][carava
         REQUIRE(member->pendingCaravanResult);
         CHECK(run.Session().pendingCaravanResult->cargo == 9);
         CHECK(member->pendingCaravanResult->cargo == 9);
-        REQUIRE(run.player.CompleteZoneIn().succeeded);
+        run.RunOutClock();
         REQUIRE(helper.CompleteZoneIn().succeeded);
         run.Start();
         REQUIRE(helper.CompleteZoneIn().succeeded);
@@ -702,8 +686,6 @@ TEST_CASE("Caravan party participants share rewards and teardown", "[map][carava
         CHECK(member->pendingCaravanResult->cargo == 18);
         CHECK_FALSE(run.Session().pendingCaravanResult->achievementTargets);
         CHECK_FALSE(member->pendingCaravanResult->achievementTargets);
-        REQUIRE(run.player.CompleteZoneIn().succeeded);
-        REQUIRE(helper.CompleteZoneIn().succeeded);
         run.Claim(run.player);
         run.Claim(helper);
         CHECK_FALSE(run.Session().pendingCaravanResult);

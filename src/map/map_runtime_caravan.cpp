@@ -26,7 +26,6 @@ constexpr std::string_view kCaravanAreaName = "SimpleContentCaravan";
 // Step values: xivl-client-scripts:docs/director-duty-presentation.md, Caravan escort steps.
 constexpr std::uint8_t kCaravanStepCommence = 40;
 constexpr std::uint8_t kCaravanStepEscort   = 70;
-constexpr std::uint8_t kCaravanStepSuccess  = 80;
 constexpr std::uint8_t kCaravanStepFailure  = 90;
 
 [[nodiscard]] std::optional<protocol::SubPacket> buildCaravanStepPacket(
@@ -55,7 +54,6 @@ bool MapRuntime::ApplyLuaCaravan(
     MapSession* session = sessions_.GetSession(status.sessionId);
     if (action.kind == MapLuaRuntimeActionKind::PlayerClaimCaravanReward)
     {
-        // No production actor is bound to the guide yet, so pending cargo remains unclaimed.
         if (session == nullptr || !session->character || action.actorId != session->ActorId() || !HasCurrentEvent(*session))
         {
             return FailLuaAction(result, status, "Caravan claim ownership");

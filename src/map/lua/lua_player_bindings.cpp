@@ -153,7 +153,8 @@ struct TrustDispatchView
            name == "cancelActiveFishingSession" ||
            name == "findNearestGatheringPoint" ||
            name == "showGatheringPointHint" ||
-           name == "showFishingAreaHint";
+           name == "showFishingAreaHint" ||
+           name == "sendGatheredItemLines";
 }
 
 } // namespace
@@ -503,7 +504,8 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
                  "cancelActiveFishingSession",
                  "findNearestGatheringPoint",
                  "showGatheringPointHint",
-                 "showFishingAreaHint" })
+                 "showFishingAreaHint",
+                 "sendGatheredItemLines" })
         {
             method(name);
         }
@@ -3676,6 +3678,7 @@ constexpr std::string_view kResolverDeclaredMethods[] = {
     "findNearestGatheringPoint",
     "showGatheringPointHint",
     "showFishingAreaHint",
+    "sendGatheredItemLines",
 };
 
 } // namespace

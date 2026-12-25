@@ -1,5 +1,6 @@
 #include "map_runtime.h"
 
+#include "actor/system_actor_spawn.h"
 #include "battle/combat_status.h"
 #include "data/enums/status_effect.h"
 #include "gathering/pool_quest_gate.h"
@@ -16,6 +17,8 @@
 #include "protocol/game/s2c/0x00cb_remove_actor.h"
 #include "protocol/game/s2c/0x0133_user_data.h"
 #include "protocol/game/s2c/0x0134_set_actor_state.h"
+#include "protocol/game/s2c/game_message_variants.h"
+#include "protocol/game/support/lua_params.h"
 #include "protocol/sub_packet.h"
 #include "quest_journal.h"
 
@@ -1989,6 +1992,44 @@ using runtime_detail::SelectFishingBait;
                                         : static_cast<int>(DolUnsigned<std::uint8_t>(arguments[1]).value_or(10));
             const bool exactGrade = arguments.size() > 2 && DolFlag(arguments[2]);
             return MakeFishingAreaHint(*runtime, session, maxGrade, exactGrade);
+        }
+
+        // xivl-captures:derived/payload_samples.json samples.s2c 0x0169 40302 and 40303, 0x0168 25049
+        if (method == "sendGatheredItemLines")
+        {
+            if (arguments.size() != 4)
+            {
+                return boolValue(false);
+            }
+            const auto textId   = DolUnsigned<std::uint16_t>(arguments[0]);
+            const auto itemId   = DolUnsigned<std::uint32_t>(arguments[1]);
+            const auto quantity = DolUnsigned<std::uint32_t>(arguments[2]);
+            const auto quality  = DolUnsigned<std::uint8_t>(arguments[3]);
+            if (!textId || !itemId || !quantity || !quality)
+            {
+                return boolValue(false);
+            }
+            // INFERRED: the trailing integer equalled the item quality in every captured sample.
+            std::vector<std::uint8_t> obtained;
+            protocol::game::support::AppendLuaActor(obtained, character.id);
+            protocol::game::support::AppendLuaItem(obtained, *itemId, *quantity, *quality);
+            protocol::game::support::AppendLuaInt32(obtained, *quality);
+            protocol::game::support::AppendLuaEnd(obtained);
+            std::vector<std::uint8_t> item;
+            protocol::game::support::AppendLuaItem(item, *itemId, *quantity, *quality);
+            protocol::game::support::AppendLuaEnd(item);
+            const auto send = [&session](std::uint16_t line, std::uint8_t log, std::span<const std::uint8_t> params)
+            {
+                if (auto packet = protocol::map::BuildGameMessageWithoutActorPacket(kWorldMasterActorId, kWorldMasterActorId, line, log, params))
+                {
+                    session.pendingClientSends.push_back(std::move(*packet));
+                }
+            };
+            constexpr std::uint8_t  kMessageTypeGathering = 72;
+            constexpr std::uint16_t kObtainGatheredItem   = 25049;
+            send(*textId, kMessageTypeGathering, obtained);
+            send(kObtainGatheredItem, static_cast<std::uint8_t>(protocol::map::kMessageTypeSystem), item);
+            return boolValue(true);
         }
 
         if (method == "isFishingEnabled")

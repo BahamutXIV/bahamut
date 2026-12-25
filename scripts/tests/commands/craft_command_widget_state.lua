@@ -187,8 +187,8 @@ describe('Craft command start-widget state isolation', function()
 
                 return true
             end,
-            sendGameMessage = function(_self, _source, textId, _messageType, ...)
-                table.insert(rec.messages, { textId = textId, arguments = { ... } })
+            sendGameMessage = function(_self, _source, textId, messageType, ...)
+                table.insert(rec.messages, { textId = textId, messageType = messageType, arguments = { ... } })
                 table.insert(rec.actionOrder, textId)
             end,
             sendMessage = function(_self, messageType, sender, message)
@@ -331,6 +331,8 @@ describe('Craft command start-widget state isolation', function()
         assert(#rec.messages > 0
             and rec.messages[#rec.messages].textId == bahamut.gameMessage.ITEM_CREATED,
             'the result message should follow the accepted transaction')
+        assert(rec.messages[#rec.messages].messageType == 70,
+            'the synthesis result should use the synthesis log type')
         local inventoryIndex, resultIndex, recentIndex, awardedIndex, expIndex
         for index, action in ipairs(rec.actionOrder) do
             if action == 'inventory' then inventoryIndex = index end
@@ -1638,6 +1640,10 @@ describe('Craft command start-widget state isolation', function()
         assert(closeIndex ~= nil and inventoryIndex ~= nil and resultIndex ~= nil and
             closeIndex < inventoryIndex and inventoryIndex < resultIndex,
             'the start widget should close before dye operation and result presentation')
+        for _, message in ipairs(rec.messages) do
+            assert(message.textId ~= bahamut.gameMessage.ITEM_CREATED or message.messageType == 70,
+                'the dye result should use the synthesis log type')
+        end
         assert(rec.actionOrder[1] == 'close_widget' and rec.ended == true and
             rec.states[#rec.states] == 0 and rec.musicReset == true,
             'dye success should close the start widget and restore the event state')

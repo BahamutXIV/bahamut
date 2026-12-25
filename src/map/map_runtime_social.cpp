@@ -180,7 +180,8 @@ bool MapRuntime::ApplyPlayerChatDispatch(
 
     const std::uint32_t messageType = session->lastChatLogType;
     if (messageType != protocol::map::kMessageTypeSay &&
-        messageType != protocol::map::kMessageTypeShout)
+        messageType != protocol::map::kMessageTypeShout &&
+        messageType != protocol::map::kMessageTypeCustomEmote)
     {
         return true;
     }
@@ -198,10 +199,11 @@ bool MapRuntime::ApplyPlayerChatDispatch(
         return false;
     }
 
+    // Custom emotes carry as far as Say, a CALIBRATION radius.
     const std::optional<CharacterPosition> sourcePosition =
-        messageType == protocol::map::kMessageTypeSay
-            ? std::optional<CharacterPosition>(character.position)
-            : std::nullopt;
+        messageType == protocol::map::kMessageTypeShout
+            ? std::nullopt
+            : std::optional<CharacterPosition>(character.position);
     BroadcastToZone(
         character.EffectiveZoneId(),
         { std::move(*message) },

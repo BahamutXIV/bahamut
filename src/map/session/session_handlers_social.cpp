@@ -193,7 +193,8 @@ MapSessionPlan MapSessionContainer::ApplyChat(const protocol::SubPacket& subPack
 
     const bool isCommand = parsed.packet->message.starts_with(kGmCommandPrefix);
     const bool isBroadcast =
-        parsed.packet->logType == protocol::map::kMessageTypeSay || parsed.packet->logType == protocol::map::kMessageTypeShout;
+        parsed.packet->logType == protocol::map::kMessageTypeSay || parsed.packet->logType == protocol::map::kMessageTypeShout ||
+        parsed.packet->logType == protocol::map::kMessageTypeCustomEmote;
 
     found->second.lastChatUnknown        = parsed.packet->unknown;
     found->second.lastChatX              = parsed.packet->x;

@@ -8,6 +8,7 @@
 #include "map/map_runtime_movement.h"
 #include "map_runtime_tests_common.h"
 #include "settings.h"
+#include "zone/zone_in.h"
 
 #include <algorithm>
 #include <array>

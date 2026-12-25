@@ -3900,6 +3900,9 @@ TEST_CASE("Hidden gear reaches self and peers and survives a reload", "[map][map
 TEST_CASE("Display command 12013 hides the requested part", "[map][lua][map-runtime-session]")
 {
     using namespace bahamut::map;
+    using bahamut::test::map_lua_runtime::ProcessClientSubPacket;
+    using bahamut::test::map_lua_runtime::ProjectScriptsRoot;
+    using bahamut::test::map_lua_runtime::ProjectStaticActors;
     const CharacterCore                                       character = MakeCharacter();
     bahamut::tests::harness::ScopedCharacterInterfaceDatabase database(character);
     database.db.onUpdate(std::string(kSaveGearVisibilitySql), 1);
@@ -3914,7 +3917,7 @@ TEST_CASE("Display command 12013 hides the requested part", "[map][lua][map-runt
     const auto              request        = [&](std::int32_t part, std::int32_t hidden)
     {
         const auto packet = BuildEventStartPacket(
-            0x100, 0x100, commandActorId, 0U, 0U, 0U, "commandRequest", LuaNumberTail({ part, hidden }));
+            0x100, 0x100, commandActorId, 0U, 0U, 0U, "commandRequest", bahamut::tests::harness::LuaNumberTail({ part, hidden }));
         REQUIRE(packet.has_value());
         const auto result = ProcessClientSubPacket(runtime, *packet);
         INFO(result.luaRuntimeStatus.message);

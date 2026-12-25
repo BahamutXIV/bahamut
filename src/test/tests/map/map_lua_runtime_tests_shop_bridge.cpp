@@ -1821,7 +1821,7 @@ TEST_CASE("Black Marketeer refuses a held aetherpass without a charge", "[map][m
     bahamut::map::MapSession           session = MakeGcShopSession(0, 500000, 0);
     bahamut::map::CharacterItemPackage keyItems;
     keyItems.packageId = bahamut::map::kCharacterItemPackageKeyItems;
-    keyItems.items.push_back(MakeInventoryItem(0x600002, 2001015, 1));
+    keyItems.items.push_back(MakeInventoryItem(0x600002, 2001014, 1));
     session.character->itemPackages.push_back(std::move(keyItems));
     bahamut::tests::harness::ScopedCharacterInterfaceDatabase characterInterface(*session.character);
     bahamut::lua::LuaHost                                     host(ProjectScriptsRoot());
@@ -1846,7 +1846,7 @@ TEST_CASE("Black Marketeer refuses a held aetherpass without a charge", "[map][m
     }
 
     std::optional<bahamut::protocol::SubPacket> buyUpdate =
-        BuildEventUpdatePacket(0x100, actorId, 0x413, 0x513, 0x613, 3, LuaNumberTail({ 0, 2301 }));
+        BuildEventUpdatePacket(0x100, actorId, 0x413, 0x513, 0x613, 3, LuaNumberTail({ 0, 1301 }));
     BAHAMUT_REQUIRE(buyUpdate.has_value(), "gil shop buy packet should build");
     bahamut::map::MapRuntimeResult buyResult =
         ProcessClientSubPacket(runtime, *buyUpdate);

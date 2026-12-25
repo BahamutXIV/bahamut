@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "harness/require.h"
+#include "map_settings.h"
 #include "zone/aetheryte_spawn.h"
 
 namespace
@@ -158,6 +159,35 @@ TEST_CASE("Favored camps cost half the anima", "[map][aetheryte-spawn-registry]"
     BAHAMUT_REQUIRE(bahamut::map::GetAetheryteTravelCost(character, 1280121U) == 0U, "a favored free camp should stay free");
     BAHAMUT_REQUIRE(bahamut::map::GetAetheryteTravelCost(character, 1280003U) == 4U, "another variable should not favor a camp");
     BAHAMUT_REQUIRE(bahamut::map::GetAetheryteTravelCost(character, 1280002U, 1280007U) == 1U, "gate travel into a favored camp should still cost one anima");
+}
+
+TEST_CASE("Calamity mode frees five more camps", "[map][aetheryte-spawn-registry]")
+{
+    const bahamut::map::MapSettings prior    = bahamut::map::ActiveMapSettings();
+    bahamut::map::MapSettings       settings = prior;
+    bahamut::map::CharacterCore     character;
+    character.currentZoneId = 230U;
+    character.vars          = { { "favoredAetheryte1", 1280032, 0U } };
+
+    settings.calamityMode = true;
+    bahamut::map::SetActiveMapSettings(settings);
+    for (const std::uint32_t destination : { 1280032U, 1280034U, 1280064U, 1280065U, 1280092U, 1280035U, 1280094U, 1280095U, 1280121U, 1280122U })
+    {
+        CHECK(bahamut::map::GetAetheryteTravelCost(character, destination) == 0U);
+    }
+    CHECK(bahamut::map::GetAetheryteTravelCost(character, 1280002U) == 4U);
+    CHECK(bahamut::map::GetAetheryteTravelCost(character, 1280031U) == 3U);
+    CHECK(bahamut::map::GetAetheryteTravelCost(character, 1280002U, 1280007U) == 1U);
+
+    settings.calamityMode = false;
+    bahamut::map::SetActiveMapSettings(settings);
+    CHECK(bahamut::map::GetAetheryteTravelCost(character, 1280032U) == 3U);
+    for (const std::uint32_t destination : { 1280034U, 1280064U, 1280065U, 1280092U })
+    {
+        CHECK(bahamut::map::GetAetheryteTravelCost(character, destination) == 6U);
+    }
+    CHECK(bahamut::map::GetAetheryteTravelCost(character, 1280094U) == 0U);
+    bahamut::map::SetActiveMapSettings(prior);
 }
 
 } // namespace

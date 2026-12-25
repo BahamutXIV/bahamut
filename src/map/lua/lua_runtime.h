@@ -652,6 +652,7 @@ enum class MapLuaRuntimeActionKind
     PlayerSetNpcLinkshellState,
     PlayerSimulateBattleNpcKill,
     ReloadScriptFile,
+    PlayerSetCalamityMode,
     PlayerLogout,
     PlayerQuitGame,
     PlayerSetMountState,
@@ -1058,7 +1059,8 @@ struct MapLuaRuntimeAction
     std::uint16_t        musicTrackMode  = 1;
     bool                 resetMusic      = false;
     std::string          reloadScriptPath;
-    std::uint8_t         mountState = 0;
+    bool                 calamityMode = false;
+    std::uint8_t         mountState   = 0;
     std::optional<float> movementSpeed;
     float                stopSpeed             = 0.0F;
     float                walkSpeed             = 0.0F;

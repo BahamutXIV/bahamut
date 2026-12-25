@@ -329,6 +329,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field isReadyForPositionChange fun(): boolean
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field isSceneCancelled fun(): boolean # Whether the last client reply of the current event cancelled or refused its call.
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field isTradeAccepted fun(): boolean
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field isTrading fun(): boolean

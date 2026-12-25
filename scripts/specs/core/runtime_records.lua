@@ -32,6 +32,8 @@
 ---@field npcRepairPrice integer NPC repair price in gil, 0 when the row is not repairable.
 ---@field repairItem integer Repair material item identifier, 0 when the row has none.
 ---@field repairItemQuantity integer Repair material count.
+---@field repairSkill integer Class that repairs the item, 0 when the row has none.
+---@field repairLevel integer Level of that class needed to repair.
 
 -- Source: src/common/lua/lua_host.cpp PushGuildleveEntry
 ---@class BahamutGuildleveRecord

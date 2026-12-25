@@ -535,6 +535,44 @@ static EventResultProbe RunEventResultProbe(std::int32_t choice)
     return probe;
 }
 
+// Parks a talk on a client call, answers it with the given kind word and
+// returns what the resumed script read from player:isSceneCancelled().
+static std::optional<double> RunSceneCancelProbe(std::uint32_t kind)
+{
+    bahamut::map::MapSession fixtureSession = MakeSession();
+    bahamut::test::TestChar  characterFixture =
+        bahamut::test::TestChar::Create(*fixtureSession.character);
+    bahamut::map::ZoneRegistry zoneRegistry = MakeZoneRegistry();
+    bahamut::lua::LuaHost      host(EventResultScriptsRoot());
+
+    const std::uint32_t                                     npcActorId         = bahamut::map::MakeNpcActorId(23001, 13);
+    const std::vector<bahamut::map::MapLuaStaticActorEntry> scriptActorEntries = {
+        { npcActorId,
+          "scene_cancel",
+          1000457,
+          "chara/npc/populace/PopulaceSceneCancelProbe",
+          "PopulaceSceneCancelProbe" }
+    };
+    bahamut::map::LuaHostMapRuntime luaRuntime(host, {}, scriptActorEntries);
+    luaRuntime.SetMobSpawnPoints(ProductionMobSpawnPoints());
+    bahamut::map::SeededMapRuntime runtime(zoneRegistry, luaRuntime);
+    runtime.SetMobSpawnPoints(ProductionMobSpawnPoints());
+
+    std::optional<bahamut::protocol::SubPacket> eventStart =
+        BuildEventStartPacket(0x100, npcActorId, npcActorId, 0x410, 0x510, 1, "talkDefault", { 0x0F });
+    std::optional<bahamut::protocol::SubPacket> eventUpdate =
+        BuildEventUpdatePacket(0x100, npcActorId, 0x411, kind, 0x611, 1, { 0x0F });
+    if (!eventStart.has_value() || !eventUpdate.has_value() ||
+        !runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ 0x100, true }).Succeeded() ||
+        !ProcessClientSubPacket(runtime, *eventStart).Succeeded() ||
+        !ProcessClientSubPacket(runtime, *eventUpdate).Succeeded())
+    {
+        return std::nullopt;
+    }
+
+    return host.GetGlobalNumber("SCENE_CANCEL_PROBE_SEEN");
+}
+
 // Routes a real packet through a PopulaceStandard-shaped template into the
 // production quest_dispatch, so the recorded value is the trailing result a
 // registered section's completion handler actually received.
@@ -1669,6 +1707,14 @@ TEST_CASE("Map runtime derives quest ENPCs after a same-dispatch transition", "[
     BAHAMUT_REQUIRE(probe.derivedPhase.has_value(), "ENpc drain-order probe should run onStateChange for the re-derivation");
     BAHAMUT_REQUIRE((probe.derivedPhase.has_value() && NearlyEqual(*probe.derivedPhase, 35.0)), "quest:updateENpcs() must re-derive from the phase its own dispatch transitioned to");
     BAHAMUT_REQUIRE((probe.ydaFlag.has_value() && *probe.ydaFlag == 1), "the re-derived ENpc marker must be the post-transition one");
+}
+
+TEST_CASE("a cancel kind word resumes the script with a cancelled scene", "[map][map-lua-runtime-event]")
+{
+    const std::optional<double> completed = RunSceneCancelProbe(0);
+    const std::optional<double> cancelled = RunSceneCancelProbe(1);
+    BAHAMUT_REQUIRE((completed.has_value() && NearlyEqual(*completed, 0.0)), "a completion reply should not read as cancelled");
+    BAHAMUT_REQUIRE((cancelled.has_value() && NearlyEqual(*cancelled, 1.0)), "kind 1 should resume the script and read as cancelled");
 }
 
 TEST_CASE("Map runtime exposes the event result to content", "[map][map-lua-runtime-event]")

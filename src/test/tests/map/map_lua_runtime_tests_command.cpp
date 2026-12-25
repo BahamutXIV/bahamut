@@ -3282,6 +3282,8 @@ struct LandStatusProbe
     std::size_t expectedStrikes = 5;
     // Item-selection draw for every strike.
     double selectionDraw = 0.0;
+    // Aim slider answer, 0 to 100. Notch s of a sweet spot is aim 50 + 10s.
+    std::int32_t aim = 50;
     // Replaces the second gauge reading; the fixture default is average play.
     std::optional<std::int32_t> strikeGauge;
     // Sends no second gauge reading at all.
@@ -4231,7 +4233,7 @@ static void RunLandGatheringProductionCommand(
             {
                 std::vector<std::uint8_t> beginReply;
                 AppendLuaNumber(beginReply, inputBegin);
-                AppendLuaNumber(beginReply, 50);
+                AppendLuaNumber(beginReply, statusProbe != nullptr ? statusProbe->aim : 50);
                 AppendLuaBoolean(beginReply, true);
                 AppendLuaEnd(beginReply);
                 BAHAMUT_REQUIRE(reply(beginReply).Succeeded(), "land menu choice should resume DummyCommand");
@@ -4830,6 +4832,51 @@ TEST_CASE("Land mining withholds quest finds while the A Piece of History gate i
 
     const WardShardProbe horizon = RunMineAuthoredPool(30081U, {}, 0.99);
     CheckMineAward(horizon, 10004009U);
+}
+
+// The node is the fixture's own. Its pool, class and command come from the authored point.
+TEST_CASE("Humblehearth and Treespeak pools give their catalyst through the land command", "[map][lua][gathering][database][map-lua-runtime-command]")
+{
+    const bool          logging  = GENERATE(true, false);
+    const std::uint32_t pointId  = logging ? 2963U : 3129U;
+    const std::uint32_t catalyst = logging ? 10013011U : 10013009U;
+    const auto          activity = bahamut::map::LoadActivityCatalogs();
+    REQUIRE((activity.Succeeded() && activity.gathering != nullptr));
+    const auto* point = activity.gathering->PointById(pointId);
+    REQUIRE(point != nullptr);
+    REQUIRE_FALSE(point->requiresTruth);
+    REQUIRE(point->placeId == (logging ? 2020U : 2028U));
+    REQUIRE(point->itemPoolId == (logging ? 20203U : 20281U));
+    REQUIRE(point->commandId == (logging ? bahamut::map::gathering::kCommandLog : bahamut::map::gathering::kCommandMine));
+
+    WardShardProbe ward;
+    ward.authoredPoolId = point->itemPoolId;
+    for (const auto& entry : activity.gathering->EntriesForPool(point->itemPoolId))
+    {
+        ward.rewardItems.push_back(MakeDolTestItem(entry.itemId, entry.itemName, "Normal/Material"));
+    }
+    LandStatusProbe probe;
+    // Catalysts need Fingerprints of the Gods and sit on sweet spot 5.
+    probe.statuses    = { { static_cast<std::uint32_t>(bahamut::StatusEffect::FingerprintsOfTheGods), 60U, 1U, 0U, 0U, 0U } };
+    probe.outcomeDraw = 0.0;
+    probe.aim         = 100;
+    RunLandGatheringProductionCommand(
+        static_cast<std::uint16_t>(point->commandId),
+        point->classId,
+        point->gatheringType,
+        logging ? 7020001U : 7010001U,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        LandGatheringToolFault::None,
+        &probe,
+        &ward);
+    CHECK(ward.liveItems == ward.savedItems);
+    CHECK(WardShardProbe::Count(ward.savedItems, catalyst) > 0U);
 }
 
 TEST_CASE("Land mining reaches quest finds through an open A Piece of History gate", "[map][lua][gathering][database][map-lua-runtime-command]")

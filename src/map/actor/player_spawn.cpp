@@ -493,7 +493,7 @@ PlayerSpawnPlan BuildInitialSelfPlayerSpawnPlan(
     }
 
     const PlayerSpeedProfile speed =
-        ProjectPlayerSpeedProfile(context.speedProfile, StatusPlayerSpeedMultiplier(character, context.speedMultiplier));
+        ProjectSelfPlayerSpeed(context.speedProfile, character, context.speedMultiplier);
     std::optional<protocol::SubPacket> speedPacket =
         protocol::map::BuildSetActorSpeedPacket(
             character.id,

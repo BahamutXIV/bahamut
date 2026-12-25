@@ -50,9 +50,18 @@ inline constexpr PlayerSpeedProfile kMountedPlayerSpeedProfile{
     return 1.0F;
 }
 
+// Daze is deliberately absent.
+[[nodiscard]] constexpr bool HoldsPlayerMovement(const std::uint32_t statusId) noexcept
+{
+    return statusId == static_cast<std::uint32_t>(bahamut::StatusEffect::Stun) ||
+           statusId == static_cast<std::uint32_t>(bahamut::StatusEffect::Petrification) ||
+           statusId == static_cast<std::uint32_t>(bahamut::StatusEffect::Sleep) ||
+           statusId == static_cast<std::uint32_t>(bahamut::StatusEffect::Bind);
+}
+
 [[nodiscard]] inline bool ChangesPlayerSpeed(const std::uint32_t statusId) noexcept
 {
-    return StatusPlayerSpeedFactor({ statusId, 0U, 0U, 0U, 2U, 0U }) != 1.0F;
+    return HoldsPlayerMovement(statusId) || StatusPlayerSpeedFactor({ statusId, 0U, 0U, 0U, 2U, 0U }) != 1.0F;
 }
 
 [[nodiscard]] inline float StatusPlayerSpeedMultiplier(const CharacterCore& character, float base) noexcept
@@ -100,6 +109,36 @@ inline constexpr PlayerSpeedProfile kMountedPlayerSpeedProfile{
         static_cast<float>(static_cast<double>(profile.run) * factor),
         static_cast<float>(static_cast<double>(profile.active) * factor)
     };
+}
+
+// Enduring March cancels Bind.
+[[nodiscard]] inline bool IsPlayerMovementHeld(const CharacterCore& character) noexcept
+{
+    bool held  = false;
+    bool bound = false;
+    bool march = false;
+    for (const auto& row : character.statusEffects)
+    {
+        const bool bind = row.statusId == static_cast<std::uint32_t>(bahamut::StatusEffect::Bind);
+        bound           = bound || bind;
+        march           = march || row.statusId == static_cast<std::uint32_t>(bahamut::StatusEffect::EnduringMarch);
+        held            = held || (!bind && HoldsPlayerMovement(row.statusId));
+    }
+    return held || (bound && !march);
+}
+
+// The holder's own client only.
+// CALIBRATION: the zero-speed hold has no retail evidence and its on-screen effect is unverified.
+[[nodiscard]] inline PlayerSpeedProfile ProjectSelfPlayerSpeed(
+    const PlayerSpeedProfile& profile,
+    const CharacterCore&      character,
+    const float               multiplier) noexcept
+{
+    if (IsPlayerMovementHeld(character))
+    {
+        return { 0.0F, 0.0F, 0.0F, 0.0F };
+    }
+    return ProjectPlayerSpeedProfile(profile, StatusPlayerSpeedMultiplier(character, multiplier));
 }
 
 } // namespace bahamut::map

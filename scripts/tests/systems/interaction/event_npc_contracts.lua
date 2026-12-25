@@ -45,20 +45,91 @@ local function loadTemplate(name, callClientFunction)
 end
 
 describe('Populace Caravan Adviser', function()
-    local function talk(menu, sale)
+    -- The real shop helper runs in a private table, so no shared one is replaced.
+    local function loadShop()
+        loadGameTables()
+
+        local tables = { shop = {} }
+        for _, name in ipairs({ 'item', 'inventoryLocation', 'invError', 'messageType', 'gameMessage' }) do
+            tables[name] = bahamut[name]
+        end
+
+        local chunk = assert(loadfile('scripts/globals/shop.lua'))
+        setfenv(chunk, setmetatable(
+            { bahamut = tables, getWorldMaster = function() return {} end },
+            { __index = _G }))
+        chunk()
+
+        return tables
+    end
+
+    local function talk(menu, sale, purse)
+        local tables = loadShop()
         local calls = {}
-        local entity = loadTemplate('PopulaceCaravanAdviser', function(_player, name)
+        local state = { gil = purse and purse.gil or 2250, greens = 0, messages = {} }
+        local entity = loadTemplate('PopulaceCaravanAdviser', function(_player, name, price)
             calls[#calls + 1] = name
             if name == 'adviserAsk' then
                 return menu
             elseif name == 'adviserSales' then
+                state.price = price
                 return sale
             end
         end)
-        entity.onEventStarted({ endEvent = function() calls[#calls + 1] = 'endEvent' end }, {}, 'talkDefault')
+        getfenv(entity.onEventStarted).bahamut = tables
 
-        return table.concat(calls, ' ')
+        local player =
+        {
+            getItemPackage = function(_, location)
+                return
+                {
+                    hasItem = function(_, id, quantity)
+                        return location == tables.inventoryLocation.CURRENCY and id == tables.item.GIL and
+                            state.gil >= quantity
+                    end,
+                    purchaseItem = function(_, id, quantity, quality, currency, price)
+                        assert(location == tables.inventoryLocation.NORMAL and id == tables.item.GYSAHL_GREENS)
+                        assert(quantity == 1 and quality == 1 and currency == tables.item.GIL)
+                        local status = purse and purse.status or tables.invError.SUCCESS
+                        if status == tables.invError.SUCCESS then
+                            state.gil = state.gil - price
+                            state.greens = state.greens + quantity
+                        end
+
+                        return status
+                    end,
+                }
+            end,
+            sendGameMessage = function(_, _, _, message) state.messages[#state.messages + 1] = message end,
+            endEvent = function() calls[#calls + 1] = 'endEvent' end,
+        }
+        entity.onEventStarted(player, {}, 'talkDefault')
+
+        return table.concat(calls, ' '), state, tables
     end
+
+    local refused = 'adviserAsk adviserSales adviserBuyNG endEvent'
+
+    it('sells one bunch of greens for 2250 gil', function()
+        local calls, state, tables = talk(2, 1, { gil = 2300 })
+        assert(calls == 'adviserAsk adviserSales adviserBuy endEvent', calls)
+        assert(state.price == 2250 and state.gil == 50 and state.greens == 1)
+        assert(state.messages[1] == tables.gameMessage.PURCHASE_ITEM)
+    end)
+
+    it('charges nothing when the player is short of gil', function()
+        local calls, state, tables = talk(2, 1, { gil = 2249 })
+        assert(calls == refused, calls)
+        assert(state.gil == 2249 and state.greens == 0)
+        assert(state.messages[1] == tables.gameMessage.NOT_ENOUGH_GIL)
+    end)
+
+    it('charges nothing when the greens cannot be held', function()
+        local calls, state, tables = talk(2, 1, { status = bahamut.invError.FULL })
+        assert(calls == refused, calls)
+        assert(state.gil == 2250 and state.greens == 0)
+        assert(state.messages[1] == tables.gameMessage.INVENTORY_FULL)
+    end)
 
     it('leaves a cancelled menu to the client close', function()
         assert(talk(nil) == 'adviserAsk endEvent')
@@ -70,9 +141,9 @@ describe('Populace Caravan Adviser', function()
     end)
 
     it('closes the turn for every sales answer', function()
-        assert(talk(2, 1) == 'adviserAsk adviserSales adviserBuy endEvent')
         for _, sale in ipairs({ 2, -3, 0 }) do
-            assert(talk(2, sale) == 'adviserAsk adviserSales adviserBuyNG endEvent', talk(2, sale))
+            local calls, state = talk(2, sale)
+            assert(calls == refused and state.gil == 2250 and state.greens == 0, calls)
         end
 
         assert(talk(2, nil) == 'adviserAsk adviserSales endEvent')

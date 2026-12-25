@@ -10,6 +10,7 @@
 #include "battle/spiritbond.h"
 #include "data/enums/class_name.h"
 #include "data/enums/command.h"
+#include "data/enums/item.h"
 #include "data/enums/job_stone.h"
 #include "data/enums/status_effect.h"
 #include "db/database.h"
@@ -2326,6 +2327,94 @@ bool MapRuntime::ApplyLuaPlayerSetBonusPointAllocation(
     if (!AppendPlayerStatProperties(result.clientSends, character.id))
     {
         SetLuaActionFailure(result, status, "PlayerSetBonusPointAllocation");
+        return false;
+    }
+    return true;
+}
+
+// The client selects the reset and shows the item as its price. The debit and
+// the zeroed current class are inferred server behavior.
+// xivl-client-scripts:docs/npc-shop-transaction-contract.md#guild-shop-menu
+// xivl-captures:studies/gamerescape-tables/derived/materia-notes.md#what-else-is-in-the-file
+bool MapRuntime::ApplyLuaPlayerResetBonusPointAllocation(
+    MapRuntimeResult&          result,
+    const MapLuaRuntimeStatus& status)
+{
+    MapSession* session = sessions_.GetSession(status.sessionId);
+    if (session == nullptr || !session->character.has_value())
+    {
+        SetLuaActionFailure(result, status, "PlayerResetBonusPointAllocation");
+        return false;
+    }
+    const ClassId                      classId = session->character->parameters.mainSkill;
+    const std::optional<std::uint16_t> level   = session->character->classLevels.GetLevelForClassId(classId);
+    if (!levelGrowth_.has_value() || !level.has_value() ||
+        !GetCharacterBonusPolicy(*levelGrowth_, classId, static_cast<std::int16_t>(*level)).has_value() ||
+        session->character->attributeAllocation.AllZero() ||
+        session->tonicMedicineRaisePending || !AirshipInventoryReady(*session))
+    {
+        return true;
+    }
+
+    InventoryOperation hymn;
+    hymn.kind      = InventoryOperationKind::RemoveItem;
+    hymn.packageId = kCharacterItemPackageNormal;
+    hymn.itemId    = static_cast<std::uint32_t>(bahamut::Item::TheKeepersHymn);
+    hymn.quantity  = 1;
+    hymn.quality   = 1;
+
+    CharacterCore            next = *session->character;
+    InventoryOperationResult debit =
+        ApplyInventoryOperations(next, next.id, std::span<const InventoryOperation>(&hymn, 1));
+    // A removal the package cannot cover succeeds without a change.
+    if (!debit.Succeeded() || !debit.Changed() ||
+        (session->synthesisTransaction && !session->synthesisTransaction->transaction.PreservesClaims(next)))
+    {
+        return true;
+    }
+    next.attributeAllocation = {};
+    if (!RecalculateCharacterStats(next))
+    {
+        SetLuaActionFailure(result, status, "PlayerResetBonusPointAllocation");
+        return false;
+    }
+
+    const NormalInventoryOwner       owner(*session);
+    const CharacterTransactionResult saved = RunCharacterTransaction(
+        next.id,
+        [&]()
+        {
+            CharacterSaveResult written = WriteItemChangesInCurrentTransaction(next.id, debit.stateChanges);
+            return written.Succeeded() ? SaveCharacterAttributeAllocation(next.id, classId, {}) : written;
+        });
+    session = owner.Find(sessions_);
+    if (session == nullptr || saved.outcome != InventorySaveResult::Saved)
+    {
+        if (session != nullptr && saved.outcome == InventorySaveResult::Unknown)
+        {
+            RequireInventoryReload(*session, next);
+        }
+        result.characterRepositoryError = saved.save.error == CharacterRepositoryError::None
+                                              ? CharacterRepositoryError::TransactionFailed
+                                              : saved.save.error;
+        SetLuaActionFailure(result, status, "PlayerResetBonusPointAllocation");
+        return false;
+    }
+
+    CharacterCore& character = *session->character;
+    ApplyAirshipInventory(character, next, 0);
+    character.attributeAllocation      = {};
+    character.parameters               = next.parameters;
+    character.battleTemp               = next.battleTemp;
+    character.foodBonuses              = std::move(next.foodBonuses);
+    character.attributeMedicineBonuses = std::move(next.attributeMedicineBonuses);
+    CopyPlayerParametersToBattleEntity(character.parameters, *session);
+    result.clientSends.insert(result.clientSends.end(),
+                              std::make_move_iterator(debit.clientSends.begin()),
+                              std::make_move_iterator(debit.clientSends.end()));
+    if (!AppendPlayerStatProperties(result.clientSends, character.id))
+    {
+        SetLuaActionFailure(result, status, "PlayerResetBonusPointAllocation");
         return false;
     }
     return true;

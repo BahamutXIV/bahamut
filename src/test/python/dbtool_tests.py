@@ -2833,6 +2833,37 @@ class DbToolTests(unittest.TestCase):
         expected.update({27277: 53, 27150: 768})
         self.assertEqual(dict(database.execute("SELECT * FROM actions")), expected)
 
+    def test_ko_status_loss_migration_matches_the_seeds(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT
+            / "tools"
+            / "migrations"
+            / "016_party_bonus_and_synthesis_support_ko_loss.py"
+        )
+        statuses = (REPO_ROOT / "sql" / "status_effects.sql").read_text(
+            encoding="utf-8"
+        )
+        for status_id, _, flags in module.STATUS_FLAGS:
+            row = re.search(rf"VALUES \({status_id}, '[^']+', (\d+),", statuses)
+            self.assertEqual(int(row.group(1)), flags, status_id)
+
+        database = sqlite3.connect(":memory:")
+        database.execute("CREATE TABLE status_effects (id INTEGER, flags INTEGER)")
+        for status_id, seeded, _ in module.STATUS_FLAGS:
+            database.execute(
+                "INSERT INTO status_effects VALUES (?, ?)", (status_id, seeded)
+            )
+        database.execute("UPDATE status_effects SET flags = 7 WHERE id = 223194")
+        cursor = database.cursor()
+
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        self.assertEqual(
+            dict(database.execute("SELECT * FROM status_effects")),
+            {223193: 8, 223194: 7, 230001: 1},
+        )
+
     def test_cone_angle_migration_matches_the_seeds(self) -> None:
         module = dbtool.LoadMigrationModule(
             REPO_ROOT / "tools" / "migrations" / "015_cone_angle_pi_fractions.py"

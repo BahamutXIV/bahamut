@@ -4290,6 +4290,7 @@ bool MapRuntime::ApplyLuaRuntimeActions(
             case MapLuaRuntimeActionKind::DirectorEnd:
             case MapLuaRuntimeActionKind::TradeCloseTransaction:
             case MapLuaRuntimeActionKind::CraftingFacilityPurchase:
+            case MapLuaRuntimeActionKind::PlayerResetBonusPointAllocation:
             case MapLuaRuntimeActionKind::PlayerUseFood:
                 return true;
             case MapLuaRuntimeActionKind::PlayerAddQuest:
@@ -4619,6 +4620,8 @@ bool MapRuntime::ApplyLuaRuntimeAction(
             return ApplyLuaPlayerChangeJob(result, status, action);
         case MapLuaRuntimeActionKind::PlayerSetBonusPointAllocation:
             return ApplyLuaPlayerSetBonusPointAllocation(result, status, action);
+        case MapLuaRuntimeActionKind::PlayerResetBonusPointAllocation:
+            return ApplyLuaPlayerResetBonusPointAllocation(result, status);
         case MapLuaRuntimeActionKind::PlayerRaise:
             return ApplyLuaPlayerRaise(result, status, action);
         case MapLuaRuntimeActionKind::PlayerOfferRaise:

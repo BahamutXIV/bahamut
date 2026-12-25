@@ -302,6 +302,27 @@ player who confirms gets `eventCountDown` next and leaves only on `true, 1`.
 Running the countdown for an engaged player is CALIBRATION. A knockout during
 the count does not cancel it. A zone change ends the event without a logout.
 
+## Rowena exchange
+
+The active caller is `scripts/actor_templates/populace/PopulaceNMReward.lua`.
+The client contract is
+`xivl-client-scripts:docs/nm-reward-exchange-talk-contract.md`.
+
+`eventTalkStep0(player, mode)` runs the whole menu and returns a number. Results
+101 to 112 are runestone armor and 201 to 221 are primal weapons. The server
+takes the payment the client states and adds the item. `eventTalkStep0_1(player)`
+refuses a short payment. A full package or a held unique item keeps the payment.
+Every other result ends the talk. The caller sends mode 0, which hides the
+Soiled Promissory Note option.
+
+That the server charges the stated payment and refuses a shortfall with
+`eventTalkStep0_1` is inferred.
+
+A player listing in
+`xivl-captures:studies/gamerescape-tables/derived/npcs.csv` also names crafted
+materials for each runestone piece. The server takes the runestone alone, as the
+client states. Whether retail asked for more is not established.
+
 ## Request wardens
 
 The selected client contracts are

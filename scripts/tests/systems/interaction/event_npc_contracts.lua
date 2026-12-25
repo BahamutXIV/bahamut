@@ -232,6 +232,108 @@ describe('Populace Special Event Cryer', function()
     end)
 end)
 
+describe('Populace NM Reward', function()
+    loadGameTables()
+
+    -- { result, item, payment, count } at the ends of each client menu band.
+    local bands =
+    {
+        { 101, 8011709, 10004230, 1 },
+        { 104, 8090807, 10004241, 1 },
+        { 112, 8090507, 10004239, 1 },
+        { 201, 4020010, 10011151, 10 },
+        { 207, 5030110, 10011151, 10 },
+        { 208, 4020112, 10011152, 10 },
+        { 214, 5030036, 10011152, 10 },
+        { 215, 4020407, 10011154, 40 },
+        { 221, 5030407, 10011154, 40 },
+    }
+
+    local function talk(result, held, addStatus)
+        local calls = {}
+        local messages = {}
+        local function count(id) return held[id] or 0 end
+
+        local package =
+        {
+            hasItem = function(_, id, quantity) return count(id) >= quantity end,
+            addItem = function(_, id, quantity, quality)
+                assert(quality == 1)
+                local status = addStatus or bahamut.invError.SUCCESS
+                if status == bahamut.invError.SUCCESS then
+                    held[id] = count(id) + quantity
+                end
+
+                return status
+            end,
+            removeItem = function(_, id, quantity) held[id] = count(id) - quantity end,
+        }
+        local entity = loadTemplate('PopulaceNMReward', function(_player, name, _self, mode)
+            calls[#calls + 1] = name
+            if name == 'eventTalkStep0' then
+                assert(mode == 0)
+                return result
+            end
+        end)
+        entity.onEventStarted(
+            {
+                getItemPackage = function(_, location)
+                    assert(location == bahamut.inventoryLocation.NORMAL)
+                    return package
+                end,
+                sendGameMessage = function(_, _source, _target, message, _type, ...)
+                    messages[#messages + 1] = table.concat({ message, ... }, ' ')
+                end,
+                endEvent = function() calls[#calls + 1] = 'endEvent' end,
+            }, {}, 'talkDefault')
+
+        return table.concat(calls, ' '), table.concat(messages, ',')
+    end
+
+    it('trades the stated payment for the chosen item', function()
+        for _, band in ipairs(bands) do
+            local result, item, payment, count = unpack(band)
+            local held = { [payment] = count + 1 }
+            local calls, messages = talk(result, held)
+            assert(held[item] == 1 and held[payment] == 1, 'result ' .. result)
+            assert(calls == 'eventTalkStep0 endEvent', calls)
+            assert(messages == table.concat({ bahamut.gameMessage.TRADE_ITEM, payment, 1, item, 1, count, 1 }, ' '), messages)
+        end
+    end)
+
+    it('refuses a short payment with the client refusal', function()
+        for _, band in ipairs(bands) do
+            local result, item, payment, count = unpack(band)
+            local held = { [payment] = count - 1 }
+            local calls, messages = talk(result, held)
+            assert(held[item] == nil and held[payment] == count - 1, 'result ' .. result)
+            assert(calls == 'eventTalkStep0 eventTalkStep0_1 endEvent' and messages == '', calls)
+        end
+    end)
+
+    it('keeps the payment when the item cannot be added', function()
+        local refusals =
+        {
+            [bahamut.invError.FULL] = tostring(bahamut.gameMessage.INVENTORY_FULL),
+            [bahamut.invError.ALREADY_HAS_UNIQUE] = bahamut.gameMessage.UNIQUE_ITEM_LIMIT .. ' 4020010 1',
+            [bahamut.invError.SYSTEM_ERROR] = '',
+        }
+        for status, message in pairs(refusals) do
+            local held = { [10011151] = 10 }
+            local calls, messages = talk(201, held, status)
+            assert(held[10011151] == 10 and held[4020010] == nil)
+            assert(calls == 'eventTalkStep0 endEvent' and messages == message, messages)
+        end
+    end)
+
+    it('ends the talk for every exit result', function()
+        for _, result in ipairs({ 4, 7, 8, 13, 300, false }) do
+            local calls, messages = talk(result or nil, {})
+            assert(calls == 'eventTalkStep0 endEvent' and messages == '', calls)
+        end
+    end)
+end)
+
 describe('Populace Black Marketeer coin trade', function()
     local function trade(rank, seals)
         loadGameTables()

@@ -45,7 +45,8 @@ entity.init = function(npc)
 end
 
 entity.onEventStarted = function(player, npc, triggerName)
-    local commemorativeCoinValue = 25000
+    -- CALIBRATION from era wiki evidence.
+    local commemorativeCoinValue = 30000
     local playerGC = player.gcCurrent
     local playerGCSeal = bahamut.grandCompany.sealItem[playerGC]
     local npcCity = cityByActor[npc:getActorClassId()]
@@ -57,9 +58,7 @@ entity.onEventStarted = function(player, npc, triggerName)
         if coinChoice == 1 then
             entity.processMainMenu(player, npcCity, playerGCSeal)
         elseif coinChoice == 2 then
-            player:sendGameMessage(player, getWorldMaster(), bahamut.gameMessage.TRADE_ITEM, bahamut.messageType.SYSTEM, bahamut.item.COMMEMORATIVE_COIN, 1, playerGCSeal, 1, 1, commemorativeCoinValue)
-            player:getItemPackage(bahamut.inventoryLocation.NORMAL):removeItem(bahamut.item.COMMEMORATIVE_COIN, 1)
-            player:getItemPackage(bahamut.inventoryLocation.CURRENCY):addItem(playerGCSeal, 25000, 1)
+            entity.tradeCoin(player, playerGC, commemorativeCoinValue)
         end
     else
         if playerGC == 0 then
@@ -72,6 +71,30 @@ entity.onEventStarted = function(player, npc, triggerName)
     callClientFunction(player, 'eventTalkBye', player)
     callClientFunction(player, 'eventTalkStepBreak', player)
     player:endEvent()
+end
+
+
+-- The coin is kept unless every seal fits under the rank cap.
+entity.tradeCoin = function(player, company, value)
+    local seal = bahamut.grandCompany.sealItem[company]
+    local status = bahamut.grandCompany.checkSeals(player, company, value)
+    if status == bahamut.invError.FULL then
+        player:sendGameMessage(player, getWorldMaster(), bahamut.gameMessage.M25_CANNOT_CARRY_ANY_MORE_ITEMS,
+            bahamut.messageType.SYSTEM)
+    end
+
+    if status ~= bahamut.invError.SUCCESS then
+        return
+    end
+
+    status = player:getItemPackage(bahamut.inventoryLocation.CURRENCY):addItem(seal, value, 1)
+    if status ~= bahamut.invError.SUCCESS then
+        return
+    end
+
+    player:getItemPackage(bahamut.inventoryLocation.NORMAL):removeItem(bahamut.item.COMMEMORATIVE_COIN, 1)
+    player:sendGameMessage(player, getWorldMaster(), bahamut.gameMessage.TRADE_ITEM, bahamut.messageType.SYSTEM,
+        bahamut.item.COMMEMORATIVE_COIN, 1, seal, 1, 1, value)
 end
 
 

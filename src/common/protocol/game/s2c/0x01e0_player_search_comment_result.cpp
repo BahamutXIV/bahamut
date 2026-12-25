@@ -22,7 +22,8 @@ std::size_t PlayerSearchCommentChunkCount(
     {
         const std::size_t size = kPlayerSearchCommentResultEntryHeaderSize + 1 +
                                  std::min(results[offset].comment.size(), kPlayerSearchCommentResultMaxCommentSize);
-        if (size > kPlayerSearchCommentResultBlockSize - used)
+        // The client admits an entry only while the block total stays below its size.
+        if (size >= kPlayerSearchCommentResultBlockSize - used)
         {
             break;
         }

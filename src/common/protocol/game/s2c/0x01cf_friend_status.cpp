@@ -18,12 +18,13 @@ using support::PadPayload;
 std::optional<SubPacket> BuildFriendStatusPacket(
     std::uint32_t                      sourceActorId,
     std::span<const FriendStatusEntry> friendStatuses,
+    std::uint32_t                      nextOffset,
     std::uint32_t                      timestamp)
 {
     ByteWriter        payload(kFriendStatusPayloadSize);
     const std::size_t count = std::min(friendStatuses.size(), kFriendStatusMaxEntries);
 
-    if (!payload.WriteUInt32(0) || !payload.WriteUInt32(static_cast<std::uint32_t>(count)))
+    if (!payload.WriteUInt32(nextOffset) || !payload.WriteUInt32(static_cast<std::uint32_t>(count)))
     {
         return std::nullopt;
     }

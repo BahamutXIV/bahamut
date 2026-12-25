@@ -23,6 +23,7 @@
 #include "actor/character_state.h"
 #include "actor/static_actors.h"
 #include "common/db/fake_database.h"
+#include "harness/character_interface_database.h"
 #include "harness/test_application.h"
 #include "harness/test_char.h"
 #include "hash/murmur2.h"
@@ -3513,4 +3514,202 @@ TEST_CASE("Item search direct purchase caps the fee and sells a lot only whole",
     BzExpectSaved(shop.Buyer(), shop.buyerId);
     BzExpectSaved(shop.Seller(), shop.sellerId);
     shop.Finish();
+}
+
+TEST_CASE("Item search direct purchase refusals and repeats move no gil or items", "[map][bazaar][search][item-search][database][map-runtime-bazaar]")
+{
+    FakeMapLuaRuntime lua;
+    lua.itemDataEntries = BzCatalog();
+
+    const auto                          capacity = GetCharacterItemPackageCapacity(kCharacterItemPackageNormal);
+    std::vector<CharacterInventoryItem> bag;
+    std::uint32_t                       buyerGil = 10000;
+    bool                                poor     = false;
+    bool                                full     = false;
+    SECTION("not enough gil for the price and fee")
+    {
+        buyerGil = 1049;
+        poor     = true;
+    }
+    SECTION("full bag")
+    {
+        REQUIRE(capacity);
+        bag.assign(*capacity, BzItem(0, kGearItem, 1));
+        full = true;
+    }
+    SECTION("listing already sold")
+    {
+        buyerGil = 1050;
+    }
+
+    Shop shop(lua, BzSeed("Search Single", 200, { BzItem(0, kStackItem, 1) }), BzSeed("Search Checker", buyerGil, bag));
+    BzDispatch(lua, shop, shop.sellerId, kDealCommand, shop.DealParams(0, 11, 1, 1000), [&](const auto& handler)
+               {
+                   REQUIRE(handler(BzDealRequest(shop.sellerId, 0, 11, 1, 1000)).applied);
+               });
+    BzStandInWards(shop);
+    const BzSearchRow row{ shop.DisplayedId(kCharacterItemPackageBazaar, 0), 1000, 1 };
+    const auto        sellerBefore = shop.Seller();
+    const auto        buyerBefore  = shop.Buyer();
+
+    // Nobody buys their own listing.
+    BzExpectSearchRefusal(BzSearchBuy(shop, shop.sellerId, row, 1), 25111);
+    BzExpectUnchanged(sellerBefore, shop.Seller());
+
+    const auto sends = BzSearchBuy(shop, shop.buyerId, row, 1);
+    if (poor || full)
+    {
+        BzExpectSearchRefusal(sends, poor ? 40252 : 25111);
+        BzExpectUnchanged(sellerBefore, shop.Seller());
+        BzExpectUnchanged(buyerBefore, shop.Buyer());
+    }
+    else
+    {
+        CHECK(BzGil(shop.Buyer()) == 0);
+        CHECK(BzGil(shop.Seller()) == 1200);
+        CHECK(BzTotalOf(shop.Buyer(), kCharacterItemPackageNormal, kStackItem) == 1);
+        CHECK(BzPack(shop.Seller(), kCharacterItemPackageBazaar).items.empty());
+        CHECK(BzPack(shop.Seller(), kCharacterItemPackageNormal).items.empty());
+        const auto sellerAfter = shop.Seller();
+        const auto buyerAfter  = shop.Buyer();
+        BzExpectSearchRefusal(BzSearchBuy(shop, shop.buyerId, row, 1), 25111);
+        BzExpectUnchanged(sellerAfter, shop.Seller());
+        BzExpectUnchanged(buyerAfter, shop.Buyer());
+    }
+    BzExpectSaved(shop.Buyer(), shop.buyerId);
+    BzExpectSaved(shop.Seller(), shop.sellerId);
+    shop.Finish();
+}
+
+TEST_CASE("Item search direct purchase sells one listing to one of two buyers", "[map][bazaar][search][item-search][database][map-runtime-bazaar]")
+{
+    FakeMapLuaRuntime lua;
+    lua.itemDataEntries = BzCatalog();
+    Shop shop(lua, BzSeed("Search Contested", 200, { BzItem(0, kStackItem, 1) }), BzSeed("Search Early", 5000, {}));
+    auto rival = bahamut::test::TestChar::Create(BzSeed("Search Late", 5000, {}));
+    REQUIRE(rival.Error().empty());
+    shop.Login(rival.CharacterId());
+    BzDispatch(lua, shop, shop.sellerId, kDealCommand, shop.DealParams(0, 11, 1, 1000), [&](const auto& handler)
+               {
+                   REQUIRE(handler(BzDealRequest(shop.sellerId, 0, 11, 1, 1000)).applied);
+               });
+    BzStandInWards(shop);
+    static_cast<void>(shop.runtime.DrainPendingSessionSends(rival.CharacterId()));
+    const BzSearchRow row{ shop.DisplayedId(kCharacterItemPackageBazaar, 0), 1000, 1 };
+    const auto&       late       = *shop.runtime.Sessions().GetSession(rival.CharacterId())->character;
+    const auto        lateBefore = late;
+
+    CHECK(BzSearchBuy(shop, shop.buyerId, row, 1).back().GameOpcode() == std::uint16_t{ 0x01E1 });
+    static_cast<void>(shop.runtime.DrainPendingSessionSends(rival.CharacterId()));
+    BzExpectSearchRefusal(BzSearchBuy(shop, rival.CharacterId(), row, 1), 25111);
+
+    CHECK(BzGil(shop.Buyer()) == 3950);
+    CHECK(BzTotalOf(shop.Buyer(), kCharacterItemPackageNormal, kStackItem) == 1);
+    CHECK(BzGil(shop.Seller()) == 1200);
+    CHECK(BzPack(shop.Seller(), kCharacterItemPackageBazaar).items.empty());
+    CHECK(BzPack(shop.Seller(), kCharacterItemPackageNormal).items.empty());
+    BzExpectUnchanged(lateBefore, late);
+    BzExpectSaved(shop.Buyer(), shop.buyerId);
+    BzExpectSaved(late, rival.CharacterId());
+    BzExpectSaved(shop.Seller(), shop.sellerId);
+
+    for (const auto& package : late.itemPackages)
+    {
+        for (const auto& item : package.items)
+        {
+            rival.TrackServerItemIdForCleanup(item.serverItemId);
+        }
+    }
+    shop.Finish();
+    REQUIRE(rival.Cleanup());
+}
+
+TEST_CASE("Retainer search star follows the listing on the summoned retainer", "[map][bazaar][retainer][search][item-search][lua][sol2][database][map-runtime-bazaar]")
+{
+    bahamut::lua::LuaHost host(ProjectScriptsRoot());
+    REQUIRE(host.StartupSucceeded());
+    LuaHostMapRuntime  lua(host, std::vector<MapLuaStaticActorEntry>{}, std::vector<MapLuaStaticActorEntry>{}, BzCatalog());
+    Shop               shop(lua, BzSeed("Star Seller", 200, {}), BzSeed("Star Bystander", 0, {}));
+    RetainerBazaarRows retainer(shop);
+    const auto         start = BuildEventStartPacket(shop.sellerId, retainer.actor, retainer.actor, 0x410, 0x510, 3, "talkDefault", { 0x0F });
+    REQUIRE(start);
+    REQUIRE(ProcessClientPacket(shop.runtime, *start).Succeeded());
+
+    // The star flags among a request's replies and the session's queued sends.
+    bool       published = false;
+    const auto stars     = [&](std::vector<bahamut::protocol::SubPacket> sends)
+    {
+        const auto pending = shop.runtime.DrainPendingSessionSends(shop.sellerId);
+        sends.insert(sends.end(), pending.begin(), pending.end());
+        published = false;
+        std::vector<std::uint32_t> flags;
+        for (const auto& packet : sends)
+        {
+            published = published || packet.GameOpcode() == std::uint16_t{ 0x016D };
+            if (packet.GameOpcode() == std::uint16_t{ 0x018E })
+            {
+                CHECK(packet.header.sourceId == retainer.actor);
+                REQUIRE(packet.payload.size() == 8U);
+                CHECK(ReadUInt32At(packet.payload, 4) == 0U);
+                flags.push_back(ReadUInt32At(packet.payload, 0));
+            }
+        }
+        return flags;
+    };
+    const auto answer = [&](const std::vector<std::uint8_t>& params)
+    {
+        const auto packet = BuildEventUpdatePacket(shop.sellerId, retainer.actor, 0x410, 0x510, 0, 3, params);
+        REQUIRE(packet);
+        const auto result = ProcessClientPacket(shop.runtime, *packet);
+        INFO(result.luaRuntimeStatus.message);
+        REQUIRE(result.Succeeded());
+        return stars(result.clientSends);
+    };
+    const auto search = [&](std::uint32_t itemId)
+    {
+        std::vector<std::uint8_t> payload(8, 0);
+        for (std::size_t i = 0; i != 4; ++i)
+        {
+            payload[i] = static_cast<std::uint8_t>(itemId >> (8 * i));
+        }
+        const auto packet = bahamut::protocol::MakeGameMessageSubPacket(0x01D7, shop.sellerId, payload);
+        REQUIRE(packet);
+        return stars(ProcessClientPacket(shop.runtime, *packet).clientSends);
+    };
+    using Flags = std::vector<std::uint32_t>;
+
+    answer(LuaNumberTail(2));
+    answer(LuaNumberTail(0));
+    CHECK(search(kStackItem) == Flags{});
+
+    const bool loseReply = GENERATE(false, true);
+    CAPTURE(loseReply);
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase faults(BzSeed("Star Faults", 0, {}));
+    if (loseReply)
+    {
+        faults.db.onNextCommit([]
+                               {
+                               },
+                               true);
+    }
+    CHECK(answer(RetainerSaleParams(retainer.actor, 12, 4, 25)) == Flags{ 1 });
+    // Only an acknowledged save publishes the packages.
+    CHECK(published != loseReply);
+    answer(LuaNumberTail(0));
+    CHECK(search(kStackItem) == Flags{ 1 });
+    CHECK(search(kGearItem) == Flags{ 0 });
+    CHECK(search(kGearItem) == Flags{});
+    CHECK(search(kStackItem) == Flags{ 1 });
+    // A failed read keeps this item's star and clears an earlier item's.
+    faults.db.onFailureOnce(std::string(kSelectRetainerRowSql), 2013U);
+    CHECK(search(kStackItem) == Flags{});
+    faults.db.onFailureOnce(std::string(kSelectRetainerRowSql), 2013U);
+    CHECK(search(kGearItem) == Flags{ 0 });
+    CHECK(search(kStackItem) == Flags{ 1 });
+    // An unknown item changes nothing.
+    CHECK(search(999) == Flags{});
+
+    const auto item = BzPack(retainer.Read(), kCharacterItemPackageBazaar).items.front();
+    CHECK(answer(RetainerWithdrawalParams(retainer.actor, item, item.serverItemId)) == Flags{ 0 });
+    CHECK(shop.runtime.DrainPendingSessionSends(shop.buyerId).empty());
 }

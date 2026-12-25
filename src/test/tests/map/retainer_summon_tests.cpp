@@ -1441,3 +1441,49 @@ TEST_CASE("a crossing or transfer during retainer talk ends the event and frees 
         CHECK(laterStart(rig).action == MapSessionAction::EventStarted);
     }
 }
+
+TEST_CASE("a retainer summoned after a search is starred once its spawn completes", "[map][retainer][summon][item-search][database][retainer-summon]")
+{
+    SummonRig     rig;
+    OwnedRetainer retainer;
+    REQUIRE(retainer.Create(rig.ownerId, "SummonStar"));
+    const std::uint64_t base = static_cast<std::uint64_t>(rig.ownerId) << 32;
+    REQUIRE(retainer.Store({ { kCharacterItemPackageBazaar, 0, base + 981, kStackItem, 1 } }));
+    REQUIRE(Exec("INSERT INTO item_instance_dealing (item_instance_id, bazaar_mode) VALUES (?, ?)", base + 981, 11U));
+    MapLuaItemEntry entry;
+    entry.itemId            = kStackItem;
+    rig.lua.itemDataEntries = { entry };
+    const auto isStar       = [](const auto& packet)
+    {
+        return IsOpcode(packet, bahamut::protocol::MapServerOpcode::SetRetainerStar);
+    };
+
+    std::vector<std::uint8_t> payload(8, 0);
+    for (std::size_t i = 0; i != 4; ++i)
+    {
+        payload[i] = static_cast<std::uint8_t>(kStackItem >> (8 * i));
+    }
+    const auto request = bahamut::protocol::MakeGameMessageSubPacket(0x01D7, rig.ownerId, payload);
+    REQUIRE(request);
+    const MapRuntimeResult searched = ProcessClientPacket(rig.runtime, *request);
+    REQUIRE(searched.Succeeded());
+    CHECK(searched.clientSends.empty());
+
+    // A second summon is a new actor, so it is starred again.
+    for (int summon = 0; summon != 2; ++summon)
+    {
+        const EventRuntimeResult spawned = rig.Summon();
+        REQUIRE(spawned.Succeeded());
+        REQUIRE(std::count_if(spawned.clientSends.begin(), spawned.clientSends.end(), isStar) == 1);
+        const auto star        = std::find_if(spawned.clientSends.begin(), spawned.clientSends.end(), isStar);
+        const auto instantiate = std::find_if(spawned.clientSends.begin(), spawned.clientSends.end(), [](const auto& packet)
+                                              {
+                                                  return IsOpcode(packet, bahamut::protocol::MapServerOpcode::ActorInstantiate);
+                                              });
+        REQUIRE(instantiate != spawned.clientSends.end());
+        CHECK(instantiate < star);
+        CHECK(star->header.sourceId == RetainerActorId());
+        CHECK(Bytes(*star) == std::vector<std::uint8_t>{ 1, 0, 0, 0, 0, 0, 0, 0 });
+    }
+    CHECK(rig.runtime.DrainPendingSessionSends(rig.otherId).empty());
+}

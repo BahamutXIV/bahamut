@@ -98,7 +98,7 @@ entity.onEventStarted = function(player, npc, triggerName)
     local district = bahamut.market.cities[npcCity]
     local wardListStart = district.firstPlaceKey
     local wardListCount = bahamut.market.districtCount
-    local showItemSearchCounter = false
+    local showItemSearchCounter = true
     local worldMaster = getWorldMaster()
 
     if currZone == bahamut.zone.LIMSA_LOMINSA or currZone == bahamut.zone.LIMSA_LOMINSA_230 or currZone == bahamut.zone.GRIDANIA or currZone == bahamut.zone.GRIDANIA_206 or currZone == bahamut.zone.ULDAH or currZone == bahamut.zone.ULDAH_209 then

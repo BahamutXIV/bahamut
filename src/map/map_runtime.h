@@ -3324,7 +3324,9 @@ private:
     std::uint64_t      partyLootSequence_ = 0U;
     // Buys from a searched listing. Returns an empty string once saved and published.
     [[nodiscard]] std::string PurchaseFromItemSearch(std::uint32_t sessionId, const protocol::map::ItemSearchPurchaseRequest& request);
-    // nullopt for any other opcode. Each handled request gets its terminating reply.
+    // The 0x018E the summoned retainer needs for the searched item, if any.
+    [[nodiscard]] std::optional<protocol::SubPacket> RetainerSearchStar(MapSession& session);
+    // nullopt for any other opcode. Each handled request with a known reply gets it.
     [[nodiscard]] std::optional<MapRuntimeResult> ProcessItemSearchRequest(const protocol::SubPacket& packet);
 
     struct LootListEntry

@@ -82,8 +82,9 @@ describe('market district selection', function()
                 getWorldMaster = function() return {} end,
                 math = { randomFloat = function() return 0.75 end },
                 wait = function() end,
-                callClientFunction = function(_player, name, start, count, excluded)
+                callClientFunction = function(_player, name, start, count, excluded, ...)
                     if name == 'eventPushChoiceAreaOrQuest' then
+                        record.searchCounter = select(2, ...)
                         record.menus = record.menus + 1
                         assert(record.menus <= #selections + 1, 'the market menu must terminate')
                         if menuChoice == 'none' then
@@ -125,6 +126,11 @@ describe('market district selection', function()
         assert(record.range[1] == 1261 and record.range[2] == 20 and record.range[3] == 0 and
             record.validation.region == 202 and record.validation.placeKey == 1280,
             'entrance selection must use the shared district identities and validator')
+    end)
+
+    it('offers the item search counter in the entrance menu', function()
+        local record = runEntrance({ 1280 })
+        assert(record.searchCounter == true, 'the menu must show the item search counter')
     end)
 
     it('validates zero and negative entrance replies before returning to the menu', function()

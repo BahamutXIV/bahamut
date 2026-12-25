@@ -669,6 +669,15 @@ MapLuaBazaarPurchaseHandler MapRuntimeInventory::MakeBazaarListingHandlerForSess
             InventorySaveResult resultCode                     = InventorySaveResult::NotSaved;
             const auto          saved                          = SaveRetainerBazaarListing(characterId, plan, resultCode);
             session                                            = runtime_.sessions_.GetSession(sessionId);
+            // A listing or delisting changes the star, also when the save reply was lost.
+            if (session && resultCode != InventorySaveResult::NotSaved)
+            {
+                if (auto star = runtime_.RetainerSearchStar(*session))
+                {
+                    runtime_.AppendPendingSessionSends(sessionId, { std::move(*star) });
+                }
+                session = runtime_.sessions_.GetSession(sessionId);
+            }
             if (resultCode != InventorySaveResult::Saved || !saved.Succeeded())
             {
                 // No retainer inventory is cached in the session. A subsequent

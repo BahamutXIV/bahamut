@@ -3,15 +3,18 @@
 #include "actor/player_init.h"
 #include "actor/system_actor_spawn.h"
 #include "inventory/bazaar.h"
+#include "inventory/retainer_storage.h"
 #include "map_packet_processor.h"
 #include "map_runtime_internal.h"
 #include "map_runtime_inventory.h"
 #include "protocol/game/c2s/0x0003_chat.h"
+#include "protocol/game/c2s/0x01d7_item_search_retainer_request.h"
 #include "protocol/game/c2s/0x01d8_item_search_list_request.h"
 #include "protocol/game/c2s/0x01d9_item_search_price_request.h"
 #include "protocol/game/c2s/0x01da_item_search_history_request.h"
 #include "protocol/game/c2s/0x01de_item_search_purchase_request.h"
 #include "protocol/game/c2s/0x01df_item_search_text_request.h"
+#include "protocol/game/s2c/0x018e_set_retainer_star.h"
 #include "protocol/game/s2c/0x01d7_item_search_results_begin.h"
 #include "protocol/game/s2c/0x01d8_item_search_results_body.h"
 #include "protocol/game/s2c/0x01d9_item_search_results_end.h"
@@ -303,13 +306,52 @@ std::string MapRuntime::PurchaseFromItemSearch(std::uint32_t sessionId, const pr
     return settled.applied ? std::string() : settled.error;
 }
 
+// Only a summoned retainer is an actor, and only its owner holds it.
+// INFERRED: the star lasts until a new retainer search, the delisting of the
+// item or the actor leaving, and a matching retainer spawned later gets it.
+std::optional<protocol::SubPacket> MapRuntime::RetainerSearchStar(MapSession& session)
+{
+    if (session.retainerSearchItemId == 0 || !session.sentRetainerSpawn || !session.currentSpawnedRetainer)
+    {
+        return std::nullopt;
+    }
+    auto&      retainer = *session.currentSpawnedRetainer;
+    const auto loaded   = LoadRetainerStorage(retainer.retainerId);
+    // A failed read keeps this item's star. An earlier item's star still clears.
+    if (!loaded.Succeeded() && retainer.searchStarItemId == session.retainerSearchItemId)
+    {
+        return std::nullopt;
+    }
+    bool listed = false;
+    if (loaded.Succeeded())
+    {
+        if (const auto* bazaar = FindRetainerItemPackage(*loaded.storage, kCharacterItemPackageBazaar))
+        {
+            listed = std::any_of(bazaar->items.begin(), bazaar->items.end(), [&](const auto& item)
+                                 {
+                                     return item.itemId == session.retainerSearchItemId && item.quantity != 0 && item.dealing;
+                                 });
+        }
+    }
+    if (!listed && retainer.searchStarItemId == 0)
+    {
+        return std::nullopt;
+    }
+    auto packet = protocol::map::BuildSetRetainerStarPacket(retainer.actorId, listed);
+    if (packet)
+    {
+        retainer.searchStarItemId = listed ? session.retainerSearchItemId : 0;
+    }
+    return packet;
+}
+
 std::optional<MapRuntimeResult> MapRuntime::ProcessItemSearchRequest(const protocol::SubPacket& packet)
 {
     using Opcode      = protocol::MapClientOpcode;
     const auto opcode = static_cast<Opcode>(packet.GameOpcode().value_or(0));
     if (opcode != Opcode::ItemSearchListRequest && opcode != Opcode::ItemSearchTextRequest &&
         opcode != Opcode::ItemSearchPriceRequest && opcode != Opcode::ItemSearchHistoryRequest &&
-        opcode != Opcode::ItemSearchPurchaseRequest)
+        opcode != Opcode::ItemSearchPurchaseRequest && opcode != Opcode::ItemSearchRetainerRequest)
     {
         return std::nullopt;
     }
@@ -334,7 +376,25 @@ std::optional<MapRuntimeResult> MapRuntime::ProcessItemSearchRequest(const proto
         return luaRuntime_ ? luaRuntime_->FindItemData(itemId) : std::nullopt;
     };
 
-    if (opcode == Opcode::ItemSearchListRequest)
+    if (opcode == Opcode::ItemSearchRetainerRequest)
+    {
+        const auto request = protocol::map::ParseItemSearchRetainerRequestPacket(packet);
+        if (!request || !item(request->itemId))
+        {
+            plan.error = MapSessionError::InvalidPacket;
+            return run();
+        }
+        // No reply is known. The catalog read above can invalidate the session.
+        if (auto* live = sessions_.GetSession(packet.header.sourceId))
+        {
+            live->retainerSearchItemId = request->itemId;
+            if (auto star = RetainerSearchStar(*live))
+            {
+                plan.clientSends.push_back(std::move(*star));
+            }
+        }
+    }
+    else if (opcode == Opcode::ItemSearchListRequest)
     {
         const auto request = protocol::map::ParseItemSearchListRequestPacket(packet);
         if (!request)

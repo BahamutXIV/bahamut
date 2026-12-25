@@ -410,6 +410,8 @@ struct MapSession : public BattleEntity
     std::optional<RetainerMeetingRetainerState> currentSpawnedRetainer;
     std::optional<RetainerMeetingGroupState>    currentRetainerMeetingGroup;
     bool                                        sentRetainerSpawn = false;
+    // The item of the last retainer search, 0 before one.
+    std::uint32_t retainerSearchItemId = 0;
     // A retainer transfer whose save reply was lost. It holds the session's
     // inventory until the stored rows decide it; only ReconcileRetainerTransfer
     // releases that hold.

@@ -252,11 +252,10 @@ writes.
 
 [CL] The item search widget sends list, text, price, history and direct
 purchase requests. Its layouts are in
-`xivl-decomp:docs/net/item-search-exchange.md`. The market entrance menu does
-not offer the widget. The market ward search vendors call
-`eventSearchItemAsk`, which opens it when the player accepts
-(`xivl-client-scripts:docs/market-search-bazaar-client-contracts.md`). The
-`0x01D7` request from its item confirmation has no handler.
+`xivl-decomp:docs/net/item-search-exchange.md`. The market entrance menu offers
+the widget, and the market ward search vendors call `eventSearchItemAsk`, which
+opens it when the player accepts
+(`xivl-client-scripts:docs/market-search-bazaar-client-contracts.md`).
 
 A search covers the player Bazaar listings of sellers standing in the public
 market wards of the searcher's current city. The city is derived from the region
@@ -279,6 +278,24 @@ carries the listing price and quantity, the set-sale flag of a whole lot, the
 quality and the seller name. Row bytes `+0x00..+0x07` carry the listing's item
 instance id, which the client does not display. The remaining row bytes are
 zero.
+
+### Retainer star
+
+[CL] Confirming "Search for a retainer selling this item?" sends `0x01D7` with
+the item ID. No reply is known and none is sent. The map ignores an ID that is
+not in the item catalog. `0x018E` with 1 shows a star over a non-player
+retainer and 0 clears it
+([nameplate icons](https://github.com/XIVLegacy/xivl-decomp/blob/85a8f553aa37b95331252b0eaed620395a042492/docs/actor/player-nameplate-icons.md#other-controls-and-native-state-icons)).
+
+A retainer is an actor only while its owner has summoned it, and only the owner
+receives it. The star therefore goes to the asking player's summoned retainer
+when that retainer lists the item in its Bazaar.
+
+- INFERRED: the searched item is remembered for the session. A matching
+  retainer summoned later is starred after its spawn packets.
+- INFERRED: a new retainer search clears a star that no longer matches.
+- INFERRED: listing the item adds the star and delisting the last listing of it
+  clears it. No purchase path sells from a retainer's Bazaar.
 
 ### Direct purchase
 

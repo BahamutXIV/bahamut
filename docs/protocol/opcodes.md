@@ -113,7 +113,7 @@ Regenerate with `python -m tools.codegen.build_opcode_reference`.
 | `0x01D4` | GMTicketRequest | [`src/common/protocol/game/c2s/0x01d4_gm_ticket_request.h`](../../src/common/protocol/game/c2s/0x01d4_gm_ticket_request.h) |
 | `0x01D5` | GMSupportTicket | [`src/common/protocol/game/c2s/0x01d5_gm_support_ticket.h`](../../src/common/protocol/game/c2s/0x01d5_gm_support_ticket.h) |
 | `0x01D6` | EndGMTicketRequest | [`src/common/protocol/game/c2s/0x01d6_end_gm_ticket_request.h`](../../src/common/protocol/game/c2s/0x01d6_end_gm_ticket_request.h) |
-| `0x01D7` |  |  |
+| `0x01D7` | ItemSearchRetainerRequest | [`src/common/protocol/game/c2s/0x01d7_item_search_retainer_request.h`](../../src/common/protocol/game/c2s/0x01d7_item_search_retainer_request.h) |
 | `0x01D8` | ItemSearchListRequest | [`src/common/protocol/game/c2s/0x01d8_item_search_list_request.h`](../../src/common/protocol/game/c2s/0x01d8_item_search_list_request.h) |
 | `0x01D9` | ItemSearchPriceRequest | [`src/common/protocol/game/c2s/0x01d9_item_search_price_request.h`](../../src/common/protocol/game/c2s/0x01d9_item_search_price_request.h) |
 | `0x01DA` | ItemSearchHistoryRequest | [`src/common/protocol/game/c2s/0x01da_item_search_history_request.h`](../../src/common/protocol/game/c2s/0x01da_item_search_history_request.h) |
@@ -261,7 +261,7 @@ Regenerate with `python -m tools.codegen.build_opcode_reference`.
 | `0x018B` | SetGroupLayoutId | [`src/common/protocol/game/s2c/0x018b_set_group_layout_id.h`](../../src/common/protocol/game/s2c/0x018b_set_group_layout_id.h) |
 | `0x018C` |  |  |
 | `0x018D` | PartyMapMarkerUpdate | [`src/common/protocol/game/s2c/0x018d_party_map_marker_update.h`](../../src/common/protocol/game/s2c/0x018d_party_map_marker_update.h) |
-| `0x018E` |  |  |
+| `0x018E` | SetRetainerStar | [`src/common/protocol/game/s2c/0x018e_set_retainer_star.h`](../../src/common/protocol/game/s2c/0x018e_set_retainer_star.h) |
 | `0x018F` | Unknown0x18F |  |
 | `0x0190` | Unknown0x190 |  |
 | `0x0191` | Unknown0x191 |  |

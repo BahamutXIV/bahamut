@@ -3448,16 +3448,10 @@ static void CheckLandObtainLines(
     std::uint32_t                                    itemId,
     std::uint8_t                                     quality)
 {
-    const bool          logging = commandId == bahamut::map::gathering::kCommandLog;
+    const bool          logging = commandId == bahamut::map::gathering::kCommandLog ||
+                                  commandId == bahamut::map::gathering::kCommandMine;
     const std::uint16_t textId  = logging ? 40302 : 40303;
-    if (!logging && commandId != bahamut::map::gathering::kCommandHarvest)
-    {
-        CHECK(bahamut::test::CountGameMessages(sends, 40302) == 0);
-        CHECK(bahamut::test::CountGameMessages(sends, 40303) == 0);
-        CHECK(bahamut::test::CountGameMessages(sends, 25049) == 0);
-        return;
-    }
-    const std::size_t lines = bahamut::test::CountGameMessages(sends, textId);
+    const std::size_t   lines   = bahamut::test::CountGameMessages(sends, textId);
     CHECK(lines > 0U);
     CHECK(bahamut::test::CountGameMessages(sends, 25049) == lines);
     for (const auto& packet : sends)

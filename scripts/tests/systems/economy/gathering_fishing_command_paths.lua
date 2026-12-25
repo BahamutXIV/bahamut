@@ -624,13 +624,15 @@ describe('gathering and fishing command paths', function()
 
     for _, case in ipairs(
         {
-            { name = 'Harvest', command = 0xA0F055F7, textId = 40303, rows = { 27 } },
-            { name = 'Quarry',  command = 0xA0F055F6, textId = nil,   rows = { 27, 25 } },
+            { name = 'Harvest', command = 0xA0F055F7, remaining = 5 },
+            { name = 'Quarry',  command = 0xA0F055F6, remaining = 5 },
+            { name = 'spent',   command = 0xA0F055F7, remaining = 0 },
         }) do
-        it('sends the captured obtain lines only where known for ' .. case.name, function()
+        it('sends the obtain lines and remaining count for ' .. case.name, function()
             local env = makeEnv()
-            local rows, lines = {}, {}
+            local order, lines = {}, {}
             env.getStaticActor = function() return {} end
+            env.getWorldMaster = function() return {} end
             env.callClientFunction = function() return true end
             local player =
             {
@@ -638,14 +640,33 @@ describe('gathering and fishing command paths', function()
                     return { sessionId = 96, stepToken = 3, terminal = false, grade = 1 }
                 end,
                 advanceLandGatheringSession = function()
-                    return { sessionId = 96, terminal = true, itemId = 9002, quantity = 2, quality = 3 }
+                    return
+                    {
+                        sessionId = 96,
+                        terminal = true,
+                        depleted = case.remaining == 0,
+                        completedAttempt = true,
+                        attemptsRemaining = case.remaining,
+                        itemId = 9002,
+                        quantity = 2,
+                        quality = 3,
+                    }
                 end,
                 cancelLandGatheringSession = function() return { terminal = true } end,
-                completeLandGatheringNode = function() end,
+                completeLandGatheringNode = function()
+                    assert(case.remaining == 0, 'only a spent point should complete')
+                end,
                 changeState = function() end,
-                endEvent = function() end,
+                endEvent = function() order[#order + 1] = 'end' end,
                 playAnimation = function() end,
-                sendGameMessage = function(_self, _judge, row) rows[#rows + 1] = row end,
+                sendGameMessage = function(_self, _source, textId, kind, value)
+                    local entry = tostring(textId)
+                    if textId == 40345 then
+                        entry = entry .. ':' .. kind .. ':' .. value
+                    end
+
+                    order[#order + 1] = entry
+                end,
                 sendGatheredItemLines = function(_self, ...) lines[#lines + 1] = { ... } end,
             }
             local command = loadScript('scripts/commands/client/DummyCommand.lua', env)
@@ -653,16 +674,50 @@ describe('gathering and fishing command paths', function()
             command.onEventStarted(player, { actorId = case.command }, 'commandJudgeMode',
                 0, 0, 0, 0, 0x4E26, 0, nil, 15, { actorId = 0x44B00039 })
 
-            assert(table.concat(rows, ',') == table.concat(case.rows, ','), 'unexpected HarvestJudge rows')
-            if case.textId then
-                assert(#lines == 1 and lines[1][1] == case.textId and lines[1][2] == 9002 and
-                    lines[1][3] == 2 and lines[1][4] == 3,
-                    'Harvest should send its captured obtain lines once')
-            else
-                assert(#lines == 0, 'Quarry has no captured obtain line')
-            end
+            local expected = case.remaining > 0 and '27,40345:32:5,end' or '27,end'
+            assert(table.concat(order, ',') == expected, 'unexpected chat lines: ' .. table.concat(order, ','))
+            assert(#lines == 1 and lines[1][1] == 40303 and lines[1][2] == 9002 and
+                lines[1][3] == 2 and lines[1][4] == 3,
+                'a secondary yield should send the harvesting lines once')
         end)
     end
+
+    it('borrows the logging lines for a Mine yield', function()
+        local env = makeEnv()
+        local lines, strikes = {}, 0
+        env.getStaticActor = function() return {} end
+        env.callClientFunction = function(_player, _delegate, _judge, name, ...)
+            if name == 'askInputWidget' then
+                return select(3, ...) == 1 and 22701 or 22703, 50, true
+            end
+
+            return true
+        end
+        local player =
+        {
+            beginLandGatheringSession = function()
+                return { sessionId = 97, stepToken = 3, terminal = false, grade = 1 }
+            end,
+            advanceLandGatheringSession = function()
+                strikes = strikes + 1
+                return { sessionId = 97, terminal = true, itemId = 9001, quantity = 1, quality = 2 }
+            end,
+            cancelLandGatheringSession = function() return { terminal = true } end,
+            completeLandGatheringNode = function() end,
+            changeState = function() end,
+            endEvent = function() end,
+            playAnimation = function() end,
+            sendGameMessage = function() end,
+            sendGatheredItemLines = function(_self, ...) lines[#lines + 1] = { ... } end,
+        }
+        local command = loadScript('scripts/commands/client/DummyCommand.lua', env)
+
+        command.onEventStarted(player, { actorId = 0xA0F055F2 }, 'commandJudgeMode',
+            0, 0, 0, 0, 0x4E26, 0, nil, 15, 400)
+
+        assert(strikes == 1 and #lines == 1 and lines[1][1] == 40302 and lines[1][4] == 2,
+            'Mine should send the logging lines once')
+    end)
 
     it('plays the retail Harvest motion instead of a Log swing', function()
         local env = makeEnv()

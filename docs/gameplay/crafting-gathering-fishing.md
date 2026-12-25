@@ -169,12 +169,25 @@ zone, distance, class, rank, command, and pool before starting a session.
 [`PlaceDrivenCommand.lua`](../../scripts/commands/client/PlaceDrivenCommand.lua)
 hands the point to the ready command. The MiningPoint actor's normal click
 uses this same validated handoff. Proximity notifications do not start a session. [`DummyCommand.lua`](../../scripts/commands/client/DummyCommand.lua)
-runs Mine and Log widgets and the one-action Quarry and Harvest paths. A
+runs Mine and Log widgets and the one-swing Quarry and Harvest paths. A
 session advances with a one-use step token. The server selects the item and
 quantity, checks inventory, and persists the reward before reporting success.
 Hidden and Truth points are streamed according to the player's active Truth
 status. Exhausted nodes are depleted for that player during the session.
 An item gathered from a revealed Truth point is always high quality. A leve's private copy of one rolls quality normally.
+
+### Quarry and Harvest attempts
+
+A Quarry or Harvest point gives a player 6 attempts. Each command spends one,
+and the point is depleted when none are left. The count is kept for that player
+while connected. A harvest capture shows 5 attempts left and then 4 on one
+point (`xivl-captures:derived/payload_samples.json`, samples.s2c 0x0167), so a
+start of 6 is an inference. CALIBRATION: a miss spends an attempt, and a yield
+that cannot be saved does not. A leve's private point gives one attempt.
+
+After a swing that leaves attempts, `worldMaster` row 40345 sends the count with
+log type 32. The same captures show it for Harvest. Using it for Quarry is an
+inference. No line is sent for a count of zero.
 
 ### Obtain lines
 
@@ -183,8 +196,9 @@ A Logging or Harvest yield sends `worldMaster` row 40302 or 40303 with log type
 (`xivl-captures:derived/payload_samples.json`, samples.s2c 0x0169 and 0x0168).
 The first row takes the player, the item and one integer. Sending the item
 quality as that integer is an inference from the samples. A Ward bonus shard
-adds no line. Mining and Quarry have no captured row and keep their gauge row
-and HarvestJudge row 25.
+adds no line. CALIBRATION: Mining uses row 40302 and Quarry uses row 40303, as
+neither has a captured row. Mine and Log also show HarvestJudge row 25 on the
+gauge.
 
 ### Mining and logging gauges
 

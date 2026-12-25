@@ -2129,13 +2129,31 @@ using runtime_detail::SelectFishingBait;
             }
             const gathering::LandGatheringStats stats =
                 MakeLandGatheringStats(session, point->classId);
+            // A leve's private copy holds one attempt and keeps no count.
+            int secondaryAttempts = gathering::kSecondaryGatheringAttempts;
+            if (FindOwnedGatherSource(session, pending.actorId) != nullptr)
+            {
+                secondaryAttempts = 1;
+            }
+            else
+            {
+                for (const auto& worked : session.secondaryGatheringAttempts)
+                {
+                    if (worked.zoneId == point->zoneId && worked.pointId == point->id)
+                    {
+                        secondaryAttempts = worked.remaining;
+                    }
+                }
+            }
             auto started = gathering::LandGatheringSession::Begin(
                 sessionId,
                 character.id,
                 *point,
                 *pool,
                 pending.actorId,
-                stats);
+                stats,
+                gathering::SessionClock::now(),
+                secondaryAttempts);
             if (!started.has_value())
             {
                 return refuse("invalidSession", point->grade);
@@ -2387,6 +2405,18 @@ using runtime_detail::SelectFishingBait;
                     step.success  = false;
                     step.terminal = true;
                     return MakeLandAdvanceResult(step, saveError);
+                }
+            }
+            // Stored only once any award is saved.
+            if (secondary && FindOwnedGatherSource(session, active.SourceActorId()) == nullptr)
+            {
+                std::erase_if(session.secondaryGatheringAttempts, [&point](const auto& worked)
+                              {
+                                  return worked.zoneId == point.zoneId && worked.pointId == point.id;
+                              });
+                if (step.attemptsRemaining > 0)
+                {
+                    session.secondaryGatheringAttempts.push_back({ point.zoneId, point.id, step.attemptsRemaining });
                 }
             }
             if (step.depleted)

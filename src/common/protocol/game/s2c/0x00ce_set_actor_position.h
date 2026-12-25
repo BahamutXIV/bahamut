@@ -22,6 +22,8 @@ inline constexpr std::uint16_t kSetActorPositionSpawnTypeWarp3      = 4;
 inline constexpr std::uint16_t kSetActorPositionSpawnTypeWarpYellow = 5;
 inline constexpr std::uint16_t kSetActorPositionSpawnTypeWarpDuty2  = 6;
 inline constexpr std::uint16_t kSetActorPositionSpawnTypeWarpLight  = 7;
+// The arrival type zone lines and entrances use.
+inline constexpr std::uint16_t kSetActorPositionSpawnTypeZoneDefault = 15;
 
 [[nodiscard]] std::optional<SubPacket> BuildSetActorPositionPacket(
     std::uint32_t sourceActorId,

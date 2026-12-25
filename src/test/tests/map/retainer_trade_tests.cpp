@@ -1730,7 +1730,7 @@ struct BellRig
         REQUIRE(bytes);
         const auto result = RunControlThenClientStream(runtime, runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ ownerId, true }), *bytes);
         REQUIRE(result.Succeeded());
-        const auto zoneIn = BuildZoneInCompletePacket(ownerId, 1, 0);
+        const auto zoneIn = BuildZoneInCompletePacket(ownerId, 1);
         REQUIRE(zoneIn);
         REQUIRE(ProcessClientPacket(runtime, *zoneIn).Succeeded());
         static_cast<void>(runtime.DrainPendingSessionSends(ownerId));

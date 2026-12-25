@@ -1323,7 +1323,7 @@ struct TradeRangeFixture
             const auto login = BuildLanguageCodePacket(id, 1);
             REQUIRE(login.has_value());
             REQUIRE(ProcessClientPacket(runtime, *login).Succeeded());
-            const auto ack = BuildZoneInCompletePacket(id, 1, 0);
+            const auto ack = BuildZoneInCompletePacket(id, 1);
             REQUIRE(ack.has_value());
             REQUIRE(ProcessClientPacket(runtime, *ack).Succeeded());
         }

@@ -292,7 +292,7 @@ TEST_CASE("Zone-in-complete packet parses its payload", "[common][protocol]")
 
     BAHAMUT_REQUIRE(parsed.Succeeded(), "zone-in complete packet should parse");
     BAHAMUT_REQUIRE(parsed.packet->timestamp == 0x11223344, "zone-in complete packet should preserve timestamp");
-    BAHAMUT_REQUIRE(parsed.packet->unknown == -2, "zone-in complete packet should preserve signed unknown field");
+    BAHAMUT_REQUIRE(parsed.packet->arrivalValue == -2, "zone-in complete packet should preserve signed unknown field");
 }
 
 } // namespace

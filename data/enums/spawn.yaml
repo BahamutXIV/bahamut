@@ -22,9 +22,9 @@ values:
   UKN1: WarpYellow
   WARP_DUTY2: WarpDuty2
   UKN2: WarpLight
+  NO_ANIM: ZoneDefault
 
 lua_only:
-  NO_ANIM: 0x0F
   LOADING2: 0x10
   INSTANCE_ERROR: 0x12
   CHOCOBO_GET: 0x13

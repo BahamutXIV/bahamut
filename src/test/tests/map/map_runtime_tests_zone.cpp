@@ -139,7 +139,7 @@ TEST_CASE("Map runtime records zone in complete", "[map][map-runtime-zone]")
 
     std::optional<bahamut::protocol::SubPacket> login = BuildLanguageCodePacket(0x100, 1);
     std::optional<bahamut::protocol::SubPacket> zoneInComplete =
-        BuildZoneInCompletePacket(0x100, 0x11223344, 0xFFFFFFFE);
+        BuildZoneInCompletePacket(0x100, 0x11223344);
 
     BAHAMUT_REQUIRE((login.has_value() && zoneInComplete.has_value()), "runtime zone-in complete packets should build");
 
@@ -157,7 +157,7 @@ TEST_CASE("Map runtime records zone in complete", "[map][map-runtime-zone]")
     BAHAMUT_REQUIRE(result.events[2].action == bahamut::map::MapSessionAction::ZoneInComplete, "runtime zone-in complete should preserve packet action");
     BAHAMUT_REQUIRE((session != nullptr && session->zoneInComplete), "runtime zone-in complete should mark session complete");
     BAHAMUT_REQUIRE((session != nullptr && session->zoneInCompleteTimestamp == 0x11223344), "runtime zone-in complete should preserve timestamp");
-    BAHAMUT_REQUIRE((session != nullptr && session->zoneInCompleteUnknown == -2), "runtime zone-in complete should preserve signed unknown field");
+    BAHAMUT_REQUIRE((session != nullptr && session->zoneInArrivalValue == -1), "runtime zone-in complete should preserve signed arrival value");
     BAHAMUT_REQUIRE(result.backendSends.size() == 1, "runtime zone-in complete should retain only the login acknowledgement");
     const auto* loginConfirm = std::get_if<bahamut::ipc::SessionBeginConfirm>(&result.backendSends[0]);
     REQUIRE(loginConfirm != nullptr);
@@ -237,7 +237,7 @@ TEST_CASE("Map runtime zone in complete reestablishes quest ENPCs once then latc
     const std::size_t callsAfterLogin = luaRuntime.calls.size();
 
     std::optional<bahamut::protocol::SubPacket> firstAck =
-        BuildZoneInCompletePacket(0x100, 1, 0);
+        BuildZoneInCompletePacket(0x100, 1);
     std::optional<std::vector<std::uint8_t>> firstAckBytes =
         firstAck.has_value() ? MakeStream({ *firstAck }) : std::nullopt;
     BAHAMUT_REQUIRE(firstAckBytes.has_value(), "zone-in-complete first ack stream should build");
@@ -254,7 +254,7 @@ TEST_CASE("Map runtime zone in complete reestablishes quest ENPCs once then latc
     BAHAMUT_REQUIRE((luaRuntime.calls.back().hook == bahamut::map::MapLuaHookKind::OnZoneInComplete), "the arrival should end with the OnZoneInComplete player hook");
 
     std::optional<bahamut::protocol::SubPacket> secondAck =
-        BuildZoneInCompletePacket(0x100, 2, 0);
+        BuildZoneInCompletePacket(0x100, 2);
     std::optional<std::vector<std::uint8_t>> secondAckBytes =
         secondAck.has_value() ? MakeStream({ *secondAck }) : std::nullopt;
     BAHAMUT_REQUIRE(secondAckBytes.has_value(), "zone-in-complete second ack stream should build");
@@ -265,6 +265,50 @@ TEST_CASE("Map runtime zone in complete reestablishes quest ENPCs once then latc
     BAHAMUT_REQUIRE(session->zoneInLuaCallCount == 2, "repeated zone-in-complete ack must not re-fire OnZoneIn again");
     BAHAMUT_REQUIRE(luaRuntime.refreshQuestEnpcsCalls == 1, "repeated zone-in-complete ack must not re-run the ENPC re-establish");
     BAHAMUT_REQUIRE(luaRuntime.calls.size() == callsAfterLogin + 2, "repeated zone-in-complete ack must not record another arrival hook call");
+}
+
+TEST_CASE("Loading stage reports do not complete an arrival", "[map][map-runtime-zone]")
+{
+    bahamut::test::TestChar        characterFixture = bahamut::test::TestChar::Create(MakeCharacter());
+    bahamut::map::ZoneRegistry     zoneRegistry     = MakeZoneRegistry();
+    FakeMapLuaRuntime              luaRuntime;
+    bahamut::map::SeededMapRuntime runtime(zoneRegistry, luaRuntime);
+
+    const auto login = BuildLanguageCodePacket(0x100, 1);
+    REQUIRE(login.has_value());
+    const auto loginBytes = MakeStream({ *login });
+    REQUIRE(loginBytes.has_value());
+    REQUIRE(RunControlThenClientStream(runtime, runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ 0x100, true }), *loginBytes).Succeeded());
+    auto* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session != nullptr);
+    session->returnRevivePending = true;
+    const auto callsAfterLogin   = luaRuntime.calls.size();
+
+    const auto report = [&](const std::uint32_t value)
+    {
+        const auto packet = BuildZoneInCompletePacket(0x100, 1, value);
+        REQUIRE(packet.has_value());
+        const auto bytes = MakeStream({ *packet });
+        REQUIRE(bytes.has_value());
+        return runtime.ProcessClientPacketStream(*bytes);
+    };
+    for (const std::uint32_t stage : { 0x100U, 0x102U, 0x10FU, 0x300U, 0x30FU, 0x4FEU, 0x4FFU })
+    {
+        const auto result = report(stage);
+        REQUIRE(result.Succeeded());
+        CHECK(result.clientSends.empty());
+        CHECK_FALSE(session->zoneInComplete);
+        CHECK(session->zoneInCompleteAtMillis == 0);
+        CHECK(session->returnReviveAtMs == 0);
+        CHECK(luaRuntime.calls.size() == callsAfterLogin);
+    }
+
+    REQUIRE(report(0xFFFFFFFFU).Succeeded());
+    CHECK(session->zoneInComplete);
+    CHECK(session->returnReviveAtMs != 0);
+    CHECK(luaRuntime.calls.size() == callsAfterLogin + 2);
+    REQUIRE(report(0xFFFFFFFFU).Succeeded());
+    CHECK(luaRuntime.calls.size() == callsAfterLogin + 2);
 }
 
 TEST_CASE("Map runtime zone in complete reestablish skips inside a content instance", "[map][map-runtime-zone]")
@@ -298,7 +342,7 @@ TEST_CASE("Map runtime zone in complete reestablish skips inside a content insta
     const std::size_t callsBeforeAck           = luaRuntime.calls.size();
     const std::size_t refreshCallsBeforeAck    = luaRuntime.refreshQuestEnpcsCalls;
 
-    std::optional<bahamut::protocol::SubPacket> ack = BuildZoneInCompletePacket(0x100, 1, 0);
+    std::optional<bahamut::protocol::SubPacket> ack = BuildZoneInCompletePacket(0x100, 1);
     std::optional<std::vector<std::uint8_t>>    ackBytes =
         ack.has_value() ? MakeStream({ *ack }) : std::nullopt;
     BAHAMUT_REQUIRE(ackBytes.has_value(), "zone-in-complete content-instance guard ack stream should build");
@@ -339,7 +383,7 @@ TEST_CASE("Map runtime zone in complete reestablish runs in a plain private area
     session->character->currentPrivateAreaType = 2;
     const std::size_t refreshCallsBeforeAck    = luaRuntime.refreshQuestEnpcsCalls;
 
-    std::optional<bahamut::protocol::SubPacket> ack = BuildZoneInCompletePacket(0x100, 1, 0);
+    std::optional<bahamut::protocol::SubPacket> ack = BuildZoneInCompletePacket(0x100, 1);
     std::optional<std::vector<std::uint8_t>>    ackBytes =
         ack.has_value() ? MakeStream({ *ack }) : std::nullopt;
     BAHAMUT_REQUIRE(ackBytes.has_value(), "plain private-area re-establish ack stream should build");
@@ -428,7 +472,7 @@ TEST_CASE("Map runtime private area landing defers quest overlay to zone in comp
     BAHAMUT_REQUIRE(!ContainsOpcodeFromSource(warpResult.zoneInClientSends, bahamut::protocol::MapServerOpcode::SetActorQuestGraphic, sisipuActorId), "the zone-in burst carries no quest graphic; it rides the ZoneInComplete re-establish");
     BAHAMUT_REQUIRE(!ContainsOpcodeFromSource(warpResult.clientSends, bahamut::protocol::MapServerOpcode::SetActorQuestGraphic, sisipuActorId), "the graphic must not already be present before the ZoneInComplete ack");
 
-    std::optional<bahamut::protocol::SubPacket> ack = BuildZoneInCompletePacket(0x100, 1, 0);
+    std::optional<bahamut::protocol::SubPacket> ack = BuildZoneInCompletePacket(0x100, 1);
     std::optional<std::vector<std::uint8_t>>    ackBytes =
         ack.has_value() ? MakeStream({ *ack }) : std::nullopt;
     BAHAMUT_REQUIRE(ackBytes.has_value(), "PA-landing ack stream should build");
@@ -438,7 +482,7 @@ TEST_CASE("Map runtime private area landing defers quest overlay to zone in comp
     BAHAMUT_REQUIRE(ContainsOpcodeFromSource(firstAckResult.clientSends, bahamut::protocol::MapServerOpcode::SetActorQuestGraphic, sisipuActorId), "the ZoneInComplete re-establish must land Sisipu's quest icon -- "
                                                                                                                                                    "the still-loading client drops icon packets sent inside the burst itself");
 
-    std::optional<bahamut::protocol::SubPacket> secondAck = BuildZoneInCompletePacket(0x100, 2, 0);
+    std::optional<bahamut::protocol::SubPacket> secondAck = BuildZoneInCompletePacket(0x100, 2);
     std::optional<std::vector<std::uint8_t>>    secondAckBytes =
         secondAck.has_value() ? MakeStream({ *secondAck }) : std::nullopt;
     BAHAMUT_REQUIRE(secondAckBytes.has_value(), "PA-landing repeat ack stream should build");
@@ -550,7 +594,7 @@ TEST_CASE("Map runtime private area zone in carries no inline quest overlay", "[
 
         const std::size_t refreshCallsBeforeAck = luaRuntime.refreshQuestEnpcsCalls;
 
-        std::optional<bahamut::protocol::SubPacket> ack = BuildZoneInCompletePacket(0x100, 1, 0);
+        std::optional<bahamut::protocol::SubPacket> ack = BuildZoneInCompletePacket(0x100, 1);
         std::optional<std::vector<std::uint8_t>>    ackBytes =
             ack.has_value() ? MakeStream({ *ack }) : std::nullopt;
         if (!ackBytes.has_value())
@@ -684,7 +728,7 @@ TEST_CASE("Map runtime private area reentry zone in matches first entry", "[map]
     {
         ++ackTimestamp;
         std::optional<bahamut::protocol::SubPacket> ack =
-            BuildZoneInCompletePacket(0x100, ackTimestamp, 0);
+            BuildZoneInCompletePacket(0x100, ackTimestamp);
         std::optional<std::vector<std::uint8_t>> ackBytes =
             ack.has_value() ? MakeStream({ *ack }) : std::nullopt;
         if (!ackBytes.has_value())
@@ -872,7 +916,7 @@ TEST_CASE("Map runtime cross zone reentry reloads resident geometry", "[map][map
     {
         ++ackTimestamp;
         std::optional<bahamut::protocol::SubPacket> ack =
-            BuildZoneInCompletePacket(0x100, ackTimestamp, 0);
+            BuildZoneInCompletePacket(0x100, ackTimestamp);
         std::optional<std::vector<std::uint8_t>> ackBytes =
             ack.has_value() ? MakeStream({ *ack }) : std::nullopt;
         if (!ackBytes.has_value())
@@ -1167,7 +1211,7 @@ TEST_CASE("Map runtime zone in stall warns once after thirty seconds", "[map][ma
     const bool        latchedAfterWarning =
         session->pendingZoneIn.has_value() && session->pendingZoneIn->stallWarned;
 
-    std::optional<bahamut::protocol::SubPacket> ack = BuildZoneInCompletePacket(0x100, 1, 0);
+    std::optional<bahamut::protocol::SubPacket> ack = BuildZoneInCompletePacket(0x100, 1);
     std::optional<std::vector<std::uint8_t>>    ackBytes =
         ack.has_value() ? MakeStream({ *ack }) : std::nullopt;
     BAHAMUT_REQUIRE(ackBytes.has_value(), "zone-in stall ack stream should build");
@@ -1221,7 +1265,7 @@ TEST_CASE("Map runtime pending zone in ignores stale position updates", "[map][m
     {
         ++ackTimestamp;
         std::optional<bahamut::protocol::SubPacket> ack =
-            BuildZoneInCompletePacket(0x100, ackTimestamp, 0);
+            BuildZoneInCompletePacket(0x100, ackTimestamp);
         std::optional<std::vector<std::uint8_t>> ackBytes =
             ack.has_value() ? MakeStream({ *ack }) : std::nullopt;
         return ackBytes.has_value() && runtime.ProcessClientPacketStream(*ackBytes).Succeeded();
@@ -1387,7 +1431,7 @@ TEST_CASE("Map runtime broadcasts player move to zone", "[map][map-runtime-zone]
         {
             return false;
         }
-        const auto ack = BuildZoneInCompletePacket(sessionId, 1, 0);
+        const auto ack = BuildZoneInCompletePacket(sessionId, 1);
         const auto ackBytes =
             ack.has_value() ? MakeStream({ *ack }) : std::nullopt;
         return ackBytes.has_value() && runtime.ProcessClientPacketStream(*ackBytes).Succeeded();
@@ -2281,7 +2325,7 @@ TEST_CASE("A peer spawn carries the target the player already holds", "[map][map
     const auto enter = [&fixture](std::uint32_t sessionId)
     {
         const auto language = BuildLanguageCodePacket(sessionId, 1);
-        const auto zoneIn   = BuildZoneInCompletePacket(sessionId, 1, 0);
+        const auto zoneIn   = BuildZoneInCompletePacket(sessionId, 1);
         REQUIRE((language.has_value() && zoneIn.has_value()));
         const auto begin = fixture.runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ sessionId, true });
         REQUIRE(begin.Succeeded());
@@ -3724,7 +3768,7 @@ static bool LoginAndAcknowledgeZoneIn(bahamut::map::MapRuntime& runtime)
 {
     std::optional<bahamut::protocol::SubPacket> login = BuildLanguageCodePacket(0x100, 1);
     std::optional<bahamut::protocol::SubPacket> acknowledge =
-        BuildZoneInCompletePacket(0x100, 1, 0);
+        BuildZoneInCompletePacket(0x100, 1);
     if (!login.has_value() || !acknowledge.has_value())
     {
         return false;
@@ -3841,7 +3885,7 @@ TEST_CASE("Map runtime zone line returns the player to the origin zone", "[map][
     BAHAMUT_REQUIRE((outbound.has_value() && outbound->Succeeded()), "the outbound zone-line sample should process");
 
     std::optional<bahamut::protocol::SubPacket> acknowledge =
-        BuildZoneInCompletePacket(0x100, 2, 0);
+        BuildZoneInCompletePacket(0x100, 2);
     std::optional<std::vector<std::uint8_t>> acknowledgeBytes =
         acknowledge.has_value() ? MakeStream({ *acknowledge }) : std::nullopt;
     BAHAMUT_REQUIRE(acknowledgeBytes.has_value(), "the outbound arrival acknowledgement should build");
@@ -3912,7 +3956,7 @@ TEST_CASE("Map runtime zone line return reloads held geometry", "[map][map-runti
         outbound->zoneInDispatchIntents;
 
     std::optional<bahamut::protocol::SubPacket> acknowledge =
-        BuildZoneInCompletePacket(0x100, 2, 0);
+        BuildZoneInCompletePacket(0x100, 2);
     std::optional<std::vector<std::uint8_t>> acknowledgeBytes =
         acknowledge.has_value() ? MakeStream({ *acknowledge }) : std::nullopt;
     BAHAMUT_REQUIRE(acknowledgeBytes.has_value(), "the outbound arrival acknowledgement should build");
@@ -4506,7 +4550,7 @@ TEST_CASE("Production ferry boarding NPCs register after the topic and warp to t
     const auto language = BuildLanguageCodePacket(sessionId, 1U);
     REQUIRE(language);
     REQUIRE(ProcessClientPacket(runtime, *language).Succeeded());
-    const auto ready = BuildZoneInCompletePacket(sessionId, 1U, 0U);
+    const auto ready = BuildZoneInCompletePacket(sessionId, 1U);
     REQUIRE(ready);
     REQUIRE(ProcessClientPacket(runtime, *ready).Succeeded());
 
@@ -4547,7 +4591,7 @@ TEST_CASE("Production ferry boarding NPCs register after the topic and warp to t
     CHECK(session->character->position.rotation == route.waiting.rotation);
     REQUIRE(session->pendingZoneIn);
     CHECK(session->ferryVoyage->moveIssued);
-    const auto arrived = BuildZoneInCompletePacket(sessionId, 2U, 0U);
+    const auto arrived = BuildZoneInCompletePacket(sessionId, 2U);
     REQUIRE(arrived);
     REQUIRE(ProcessClientPacket(runtime, *arrived).Succeeded());
     CHECK(session->zoneInComplete);
@@ -4724,7 +4768,7 @@ TEST_CASE("Production public login accepts the reported Reported point", "[map][
     REQUIRE(std::abs(player->position.y - kY) < 0.0001);
     REQUIRE(std::abs(player->position.z - kZ) < 0.0001);
 
-    const auto complete = BuildZoneInCompletePacket(kSessionId, 1, 0);
+    const auto complete = BuildZoneInCompletePacket(kSessionId, 1);
     REQUIRE(complete.has_value());
     const auto acknowledged = ProcessClientPacket(runtime, *complete);
     REQUIRE(acknowledged.Succeeded());

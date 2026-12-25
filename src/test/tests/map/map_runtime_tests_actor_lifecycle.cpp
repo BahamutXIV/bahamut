@@ -863,7 +863,7 @@ TEST_CASE("Mount family and rental expiry reach visible peers", "[map][mount][ma
     PrimeSecondSession(characters, runtime, 0x200);
     for (const std::uint32_t sessionId : { 0x100U, 0x200U })
     {
-        const auto arrived = BuildZoneInCompletePacket(sessionId, 1, 0);
+        const auto arrived = BuildZoneInCompletePacket(sessionId, 1);
         REQUIRE(arrived.has_value());
         REQUIRE(ProcessClientPacket(runtime, *arrived).Succeeded());
     }
@@ -912,7 +912,7 @@ TEST_CASE("Tool draw and sheathe publish state and position to visible peers", "
     PrimeSecondSession(characters, runtime, 0x300);
     for (const std::uint32_t sessionId : { 0x100U, 0x200U, 0x300U })
     {
-        const auto arrived = BuildZoneInCompletePacket(sessionId, 1, 0);
+        const auto arrived = BuildZoneInCompletePacket(sessionId, 1);
         REQUIRE(arrived.has_value());
         REQUIRE(ProcessClientPacket(runtime, *arrived).Succeeded());
     }
@@ -1069,7 +1069,7 @@ TEST_CASE("Land node marker events survive zone-in and class changes", "[map][ga
     REQUIRE(bytes.has_value());
     const auto entered = RunControlThenClientStream(runtime, runtime.ProcessSessionBegin({ character.id, true }), *bytes);
     REQUIRE(entered.Succeeded());
-    const auto arrived = BuildZoneInCompletePacket(character.id, 1, 0);
+    const auto arrived = BuildZoneInCompletePacket(character.id, 1);
     REQUIRE(arrived.has_value());
     const auto completed = ProcessClientPacket(runtime, *arrived);
     REQUIRE(completed.Succeeded());

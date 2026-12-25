@@ -72,7 +72,7 @@
 std::optional<bahamut::protocol::SubPacket> BuildZoneInCompletePacket(
     std::uint32_t sessionId,
     std::uint32_t timestamp,
-    std::uint32_t unknown);
+    std::uint32_t arrivalValue = 0xFFFFFFFFU);
 
 std::optional<bahamut::protocol::SubPacket> BuildPositionUpdatePacket(
     std::uint32_t sessionId,
@@ -871,7 +871,7 @@ TEST_CASE("KO Return through TeleportCommand ends the session KO", "[map][lua][t
     // The corpse arrives at the home point and gets up after the zone-in.
     CHECK(session->playerState == PlayerLifeState::KO);
     REQUIRE(session->returnRevivePending);
-    const auto zoneIn = BuildZoneInCompletePacket(seed.sessionId, 1, 0);
+    const auto zoneIn = BuildZoneInCompletePacket(seed.sessionId, 1);
     REQUIRE(zoneIn.has_value());
     REQUIRE(ProcessClientSubPacket(runtime, *zoneIn).Succeeded());
     REQUIRE(session->returnReviveAtMs != 0U);
@@ -3547,7 +3547,7 @@ static void RunLandGatheringProductionCommand(
     BAHAMUT_REQUIRE(login.has_value(), "land DOL LanguageCode packet should build");
     const auto loginResult = ProcessClientSubPacket(runtime, *login);
     BAHAMUT_REQUIRE(loginResult.Succeeded(), "land DOL player should enter through normal login");
-    const std::array<std::uint8_t, 8> zoneInCompletePayload = { 1, 0, 0, 0, 0, 0, 0, 0 };
+    const std::array<std::uint8_t, 8> zoneInCompletePayload = { 1, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF };
     const auto                        zoneInComplete        = bahamut::protocol::MakeGameMessageSubPacket(
         static_cast<std::uint16_t>(bahamut::protocol::MapClientOpcode::ZoneInComplete),
         session->sessionId,
@@ -6205,7 +6205,7 @@ TEST_CASE("Map runtime nearby commands publish through the production spawn and 
         const std::array<std::uint8_t, 8> language = { 0, 0, 0, 0, 1, 0, 0, 0 };
         const auto                        login    = bahamut::protocol::MakeGameMessageSubPacket(
             static_cast<std::uint16_t>(bahamut::protocol::MapClientOpcode::Login), sessionId, language);
-        const std::array<std::uint8_t, 8> zoneInCompletePayload = { 1, 0, 0, 0, 0, 0, 0, 0 };
+        const std::array<std::uint8_t, 8> zoneInCompletePayload = { 1, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF };
         const auto                        zoneInComplete        = bahamut::protocol::MakeGameMessageSubPacket(
             static_cast<std::uint16_t>(bahamut::protocol::MapClientOpcode::ZoneInComplete),
             sessionId,
@@ -16326,7 +16326,7 @@ void ExerciseFieldcraftCommands(const std::uint16_t guildleveId, const bool ward
     REQUIRE(privateEntry.error == bahamut::map::MapRuntimeError::None);
     // The run stays in the player's zone: no private area.
     CHECK(player.CurrentPrivateAreaName().empty());
-    const auto zoneIn = BuildZoneInCompletePacket(spec.sessionId, 1, 0);
+    const auto zoneIn = BuildZoneInCompletePacket(spec.sessionId, 1);
     REQUIRE(zoneIn);
     REQUIRE(ProcessClientSubPacket(app.Runtime(), *zoneIn).Succeeded());
     const auto areaDirector = player.FindDirector("Guildleve/GuildleveContentArea");
@@ -22244,7 +22244,7 @@ void Login(TestApplication& app, CharacterCore character)
     const auto login = player.Login();
     INFO(login.errorName);
     REQUIRE(login.succeeded);
-    const auto complete = BuildZoneInCompletePacket(id, 0U, 0U);
+    const auto complete = BuildZoneInCompletePacket(id, 0U);
     REQUIRE(complete);
     REQUIRE(ProcessClientSubPacket(app.Runtime(), *complete).Succeeded());
 }
@@ -23021,7 +23021,7 @@ TEST_CASE("reconstructed local Guildleve session delivers its frozen appraisal o
     const auto                     login = player.Login();
     INFO(login.errorName);
     REQUIRE(login.succeeded);
-    const auto complete = BuildZoneInCompletePacket(kCharacterId, 0U, 0U);
+    const auto complete = BuildZoneInCompletePacket(kCharacterId, 0U);
     REQUIRE(complete.has_value());
     REQUIRE(ProcessClientSubPacket(app.Runtime(), *complete).Succeeded());
 

@@ -97,7 +97,7 @@ struct LiveSpawnFixture
         REQUIRE(registry.GetZoneSession(id)->attachmentConfirmed);
         Consume(id);
         Relay(id, *BuildLanguageCodePacket(id, 1));
-        Relay(id, *BuildZoneInCompletePacket(id, 1, 0));
+        Relay(id, *BuildZoneInCompletePacket(id, 1));
         REQUIRE(runtime.Sessions().GetSession(id)->zoneInComplete);
     }
 

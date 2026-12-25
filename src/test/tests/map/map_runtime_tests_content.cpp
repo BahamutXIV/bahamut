@@ -2169,7 +2169,7 @@ TEST_CASE("Peer visibility spawns both directions on zone-in complete", "[map][m
     };
     auto sendZoneInComplete = [&runtime](std::uint32_t sessionId, std::uint32_t timestamp)
     {
-        const auto packet = BuildZoneInCompletePacket(sessionId, timestamp, 0);
+        const auto packet = BuildZoneInCompletePacket(sessionId, timestamp);
         if (!packet.has_value())
         {
             return bahamut::map::MapRuntimeResult{};
@@ -2229,7 +2229,7 @@ TEST_CASE("Peer visibility spawn publishes the live status expiry", "[map][map-r
     const auto                       join = [&runtime](std::uint32_t sessionId)
     {
         const auto login    = BuildLanguageCodePacket(sessionId, 1);
-        const auto complete = BuildZoneInCompletePacket(sessionId, 1, 0);
+        const auto complete = BuildZoneInCompletePacket(sessionId, 1);
         REQUIRE(login.has_value());
         REQUIRE(complete.has_value());
         const auto loginBytes    = MakeStream({ *login });
@@ -2276,7 +2276,7 @@ TEST_CASE("Peer visibility waits for both ready sessions", "[map][map-runtime-co
     };
     const auto ready = [&runtime](std::uint32_t id)
     {
-        const auto packet = BuildZoneInCompletePacket(id, 1, 0);
+        const auto packet = BuildZoneInCompletePacket(id, 1);
         return packet && ProcessClientPacket(runtime, *packet).Succeeded();
     };
     const auto move = [&runtime](std::uint32_t id)
@@ -2507,7 +2507,7 @@ static bool SendZoneInComplete(
     std::uint32_t             sessionId,
     std::uint32_t             timestamp)
 {
-    const std::optional<bahamut::protocol::SubPacket> packet = BuildZoneInCompletePacket(sessionId, timestamp, 0);
+    const std::optional<bahamut::protocol::SubPacket> packet = BuildZoneInCompletePacket(sessionId, timestamp);
     const std::optional<std::vector<std::uint8_t>>    bytes =
         packet.has_value() ? MakeStream({ *packet }) : std::nullopt;
     return bytes.has_value() && runtime.ProcessClientPacketStream(*bytes).Succeeded();
@@ -2830,7 +2830,7 @@ TEST_CASE("Content instances are not visibility or emote peers", "[map][map-runt
 
     auto sendZoneInComplete = [&runtime](std::uint32_t sessionId, std::uint32_t timestamp)
     {
-        const auto packet = BuildZoneInCompletePacket(sessionId, timestamp, 0);
+        const auto packet = BuildZoneInCompletePacket(sessionId, timestamp);
         if (!packet.has_value())
         {
             return bahamut::map::MapRuntimeResult{};
@@ -3451,7 +3451,7 @@ static void ConfigureContentFailBeatOnUpdate(
 static bool CompleteZoneIn(bahamut::map::MapRuntime& runtime, std::uint32_t sessionId)
 {
     const std::optional<bahamut::protocol::SubPacket> packet =
-        BuildZoneInCompletePacket(sessionId, 1, 0);
+        BuildZoneInCompletePacket(sessionId, 1);
     const std::optional<std::vector<std::uint8_t>> bytes =
         packet.has_value() ? MakeStream({ *packet }) : std::nullopt;
     return bytes.has_value() && runtime.ProcessClientPacketStream(*bytes).Succeeded();
@@ -3932,7 +3932,7 @@ TEST_CASE("Content finish after the owner left erases the area before landing", 
     BAHAMUT_REQUIRE(session->contentAreas.empty(), "the late finish should erase the area");
 
     const std::size_t                                 refreshesBefore = luaRuntime.refreshQuestEnpcsCalls;
-    const std::optional<bahamut::protocol::SubPacket> landed          = BuildZoneInCompletePacket(0x100, 2, 0);
+    const std::optional<bahamut::protocol::SubPacket> landed          = BuildZoneInCompletePacket(0x100, 2);
     BAHAMUT_REQUIRE(landed.has_value(), "the landing ack should build");
     const bahamut::map::MapRuntimeResult landing = ProcessClientPacket(runtime, *landed);
     BAHAMUT_REQUIRE(landing.Succeeded(), "the landing ack should process");
@@ -3964,7 +3964,7 @@ TEST_CASE("Content left unfinished reestablishes on landing", "[map][map-runtime
 
     const std::size_t                                 zoneInsBefore   = session->zoneInLuaCallCount;
     const std::size_t                                 refreshesBefore = luaRuntime.refreshQuestEnpcsCalls;
-    const std::optional<bahamut::protocol::SubPacket> landed          = BuildZoneInCompletePacket(0x100, 2, 0);
+    const std::optional<bahamut::protocol::SubPacket> landed          = BuildZoneInCompletePacket(0x100, 2);
     BAHAMUT_REQUIRE(landed.has_value(), "the landing ack should build");
     const bahamut::map::MapRuntimeResult landing = ProcessClientPacket(runtime, *landed);
     BAHAMUT_REQUIRE(landing.Succeeded(), "the landing ack should process");
@@ -4006,7 +4006,7 @@ TEST_CASE("Content finish with the owner inside keeps the area for exit", "[map]
     BAHAMUT_REQUIRE(LeaveForPublicZone(runtime), "the warp out should land in the public zone");
     BAHAMUT_REQUIRE((session->contentAreas.empty() && session->contentGroups.empty() && session->currentContentGroupId == 0 && NoDirectorHoldsContentGroup(*session)), "the exit cleanup should release the finished area and its group");
 
-    const std::optional<bahamut::protocol::SubPacket> landed = BuildZoneInCompletePacket(0x100, 2, 0);
+    const std::optional<bahamut::protocol::SubPacket> landed = BuildZoneInCompletePacket(0x100, 2);
     BAHAMUT_REQUIRE(landed.has_value(), "the landing ack should build");
     const bahamut::map::MapRuntimeResult landing = ProcessClientPacket(runtime, *landed);
     BAHAMUT_REQUIRE(landing.Succeeded(), "the landing ack should process");

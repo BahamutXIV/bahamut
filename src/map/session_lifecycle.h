@@ -128,7 +128,7 @@ struct MapSession : public BattleEntity
     PlayerSpeedProfile       speedProfile;
     float                    speedMultiplier          = 1.0F;
     std::uint32_t            zoneInCompleteTimestamp  = 0;
-    std::int32_t             zoneInCompleteUnknown    = 0;
+    std::int32_t             zoneInArrivalValue       = 0;
     std::size_t              instanceClearCount       = 0;
     std::size_t              instanceUpdateCount      = 0;
     bool                     lastInstanceUpdateForced = false;

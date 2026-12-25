@@ -3454,7 +3454,7 @@ TEST_CASE("Production retainer bell composes presentation before its menu once",
     bahamut::map::SeededMapRuntime  runtime(zones, lua);
     runtime.SetRetainerRuntime(lookup.lookup);
     PrimeLoggedInRuntime(runtime);
-    const auto initialAck = BuildZoneInCompletePacket(0x100, 1, 0);
+    const auto initialAck = BuildZoneInCompletePacket(0x100, 1);
     REQUIRE(initialAck.has_value());
     REQUIRE(ProcessClientPacket(runtime, *initialAck).Succeeded());
     const auto start = BuildEventStartPacket(0x100, bell, bell, 0x410, 0x510, 3, "talkDefault", { 0x0F });
@@ -3491,7 +3491,7 @@ TEST_CASE("Production retainer bell composes presentation before its menu once",
     REQUIRE(session->currentSpawnedRetainer.has_value());
     const auto retainer = session->currentSpawnedRetainer->actorId;
     CHECK(session->sentRetainerSpawn);
-    const auto ack = BuildZoneInCompletePacket(0x100, 1, 0);
+    const auto ack = BuildZoneInCompletePacket(0x100, 1);
     REQUIRE(ack.has_value());
     const auto acknowledged = ProcessClientPacket(runtime, *ack);
     REQUIRE(acknowledged.Succeeded());

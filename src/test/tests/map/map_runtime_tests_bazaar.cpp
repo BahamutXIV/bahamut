@@ -353,7 +353,7 @@ struct Shop
         CAPTURE(static_cast<int>(result.error), static_cast<int>(result.packetError), static_cast<int>(result.zoneInError), static_cast<int>(result.characterRepositoryError), static_cast<int>(result.zoneInApplyError), static_cast<int>(result.zoneInDispatchError));
         CAPTURE(id, result.luaRuntimeStatus.message, result.luaRuntimeStatus.scriptPath, result.luaRuntimeStatus.functionName, static_cast<int>(result.luaRuntimeStatus.error));
         REQUIRE(result.Succeeded());
-        const auto zoneIn = BuildZoneInCompletePacket(id, 1, 0);
+        const auto zoneIn = BuildZoneInCompletePacket(id, 1);
         REQUIRE(zoneIn);
         REQUIRE(ProcessClientPacket(runtime, *zoneIn).Succeeded());
     }

@@ -6,7 +6,7 @@
     "version": "1.23b",
     "region": "Global",
     "generator": "tools/codegen/build_opcodes.py",
-    "entry_count": 308
+    "entry_count": 309
   },
   "lists": {
     "LobbyServerbound": [
@@ -47,6 +47,7 @@
       3,
       200,
       201,
+      202,
       378,
       380,
       381,

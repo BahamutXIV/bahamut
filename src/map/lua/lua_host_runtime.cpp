@@ -1822,6 +1822,21 @@ namespace
     return action;
 }
 
+[[nodiscard]] std::optional<MapLuaRuntimeAction> makeSetCalamityModeAction(
+    const lua::LuaCallbackTableRecordedCall& call)
+{
+    const std::optional<bool> enabled = ReadBooleanArgument(call.arguments, 0);
+    if (!enabled.has_value())
+    {
+        return std::nullopt;
+    }
+
+    MapLuaRuntimeAction action;
+    action.kind         = MapLuaRuntimeActionKind::PlayerSetCalamityMode;
+    action.calamityMode = *enabled;
+    return action;
+}
+
 // reloadGlobal gives the path alone. reloadScript gives the command name first;
 // it is carried in the action message, and the apply replies to the caller
 // under that name.
@@ -2076,6 +2091,10 @@ void applyRecordedRuntimeActions(
         else if (call.name == kSetBonusPointAllocationFunction)
         {
             action = MakePlayerSetBonusPointAllocationAction(call);
+        }
+        else if (call.name == kResetBonusPointAllocationFunction)
+        {
+            action.emplace().kind = MapLuaRuntimeActionKind::PlayerResetBonusPointAllocation;
         }
         else if (call.name == kRaiseFunction)
         {
@@ -2675,6 +2694,10 @@ void applyRecordedRuntimeActions(
         else if (call.name == kSimulateBattleNpcKillFunction)
         {
             action = MakePlayerSimulateBattleNpcKillAction(call);
+        }
+        else if (call.name == kSetCalamityModeFunction && status.hook == MapLuaHookKind::GmCommand)
+        {
+            action = makeSetCalamityModeAction(call);
         }
         else if (call.name == kReloadGlobalFunction)
         {

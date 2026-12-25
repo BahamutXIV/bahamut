@@ -177,6 +177,7 @@ set(BAHAMUT_NATIVE_TEST_SOURCES
     map/map_packet_processor_tests.cpp
     map/chocobo_issuance_tests.cpp
     map/loot_list_tests.cpp
+    map/mob_command_data_tests.cpp
     map/mob_self_buff_tests.cpp
     map/npc_interaction_tests.cpp
     map/map_retainer_meeting_tests.cpp

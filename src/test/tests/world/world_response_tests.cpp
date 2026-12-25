@@ -878,7 +878,12 @@ TEST_CASE("selected linkshell delivery binds map envelope to recipient authority
     const auto shell = registry.GetLinkshellByName("Shared Shell");
     REQUIRE(shell.has_value());
     registry.SetSessionActiveLinkshellState(4200, "Shared Shell", shell->groupId);
-    REQUIRE(registry.GetPlayerLinkshellSlot(4300, shell->groupId) == 1);
+    // Actor 4200 loaded this shell first, so its group id is the lower one although 4300 lists it second.
+    const auto other = registry.GetLinkshellByName("Earlier Shell");
+    REQUIRE(other.has_value());
+    REQUIRE(shell->groupId < other->groupId);
+    REQUIRE(registry.GetPlayerLinkshellSlot(4300, shell->groupId) == 0);
+    REQUIRE(registry.GetPlayerLinkshellSlot(4300, other->groupId) == 1);
     REQUIRE(registry.GetPlayerLinkshellSlot(4400, shell->groupId) == 0);
 
     const auto token = registry.GetPlayerLinkshellEntryToken(4200, shell->groupId);
@@ -934,7 +939,7 @@ TEST_CASE("selected linkshell delivery binds map envelope to recipient authority
     CHECK(send.packet.GameOpcode() == 0x0003);
     CHECK(send.packet.header.sourceId == 4200);
     CHECK(send.packet.payload[0] == 'T');
-    CHECK(send.packet.payload[0x20] == 6);
+    CHECK(send.packet.payload[0x20] == 5);
     CHECK(pending.at(secondKey).sends.front().packet.payload[0x20] == 5);
     CHECK(bahamut::world::IsWorldClientPacketSendAuthorized(send, registry));
 
@@ -1049,7 +1054,7 @@ TEST_CASE("selected linkshell delivery binds map envelope to recipient authority
         REQUIRE(completed.backendSend.has_value());
         CHECK(registry.GetZoneSession(4300)->currentRoute == bahamut::ZoneEndpoint{ "127.0.0.2", 1989 });
         CHECK(registry.GetZoneSession(4300)->registrationGeneration == before);
-        CHECK(registry.GetPlayerLinkshellSlot(4300, shell->groupId) == 1);
+        CHECK(registry.GetPlayerLinkshellSlot(4300, shell->groupId) == 0);
         CHECK_FALSE(bahamut::world::IsWorldClientPacketSendAuthorized(send, registry));
         CHECK_FALSE(bahamut::world::BuildPendingWorldClientResponse(first, pending, registry, &peers).has_value());
         REQUIRE(registry.ApplyScopedSessionBeginConfirm(registry.CaptureIpcScope(4300), { 4300, 0, {}, std::get<bahamut::ipc::SessionBegin>(completed.backendSend->message).requestId }).Succeeded());
@@ -1058,7 +1063,7 @@ TEST_CASE("selected linkshell delivery binds map envelope to recipient authority
         bahamut::world::QueueCrossPeerWorldClientPackets(senderKey, refreshed.clientPacketSends, peers, pending, bahamut::world::kWorldPendingClientPacketByteLimit, &registry);
         CHECK(bahamut::world::BuildPendingWorldClientResponse(first, pending, registry, &peers).has_value());
     }
-    SECTION("slot compaction revokes the old display category")
+    SECTION("leaving another shell rebuilds the list and keeps delivery")
     {
         const auto removal = registry.ApplyBackendLinkshellLeave({ 4300, false, "Earlier Shell", "" });
         REQUIRE(removal.Succeeded());
@@ -1097,6 +1102,7 @@ TEST_CASE("selected linkshell delivery binds map envelope to recipient authority
                     .Succeeded());
         const auto earlier = registry.GetLinkshellByName("Earlier Shell");
         REQUIRE(earlier.has_value());
+        // Numbering follows group ids, not the order the client learned the shells.
         CHECK(registry.GetPlayerLinkshellSlot(4300, earlier->groupId) == 1);
         const auto login = bahamut::protocol::MakeGameMessageSubPacket(
             static_cast<std::uint16_t>(bahamut::protocol::WorldClientOpcode::Login), 4300, std::vector<std::uint8_t>{ 0, 0, 0, 0, 1, 0, 0, 0 });
@@ -1117,8 +1123,9 @@ TEST_CASE("selected linkshell delivery binds map envelope to recipient authority
         CHECK(projectedGroups == std::vector<std::uint64_t>{ shell->groupId, earlier->groupId });
         CHECK(registry.GetPlayerLinkshellSlot(4300, shell->groupId) == 0);
         CHECK(registry.GetPlayerLinkshellSlot(4300, earlier->groupId) == 1);
-        CHECK_FALSE(bahamut::world::IsWorldClientPacketSendAuthorized(send, registry));
-        CHECK_FALSE(bahamut::world::BuildPendingWorldClientResponse(first, pending, registry, &peers).has_value());
+        // The queued line's number is still the shell's, so it is delivered.
+        CHECK(bahamut::world::IsWorldClientPacketSendAuthorized(send, registry));
+        CHECK(bahamut::world::BuildPendingWorldClientResponse(first, pending, registry, &peers).has_value());
     }
 }
 

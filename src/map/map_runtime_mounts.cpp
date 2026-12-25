@@ -717,10 +717,9 @@ EventRuntimeResult MapRuntime::SetPlayerMountState(
 
     auto profile = ConfiguredPlayerSpeedProfile(
         mountState == kCharacterMountStateNone ? ActiveMapSettings().baseSpeed : ActiveMapSettings().mountSpeed);
-    profile.absoluteSpeed = session->speedProfile.absoluteSpeed;
-    const auto speed      = ProjectPlayerSpeedProfile(
-        profile, StatusPlayerSpeedMultiplier(character, session->speedMultiplier));
-    auto speedPacket = protocol::map::BuildSetActorSpeedPacket(
+    profile.absoluteSpeed  = session->speedProfile.absoluteSpeed;
+    const auto speed       = ProjectSelfPlayerSpeed(profile, character, session->speedMultiplier);
+    auto       speedPacket = protocol::map::BuildSetActorSpeedPacket(
         character.id, speed.stop, speed.walk, speed.run, speed.active);
 
     if (!speedPacket.has_value())

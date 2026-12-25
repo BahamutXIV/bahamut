@@ -223,5 +223,10 @@ rest of the replay has validated. For a shell the session held no token for,
 online members who hold one receive a refreshed roster. A repository or packet
 failure ends the replay with an error.
 
+A received linkshell line carries display type 5 plus the shell's position by
+ascending group id among the recipient's shells, the number the client gives it
+(`xivl-decomp:docs/net/named-group-apply-and-chat-type.md`). The retained slot
+order does not change it.
+
 Linkshell chat delivery and the lobby enrollment settings are described in
 [configuration](../operations/configuration.md#files).

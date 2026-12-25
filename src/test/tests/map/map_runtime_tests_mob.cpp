@@ -8890,7 +8890,7 @@ TEST_CASE("Bee93 preserves zero TP cost cast and recast", "[map][mob][Bee93][map
     REQUIRE(selected != skillRows.end());
     CHECK(selected->battle.tpCost == 0U);
     CHECK(selected->battle.mpCost == 0U);
-    CHECK(selected->battle.castTimeMs == 3000U);
+    CHECK(selected->battle.castTimeMs == 0U);
     CHECK(selected->battle.recastSeconds == 10U);
     CHECK(selected->battle.range == 8U);
     REQUIRE(runtime.BattleCommands().Register(23001U, selected->battle));
@@ -8986,18 +8986,17 @@ TEST_CASE("Bee93 preserves zero TP cost cast and recast", "[map][mob][Bee93][map
         CHECK(mob.activeSkillRequest->commandId == 23001U);
         CHECK(mob.activeSkillRequest->nominalTpQuote == 0U);
         CHECK(mob.activeSkillRequest->validMobPoolId == 101119U);
-        CHECK(mob.skillResolveMillis == 4000U);
-        REQUIRE(runtime.TickMobAt(actor, 3999).Succeeded());
+        CHECK(mob.skillResolveMillis == 1000U);
         CHECK(lua.requests.empty());
-        REQUIRE(runtime.TickMobAt(actor, 4000).Succeeded());
+        REQUIRE(runtime.TickMobAt(actor, 1001).Succeeded());
         REQUIRE(lua.requests.size() == 1U);
         CHECK(lua.requests.front().commandId == 23001U);
         CHECK(player->character->parameters.hp == 993U);
         CHECK(mob.tp == 1000U);
         CHECK_FALSE(mob.activeSkillRequest);
-        CHECK(mob.skillReadyAt.at(23001U) == 14000U);
+        CHECK(mob.skillReadyAt.at(23001U) == 11001U);
         CHECK(mob.nextSkillMillis == 2000U);
-        REQUIRE(runtime.TickMobAt(actor, 14000).Succeeded());
+        REQUIRE(runtime.TickMobAt(actor, 11001).Succeeded());
         CHECK(mob.activeSkillRequest.has_value());
     }
 }
@@ -9163,6 +9162,113 @@ TEST_CASE("Stun preserves cleanup while preventing mob and client movement", "[m
         CHECK(mob.currentAIState == MobAIState::Idle);
         CHECK_FALSE(mob.activeSkillRequest);
         CHECK_FALSE(mob.casting);
+    }
+}
+
+TEST_CASE("Control statuses hold the player's own movement", "[map][effects][map-runtime-mob]")
+{
+    using namespace bahamut::map;
+    PrimedMapRuntime<RecordingMobBattleCommandRuntime> primed(MakeCharacter());
+    auto& [character, zones, lua, runtime] = primed;
+    auto* player                           = runtime.Sessions().GetSession(0x100);
+    REQUIRE(player);
+    REQUIRE(player->character);
+    const auto add = [&](const std::uint32_t id)
+    {
+        return runtime.AddActorStatusEffect(player->sessionId, player->ActorId(), id, 0U, 0U, 30U, 0U);
+    };
+    const auto remove = [&](const std::uint32_t id)
+    {
+        return runtime.RemoveActorStatusEffect(player->sessionId, player->ActorId(), id);
+    };
+    const auto runBand = [](const auto& sends) -> std::optional<float>
+    {
+        std::optional<float> run;
+        for (const auto& packet : sends)
+        {
+            if (HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorSpeed))
+            {
+                run = ReadFloat32At(packet.payload, 0x10);
+            }
+        }
+        return run;
+    };
+    const auto report = [&](const float x, const float rotation)
+    {
+        const auto packet = BuildPositionUpdatePacket(player->sessionId, x, 9.0F, 10.0F, rotation, 3U);
+        REQUIRE(packet);
+        CHECK(runtime.Sessions().ApplyPositionUpdate(*packet).Succeeded());
+    };
+    constexpr std::uint32_t kStun  = 223015U;
+    constexpr std::uint32_t kSleep = 228001U;
+    constexpr std::uint32_t kBind  = 228011U;
+    const auto              before = player->character->position;
+
+    SECTION("each status stops the client and drops position reports")
+    {
+        const std::uint32_t id   = GENERATE(223015U, 223004U, 228001U, 228011U);
+        const auto          gain = add(id);
+        REQUIRE(gain.Succeeded());
+        CHECK(runBand(gain.clientSends) == 0.0F);
+        // An unstamped copy would be broadcast to peers from a mob tick.
+        for (const auto& packet : gain.clientSends)
+        {
+            if (HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorSpeed))
+            {
+                CHECK(packet.header.targetId == player->sessionId);
+            }
+        }
+        report(8.0F, 1.5F);
+        CHECK(player->character->position.x == before.x);
+        CHECK(player->character->position.z == before.z);
+        // Only Bind leaves turning free.
+        CHECK(player->character->position.rotation == (id == 228011U ? 1.5 : before.rotation));
+        const auto loss = remove(id);
+        REQUIRE(loss.Succeeded());
+        CHECK(runBand(loss.clientSends) == 5.0F);
+        report(8.0F, 1.5F);
+        CHECK(player->character->position.x == 8.0);
+    }
+    SECTION("expiry restores the speed")
+    {
+        REQUIRE(add(kSleep).Succeeded());
+        const auto* live = player->statusEffects.Get(ToEffectId(kSleep - kCharacterStatusEffectIdBase));
+        REQUIRE(live);
+        const auto tick = runtime.TickStatusEffectsAt(player->sessionId, live->ExpiresAt());
+        CHECK(runBand(tick.clientSends) == 5.0F);
+    }
+    SECTION("the hold lasts until every status is gone and then keeps speed buffs")
+    {
+        REQUIRE(add(223001U).Succeeded()); // Quick
+        REQUIRE(add(kStun).Succeeded());
+        REQUIRE(add(kBind).Succeeded());
+        const auto first = remove(kBind);
+        REQUIRE(first.Succeeded());
+        CHECK(runBand(first.clientSends) == 0.0F);
+        const auto second = remove(kStun);
+        REQUIRE(second.Succeeded());
+        CHECK(runBand(second.clientSends) == 6.25F);
+    }
+    SECTION("Enduring March cancels Bind")
+    {
+        constexpr auto kMarch = static_cast<std::uint32_t>(bahamut::StatusEffect::EnduringMarch);
+        REQUIRE(add(kBind).Succeeded());
+        const auto march = add(kMarch);
+        REQUIRE(march.Succeeded());
+        CHECK(runBand(march.clientSends) > 0.0F);
+        report(8.0F, 1.5F);
+        CHECK(player->character->position.x == 8.0);
+        const auto lost = remove(kMarch);
+        REQUIRE(lost.Succeeded());
+        CHECK(runBand(lost.clientSends) == 0.0F);
+    }
+    SECTION("Daze does not hold the player")
+    {
+        const auto gain = add(223016U);
+        REQUIRE(gain.Succeeded());
+        CHECK_FALSE(runBand(gain.clientSends));
+        report(8.0F, 1.5F);
+        CHECK(player->character->position.x == 8.0);
     }
 }
 
@@ -9794,6 +9900,7 @@ TEST_CASE("Normal readies publish and control clears them", "[map][mob][readies]
     // A readies motion turns on the chant and the begin-cast line.
     BattleCommandSpec spec = selected->battle;
     spec.castType          = 13U;
+    spec.castTimeMs        = 3000U;
     REQUIRE(runtime.BattleCommands().Register(23001U, spec));
     MobSkillListCatalog lists;
     lists.Add(93U, 23001U);
@@ -11285,6 +11392,20 @@ TEST_CASE("the monster group init reply names the mob as owner", "[map][mob][cla
     const bahamut::map::MapRuntimeResult masked = fixture.runtime.ProcessClientPacketStream(*maskedBytes);
     REQUIRE(masked.Succeeded());
     CHECK(masked.clientSends.empty());
+}
+
+TEST_CASE("a movement hold is not fanned to the holder's party", "[map][effects][map-runtime-mob]")
+{
+    using namespace bahamut::map;
+    ClaimFixture                     fixture;
+    const std::vector<std::uint32_t> members{ fixture.holder->ActorId(), fixture.other->ActorId() };
+    fixture.holder->currentParty = MapPartyState{ 0x4000000000001234ULL, fixture.holder->ActorId(), members };
+    fixture.other->currentParty  = fixture.holder->currentParty;
+    static_cast<void>(fixture.runtime.DrainPendingSessionSends(kClaimOtherSession));
+    REQUIRE(fixture.runtime.AddActorStatusEffect(kClaimHolderSession, fixture.holder->ActorId(), 228011U, 0U, 0U, 30U, 0U).Succeeded());
+    const auto fanned = fixture.runtime.DrainPendingSessionSends(kClaimOtherSession);
+    CHECK_FALSE(fanned.empty());
+    CHECK_FALSE(HasAnyOpcode(fanned, bahamut::protocol::MapServerOpcode::SetActorSpeed));
 }
 
 TEST_CASE("the claim covers the holder party", "[map][mob][claim][map-runtime-mob]")
@@ -13093,6 +13214,7 @@ TEST_CASE("A chant start during incapacitation keeps the breakage bit", "[map][m
     REQUIRE(selected != skillRows.end());
     BattleCommandSpec spec = selected->battle;
     spec.castType          = 13U;
+    spec.castTimeMs        = 3000U;
     REQUIRE(runtime.BattleCommands().Register(23001U, spec));
     MobSkillListCatalog lists;
     lists.Add(93U, 23001U);
@@ -15470,7 +15592,8 @@ TEST_CASE("mob notorious Shadowsear from the catalog deals damage", "[map][mob][
         "math.random = function() index = index + 1; return values[index] or 0.99 end",
         sol::script_pass_on_error);
     REQUIRE(installRandom.valid());
-    REQUIRE(runtime.TickMobAt(mobActorId, 200U).Succeeded());
+    CHECK(mob.castMs == 4000U);
+    REQUIRE(runtime.TickMobAt(mobActorId, 100U + mob.castMs).Succeeded());
     const bool          resolved = !mob.casting;
     const std::uint32_t hpAfter  = target->character->parameters.hp;
     static_cast<void>(lua.safe_script(
@@ -15481,7 +15604,7 @@ TEST_CASE("mob notorious Shadowsear from the catalog deals damage", "[map][mob][
     CHECK(started);
     CHECK(resolved);
     CHECK(hpAfter < 50000U);
-    CHECK(mob.spellReadyAt.at(kShadowsearId) == 100U + 180000U);
+    CHECK(mob.spellReadyAt.at(kShadowsearId) == 100U + 4000U + 180000U);
 }
 
 TEST_CASE("mob notorious damage-over-time and Scourge II spells land their status", "[map][mob][spell][map-runtime-mob]")

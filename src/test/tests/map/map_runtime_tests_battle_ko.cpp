@@ -1412,6 +1412,37 @@ TEST_CASE("Damage to zero HP puts a player into KO", "[map][map-runtime-battle-k
     BAHAMUT_REQUIRE(session->koLastTickMs == 1500U, "KO transition should seed koLastTickMs with nowMillis");
 }
 
+TEST_CASE("A KO removes Synthesis Support and announces its loss", "[map][status][map-runtime-battle-ko]")
+{
+    constexpr std::uint32_t   kSynthesisSupport = 230001U;
+    PrimedMapRuntime          primed(MakeCharacter());
+    bahamut::map::MapRuntime& runtime = primed.runtime;
+    runtime.SetStatusEffectCatalog(bahamut::map::LoadStatusEffectCatalog().catalog);
+
+    bahamut::map::MapSession* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session != nullptr);
+    REQUIRE(session->character.has_value());
+    const auto held = [&]
+    {
+        return std::any_of(session->character->statusEffects.begin(), session->character->statusEffects.end(), [](const auto& row)
+                           {
+                               return row.statusId == kSynthesisSupport;
+                           });
+    };
+    REQUIRE(runtime.AddActorStatusEffect(session->sessionId, session->ActorId(), kSynthesisSupport, 1U, 0U, 3600U, 0U).Succeeded());
+    REQUIRE(held());
+
+    const auto killed = runtime.DamagePlayer(0x100, 0x200, 65535U, 1000U);
+    REQUIRE(killed.Succeeded());
+    REQUIRE(session->IsKO());
+    CHECK_FALSE(held());
+    CHECK(std::count_if(killed.clientSends.begin(), killed.clientSends.end(), [](const auto& packet)
+                        {
+                            return HasOpcode(packet, bahamut::protocol::MapServerOpcode::CommandResultX01) &&
+                                   ReadUInt16At(packet.payload, 0x2E) == 30331U;
+                        }) == 1);
+}
+
 TEST_CASE("Scripted zero HP puts a player into KO", "[map][map-runtime-battle-ko]")
 {
     PrimedMapRuntime          primed(MakeCharacter());

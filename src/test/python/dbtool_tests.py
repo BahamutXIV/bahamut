@@ -2793,6 +2793,37 @@ class DbToolTests(unittest.TestCase):
         expected.update({27277: 53, 27150: 768})
         self.assertEqual(dict(database.execute("SELECT * FROM actions")), expected)
 
+    def test_ko_status_loss_migration_matches_the_seeds(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT
+            / "tools"
+            / "migrations"
+            / "016_party_bonus_and_synthesis_support_ko_loss.py"
+        )
+        statuses = (REPO_ROOT / "sql" / "status_effects.sql").read_text(
+            encoding="utf-8"
+        )
+        for status_id, _, flags in module.STATUS_FLAGS:
+            row = re.search(rf"VALUES \({status_id}, '[^']+', (\d+),", statuses)
+            self.assertEqual(int(row.group(1)), flags, status_id)
+
+        database = sqlite3.connect(":memory:")
+        database.execute("CREATE TABLE status_effects (id INTEGER, flags INTEGER)")
+        for status_id, seeded, _ in module.STATUS_FLAGS:
+            database.execute(
+                "INSERT INTO status_effects VALUES (?, ?)", (status_id, seeded)
+            )
+        database.execute("UPDATE status_effects SET flags = 7 WHERE id = 223194")
+        cursor = database.cursor()
+
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        self.assertEqual(
+            dict(database.execute("SELECT * FROM status_effects")),
+            {223193: 8, 223194: 7, 230001: 1},
+        )
+
     def test_cone_angle_migration_matches_the_seeds(self) -> None:
         module = dbtool.LoadMigrationModule(
             REPO_ROOT / "tools" / "migrations" / "015_cone_angle_pi_fractions.py"
@@ -2834,6 +2865,64 @@ class DbToolTests(unittest.TestCase):
         self.assertEqual(cones[23123], 0.6666682)
         for action_id, angle in cones.items():
             self.assertTrue(0 < angle < 1, (action_id, angle))
+
+    def test_monster_command_migration_matches_the_seeds(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "019_monster_command_sheet_values.py"
+        )
+        columns = {"cast_time": 31, "tp_cost": 34}
+        seeded = {}
+        for line in (REPO_ROOT / "sql" / "actions.sql").read_text().splitlines():
+            prefix = "INSERT INTO `actions` VALUES ("
+            if line.startswith(prefix):
+                row = line[len(prefix) : line.rindex(")")].split(", ")
+                seeded[int(row[0])] = row
+        self.assertEqual(len(module.CHANGES), 44)
+        for action_id, column, previous, value in module.CHANGES:
+            self.assertEqual(int(seeded[action_id][columns[column]]), value)
+            self.assertNotEqual(previous, value)
+
+        database = sqlite3.connect(":memory:")
+        database.execute(
+            "CREATE TABLE actions (id INTEGER, cast_time INTEGER, tp_cost INTEGER)"
+        )
+        rows = {
+            action_id: {
+                column: int(seeded[action_id][index])
+                for column, index in columns.items()
+            }
+            for action_id, _, _, _ in module.CHANGES
+        }
+        for action_id, row in rows.items():
+            database.execute(
+                "INSERT INTO actions VALUES (?, ?, ?)",
+                (action_id, row["cast_time"], row["tp_cost"]),
+            )
+        cursor = database.cursor()
+        cursor.execute("SELECT * FROM actions ORDER BY id")
+        target = cursor.fetchall()
+        # The seed shape is the target shape.
+        self.assertFalse(module.needs_to_run(cursor))
+
+        for action_id, column, previous, _ in module.CHANGES:
+            database.execute(
+                f"UPDATE actions SET {column} = ? WHERE id = ?", (previous, action_id)
+            )
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        cursor.execute("SELECT * FROM actions ORDER BY id")
+        self.assertEqual(cursor.fetchall(), target)
+
+        database.execute("UPDATE actions SET cast_time = 1234 WHERE id = 28636")
+        database.execute("UPDATE actions SET tp_cost = 500 WHERE id = 23311")
+        database.execute("INSERT INTO actions VALUES (23002, 3000, 0)")
+        cursor.execute("SELECT * FROM actions ORDER BY id")
+        custom = cursor.fetchall()
+        self.assertFalse(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        cursor.execute("SELECT * FROM actions ORDER BY id")
+        self.assertEqual(cursor.fetchall(), custom)
 
     def test_load_migration_module_requires_all_four_functions(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:

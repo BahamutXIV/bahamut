@@ -3513,15 +3513,7 @@ TEST_CASE("Recruitment query answers across map routes and joins", "[world][recr
     CHECK(registry.GetPartySnapshot(4200)->memberActorIds == std::vector<std::uint32_t>{ 4200, 4300 });
     CHECK(joined.backendSends.size() == 2);
     CHECK_FALSE(joined.clientPacketSends.empty());
-    const auto reset = std::find_if(joined.clientPacketSends.begin(), joined.clientPacketSends.end(), [](const auto& send)
-                                    {
-                                        return send.targetSessionId == 4200 && send.packet.GameOpcode() == 0x01C5;
-                                    });
-    REQUIRE(reset != joined.clientPacketSends.end());
-    CHECK(std::all_of(reset->packet.payload.begin(), reset->packet.payload.end(), [](auto byte)
-                      {
-                          return byte == 0;
-                      }));
+    CHECK(CountOpcode(joined.clientPacketSends, protocol::MapServerOpcode::RecruiterState) == 0);
     const auto refused = coordinator.Invite(
         { 4400, ipc::kPartyJoinRecruitmentCommand, "Recruiter One", 0 });
     REQUIRE(refused.Succeeded());
@@ -3553,7 +3545,7 @@ TEST_CASE("Recruitment query answers across map routes and joins", "[world][recr
     CHECK_FALSE(registry.ApplyBackendSocialQuery({ 4300, *foreignStream }).Succeeded());
 }
 
-TEST_CASE("Recruitment lifecycle resets connected party members", "[world][recruitment][world-client-session]")
+TEST_CASE("Recruitment lifecycle answers state only on request", "[world][recruitment][world-client-session]")
 {
     using namespace bahamut;
     world::WorldClientSessionRegistry registry;
@@ -3584,7 +3576,6 @@ TEST_CASE("Recruitment lifecycle resets connected party members", "[world][recru
 
     world::WorldBackendSessionPlan removed;
     bool                           disconnected = false;
-    bool                           ownerStopped = false;
     SECTION("disband")
     {
         removed = registry.ApplyBackendPartyLeave({ 4200, true });
@@ -3604,8 +3595,7 @@ TEST_CASE("Recruitment lifecycle resets connected party members", "[world][recru
     }
     SECTION("owner stops recruitment")
     {
-        removed      = query(4200, 0x01C4, {});
-        ownerStopped = true;
+        removed = query(4200, 0x01C4, {});
     }
     SECTION("replacement keeps the current recruiting state")
     {
@@ -3615,23 +3605,53 @@ TEST_CASE("Recruitment lifecycle resets connected party members", "[world][recru
         return;
     }
     REQUIRE(removed.Succeeded());
-    CHECK(CountOpcode(removed.clientPacketSends, protocol::MapServerOpcode::RecruiterState) == (disconnected || ownerStopped ? 1 : 2));
+    CHECK(CountOpcode(removed.clientPacketSends, protocol::MapServerOpcode::RecruiterState) == 0);
     for (const auto member : { 4200U, 4300U })
     {
-        if ((disconnected || ownerStopped) && member == 4200)
+        if (disconnected && member == 4200)
         {
             continue;
         }
-        const auto reset = std::find_if(removed.clientPacketSends.begin(), removed.clientPacketSends.end(), [member](const auto& send)
-                                        {
-                                            return send.targetSessionId == member && send.packet.GameOpcode() == 0x01C5;
-                                        });
-        REQUIRE(reset != removed.clientPacketSends.end());
-        CHECK(std::all_of(reset->packet.payload.begin(), reset->packet.payload.end(), [](auto byte)
-                          {
-                              return byte == 0;
-                          }));
+        const auto state = query(member, 0x01C5, {});
+        REQUIRE(state.Succeeded());
+        REQUIRE(state.clientPacketSends.size() == 1);
+        const auto& reply = state.clientPacketSends[0].packet;
+        CHECK(ReadUInt32At(reply, 0) == 0);
+        CHECK(ReadUInt32At(reply, 4) == 0);
+        CHECK(reply.payload[12] == 0);
+        CHECK(reply.payload[13] == 0);
     }
+}
+
+TEST_CASE("Recruitment listing filled by a join stays closed after the member leaves", "[world][recruitment][world-client-session]")
+{
+    using namespace bahamut;
+    world::WorldClientSessionRegistry registry;
+    const auto                        routes = MakeRouteTable();
+    StartZoneSession(registry, routes, 4200, 193);
+    StartZoneSession(registry, routes, 4300, 184);
+    registry.SetSessionName(4200, "Recruiter One");
+    registry.SetSessionName(4300, "Member Two");
+    const auto query = [&registry](std::uint32_t actor, std::uint16_t opcode, const std::vector<std::uint8_t>& payload)
+    {
+        const auto packet = protocol::MakeGameMessageSubPacket(opcode, actor, payload);
+        REQUIRE(packet);
+        const auto stream = protocol::SerializeSubPacket(*packet);
+        REQUIRE(stream);
+        return registry.ApplyBackendSocialQuery({ actor, *stream });
+    };
+    std::vector<std::uint8_t> start(0x1BC, 0);
+    start[22]          = 1;
+    const auto started = query(4200, 0x01C3, start);
+    REQUIRE(started.Succeeded());
+    REQUIRE(started.clientPacketSends[0].packet.payload[0] == 1);
+    JoinParty(registry, 4200, 4300);
+    REQUIRE(registry.ApplyBackendPartyLeave({ 4300, false }).Succeeded());
+
+    const auto state = query(4200, 0x01C5, {});
+    REQUIRE(state.Succeeded());
+    REQUIRE(state.clientPacketSends.size() == 1);
+    CHECK(state.clientPacketSends[0].packet.payload[13] == 0);
 }
 
 namespace

@@ -183,9 +183,9 @@ public:
         std::uint32_t                                      actorId,
         const protocol::map::StartRecruitingRequestPacket& request,
         RecruitmentTime                                    now = std::chrono::steady_clock::now());
-    void                                     EndRecruitment(std::uint32_t actorId);
-    [[nodiscard]] std::vector<std::uint32_t> TakeRecruitmentStateResets(
-        RecruitmentTime now = std::chrono::steady_clock::now());
+    void EndRecruitment(std::uint32_t actorId);
+    // Drops expired or invalidated listings and accepted joins.
+    void                                                             PurgeRecruitment(RecruitmentTime now);
     [[nodiscard]] std::optional<protocol::map::RecruitmentSearchRow> RecruitmentState(
         std::uint32_t actorId, RecruitmentTime now = std::chrono::steady_clock::now());
     [[nodiscard]] WorldRecruitmentSearch SearchRecruitment(
@@ -259,9 +259,7 @@ private:
         RecruitmentTime expires;
     };
 
-    void                                              PurgeRecruitment(RecruitmentTime now);
     void                                              RemovePartyRecruitment(std::uint64_t groupId);
-    void                                              RecordRecruitmentRemoval(const RecruitmentListing& listing);
     [[nodiscard]] protocol::map::RecruitmentSearchRow RecruitmentRow(
         const RecruitmentListing& listing, std::size_t requirementIndex = 0) const;
 
@@ -307,7 +305,6 @@ private:
     std::unordered_map<std::uint32_t, PendingPartyInvite> pendingPartyInvites_;
     std::unordered_map<std::uint64_t, RecruitmentListing> recruitment_;
     std::unordered_map<std::uint32_t, RecruitmentJoin>    recruitmentJoins_;
-    std::vector<std::uint32_t>                            recruitmentStateResets_;
     std::unordered_map<std::uint32_t, std::uint64_t>      recruitmentDecisions_;
     std::uint64_t                                         nextRecruitmentDecisionId_ = 1;
     // Opaque row keys remain exactly representable through client Lua numbers.

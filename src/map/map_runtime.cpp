@@ -2284,6 +2284,7 @@ void MapRuntime::TickWorld(const std::uint64_t nowMillis)
         }
     }
     ReconcileAllSaintsWake();
+    static_cast<void>(ReconcileSpecialEventWork());
     ReconcileOpenWorldCoffers(nowMillis);
     seamlessPeerRetentionTickMillis_              = nowMillis;
     const auto                 retentionNowMillis = SeamlessPeerRetentionNowMillis();
@@ -4289,6 +4290,7 @@ bool MapRuntime::ApplyLuaRuntimeActions(
             case MapLuaRuntimeActionKind::DirectorEnd:
             case MapLuaRuntimeActionKind::TradeCloseTransaction:
             case MapLuaRuntimeActionKind::CraftingFacilityPurchase:
+            case MapLuaRuntimeActionKind::PlayerResetBonusPointAllocation:
             case MapLuaRuntimeActionKind::PlayerUseFood:
                 return true;
             case MapLuaRuntimeActionKind::PlayerAddQuest:
@@ -4616,6 +4618,8 @@ bool MapRuntime::ApplyLuaRuntimeAction(
             return ApplyLuaPlayerChangeJob(result, status, action);
         case MapLuaRuntimeActionKind::PlayerSetBonusPointAllocation:
             return ApplyLuaPlayerSetBonusPointAllocation(result, status, action);
+        case MapLuaRuntimeActionKind::PlayerResetBonusPointAllocation:
+            return ApplyLuaPlayerResetBonusPointAllocation(result, status);
         case MapLuaRuntimeActionKind::PlayerRaise:
             return ApplyLuaPlayerRaise(result, status, action);
         case MapLuaRuntimeActionKind::PlayerOfferRaise:
@@ -4993,6 +4997,13 @@ bool MapRuntime::ApplyLuaRuntimeAction(
                     status.characterId,
                     action.dalamudLevel),
                 "SetDalamud");
+        case MapLuaRuntimeActionKind::PlayerSetCalamityMode:
+            if (!SetCalamityMode(action.calamityMode))
+            {
+                result.error = MapRuntimeError::PacketBuildFailed;
+                return false;
+            }
+            return true;
         case MapLuaRuntimeActionKind::ZoneCreateDirector:
             return ApplyLuaDirectorCreate(
                 result,

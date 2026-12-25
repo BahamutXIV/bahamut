@@ -387,6 +387,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field repairRequestedEquipment fun(): { applied: boolean, error: string }
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field resetBonusPointAllocation fun()
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field resetMusic fun()
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field resetRecasts fun()
@@ -424,6 +426,8 @@
 ---@field setBattleMode fun(commandId: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setBonusPointAllocation fun(classId: integer, strength: integer, vitality: integer, dexterity: integer, intelligence: integer, mind: integer, piety: integer)
+-- Registration: src/map/lua/lua_player_bindings.cpp
+---@field setCalamityMode fun(enabled: boolean) # GM commands only. Toggles Calamity mode on this map process and sends online players the new special-event work.
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setCharVar fun(name: string, value: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp

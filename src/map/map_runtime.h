@@ -31,6 +31,7 @@
 #include "map_runtime_inventory_types.h"
 #include "map_runtime_results.h"
 #include "map_session_container.h"
+#include "map_settings.h"
 #include "mob/ambient_mob_spawn.h"
 #include "mob/loot.h"
 #include "mob/mob_behavior.h"
@@ -243,6 +244,11 @@ public:
     void SetAllSaintsWakeRandom(std::function<std::uint32_t(std::uint32_t)> random);
     void ReconcileAllSaintsWake();
     void StopAllSaintsWake();
+
+    // Sends the special-event work to online players when the active setting has changed.
+    bool ReconcileSpecialEventWork();
+    // Overrides CALAMITY_MODE until restart or the next settings reload.
+    bool SetCalamityMode(bool enabled);
 
     // Seasonal presentation is below content/personal owners and never overwrites normal weather.
     [[nodiscard]] bool          IsNormalWeatherZone(std::uint32_t zoneId) const noexcept;
@@ -1347,7 +1353,8 @@ private:
     AllSaintsWakeState                                    allSaintsWakeState_;
     AllSaintsWakeClock                                    allSaintsWakeClock_;
     std::function<std::uint32_t(std::uint32_t)>           allSaintsWakeRandom_;
-    bool                                                  allSaintsWakeStarted_ = false;
+    bool                                                  allSaintsWakeStarted_      = false;
+    std::uint16_t                                         publishedSpecialEventWork_ = ActiveSpecialEventWork();
     std::optional<std::uint64_t>                          allSaintsWakeClassesRetryAtMillis_;
     std::vector<ScriptActorSpawnDefinition>               allSaintsWakeClasses_;
     std::unordered_set<std::uint32_t>                     allSaintsWakeFailedClasses_;
@@ -2265,6 +2272,12 @@ private:
         MapRuntimeResult&          result,
         const MapLuaRuntimeStatus& status,
         const MapLuaRuntimeAction& action);
+
+    // Spends one Keeper's Hymn to clear the current class's allocation. A
+    // refusal changes nothing and still succeeds, so the calling event continues.
+    [[nodiscard]] bool ApplyLuaPlayerResetBonusPointAllocation(
+        MapRuntimeResult&          result,
+        const MapLuaRuntimeStatus& status);
 
     [[nodiscard]] bool ApplyLuaWorldManagerToggleImmortal(
         MapRuntimeResult&          result,

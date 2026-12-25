@@ -640,12 +640,51 @@ TEST_CASE("Map runtime does not mutate the profile for another actor", "[map][ma
     BAHAMUT_REQUIRE((session != nullptr && session->character->achievementPoints == 0), "other actor achievement points update should not mutate self achievementPoints");
 }
 
+TEST_CASE("Map runtime sends Calamity event work to online players", "[map][map-runtime-actor-presentation]")
+{
+    const bahamut::map::MapSettings prior    = bahamut::map::ActiveMapSettings();
+    bahamut::map::MapSettings       settings = prior;
+    settings.calamityMode                    = false;
+    bahamut::map::SetActiveMapSettings(settings);
+
+    PrimedMapRuntime          primed(MakeCharacter());
+    bahamut::map::MapRuntime& runtime = primed.runtime;
+    static_cast<void>(runtime.DrainPendingSessionSends(0x100));
+
+    const auto sentWork = [&runtime]
+    {
+        std::vector<std::uint16_t> work;
+        for (const auto& packet : runtime.DrainPendingSessionSends(0x100))
+        {
+            if (HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetSpecialEventWork))
+            {
+                work.push_back(ReadUInt16At(packet.payload, 0x02));
+            }
+        }
+        return work;
+    };
+
+    CHECK(runtime.ReconcileSpecialEventWork());
+    CHECK(sentWork().empty());
+    CHECK(runtime.SetCalamityMode(true));
+    CHECK(sentWork() == std::vector<std::uint16_t>{ 20U });
+    CHECK(runtime.SetCalamityMode(true));
+    CHECK(sentWork().empty());
+
+    // A settings reload changes the active value without the command.
+    bahamut::map::SetActiveMapSettings(settings);
+    runtime.TickWorld(1000U);
+    CHECK(sentWork() == std::vector<std::uint16_t>{ 18U });
+
+    bahamut::map::SetActiveMapSettings(prior);
+}
+
 TEST_CASE("Map runtime sets player achievement packets", "[map][map-runtime-actor-presentation]")
 {
     PrimedMapRuntime          primed(MakeCharacter());
     bahamut::map::MapRuntime& runtime = primed.runtime;
 
-    const std::uint32_t              latest[]           = { 101, 202, 303, 404, 505, 606 };
+    const std::uint32_t              latest[]           = { 101, 202, 303, 404, 505, 606, 707, 808, 909 };
     const std::uint32_t              completedOffsets[] = { 0, 7, 8, 1023, 1024 };
     bahamut::map::EventRuntimeResult specialEventWork =
         runtime.SetSpecialEventWork(0x100, 0x300);
@@ -678,8 +717,7 @@ TEST_CASE("Map runtime sets player achievement packets", "[map][map-runtime-acto
     BAHAMUT_REQUIRE(latestAchievements.clientSends[0].payload.size() == bahamut::protocol::map::kSetLatestAchievementsPayloadSize, "runtime latest achievements should write payload size");
     BAHAMUT_REQUIRE(ReadUInt32At(latestAchievements.clientSends[0].payload, 0x00) == 101, "runtime latest achievements should write first id");
     BAHAMUT_REQUIRE(ReadUInt32At(latestAchievements.clientSends[0].payload, 0x04) == 202, "runtime latest achievements should write second id");
-    BAHAMUT_REQUIRE(ReadUInt32At(latestAchievements.clientSends[0].payload, 0x10) == 505, "runtime latest achievements should write fifth id");
-    BAHAMUT_REQUIRE(ReadUInt32At(latestAchievements.clientSends[0].payload, 0x14) == 0, "runtime latest achievements should zero-pad ignored ids");
+    BAHAMUT_REQUIRE(ReadUInt32At(latestAchievements.clientSends[0].payload, 0x1C) == 808, "runtime latest achievements should write eighth id");
     BAHAMUT_REQUIRE(completedAchievements.Succeeded(), "runtime completed achievements should succeed");
     BAHAMUT_REQUIRE(completedAchievements.clientSends.size() == 1, "runtime completed achievements should send one packet");
     BAHAMUT_REQUIRE(HasOpcode(completedAchievements.clientSends[0], bahamut::protocol::MapServerOpcode::SetCompletedAchievements), "runtime completed achievements should send SetCompletedAchievements");

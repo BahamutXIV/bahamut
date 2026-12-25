@@ -1,6 +1,7 @@
 #include "map_settings.h"
 #include "log/log.h"
 #include "log/logging_settings.h"
+#include "protocol/game/s2c/0x0196_set_special_event_work.h"
 #include "settings.h"
 
 #include <cmath>
@@ -145,6 +146,10 @@ MapSettings LoadMapSettingsFromProcessSettings()
     {
         settings.airshipRequireLevel50 = bahamut::settings::Get<bool>(mainKey(kAirshipRequireLevel50Key));
     }
+    if (bahamut::settings::Contains(mainKey(kCalamityModeKey)))
+    {
+        settings.calamityMode = bahamut::settings::Get<bool>(mainKey(kCalamityModeKey));
+    }
     if (bahamut::settings::Contains(mainKey(kUnendingJourneyUnlockedKey)))
     {
         settings.unendingJourneyUnlocked = bahamut::settings::Get<bool>(mainKey(kUnendingJourneyUnlockedKey));
@@ -275,6 +280,12 @@ void SetActiveMapSettings(const MapSettings& settings)
 const MapSettings& ActiveMapSettings()
 {
     return activeSlot();
+}
+
+std::uint16_t ActiveSpecialEventWork()
+{
+    return ActiveMapSettings().calamityMode ? protocol::map::kSetSpecialEventWorkCalamity
+                                            : protocol::map::kSetSpecialEventWorkBombFestival;
 }
 
 void RefreshProcessSettingsViews()

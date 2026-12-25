@@ -27,6 +27,16 @@ The display types come from `xivl-decomp:docs/resource/chat-display-types.md`.
 The client's local line and send paths are in
 `xivl-decomp:docs/net/chat-sent-line-local-log.md`, SL-03.
 
+## Undelivered tells
+
+World answers a tell to an offline or blocking target with an empty Chat
+`0x00CA` to the sender. The client prints its own localized text and ignores the
+packet string
+(`xivl-decomp:docs/net/chat-clientbound-records.md`, 0x00CA: tell not
+delivered). The line does not name the target. Using it for both cases is
+INFERRED. A sender without a Chat connection receives nothing and World logs the
+drop.
+
 ## Client evidence
 
 The selected-record and chat contracts use `xivl-client-structs`:

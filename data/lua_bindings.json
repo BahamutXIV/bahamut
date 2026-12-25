@@ -4329,6 +4329,17 @@
     },
     {
       "owner": "BahamutPlayer",
+      "name": "setCalamityMode",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        { "name": "enabled", "type": "boolean", "optional": false }
+      ],
+      "returns": [],
+      "notes": "GM commands only. Toggles Calamity mode on this map process and sends online players the new special-event work."
+    },
+    {
+      "owner": "BahamutPlayer",
       "name": "removeCompletedQuest",
       "kind": "function",
       "source": "src/map/lua/lua_player_bindings.cpp",
@@ -5294,6 +5305,14 @@
           "optional": false
         }
       ],
+      "returns": []
+    },
+    {
+      "owner": "BahamutPlayer",
+      "name": "resetBonusPointAllocation",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [],
       "returns": []
     },
     {

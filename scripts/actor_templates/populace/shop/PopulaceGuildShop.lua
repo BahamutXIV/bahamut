@@ -61,6 +61,7 @@ entity.onEventStarted = function(player, npc)
         local choice = callClientFunction(player, 'selectMode', nil, npcId, true, shopCurrency, 100)
 
         if choice == 3 then     -- Undo Point Allotment
+            player:resetBonusPointAllocation()
         elseif choice == 4 then -- Leave menu selected
             player:endEvent()
             break

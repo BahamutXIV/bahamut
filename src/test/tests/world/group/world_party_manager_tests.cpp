@@ -101,6 +101,26 @@ std::uint64_t RecruitmentKey(const bahamut::protocol::map::RecruitmentSearchRow&
 
 } // namespace
 
+TEST_CASE("Recruitment rows show the posted place, not the listed name", "[world][recruitment][world-party-manager]")
+{
+    using namespace bahamut::world;
+    WorldPartyManager manager;
+    manager.SetSessionName(1, "Recruiter One");
+    const RecruitmentTime now{};
+    auto                  request = RecruitmentRequest(1);
+    request.purposeId             = 20;
+    request.locationId            = 0;
+    request.subTaskId             = 3107616;
+    REQUIRE(manager.StartRecruitment(1, request, now));
+    const auto results = manager.SearchRecruitment({}, now);
+    REQUIRE(results.rows.size() == 1);
+    CHECK(results.rows[0].locationId == 0);
+    const auto details = manager.RecruitmentDetails(RecruitmentKey(results.rows[0]), now);
+    REQUIRE(details);
+    CHECK(details->locationId == 0);
+    CHECK(details->subTaskId == 3107616);
+}
+
 TEST_CASE("Recruitment search filters listings and returns their details", "[world][recruitment][world-party-manager]")
 {
     using namespace bahamut::world;
@@ -126,6 +146,7 @@ TEST_CASE("Recruitment search filters listings and returns their details", "[wor
     CHECK(results.rows[0].discipleId == 22);
     CHECK(results.rows[0].demand == 4);
     CHECK(results.rows[0].current == 1);
+    CHECK(results.rows[0].locationId == 100);
     const auto details = manager.RecruitmentDetails(RecruitmentKey(results.rows[0]), now + std::chrono::seconds(5));
     REQUIRE(details);
     CHECK(details->comment == request.comment);
@@ -196,7 +217,7 @@ TEST_CASE("Recruitment category search ignores the class word", "[world][recruit
     CHECK(manager.SearchRecruitment(search, now).rows.size() == 1);
 }
 
-TEST_CASE("Recruitment expiry reports party state resets", "[world][recruitment][world-party-manager]")
+TEST_CASE("Recruitment expiry removes the party listing", "[world][recruitment][world-party-manager]")
 {
     using namespace bahamut::world;
     WorldPartyManager manager;
@@ -207,10 +228,8 @@ TEST_CASE("Recruitment expiry reports party state resets", "[world][recruitment]
     const RecruitmentTime now{};
     REQUIRE(manager.StartRecruitment(1, RecruitmentRequest(1), now));
     REQUIRE(manager.RecruitmentState(2, now));
-    CHECK(manager.TakeRecruitmentStateResets(now).empty());
+    CHECK_FALSE(manager.RecruitmentState(2, now + kRecruitmentLifetime));
     CHECK(manager.SearchRecruitment({}, now + kRecruitmentLifetime).rows.empty());
-    CHECK(manager.TakeRecruitmentStateResets(now + kRecruitmentLifetime) == std::vector<std::uint32_t>{ 1, 2 });
-    CHECK(manager.TakeRecruitmentStateResets(now + kRecruitmentLifetime).empty());
 }
 
 TEST_CASE("Recruitment start preserves a pending party invitation", "[world][recruitment][world-party-manager]")
@@ -226,7 +245,6 @@ TEST_CASE("Recruitment start preserves a pending party invitation", "[world][rec
     REQUIRE(manager.StartRecruitment(1, RecruitmentRequest(1), now));
     REQUIRE(manager.RecruitmentState(1, now));
     CHECK(manager.GetInviteRelation(1)->groupId == relation->groupId);
-    CHECK(manager.TakeRecruitmentStateResets(now).empty());
 }
 
 TEST_CASE("Recruitment search bounds results to thirty rows", "[world][recruitment][world-party-manager]")

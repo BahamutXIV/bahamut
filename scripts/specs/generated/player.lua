@@ -37,7 +37,7 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field addTP fun(amount: integer) # Records setTP with current + amount.
 -- Registration: src/map/lua/lua_player_bindings.cpp
----@field addTradeItem fun(tradeSlot: integer, itemRef: BahamutItemReference, quantity: integer)
+---@field addTradeItem fun(tradeSlot: integer, itemRef: BahamutItemReference, quantity: integer): boolean
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field aetheryteGateCosts table
 -- Registration: src/map/lua/lua_player_bindings.cpp

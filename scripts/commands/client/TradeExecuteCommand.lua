@@ -69,12 +69,15 @@ function commandObject.onEventStarted(player, actor, triggerName)
             callClientFunction(player, 'delegateCommand', tradeCommand, 'processTradeCommandReply', 'set')
             -- Offer an inventory item.
         elseif chosenOperation == 3 then
-            player:addTradeItem(tradeSlot - 1, itemActor, quantity)
-            callClientFunction(player, 'delegateCommand', tradeCommand, 'processTradeCommandReply', 'set', 2, 2, 2, 2)
+            if player:addTradeItem(tradeSlot - 1, itemActor, quantity) then
+                callClientFunction(player, 'delegateCommand', tradeCommand, 'processTradeCommandReply', 'set', 2, 2, 2, 2)
+            else
+                callClientFunction(player, 'delegateCommand', tradeCommand, 'processTradeCommandReply', 'cantset')
+            end
             -- Offer gil.
         elseif chosenOperation == 4 then
-            player:addTradeItem(tradeSlot - 1, itemActor, quantity)
-            callClientFunction(player, 'delegateCommand', tradeCommand, 'processTradeCommandReply', 'set')
+            local reply = player:addTradeItem(tradeSlot - 1, itemActor, quantity) and 'set' or 'cantset'
+            callClientFunction(player, 'delegateCommand', tradeCommand, 'processTradeCommandReply', reply)
             -- Fix this trader's offer.
         elseif chosenOperation == 12 then
             callClientFunction(player, 'delegateCommand', tradeCommand, 'processTradeCommandReply', 'fix')

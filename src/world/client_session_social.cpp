@@ -73,6 +73,13 @@ inline constexpr std::uint16_t kRecruitmentPostContentRefusedTextId = 30526;
 
 inline constexpr std::uint16_t kTradeOfferSentTextId     = 25101;
 inline constexpr std::uint16_t kTradeOfferReceivedTextId = 25037;
+// Refusal rows read by the offering player. Which cause gets which row is INFERRED.
+// xivl-decomp:docs/script/player-trade-refusals-and-gates.md#worldmaster-rows
+inline constexpr std::uint16_t kTradeOfferFailedTextId            = 25038;
+inline constexpr std::uint16_t kTradeOfferTargetUnreachableTextId = 25042;
+inline constexpr std::uint16_t kTradeOfferSelfTextId              = 25043;
+inline constexpr std::uint16_t kTradeOfferTargetBusyTextId        = 25044;
+inline constexpr std::uint16_t kTradeOfferAlreadyTradingTextId    = 25045;
 // Accept opens the stock widget with an empty 0xFD offer package per trader,
 // inviter first, then kicks commandContent as type 0 with (nil, nil, nil, 16).
 // Server calibration: the widget argument 16.
@@ -496,41 +503,47 @@ WorldBackendSessionPlan WorldClientSessionRegistry::ApplyBackendTradeOffer(
     {
         return MakeBackendError(WorldBackendSessionError::MissingSession, message.sessionId);
     }
-
-    std::uint32_t otherActorId = message.actorId;
-    if (otherActorId == 0)
-    {
-        std::optional<std::uint32_t> found = partyManager_.FindSessionByName(message.name);
-        if (!found.has_value())
-        {
-            return MakeBackendError(WorldBackendSessionError::InvalidPacket, message.sessionId);
-        }
-        otherActorId = *found;
-    }
-
-    auto other = zoneSessions_.find(otherActorId);
-    if (other == zoneSessions_.end())
-    {
-        return MakeBackendError(WorldBackendSessionError::InvalidPacket, message.sessionId);
-    }
-
-    if (!host->second.currentRoute.has_value() || !other->second.currentRoute.has_value())
+    if (!host->second.currentRoute.has_value())
     {
         return MakeBackendError(WorldBackendSessionError::MissingRoute, message.sessionId);
     }
 
+    const auto refuse = [this, &message](std::uint16_t textId)
+    {
+        WorldBackendSessionPlan refused;
+        refused.sessionId = message.sessionId;
+        const auto error  = AppendClientPacket(*this, refused, message.sessionId, BuildWorldGameMessage(textId));
+        return error == WorldBackendSessionError::None ? refused : MakeBackendError(error, message.sessionId);
+    };
+
+    const std::uint32_t otherActorId =
+        message.actorId != 0 ? message.actorId : partyManager_.FindSessionByName(message.name).value_or(0U);
+    if (otherActorId == message.sessionId)
+    {
+        return refuse(kTradeOfferSelfTextId);
+    }
+    if (tradeRelationManager_.Get(message.sessionId).has_value())
+    {
+        return refuse(kTradeOfferAlreadyTradingTextId);
+    }
+
     // MapRuntime::StartTradeTransaction requires both sessions on its map, so do not
     // create a world relation that cannot be synchronized atomically.
-    if (*host->second.currentRoute != *other->second.currentRoute)
+    const auto other = zoneSessions_.find(otherActorId);
+    if (other == zoneSessions_.end() || other->second.currentRoute != host->second.currentRoute)
     {
-        return MakeBackendError(WorldBackendSessionError::InvalidPacket, message.sessionId);
+        return refuse(kTradeOfferTargetUnreachableTextId);
+    }
+    if (tradeRelationManager_.Get(otherActorId).has_value())
+    {
+        return refuse(kTradeOfferTargetBusyTextId);
     }
 
     WorldGroupRelationResult relation =
         tradeRelationManager_.Create(message.sessionId, otherActorId);
     if (!relation.Succeeded() || !relation.relation.has_value())
     {
-        return MakeBackendError(ToBackendSessionError(relation.error), message.sessionId);
+        return refuse(kTradeOfferFailedTextId);
     }
 
     WorldGroupRelationMemberState hostState{

@@ -19,6 +19,7 @@
 #include "lua_item_package_bindings.h"
 #include "lua_quest_bindings.h"
 #include "lua_zone_bindings.h"
+#include "map_runtime_inventory.h"
 #include "map_session_container.h"
 #include "map_settings.h"
 #include "protocol/game/s2c/0x0196_set_special_event_work.h"
@@ -1857,6 +1858,43 @@ ArmResult CallEntityScope::CallPlayerStatArms() const
     if (name == "isTradeAccepted")
     {
         return session.activeTradeTransaction.has_value() && session.activeTradeTransaction->isAccepted;
+    }
+    if (isPlayer && name == "addTradeItem")
+    {
+        // A refused add must not be recorded: a failed action would drop the
+        // script's reply and leave the tray waiting.
+        const auto tradeSlot = arguments.size() == 3 ? AsHandleUnsigned<std::uint16_t>(arguments[0]) : std::nullopt;
+        const auto quantity  = arguments.size() == 3 ? AsHandleUnsigned<std::uint32_t>(arguments[2]) : std::nullopt;
+        const auto itemRef   = arguments.size() == 3 ? AsHandleTable(arguments[1]) : nullptr;
+        const auto actor     = itemRef ? FindHandleValueField(arguments[1], "actorId") : nullptr;
+        const auto package   = itemRef ? FindHandleValueField(arguments[1], "itemPackage") : nullptr;
+        const auto slot      = itemRef ? FindHandleValueField(arguments[1], "slot") : nullptr;
+        if (!tradeSlot || !quantity || !actor || !package || !slot)
+        {
+            return false;
+        }
+        const auto actorId    = AsHandleUnsigned<std::uint32_t>(*actor);
+        const auto packageId  = AsHandleUnsigned<std::uint16_t>(*package);
+        const auto sourceSlot = AsHandleUnsigned<std::uint16_t>(*slot);
+        if (!actorId || !packageId || !sourceSlot || *actorId != session.ActorId())
+        {
+            return false;
+        }
+        const auto isExclusive = [this](std::uint32_t itemId)
+        {
+            const auto& items = impl_->context.items;
+            const auto  entry = std::find_if(items.begin(), items.end(), [itemId](const MapLuaItemEntry& candidate)
+                                             {
+                                                return candidate.itemId == itemId;
+                                             });
+            return entry != items.end() && entry->isExclusive;
+        };
+        if (CheckTradeItem(session, *tradeSlot, *packageId, *sourceSlot, *quantity, isExclusive) != EventRuntimeError::None)
+        {
+            return false;
+        }
+        impl_->Record(LuaHandleKey::Entity(key), "addTradeItem", arguments);
+        return true;
     }
     if (name == "getTradePartner")
     {

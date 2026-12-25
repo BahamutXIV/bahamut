@@ -714,6 +714,12 @@ struct EquippedShieldBlock
 };
 
 inline constexpr std::uint16_t kTradeCompleteTextId = 25039;
+// Which trader reads which row, and that the server sends it, is INFERRED.
+// xivl-decomp:docs/script/player-trade-refusals-and-gates.md#worldmaster-rows
+inline constexpr std::uint16_t kTradeCanceledTextId         = 25040;
+inline constexpr std::uint16_t kTradeCanceledByPlayerTextId = 25041;
+inline constexpr std::uint16_t kTradeTargetTooFarTextId     = 25042;
+inline constexpr std::uint16_t kTradeCannotReceiveTextId    = 25102;
 
 // Maximum player trade separation in XZ yalms.
 inline constexpr double kMaxTradeDistanceYalms = 5.0;
@@ -1031,9 +1037,11 @@ void SetEquipmentEntry(
     MapSession&                         owner,
     const MapTradeOfferingPackageState& previous,
     EventRuntimeResult&                 otherResult);
+[[nodiscard]] bool AppendTradeText(EventRuntimeResult& result, std::uint16_t textId);
 [[nodiscard]] bool AppendTradeFailureCleanup(
     EventRuntimeResult& result,
-    MapSession&         session);
+    MapSession&         session,
+    std::uint16_t       textId);
 [[nodiscard]] bool AppendTradeOfferRemovalOperations(
     CharacterCore&                   character,
     const MapTradeTransactionState&  trade,

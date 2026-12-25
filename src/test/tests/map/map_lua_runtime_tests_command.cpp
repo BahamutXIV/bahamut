@@ -2419,6 +2419,7 @@ TEST_CASE("Map runtime trade commands emit typed world requests", "[map][map-lua
     BAHAMUT_REQUIRE(cancel.backendSends.size() == 1, "MapRuntime trade cancel should emit one world request");
     BAHAMUT_REQUIRE(std::holds_alternative<bahamut::ipc::TradeOffer>(offer.backendSends[0]), "MapRuntime trade offer should emit ipc::TradeOffer");
     BAHAMUT_REQUIRE(std::holds_alternative<bahamut::ipc::TradeCancel>(cancel.backendSends[0]), "MapRuntime trade cancel should emit ipc::TradeCancel");
+    CHECK(bahamut::test::CountGameMessages(cancel.clientSends, 25041) == 1);
     BAHAMUT_REQUIRE((ContainsOpcode(offer, bahamut::protocol::MapServerOpcode::EndEvent) && ContainsOpcode(cancel, bahamut::protocol::MapServerOpcode::EndEvent)), "MapRuntime trade commands should end their events");
 }
 
@@ -2524,6 +2525,86 @@ TEST_CASE("Trade offer command refuses an ineligible target before the world req
                 return std::holds_alternative<bahamut::ipc::TradeOffer>(message);
             });
         CHECK(sentOffer == testCase.expectOffer);
+        CHECK(bahamut::test::CountGameMessages(offer.clientSends, 25042) == (testCase.expectOffer ? 0U : 1U));
+        CHECK(bahamut::test::CountGameMessages(runtime.DrainPendingSessionSends(0x200), 25042) == 0);
+    }
+}
+
+template <typename Sends>
+static std::size_t CountTradeCancelTexts(const Sends& sends)
+{
+    return bahamut::test::CountGameMessages(sends, 25040) + bahamut::test::CountGameMessages(sends, 25041);
+}
+
+TEST_CASE("Withdrawing or declining a trade invitation tells both traders once", "[map][trade][map-lua-runtime-command]")
+{
+    struct EndCase
+    {
+        std::uint32_t caller;
+        bool          decline;
+        const char*   label;
+    };
+
+    for (const EndCase& testCase : { EndCase{ 0x100U, false, "offerer withdraws" }, EndCase{ 0x200U, true, "invitee declines" } })
+    {
+        INFO(testCase.label);
+        bahamut::map::MapSession fixtureSession                        = MakeSession();
+        bahamut::test::TestChar  hostRow                               = bahamut::test::TestChar::Create(*fixtureSession.character);
+        auto                     guestFixture                          = *fixtureSession.character;
+        guestFixture.id                                                = 0x200U;
+        guestFixture.name                                              = "Bahamut Guest";
+        bahamut::test::TestChar                           guestRow     = bahamut::test::TestChar::Create(guestFixture);
+        bahamut::map::ZoneRegistry                        zoneRegistry = MakeZoneRegistry();
+        bahamut::lua::LuaHost                             host(ProjectScriptsRoot());
+        const std::uint32_t                               withdrawCommandActor = bahamut::map::kStaticActorIdBase | 0x0000571BU;
+        const std::uint32_t                               confirmCommandActor  = bahamut::map::kStaticActorIdBase | 0x0000571CU;
+        const std::vector<bahamut::map::StaticActorEntry> staticActorEntries   = {
+            { withdrawCommandActor, "TradeOfferCancelCommand", bahamut::map::StaticActorKind::Command },
+            { confirmCommandActor, "ConfirmTradeCommand", bahamut::map::StaticActorKind::Command }
+        };
+        const auto staticActors = bahamut::map::BuildStaticActors(staticActorEntries);
+        REQUIRE(staticActors.Succeeded());
+        bahamut::map::LuaHostMapRuntime luaRuntime(
+            host, bahamut::map::BuildMapLuaStaticActorEntries(staticActors.actors), {});
+        bahamut::map::SeededMapRuntime runtime(zoneRegistry, luaRuntime);
+        REQUIRE(runtime.ProcessSessionBegin({ 0x100, true }).Succeeded());
+        REQUIRE(runtime.ProcessSessionBegin({ 0x200, true }).Succeeded());
+        const std::uint64_t relation = MakeTradeTransaction().relationGroupId;
+        REQUIRE(runtime.Inventory().StartTradeTransaction(relation, 0x100, 0x200).Succeeded());
+        const std::uint32_t peer = testCase.caller == 0x100U ? 0x200U : 0x100U;
+        static_cast<void>(runtime.DrainPendingSessionSends(0x100));
+        static_cast<void>(runtime.DrainPendingSessionSends(0x200));
+
+        const auto start = BuildEventStartPacket(
+            testCase.caller,
+            testCase.caller,
+            testCase.decline ? confirmCommandActor : withdrawCommandActor,
+            0x410,
+            0x510,
+            2,
+            "commandContent",
+            testCase.decline ? LuaNumberTail({ 30001, 2 }) : std::vector<std::uint8_t>{ 0x0F });
+        REQUIRE(start.has_value());
+        const auto ended = ProcessClientSubPacket(runtime, *start);
+        REQUIRE(ended.Succeeded());
+        REQUIRE(ended.backendSends.size() == 1);
+        CHECK(std::holds_alternative<bahamut::ipc::TradeCancel>(ended.backendSends[0]));
+        CHECK(bahamut::test::CountGameMessages(ended.clientSends, 25041) == 1);
+        CHECK(CountTradeCancelTexts(ended.clientSends) == 1);
+        const auto peerSends = runtime.DrainPendingSessionSends(peer);
+        CHECK(bahamut::test::CountGameMessages(peerSends, 25040) == 1);
+        CHECK(CountTradeCancelTexts(peerSends) == 1);
+
+        // World closes both transactions after the relation is gone.
+        for (const std::uint32_t id : { 0x100U, 0x200U })
+        {
+            const auto closed = runtime.Inventory().CancelTradeTransaction(id);
+            REQUIRE(closed.Succeeded());
+            CHECK(CountTradeCancelTexts(closed.clientSends) == 0);
+            CHECK_FALSE(runtime.Inventory().IsTrading(id));
+        }
+        CHECK(CountTradeCancelTexts(runtime.DrainPendingSessionSends(0x100)) == 0);
+        CHECK(CountTradeCancelTexts(runtime.DrainPendingSessionSends(0x200)) == 0);
     }
 }
 
@@ -2627,6 +2708,15 @@ TEST_CASE("Trade accept revalidates eligibility before the world request", "[map
             REQUIRE(cancel != nullptr);
             CHECK(cancel->sessionId == 0x200);
             CHECK(cancel->relationGroupId == offererTrade.relationGroupId);
+            CHECK(bahamut::test::CountGameMessages(drained.clientSends, 25040) == 1);
+            CHECK(bahamut::test::CountGameMessages(runtime.DrainPendingSessionSends(0x100), 25040) == 1);
+
+            // World answers the cancel for both traders. Neither reads a second line.
+            for (const std::uint32_t id : { 0x100U, 0x200U })
+            {
+                CHECK(CountTradeCancelTexts(runtime.Inventory().CancelTradeTransaction(id).clientSends) == 0);
+                CHECK(CountTradeCancelTexts(runtime.DrainPendingSessionSends(id)) == 0);
+            }
         }
     }
 }
@@ -8376,6 +8466,10 @@ TEST_CASE("Lua host runtime captures trade execute command operations", "[map][m
     session.currentEventName         = "commandContent";
     session.currentEventLuaParams    = { 0x0F };
     session.activeTradeTransaction   = MakeTradeTransaction();
+    bahamut::map::CharacterItemPackage normal;
+    normal.packageId = bahamut::map::kCharacterItemPackageNormal;
+    normal.items.push_back({ 5001, 6001, 2, 1 });
+    session.character->itemPackages = { normal };
 
     bahamut::map::MapLuaRuntimeStatus start =
         runtime.CallEventStartedHook(session, 23001, "sea0Field01");

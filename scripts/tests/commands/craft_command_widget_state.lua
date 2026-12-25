@@ -1644,6 +1644,7 @@ describe('Craft command start-widget state isolation', function()
             assert(message.textId ~= bahamut.gameMessage.ITEM_CREATED or message.messageType == 70,
                 'the dye result should use the synthesis log type')
         end
+
         assert(rec.actionOrder[1] == 'close_widget' and rec.ended == true and
             rec.states[#rec.states] == 0 and rec.musicReset == true,
             'dye success should close the start widget and restore the event state')

@@ -98,6 +98,7 @@ describe('local Guildleve publisher menus', function()
             assert(trace:find('50152:120202,talkOfferDecide,50141:7', 1, true),
                 'the accept is named before the clerk answers, then the allowance')
         end
+
         local acknowledgements = 0
         local refusals = 0
         for _, name in ipairs(calls) do

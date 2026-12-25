@@ -1851,6 +1851,7 @@ describe('side quest declared rewards', function()
             chunk()
             env.attentionMessage = rawget(scratch, 'attentionMessage')
         end
+
         if row.mode == 'food' then
             env.attentionMessage = function(_player, textId, ...)
                 rec.calls[#rec.calls + 1] = 'attentionMessage:' .. tostring(textId)

@@ -127,6 +127,7 @@ local function meldFirstMateria(player, commandactor, equipmentRef, materiaRef)
             player:sendGameMessage(getWorldMaster(),
                 bahamut.gameMessage.M40_UNABLE_MELD_MATERIA_HAVE_PROPER, bahamut.messageType.SYSTEM)
         end
+
         return
     end
 

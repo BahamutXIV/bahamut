@@ -286,7 +286,7 @@ namespace runtime_detail
     state.triggerActorId   = session.lastEventUpdateTriggerActor;
     state.ownerActorId     = session.currentEventOwner;
     state.serverCodes      = session.lastEventUpdateServerCodes;
-    state.unknown1         = session.lastEventUpdateUnknown1;
+    state.unknown1         = session.lastEventUpdateKind;
     state.unknown2         = session.lastEventUpdateUnknown2;
     state.eventType        = session.lastEventUpdateType;
     state.eventName        = session.currentEventName;
@@ -1285,11 +1285,19 @@ bool MapRuntime::ApplyKickRefusal(MapRuntimeResult& result, std::uint32_t sessio
         return false;
     }
 
-    // The refusal names no owner, so it matches the one parked command kick.
-    const auto& parked = session->eventCoroutineWait;
-    if (!parked.has_value() || !parked->expectedEventStart.has_value() || parked->expectedEventStart->eventType != 0U)
+    const auto        kind = std::exchange(session->refusedKickKind, std::nullopt);
+    const std::string name = std::exchange(session->refusedKickName, {});
+    if (!kind.has_value())
     {
         return true;
+    }
+
+    // The refusal's owner is not established, so the parked kick matches by kind and name.
+    const auto& parked = session->eventCoroutineWait;
+    if (!parked.has_value() || !parked->expectedEventStart.has_value() ||
+        parked->expectedEventStart->eventType != *kind || parked->expectedEventStart->eventName != name)
+    {
+        return ArmRefusedGuildleveNotice(result, *session, *kind, name);
     }
 
     const bool ownsCurrentEvent = HasCurrentEvent(*session) && session->currentEventOwner == parked->eventOwner &&
@@ -1301,6 +1309,124 @@ bool MapRuntime::ApplyKickRefusal(MapRuntimeResult& result, std::uint32_t sessio
         result.clientSends.insert(result.clientSends.end(), ended.clientSends.begin(), ended.clientSends.end());
         return ended.Succeeded();
     }
+    return true;
+}
+
+// The Guildleve area notice parks nothing, but its Director's event is what watches for the run's
+// result, so a refused one starts the watcher without a client event.
+bool MapRuntime::ArmRefusedGuildleveNotice(
+    MapRuntimeResult& result,
+    MapSession&       session,
+    std::uint8_t      kind,
+    std::string_view  eventName)
+{
+    constexpr std::uint8_t kNoticeKickKind = 5;
+    if (kind != kNoticeKickKind || eventName != "noticeEvent" || luaRuntime_ == nullptr)
+    {
+        return true;
+    }
+    const std::uint32_t        zoneId = ActiveCharacterZoneId(session);
+    const MapContentAreaState* area   = FindOwnedGuildleveContentArea(session, zoneId);
+    if (area == nullptr)
+    {
+        return true;
+    }
+    // One waiter per slot, so a parked watcher is never started twice.
+    if (session.backgroundCoroutineWait.has_value())
+    {
+        ShowWarningFmt("refused guildleve notice left the background waiter parked: sessionId={}", session.sessionId);
+        return true;
+    }
+
+    std::string_view      zoneName;
+    const ZoneDefinition* zone = zoneRegistry_.GetZone(zoneId);
+    if (zone != nullptr)
+    {
+        zoneName = zone->zoneName;
+    }
+
+    MapLuaRuntimeStatus status =
+        luaRuntime_->CallDirectorHook(session, zoneId, zoneName, area->directorActorId, "onNoticeRefused");
+    // The apply releases a Director hook's coroutine, so it is withheld and parked here.
+    const MapLuaRuntimeStatus watch = status;
+    status.eventCoroutineId         = 0;
+    if (!ApplyLuaRuntimeStatus(result, session, status))
+    {
+        if (watch.eventCoroutineId != 0)
+        {
+            luaRuntime_->ReleaseCoroutine(watch.eventCoroutineId);
+        }
+        return false;
+    }
+    MergePendingClientSends(result, session);
+    if (watch.eventCoroutineId != 0)
+    {
+        StoreLuaEventCoroutineWait(session, watch);
+        auto& park = session.backgroundCoroutineWait;
+        if (park.has_value() && park->coroutineId == watch.eventCoroutineId)
+        {
+            // Ending whatever event is open now must not end the watcher.
+            park->eventOwner = 0;
+            park->eventType  = 0;
+            park->eventName.clear();
+        }
+    }
+    return true;
+}
+
+// INFERRED: a cancel native keeps the client's record until the server ends it. A parked script
+// still ends its own event, and an unmatched request gets no EndEvent because the client matches
+// one by name only.
+// xivl-decomp:docs/script/command-admission-records.md#end-request
+bool MapRuntime::ApplyEventEndRequest(MapRuntimeResult& result, std::uint32_t sessionId)
+{
+    MapSession* session = sessions_.GetSession(sessionId);
+    if (session == nullptr)
+    {
+        result.error = MapRuntimeError::MissingSession;
+        return false;
+    }
+
+    const std::uint32_t owner  = ResolveDirectorActorId(*session, session->endRequestOwner);
+    const std::string&  name   = session->endRequestName;
+    const bool          open   = HasCurrentEvent(*session) && session->currentEventName == name &&
+                                 ResolveDirectorActorId(*session, session->currentEventOwner) == owner;
+    const auto          parked = [&](const std::optional<MapEventCoroutineWait>& wait)
+    {
+        return wait.has_value() && wait->eventName == name && ResolveDirectorActorId(*session, wait->eventOwner) == owner;
+    };
+    const bool waiting = parked(session->eventCoroutineWait) || parked(session->backgroundCoroutineWait) ||
+                         parked(session->timedCoroutineWait);
+    DebugEventsFmt(
+        "trace-events action=END_REQUEST owner={} event={} open={} parked={} sessionId={}",
+        owner,
+        name,
+        open,
+        waiting,
+        sessionId);
+    if (!open || waiting)
+    {
+        return true;
+    }
+    if (eventEndBlockedBySave(*session))
+    {
+        deferLuaFailureClose(*session, session->currentEventOwner, session->currentEventType, session->currentEventName);
+        return true;
+    }
+
+    EventRuntimeResult ended = EndCurrentEvent(sessionId);
+    if (!ended.Succeeded())
+    {
+        result.error                    = MapRuntimeError::CharacterSaveFailed;
+        result.characterRepositoryError = ended.characterRepositoryError;
+        return false;
+    }
+    result.clientSends.insert(
+        result.clientSends.end(),
+        std::make_move_iterator(ended.clientSends.begin()),
+        std::make_move_iterator(ended.clientSends.end()));
+    MergePendingClientSends(result, *session);
+    DeliverPendingLuaSignals(*session, result);
     return true;
 }
 
@@ -1925,10 +2051,10 @@ bool MapRuntime::ApplyLuaEventUpdate(
     }
     if (session->airshipScene && session->airshipScene->phase != AirshipSceneReceipt::Phase::Waiting)
     {
-        // Only the void return of the scene call (unknown1 0, one nil param) after both results lands.
+        // Only the void return of the scene call (kind 0, one nil param) after both results lands.
         // Any other update keeps the scene event open until the phase deadline.
         auto& receipt = *session->airshipScene;
-        if (receipt.phase == AirshipSceneReceipt::Phase::Playing && receipt.sceneIndex == 2 && session->lastEventUpdateUnknown1 == 0 &&
+        if (receipt.phase == AirshipSceneReceipt::Phase::Playing && receipt.sceneIndex == 2 && session->lastEventUpdateKind == 0 &&
             session->currentEventOwner == receipt.attendantActorId && session->currentEventName == receipt.eventName &&
             session->currentEventType == receipt.eventType)
         {
@@ -2144,6 +2270,18 @@ bool MapRuntime::ApplyLuaEventUpdate(
             wait.coroutineId,
             sessionId);
         return true;
+    }
+
+    // The script still resumes, since no kind-1 handling is established.
+    if (session->lastEventUpdateKind != 0)
+    {
+        ShowWarningFmt(
+            "event update resumes with a nonzero kind: kind={} owner={} event={} coroutineId={} sessionId={}",
+            session->lastEventUpdateKind,
+            wait.eventOwner,
+            wait.eventName,
+            wait.coroutineId,
+            sessionId);
     }
 
     MapLuaRuntimeParamDecodeResult decoded;

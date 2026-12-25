@@ -86,6 +86,9 @@ describe('market district selection', function()
                     if name == 'eventPushChoiceAreaOrQuest' then
                         record.menus = record.menus + 1
                         assert(record.menus <= #selections + 1, 'the market menu must terminate')
+                        if menuChoice == 'none' then
+                            return nil
+                        end
                         return menuChoice or 1093
                     end
 
@@ -129,6 +132,12 @@ describe('market district selection', function()
                 record.validation.city == 1 and record.messageKey == 1280,
                 'zero and cancel must reopen the entrance menu before a valid selection')
         end
+    end)
+
+    it('ends the event once when the entrance menu returns nothing', function()
+        local record = runEntrance({}, 'none')
+        assert(record.menus == 1 and record.ended == 1 and record.destination == nil,
+            'a nil reply must close the menu instead of asking again')
     end)
 
     local function runBell(region, placeKey)

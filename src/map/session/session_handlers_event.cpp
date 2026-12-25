@@ -29,10 +29,31 @@ using session_detail::makeInvalidPacketPlan;
 namespace
 {
 
-// Event type of the EventStart a client sends when it refuses a type-0 kick. Its only param is
-// false and it opens no event.
-// xivl-decomp:docs/event/event-base-callback-arguments.md
-constexpr std::uint8_t kKickRefusalEventType = 75;
+// A client that refuses a kick of kind N sends type 75 + N with one Boolean and opens no event.
+// The type for kind 5 is INFERRED from the mapper's contiguous cells. The kind-0 Boolean is false.
+// xivl-decomp:docs/event/order-retry-timing-and-order-type-4.md
+constexpr std::uint8_t kFirstKickRefusalEventType = 75;
+constexpr std::uint8_t kLastKickRefusalEventType  = 80;
+
+// EventStart type of a staged command, which carries no arguments.
+// xivl-decomp:docs/script/command-admission-state.md
+constexpr std::uint8_t kCommandOrderEventType = 50;
+
+// EndEvent selectors of a staged client event.
+constexpr std::uint8_t kAdmitPendingEvent  = 2;
+constexpr std::uint8_t kRemovePendingEvent = 3;
+
+[[nodiscard]] bool isKickRefusal(std::uint8_t eventType, const std::vector<std::uint8_t>& params)
+{
+    namespace support = protocol::game::support;
+    if (eventType < kFirstKickRefusalEventType || eventType > kLastKickRefusalEventType ||
+        params.size() != 2 || params[1] != support::LUA_PARAM_END)
+    {
+        return false;
+    }
+    return params[0] == support::LUA_PARAM_FALSE ||
+           (eventType != kFirstKickRefusalEventType && params[0] == support::LUA_PARAM_TRUE);
+}
 
 // Event type of the EventStart a client sends for a push over an open event record.
 // xivl-decomp:docs/event/server-order-type-values.md
@@ -103,10 +124,17 @@ MapSessionPlan MapSessionContainer::ApplyEventStart(const protocol::SubPacket& s
         LogClientScriptError(found->second.clientScriptErrorChunks, sessionId, parsed.packet->triggerActorId, *text);
     }
 
-    const std::vector<std::uint8_t> refusalParams{ protocol::game::support::LUA_PARAM_FALSE, protocol::game::support::LUA_PARAM_END };
-    if (parsed.packet->eventType == kKickRefusalEventType && parsed.packet->encodedLuaParams == refusalParams)
+    if (isKickRefusal(parsed.packet->eventType, parsed.packet->encodedLuaParams))
     {
-        ShowWarningFmt("client refused a kick: session={} event={}", sessionId, parsed.packet->eventName);
+        const auto kind = static_cast<std::uint8_t>(parsed.packet->eventType - kFirstKickRefusalEventType);
+        ShowWarningFmt("client refused a kick: session={} kind={} event={} flag={}",
+                       sessionId,
+                       static_cast<unsigned int>(kind),
+                       parsed.packet->eventName,
+                       parsed.packet->encodedLuaParams[0] == protocol::game::support::LUA_PARAM_TRUE);
+        found->second.refusedKickKind = kind;
+        found->second.refusedKickName = std::move(parsed.packet->eventName);
+
         MapSessionPlan plan;
         plan.action = MapSessionAction::EventKickRefused;
         plan.zoneId = found->second.zoneId;
@@ -147,6 +175,20 @@ MapSessionPlan MapSessionContainer::ApplyEventStart(const protocol::SubPacket& s
 
     const std::uint32_t owner = parsed.packet->ownerActorId;
 
+    // The client is ending the named event, so the current event and waiters are left to the runtime.
+    if (parsed.packet->eventType == protocol::map::kCommandEndRequestEventType ||
+        parsed.packet->eventType == protocol::map::kEventEndRequestEventType)
+    {
+        found->second.endRequestOwner = owner;
+        found->second.endRequestName  = std::move(parsed.packet->eventName);
+
+        MapSessionPlan plan;
+        plan.action = MapSessionAction::EventEndRequested;
+        plan.zoneId = found->second.zoneId;
+        plan.runtimeIntents.push_back(MapRuntimeIntent::OnEventEndRequested);
+        return plan;
+    }
+
     // Admission only: the client raises the push later, so the current event and any waiter stay.
     if (parsed.packet->eventType == kPushOrderEventType && ZoneIdFromNpcActorId(owner).has_value())
     {
@@ -164,6 +206,38 @@ MapSessionPlan MapSessionContainer::ApplyEventStart(const protocol::SubPacket& s
     if (commandOwner && IsUnknownAcquirableCommand(owner))
     {
         return makeInvalidPacketPlan();
+    }
+
+    // A staged command runs from the type-0 start that follows its admission. Removing it while a
+    // script is parked keeps admission from cancelling the client's active block, except when the
+    // parked script kicked this command. INFERRED from
+    // xivl-decomp:docs/script/command-admission-state.md
+    if (commandOwner && parsed.packet->eventType == kCommandOrderEventType)
+    {
+        const auto& parked = found->second.eventCoroutineWait;
+        bool        admit  = !parked.has_value();
+        if (parked && parked->expectedEventStart)
+        {
+            const auto  alias    = found->second.directorActorIdAliases.find(owner);
+            const auto  resolved = alias == found->second.directorActorIdAliases.end() ? owner : alias->second;
+            const auto& expected = *parked->expectedEventStart;
+            admit                = expected.eventType == 0U && expected.eventOwner == resolved &&
+                                   expected.eventName == parsed.packet->eventName;
+        }
+
+        MapSessionPlan                     plan;
+        std::optional<protocol::SubPacket> reply = protocol::map::BuildEndEventPacket(
+            sessionId, owner, parsed.packet->eventName, kCommandOrderEventType, 0, admit ? kAdmitPendingEvent : kRemovePendingEvent);
+        if (!reply.has_value())
+        {
+            plan.error = MapSessionError::PacketBuildFailed;
+            return plan;
+        }
+        reply->header.targetId = sessionId;
+        plan.clientSends.push_back(std::move(*reply));
+        plan.action = MapSessionAction::CommandAdmissionRequested;
+        plan.zoneId = found->second.zoneId;
+        return plan;
     }
 
     // Every session in a zone derives the same retainer actor id, so an id that
@@ -238,7 +312,7 @@ MapSessionPlan MapSessionContainer::ApplyEventStart(const protocol::SubPacket& s
             if (parsed.packet->eventType >= 50U && parsed.packet->eventType <= 55U)
             {
                 std::optional<protocol::SubPacket> removal =
-                    protocol::map::BuildEndEventPacket(sessionId, owner, parsed.packet->eventName, parsed.packet->eventType, 0, 3);
+                    protocol::map::BuildEndEventPacket(sessionId, owner, parsed.packet->eventName, parsed.packet->eventType, 0, kRemovePendingEvent);
                 if (!removal.has_value())
                 {
                     plan.error = MapSessionError::PacketBuildFailed;
@@ -321,7 +395,7 @@ MapSessionPlan MapSessionContainer::ApplyEventUpdate(const protocol::SubPacket& 
 
     found->second.lastEventUpdateTriggerActor = parsed.packet->triggerActorId;
     found->second.lastEventUpdateServerCodes  = parsed.packet->serverCodes;
-    found->second.lastEventUpdateUnknown1     = parsed.packet->unknown1;
+    found->second.lastEventUpdateKind         = parsed.packet->kind;
     found->second.lastEventUpdateUnknown2     = parsed.packet->unknown2;
     found->second.lastEventUpdateType         = parsed.packet->eventType;
     found->second.lastEventUpdateLuaParams    = std::move(parsed.packet->encodedLuaParams);

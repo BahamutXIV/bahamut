@@ -172,6 +172,12 @@ struct MapSession : public BattleEntity
     std::uint32_t             pushAdmissionOwner = 0;
     std::string               pushAdmissionName;
     std::vector<std::uint8_t> currentEventLuaParams;
+    // The event the client last asked the server to end.
+    std::uint32_t endRequestOwner = 0;
+    std::string   endRequestName;
+    // The kick the client last refused, until the runtime handles it.
+    std::optional<std::uint8_t> refusedKickKind;
+    std::string                 refusedKickName;
     // Packets that must precede the event's next client function request.
     std::vector<protocol::SubPacket> leadingEventSends;
     // Maps recorded director ids to destination-zone ids.
@@ -196,7 +202,7 @@ struct MapSession : public BattleEntity
     std::optional<MapTradeTransactionState> activeTradeTransaction;
     std::uint32_t                           lastEventUpdateTriggerActor = 0;
     std::uint32_t                           lastEventUpdateServerCodes  = 0;
-    std::uint32_t                           lastEventUpdateUnknown1     = 0;
+    std::uint32_t                           lastEventUpdateKind         = 0;
     std::uint32_t                           lastEventUpdateUnknown2     = 0;
     std::uint8_t                            lastEventUpdateType         = 0;
     std::vector<std::uint8_t>               lastEventUpdateLuaParams;

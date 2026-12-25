@@ -4022,6 +4022,21 @@ static void RunLandGatheringProductionCommand(
                 REQUIRE(session->eventCoroutineWait.has_value());
                 CHECK(session->eventCoroutineWait->coroutineId == parked->coroutineId);
                 CHECK(session->currentEventName == "commandJudgeMode");
+                const auto staged = BuildEventStartPacket(0x100, candidateActorId, commandActorId, 0x420, 0x520, 50, "commandJudgeMode", noArguments);
+                REQUIRE(staged.has_value());
+                const auto removed = ProcessClientSubPacket(runtime, *staged);
+                REQUIRE(removed.Succeeded());
+                CHECK(std::count_if(removed.clientSends.begin(), removed.clientSends.end(), [](const auto& packet)
+                                    {
+                                        return HasOpcode(packet, bahamut::protocol::MapServerOpcode::EndEvent) && packet.payload[4] == 3;
+                                    }) == 1);
+                const auto endRequest = BuildEventStartPacket(0x100, candidateActorId, commandActorId, 0x420, 0x520, 100, "commandJudgeMode", noArguments);
+                REQUIRE(endRequest.has_value());
+                const auto endRequested = ProcessClientSubPacket(runtime, *endRequest);
+                REQUIRE(endRequested.Succeeded());
+                CHECK(endRequested.clientSends.empty());
+                REQUIRE(session->eventCoroutineWait.has_value());
+                CHECK(session->eventCoroutineWait->coroutineId == parked->coroutineId);
                 // A place-driven request for another node is refused the same way and restores the minigame.
                 const auto other = BuildEventStartPacket(0x100, 0x100, kPlaceDrivenActorId, 0x40F, 0x50F, 0, "commandRequest", GatheringCommandTail(candidateActorId + 1, GatheringCommandVariation(commandId), false));
                 REQUIRE(other.has_value());

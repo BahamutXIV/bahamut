@@ -321,6 +321,24 @@ actor's, is ended without its hook and the waiter stays parked, so
 `kickEventContinue` must kick the actor whose EventStart continues the
 coroutine.
 
+Some EventStart types start no event and run no hook:
+
+- Types 100 and 101 are the client asking to end the named event. The server
+  ends the open event when the owner and name match and no coroutine is parked
+  under it. A parked script still ends its own event. An unmatched request gets
+  no reply, because the client matches an EndEvent by name only. The reply is
+  inferred from the client keeping its record after a cancel
+  (`xivl-decomp:docs/script/command-admission-records.md`).
+- Type 50 is a staged command with no arguments. The server admits it, and the
+  command runs from the type-0 start that follows. A parked script removes it
+  instead, unless that script kicked the same command.
+- Types 75 to 80 with one Boolean report a refused kick of kind type minus 75.
+  The parked wait for that kind and event name is released without resuming the
+  script, so the rest of the script does not run.
+
+An EventUpdate carries a kind word. A nonzero kind, which is inferred to mean a
+cancelled or refused client function, is logged and the script still resumes.
+
 Finishing or failing a content area clears both slots and pending signals
 while its owner stands in that instance. A late finish or failure of an area
 the owner already left, as after a Return, clears only the parks last made

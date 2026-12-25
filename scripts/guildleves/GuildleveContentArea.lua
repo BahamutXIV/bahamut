@@ -12,17 +12,15 @@ local director = Director:new('Guildleve/GuildleveContentArea')
 function director.main(thisDirector)
 end
 
-function director.onEventStarted(player, thisDirector, triggerName)
-    if triggerName ~= 'noticeEvent' then
-        player:endEvent()
-        return
-    end
-
+-- Waits for the run's result and settles it, with no client event open.
+local function watchRun(player, thisDirector, noticeOpen)
     local guildleve = player:getGuildleveDirector()
     assert(guildleve ~= nil, 'Guildleve area requires its owned Director')
     local id = guildleve.actorId
     local attempt = guildleve.attemptCount
-    player:endEvent()
+    if noticeOpen then
+        player:endEvent()
+    end
     local signal = waitForSignalOr(bahamut.guildleve.completeSignal, bahamut.guildleve.timeoutSignal)
     guildleve = player:getGuildleveDirector()
     assert(guildleve ~= nil and guildleve.actorId == id and guildleve.attemptCount == attempt,
@@ -41,6 +39,20 @@ function director.onEventStarted(player, thisDirector, triggerName)
 
     player:getZone():contentFinished()
     guildleve:endDirector()
+end
+
+function director.onEventStarted(player, thisDirector, triggerName)
+    if triggerName ~= 'noticeEvent' then
+        player:endEvent()
+        return
+    end
+
+    watchRun(player, thisDirector, true)
+end
+
+-- A refused notice kick opens no client event.
+function director.onNoticeRefused(thisDirector)
+    watchRun(thisDirector:getPlayerMembers()[1], thisDirector, false)
 end
 
 return director

@@ -5308,6 +5308,14 @@
       "returns": []
     },
     {
+      "owner": "BahamutPlayer",
+      "name": "resetBonusPointAllocation",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [],
+      "returns": []
+    },
+    {
       "owner": "BahamutQuestState",
       "name": "setCounter",
       "kind": "function",

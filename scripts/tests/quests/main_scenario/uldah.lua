@@ -4600,13 +4600,10 @@ describe('SimpleContentMan2u001 fight onUpdate contract', function()
     local TEXT_BARK = bahamut.questText.calamityCometh.LURE_BLOODY_THINGS_ILL_SEE
     local TEXT_WIN = bahamut.questText.calamityCometh.SHE_MUST_TAKEN_PHRONTISTERY_QUICKLY
     -- Rows 176 to 178 of the client man2u0 sheet are absent from
-    -- data/quest_texts.yaml, so the ids are written out here. The item id is
-    -- the parameter this tree sends and the layout is unverified, because no
-    -- capture of the request exists.
+    -- data/quest_texts.yaml, so the ids are written out here.
     local TEXT_DUST_CLOSE = 176
     local TEXT_DUST_NO_EFFECT = 177
     local TEXT_DUST_WEARS_OFF = 178
-    local DUST_ITEM = bahamut.item.NIELLEFRESNES_GOLD_DUST
     local DUST_RANGE_YALMS = 10.0
     local DUST_SECONDS = 20
 
@@ -4668,18 +4665,18 @@ describe('SimpleContentMan2u001 fight onUpdate contract', function()
     local function isDialogue(id)
         return function(o) return o.tag == 'msg' and o.owner == QUEST_ACTOR_ID and o.id == id end
     end
-    -- The item id is the parameter this tree sends for rows 176 to 178. Row
-    -- 177 also names the refused target, so the display name id follows it.
+    -- The client rows embed the item. Row 177 alone reads an argument, the
+    -- refused target's display name, so isDustMsg matches it with any argument.
     local function isDustMsg(id)
         return function(o)
             return o.tag == 'msg' and o.owner == QUEST_ACTOR_ID and o.id == id
-                and o.param == DUST_ITEM
+                and (id == TEXT_DUST_NO_EFFECT or o.param == nil)
         end
     end
     local function isDustMsgAt(id, displayNameId)
         return function(o)
             return o.tag == 'msg' and o.owner == QUEST_ACTOR_ID and o.id == id
-                and o.param == DUST_ITEM and o.param2 == displayNameId
+                and o.param == displayNameId and o.param2 == nil
         end
     end
     local function isMsgLoc(id, displayId)

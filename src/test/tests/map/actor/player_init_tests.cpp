@@ -2,6 +2,7 @@
 #include "harness/packet_opcode.h"
 #include "harness/require.h"
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <array>
 #include <cstdint>
@@ -997,6 +998,26 @@ TEST_CASE("Peer init plan builds the core snapshot only", "[map][player-init]")
     BAHAMUT_REQUIRE((hpMaxPacket != nullptr && hpMax.has_value() && hpMax->size == sizeof(std::uint16_t)), "peer player init should include hpMax property");
     BAHAMUT_REQUIRE(ReadUInt16At(hpMaxPacket->payload, hpMax->valueOffset).value_or(0) == character.parameters.hpMax, "peer player init should write hpMax");
     BAHAMUT_REQUIRE(TargetMarker(*plan.entries.front().packet, kPlayerInitTarget).has_value(), "peer player init should target /_init");
+}
+
+TEST_CASE("Player init lowers the bazaar tax in an inn room", "[map][player-init]")
+{
+    const bahamut::map::CharacterCore    character = MakeCharacter();
+    const bool                           isInn     = GENERATE(false, true);
+    bahamut::map::PlayerInitSessionFacts facts;
+    facts.isInn = isInn;
+
+    for (const bahamut::map::PlayerInitPlan& plan : { bahamut::map::BuildInitialPlayerInitPlan(character, 1000, facts),
+                                                      bahamut::map::BuildPeerPlayerInitPlan(character, 1000, nullptr, isInn) })
+    {
+        std::optional<PropertyView>         tax;
+        const bahamut::protocol::SubPacket* packet =
+            FindPacketWithProperty(plan, "charaWork.eventSave.bazaarTax", tax);
+        REQUIRE(packet != nullptr);
+        REQUIRE(tax.has_value());
+        CHECK(tax->size == 1U);
+        CHECK(packet->payload[tax->valueOffset] == (isInn ? 5U : 10U));
+    }
 }
 
 TEST_CASE("Peer init plan carries bazaar properties", "[map][player-init]")

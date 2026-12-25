@@ -258,8 +258,9 @@ bool MapRuntime::AppendPeerPlayerSpawn(
         sends.push_back(*entry.packet);
     }
 
-    const PlayerInitPlan initPlan =
-        BuildPeerPlayerInitPlan(*peerSession.character, CurrentSecondsUtc(), &peerSession.statusEffects);
+    const ZoneDefinition* peerZone = zoneRegistry_.GetZone(peerSession.character->currentZoneId);
+    const PlayerInitPlan  initPlan = BuildPeerPlayerInitPlan(
+        *peerSession.character, CurrentSecondsUtc(), &peerSession.statusEffects, peerZone != nullptr && peerZone->isInn);
     if (!initPlan.Succeeded())
     {
         return false;

@@ -114,6 +114,8 @@ struct PlayerInitSessionFacts
     std::optional<std::uint16_t> sheetDefense;
     // Live effects behind character.statusEffects, for their end times.
     const StatusEffectContainer* statusEffects = nullptr;
+    // The character stands in an inn room zone, which lowers the shown bazaar tax.
+    bool isInn = false;
 };
 
 [[nodiscard]] std::array<protocol::map::SetActorPropertyValue, 2> AdditionalActionProperties(
@@ -128,6 +130,7 @@ struct PlayerInitSessionFacts
 [[nodiscard]] PlayerInitPlan BuildPeerPlayerInitPlan(
     const CharacterCore&         character,
     std::uint32_t                currentUnixTimeUtc = 0,
-    const StatusEffectContainer* statusEffects      = nullptr);
+    const StatusEffectContainer* statusEffects      = nullptr,
+    bool                         isInn              = false);
 
 } // namespace bahamut::map

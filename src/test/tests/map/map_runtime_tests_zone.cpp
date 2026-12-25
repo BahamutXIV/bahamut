@@ -2318,6 +2318,82 @@ TEST_CASE("A peer spawn carries the target the player already holds", "[map][map
     CHECK(ReadUInt64At(target->payload, 0) == 0x300U);
 }
 
+TEST_CASE("Bazaar tax follows the inn flag at each arrival and peer spawn", "[map][map-runtime-zone]")
+{
+    std::vector<bahamut::test::TestChar> characters;
+    auto                                 first  = MakeCharacter();
+    auto                                 second = first;
+    second.id                                   = 0x200U;
+    second.name                                 = "Naoki";
+    characters.push_back(bahamut::test::TestChar::Create(std::move(first)));
+    characters.push_back(bahamut::test::TestChar::Create(std::move(second)));
+
+    bahamut::map::ZoneRegistry   zones;
+    bahamut::map::ZoneDefinition field = MakeZone(23001);
+    bahamut::map::ZoneDefinition inn   = MakeZone(24002, "prv0Inn01");
+    inn.isInn                          = true;
+    REQUIRE(zones.AddZone(std::move(field)) == bahamut::map::ZoneRegistryError::None);
+    REQUIRE(zones.AddZone(std::move(inn)) == bahamut::map::ZoneRegistryError::None);
+    bahamut::map::SeededMapRuntime runtime(zones);
+
+    const auto process = [&runtime](const std::optional<bahamut::protocol::SubPacket>& packet)
+    {
+        REQUIRE(packet.has_value());
+        auto result = ProcessClientPacket(runtime, *packet);
+        REQUIRE(result.Succeeded());
+        return result;
+    };
+    const auto taxFrom = [](const bahamut::map::MapRuntimeResult& result, std::uint32_t actorId)
+    {
+        std::optional<std::uint8_t> tax;
+        for (const auto* sends : { &result.clientSends, &result.zoneInClientSends })
+        {
+            for (const bahamut::protocol::SubPacket& packet : *sends)
+            {
+                if (packet.header.sourceId != actorId || !HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorProperty))
+                {
+                    continue;
+                }
+                if (const auto property = FindProperty(packet, "charaWork.eventSave.bazaarTax"))
+                {
+                    tax = packet.payload[property->valueOffset];
+                }
+            }
+        }
+        return tax;
+    };
+    // Confirms the arrival and returns every send the viewer got for it.
+    const auto confirm = [&](std::uint32_t sessionId)
+    {
+        auto result  = process(BuildZoneInCompletePacket(sessionId, 1, 0));
+        auto pending = runtime.ProcessDrainPendingSends(sessionId);
+        return MergeRuntimeResults(std::move(result), std::move(pending));
+    };
+    const auto enter = [&](std::uint32_t sessionId)
+    {
+        REQUIRE(runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ sessionId, true }).Succeeded());
+        return process(BuildLanguageCodePacket(sessionId, 1));
+    };
+    const auto move = [&](std::uint32_t sessionId, std::uint32_t zoneId)
+    {
+        bahamut::map::MapRuntimeResult result;
+        REQUIRE(runtime.Movement().ChangePlayerZone(result, sessionId, zoneId, { 5.0, 0.0, 5.0, 0.0 }, 0, std::nullopt, 0));
+        return result;
+    };
+
+    CHECK(taxFrom(enter(0x100U), 0x100U) == std::uint8_t{ 10 });
+    static_cast<void>(confirm(0x100U));
+    CHECK(taxFrom(enter(0x200U), 0x200U) == std::uint8_t{ 10 });
+    CHECK(taxFrom(confirm(0x200U), 0x100U) == std::uint8_t{ 10 });
+
+    CHECK(taxFrom(move(0x100U, 24002U), 0x100U) == std::uint8_t{ 5 });
+    static_cast<void>(confirm(0x100U));
+    CHECK(taxFrom(move(0x200U, 24002U), 0x200U) == std::uint8_t{ 5 });
+    CHECK(taxFrom(confirm(0x200U), 0x100U) == std::uint8_t{ 5 });
+
+    CHECK(taxFrom(move(0x100U, 23001U), 0x100U) == std::uint8_t{ 10 });
+}
+
 TEST_CASE("Seamless crossing keeps mounted music", "[map][music][map-runtime-zone]")
 {
     const std::uint16_t expected = GENERATE(std::uint16_t{ 64 }, std::uint16_t{ 83 }, std::uint16_t{ 98 });

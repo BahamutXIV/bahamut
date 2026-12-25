@@ -361,7 +361,9 @@ TEST_CASE("Full package chunks fit the client assembly buffer", "[map][item-pack
         bahamut::map::BuildFullItemPackagePlan(0x100, itemPackage);
     BAHAMUT_REQUIRE(plan.Succeeded(), "full item package plan should succeed");
     CAPTURE(count);
-    CHECK(plan.entries.size() == 2 + count / 32 + (count % 32 != 0 ? 1 : 0));
+    // The tail takes one X16 block, then X08 blocks.
+    const std::size_t tail = count % 32;
+    CHECK(plan.entries.size() == 2 + count / 32 + tail / 16 + (tail % 16 + 7) / 8);
     for (const auto& entry : plan.entries)
     {
         CHECK_FALSE(HasOpcode(*entry.packet, bahamut::protocol::MapServerOpcode::InventoryListX64));

@@ -335,7 +335,11 @@ Some EventStart types start no event and run no hook:
   client matches an EndEvent by name only. The reply and its selector are
   inferred from the client keeping its record after a cancel and from its
   EndEvent routines (`xivl-decomp:docs/script/command-admission-records.md`,
-  `xivl-decomp:docs/event/npcsay-window-chain.md`).
+  `xivl-decomp:docs/event/npcsay-window-chain.md`). Retail sent no reply to a
+  type-101 request for an event it had already ended, and used selector 1 for
+  starts it did not run
+  (https://github.com/XIVLegacy/xivl-captures/blob/da54bfcf069cfa9166a20ccccd7483869a19451a/docs/end-event-selector-observations.md).
+  No capture holds a type-100 request.
 - Type 50 is a staged command with no arguments. The server admits it, and the
   command runs from the type-0 start that follows. A parked script removes it
   instead, unless that script kicked the same command.

@@ -10130,7 +10130,7 @@ TEST_CASE("Throw admission checks stance, target, range and recast", "[map][batt
     target.position.z -= 0.02;
     REQUIRE(runtime.CastBattleCommand(0x100, kThrowId, 0x200, 1000).Succeeded());
 
-    REQUIRE(runtime.TickBattleCommandsAt(0x100, 4000).finalized);
+    REQUIRE(runtime.TickBattleCommandsAt(0x100, 4000).Succeeded());
     const auto ready = session->battleCommandReadyAt.at(kThrowId);
     session->activeBattleCommand.Cancel(ready - 1U);
     CHECK(runtime.CastBattleCommand(0x100, kThrowId, 0x200, ready - 1U).error == MapCastBattleCommandError::RecastNotReady);
@@ -10153,7 +10153,7 @@ TEST_CASE("Throw dispatches the thrown weapon and never the main hand", "[map][b
                 session->character->activeEquipment.entries.erase(session->character->activeEquipment.entries.begin());
             }
             REQUIRE(runtime.CastBattleCommand(0x100, kThrowId, 0x200, 1000).Succeeded());
-            REQUIRE(runtime.TickBattleCommandsAt(0x100, 4000).finalized);
+            REQUIRE(runtime.TickBattleCommandsAt(0x100, 4000).Succeeded());
             REQUIRE(lua.dispatched.size() == 1U);
             CHECK(lua.dispatched[0].sourceWeaponDamagePower == HighQualityValue(5, quality, kHighQualityWeaponDamagePercent));
             CHECK(lua.dispatched[0].sourceWeaponDelayMs == 4000U);
@@ -10180,7 +10180,7 @@ TEST_CASE("Throw does not use up the throwing weapon", "[map][battle][throw][map
             MapSession* session = runtime.Sessions().GetSession(0x100);
             const auto  saves   = SavedItemChangeCalls(dbInterface.db).size();
             REQUIRE(runtime.CastBattleCommand(0x100, kThrowId, 0x200, 1000).Succeeded());
-            REQUIRE(runtime.TickBattleCommandsAt(0x100, 4000).finalized);
+            REQUIRE(runtime.TickBattleCommandsAt(0x100, 4000).Succeeded());
             CHECK(lua.calls == 1U);
             CHECK(session->character->itemPackages[0].items.back().quantity == quantity);
             REQUIRE(ThrowingLink(*session) != nullptr);
@@ -10253,7 +10253,7 @@ TEST_CASE("A held throwing weapon leaves swings and weaponskills on the main han
             REQUIRE(runtime.BattleCommands().Register(kWeaponSkillId, spec));
             runtime.Commands().Register(kWeaponSkillId, { 0U });
             REQUIRE(runtime.CastBattleCommand(0x100, kWeaponSkillId, 0x200, 1000).Succeeded());
-            REQUIRE(runtime.TickBattleCommandsAt(0x100, 4000).finalized);
+            REQUIRE(runtime.TickBattleCommandsAt(0x100, 4000).Succeeded());
         }
         REQUIRE(lua.dispatched.size() == 1U);
         CHECK(lua.dispatched[0].sourceWeaponDamagePower == 46U);

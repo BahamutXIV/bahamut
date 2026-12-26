@@ -838,7 +838,8 @@ enum class MapLuaRuntimeActionArgumentType
     ActorId,
     ItemRef,
     ItemOffer,
-    Type9
+    Type9,
+    KeyItem // numberValue is the item id, sent by value
 };
 
 struct MapLuaRuntimeActionArgument

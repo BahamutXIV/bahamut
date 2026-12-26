@@ -219,7 +219,7 @@ local function gorgeReportOnTrigger(player, npc, activeQuest)
 
     if not bahamut.quest.isSameRun(quest, player, activeQuest, progFrom) or
         not quest:meetsLevelRequirement(player) or
-        not bahamut.questItems.giveKeyItem(player, bahamut.item.SOUL_OF_THE_WARRIOR) then
+        not bahamut.questItems.giveRewardKeyItem(player, bahamut.item.SOUL_OF_THE_WARRIOR) then
         return
     end
 

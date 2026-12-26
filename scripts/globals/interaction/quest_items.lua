@@ -28,6 +28,21 @@ function bahamut.questItems.giveKeyItem(player, itemId)
     return true
 end
 
+-- giveKeyItem with the line that job and class rewards send.
+function bahamut.questItems.giveRewardKeyItem(player, itemId)
+    if bahamut.questItems.has(player, itemId) then
+        return true
+    end
+
+    local keyItems = player:getItemPackage(bahamut.inventoryLocation.KEYITEMS)
+    if keyItems:addItem(itemId, 1, 1) ~= bahamut.invError.SUCCESS then
+        return false
+    end
+
+    player:sendKeyItemObtained(itemId)
+    return true
+end
+
 -- Every quality of an item in the player's normal package.
 function bahamut.questItems.countOwned(player, itemId)
     return player:getItemPackage(bahamut.inventoryLocation.NORMAL):getItemCount(itemId)

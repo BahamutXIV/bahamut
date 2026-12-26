@@ -358,13 +358,13 @@ describe('Pride and Duty', function()
             bahamut.questReward = bahamut.questReward or {}
             bahamut.questItems = bahamut.questItems or {}
             local savedCheck = bahamut.questReward.check
-            local savedGive = bahamut.questItems.giveKeyItem
+            local savedGive = bahamut.questItems.giveRewardKeyItem
             local checked
             bahamut.questReward.check = function(_, rewards)
                 checked = rewards
                 return overrides.room or bahamut.invError.SUCCESS
             end
-            bahamut.questItems.giveKeyItem = function(_, itemId)
+            bahamut.questItems.giveRewardKeyItem = function(_, itemId)
                 ops[#ops + 1] = { 'soul', itemId }
                 return overrides.soul ~= false
             end
@@ -372,7 +372,7 @@ describe('Pride and Duty', function()
             local handler = quest.sections[3][thanalan].Curious_Gorge.onTrigger
             local ok, err = pcall(handler, player, {}, owned)
             bahamut.questReward.check = savedCheck
-            bahamut.questItems.giveKeyItem = savedGive
+            bahamut.questItems.giveRewardKeyItem = savedGive
             assert(ok, err)
             return ops, checked
         end

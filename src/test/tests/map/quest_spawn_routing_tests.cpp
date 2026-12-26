@@ -8,6 +8,7 @@
 #include "mob/mob_state.h"
 #include "protocol/byte_buffer.h"
 #include "protocol/game/s2c/0x0136_set_event_status.h"
+#include "protocol/game/s2c/game_message_variants.h"
 #include "protocol/game/support/lua_params.h"
 #include "settings.h"
 
@@ -2611,8 +2612,29 @@ TEST_CASE("Pride and Duty grants the soul and Vengeance once and then settles", 
 
     SECTION("one turn-in pays once and the soul opens the job")
     {
-        CHECK(turnIn().Succeeded());
+        const auto paid = turnIn();
+        CHECK(paid.Succeeded());
         checkPaidOnce();
+
+        // xivl-captures:war_quest_update3.pcapng: 25249 carries id, quantity and the item by value.
+        std::vector<std::uint8_t> announced;
+        bahamut::protocol::game::support::AppendLuaInt32(announced, static_cast<std::int32_t>(soulId));
+        bahamut::protocol::game::support::AppendLuaInt32(announced, 1);
+        bahamut::protocol::game::support::AppendLuaItem(announced, soulId, 1, 1);
+        bahamut::protocol::game::support::AppendLuaEnd(announced);
+        const auto announcements = std::count_if(
+            paid.clientSends.begin(), paid.clientSends.end(), [&announced](const bahamut::protocol::SubPacket& packet)
+            {
+                using namespace bahamut::protocol::map;
+                const auto& payload = packet.payload;
+                return payload.size() >= kGameMessageWithoutActorLuaParamsOffset + announced.size() &&
+                       ReadUInt32At(payload, kGameMessageWithoutActorTextOwnerOffset) == bahamut::map::kWorldMasterActorId &&
+                       ReadUInt16At(payload, kGameMessageWithoutActorTextIdOffset) == 25249U &&
+                       payload[kGameMessageWithoutActorLogOffset] == kMessageTypeSystem &&
+                       std::equal(announced.begin(), announced.end(), payload.begin() + kGameMessageWithoutActorLuaParamsOffset);
+            });
+        CHECK(announcements == 1);
+
         CHECK_FALSE(ContainsRunEventFunction(talk(), "processEventClear"));
         (void)reply();
         checkPaidOnce();

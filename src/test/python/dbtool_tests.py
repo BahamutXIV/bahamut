@@ -3700,6 +3700,63 @@ class RetainerOffsetWidthMigrationTests(unittest.TestCase):
         self.assertIn("`cd_id_offset` smallint(5) unsigned NOT NULL DEFAULT 0", sql)
 
 
+class AchievementUnlockMigrationTests(unittest.TestCase):
+    def test_existing_characters_unlock_once_and_rewards_match_the_seed(self) -> None:
+        path = (
+            REPO_ROOT / "tools" / "migrations" / "022_achievement_category_unlocks.py"
+        )
+        module = dbtool.LoadMigrationModule(path)
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.column = False
+                self.statements: list[tuple[str, tuple]] = []
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if "information_schema.columns" in query:
+                    self.row = (1,) if self.column else None
+                elif "information_schema.tables" in query:
+                    self.row = (2,)
+                else:
+                    self.statements.append((query, params))
+                    self.column = self.column or query.startswith("ALTER TABLE")
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+
+        unlocked = [
+            params[0]
+            for query, params in cursor.statements
+            if query.startswith("INSERT INTO chara_achievements")
+        ]
+        self.assertEqual(unlocked, list(module.CATEGORY_IDS))
+        self.assertEqual(len(unlocked), 12)
+        self.assertTrue(cursor.statements[-1][0].startswith("ALTER TABLE"))
+
+        seed = (REPO_ROOT / "sql" / "achievement_reward_item.sql").read_text(
+            encoding="utf-8"
+        )
+        rows = [
+            (int(a), int(b))
+            for a, b in re.findall(
+                r"INSERT INTO achievement_reward_item VALUES \((\d+), (\d+)\);", seed
+            )
+        ]
+        self.assertEqual(rows, list(module.REWARD_ITEMS))
+        self.assertEqual(len(rows), 26)
+        schema = (REPO_ROOT / "sql" / "chara_achievements.sql").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("`reward_claimed_at` int(10) unsigned DEFAULT NULL", schema)
+
+
 class RecipeRankMigrationTests(unittest.TestCase):
     MIGRATION = REPO_ROOT / "tools" / "migrations" / "030_recipe_exact_ranks.py"
 

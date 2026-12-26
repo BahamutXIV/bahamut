@@ -135,7 +135,8 @@ CharacterCore BzSeed(std::string name, std::uint32_t gil, std::vector<CharacterI
     };
     core.activeEquipment.entries.clear();
     // A character with play time is not on its first login, so no starter gear is granted.
-    core.playTime = 3600;
+    core.playTime      = 3600;
+    core.parameters.hp = 100;
     return core;
 }
 

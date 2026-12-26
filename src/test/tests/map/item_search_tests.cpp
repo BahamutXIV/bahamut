@@ -71,6 +71,7 @@ struct Market
         session                           = primed.runtime.Sessions().GetSession(0x100);
         REQUIRE(session);
         StandInWards(*session, 2, std::move(listings));
+        session->character->parameters.hp = 100U;
     }
 
     Packets Request(std::uint16_t opcode, std::size_t size, const std::vector<std::pair<std::size_t, std::uint32_t>>& words, const std::string& text = {})

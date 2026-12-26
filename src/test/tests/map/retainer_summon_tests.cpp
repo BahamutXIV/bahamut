@@ -1465,7 +1465,9 @@ TEST_CASE("a retainer summoned after a search is starred once its spawn complete
     }
     const auto request = bahamut::protocol::MakeGameMessageSubPacket(0x01D7, rig.ownerId, payload);
     REQUIRE(request);
-    const MapRuntimeResult searched = ProcessClientPacket(rig.runtime, *request);
+    rig.Owner().character->parameters.hp    = 100U;
+    rig.Owner().localVars["itemSearchZone"] = rig.Owner().zoneId;
+    const MapRuntimeResult searched         = ProcessClientPacket(rig.runtime, *request);
     REQUIRE(searched.Succeeded());
     CHECK(searched.clientSends.empty());
 

@@ -84,7 +84,7 @@ PlayerRegistryResult PlayerRegistry::AddOrMovePlayer(const MapSession& session, 
     player.currentEventLuaParams       = session.currentEventLuaParams;
     player.lastEventUpdateTriggerActor = session.lastEventUpdateTriggerActor;
     player.lastEventUpdateServerCodes  = session.lastEventUpdateServerCodes;
-    player.lastEventUpdateUnknown1     = session.lastEventUpdateUnknown1;
+    player.lastEventUpdateKind         = session.lastEventUpdateKind;
     player.lastEventUpdateUnknown2     = session.lastEventUpdateUnknown2;
     player.lastEventUpdateType         = session.lastEventUpdateType;
     player.lastEventUpdateLuaParams    = session.lastEventUpdateLuaParams;
@@ -170,7 +170,7 @@ PlayerRegistryResult PlayerRegistry::UpdatePlayerEventState(const MapSession& se
     player->currentEventLuaParams       = session.currentEventLuaParams;
     player->lastEventUpdateTriggerActor = session.lastEventUpdateTriggerActor;
     player->lastEventUpdateServerCodes  = session.lastEventUpdateServerCodes;
-    player->lastEventUpdateUnknown1     = session.lastEventUpdateUnknown1;
+    player->lastEventUpdateKind         = session.lastEventUpdateKind;
     player->lastEventUpdateUnknown2     = session.lastEventUpdateUnknown2;
     player->lastEventUpdateType         = session.lastEventUpdateType;
     player->lastEventUpdateLuaParams    = session.lastEventUpdateLuaParams;

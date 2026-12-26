@@ -611,6 +611,18 @@ area radius of 5, the effect range the client command sheet declares for them
 The mob Fire, Burn and Flare rows (28932, 28934, 28935, 28962, 28964, 28986 and
 28987) use the sheet effect range of 5.
 
+Twelve notorious monster spells hit a circle of radius 5 centred on the target:
+Scourge II (28593), Shadowsear (28622), Slow (28630), Gravity (28632), Bind
+(28634), Silence (28636), Paralyze (28638), Blind (28640), Blizzard II (28938),
+Thunder II (28953), Frost II (28967) and Shock II (28979). Eight monster skills
+hit a circle of radius 8 centred on the target: Germinate (23087), Seedspray
+(23088), Impish Incantations (23117 and 23118), Titan's Anger (23185),
+Magicked Skull (23245), Flames of Defiance (23276) and Hail Mary (23314). These
+are ruled calibrations. The client command sheet declares those values as the
+effect range (`xivl-client-data:derived/command_battle_params.csv`). Reading
+that column as a radius centred on the target is an inference. A status-only
+spell lands its status on each foe in the circle.
+
 An empty script name keeps its type fallback in
 [`lua_battle_command.cpp`](../../src/map/lua/lua_battle_command.cpp). The
 fallback file is `default.lua` across action families.

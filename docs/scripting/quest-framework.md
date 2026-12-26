@@ -321,6 +321,35 @@ actor's, is ended without its hook and the waiter stays parked, so
 `kickEventContinue` must kick the actor whose EventStart continues the
 coroutine.
 
+Some EventStart types start no event and run no hook:
+
+- Types 100 and 101 are the client asking to end the named event. When the
+  owner and name match the open event, the server answers with an EndEvent that
+  keeps the start's type and name and carries teardown selector 1. A type-100
+  request also stops a coroutine parked on a time or signal wait, so the rest of
+  the script does not run. The trade and gathering command scripts are not
+  stopped, because they close their trade offer or gathering session after a
+  wait. A coroutine waiting for a client reply or a kicked EventStart stays
+  parked and ends its own event, as does any parked coroutine under a type-101
+  request. An unmatched request gets no reply, because the
+  client matches an EndEvent by name only. The reply and its selector are
+  inferred from the client keeping its record after a cancel and from its
+  EndEvent routines (`xivl-decomp:docs/script/command-admission-records.md`,
+  `xivl-decomp:docs/event/npcsay-window-chain.md`). Retail sent no reply to a
+  type-101 request for an event it had already ended, and used selector 1 for
+  starts it did not run
+  (https://github.com/XIVLegacy/xivl-captures/blob/da54bfcf069cfa9166a20ccccd7483869a19451a/docs/end-event-selector-observations.md).
+  No capture holds a type-100 request.
+- Type 50 is a staged command with no arguments. The server admits it, and the
+  command runs from the type-0 start that follows. A parked script removes it
+  instead, unless that script kicked the same command.
+- Types 75 to 80 with one Boolean report a refused kick of kind type minus 75.
+  The parked wait for that kind and event name is released without resuming the
+  script, so the rest of the script does not run.
+
+An EventUpdate carries a kind word. A nonzero kind, which is inferred to mean a
+cancelled or refused client function, is logged and the script still resumes.
+
 Finishing or failing a content area clears both slots and pending signals
 while its owner stands in that instance. A late finish or failure of an area
 the owner already left, as after a Return, clears only the parks last made

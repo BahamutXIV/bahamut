@@ -463,7 +463,7 @@ TEST_CASE("Event update packet parses its fields and bounded Lua params", "[comm
     BAHAMUT_REQUIRE(parsed.Succeeded(), "event update packet should parse");
     BAHAMUT_REQUIRE(parsed.packet->triggerActorId == 0x200, "event update should preserve trigger actor");
     BAHAMUT_REQUIRE(parsed.packet->serverCodes == 0x400, "event update should preserve server codes");
-    BAHAMUT_REQUIRE(parsed.packet->unknown1 == 0x500, "event update should preserve first unknown");
+    BAHAMUT_REQUIRE(parsed.packet->kind == 0x500, "event update should preserve first unknown");
     BAHAMUT_REQUIRE(parsed.packet->unknown2 == 0x600, "event update should preserve second unknown");
     BAHAMUT_REQUIRE(parsed.packet->eventType == 3, "event update should preserve event type");
     BAHAMUT_REQUIRE(parsed.packet->encodedLuaParams == std::vector<std::uint8_t>({ 0x01, 0x00, 0x0F, 0x42, 0x3F, 0x0F }), "event update should keep an embedded 0x0F value byte and stop at the "

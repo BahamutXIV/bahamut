@@ -2318,7 +2318,7 @@ TEST_CASE("A peer spawn carries the target the player already holds", "[map][map
     CHECK(ReadUInt64At(target->payload, 0) == 0x300U);
 }
 
-TEST_CASE("Bazaar tax follows the inn flag at each arrival and peer spawn", "[map][map-runtime-zone]")
+TEST_CASE("Bazaar tax follows the inn and ward flags at each arrival and peer spawn", "[map][map-runtime-zone]")
 {
     std::vector<bahamut::test::TestChar> characters;
     auto                                 first  = MakeCharacter();
@@ -2332,8 +2332,11 @@ TEST_CASE("Bazaar tax follows the inn flag at each arrival and peer spawn", "[ma
     bahamut::map::ZoneDefinition field = MakeZone(23001);
     bahamut::map::ZoneDefinition inn   = MakeZone(24002, "prv0Inn01");
     inn.isInn                          = true;
+    bahamut::map::ZoneDefinition ward  = MakeZone(13401, "sea0Market01");
+    ward.isWard                        = true;
     REQUIRE(zones.AddZone(std::move(field)) == bahamut::map::ZoneRegistryError::None);
     REQUIRE(zones.AddZone(std::move(inn)) == bahamut::map::ZoneRegistryError::None);
+    REQUIRE(zones.AddZone(std::move(ward)) == bahamut::map::ZoneRegistryError::None);
     bahamut::map::SeededMapRuntime runtime(zones);
 
     const auto process = [&runtime](const std::optional<bahamut::protocol::SubPacket>& packet)
@@ -2392,6 +2395,12 @@ TEST_CASE("Bazaar tax follows the inn flag at each arrival and peer spawn", "[ma
     CHECK(taxFrom(confirm(0x200U), 0x100U) == std::uint8_t{ 5 });
 
     CHECK(taxFrom(move(0x100U, 23001U), 0x100U) == std::uint8_t{ 10 });
+    static_cast<void>(confirm(0x100U));
+
+    CHECK(taxFrom(move(0x100U, 13401U), 0x100U) == std::uint8_t{ 5 });
+    static_cast<void>(confirm(0x100U));
+    CHECK(taxFrom(move(0x200U, 13401U), 0x200U) == std::uint8_t{ 5 });
+    CHECK(taxFrom(confirm(0x200U), 0x100U) == std::uint8_t{ 5 });
 }
 
 TEST_CASE("Seamless crossing keeps mounted music", "[map][music][map-runtime-zone]")

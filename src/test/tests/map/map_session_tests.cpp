@@ -1876,7 +1876,7 @@ TEST_CASE("Event update stores session state and queues Lua intent", "[map][map-
     BAHAMUT_REQUIRE(plan.runtimeIntents[0] == bahamut::map::MapRuntimeIntent::OnEventUpdate, "event update should queue on-event-update intent");
     BAHAMUT_REQUIRE((session != nullptr && session->lastEventUpdateTriggerActor == 0x200), "event update should store trigger actor");
     BAHAMUT_REQUIRE((session != nullptr && session->lastEventUpdateServerCodes == 0x400), "event update should store server codes");
-    BAHAMUT_REQUIRE((session != nullptr && session->lastEventUpdateUnknown1 == 0x500), "event update should store first unknown");
+    BAHAMUT_REQUIRE((session != nullptr && session->lastEventUpdateKind == 0x500), "event update should store the kind");
     BAHAMUT_REQUIRE((session != nullptr && session->lastEventUpdateUnknown2 == 0x600), "event update should store second unknown");
     BAHAMUT_REQUIRE((session != nullptr && session->lastEventUpdateType == 3), "event update should store event type");
     BAHAMUT_REQUIRE((session != nullptr && session->lastEventUpdateLuaParams == std::vector<std::uint8_t>({ 0x01, 0x00, 0x0F, 0x42, 0x3F, 0x0F })), "event update should store encoded Lua params");

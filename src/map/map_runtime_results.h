@@ -191,6 +191,7 @@ enum class EventRuntimeError
     DuplicateTradeTransaction,
     InventoryFull,
     AlreadyHasUnique,
+    DamagedItem,
     PacketBuildFailed,
     CharacterRepositoryFailed,
     PlayerRegistryFailed,
@@ -236,6 +237,8 @@ enum class EventRuntimeError
             return "InventoryFull";
         case EventRuntimeError::AlreadyHasUnique:
             return "AlreadyHasUnique";
+        case EventRuntimeError::DamagedItem:
+            return "DamagedItem";
         case EventRuntimeError::PacketBuildFailed:
             return "PacketBuildFailed";
         case EventRuntimeError::CharacterRepositoryFailed:

@@ -1881,21 +1881,23 @@ ArmResult CallEntityScope::CallPlayerStatArms() const
         {
             return false;
         }
-        const auto isExclusive = [this](std::uint32_t itemId)
+        const auto findItem = [this](std::uint32_t itemId) -> std::optional<MapLuaItemEntry>
         {
             const auto& items = impl_->context.items;
             const auto  entry = std::find_if(items.begin(), items.end(), [itemId](const MapLuaItemEntry& candidate)
                                              {
                                                 return candidate.itemId == itemId;
                                              });
-            return entry != items.end() && entry->isExclusive;
+            return entry != items.end() ? std::optional<MapLuaItemEntry>(*entry) : std::nullopt;
         };
-        if (CheckTradeItem(session, *tradeSlot, *packageId, *sourceSlot, *quantity, isExclusive) != EventRuntimeError::None)
+        const EventRuntimeError refusal = CheckTradeItem(session, *tradeSlot, *packageId, *sourceSlot, *quantity, findItem);
+        if (refusal != EventRuntimeError::None && refusal != EventRuntimeError::DamagedItem)
         {
             return false;
         }
+        // A damaged item is still recorded so the runtime sends its refusal row.
         impl_->Record(LuaHandleKey::Entity(key), "addTradeItem", arguments);
-        return true;
+        return refusal == EventRuntimeError::None;
     }
     if (name == "getTradePartner")
     {

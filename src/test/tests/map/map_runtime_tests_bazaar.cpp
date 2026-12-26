@@ -730,6 +730,14 @@ TEST_CASE("Bazaar plans refuse equipped items and modified items and full invent
         seller.activeEquipment.entries.push_back(worn);
         CHECK(PlanBazaarDeal(seller, 0, 12, 1, 20, catalog).error == "equipped");
     }
+    SECTION("gear below full condition is refused")
+    {
+        catalog.durability                        = 100;
+        seller.itemPackages[0].items[0].modifiers = CharacterItemModifiers{ .durability = 99 };
+        CHECK(PlanBazaarDeal(seller, 0, 12, 5, 20, catalog).error == "damaged");
+        seller.itemPackages[0].items[0].modifiers->durability = 100;
+        CHECK(PlanBazaarDeal(seller, 0, 12, 5, 20, catalog).Succeeded());
+    }
     SECTION("a partial stack that carries modifiers is refused")
     {
         seller.itemPackages[0].items[0].modifiers = CharacterItemModifiers{};

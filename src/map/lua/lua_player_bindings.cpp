@@ -427,6 +427,9 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
         fields.emplace("pendingCaravanCompany", static_cast<double>(session.pendingCaravanResult ? session.pendingCaravanResult->company : 0));
         fields.emplace("pendingCaravanOffset", static_cast<double>(session.pendingCaravanResult ? session.pendingCaravanResult->nameOffset : 0));
         fields.emplace("pendingCaravanKills", static_cast<double>(session.pendingCaravanResult ? session.pendingCaravanResult->killCount : 0));
+        fields.emplace("pendingCaravanSeals", static_cast<double>(session.pendingCaravanResult ? session.pendingCaravanResult->seals : 0));
+        fields.emplace("pendingCaravanGreens", static_cast<double>(session.pendingCaravanResult ? session.pendingCaravanResult->greens : 0));
+        fields.emplace("pendingCaravanRunCargo", static_cast<double>(session.pendingCaravanResult ? session.pendingCaravanResult->runCargo : 0));
         method("hireRetainer");
         method("canHireRetainer");
         method("releaseRetainer");
@@ -4054,6 +4057,9 @@ lua::LuaCallbackArgument BuildMapLuaPlayerDescriptor(
         lua::LuaCallbackTableField::Number("pendingCaravanCompany", session.pendingCaravanResult ? session.pendingCaravanResult->company : 0),
         lua::LuaCallbackTableField::Number("pendingCaravanOffset", session.pendingCaravanResult ? session.pendingCaravanResult->nameOffset : 0),
         lua::LuaCallbackTableField::Number("pendingCaravanKills", session.pendingCaravanResult ? session.pendingCaravanResult->killCount : 0),
+        lua::LuaCallbackTableField::Number("pendingCaravanSeals", session.pendingCaravanResult ? session.pendingCaravanResult->seals : 0),
+        lua::LuaCallbackTableField::Number("pendingCaravanGreens", session.pendingCaravanResult ? session.pendingCaravanResult->greens : 0),
+        lua::LuaCallbackTableField::Number("pendingCaravanRunCargo", session.pendingCaravanResult ? session.pendingCaravanResult->runCargo : 0),
         lua::LuaCallbackTableField::Number("gcRankLimsa", gcRankLimsa),
         lua::LuaCallbackTableField::Number("gcRankGridania", gcRankGridania),
         lua::LuaCallbackTableField::Number("gcRankUldah", gcRankUldah),

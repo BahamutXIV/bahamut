@@ -1497,18 +1497,21 @@ StarterContentSpawnMetadataSpan(const MapContentAreaState& contentArea)
 {
     if (contentArea.contentScript == "CaravanGuard/CaravanGuardDirector" && !actor.isBattleNpc)
     {
-        // The private manager keeps its public actor_class talk/notice contract.
-        static const std::array<ContentActorSpawnMetadata, 4> managers = { {
+        // Manager and leader keep their public actor_class talk/notice contract.
+        static const std::array<ContentActorSpawnMetadata, 7> caravanActors = { {
             { 1500213, "/Chara/Npc/Populace/PopulaceCaravanManager", 1300165, 19, 0, {}, 0, ContentActorSpawnInitKind::SimpleNpc, ContentActorSpawnEventConditionKind::SnpcTalk },
             { 1500214, "/Chara/Npc/Populace/PopulaceCaravanManager", 1300112, 19, 0, {}, 0, ContentActorSpawnInitKind::SimpleNpc, ContentActorSpawnEventConditionKind::SnpcTalk },
             { 1500215, "/Chara/Npc/Populace/PopulaceCaravanManager", 1300161, 19, 0, {}, 0, ContentActorSpawnInitKind::SimpleNpc, ContentActorSpawnEventConditionKind::SnpcTalk },
             { 1500284, "/Chara/Npc/Populace/PopulaceCaravanManager", 1300166, 19, 0, {}, 0, ContentActorSpawnInitKind::SimpleNpc, ContentActorSpawnEventConditionKind::SnpcTalk },
+            { 1500290, "/Chara/Npc/Populace/PopulaceCaravanGuide", 1600330, 19, 0, {}, 0, ContentActorSpawnInitKind::SimpleNpc, ContentActorSpawnEventConditionKind::SnpcTalk },
+            { 1500291, "/Chara/Npc/Populace/PopulaceCaravanGuide", 1600331, 19, 0, {}, 0, ContentActorSpawnInitKind::SimpleNpc, ContentActorSpawnEventConditionKind::SnpcTalk },
+            { 1500292, "/Chara/Npc/Populace/PopulaceCaravanGuide", 1600332, 19, 0, {}, 0, ContentActorSpawnInitKind::SimpleNpc, ContentActorSpawnEventConditionKind::SnpcTalk },
         } };
-        for (const auto& manager : managers)
+        for (const auto& entry : caravanActors)
         {
-            if (manager.actorClassId == actor.actorClassId)
+            if (entry.actorClassId == actor.actorClassId)
             {
-                return &manager;
+                return &entry;
             }
         }
     }

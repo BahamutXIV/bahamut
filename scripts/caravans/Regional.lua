@@ -16,19 +16,7 @@ local arrivalRadius = 2
 -- Director steps. xivl-client-scripts:docs/director-duty-presentation.md, Caravan escort steps
 local step = { COMMENCE = 40, ESCORT = 70, SUCCESS = 80, FAILURE = 90 }
 
--- An abandoned run sends no outcome step, so the client shows its own abandon banner.
-local function finish(player, area, state, success, abandoned)
-    state.outcome = success
-    local director = area:getContentDirector()
-    if success then
-        local route = state.route
-        director:completeCaravan(route.cargo, route.company, route.offset)
-    end
-
-    if not abandoned then
-        director:setCaravanStep(success and step.SUCCESS or step.FAILURE)
-    end
-
+local function close(player, area, state)
     -- Teardown clears the run, so presence is asked before the close.
     local ownerPresent = content:ownerPresent(player, area)
     area:contentFinished()
@@ -36,6 +24,45 @@ local function finish(player, area, state, success, abandoned)
         local route = state.route
         getWorldManager():warpToPublicArea(player, route.x, route.y, route.z, route.rot)
     end
+end
+
+local function fail(player, area, state)
+    state.outcome = false
+    local director = area:getContentDirector()
+    director:setCaravanStep(step.FAILURE)
+    if area.warpComplete then
+        director:failCaravan(state.route.reward.greens)
+    end
+
+    close(player, area, state)
+end
+
+-- The area stays open: each player collects from the leader and leaves by choice.
+local function succeed(area, state)
+    state.outcome = true
+    local route = state.route
+    local director = area:getContentDirector()
+    director:completeCaravan(route.cargo, route.company, route.offset,
+        bahamut.caravan.sealsFor(route, route.cargo))
+    director:setCaravanStep(step.SUCCESS)
+    -- CALIBRATION: the leader stands at the destination, facing the arriving caravan.
+    area:spawnActor(route.leader, 'Caravan_Leader', route.x + math.sin(route.rot) * route.distance, route.y,
+        route.z + math.cos(route.rot) * route.distance, route.rot - math.pi)
+end
+
+local function occupied(player, area)
+    if content:ownerPresent(player, area) then
+        return true
+    end
+
+    -- The roster lists the owner wherever they are.
+    for _, member in ipairs(content:listOf(area:getPlayers())) do
+        if member.actorId ~= player.actorId then
+            return true
+        end
+    end
+
+    return false
 end
 
 function content.onCreate(player, area, director)
@@ -61,7 +88,23 @@ function content.onCreate(player, area, director)
             waiting = false,
             engaged = {},
             commenced = false,
+            managerClass = managerClass,
+            previousStart = bahamut.caravan.startedAt[managerClass],
         })
+    -- Only a created run uses up the route's start interval.
+    bahamut.caravan.startedAt[managerClass] = now
+end
+
+-- The spawns queued by onCreate can still be refused, which destroys the area before
+-- its first tick. That run gives the start interval back.
+local destroy = content.onDestroy
+function content.onDestroy(player, area, director)
+    local state = content:runOf(area)
+    if state and state.managerClass and not state.ticked then
+        bahamut.caravan.startedAt[state.managerClass] = state.previousStart
+    end
+
+    return destroy(player, area, director)
 end
 
 function content.onUpdate(player, area, director)
@@ -70,14 +113,24 @@ function content.onUpdate(player, area, director)
         return
     end
 
-    if not content:ownerPresent(player, area) then
-        finish(player, area, state, false, true)
+    state.ticked = true
+
+    local now = area.runElapsedSeconds
+    if state.outcome then
+        if now >= limitSeconds or not occupied(player, area) then
+            close(player, area, state)
+        end
+
         return
     end
 
-    local now = area.runElapsedSeconds
+    if not content:ownerPresent(player, area) then
+        close(player, area, state)
+        return
+    end
+
     if player:isDead() or player:getHP() <= 0 or now >= limitSeconds then
-        finish(player, area, state, false)
+        fail(player, area, state)
         return
     end
 
@@ -95,12 +148,12 @@ function content.onUpdate(player, area, director)
 
     -- Losing the escort fails before any arrival or clear can win.
     if not chocobo or chocobo:getHP() <= 0 then
-        finish(player, area, state, false)
+        fail(player, area, state)
         return
     end
 
-    if state.outcome ~= nil then
-        finish(player, area, state, state.outcome)
+    if state.outcome == false then
+        fail(player, area, state)
         return
     end
 
@@ -152,14 +205,15 @@ function content.onUpdate(player, area, director)
     director:updateCaravan(state.finishTime, math.floor(state.distance * 100 / route.distance),
         state.waiting and 2 or 1, hpStatus, x, route.y, z)
     if not state.waiting and state.wave == 2 and route.distance - state.distance <= arrivalRadius then
-        finish(player, area, state, true)
+        succeed(area, state)
     end
 end
 
 function content.onAbort(player, area, director)
     local state = content:runOf(area)
+    -- An abandoned run sends no outcome step, so the client shows its own abandon banner.
     if state then
-        finish(player, area, state, false, true)
+        close(player, area, state)
     end
 end
 

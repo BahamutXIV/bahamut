@@ -2321,6 +2321,75 @@ std::vector<AchievementProgressChange> LevequestAchievementChanges(const Leveque
     return changes;
 }
 
+CharacterSaveResult SaveCharacterAchievementProgressInCurrentTransaction(
+    std::uint32_t characterId, std::span<const AchievementProgressChange> changes, AchievementSaveResult& result)
+{
+    auto points = db::PreparedStmt("SELECT achievement_points FROM chara WHERE id = ?", characterId);
+    if (!points || !points->Next() || points->IsNull("achievement_points"))
+    {
+        return { CharacterRepositoryError::QueryFailed, { db::DbError::QueryFailed, "achievement points load failed" }, 0 };
+    }
+    result.points = points->Get<std::uint32_t>("achievement_points");
+    for (const auto& change : changes)
+    {
+        // The transaction's chara row lock serializes this character's writers;
+        // locking shared definition rows would serialize every kill server-wide.
+        auto state = db::PreparedStmt(
+            "SELECT achievement.reward_points, state.completed_at, "
+            "COALESCE(state.progress, 0) AS progress, COALESCE(state.progress_flags, 0) AS progress_flags, "
+            "EXISTS (SELECT 1 FROM chara_achievements WHERE character_id = ? AND achievement_id = ? AND completed_at IS NOT NULL) AS unlocked "
+            "FROM achievement LEFT JOIN chara_achievements AS state "
+            "ON state.achievement_id = achievement.achievement_id AND state.character_id = ? "
+            "WHERE achievement.achievement_id = ?",
+            characterId,
+            AchievementCategory(change.achievementId),
+            characterId,
+            change.achievementId);
+        if (!state || !state->Next() || state->IsNull("reward_points"))
+        {
+            return { CharacterRepositoryError::QueryFailed, { db::DbError::QueryFailed, "achievement definition load failed" }, 0 };
+        }
+        if (!state->IsNull("completed_at"))
+        {
+            continue;
+        }
+        const auto          prior    = state->Get<std::uint32_t>("progress");
+        const auto          flags    = state->Get<std::uint32_t>("progress_flags") | change.listStepMask;
+        const std::uint64_t count    = change.increment ? static_cast<std::uint64_t>(prior) + change.progress
+                                                        : std::max(prior, change.progress);
+        const auto          progress = static_cast<std::uint32_t>(std::min<std::uint64_t>(count, INT32_MAX));
+        const bool          earned   = change.requiredProgress > 0 && progress >= change.requiredProgress;
+        const auto          saved    = bahamut::map::MakeSaveResult(db::PreparedStmt(
+                                                                        "INSERT INTO chara_achievements (character_id, achievement_id, progress, progress_flags, completed_at) "
+                                                                        "VALUES (?, ?, ?, ?, IF(?, UNIX_TIMESTAMP(), NULL)) ON DUPLICATE KEY UPDATE "
+                                                                        "progress = VALUES(progress), progress_flags = VALUES(progress_flags), completed_at = VALUES(completed_at)",
+                                                                        characterId,
+                                                                        change.achievementId,
+                                                                        progress,
+                                                                        flags,
+                                                                        earned),
+                                                                    "achievement progress save failed");
+        if (!saved.Succeeded())
+        {
+            return saved;
+        }
+        // A locked category records the completion; its unlock pays the points and notice.
+        if (earned && state->Get<std::uint32_t>("unlocked") != 0)
+        {
+            result.earnedIds.push_back(change.achievementId);
+            result.points = static_cast<std::uint32_t>(std::min<std::uint64_t>(
+                static_cast<std::uint64_t>(result.points) + state->Get<std::uint32_t>("reward_points"), UINT32_MAX));
+        }
+    }
+    if (result.earnedIds.empty())
+    {
+        return {};
+    }
+    return bahamut::map::MakeSaveResult(db::PreparedStmt(
+                                            "UPDATE chara SET achievement_points = ? WHERE id = ?", result.points, characterId),
+                                        "achievement points save failed");
+}
+
 AchievementSaveResult SaveCharacterAchievementProgress(
     std::uint32_t characterId, std::span<const AchievementProgressChange> changes)
 {
@@ -2329,72 +2398,9 @@ AchievementSaveResult SaveCharacterAchievementProgress(
     {
         return result;
     }
-    const auto saveProgress = [&]() -> CharacterSaveResult
+    const auto saveProgress = [&]()
     {
-        auto points = db::PreparedStmt("SELECT achievement_points FROM chara WHERE id = ?", characterId);
-        if (!points || !points->Next() || points->IsNull("achievement_points"))
-        {
-            return { CharacterRepositoryError::QueryFailed, { db::DbError::QueryFailed, "achievement points load failed" }, 0 };
-        }
-        result.points = points->Get<std::uint32_t>("achievement_points");
-        for (const auto& change : changes)
-        {
-            // The transaction's chara row lock serializes this character's writers;
-            // locking shared definition rows would serialize every kill server-wide.
-            auto state = db::PreparedStmt(
-                "SELECT achievement.reward_points, state.completed_at, "
-                "COALESCE(state.progress, 0) AS progress, COALESCE(state.progress_flags, 0) AS progress_flags, "
-                "EXISTS (SELECT 1 FROM chara_achievements WHERE character_id = ? AND achievement_id = ? AND completed_at IS NOT NULL) AS unlocked "
-                "FROM achievement LEFT JOIN chara_achievements AS state "
-                "ON state.achievement_id = achievement.achievement_id AND state.character_id = ? "
-                "WHERE achievement.achievement_id = ?",
-                characterId,
-                AchievementCategory(change.achievementId),
-                characterId,
-                change.achievementId);
-            if (!state || !state->Next() || state->IsNull("reward_points"))
-            {
-                return { CharacterRepositoryError::QueryFailed, { db::DbError::QueryFailed, "achievement definition load failed" }, 0 };
-            }
-            if (!state->IsNull("completed_at"))
-            {
-                continue;
-            }
-            const auto          prior    = state->Get<std::uint32_t>("progress");
-            const auto          flags    = state->Get<std::uint32_t>("progress_flags") | change.listStepMask;
-            const std::uint64_t count    = change.increment ? static_cast<std::uint64_t>(prior) + change.progress
-                                                            : std::max(prior, change.progress);
-            const auto          progress = static_cast<std::uint32_t>(std::min<std::uint64_t>(count, INT32_MAX));
-            const bool          earned   = change.requiredProgress > 0 && progress >= change.requiredProgress;
-            const auto          saved    = bahamut::map::MakeSaveResult(db::PreparedStmt(
-                                                                            "INSERT INTO chara_achievements (character_id, achievement_id, progress, progress_flags, completed_at) "
-                                                                            "VALUES (?, ?, ?, ?, IF(?, UNIX_TIMESTAMP(), NULL)) ON DUPLICATE KEY UPDATE "
-                                                                            "progress = VALUES(progress), progress_flags = VALUES(progress_flags), completed_at = VALUES(completed_at)",
-                                                                            characterId,
-                                                                            change.achievementId,
-                                                                            progress,
-                                                                            flags,
-                                                                            earned),
-                                                                        "achievement progress save failed");
-            if (!saved.Succeeded())
-            {
-                return saved;
-            }
-            // A locked category records the completion; its unlock pays the points and notice.
-            if (earned && state->Get<std::uint32_t>("unlocked") != 0)
-            {
-                result.earnedIds.push_back(change.achievementId);
-                result.points = static_cast<std::uint32_t>(std::min<std::uint64_t>(
-                    static_cast<std::uint64_t>(result.points) + state->Get<std::uint32_t>("reward_points"), UINT32_MAX));
-            }
-        }
-        if (result.earnedIds.empty())
-        {
-            return {};
-        }
-        return bahamut::map::MakeSaveResult(db::PreparedStmt(
-                                                "UPDATE chara SET achievement_points = ? WHERE id = ?", result.points, characterId),
-                                            "achievement points save failed");
+        return SaveCharacterAchievementProgressInCurrentTransaction(characterId, changes, result);
     };
     const auto transaction = RunCharacterTransaction(characterId, saveProgress);
     result.save            = transaction.save;

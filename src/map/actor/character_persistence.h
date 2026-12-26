@@ -128,6 +128,11 @@ enum class LevequestKind
 [[nodiscard]] AchievementSaveResult SaveCharacterAchievementProgress(
     std::uint32_t characterId, std::span<const AchievementProgressChange> changes);
 
+// The same writes inside the caller's character transaction. result takes the
+// earned ids and points, which hold only if that transaction commits.
+[[nodiscard]] CharacterSaveResult SaveCharacterAchievementProgressInCurrentTransaction(
+    std::uint32_t characterId, std::span<const AchievementProgressChange> changes, AchievementSaveResult& result);
+
 // Completes the category's master row and pays what the category already holds.
 // earnedIds starts with the category and is empty when it was already unlocked.
 [[nodiscard]] AchievementSaveResult SaveAchievementCategoryUnlock(

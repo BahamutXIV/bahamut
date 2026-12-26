@@ -4285,6 +4285,7 @@ bool MapRuntime::ApplyLuaRuntimeActions(
             case MapLuaRuntimeActionKind::PlayerEquipAbility:
             case MapLuaRuntimeActionKind::PlayerAddExp:
             case MapLuaRuntimeActionKind::PlayerClaimCaravanReward:
+            case MapLuaRuntimeActionKind::DirectorFailCaravan:
             case MapLuaRuntimeActionKind::PlayerReleaseCofferLoot:
             case MapLuaRuntimeActionKind::WorldManagerSetPlayerLevel:
             case MapLuaRuntimeActionKind::PlayerSimulateBattleNpcKill:
@@ -5031,6 +5032,7 @@ bool MapRuntime::ApplyLuaRuntimeAction(
         case MapLuaRuntimeActionKind::DirectorUpdateCaravan:
         case MapLuaRuntimeActionKind::DirectorCompleteCaravan:
         case MapLuaRuntimeActionKind::DirectorSetCaravanStep:
+        case MapLuaRuntimeActionKind::DirectorFailCaravan:
         case MapLuaRuntimeActionKind::PlayerClaimCaravanReward:
             return ApplyLuaCaravan(result, status, action);
         case MapLuaRuntimeActionKind::PlayerReleaseCofferLoot:

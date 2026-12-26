@@ -768,6 +768,7 @@ enum class MapLuaRuntimeActionKind
     DirectorUpdateCaravan,
     DirectorCompleteCaravan,
     DirectorSetCaravanStep,
+    DirectorFailCaravan,
     PlayerClaimCaravanReward,
     PlayerReleaseCofferLoot,
     DirectorUpdateGuildleveAim,
@@ -998,6 +999,9 @@ struct MapLuaRuntimeAction
     std::uint8_t                 caravanStatus     = 0;
     std::uint8_t                 caravanHpStatus   = 0;
     std::uint8_t                 caravanStep       = 0;
+    std::uint32_t                caravanSeals      = 0;
+    std::uint32_t                caravanGreens     = 0;
+    bool                         caravanGreensOnly = false;
     std::string                  eventConditionName;
     std::string                  eventFunctionName;
     std::string                  eventName;

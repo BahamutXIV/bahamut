@@ -51,12 +51,20 @@ struct QuestOutcomeReload
 
 struct MapCaravanResult
 {
+    // cargo, seals and greens add up over unpaid runs.
     std::uint32_t cargo      = 0;
     std::uint32_t company    = 0;
     std::uint32_t nameOffset = 0;
     std::uint32_t killCount  = 0;
-    // Absolute targets make a retry safe after an uncertain achievement save.
-    std::optional<std::array<std::uint32_t, 5>> achievementTargets;
+    std::uint32_t seals      = 0;
+    std::uint32_t greens     = 0;
+    // Packs delivered by the latest successful run.
+    std::uint32_t runCargo = 0;
+    // Set, with the parts it pays, while a payment's save is unconfirmed.
+    std::optional<std::int32_t> claimSequence;
+    std::uint32_t               claimCargo  = 0;
+    std::uint32_t               claimSeals  = 0;
+    std::uint32_t               claimGreens = 0;
 };
 
 } // namespace bahamut::map

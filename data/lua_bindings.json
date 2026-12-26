@@ -2095,6 +2095,30 @@
     },
     {
       "owner": "BahamutPlayer",
+      "name": "pendingCaravanGreens",
+      "kind": "field",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "type": "integer",
+      "notes": "Unpaid caravan Gysahl Greens."
+    },
+    {
+      "owner": "BahamutPlayer",
+      "name": "pendingCaravanRunCargo",
+      "kind": "field",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "type": "integer",
+      "notes": "Packs delivered by the latest successful caravan run."
+    },
+    {
+      "owner": "BahamutPlayer",
+      "name": "pendingCaravanSeals",
+      "kind": "field",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "type": "integer",
+      "notes": "Unpaid caravan company seals."
+    },
+    {
+      "owner": "BahamutPlayer",
       "name": "skirmishTimer",
       "kind": "field",
       "source": "src/map/lua/lua_player_bindings.cpp",
@@ -2925,10 +2949,22 @@
       "parameters": [
         { "name": "cargo", "type": "integer", "optional": false },
         { "name": "company", "type": "integer", "optional": false },
-        { "name": "nameOffset", "type": "integer", "optional": false }
+        { "name": "nameOffset", "type": "integer", "optional": false },
+        { "name": "seals", "type": "integer", "optional": false }
       ],
       "returns": [],
-      "notes": "Stores one pending protected-cargo claim per eligible admitted player."
+      "notes": "Credits cargo and company seals to each eligible admitted player of a successful run."
+    },
+    {
+      "owner": "BahamutDirector",
+      "name": "failCaravan",
+      "kind": "function",
+      "source": "src/map/lua/lua_director_bindings.cpp",
+      "parameters": [
+        { "name": "greens", "type": "integer", "optional": false }
+      ],
+      "returns": [],
+      "notes": "Credits Gysahl Greens to the owner and each loaded member of a failed run, once, and pays what fits."
     },
     {
       "owner": "BahamutDirector",
@@ -3133,9 +3169,11 @@
       "name": "claimCaravanReward",
       "kind": "function",
       "source": "src/map/lua/lua_player_bindings.cpp",
-      "parameters": [],
+      "parameters": [
+        { "name": "greensOnly", "type": "boolean", "optional": true }
+      ],
       "returns": [],
-      "notes": "Saves pending cargo through the achievement owner, then clears the session result."
+      "notes": "Pays the pending cargo, seals and greens that can be taken now. greensOnly limits the payment to greens."
     },
     {
       "owner": "BahamutPlayer",

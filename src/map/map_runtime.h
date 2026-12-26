@@ -2565,6 +2565,10 @@ private:
         const MapLuaRuntimeStatus& status,
         const MapLuaRuntimeAction& action);
 
+    // Pays every pending caravan part the player can take now. A part that
+    // cannot be paid or saved stays pending.
+    void SettleCaravanPayment(MapSession& session, bool greensOnly, std::vector<protocol::SubPacket>& sends);
+
     // Presents an in-place area's battle NPC to the public zone. Duty members
     // receive its spawn at any distance; everyone else streams it by range.
     [[nodiscard]] bool PresentInPlaceContentActor(

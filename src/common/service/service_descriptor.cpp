@@ -8,8 +8,8 @@ namespace
 {
 
 constexpr std::array<ServiceDescriptor, 3> kServiceDescriptors = {
-    ServiceDescriptor{ ServiceKind::Lobby, { "127.0.0.1", 54994 } },
-    ServiceDescriptor{ ServiceKind::World, { "127.0.0.1", 54992 } },
+    ServiceDescriptor{ ServiceKind::Lobby, { "192.168.1.115", 54994 } },
+    ServiceDescriptor{ ServiceKind::World, { "192.168.1.115", 54992 } },
     ServiceDescriptor{ ServiceKind::Map, { "127.0.0.1", 1989 } }
 };
 

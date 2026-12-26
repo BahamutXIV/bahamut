@@ -763,7 +763,7 @@ class GuildleveEnumTests(unittest.TestCase):
         ).encode("ascii")
         self.assertEqual(
             hashlib.sha256(semantic).hexdigest(),
-            "ce0daf6eff7be6955369088b2533786f24751e3fb93f439d5d8bb7b2d7ded66f",
+            "69975671dedbc2a389cced98d7b32aa5cdc701caaba4dc6473725947cc14096b",
         )
         self.assertEqual(
             sum("camp_override" in row["placement"] for row in observed), 8
@@ -773,7 +773,7 @@ class GuildleveEnumTests(unittest.TestCase):
         ).encode("ascii")
         self.assertEqual(
             hashlib.sha256(full_semantic).hexdigest(),
-            "25f625837accc7625a85328fd9da449267becfd15492e6988deade7e49c6e38c",
+            "6b7e0fabce56b34fb42bec402113f58f41733f854fd46fb91c6df1b7228defc5",
         )
 
     def test_regional_definitions_match_placements(self) -> None:
@@ -821,7 +821,7 @@ class GuildleveEnumTests(unittest.TestCase):
                 symbol,
             )
         self.assertEqual(routed, 482)
-        self.assertEqual(directed, 145)
+        self.assertEqual(directed, 153)
 
     def test_hunt_drops_fit_the_item_stack_and_cover_the_aim(self) -> None:
         catalog = read_sql_rows()

@@ -212,7 +212,7 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
             std::map<std::string, LuaHandleValue>  dynamicFields = descriptor->fields;
             std::map<std::int64_t, LuaHandleValue> dynamicIndexedFields =
                 descriptor->indexedFields;
-            for (const auto name : { "useFood", "setRepairRequest", "dealBazaarRepairItem", "undealBazaarRepairItem", "repairBazaarItem", "repairRequestedEquipment", "prepareBazaarPurchase", "completeBazaarPurchase", "isBazaarPurchaseReady", "dealBazaarItem", "undealBazaarItem", "isBazaarInspectTarget", "isMateriaConversionReady", "convertItemToMateria", "useResourceMedicine", "useProtectMedicine", "useAttributeMedicine", "useTonicMedicine", "useHarmfulMedicine", "useCleanseMedicine", "joinLeaderGuildleve", "linkLeaderGuildleve", "getPendingGuildleveRewards", "getGuildleveReward", "claimGuildleveReward", "openGuildleveBonusChest", "getLocalGuildleveDeliveries", "claimLocalGuildleveReward", "abandonLocalGuildleve", "getPartyEntrants", "getGmLevel", "ownsContentArea", "unlockAchievementCategory", "claimAchievementReward" })
+            for (const auto name : { "useFood", "setRepairRequest", "dealBazaarRepairItem", "undealBazaarRepairItem", "repairBazaarItem", "repairRequestedEquipment", "prepareBazaarPurchase", "completeBazaarPurchase", "isBazaarPurchaseReady", "dealBazaarItem", "undealBazaarItem", "isBazaarInspectTarget", "isMateriaConversionReady", "convertItemToMateria", "checkMateriaMeld", "meldMateria", "useResourceMedicine", "useProtectMedicine", "useAttributeMedicine", "useTonicMedicine", "useHarmfulMedicine", "useCleanseMedicine", "joinLeaderGuildleve", "linkLeaderGuildleve", "getPendingGuildleveRewards", "getGuildleveReward", "claimGuildleveReward", "openGuildleveBonusChest", "getLocalGuildleveDeliveries", "claimLocalGuildleveReward", "abandonLocalGuildleve", "getPartyEntrants", "getGmLevel", "ownsContentArea", "unlockAchievementCategory", "claimAchievementReward" })
             {
                 dynamicFields[name] = LuaHandleValue::Method(name);
             }
@@ -236,6 +236,8 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
             dynamicFields["transferRetainerItem"]               = LuaHandleValue::Method("transferRetainerItem");
             dynamicFields["discardRetainerItem"]                = LuaHandleValue::Method("discardRetainerItem");
             dynamicFields["retainerTradeSnapshot"]              = LuaHandleValue::Method("retainerTradeSnapshot");
+            dynamicFields["getRetainerBazaarModeling"]          = LuaHandleValue::Method("getRetainerBazaarModeling");
+            dynamicFields["setRetainerBazaarModeling"]          = LuaHandleValue::Method("setRetainerBazaarModeling");
             dynamicFields["quoteGrandCompanyPromotion"]         = LuaHandleValue::Method("quoteGrandCompanyPromotion");
             dynamicFields["getAllSaintsWakeState"]              = LuaHandleValue::Method("getAllSaintsWakeState");
             dynamicFields["allSaintsWake"]                      = LuaHandleValue::Method("allSaintsWake");
@@ -431,6 +433,8 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
         method("transferRetainerItem");
         method("discardRetainerItem");
         method("retainerTradeSnapshot");
+        method("getRetainerBazaarModeling");
+        method("setRetainerBazaarModeling");
         for (std::string_view name : { "getAllSaintsWakeState", "allSaintsWake", "quoteGrandCompanyPromotion", "promoteGrandCompany", "enlistGrandCompany", "deliverGrandCompanySupply", "getSecondsToWeeklyReset" })
         {
             method(name);
@@ -449,6 +453,8 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
                  "isBazaarInspectTarget",
                  "isMateriaConversionReady",
                  "convertItemToMateria",
+                 "checkMateriaMeld",
+                 "meldMateria",
                  "applyInventoryOperations",
                  "beginSynthesis",
                  "completeSynthesis",
@@ -1409,6 +1415,40 @@ ArmResult CallEntityScope::CallPlayerServiceArms() const
                                                                                                                                                                           : name == "useHarmfulMedicine"     ? MapLuaMedicineUseKind::Harmful
                                                                                                                                                                           : name == "useCleanseMedicine"     ? MapLuaMedicineUseKind::Cleanse
                                                                                                                                                                                                              : MapLuaMedicineUseKind::Resource }));
+    }
+    if (isPlayer && (name == "checkMateriaMeld" || name == "meldMateria"))
+    {
+        const auto refused = [](std::string error)
+        {
+            return MakeHandleTable({ { "ok", false }, { "error", std::move(error) } });
+        };
+        if (arguments.size() != 2 || !impl_->context.materiaMeldHandler)
+        {
+            return refused("unavailable");
+        }
+        std::array<std::uint16_t, 2> packages{};
+        std::array<std::uint16_t, 2> slots{};
+        for (std::size_t index = 0; index < 2; ++index)
+        {
+            const auto actor   = FindHandleValueField(arguments[index], "actorId");
+            const auto package = FindHandleValueField(arguments[index], "itemPackage");
+            const auto slot    = FindHandleValueField(arguments[index], "slot");
+            if (!actor || !package || !slot)
+            {
+                return refused("invalid_input");
+            }
+            const auto actorId   = AsHandleUnsigned<std::uint32_t>(*actor);
+            const auto packageId = AsHandleUnsigned<std::uint16_t>(*package);
+            const auto slotId    = AsHandleUnsigned<std::uint16_t>(*slot);
+            if (!actorId || *actorId != character->id || !packageId || !slotId)
+            {
+                return refused("invalid_input");
+            }
+            packages[index] = *packageId;
+            slots[index]    = *slotId;
+        }
+        const auto result = impl_->context.materiaMeldHandler({ character->id, packages[0], slots[0], packages[1], slots[1], name == "meldMateria" });
+        return MakeHandleTable({ { "ok", result.ok }, { "error", result.error }, { "equipmentItemId", static_cast<double>(result.equipmentItemId) }, { "materiaItemId", static_cast<double>(result.materiaItemId) }, { "polishMax", result.polishMax } });
     }
     if (isPlayer && name == "convertItemToMateria")
     {

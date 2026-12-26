@@ -4117,6 +4117,7 @@ std::shared_ptr<MapLuaHandleResolver> LuaHostMapRuntime::MakeHandleResolver(
     context.synthesisSessionHandler       = synthesisSessionHandler_;
     context.resourceMedicineHandler       = resourceMedicineHandler_;
     context.materiaConversionHandler      = materiaConversionHandler_;
+    context.materiaMeldHandler            = materiaMeldHandler_;
     context.armoireHandler                = armoireHandler_;
     context.bazaarPurchaseHandler         = bazaarPurchaseHandler_;
     context.chocoboIssuanceHandler        = chocoboIssuanceHandler_;
@@ -4414,6 +4415,11 @@ void LuaHostMapRuntime::SetResourceMedicineHandler(MapLuaResourceMedicineHandler
 void LuaHostMapRuntime::SetMateriaConversionHandler(MapLuaMateriaConversionHandler handler)
 {
     materiaConversionHandler_ = std::move(handler);
+}
+
+void LuaHostMapRuntime::SetMateriaMeldHandler(MapLuaMateriaMeldHandler handler)
+{
+    materiaMeldHandler_ = std::move(handler);
 }
 
 void LuaHostMapRuntime::SetArmoireHandler(MapLuaArmoireHandler handler)

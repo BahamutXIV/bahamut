@@ -1076,6 +1076,81 @@ templates:
       recast_ms: 0
       cast_type: 0
       despawn_on_condition_loss: true
+  guildleve_10863_footpad_calibration:
+    id: 16108631
+    pool: guildleve_calibration_2280101
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL10863
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_10863_highwayman_calibration:
+    id: 16108632
+    pool: guildleve_calibration_2280103
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL10863
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_10863_raider_calibration:
+    id: 16108633
+    pool: guildleve_calibration_2280105
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL10863
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
   guildleve_10863_circle_anchor:
     id: 18010863
     pool: ring
@@ -1280,6 +1355,81 @@ templates:
       despawn_on_condition_loss: true
 
 
+  guildleve_10864_roseling_calibration:
+    id: 16108641
+    pool: guildleve_calibration_2202709
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL10864
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_10864_beetle_calibration:
+    id: 16108642
+    pool: guildleve_calibration_2103901
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL10864
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  guildleve_10864_ladybug_calibration:
+    id: 16108643
+    pool: guildleve_calibration_2203908
+    script: bnpc_1005
+    attributes:
+      private_area_name: SimpleContentGL10864
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
   guildleve_10864_circle_anchor:
     id: 18010864
     pool: ring
@@ -6180,23 +6330,51 @@ spawns:
     unique_id: guildleve_10868_decoy_1
     roams: false
 
+  60863003:
+    template: guildleve_10863_footpad_calibration
+    at: [1135.280, 46.116, -755.401, 0.000]
+    level: [20, 20]
+    unique_id: guildleve_10863_footpad_1
+    roams: false
+
+  60863004:
+    template: guildleve_10863_footpad_calibration
+    at: [1138.280, 46.116, -756.401, 0.000]
+    level: [20, 20]
+    unique_id: guildleve_10863_footpad_2
+    roams: false
+
+  60863005:
+    template: guildleve_10863_highwayman_calibration
+    at: [1161.280, 46.116, -755.401, 0.000]
+    level: [20, 20]
+    unique_id: guildleve_10863_highwayman_1
+    roams: false
+
+  60863006:
+    template: guildleve_10863_raider_calibration
+    at: [1164.280, 46.116, -756.401, 0.000]
+    level: [20, 20]
+    unique_id: guildleve_10863_raider_1
+    roams: false
+
   60863000:
     template: guildleve_10863_circle_anchor
-    at: [1118.290, 45.700, -928.690, 0.000]
+    at: [1146.280, 46.116, -753.401, 0.000]
     level: [1, 1]
     unique_id: guildleve_10863_circle_0
     roams: false
 
   60863001:
     template: guildleve_10863_circle_anchor
-    at: [1128.290, 45.700, -928.690, 0.000]
+    at: [1156.280, 46.116, -753.401, 0.000]
     level: [1, 1]
     unique_id: guildleve_10863_circle_1
     roams: false
 
   60863002:
     template: guildleve_10863_circle_anchor
-    at: [1123.290, 45.700, -923.690, 0.000]
+    at: [1151.280, 46.116, -748.401, 0.000]
     level: [1, 1]
     unique_id: guildleve_10863_circle_2
     roams: false
@@ -6381,23 +6559,107 @@ spawns:
     roams: false
 
 
+  60864003:
+    template: guildleve_10864_roseling_calibration
+    at: [742.580, 47.403, -793.951, 0.000]
+    level: [20, 20]
+    unique_id: guildleve_10864_roseling_1
+    roams: false
+
+  60864004:
+    template: guildleve_10864_beetle_calibration
+    at: [745.580, 47.403, -794.951, 0.000]
+    level: [20, 20]
+    unique_id: guildleve_10864_beetle_1
+    roams: false
+
+  60864005:
+    template: guildleve_10864_beetle_calibration
+    at: [748.580, 47.403, -793.951, 0.000]
+    level: [20, 20]
+    unique_id: guildleve_10864_beetle_2
+    roams: false
+
+  60864006:
+    template: guildleve_10864_beetle_calibration
+    at: [742.580, 47.403, -789.951, 0.000]
+    level: [20, 20]
+    unique_id: guildleve_10864_beetle_3
+    roams: false
+
+  60864007:
+    template: guildleve_10864_beetle_calibration
+    at: [745.580, 47.403, -788.951, 0.000]
+    level: [20, 20]
+    unique_id: guildleve_10864_beetle_4
+    roams: false
+
+  60864008:
+    template: guildleve_10864_beetle_calibration
+    at: [748.580, 47.403, -789.951, 0.000]
+    level: [20, 20]
+    unique_id: guildleve_10864_beetle_5
+    roams: false
+
+  60864009:
+    template: guildleve_10864_roseling_calibration
+    at: [768.580, 47.403, -793.951, 0.000]
+    level: [20, 20]
+    unique_id: guildleve_10864_roseling_2
+    roams: false
+
+  60864010:
+    template: guildleve_10864_ladybug_calibration
+    at: [771.580, 47.403, -794.951, 0.000]
+    level: [20, 20]
+    unique_id: guildleve_10864_ladybug_1
+    roams: false
+
+  60864011:
+    template: guildleve_10864_ladybug_calibration
+    at: [774.580, 47.403, -793.951, 0.000]
+    level: [20, 20]
+    unique_id: guildleve_10864_ladybug_2
+    roams: false
+
+  60864012:
+    template: guildleve_10864_ladybug_calibration
+    at: [768.580, 47.403, -789.951, 0.000]
+    level: [20, 20]
+    unique_id: guildleve_10864_ladybug_3
+    roams: false
+
+  60864013:
+    template: guildleve_10864_ladybug_calibration
+    at: [771.580, 47.403, -788.951, 0.000]
+    level: [20, 20]
+    unique_id: guildleve_10864_ladybug_4
+    roams: false
+
+  60864014:
+    template: guildleve_10864_ladybug_calibration
+    at: [774.580, 47.403, -789.951, 0.000]
+    level: [20, 20]
+    unique_id: guildleve_10864_ladybug_5
+    roams: false
+
   60864000:
     template: guildleve_10864_circle_anchor
-    at: [1118.290, 45.700, -928.690, 0.000]
+    at: [753.580, 47.403, -791.951, 0.000]
     level: [1, 1]
     unique_id: guildleve_10864_circle_0
     roams: false
 
   60864001:
     template: guildleve_10864_circle_anchor
-    at: [1128.290, 45.700, -928.690, 0.000]
+    at: [763.580, 47.403, -791.951, 0.000]
     level: [1, 1]
     unique_id: guildleve_10864_circle_1
     roams: false
 
   60864002:
     template: guildleve_10864_circle_anchor
-    at: [1123.290, 45.700, -923.690, 0.000]
+    at: [758.580, 47.403, -786.951, 0.000]
     level: [1, 1]
     unique_id: guildleve_10864_circle_2
     roams: false

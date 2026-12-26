@@ -167,6 +167,10 @@ ProductionActorSpawnDefinitions(std::uint32_t zoneId);
     std::uint32_t      privateAreaLevel = 0);
 // The harness preloads this baseline before any fixture changes its inputs.
 [[nodiscard]] const std::shared_ptr<const bahamut::map::MapStaticData>& ProductionMapStaticData();
+// The collect mode placements of leves 10863, 10864 and 11643 under src/test/tests/data/guildleves.
+[[nodiscard]] std::string CollectGuildlevePlacementPath(std::uint16_t guildleveId);
+// A copy of the production data with those three leves replaced by their collect fixtures.
+[[nodiscard]] std::shared_ptr<const bahamut::map::MapStaticData> MapStaticDataWithCollectGuildleves();
 // A copy of the production data with one placement marked `held_back: true`.
 [[nodiscard]] std::shared_ptr<const bahamut::map::MapStaticData> MapStaticDataWithHeldBackGuildleve(std::uint16_t guildleveId);
 [[nodiscard]] const bahamut::map::ZoneRegistry&                  ProductionZoneRegistry();

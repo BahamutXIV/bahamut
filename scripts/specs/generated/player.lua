@@ -67,6 +67,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field charaWork table
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field checkMateriaMeld fun(equipment: table, materia: table): { ok: boolean, error: string, equipmentItemId: integer|nil, materiaItemId: integer|nil, polishMax: boolean|nil }
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field claimBehestReward fun(wardenActorId: integer, cycle: integer, gil: integer, experience: integer): boolean # Pays the reward amounts the content script names, once per participant and cycle.
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field claimCaravanReward fun() # Saves pending cargo through the achievement owner, then clears the session result.
@@ -342,6 +344,8 @@
 ---@field leaveBehest fun(wardenActorId: integer, cycle: integer, phase: integer): boolean # Withdraws the player in the named cycle and phase.
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field logout fun()
+-- Registration: src/map/lua/lua_player_bindings.cpp
+---@field meldMateria fun(equipment: table, materia: table): { ok: boolean, error: string, equipmentItemId: integer|nil, materiaItemId: integer|nil, polishMax: boolean|nil }
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field mp integer
 -- Registration: src/map/lua/lua_player_bindings.cpp

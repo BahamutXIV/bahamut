@@ -4,6 +4,17 @@ content_area_name: SimpleContentGL10821
 # Catalog display target 3205701 (Rat Mole) uses actor class 2205701
 # (MoleMoleStandard), the class of that name, as a calibration.
 target_actor_classes: [2205701]
+target_battle_npc_ids_by_aim:
+  - [60821000, 60821001, 60821002, 60821003, 60821004]
+  - []
+  - []
+  - []
+# Waves follow the retail objective text, a calibration.
+stages:
+  - [60821000, 60821001, 60821002]
+  - [60821003]
+  - [60821004]
+stage_markers: [0, 1, 2]
 markers:
   # Bahamut-authored encounter centers near Camp Bearded Rock.
   - index: 0

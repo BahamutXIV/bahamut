@@ -5,6 +5,7 @@
 #include "actor/script/script_actors.h"
 #include "actor/static_actors.h"
 #include "character/character_creator_utils.h"
+#include "data/datasets/guildleves/dataset.h"
 #include "db/database.h"
 #include "lua/lua_host.h"
 #include "map/service_init.h"
@@ -14,8 +15,12 @@
 #include "service/service_descriptor.h"
 #include "tests/fixtures/map_engine_test_access.h"
 
+#include <sol/sol.hpp>
+
 #include <algorithm>
+#include <fstream>
 #include <iostream>
+#include <iterator>
 #include <memory>
 #include <stdexcept>
 #include <utility>
@@ -112,6 +117,31 @@ std::shared_ptr<const bahamut::map::MapStaticData> MapStaticDataWithHeldBackGuil
     auto placement      = std::make_shared<bahamut::map::data::guildleves::Placement>(*entry->placement);
     placement->heldBack = true;
     entry->placement    = std::move(placement);
+    return data;
+}
+
+std::string CollectGuildlevePlacementPath(const std::uint16_t guildleveId)
+{
+    return "src/test/tests/data/guildleves/collect_" + std::to_string(guildleveId) + ".yaml";
+}
+
+std::shared_ptr<const bahamut::map::MapStaticData> MapStaticDataWithCollectGuildleves()
+{
+    auto data = std::make_shared<bahamut::map::MapStaticData>(*ProductionMapStaticData());
+    for (const std::uint16_t guildleveId : { std::uint16_t{ 10863 }, std::uint16_t{ 10864 }, std::uint16_t{ 11643 } })
+    {
+        std::ifstream input(CollectGuildlevePlacementPath(guildleveId));
+        const auto    entry = std::find_if(data->guildleves.begin(), data->guildleves.end(), [guildleveId](const auto& row)
+                                           {
+                                            return row.guildleveId == guildleveId;
+                                           });
+        if (!input || entry == data->guildleves.end())
+        {
+            throw std::runtime_error("collect fixture is missing for guildleve " + std::to_string(guildleveId));
+        }
+        const std::string text((std::istreambuf_iterator<char>(input)), std::istreambuf_iterator<char>());
+        entry->placement = std::make_shared<const bahamut::map::data::guildleves::Placement>(bahamut::map::data::guildleves::Decode(text));
+    }
     return data;
 }
 
@@ -582,6 +612,19 @@ void TestApplication::RebuildEngine()
     if (engine_->Initialize() != 0)
     {
         throw std::runtime_error("test application could not initialize the production map runtime");
+    }
+    if (!staticData_)
+    {
+        return;
+    }
+    // The shipped rows of the collect fixtures route to the hunt content.
+    for (const auto& entry : staticData_->guildleves)
+    {
+        if (entry.placement && entry.placement->objectiveMode == bahamut::map::data::guildleves::ObjectiveMode::Collect)
+        {
+            sol::state_view state(bahamut::map::MapEngineTestAccess::LuaHost(*engine_)->RawState());
+            state["bahamut"]["guildleve"]["_byId"][entry.guildleveId]["contentScript"] = "content/Stages";
+        }
     }
 }
 

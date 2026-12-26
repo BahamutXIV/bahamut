@@ -10298,6 +10298,52 @@
     },
     {
       "owner": "BahamutPlayer",
+      "name": "checkMateriaMeld",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        {
+          "name": "equipment",
+          "type": "table",
+          "optional": false
+        },
+        {
+          "name": "materia",
+          "type": "table",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "type": "{ ok: boolean, error: string, equipmentItemId: integer|nil, materiaItemId: integer|nil, polishMax: boolean|nil }"
+        }
+      ]
+    },
+    {
+      "owner": "BahamutPlayer",
+      "name": "meldMateria",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        {
+          "name": "equipment",
+          "type": "table",
+          "optional": false
+        },
+        {
+          "name": "materia",
+          "type": "table",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "type": "{ ok: boolean, error: string, equipmentItemId: integer|nil, materiaItemId: integer|nil, polishMax: boolean|nil }"
+        }
+      ]
+    },
+    {
+      "owner": "BahamutPlayer",
       "name": "repairRequestedEquipment",
       "kind": "function",
       "source": "src/map/lua/lua_player_bindings.cpp",

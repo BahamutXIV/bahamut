@@ -92,6 +92,7 @@ struct MapLuaDispatchContext
     MapLuaSynthesisSessionHandler                                          synthesisSessionHandler;
     MapLuaResourceMedicineHandler                                          resourceMedicineHandler;
     MapLuaMateriaConversionHandler                                         materiaConversionHandler;
+    MapLuaMateriaMeldHandler                                               materiaMeldHandler;
     MapLuaArmoireHandler                                                   armoireHandler;
     MapLuaDolMethodHandler                                                 dolMethodHandler;
     std::function<std::vector<std::uint32_t>(std::uint32_t, bool)>         readRecipeHistory;

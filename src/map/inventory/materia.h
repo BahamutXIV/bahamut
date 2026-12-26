@@ -4,6 +4,7 @@
 
 #include <cstdint>
 #include <optional>
+#include <span>
 #include <vector>
 
 namespace bahamut::map
@@ -55,5 +56,13 @@ struct MateriaConversionRepositoryResult
 
 [[nodiscard]] MateriaConversionRepositoryResult SaveMateriaConversionInventory(MateriaConversionTransaction& materiaTransaction);
 [[nodiscard]] MateriaConversionRepositoryResult ReadMateriaConversionOutcomeFenced(MateriaConversionTransaction& materiaTransaction);
+
+// Writes the materia into an empty first slot and debits the changed stacks in
+// one transaction. The modifiers seed a row for equipment that has none.
+[[nodiscard]] CharacterTransactionResult SaveMateriaMeldInventory(
+    std::uint32_t                 characterId,
+    std::uint64_t                 equipmentServerItemId,
+    const CharacterItemModifiers& melded,
+    std::span<const ItemChange>   changes);
 
 } // namespace bahamut::map

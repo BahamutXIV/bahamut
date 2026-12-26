@@ -723,12 +723,13 @@ private:
 class MateriaConversionScope
 {
 public:
-    MateriaConversionScope(IMapLuaRuntime* runtime, MapLuaMateriaConversionHandler handler)
+    MateriaConversionScope(IMapLuaRuntime* runtime, MapLuaMateriaConversionHandler handler, MapLuaMateriaMeldHandler meldHandler)
     : runtime_(runtime)
     {
         if (runtime_ != nullptr)
         {
             runtime_->SetMateriaConversionHandler(std::move(handler));
+            runtime_->SetMateriaMeldHandler(std::move(meldHandler));
         }
     }
 
@@ -737,6 +738,7 @@ public:
         if (runtime_ != nullptr)
         {
             runtime_->SetMateriaConversionHandler({});
+            runtime_->SetMateriaMeldHandler({});
         }
     }
 
@@ -1767,7 +1769,7 @@ bool MapRuntime::ApplyLuaEventStarted(
         BazaarPurchaseScope bazaarPurchaseScope(
             luaRuntime_, Inventory().MakeBazaarPurchaseHandlerForSession(*session, batchOwner));
         MateriaConversionScope materiaConversionScope(
-            luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, batchOwner));
+            luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, batchOwner), Inventory().MakeMateriaMeldHandlerForSession(*session, batchOwner));
         ResourceMedicineScope       medicineScope(luaRuntime_, Inventory().MakeResourceMedicineHandlerForSession(*session, batchOwner));
         ChocoboIssuanceScope        chocoboIssuanceScope(luaRuntime_, MakeChocoboIssuanceHandlerForSession(result, *session, batchOwner));
         AirshipScope                airshipScope(luaRuntime_, Movement().MakeAirshipHandlerForSession(result, *session, batchOwner));
@@ -2165,7 +2167,7 @@ bool MapRuntime::ApplyLuaEventUpdate(
         {
             ArmoireScope           armoireScope(luaRuntime_, Inventory().MakeArmoireHandlerForSession(result, *session, session->currentEventOwner));
             MateriaConversionScope materiaConversionScope(
-                luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, session->currentEventOwner));
+                luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, session->currentEventOwner), Inventory().MakeMateriaMeldHandlerForSession(*session, session->currentEventOwner));
             ResourceMedicineScope       medicineScope(luaRuntime_, Inventory().MakeResourceMedicineHandlerForSession(*session, session->currentEventOwner));
             ChocoboIssuanceScope        chocoboIssuanceScope(luaRuntime_, MakeChocoboIssuanceHandlerForSession(result, *session, session->currentEventOwner));
             AirshipScope                airshipScope(luaRuntime_, Movement().MakeAirshipHandlerForSession(result, *session, session->currentEventOwner));
@@ -2385,7 +2387,7 @@ bool MapRuntime::ApplyLuaEventUpdate(
             luaRuntime_, std::move(retainerBazaar));
         ArmoireScope           armoireScope(luaRuntime_, Inventory().MakeArmoireHandlerForSession(result, *session, wait.eventOwner));
         MateriaConversionScope materiaConversionScope(
-            luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, wait.eventOwner));
+            luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, wait.eventOwner), Inventory().MakeMateriaMeldHandlerForSession(*session, wait.eventOwner));
         ResourceMedicineScope       medicineScope(luaRuntime_, Inventory().MakeResourceMedicineHandlerForSession(*session, wait.eventOwner));
         ChocoboIssuanceScope        chocoboIssuanceScope(luaRuntime_, MakeChocoboIssuanceHandlerForSession(result, *session, wait.eventOwner));
         AirshipScope                airshipScope(luaRuntime_, Movement().MakeAirshipHandlerForSession(result, *session, wait.eventOwner));
@@ -2667,7 +2669,7 @@ MapRuntimeResult MapRuntime::ResumeLuaSignal(
     CraftSessionSnapshot craftDispatch(*session, wait.eventOwner, activeCraftCoroutineId_, wait.coroutineId);
     {
         MateriaConversionScope materiaConversionScope(
-            luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, wait.eventOwner));
+            luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, wait.eventOwner), Inventory().MakeMateriaMeldHandlerForSession(*session, wait.eventOwner));
         ResourceMedicineScope       medicineScope(luaRuntime_, Inventory().MakeResourceMedicineHandlerForSession(*session, wait.eventOwner));
         ChocoboIssuanceScope        chocoboIssuanceScope(luaRuntime_, MakeChocoboIssuanceHandlerForSession(result, *session, wait.eventOwner));
         AirshipScope                airshipScope(luaRuntime_, Movement().MakeAirshipHandlerForSession(result, *session, wait.eventOwner));
@@ -2874,7 +2876,7 @@ MapRuntimeResult MapRuntime::ResumeLuaTime(
     CraftSessionSnapshot craftDispatch(*session, wait.eventOwner, activeCraftCoroutineId_, wait.coroutineId);
     {
         MateriaConversionScope materiaConversionScope(
-            luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, wait.eventOwner));
+            luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, wait.eventOwner), Inventory().MakeMateriaMeldHandlerForSession(*session, wait.eventOwner));
         ResourceMedicineScope       medicineScope(luaRuntime_, Inventory().MakeResourceMedicineHandlerForSession(*session, wait.eventOwner));
         ChocoboIssuanceScope        chocoboIssuanceScope(luaRuntime_, MakeChocoboIssuanceHandlerForSession(result, *session, wait.eventOwner));
         AirshipScope                airshipScope(luaRuntime_, Movement().MakeAirshipHandlerForSession(result, *session, wait.eventOwner));

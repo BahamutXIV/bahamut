@@ -440,21 +440,19 @@ TEST_CASE("Ferry departure kicks, admits one scene and boards the deck", "[map][
     Book(app, passenger);
     WaitAtPad(app, passenger);
 
-    // At the departure: the condition, the DftSrt bind, then the type-5 kick.
+    // At the departure: the DftSrt bind, then the type-5 kick.
     Tick(app, passenger.id, kDeparture);
     const auto sends = Drain(app, passenger.id);
     // The dock ship may also send an animation packet, so the invitation is read by opcode.
-    REQUIRE(Count(sends, MapServerOpcode::SetNoticeEventCondition) == 1);
+    REQUIRE(Count(sends, MapServerOpcode::SetNoticeEventCondition) == 0);
     REQUIRE(Count(sends, MapServerOpcode::ActorInstantiate) == 1);
     REQUIRE(Count(sends, MapServerOpcode::KickEvent) == 1);
-    const auto* condition = Find(sends, MapServerOpcode::SetNoticeEventCondition);
-    const auto* bind      = Find(sends, MapServerOpcode::ActorInstantiate);
-    const auto* kick      = Find(sends, MapServerOpcode::KickEvent);
-    const auto  text      = [](const SubPacket& packet, const std::size_t offset)
+    const auto* bind = Find(sends, MapServerOpcode::ActorInstantiate);
+    const auto* kick = Find(sends, MapServerOpcode::KickEvent);
+    const auto  text = [](const SubPacket& packet, const std::size_t offset)
     {
         return std::string(reinterpret_cast<const char*>(packet.payload.data() + offset));
     };
-    CHECK(text(*condition, 2) == "ferryTravel");
     CHECK(text(*bind, 0x04) == "DftSrt");
     CHECK(kick->payload[8] == 5);
     CHECK(text(*kick, 0x10) == "ferryTravel");

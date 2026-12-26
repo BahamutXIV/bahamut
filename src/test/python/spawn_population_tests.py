@@ -349,6 +349,20 @@ class IncomingSqlOwnerIntegrationTests(unittest.TestCase):
             ],
         )
 
+    def test_transport_attendants_register_their_scene_notice(self):
+        classes = {row[0]: row for row in _seed_rows("actor_class")}
+        scenes = {
+            "ferryTravel": (1001291, 1500004, 1500109),
+            "airshipTravel": (1500003, 1500055, 1500056, 1500207, 1500208, 1500209),
+        }
+        for scene, class_ids in scenes.items():
+            for class_id in class_ids:
+                notices = json.loads(classes[class_id][4])["noticeEventConditions"]
+                by_name = {notice["conditionName"]: notice for notice in notices}
+                # The second byte selects the Block leaf, which the delegated scene call needs.
+                self.assertEqual(by_name[scene]["unknown2"], 0, class_id)
+                self.assertIn("noticeEvent", by_name, class_id)
+
     def test_invisible_push_trigger_class_starts_disabled(self):
         classes = {row[0]: row for row in _seed_rows("actor_class")}
         trigger = classes[1090008]

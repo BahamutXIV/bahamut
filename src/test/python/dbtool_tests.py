@@ -2118,6 +2118,40 @@ class DbToolTests(unittest.TestCase):
             self.assertEqual(result, 1)
             self.assertIn("Could not determine", stdout.getvalue())
 
+    def test_transport_notice_migration_updates_only_rows_missing_their_scene(
+        self,
+    ) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "020_transport_scene_notices.py"
+        )
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.rows = {
+                    class_id: "{}" for _, ids in module.ROWS for class_id in ids
+                }
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if query.startswith("UPDATE"):
+                    self.rows[params[1]] = params[0]
+                elif query.startswith("SELECT event_conditions"):
+                    self.row = (self.rows[params[0]],)
+                else:
+                    self.row = (1,)
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        sql = (REPO_ROOT / "sql" / "actor_class.sql").read_text(encoding="utf-8")
+        for scene, _ in module.ROWS:
+            self.assertIn(module.CONDITIONS % scene, sql)
+
     def test_discover_migration_files_missing_dir_returns_empty(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             files = dbtool.DiscoverMigrationFiles(Path(temp_dir) / "nope")
@@ -2326,30 +2360,44 @@ class DbToolTests(unittest.TestCase):
         )
         self.assertIn("`clear_seconds` int unsigned NOT NULL DEFAULT 0", sql)
 
-    def test_field_merchant_migration_fills_only_the_unfilled_row_once(self) -> None:
-        path = (
-            REPO_ROOT / "tools" / "migrations" / "025_field_merchant_talk_conditions.py"
+    def test_gear_visibility_migration_adds_missing_columns_once(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "017_chara_gear_visibility.py"
         )
-        module = dbtool.LoadMigrationModule(path)
 
-        connection = sqlite3.connect(":memory:")
-        self.addCleanup(connection.close)
-        cursor = connection.cursor()
-        cursor.execute(
-            "CREATE TABLE actor_class (id INTEGER, property_flags INTEGER, event_conditions TEXT)"
-        )
-        cursor.execute(
-            "INSERT INTO actor_class VALUES (?, 0, NULL), (1, 0, NULL)",
-            (module.CLASS_ID,),
-        )
-        self.assertTrue(module.needs_to_run(cursor))
-        module.migrate(cursor, None)
-        self.assertFalse(module.needs_to_run(cursor))
-        self.assertEqual(
-            cursor.execute(
-                "SELECT property_flags, event_conditions FROM actor_class ORDER BY id"
-            ).fetchall(),
-            [(0, None), (module.PROPERTY_FLAGS, module.EVENT_CONDITIONS)],
+        class _Cursor:
+            def __init__(self, columns: set[str]) -> None:
+                self.columns = set(columns)
+                self.altered: list[str] = []
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if query.startswith("ALTER TABLE"):
+                    self.altered.append(query)
+                    self.columns.add(query.split("ADD COLUMN `")[1].split("`")[0])
+                elif "information_schema.columns" in query:
+                    self.row = (1,) if params[1] in self.columns else None
+                else:
+                    self.row = (1,)
+
+            def fetchone(self):
+                return self.row
+
+        for present, expected in (({"gm_badge"}, 2), ({"gm_badge", "head_hidden"}, 1)):
+            cursor = _Cursor(present)
+            self.assertTrue(module.check_preconditions(cursor))
+            self.assertTrue(module.needs_to_run(cursor))
+            module.migrate(cursor, None)
+            self.assertEqual(len(cursor.altered), expected)
+            self.assertIn("AFTER `head_hidden`", cursor.altered[-1])
+            self.assertFalse(module.needs_to_run(cursor))
+
+        sql = (REPO_ROOT / "sql" / "chara.sql").read_text(encoding="utf-8")
+        self.assertIn(
+            "  `gm_badge` tinyint(1) unsigned NOT NULL DEFAULT 0,\n"
+            "  `head_hidden` tinyint(1) unsigned NOT NULL DEFAULT 0,\n"
+            "  `main_hand_hidden` tinyint(1) unsigned NOT NULL DEFAULT 0,\n",
+            sql,
         )
 
     def test_support_area_radius_migration_updates_only_seeded_rows_once(self) -> None:
@@ -2949,6 +2997,32 @@ class DbToolTests(unittest.TestCase):
         module.migrate(cursor, None)
         cursor.execute("SELECT * FROM actions ORDER BY id")
         self.assertEqual(cursor.fetchall(), custom)
+
+    def test_field_merchant_migration_fills_only_the_unfilled_row_once(self) -> None:
+        path = (
+            REPO_ROOT / "tools" / "migrations" / "025_field_merchant_talk_conditions.py"
+        )
+        module = dbtool.LoadMigrationModule(path)
+
+        connection = sqlite3.connect(":memory:")
+        self.addCleanup(connection.close)
+        cursor = connection.cursor()
+        cursor.execute(
+            "CREATE TABLE actor_class (id INTEGER, property_flags INTEGER, event_conditions TEXT)"
+        )
+        cursor.execute(
+            "INSERT INTO actor_class VALUES (?, 0, NULL), (1, 0, NULL)",
+            (module.CLASS_ID,),
+        )
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        self.assertEqual(
+            cursor.execute(
+                "SELECT property_flags, event_conditions FROM actor_class ORDER BY id"
+            ).fetchall(),
+            [(0, None), (module.PROPERTY_FLAGS, module.EVENT_CONDITIONS)],
+        )
 
     def test_load_migration_module_requires_all_four_functions(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:

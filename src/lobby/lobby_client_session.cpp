@@ -3,6 +3,7 @@
 #include "character/character_creator_utils.h"
 #include "protocol/packet_route.h"
 
+#include <optional>
 #include <utility>
 
 namespace bahamut::lobby
@@ -86,7 +87,6 @@ LobbyCharaMakeMutationResult ApplyReserveCommand(
 
     LobbyCharaMakeMutationResult result;
     result.dbStatus  = reserved.dbStatus;
-    result.pid       = 0;
     result.cid       = reserved.characterId;
     result.name      = command.packet.characterName;
     result.worldName = world.name;
@@ -112,6 +112,7 @@ LobbyCharaMakeMutationResult ApplyRenameCommand(
 
     LobbyCharaMakeMutationResult result;
     result.dbStatus  = renamed.dbStatus;
+    result.cid       = command.packet.characterId;
     result.name      = command.packet.characterName;
     result.worldName = world.name;
     return result;
@@ -133,6 +134,7 @@ LobbyCharaMakeMutationResult ApplyDeleteCommand(
             deleted.dbStatus);
     }
 
+    // The client shows the reply record in the emptied slot, and id 0 marks it empty.
     LobbyCharaMakeMutationResult result;
     result.dbStatus  = deleted.dbStatus;
     result.name      = command.packet.characterName;
@@ -204,13 +206,47 @@ LobbyCharaMakeMutationResult ApplyMakeCommand(
     return result;
 }
 
+// A make sent on a redialled connection finds no pending reservation, so it is
+// reloaded by id. INFERRED: the login order after the redial, and that make
+// carries the reserved id (xivl-client-structs:docs/login-state-boundaries.md,
+// xivl-decomp:docs/net/lobby-character-operation.md).
+std::optional<LobbyCharaMakeMutationResult> ResumeReservation(
+    LobbyClientContext& context,
+    std::uint32_t       characterId)
+{
+    if (characterId == 0)
+    {
+        return MakeMutationFailure(LobbyCharaMakeMutationError::MissingReservation);
+    }
+
+    LobbyReservedCharacterResult reserved =
+        GetReservedCharacter(context.currentUserId, characterId);
+    if (!reserved.Succeeded())
+    {
+        return MakeMutationFailure(
+            ToMutationError(reserved.error, LobbyCharaMakeMutationError::MissingReservation),
+            reserved.dbStatus);
+    }
+
+    context.pendingCharacterId      = reserved.characterId;
+    context.pendingCharacterSlot    = reserved.slot;
+    context.pendingCharacterWorldId = reserved.worldId;
+    context.pendingCharacterName    = std::move(reserved.name);
+    return std::nullopt;
+}
+
 LobbyCharaMakeMutationResult ApplyCharacterModifyMutation(
     LobbyClientContext&          context,
     const LobbyCharaMakeCommand& command)
 {
     if (command.action == LobbyCharaMakeAction::Make && !HasPendingReservation(context))
     {
-        return MakeMutationFailure(LobbyCharaMakeMutationError::MissingReservation);
+        std::optional<LobbyCharaMakeMutationResult> failure =
+            ResumeReservation(context, command.packet.characterId);
+        if (failure.has_value())
+        {
+            return *failure;
+        }
     }
 
     // Reserve and rename are the only paths that persist a caller-supplied name, so
@@ -222,7 +258,7 @@ LobbyCharaMakeMutationResult ApplyCharacterModifyMutation(
     }
 
     std::uint32_t worldId = command.packet.worldId;
-    if (worldId == 0)
+    if (worldId == 0 && command.action == LobbyCharaMakeAction::Make)
     {
         worldId = context.pendingCharacterWorldId;
     }
@@ -323,6 +359,14 @@ LobbyClientSessionResult LobbyClientSession::ApplyPacket(
         result.packets = std::move(handled.response.packets);
         if (handled.acknowledgement.Succeeded())
         {
+            // A reservation belongs to the account that made it.
+            if (context_.currentUserId != handled.acknowledgement.currentUserId)
+            {
+                context_.pendingCharacterId      = 0;
+                context_.pendingCharacterSlot    = 0;
+                context_.pendingCharacterWorldId = 0;
+                context_.pendingCharacterName.clear();
+            }
             context_.currentUserId       = handled.acknowledgement.currentUserId;
             context_.currentSessionToken = handled.acknowledgement.currentSessionToken;
             result.action                = LobbyClientSessionAction::SessionAcknowledged;

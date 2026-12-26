@@ -412,12 +412,6 @@ public:
         std::uint32_t    actorId,
         std::string_view conditionName,
         bool             nonBlocking = false);
-    [[nodiscard]] EventRuntimeResult SetNoticeEventCondition(
-        std::uint32_t    sessionId,
-        std::uint32_t    actorId,
-        std::string_view conditionName,
-        std::uint8_t     unknown1,
-        std::uint8_t     unknown2);
     [[nodiscard]] EventRuntimeResult SetEmoteEventCondition(
         std::uint32_t    sessionId,
         std::uint32_t    actorId,
@@ -2178,6 +2172,10 @@ private:
         const MapLuaRuntimeAction&    action,
         const bahamut::ipc::IpcScope& actionScope);
 
+    [[nodiscard]] bool ApplyLuaWorldManagerRequestTradeCancel(
+        MapRuntimeResult&             result,
+        const MapLuaRuntimeStatus&    status,
+        const bahamut::ipc::IpcScope& actionScope);
     [[nodiscard]] bool ApplyLuaWorldManagerRequestTradeAccept(
         MapRuntimeResult&             result,
         const MapLuaRuntimeStatus&    status,
@@ -2875,6 +2873,10 @@ private:
         const MapLuaRuntimeAction& action);
 
     [[nodiscard]] bool ApplyLuaPlayerSendAppearance(
+        MapRuntimeResult&          result,
+        const MapLuaRuntimeStatus& status,
+        const MapLuaRuntimeAction& action);
+    [[nodiscard]] bool ApplyLuaPlayerSetGearHidden(
         MapRuntimeResult&          result,
         const MapLuaRuntimeStatus& status,
         const MapLuaRuntimeAction& action);

@@ -559,6 +559,7 @@ enum class MapLuaRuntimeActionKind
 {
     SendSignal,
     SendGameMessage,
+    BroadcastGameMessage,
     SendGameMessageCustomSender,
     SendGameMessageDisplayIdSender,
     SendMessage,
@@ -732,6 +733,7 @@ enum class MapLuaRuntimeActionKind
     PlayerSetLocalVar,
     PlayerGraphicChange,
     PlayerSendAppearance,
+    PlayerSetGearHidden,
     AddDirector,
     SetLoginDirector,
     DirectorStartDirector,
@@ -963,6 +965,8 @@ struct MapLuaRuntimeAction
     // Set for a target mark, absent for the player's own sign.
     std::optional<std::uint32_t> partySignTargetActorId;
     bool                         away              = false;
+    std::uint16_t                gearSlot          = 0;
+    bool                         gearHidden        = false;
     bool                         caravanInitialize = false;
     std::uint32_t                caravanCargo      = 0;
     std::uint32_t                caravanCompany    = 0;

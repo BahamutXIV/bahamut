@@ -19,6 +19,7 @@ namespace bahamut::map
 inline constexpr std::uint32_t kHighQualityWeaponDamagePercent = 105;
 inline constexpr std::uint32_t kHighQualityArmorDefensePercent = 105;
 inline constexpr std::uint32_t kHighQualityShieldPercent       = 103;
+inline constexpr std::uint32_t kHighQualityToolStatPercent     = 103;
 
 // ceil(value * percent / 100) without floating point.
 [[nodiscard]] constexpr std::int32_t ScaleEquipmentValue(std::int32_t value, std::uint32_t percent) noexcept

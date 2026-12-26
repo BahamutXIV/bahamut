@@ -145,6 +145,19 @@ namespace
             entry.weaponFrequency = *frequency;
         }
     }
+    const auto readToolStat = [&rset](const std::string& column, std::uint16_t& destination)
+    {
+        if (HasColumn(rset, column))
+        {
+            destination = readUInt16(rset, column).value_or(0);
+        }
+    };
+    readToolStat("craft_processing", entry.toolCraftsmanship);
+    readToolStat("craft_magic_processing", entry.toolMagicCraftsmanship);
+    readToolStat("craft_process_control", entry.toolControl);
+    readToolStat("harvest_potency", entry.toolGathering);
+    readToolStat("harvest_limit", entry.toolOutput);
+    readToolStat("harvest_rate", entry.toolPerception);
     if (rset.ColumnCount() > 8U && !rset.IsNull("damage_interval"))
     {
         const double intervalSeconds = rset.Get<double>("damage_interval");

@@ -1393,6 +1393,34 @@ TEST_CASE("A fresh event releases the craft time park", "[map][map-runtime-event
     }
 }
 
+TEST_CASE("A queued emote is admitted before its hook", "[map][map-runtime-event]")
+{
+    PrimedMapRuntime<FakeMapLuaRuntime> primed(MakeCharacter());
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+
+    const std::uint32_t owner  = bahamut::map::MakeNpcActorId(23001, 8);
+    const auto          queued = BuildEventStartPacket(0x100, 0x100, owner, 0x410, 0x510, 53, "emoteDefault1", { 0x0F });
+    const auto          emote  = BuildEventStartPacket(0x100, 0x100, owner, 0x410, 0x510, 3, "emoteDefault1", { 0x0F });
+    REQUIRE(queued.has_value());
+    REQUIRE(emote.has_value());
+
+    const auto admitted = ProcessClientPacket(runtime, *queued);
+    REQUIRE(admitted.Succeeded());
+    REQUIRE(admitted.clientSends.size() == 1);
+    const auto& admission = admitted.clientSends[0];
+    CHECK(HasOpcode(admission, bahamut::protocol::MapServerOpcode::EndEvent));
+    CHECK(ReadUInt32At(admission.payload, 0) == 0x100);
+    CHECK(admission.payload[4] == 2);
+    CHECK(admission.payload[8] == 53);
+    CHECK(PayloadMatchesString(admission, 9, "emoteDefault1"));
+    CHECK(luaRuntime.eventHookCalls.empty());
+
+    REQUIRE(ProcessClientPacket(runtime, *emote).Succeeded());
+    REQUIRE(luaRuntime.eventHookCalls.size() == 1);
+    CHECK(luaRuntime.eventHookCalls[0].eventOwner == owner);
+    CHECK(luaRuntime.eventHookCalls[0].eventName == "emoteDefault1");
+}
+
 TEST_CASE("A rejected synthesis clears the prior craft time park", "[map][map-runtime-event]")
 {
     bahamut::map::CharacterCore character = MakeCharacter();
@@ -2290,13 +2318,6 @@ TEST_CASE("Event runtime sets event conditions", "[map][map-runtime-event]")
             0x300,
             "talkEvent",
             true);
-    bahamut::map::EventRuntimeResult notice =
-        runtime.SetNoticeEventCondition(
-            0x100,
-            0x300,
-            "noticeEvent",
-            0x0E,
-            0x01);
     bahamut::map::EventRuntimeResult emote =
         runtime.SetEmoteEventCondition(
             0x100,
@@ -2311,13 +2332,6 @@ TEST_CASE("Event runtime sets event conditions", "[map][map-runtime-event]")
     BAHAMUT_REQUIRE(ReadUInt8At(talk.clientSends[0].payload, 0x00) == 4, "runtime talk event condition should write the priority byte");
     BAHAMUT_REQUIRE(ReadUInt8At(talk.clientSends[0].payload, 0x01) == 1, "runtime talk event condition should write the nonBlocking leaf selector");
     BAHAMUT_REQUIRE(PayloadMatchesString(talk.clientSends[0], 0x02, "talkEvent"), "runtime talk event condition should write condition name");
-    BAHAMUT_REQUIRE(notice.Succeeded(), "runtime notice event condition should succeed");
-    BAHAMUT_REQUIRE(notice.clientSends.size() == 1, "runtime notice event condition should send one packet");
-    BAHAMUT_REQUIRE(HasOpcode(notice.clientSends[0], bahamut::protocol::MapServerOpcode::SetNoticeEventCondition), "runtime notice event condition should send SetNoticeEventCondition");
-    BAHAMUT_REQUIRE(notice.clientSends[0].header.sourceId == 0x300, "runtime notice event condition should write source actor");
-    BAHAMUT_REQUIRE(ReadUInt8At(notice.clientSends[0].payload, 0x00) == 0x0E, "runtime notice event condition should write first unknown");
-    BAHAMUT_REQUIRE(ReadUInt8At(notice.clientSends[0].payload, 0x01) == 0x01, "runtime notice event condition should write second unknown");
-    BAHAMUT_REQUIRE(PayloadMatchesString(notice.clientSends[0], 0x02, "noticeEvent"), "runtime notice event condition should write condition name");
     BAHAMUT_REQUIRE(emote.Succeeded(), "runtime emote event condition should succeed");
     BAHAMUT_REQUIRE(emote.clientSends.size() == 1, "runtime emote event condition should send one packet");
     BAHAMUT_REQUIRE(HasOpcode(emote.clientSends[0], bahamut::protocol::MapServerOpcode::SetEmoteEventCondition), "runtime emote event condition should send SetEmoteEventCondition");

@@ -375,7 +375,7 @@ TEST_CASE("Character list packet builds an existing slot and a new slot", "[lobb
     std::optional<std::uint32_t>             entryCount    = reader.ReadUInt32();
     std::optional<std::uint8_t>              reserved0     = reader.ReadUInt8();
     std::optional<std::uint16_t>             reserved1     = reader.ReadUInt16();
-    std::optional<std::uint32_t>             entryUnknown  = reader.ReadUInt32();
+    std::optional<std::uint32_t>             entryKey      = reader.ReadUInt32();
     std::optional<std::uint32_t>             characterId   = reader.ReadUInt32();
     std::optional<std::uint8_t>              slot          = reader.ReadUInt8();
     std::optional<std::uint8_t>              options       = reader.ReadUInt8();
@@ -389,10 +389,10 @@ TEST_CASE("Character list packet builds an existing slot and a new slot", "[lobb
 
     bahamut::protocol::ByteReader newSlotReader =
         MakeReaderAt(packet, 0x10 + bahamut::protocol::lobby::kCharacterListEntrySize);
-    std::optional<std::uint32_t> newEntryUnknown = newSlotReader.ReadUInt32();
-    std::optional<std::uint32_t> newCharacterId  = newSlotReader.ReadUInt32();
-    std::optional<std::uint8_t>  newSlot         = newSlotReader.ReadUInt8();
-    std::optional<std::uint8_t>  newOptions      = newSlotReader.ReadUInt8();
+    std::optional<std::uint32_t> newEntryKey    = newSlotReader.ReadUInt32();
+    std::optional<std::uint32_t> newCharacterId = newSlotReader.ReadUInt32();
+    std::optional<std::uint8_t>  newSlot        = newSlotReader.ReadUInt8();
+    std::optional<std::uint8_t>  newOptions     = newSlotReader.ReadUInt8();
 
     BAHAMUT_REQUIRE(characterName.has_value(), "character list should include character name bytes");
     BAHAMUT_REQUIRE(worldName.has_value(), "character list should include world name bytes");
@@ -406,16 +406,79 @@ TEST_CASE("Character list packet builds an existing slot and a new slot", "[lobb
     BAHAMUT_REQUIRE(listTracker == 1, "final single character list tracker should be 1");
     BAHAMUT_REQUIRE(entryCount == 2, "character list should include existing character and new slot");
     BAHAMUT_REQUIRE((reserved0 == 0 && reserved1 == 0), "character list header reserved fields should be zero");
-    BAHAMUT_REQUIRE((entryUnknown == 0 && entryReserved == 0), "character list entry reserved fields should be zero");
+    BAHAMUT_REQUIRE((entryKey == 1 && entryReserved == 0), "character list entry should write its slot key and a zero reserved field");
     BAHAMUT_REQUIRE(characterId == 100, "character list should write character id");
     BAHAMUT_REQUIRE(slot == 0, "character list should write character slot");
     BAHAMUT_REQUIRE(options == 0x0A, "character list should write rename and legacy option flags");
     BAHAMUT_REQUIRE(zoneId == 23001, "character list should write current zone id");
     BAHAMUT_REQUIRE(TrimNullPaddedString(*characterName) == "Alice", "character list should write padded character name");
     BAHAMUT_REQUIRE(TrimNullPaddedString(*worldName) == "Rabanastre", "character list should write padded world name");
-    BAHAMUT_REQUIRE(((*appearance)[0] == 0x02 && (*appearance)[1] == 0xAA && (*appearance)[2] == 0xBB), "character list should write length-prefixed appearance bytes");
-    BAHAMUT_REQUIRE((newEntryUnknown == 0 && newCharacterId == 0), "character list new slot should have no character id");
+    BAHAMUT_REQUIRE(((*appearance)[0] == 0xAA && (*appearance)[1] == 0xBB && (*appearance)[2] == 0), "character list should write NUL-terminated appearance bytes");
+    BAHAMUT_REQUIRE((newEntryKey == 2 && newCharacterId == 0), "character list new slot should have its own key and no character id");
     BAHAMUT_REQUIRE((newSlot == 1 && newOptions == 0), "character list new slot should preserve new slot fields");
+}
+
+TEST_CASE("Character list packet gives every record its own key", "[lobby][lobby-response-packet]")
+{
+    std::vector<bahamut::protocol::lobby::CharacterListEntry> characters(2);
+    characters[0].id   = 100;
+    characters[0].name = "Alice";
+    characters[1].id   = 101;
+    characters[1].name = "Aldric";
+
+    std::optional<std::vector<bahamut::protocol::SubPacket>> packets =
+        bahamut::protocol::lobby::BuildCharacterListPackets(9, characters, 77);
+
+    BAHAMUT_REQUIRE((packets.has_value() && packets->size() == 2), "two characters plus new slot should build two packets");
+
+    bahamut::protocol::ByteReader firstReader  = MakeReaderAt((*packets)[0], 0x10);
+    bahamut::protocol::ByteReader secondReader = MakeReaderAt((*packets)[0], 0x10 + bahamut::protocol::lobby::kCharacterListEntrySize);
+    bahamut::protocol::ByteReader newReader    = MakeReaderAt((*packets)[1], 0x10);
+
+    BAHAMUT_REQUIRE(firstReader.ReadUInt32() == 1U, "first character should carry key 1");
+    BAHAMUT_REQUIRE(secondReader.ReadUInt32() == 2U, "second character should carry key 2");
+    BAHAMUT_REQUIRE(newReader.ReadUInt32() == 3U, "new slot in the second packet should carry key 3");
+}
+
+TEST_CASE("Character list packet terminates the world name inside its field", "[lobby][lobby-response-packet]")
+{
+    for (const std::string_view worldName : { std::string_view("FifteenLetterWd"), std::string_view("TwentyLetterWorldNam") })
+    {
+        bahamut::protocol::lobby::CharacterListEntry character;
+        character.id             = 100;
+        character.name           = "Alice";
+        character.worldName      = worldName;
+        character.appearanceData = { 'w', 'A', 'Q', 'A' };
+
+        const std::vector<bahamut::protocol::lobby::CharacterListEntry> characters{ character };
+        std::optional<std::vector<bahamut::protocol::SubPacket>>        packets =
+            bahamut::protocol::lobby::BuildCharacterListPackets(9, characters, 77);
+        BAHAMUT_REQUIRE((packets.has_value() && packets->size() == 1), "a long world name should not fail the character list");
+
+        const std::vector<std::uint8_t>& payload = packets->front().payload;
+        BAHAMUT_REQUIRE((payload[0x10 + 0x3E] == static_cast<std::uint8_t>(worldName[14]) && payload[0x10 + 0x3F] == 0), "world name should keep 15 characters and a NUL");
+        BAHAMUT_REQUIRE((payload[0x10 + 0x40] == 'w' && payload[0x10 + 0x43] == 'A' && payload[0x10 + 0x44] == 0), "appearance string should start right after the world name");
+
+        bahamut::protocol::lobby::CharacterListPageParseResult parsed =
+            bahamut::protocol::lobby::ParseCharacterListPacket(packets->front());
+        BAHAMUT_REQUIRE((parsed.Succeeded() && parsed.page->characters.size() == 1), "character list should parse");
+        BAHAMUT_REQUIRE(parsed.page->characters[0].worldName == worldName.substr(0, 15), "parsed world name should keep 15 characters");
+        BAHAMUT_REQUIRE(parsed.page->characters[0].appearanceData == character.appearanceData, "parsed appearance should round-trip");
+    }
+}
+
+TEST_CASE("Character list packet keeps a NUL after the appearance string", "[lobby][lobby-response-packet]")
+{
+    std::vector<bahamut::protocol::lobby::CharacterListEntry> characters(1);
+    characters[0].id   = 100;
+    characters[0].name = "Alice";
+
+    constexpr std::size_t kAppearanceCapacity = bahamut::protocol::lobby::kCharacterListEntrySize - 0x40;
+    characters[0].appearanceData.assign(kAppearanceCapacity - 1, 'A');
+    BAHAMUT_REQUIRE(bahamut::protocol::lobby::BuildCharacterListPackets(9, characters).has_value(), "an appearance string with room for its NUL should build");
+
+    characters[0].appearanceData.push_back('A');
+    BAHAMUT_REQUIRE(!bahamut::protocol::lobby::BuildCharacterListPackets(9, characters).has_value(), "an appearance string without room for its NUL should fail");
 }
 
 TEST_CASE("Character list packet preserves the service login entry stride", "[lobby][lobby-response-packet]")
@@ -462,14 +525,14 @@ TEST_CASE("Character list packet preserves the service login entry stride", "[lo
             const std::size_t entryOffset =
                 kCharacterListHeaderSize + (localIndex * bahamut::protocol::lobby::kCharacterListEntrySize);
             bahamut::protocol::ByteReader entryReader = MakeReaderAt(packet, entryOffset);
-            std::optional<std::uint32_t>  reserved    = entryReader.ReadUInt32();
+            std::optional<std::uint32_t>  key         = entryReader.ReadUInt32();
             std::optional<std::uint32_t>  characterId = entryReader.ReadUInt32();
             std::optional<std::uint8_t>   slot        = entryReader.ReadUInt8();
             std::optional<std::uint8_t>   options     = entryReader.ReadUInt8();
             bahamut::protocol::ByteReader zoneReader  = MakeReaderAt(packet, entryOffset + kZoneOffsetInEntry);
             std::optional<std::uint32_t>  zoneId      = zoneReader.ReadUInt32();
 
-            BAHAMUT_REQUIRE(reserved == 0, "max character list entry should preserve reserved field");
+            BAHAMUT_REQUIRE(key == visibleIndex + 1, "max character list entry should write a key unique across chunks");
             BAHAMUT_REQUIRE(characterId == 100 + visibleIndex, "max character list entry should preserve capped character id");
             BAHAMUT_REQUIRE(slot == visibleIndex, "max character list entry should write slot at ServiceLogin match-key offset");
             BAHAMUT_REQUIRE(options == 0, "max character list entry should not invent option flags");
@@ -548,8 +611,10 @@ TEST_CASE("Chara creator packet builds its payload", "[lobby][lobby-response-pac
     bahamut::protocol::lobby::CharaCreatorPacket creator;
     creator.sequence      = 0x0102030405060708ULL;
     creator.command       = bahamut::protocol::lobby::kCharacterModifyCommandReserve;
-    creator.pid           = 0;
+    creator.pid           = 4;
     creator.cid           = 0x200;
+    creator.slot          = 3;
+    creator.flags         = 0x02;
     creator.ticket        = 1;
     creator.characterName = "Aldric Prime";
     creator.worldName     = "Rabanastre";
@@ -567,7 +632,9 @@ TEST_CASE("Chara creator packet builds its payload", "[lobby][lobby-response-pac
     std::optional<std::uint32_t>             reserved = reader.ReadUInt32();
     std::optional<std::uint32_t>             pid      = reader.ReadUInt32();
     std::optional<std::uint32_t>             cid      = reader.ReadUInt32();
-    std::optional<std::uint32_t>             type     = reader.ReadUInt32();
+    std::optional<std::uint8_t>              slot     = reader.ReadUInt8();
+    std::optional<std::uint8_t>              flags    = reader.ReadUInt8();
+    std::optional<std::uint16_t>             slotPad  = reader.ReadUInt16();
     std::optional<std::uint32_t>             ticket   = reader.ReadUInt32();
     std::optional<std::vector<std::uint8_t>> characterName =
         reader.ReadBytes(bahamut::protocol::lobby::kLobbyCharaCreatorNameSize);
@@ -585,9 +652,9 @@ TEST_CASE("Chara creator packet builds its payload", "[lobby][lobby-response-pac
     BAHAMUT_REQUIRE((status0 == 1 && status1 == 1), "chara creator should write status bytes");
     BAHAMUT_REQUIRE(command == bahamut::protocol::lobby::kCharacterModifyCommandReserve, "chara creator should write command");
     BAHAMUT_REQUIRE(reserved == 0, "chara creator reserved field should be zero");
-    BAHAMUT_REQUIRE(pid == 0, "chara creator should write pid");
+    BAHAMUT_REQUIRE(pid == 4, "chara creator should write pid");
     BAHAMUT_REQUIRE(cid == 0x200, "chara creator should write cid");
-    BAHAMUT_REQUIRE(type == bahamut::protocol::lobby::kCharaCreatorType, "chara creator should write fixed type");
+    BAHAMUT_REQUIRE((slot == 3 && flags == 0x02 && slotPad == 0), "chara creator should write the slot and its flags");
     BAHAMUT_REQUIRE(ticket == 1, "chara creator should write ticket");
     BAHAMUT_REQUIRE(TrimNullPaddedString(*characterName) == "Aldric Prime", "chara creator should write padded character name");
     BAHAMUT_REQUIRE(TrimNullPaddedString(*worldName) == "Rabanastre", "chara creator should write padded world name");

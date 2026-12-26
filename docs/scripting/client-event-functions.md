@@ -173,6 +173,7 @@ aetheryte scripts under `scripts/actor_templates/object/aetheryte/`.
 ```text
 talkOutsider()                                  The company publisher passes no arguments.
 talkOfferWelcome(player, unknown1)              The passive publisher passes player, 1.
+talkOfferWelcome(allowances)                    Company publisher form.
 eventGLDifficulty(glId)                         Returns the selected difficulty.
 eventGLStart(
     guildleveId, difficulty, factionId, areaFactionStanding,
@@ -185,6 +186,12 @@ eventGLPlay(
 )
 finishTalkTurn()                                The company publisher passes no arguments.
 ```
+
+The company publisher greets an enlisted member of the officer's company with
+`talkOfferWelcome` and offers no leves. Recruits, members of another company and
+unenlisted players hear `talkOutsider`. Its argument is inferred to be the
+allowance count the greeting row prints, read through
+`player:getGuildleveAllowance()`.
 
 The aetheryte callers pass nine slots to both `eventGLStart` and
 `eventGLPlay`. `bahamut.guildleve.playMenuPayload` names the `eventGLPlay`
@@ -284,6 +291,23 @@ Codes 13, 21, and 27 read the fourth payload value, so the slots before it keep
 their positions. Code 20 never enables the Ability button. The next
 `inputNegotiationWidget` enables it from the flags. The client ignores codes
 outside 1 to 29.
+
+## Logout command
+
+`scripts/commands/client/LogoutCommand.lua` reaches the static actor
+`LogoutCommand` through `delegateCommand`. The client contract is
+`xivl-client-scripts:docs/logout-command-contract.md`.
+
+```text
+eventConfirm()                                  Returns 1 to exit, 2 for the character screen.
+eventCountDown()                                Returns true, 1 on completion, true, 2 on cancel,
+                                                or false when the widget fails.
+```
+
+Any other `eventConfirm` answer ends the event and stays in game. An engaged
+player who confirms gets `eventCountDown` next and leaves only on `true, 1`.
+Running the countdown for an engaged player is CALIBRATION. A knockout during
+the count does not cancel it. A zone change ends the event without a logout.
 
 ## Rowena exchange
 

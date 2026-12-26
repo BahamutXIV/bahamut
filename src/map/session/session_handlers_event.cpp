@@ -9,12 +9,14 @@
 #include "log/logging_settings.h"
 #include "protocol/game/c2s/0x012d_event_start.h"
 #include "protocol/game/c2s/0x012e_event_update.h"
+#include "protocol/game/s2c/0x0131_end_event.h"
 #include "protocol/game/support/lua_params.h"
 #include "session/session_handler_common.h"
 
 #include <algorithm>
 #include <cstdint>
 #include <limits>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -231,6 +233,20 @@ MapSessionPlan MapSessionContainer::ApplyEventStart(const protocol::SubPacket& s
                 expected.has_value(),
                 sessionId);
             MapSessionPlan plan;
+            // The client keeps a staged start pending until selector 3 removes it.
+            // xivl-decomp:docs/event/server-order-talk-admission.md#endevent-selector
+            if (parsed.packet->eventType >= 50U && parsed.packet->eventType <= 55U)
+            {
+                std::optional<protocol::SubPacket> removal =
+                    protocol::map::BuildEndEventPacket(sessionId, owner, parsed.packet->eventName, parsed.packet->eventType, 0, 3);
+                if (!removal.has_value())
+                {
+                    plan.error = MapSessionError::PacketBuildFailed;
+                    return plan;
+                }
+                removal->header.targetId = sessionId;
+                plan.clientSends.push_back(std::move(*removal));
+            }
             plan.action = MapSessionAction::EventStartIgnored;
             plan.zoneId = found->second.zoneId;
             return plan;

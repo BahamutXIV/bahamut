@@ -302,12 +302,22 @@ TEST_CASE("FAQ body response packet builds its shape", "[common][support-desk-pa
 
     BAHAMUT_REQUIRE(HasOpcode(*packet, bahamut::protocol::MapServerOpcode::FaqBodyResponse), "FAQ body response should preserve opcode");
     BAHAMUT_REQUIRE((packet->gameMessage.has_value() && packet->gameMessage->timestamp == 0x55667788), "FAQ body response should preserve timestamp");
-    BAHAMUT_REQUIRE(packet->header.subpacketSize == 0x587, "FAQ body response should preserve subpacket size");
+    BAHAMUT_REQUIRE(packet->header.subpacketSize == 0x824, "FAQ body response should preserve subpacket size");
     BAHAMUT_REQUIRE(packet->payload.size() == bahamut::protocol::map::kFaqBodyResponsePayloadSize, "FAQ body response should use payload size");
     BAHAMUT_REQUIRE((packet->payload[0] == 0 && packet->payload[3] == 0), "FAQ body response should zero the leading field");
     BAHAMUT_REQUIRE(packet->payload[textOffset] == 'H', "FAQ body response should write body text at offset");
     BAHAMUT_REQUIRE(packet->payload[textOffset + 1] == 'E', "FAQ body response should write body text bytes");
     BAHAMUT_REQUIRE(packet->payload.back() == 0, "FAQ body response should zero-fill trailing bytes");
+}
+
+TEST_CASE("FAQ body response packet keeps a NUL after an oversized body", "[common][support-desk-packet]")
+{
+    const auto packet = bahamut::protocol::map::BuildFaqBodyResponsePacket(0x100, std::string(0x900, 'x'));
+
+    REQUIRE(packet.has_value());
+    REQUIRE(packet->payload.size() == 0x804);
+    CHECK(packet->payload[0x802] == 'x');
+    CHECK(packet->payload[0x803] == 0);
 }
 
 TEST_CASE("GM ticket issues request packet parses its fields", "[common][support-desk-packet]")

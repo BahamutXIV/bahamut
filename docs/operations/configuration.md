@@ -212,7 +212,7 @@ bahamut.settings.main.SERVER_MESSAGE =
     'Visit our community site for announcements.'
 ```
 
-Use at most 14 ASCII characters for the name so it fits the character-list
+Use at most 15 ASCII characters for the name so it fits the character-list
 packet. The lobby uses this name for the database world identified by
 `network.WORLD_SERVER_ID` in world lists, character lists, selection, and
 creation. Other worlds retain their database names. Configure the same name

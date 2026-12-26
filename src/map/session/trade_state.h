@@ -36,6 +36,7 @@ struct MapTradeTransactionState
     bool                         isAccepted           = false;
     bool                         otherTraderIsTrading = true;
     bool                         otherTraderAccepted  = false;
+    bool                         cancelTextSent       = false;
     MapTradeOfferingPackageState offeringPackage;
 };
 

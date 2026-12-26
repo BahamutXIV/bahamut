@@ -6,6 +6,7 @@
 #include "protocol/opcodes.h"
 
 #include <algorithm>
+#include <string_view>
 #include <utility>
 
 namespace bahamut::protocol::lobby
@@ -47,7 +48,16 @@ bool WriteCharacterEntry(
     std::uint8_t              slot)
 {
     std::size_t entryStart = writer.Size();
-    if (!writer.WriteUInt32(0) || !writer.WriteUInt32(character.id) || !writer.WriteUInt8(slot) || !writer.WriteUInt8(static_cast<std::uint8_t>(MakeCharacterOptions(character))) || !writer.WriteUInt16(0) || !writer.WriteUInt32(character.currentZoneId) || !WritePaddedAscii(writer, character.name, kLobbyCharacterNameSize) || !WritePaddedAscii(writer, character.worldName, kLobbyCharacterWorldNameSize) || !WriteLengthPrefixedBytes(writer, character.appearanceData))
+
+    // The client reads the world name and the appearance string to their NUL.
+    // xivl-decomp:docs/net/lobby-character-appearance-string.md#record-bytes-0x19-to-0x4f
+    std::string_view worldName = std::string_view(character.worldName).substr(0, kLobbyCharacterWorldNameSize - 1);
+    if (!writer.WriteUInt32(CharacterSlotKey(slot)) || !writer.WriteUInt32(character.id) || !writer.WriteUInt8(slot) || !writer.WriteUInt8(static_cast<std::uint8_t>(MakeCharacterOptions(character))) || !writer.WriteUInt16(0) || !writer.WriteUInt32(character.currentZoneId) || !WritePaddedAscii(writer, character.name, kLobbyCharacterNameSize) || !WritePaddedAscii(writer, worldName, kLobbyCharacterWorldNameSize) || !writer.WriteBytes(character.appearanceData))
+    {
+        return false;
+    }
+
+    if (writer.Size() - entryStart >= kCharacterListEntrySize)
     {
         return false;
     }
@@ -58,7 +68,7 @@ bool WriteCharacterEntry(
 bool WriteNewCharacterEntry(ByteWriter& writer, std::uint8_t slot)
 {
     std::size_t entryStart = writer.Size();
-    if (!writer.WriteUInt32(0) || !writer.WriteUInt32(0) || !writer.WriteUInt8(slot) || !writer.WriteUInt8(0) || !writer.WriteUInt16(0) || !writer.WriteUInt32(0))
+    if (!writer.WriteUInt32(CharacterSlotKey(slot)) || !writer.WriteUInt32(0) || !writer.WriteUInt8(slot) || !writer.WriteUInt8(0) || !writer.WriteUInt16(0) || !writer.WriteUInt32(0))
     {
         return false;
     }
@@ -159,13 +169,13 @@ CharacterListPageParseResult ParseCharacterListPacket(const SubPacket& subPacket
     {
         const std::size_t entryStart = reader.Position();
 
-        std::optional<std::uint32_t> unknown  = reader.ReadUInt32();
+        std::optional<std::uint32_t> key      = reader.ReadUInt32();
         std::optional<std::uint32_t> id       = reader.ReadUInt32();
         std::optional<std::uint8_t>  slot     = reader.ReadUInt8();
         std::optional<std::uint8_t>  options  = reader.ReadUInt8();
         std::optional<std::uint16_t> entryPad = reader.ReadUInt16();
         std::optional<std::uint32_t> zoneId   = reader.ReadUInt32();
-        if (!unknown.has_value() || !id.has_value() || !slot.has_value() || !options.has_value() || !entryPad.has_value() || !zoneId.has_value())
+        if (!key.has_value() || !id.has_value() || !slot.has_value() || !options.has_value() || !entryPad.has_value() || !zoneId.has_value())
         {
             return { std::nullopt, PacketParseError::Incomplete };
         }
@@ -179,17 +189,19 @@ CharacterListPageParseResult ParseCharacterListPacket(const SubPacket& subPacket
                 return { std::nullopt, PacketParseError::Incomplete };
             }
 
-            std::optional<std::uint32_t> appearanceSize = ReadSevenBitEncodedUInt32(reader);
-            if (!appearanceSize.has_value())
-            {
-                return { std::nullopt, PacketParseError::Incomplete };
-            }
-
-            std::optional<std::vector<std::uint8_t>> appearanceBytes = reader.ReadBytes(*appearanceSize);
+            const std::size_t                        appearanceSize  = kCharacterListEntrySize - (reader.Position() - entryStart);
+            std::optional<std::vector<std::uint8_t>> appearanceBytes = reader.ReadBytes(appearanceSize);
             if (!appearanceBytes.has_value())
             {
                 return { std::nullopt, PacketParseError::Incomplete };
             }
+
+            const auto appearanceEnd = std::find(appearanceBytes->begin(), appearanceBytes->end(), std::uint8_t{ 0 });
+            if (appearanceEnd == appearanceBytes->end())
+            {
+                return { std::nullopt, PacketParseError::InvalidPayload };
+            }
+            appearanceBytes->erase(appearanceEnd, appearanceBytes->end());
 
             std::optional<std::string> name      = DecodeNullTrimmedAscii(*nameBytes);
             std::optional<std::string> worldName = DecodeNullTrimmedAscii(*worldNameBytes);

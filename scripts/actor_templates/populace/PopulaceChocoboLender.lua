@@ -193,13 +193,22 @@ entity.onEventStarted = function(player, npc, triggerName)
         callClientFunction(player, 'eventTalkStepBreak', player)
     elseif menuChoice == 5 then -- Rent Bird
         if hasFunds and highestLevel >= rentalLevel then
+            local exit = cityExits[npc:getActorClassId()]
+            local pos = player:getPos()
             -- Queue the rental directly before the fee. The actions apply in
             -- order and stop at the first failure, so a failed rental save
             -- never charges; a failed charge leaves the rental running.
             player:startChocoboRental(rentalMinutes)
             player:getItemPackage(bahamut.inventoryLocation.CURRENCY):removeItem(bahamut.item.GIL, rentalPrice)
             entity.mountChocobo(player, true)
-            bahamut.teleport.to(player, cityExits[npc:getActorClassId()], bahamut.spawn.CHOCOBO_RENTAL)
+            -- The client has raised its loading screen, so every rental needs an arrival.
+            if exit then
+                bahamut.teleport.to(player, exit, bahamut.spawn.CHOCOBO_RENTAL)
+            else
+                -- CALIBRATION: a stop without a city exit reloads where the player stands.
+                getWorldManager():changeZone(player, nil, 0, bahamut.spawn.CHOCOBO_RENTAL,
+                    pos[0], pos[1], pos[2], pos[3], pos[4])
+            end
         end
     else
         callClientFunction(player, 'eventTalkStepBreak', player)

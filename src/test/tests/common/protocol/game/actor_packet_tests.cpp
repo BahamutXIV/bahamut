@@ -34,6 +34,7 @@
 #include "protocol/game/s2c/0x00de_reset_head.h"
 #include "protocol/game/s2c/0x00e1_unknown_0xe1.h"
 #include "protocol/game/s2c/0x00e3_set_actor_quest_graphic.h"
+#include "protocol/game/s2c/0x00e4_set_sheathed_weapon_hidden.h"
 #include "protocol/game/s2c/0x00e5_start_countdown.h"
 #include "protocol/game/s2c/0x012e_set_talk_event_condition.h"
 #include "protocol/game/s2c/0x0132_unknown_0x132.h"
@@ -687,6 +688,17 @@ TEST_CASE("Set actor position packet round-trips", "[common][actor-packet]")
     BAHAMUT_REQUIRE(PayloadRangeIsZero(*roundTrip, 0x18, 0x24), "SetActorPositionPacket should zero padding before flags");
     BAHAMUT_REQUIRE((spawnType.has_value() && *spawnType == bahamut::protocol::map::kSetActorPositionSpawnTypeWarp2), "SetActorPositionPacket should preserve spawn type");
     BAHAMUT_REQUIRE((isZoningPlayer.has_value() && *isZoningPlayer == 1), "SetActorPositionPacket should preserve zoning-player flag");
+}
+
+TEST_CASE("Move actor to position writes the hover height in the second vector", "[common][actor-packet]")
+{
+    const auto packet = bahamut::protocol::map::BuildMoveActorToPositionPacket(0x100, 1.0F, 2.0F, 3.0F, 4.0F, 2, 0, 1.5F);
+    REQUIRE(packet.has_value());
+    bahamut::protocol::ByteReader reader(packet->payload);
+    (void)reader.ReadBytes(0x20);
+    CHECK(reader.ReadFloat32() == 0.0F);
+    CHECK(reader.ReadFloat32() == 1.5F);
+    CHECK(reader.ReadFloat32() == 0.0F);
 }
 
 TEST_CASE("Move actor to position packet round-trips", "[common][actor-packet]")
@@ -1527,6 +1539,25 @@ TEST_CASE("Set actor target animated packet round-trips", "[common][actor-packet
     BAHAMUT_REQUIRE(roundTrip->gameMessage->timestamp == 1234, "SetActorTargetAnimatedPacket should preserve timestamp");
     BAHAMUT_REQUIRE(roundTrip->payload.size() == 0x08, "SetActorTargetAnimatedPacket should use eight-byte payload");
     BAHAMUT_REQUIRE((targetId.has_value() && *targetId == 0x200), "SetActorTargetAnimatedPacket should preserve target id as u64");
+}
+
+TEST_CASE("Set sheathed weapon hidden packet round-trips", "[common][actor-packet]")
+{
+    for (const bool hidden : { true, false })
+    {
+        const std::optional<bahamut::protocol::SubPacket> packet =
+            bahamut::protocol::map::BuildSetSheathedWeaponHiddenPacket(0x100, hidden, 1234);
+        REQUIRE(packet.has_value());
+        const std::optional<bahamut::protocol::SubPacket> roundTrip = RoundTrip(*packet);
+        REQUIRE(roundTrip.has_value());
+
+        CHECK(HasOpcode(*roundTrip, bahamut::protocol::MapServerOpcode::SetSheathedWeaponHidden));
+        CHECK(roundTrip->header.sourceId == 0x100);
+        REQUIRE(roundTrip->payload.size() == 8);
+        CHECK(roundTrip->payload[0] == 2);
+        CHECK(roundTrip->payload[1] == (hidden ? 1 : 0));
+        CHECK(PayloadRangeIsZero(*roundTrip, 2, roundTrip->payload.size()));
+    }
 }
 
 TEST_CASE("Reset head packet round-trips", "[common][actor-packet]")

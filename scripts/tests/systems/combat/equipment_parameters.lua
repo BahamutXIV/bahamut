@@ -223,6 +223,40 @@ describe('equipment parameter projection', function()
         end
     end)
 
+    it('sums resistance, crafting and gathering ids', function()
+        local ids = {}
+        local values = {}
+        for index = 0, 5 do
+            ids[#ids + 1] = 15010 + index
+            values[#values + 1] = 1 + index
+        end
+
+        for index = 0, 5 do
+            ids[#ids + 1] = 15030 + index
+            values[#values + 1] = 11 + index
+        end
+
+        local totals =
+        {
+            projection.calculateWornBonuses(
+                {
+                    {
+                        fullEffect = true,
+                        level = 10,
+                        mainSkill = 0,
+                        defense = 0,
+                        ids = ids,
+                        values = values,
+                    },
+                }, 10, 3),
+        }
+        assert(#totals == 29)
+        for index = 1, 6 do
+            assert(totals[17 + index] == index, 'resistance ' .. index)
+            assert(totals[23 + index] == 10 + index, 'crafting or gathering ' .. index)
+        end
+    end)
+
     it('returns zero when a combined parameter id is absent', function()
         assert(projection.getParameterValue({ 10, 20 }, { 1, 2 }, 30) == 0)
     end)

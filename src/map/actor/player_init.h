@@ -114,10 +114,18 @@ struct PlayerInitSessionFacts
     std::optional<std::uint16_t> sheetDefense;
     // Live effects behind character.statusEffects, for their end times.
     const StatusEffectContainer* statusEffects = nullptr;
+    // The character stands in an inn room zone, which lowers the shown bazaar tax.
+    bool isInn = false;
 };
 
 [[nodiscard]] std::array<protocol::map::SetActorPropertyValue, 2> AdditionalActionProperties(
     const AdditionalActionLayout& layout);
+
+inline constexpr std::string_view kPlayerConsoleTrayTarget = "playerWork/consoleTray";
+
+// Player value of the client's calcPotencial level table.
+[[nodiscard]] float                              PlayerPotencial(std::uint16_t level);
+[[nodiscard]] std::optional<protocol::SubPacket> BuildPlayerPotencialPacket(std::uint32_t actorId, std::uint16_t level);
 
 [[nodiscard]] PlayerInitPlan BuildInitialPlayerInitPlan(
     const CharacterCore&          character,
@@ -128,6 +136,7 @@ struct PlayerInitSessionFacts
 [[nodiscard]] PlayerInitPlan BuildPeerPlayerInitPlan(
     const CharacterCore&         character,
     std::uint32_t                currentUnixTimeUtc = 0,
-    const StatusEffectContainer* statusEffects      = nullptr);
+    const StatusEffectContainer* statusEffects      = nullptr,
+    bool                         isInn              = false);
 
 } // namespace bahamut::map

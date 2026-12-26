@@ -34,8 +34,12 @@ MonsterSpeeds DecodeMonsterSpeeds(const std::string_view yamlText)
         ActorGaitSpeeds   speeds{};
         try
         {
-            yaml::Fields(entry.second, { "walk", "run" });
+            yaml::Fields(entry.second, { "walk", "run", "hover" });
             speeds = { yaml::Required<float>(entry.second, "walk"), yaml::Required<float>(entry.second, "run") };
+            if (const auto hover = entry.second["hover"])
+            {
+                speeds.hover = hover.as<std::vector<float>>();
+            }
         }
         catch (const std::exception& error)
         {
@@ -44,6 +48,13 @@ MonsterSpeeds DecodeMonsterSpeeds(const std::string_view yamlText)
         if (!std::isfinite(speeds.walk) || !std::isfinite(speeds.run) || speeds.walk <= 0.0F || speeds.run <= 0.0F)
         {
             throw std::runtime_error(locator + ": walk and run must be positive");
+        }
+        for (const float height : speeds.hover)
+        {
+            if (!std::isfinite(height) || height <= 0.0F)
+            {
+                throw std::runtime_error(locator + ": hover heights must be positive");
+            }
         }
         if (!result.emplace(classId, speeds).second)
         {
@@ -74,6 +85,16 @@ ActorGaitSpeeds ResolveActorGaitSpeeds(const std::uint32_t actorClassId, const s
         return base;
     }
     return { base.walk * (*authoredRun / base.run), *authoredRun };
+}
+
+float ResolveActorHoverHeight(const std::uint32_t actorClassId, const std::uint32_t actorId)
+{
+    const auto found = monsterSpeeds.find(actorClassId);
+    if (found == monsterSpeeds.end() || found->second.hover.empty())
+    {
+        return 0.0F;
+    }
+    return found->second.hover[actorId % found->second.hover.size()];
 }
 
 } // namespace bahamut::map

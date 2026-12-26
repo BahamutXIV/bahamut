@@ -151,6 +151,54 @@ void WriteUInt16(std::vector<std::uint8_t>& bytes, std::size_t offset, std::uint
     return false;
 }
 
+[[nodiscard]] std::optional<SubPacket> buildPropertyGroupsPacket(
+    std::uint32_t                          sourceActorId,
+    std::span<const SetActorPropertyGroup> groups,
+    bool                                   isMore,
+    bool                                   isArrayMode,
+    std::uint32_t                          timestamp)
+{
+    std::size_t runningByteTotal = 0;
+    for (const SetActorPropertyGroup& group : groups)
+    {
+        runningByteTotal += 1 + group.targetName.size();
+        for (const SetActorPropertyValue& value : group.values)
+        {
+            runningByteTotal += 1 + sizeof(std::uint32_t) + ValuePayloadSize(value);
+        }
+    }
+
+    if (groups.empty() || runningByteTotal > kSetActorPropertyMaxRunningBytes)
+    {
+        return std::nullopt;
+    }
+
+    std::vector<std::uint8_t> payload(kSetActorPropertyPayloadSize, 0);
+    payload[0] = static_cast<std::uint8_t>(runningByteTotal);
+
+    std::size_t offset = 1;
+    for (const SetActorPropertyGroup& group : groups)
+    {
+        for (const SetActorPropertyValue& value : group.values)
+        {
+            if (!WriteSetActorPropertyValue(payload, offset, value))
+            {
+                return std::nullopt;
+            }
+        }
+
+        if (!WriteTarget(payload, offset, group.targetName, isMore, isArrayMode))
+        {
+            return std::nullopt;
+        }
+    }
+
+    return MakeMapServerPacket(MapServerOpcode::SetActorProperty,
+                               sourceActorId,
+                               payload,
+                               timestamp);
+}
+
 } // namespace
 
 SetActorPropertyValue MakeSetActorPropertyByte(std::uint32_t propertyId, std::uint8_t value)
@@ -192,38 +240,16 @@ std::optional<SubPacket> BuildSetActorPropertyValuesPacket(
     bool                                   isArrayMode,
     std::uint32_t                          timestamp)
 {
-    std::size_t runningByteTotal = 1 + targetName.size();
-    for (const SetActorPropertyValue& value : values)
-    {
-        runningByteTotal += 1 + sizeof(std::uint32_t) + ValuePayloadSize(value);
-    }
+    const SetActorPropertyGroup group{ targetName, values };
+    return buildPropertyGroupsPacket(sourceActorId, { &group, 1 }, isMore, isArrayMode, timestamp);
+}
 
-    if (runningByteTotal > kSetActorPropertyMaxRunningBytes || !BuildTargetMarker(targetName, isMore, isArrayMode).has_value())
-    {
-        return std::nullopt;
-    }
-
-    std::vector<std::uint8_t> payload(kSetActorPropertyPayloadSize, 0);
-    payload[0] = static_cast<std::uint8_t>(runningByteTotal);
-
-    std::size_t offset = 1;
-    for (const SetActorPropertyValue& value : values)
-    {
-        if (!WriteSetActorPropertyValue(payload, offset, value))
-        {
-            return std::nullopt;
-        }
-    }
-
-    if (!WriteTarget(payload, offset, targetName, isMore, isArrayMode))
-    {
-        return std::nullopt;
-    }
-
-    return MakeMapServerPacket(MapServerOpcode::SetActorProperty,
-                               sourceActorId,
-                               payload,
-                               timestamp);
+std::optional<SubPacket> BuildSetActorPropertyGroupsPacket(
+    std::uint32_t                          sourceActorId,
+    std::span<const SetActorPropertyGroup> groups,
+    std::uint32_t                          timestamp)
+{
+    return buildPropertyGroupsPacket(sourceActorId, groups, false, false, timestamp);
 }
 
 bool IsSetActorPropertyTarget(const SubPacket& packet, const std::string_view targetName)

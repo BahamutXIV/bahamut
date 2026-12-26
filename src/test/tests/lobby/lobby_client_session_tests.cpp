@@ -22,6 +22,7 @@
 #include "packets/c2s/0x0005_session.h"
 #include "packets/c2s/0x000b_character_modify.h"
 #include "packets/s2c/0x0002_error.h"
+#include "packets/s2c/0x000d_character_list.h"
 #include "packets/s2c/0x000f_select_character_confirm.h"
 #include "protocol/byte_buffer.h"
 #include "protocol/opcodes.h"
@@ -201,6 +202,14 @@ void RegisterMakeCharacterSuccess(KeyedFakeDatabase& db)
     db.onUpdate(std::string(bahamut::lobby::kInsertMakeCharacterParameterSaveSql), 1);
     db.onSelect(std::string(bahamut::lobby::kGetMakeCharacterDefaultActionsSql), { "id" }, {});
     db.onUpdate(std::string(bahamut::lobby::kInsertMakeCharacterHotbarSql), 1);
+}
+
+void RegisterReservedCharacter(KeyedFakeDatabase& db, const std::vector<Row>& rows)
+{
+    db.onSelect(
+        std::string(bahamut::lobby::kGetReservedCharacterByIdSql),
+        { "id", "slot", "server_id", "name" },
+        rows);
 }
 
 void WritePaddedAscii(std::vector<std::uint8_t>& destination, std::string_view value)
@@ -645,6 +654,15 @@ TEST_CASE("The rename character mutation falls back to the character world", "[l
     BAHAMUT_REQUIRE((updateCall != nullptr && ParamAs<std::uint32_t>(updateCall->params[1]) == 0x100), "rename mutation should use packet character id");
     BAHAMUT_REQUIRE((conflictCall != nullptr && ParamAs<std::uint32_t>(conflictCall->params[1]) == 12), "rename mutation should use fallback world");
     BAHAMUT_REQUIRE((updateCall != nullptr && ParamAs<std::string>(updateCall->params[0]) == "Aldric Prime"), "rename mutation should use packet name");
+
+    bahamut::protocol::ByteReader reader(result.packets[0].payload);
+    BAHAMUT_REQUIRE(reader.ReadBytes(0x10).has_value(), "rename response should include its header");
+    std::optional<std::uint32_t> pid   = reader.ReadUInt32();
+    std::optional<std::uint32_t> cid   = reader.ReadUInt32();
+    std::optional<std::uint8_t>  slot  = reader.ReadUInt8();
+    std::optional<std::uint8_t>  flags = reader.ReadUInt8();
+    BAHAMUT_REQUIRE((pid == bahamut::protocol::lobby::CharacterSlotKey(3) && slot == 3 && flags == 0), "rename response should name the list record of the request slot");
+    BAHAMUT_REQUIRE(cid == 0x100, "rename response should carry character id 0x100");
 }
 
 TEST_CASE("The delete character mutation uses the delete contract", "[lobby][lobby-client-session]")
@@ -689,6 +707,58 @@ TEST_CASE("The delete character mutation uses the delete contract", "[lobby][lob
     BAHAMUT_REQUIRE((deleteCall != nullptr && ParamAs<std::uint32_t>(deleteCall->params[2]) == 42), "delete mutation should scope to the authenticated user");
     BAHAMUT_REQUIRE((deleteCall != nullptr && ParamAs<std::uint32_t>(deleteCall->params[0]) == 0x100), "delete mutation should use packet character id");
     BAHAMUT_REQUIRE((deleteCall != nullptr && ParamAs<std::string>(deleteCall->params[1]) == "Aldric Prime"), "delete mutation should use packet name");
+
+    bahamut::protocol::ByteReader reader(result.packets[0].payload);
+    BAHAMUT_REQUIRE(reader.ReadBytes(0x10).has_value(), "delete response should include its header");
+    std::optional<std::uint32_t> pid   = reader.ReadUInt32();
+    std::optional<std::uint32_t> cid   = reader.ReadUInt32();
+    std::optional<std::uint8_t>  slot  = reader.ReadUInt8();
+    std::optional<std::uint8_t>  flags = reader.ReadUInt8();
+    BAHAMUT_REQUIRE((pid == bahamut::protocol::lobby::CharacterSlotKey(3) && slot == 3 && flags == 0), "delete response should name the list record of the request slot");
+    BAHAMUT_REQUIRE(cid == 0, "delete response should carry character id 0");
+}
+
+TEST_CASE("Rename and delete ignore the world of an unfinished reservation", "[lobby][lobby-client-session]")
+{
+    bahamut::settings::Set("lobby.NEW_CHARACTER_GM_LEVEL_5", false);
+    bahamut::settings::Set("lobby.SHARED_LINKSHELL_ENABLED", false);
+
+    for (const std::uint8_t command : { bahamut::protocol::lobby::kCharacterModifyCommandRename, bahamut::protocol::lobby::kCharacterModifyCommandDelete })
+    {
+        ScopedKeyedFakeDatabase fake;
+        RegisterActiveSession(fake.db, 42);
+        RegisterCharacterModifyWorld(fake.db);
+        RegisterReserveCharacterSuccess(fake.db);
+        RegisterCharacterModifyCharacterWorld(fake.db, 0x100, 12, "Aldric Prime");
+        RegisterRenameCharacterSuccess(fake.db);
+        RegisterDeleteCharacterSuccess(fake.db);
+
+        bahamut::lobby::LobbyClientSession          session;
+        std::optional<bahamut::protocol::SubPacket> reserve =
+            MakeCharacterModifySubPacket(bahamut::protocol::lobby::kCharacterModifyCommandReserve);
+        std::optional<bahamut::protocol::SubPacket> modify = MakeCharacterModifySubPacket(command, 0x100, 0);
+        BAHAMUT_REQUIRE((AcknowledgeSession(session) && reserve.has_value() && modify.has_value()), "stale reservation setup should build");
+        BAHAMUT_REQUIRE(session.ApplyPacket(*reserve, 44).Succeeded(), "reserve before modify should succeed");
+        BAHAMUT_REQUIRE(session.Context().pendingCharacterWorldId == 9, "reserve should leave a pending world");
+
+        fake.db.calls.clear();
+        RegisterCharacterModifyWorld(fake.db, 12, "Limberry");
+        bahamut::lobby::LobbyClientSessionResult result = session.ApplyPacket(*modify, 45);
+
+        BAHAMUT_REQUIRE((result.Succeeded() && result.characterModifyMutation.has_value() && result.characterModifyMutation->Succeeded()), "modify after reserve should succeed");
+
+        const KeyedFakeDatabase::RecordedCall* characterWorldCall = FindCall(fake.db.calls, bahamut::lobby::kGetCharaMakeCharacterWorldSql);
+        const KeyedFakeDatabase::RecordedCall* worldCall          = FindCall(fake.db.calls, bahamut::lobby::kGetCharaMakeWorldSql);
+        BAHAMUT_REQUIRE((characterWorldCall != nullptr && ParamAs<std::uint32_t>(characterWorldCall->params[0]) == 0x100), "modify should query the world of the requested character");
+        BAHAMUT_REQUIRE((worldCall != nullptr && ParamAs<std::uint32_t>(worldCall->params[0]) == 12), "modify should look up the world of the character");
+        BAHAMUT_REQUIRE(result.characterModifyMutation->worldName == "Limberry", "modify response should name the world of the character");
+
+        if (command == bahamut::protocol::lobby::kCharacterModifyCommandRename)
+        {
+            const KeyedFakeDatabase::RecordedCall* conflictCall = FindCall(fake.db.calls, bahamut::lobby::kFindRenameCharacterNameConflictSql);
+            BAHAMUT_REQUIRE((conflictCall != nullptr && ParamAs<std::uint32_t>(conflictCall->params[1]) == 12), "rename should check name conflicts on the world of the character");
+        }
+    }
 }
 
 TEST_CASE("A retainer rename emits a no-mutation chara creator response", "[lobby][lobby-client-session]")
@@ -870,6 +940,7 @@ TEST_CASE("Make character uses the pending reservation context", "[lobby][lobby-
     std::optional<std::uint32_t>  reserved = reader.ReadUInt32();
     std::optional<std::uint32_t>  pid      = reader.ReadUInt32();
     std::optional<std::uint32_t>  cid      = reader.ReadUInt32();
+    std::optional<std::uint8_t>   slot     = reader.ReadUInt8();
 
     BAHAMUT_REQUIRE((coreCall != nullptr && ParamAs<std::uint32_t>(coreCall->params[10]) == 42), "make should use current user id");
     BAHAMUT_REQUIRE((coreCall != nullptr && ParamAs<std::uint32_t>(coreCall->params[11]) == 0x200), "make should use pending reserved character id");
@@ -882,11 +953,124 @@ TEST_CASE("Make character uses the pending reservation context", "[lobby][lobby-
     BAHAMUT_REQUIRE(sequence == 0x0102030405060708ULL, "make response should preserve sequence");
     BAHAMUT_REQUIRE((status0 == 1 && status1 == 1), "make response should preserve CharaCreator status bytes");
     BAHAMUT_REQUIRE(command == bahamut::protocol::lobby::kCharacterModifyCommandMake, "make response should use command 0x02");
-    BAHAMUT_REQUIRE((reserved == 0 && pid == 0), "make response should preserve reserved and pid fields");
+    BAHAMUT_REQUIRE((reserved == 0 && pid == bahamut::protocol::lobby::CharacterSlotKey(3) && slot == 3), "make response should name the list record of the request slot");
     BAHAMUT_REQUIRE(cid == 0x200, "make response should use reserved character id");
     BAHAMUT_REQUIRE(session.Context().pendingCharacterId == 0, "make success should clear pending character id");
     BAHAMUT_REQUIRE(session.Context().pendingCharacterWorldId == 0, "make success should clear pending world id");
     BAHAMUT_REQUIRE(session.Context().pendingCharacterName.empty(), "make success should clear pending name");
+}
+
+TEST_CASE("Make character resumes the reservation on a new connection", "[lobby][lobby-client-session]")
+{
+    bahamut::settings::Set("lobby.NEW_CHARACTER_GM_LEVEL_5", false);
+    bahamut::settings::Set("lobby.SHARED_LINKSHELL_ENABLED", false);
+    constexpr std::string_view kEncodedCharaInfo =
+        "wAQAAOonIyMMUDQSBQYHCAndzLuqCgELDA0CA1YERDMiEXgGqwkODAYVFwBAMCAQgHBgUMCwoJAAAAAAAAAAAAAAAAAAAAAAAg==";
+
+    ScopedKeyedFakeDatabase fake;
+    RegisterActiveSession(fake.db, 42);
+    RegisterCharacterModifyWorld(fake.db);
+    RegisterReserveCharacterSuccess(fake.db);
+    RegisterMakeCharacterSuccess(fake.db);
+    RegisterReservedCharacter(fake.db, { Row{ static_cast<std::int64_t>(0x200), static_cast<std::int64_t>(3), static_cast<std::int64_t>(9), std::string("Aldric Prime") } });
+
+    bahamut::lobby::LobbyClientSession          firstSession;
+    bahamut::lobby::LobbyClientSession          secondSession;
+    std::optional<bahamut::protocol::SubPacket> reserve =
+        MakeCharacterModifySubPacket(bahamut::protocol::lobby::kCharacterModifyCommandReserve);
+    std::optional<bahamut::protocol::SubPacket> make = MakeCharacterModifySubPacket(
+        bahamut::protocol::lobby::kCharacterModifyCommandMake,
+        0x200,
+        0,
+        kEncodedCharaInfo,
+        "");
+
+    BAHAMUT_REQUIRE(AcknowledgeSession(firstSession), "resume setup should acknowledge the first session");
+    BAHAMUT_REQUIRE((reserve.has_value() && make.has_value()), "resume subpackets should build");
+    BAHAMUT_REQUIRE(firstSession.ApplyPacket(*reserve, 44).Succeeded(), "reserve on the first session should succeed");
+    BAHAMUT_REQUIRE(AcknowledgeSession(secondSession), "resume setup should acknowledge the second session");
+
+    bahamut::lobby::LobbyClientSessionResult result = secondSession.ApplyPacket(*make, 45);
+
+    BAHAMUT_REQUIRE((result.characterModifyMutation.has_value() && result.characterModifyMutation->Succeeded()), "resumed make should succeed");
+    BAHAMUT_REQUIRE(result.characterModifyMutation->cid == 0x200, "resumed make should report the reserved id");
+    BAHAMUT_REQUIRE(result.characterModifyMutation->name == "Aldric Prime", "resumed make should report the stored name");
+    BAHAMUT_REQUIRE(result.packets.size() == 1, "resumed make should emit one response packet");
+    BAHAMUT_REQUIRE(result.packets[0].GameOpcode() == static_cast<std::uint16_t>(bahamut::protocol::LobbyOpcode::CharaCreator), "resumed make should emit CharaCreator");
+    BAHAMUT_REQUIRE(CountCalls(fake.db.calls, bahamut::lobby::kMakeCharacterCoreSql) == 1, "resumed make should write once");
+
+    const KeyedFakeDatabase::RecordedCall* lookup = FindCall(fake.db.calls, bahamut::lobby::kGetReservedCharacterByIdSql);
+    const KeyedFakeDatabase::RecordedCall* core   = FindCall(fake.db.calls, bahamut::lobby::kMakeCharacterCoreSql);
+    BAHAMUT_REQUIRE((lookup != nullptr && ParamAs<std::uint32_t>(lookup->params[0]) == 0x200 && ParamAs<std::uint32_t>(lookup->params[1]) == 42), "lookup should bind the character and account");
+    BAHAMUT_REQUIRE((core != nullptr && ParamAs<std::uint32_t>(core->params[10]) == 42 && ParamAs<std::uint32_t>(core->params[11]) == 0x200), "core write should bind the account and reserved id");
+    BAHAMUT_REQUIRE((secondSession.Context().pendingCharacterId == 0 && secondSession.Context().pendingCharacterWorldId == 0 && secondSession.Context().pendingCharacterName.empty()), "resumed make should clear the pending reservation");
+}
+
+TEST_CASE("Make character cannot resume a row the account has not reserved", "[lobby][lobby-client-session]")
+{
+    bahamut::settings::Set("lobby.NEW_CHARACTER_GM_LEVEL_5", false);
+    bahamut::settings::Set("lobby.SHARED_LINKSHELL_ENABLED", false);
+    ScopedKeyedFakeDatabase fake;
+    RegisterActiveSession(fake.db, 42);
+    RegisterReservedCharacter(fake.db, {});
+
+    bahamut::lobby::LobbyClientSession          session;
+    std::optional<bahamut::protocol::SubPacket> make = MakeCharacterModifySubPacket(
+        bahamut::protocol::lobby::kCharacterModifyCommandMake,
+        0x200,
+        0);
+
+    BAHAMUT_REQUIRE(AcknowledgeSession(session), "refused resume setup should acknowledge session");
+    BAHAMUT_REQUIRE(make.has_value(), "refused resume subpacket should build");
+
+    bahamut::lobby::LobbyClientSessionResult result = session.ApplyPacket(*make, 44);
+
+    BAHAMUT_REQUIRE((result.characterModifyMutation.has_value() && result.characterModifyMutation->error == bahamut::lobby::LobbyCharaMakeMutationError::MissingReservation), "refused resume should report a missing reservation");
+    BAHAMUT_REQUIRE(result.packets.empty(), "refused resume should not reply");
+    BAHAMUT_REQUIRE(FindCall(fake.db.calls, bahamut::lobby::kMakeCharacterCoreSql) == nullptr, "refused resume should not write");
+    BAHAMUT_REQUIRE(session.Context().pendingCharacterId == 0, "refused resume should hold no reservation");
+
+    const KeyedFakeDatabase::RecordedCall* lookup = FindCall(fake.db.calls, bahamut::lobby::kGetReservedCharacterByIdSql);
+    BAHAMUT_REQUIRE((lookup != nullptr && ParamAs<std::uint32_t>(lookup->params[1]) == 42), "lookup should bind the authenticated account");
+}
+
+TEST_CASE("Make character resume needs an authenticated session", "[lobby][lobby-client-session]")
+{
+    ScopedKeyedFakeDatabase fake;
+
+    bahamut::lobby::LobbyClientSession          session;
+    std::optional<bahamut::protocol::SubPacket> make = MakeCharacterModifySubPacket(
+        bahamut::protocol::lobby::kCharacterModifyCommandMake,
+        0x200,
+        0);
+
+    BAHAMUT_REQUIRE(make.has_value(), "unauthenticated make subpacket should build");
+
+    bahamut::lobby::LobbyClientSessionResult result = session.ApplyPacket(*make, 44);
+
+    BAHAMUT_REQUIRE(result.error == bahamut::lobby::LobbyError::MissingAuthenticatedSession, "unauthenticated make should be refused");
+    BAHAMUT_REQUIRE(fake.db.calls.empty(), "unauthenticated make should not query");
+}
+
+TEST_CASE("A failed reservation lookup does not emit a chara creator response", "[lobby][lobby-client-session]")
+{
+    ScopedKeyedFakeDatabase fake;
+    RegisterActiveSession(fake.db, 42);
+    fake.db.onFailure(std::string(bahamut::lobby::kGetReservedCharacterByIdSql), 0);
+
+    bahamut::lobby::LobbyClientSession          session;
+    std::optional<bahamut::protocol::SubPacket> make = MakeCharacterModifySubPacket(
+        bahamut::protocol::lobby::kCharacterModifyCommandMake,
+        0x200,
+        0);
+
+    BAHAMUT_REQUIRE((AcknowledgeSession(session) && make.has_value()), "lookup failure setup should build");
+
+    bahamut::lobby::LobbyClientSessionResult result = session.ApplyPacket(*make, 44);
+
+    BAHAMUT_REQUIRE(result.error == bahamut::lobby::LobbyError::QueryFailed, "failed lookup should report query failure");
+    BAHAMUT_REQUIRE(result.packets.empty(), "failed lookup should not reply");
+    BAHAMUT_REQUIRE(FindCall(fake.db.calls, bahamut::lobby::kMakeCharacterCoreSql) == nullptr, "failed lookup should not write");
 }
 
 TEST_CASE("A failed make character does not emit a chara creator response", "[lobby][lobby-client-session]")

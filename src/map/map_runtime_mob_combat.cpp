@@ -28,6 +28,7 @@
 #include "mob/mob_geometry.h"
 #include "mob/mob_movement_speed.h"
 #include "mob/mob_parts.h"
+#include "mob/monster_speeds.h"
 #include "mobskill.h"
 #include "protocol/game/s2c/0x00cb_remove_actor.h"
 #include "protocol/game/s2c/0x00cf_move_actor_to_position.h"
@@ -168,7 +169,9 @@ void AppendMobFacing(
             static_cast<float>(state.position.y),
             static_cast<float>(state.position.z),
             static_cast<float>(state.position.rotation),
-            kMoveActorStateArrived);
+            kMoveActorStateArrived,
+            0,
+            ResolveActorHoverHeight(state.classId, state.actorId));
     if (packet.has_value())
     {
         sends.push_back(std::move(*packet));
@@ -405,7 +408,9 @@ NpcMovementStepResult AppendNpcMovementStep(
             static_cast<float>(state.position.y),
             static_cast<float>(state.position.z),
             static_cast<float>(state.position.rotation),
-            moveState);
+            moveState,
+            0,
+            ResolveActorHoverHeight(state.classId, state.actorId));
     if (packet.has_value())
     {
         sends.push_back(std::move(*packet));
@@ -904,7 +909,9 @@ bool MapRuntime::ApplyQueuedBattleForcedMove(
                                                                       static_cast<float>(destination->y),
                                                                       static_cast<float>(destination->z),
                                                                       static_cast<float>(destination->rotation),
-                                                                      kMoveActorStateArrived);
+                                                                      kMoveActorStateArrived,
+                                                                      0,
+                                                                      mob ? ResolveActorHoverHeight(mob->classId, mob->actorId) : 0.0F);
     if (!packet)
     {
         return false;

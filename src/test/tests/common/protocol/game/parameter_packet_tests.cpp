@@ -1,5 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 
+#include <array>
 #include <cstdint>
 #include <optional>
 #include <string_view>
@@ -396,6 +397,23 @@ TEST_CASE("Set actor property values packet builds its shape", "[common][paramet
     BAHAMUT_REQUIRE((packet->payload[19] == 0x40 && packet->payload[20] == 0x30 && packet->payload[21] == 0x20 && packet->payload[22] == 0x10), "SetActorProperty values should write int value");
     BAHAMUT_REQUIRE(packet->payload[32] == 0x88, "SetActorProperty values should write final target marker");
     BAHAMUT_REQUIRE(std::string_view(reinterpret_cast<const char*>(&packet->payload[33]), 6) == "/_init", "SetActorProperty values should write target name");
+}
+
+TEST_CASE("Set actor property groups share one byte budget", "[common][parameter-packet]")
+{
+    using namespace bahamut::protocol::map;
+    const std::vector<SetActorPropertyValue>   values(9, MakeSetActorPropertyByte(0x11223344, 0x55));
+    const std::array<SetActorPropertyGroup, 2> fits   = { { { "ab", values }, { "cd", values } } };
+    const auto                                 packet = BuildSetActorPropertyGroupsPacket(0x100, fits);
+    REQUIRE(packet.has_value());
+    CHECK(packet->payload[0] == 114U);
+    CHECK(packet->payload[55] == 0x84U);
+    CHECK(packet->payload[58] == 0x01U);
+    CHECK(packet->payload[112] == 0x84U);
+
+    const std::array<SetActorPropertyGroup, 2> over = { { { "ab", values }, { "0123456789abcd", values } } };
+    CHECK_FALSE(BuildSetActorPropertyGroupsPacket(0x100, over).has_value());
+    CHECK_FALSE(BuildSetActorPropertyGroupsPacket(0x100, {}).has_value());
 }
 
 TEST_CASE("Guildleve property catalog matches the wire names", "[common][parameter-packet]")

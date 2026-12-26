@@ -1174,7 +1174,9 @@ EventRuntimeResult MapRuntime::EraseStatusEffectAndResyncTail(
             continue;
         }
 
-        EventRuntimeResult shiftResult = SetActorStatus(
+        // The bar skips a slot whose shown time is unchanged, so the old id clears first:
+        // xivl-decomp:docs/actor/status-timer-values.md#what-the-ui-does-with-the-value
+        EventRuntimeResult shiftResult = ReplaceActorStatus(
             sessionId,
             actorId,
             static_cast<std::uint16_t>(presentedSlot++),
@@ -1510,7 +1512,8 @@ EventRuntimeResult MapRuntime::ReplaceActorStatusEffect(
     {
         std::vector<CharacterStatusEffect> projected = character.statusEffects;
         projected[*existingIndex]                    = statusEffect;
-        std::size_t slot                             = presentedSlot;
+        std::size_t       slot                       = presentedSlot;
+        const std::size_t heldSlots                  = CountPresentedStatusEffects(character.statusEffects, character.statusEffects.size());
         for (std::size_t index = *existingIndex; index < projected.size(); ++index)
         {
             const CharacterStatusEffect& row = projected[index];
@@ -1518,8 +1521,11 @@ EventRuntimeResult MapRuntime::ReplaceActorStatusEffect(
             {
                 const std::uint32_t shown =
                     index == *existingIndex ? newShown : StatusShownTime(&session->statusEffects, row, appliedAt);
-                EventRuntimeResult shiftResult = SetActorStatus(
-                    sessionId, actorId, static_cast<std::uint16_t>(slot++), *presentedId, shown);
+                const auto         wireSlot    = static_cast<std::uint16_t>(slot);
+                EventRuntimeResult shiftResult = slot < heldSlots
+                                                     ? ReplaceActorStatus(sessionId, actorId, wireSlot, *presentedId, shown)
+                                                     : SetActorStatus(sessionId, actorId, wireSlot, *presentedId, shown);
+                ++slot;
                 if (!shiftResult.Succeeded())
                 {
                     return shiftResult;
@@ -1780,6 +1786,13 @@ void MapRuntime::TickStatusEffects(const std::uint64_t nowMillis)
         MapStatusTickResult tick = TickStatusEffectsAt(sessionId, nowMillis);
         if (!tick.clientSends.empty())
         {
+            // Peers walk this player at the last speed they were sent, so an expiry has to reach them too.
+            std::vector<protocol::SubPacket> speeds;
+            std::copy_if(tick.clientSends.begin(), tick.clientSends.end(), std::back_inserter(speeds), [](const protocol::SubPacket& packet)
+                         {
+                             return packet.GameOpcode() == static_cast<std::uint16_t>(protocol::MapServerOpcode::SetActorSpeed);
+                         });
+            MirrorPeerVisibleSends(sessionId, speeds);
             AppendPendingSessionSends(sessionId, std::move(tick.clientSends));
         }
     }

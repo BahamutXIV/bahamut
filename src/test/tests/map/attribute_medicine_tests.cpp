@@ -986,7 +986,7 @@ TEST_CASE("Attribute clipping reverses installed increments with overlapping Foo
     CHECK(character.parameters.attack == 65535U);
     CHECK(character.parameters.attackMagicPotencyBonus == 65535U);
     const auto strBonus   = character.attributeMedicineBonuses[1];
-    const auto braveBonus = character.attributeMedicineBonuses[6];
+    const auto braveBonus = character.attributeMedicineBonuses[7];
     CHECK(strBonus.primaryRequested == 20U);
     CHECK(strBonus.secondaryRequested == 45U);
     CHECK(strBonus.primaryApplied == 3U);
@@ -1005,9 +1005,9 @@ TEST_CASE("Attribute clipping reverses installed increments with overlapping Foo
                       return row.statusId == 300007U;
                   });
     REQUIRE(ApplyPlayerAttributeMedicineBonuses(character, fed, now));
-    CHECK(character.attributeMedicineBonuses[6].primaryRequested == 90U);
-    CHECK(character.attributeMedicineBonuses[6].primaryApplied == 3U);
-    CHECK(character.attributeMedicineBonuses[6].secondaryApplied == 3U);
+    CHECK(character.attributeMedicineBonuses[7].primaryRequested == 90U);
+    CHECK(character.attributeMedicineBonuses[7].primaryApplied == 3U);
+    CHECK(character.attributeMedicineBonuses[7].secondaryApplied == 3U);
     CHECK(character.parameters.strength == 65532U);
     CHECK(character.parameters.attack == 65535U);
     ClearPlayerAttributeMedicineBonuses(character);
@@ -1022,7 +1022,7 @@ TEST_CASE("Attribute clipping reverses installed increments with overlapping Foo
 
 TEST_CASE("Attribute ItemCommand accepts every supported profile", "[map][lua][Attribute][medicine][inventory][database][attribute-medicine]")
 {
-    constexpr std::array<AttributeCase, 18> profiles = { {
+    constexpr std::array<AttributeCase, 21> profiles = { {
         { 3020511U, 300014U, 5U, 250U, 0U, 0U, 600U, 900U },
         { 3020512U, 300007U, 22U, 20U, 26U, 45U, 30U, 220U },
         { 3020513U, 300007U, 18U, 30U, 22U, 90U, 30U, 230U },
@@ -1030,6 +1030,9 @@ TEST_CASE("Attribute ItemCommand accepts every supported profile", "[map][lua][A
         { 3020515U, 300008U, 22U, 20U, 26U, 45U, 60U, 220U },
         { 3020516U, 300008U, 18U, 30U, 22U, 90U, 60U, 230U },
         { 3020517U, 300008U, 14U, 40U, 18U, 125U, 60U, 240U },
+        { 3020518U, 300009U, 22U, 20U, 24U, 40U, 40U, 220U },
+        { 3020519U, 300009U, 18U, 30U, 20U, 60U, 40U, 230U },
+        { 3020520U, 300009U, 14U, 40U, 16U, 80U, 40U, 240U },
         { 3020521U, 300010U, 22U, 20U, 24U, 40U, 30U, 220U },
         { 3020522U, 300010U, 18U, 30U, 20U, 60U, 30U, 230U },
         { 3020523U, 300010U, 14U, 40U, 16U, 80U, 30U, 240U },
@@ -1067,6 +1070,11 @@ TEST_CASE("Attribute ItemCommand accepts every supported profile", "[map][lua][A
                 primary   = &expected.vitality;
                 secondary = &expected.defense;
                 property  = "charaWork.battleTemp.generalParameter[4]";
+                break;
+            case 300009U:
+                primary   = &expected.dexterity;
+                secondary = &expected.accuracy;
+                property  = "charaWork.battleTemp.generalParameter[5]";
                 break;
             case 300010U:
                 primary   = &expected.intelligence;
@@ -1136,6 +1144,8 @@ TEST_CASE("Attribute ItemCommand accepts every supported profile", "[map][lua][A
         CHECK(player->resourceMedicineRecastUntil >= began + spec.recast * 1000ULL);
         CHECK(player->resourceMedicineRecastUntil <= ended + spec.recast * 1000ULL);
         CHECK(player->character->parameters == expected);
+        CHECK(player->dexterity == expected.dexterity);
+        CHECK(player->accuracy == expected.accuracy);
         CHECK(player->attack == expected.attack);
         CHECK(player->defense == expected.defense);
         CHECK(player->attackMagicPotencyBonus == expected.attackMagicPotencyBonus);
@@ -1156,6 +1166,10 @@ TEST_CASE("Attribute ItemCommand accepts every supported profile", "[map][lua][A
         if (spec.status == 300008U)
         {
             CheckAttributeProperty(sends, player->ActorId(), "charaWork.battleTemp.generalParameter[18]", expected.defense);
+        }
+        if (spec.status == 300009U)
+        {
+            CheckAttributeProperty(sends, player->ActorId(), "charaWork.battleTemp.generalParameter[15]", expected.accuracy);
         }
         const auto saved = LoadCharacterCore(player->ActorId());
         REQUIRE(saved.Succeeded());
@@ -1219,30 +1233,31 @@ TEST_CASE("HQ consumable rounding and HQ-only attribute caps", "[map][Attribute]
     CHECK_FALSE(MakeAttributeMedicineRow(300007U, { 45U, 138U }, 1000U, true));
 }
 
-TEST_CASE("Held DEX medicine leaves item and stat custody unchanged", "[map][lua][Attribute][medicine][inventory][database][attribute-medicine]")
+TEST_CASE("DEX medicine keeps both stats across relog until it expires", "[map][lua][Attribute][medicine][inventory][database][attribute-medicine]")
 {
-    for (const std::uint32_t item : { 3020518U, 3020519U, 3020520U })
-    {
-        CAPTURE(item);
-        AttributeFixture fixture(item);
-        auto*            player = fixture.Player();
-        const auto       base   = player->character->parameters;
-        const auto       debits = fixture.QueryCount(kUpdateServerItemQuantitySql);
-        const auto       saves  = fixture.QueryCount(kSavePlayerStatusEffectSql);
-        const auto       sends  = fixture.Use();
-        CHECK(player->character->parameters == base);
-        CHECK(player->character->itemPackages.front().items.front().quantity == 2U);
-        CHECK(player->character->statusEffects.empty());
-        CHECK(player->character->attributeMedicineBonuses == decltype(player->character->attributeMedicineBonuses){});
-        CHECK_FALSE(player->statusEffects.Has(ToEffectId(23998U)));
-        CHECK(AttributeAnimationCount(sends, player->ActorId()) == 0U);
-        CHECK(fixture.QueryCount(kUpdateServerItemQuantitySql) == debits);
-        CHECK(fixture.QueryCount(kSavePlayerStatusEffectSql) == saves);
-        const auto saved = LoadCharacterCore(player->ActorId());
-        REQUIRE(saved.Succeeded());
-        CHECK(saved.character->statusEffects.empty());
-        CHECK(saved.character->itemPackages.front().items.front().quantity == 2U);
-    }
+    const auto       item = GENERATE(3020518U, 3020519U, 3020520U);
+    AttributeFixture fixture(item);
+    auto*            player = fixture.Player();
+    const auto       base   = player->character->parameters;
+    static_cast<void>(fixture.Use());
+    player = fixture.Player();
+    REQUIRE(player->character->itemPackages.front().items.front().quantity == 1U);
+    const auto row     = SelectedAttributeRow(*player->character, 300009U);
+    const auto applied = player->character->parameters;
+    CHECK(row.duration == 40U);
+    REQUIRE(applied.dexterity > base.dexterity);
+    REQUIRE(applied.accuracy > base.accuracy);
+    REQUIRE(fixture.runtime.ProcessSessionEnd({ fixture.seed.sessionId }).Succeeded());
+    REQUIRE(fixture.runtime.ProcessSessionBegin({ fixture.seed.sessionId, true }).Succeeded());
+    player = fixture.Player();
+    CHECK(player->character->parameters.dexterity == applied.dexterity);
+    CHECK(player->character->parameters.accuracy == applied.accuracy);
+    static_cast<void>(fixture.runtime.TickStatusEffectsAt(fixture.seed.sessionId, row.extra));
+    CHECK(player->character->parameters.dexterity == base.dexterity);
+    CHECK(player->character->parameters.accuracy == base.accuracy);
+    CHECK(MakeAttributeMedicineRow(300009U, { 40U, 80U }, 1000U));
+    CHECK_FALSE(MakeAttributeMedicineRow(300009U, { 41U, 80U }, 1000U));
+    CHECK_FALSE(MakeAttributeMedicineRow(300009U, { 40U, 81U }, 1000U));
 }
 
 TEST_CASE("Real Food and HP medicine keep independent reload and expiry owners", "[map][lua][Attribute][food][medicine][inventory][status][database][attribute-medicine]")

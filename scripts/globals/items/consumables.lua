@@ -197,11 +197,6 @@ local function useMedicine(player, itemId, itemReference, target, profile)
         return true
     end
 
-    -- These three profiles retain the unknown DEX/Accuracy catalog hold.
-    if itemId == 3020518 or itemId == 3020519 or itemId == 3020520 then
-        return false
-    end
-
     if itemId == 3020501 or itemId == 3020502 then
         if type(player.useProtectMedicine) ~= 'function'
             or not player:useProtectMedicine(itemReference) then

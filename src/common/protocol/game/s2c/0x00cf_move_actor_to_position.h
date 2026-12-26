@@ -18,6 +18,8 @@ namespace bahamut::protocol::map
     float         z,
     float         rotation,
     std::uint16_t moveState,
-    std::uint32_t timestamp = 0);
+    std::uint32_t timestamp = 0,
+    // Height above ground, the y of the second vector: xivl-decomp:docs/actor/retail-movement-attribution.md
+    float hoverHeight = 0.0F);
 
 } // namespace bahamut::protocol::map

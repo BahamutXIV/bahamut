@@ -553,6 +553,7 @@ bahamut.enpcClass =
     GERT                                = 1500004,
     LORHZANT                            = 1500005,
     ISLEEN                              = 1500006,
+    LDHAKYA                             = 1500059,
     FRUHDHEM                            = 1500061,
     YAYATOKI                            = 1500129,
     RELUCTANT_BOAR                      = 1500142,

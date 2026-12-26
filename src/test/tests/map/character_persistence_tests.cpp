@@ -50,7 +50,7 @@ using bahamut::db::testing::Row;
 using bahamut::db::testing::ScopedFakeDatabase;
 
 const std::vector<std::string> kCoreColumns = {
-    "id", "name", "position_x", "position_y", "position_z", "rotation", "actor_state", "current_zone_id", "destination_zone_id", "destination_spawn_type", "current_private_area", "current_private_area_type", "guardian", "birth_day", "birth_month", "initial_town", "tribe", "gc_current", "gc_limsa_rank", "gc_gridania_rank", "gc_uldah_rank", "current_title", "current_job", "rest_bonus", "rest_bonus_checkpoint", "achievement_points", "play_time", "homepoint", "homepoint_inn", "hp", "mp", "main_skill", "gm_level", "anima", "anima_recovery_time", "content_return_zone_id", "content_return_x", "content_return_y", "content_return_z", "content_return_rotation", "gm_badge"
+    "id", "name", "position_x", "position_y", "position_z", "rotation", "actor_state", "current_zone_id", "destination_zone_id", "destination_spawn_type", "current_private_area", "current_private_area_type", "guardian", "birth_day", "birth_month", "initial_town", "tribe", "gc_current", "gc_limsa_rank", "gc_gridania_rank", "gc_uldah_rank", "current_title", "current_job", "rest_bonus", "rest_bonus_checkpoint", "achievement_points", "play_time", "homepoint", "homepoint_inn", "hp", "mp", "main_skill", "gm_level", "anima", "anima_recovery_time", "content_return_zone_id", "content_return_x", "content_return_y", "content_return_z", "content_return_rotation", "gm_badge", "head_hidden", "main_hand_hidden"
 };
 
 const std::vector<std::string> kCharacterJailColumns = {
@@ -235,6 +235,8 @@ Row MakeCharacterRow(
         Cell{},
         Cell{},
         Cell{},
+        static_cast<std::int64_t>(0),
+        static_cast<std::int64_t>(0),
         static_cast<std::int64_t>(0)
     };
 }
@@ -2693,10 +2695,10 @@ TEST_CASE("Saving quest transition rolls back when prog write fails", "[map][cha
     BAHAMUT_REQUIRE((fake.db.calls.size() == 4 && fake.db.calls.back().query == "ROLLBACK"), "Prog write failure should roll back before the marker write");
 }
 
-// Broad status saves preserve the seven rows owned by attribute transactions.
+// Broad status saves preserve the eight rows owned by attribute transactions.
 constexpr std::string_view kExpectedNormalStatusDeleteSql =
     "DELETE FROM chara_status_effects WHERE character_id = ? AND status_id NOT IN "
-    "(300005,300007,300008,300010,300011,300014,300015)";
+    "(300005,300007,300008,300009,300010,300011,300014,300015)";
 
 TEST_CASE("Saving player status effects empty input clears rows", "[map][character-persistence]")
 {
@@ -5776,4 +5778,31 @@ TEST_CASE("Levequest claims advance their own achievement family", "[map][charac
     CHECK(regional.front().achievementId == 1014);
     CHECK(regional.front().requiredProgress == 10);
     CHECK(regional.back().requiredProgress == 10000);
+}
+
+TEST_CASE("Character core loads and saves gear visibility", "[map][character-persistence]")
+{
+    // The last two core columns are head_hidden and main_hand_hidden.
+    for (const bool headHidden : { true, false })
+    {
+        ScopedFakeDatabase fake;
+        auto               steps = MakeCharacterLoadSteps();
+        Row&               core  = steps.front().rows.front();
+        core[core.size() - 2]    = static_cast<std::int64_t>(headHidden ? 1 : 0);
+        core[core.size() - 1]    = static_cast<std::int64_t>(headHidden ? 0 : 1);
+        EnqueueCharacterLoadSteps(fake.db, std::move(steps));
+
+        const bahamut::map::CharacterLoadResult loaded = bahamut::map::LoadCharacterCore(100);
+        REQUIRE(loaded.Succeeded());
+        CHECK(loaded.character->headHidden == headHidden);
+        CHECK(loaded.character->mainHandHidden != headHidden);
+    }
+
+    ScopedFakeDatabase fake;
+    fake.db.enqueueUpdate(1);
+    REQUIRE(bahamut::map::SaveGearVisibility(100, true, false).Succeeded());
+    REQUIRE(fake.db.calls.size() == 1);
+    CHECK(ParamAs<std::int32_t>(fake.db.calls[0].params.at(0)) == 1);
+    CHECK(ParamAs<std::int32_t>(fake.db.calls[0].params.at(1)) == 0);
+    CHECK(ParamAs<std::uint32_t>(fake.db.calls[0].params.at(2)) == 100);
 }

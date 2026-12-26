@@ -111,8 +111,13 @@ TEST_CASE("normal middle-slot loss compacts around internal gathering effects", 
     const auto shifted = std::find_if(removed.clientSends.begin(), removed.clientSends.end(), [](const auto& packet)
                                       {
                                           return HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorStatus) &&
-                                                 ReadUInt16At(packet.payload, 0) == 1;
+                                                 ReadUInt16At(packet.payload, 0) == 1 && ReadUInt16At(packet.payload, 2) == 23181;
                                       });
+    CHECK(std::any_of(removed.clientSends.begin(), shifted, [](const auto& packet)
+                      {
+                          return HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorStatus) &&
+                                 ReadUInt16At(packet.payload, 0) == 1 && ReadUInt16At(packet.payload, 2) == 0;
+                      }));
     const auto cleared = std::find_if(removed.clientSends.begin(), removed.clientSends.end(), [](const auto& packet)
                                       {
                                           return HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorStatus) &&
@@ -122,7 +127,6 @@ TEST_CASE("normal middle-slot loss compacts around internal gathering effects", 
     REQUIRE(cleared != removed.clientSends.end());
     CHECK(shifted > removed.clientSends.begin());
     CHECK(cleared > shifted);
-    CHECK(ReadUInt16At(shifted->payload, 2) == 23181);
     CHECK(ReadUInt16At(cleared->payload, 2) == 0);
     auto* session = runtime.Sessions().GetSession(fixture.sessionId);
     CHECK(session->statusEffects.Has(bahamut::map::ToEffectId(30105U)));

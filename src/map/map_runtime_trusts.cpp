@@ -369,7 +369,7 @@ void MapRuntime::BroadcastTrustAppearance(const MapSession& trust)
     }
     const CharacterCore&               character = *trust.character;
     std::optional<protocol::SubPacket> packet    = protocol::map::BuildSetActorAppearancePacket(
-        character.id, character.appearance.modelId, character.appearance.appearanceIds);
+        character.id, character.appearance.modelId, character.ShownAppearanceIds());
     if (!packet.has_value())
     {
         return;

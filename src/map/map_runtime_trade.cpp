@@ -11,7 +11,6 @@
 #include "map_runtime_internal.h"
 #include "map_runtime_inventory.h"
 #include "protocol/game/c2s/0x0003_chat.h"
-#include "protocol/game/s2c/0x0003_send_message.h"
 #include "protocol/game/s2c/0x0130_run_event_function.h"
 #include "protocol/game/s2c/0x0134_set_actor_state.h"
 #include "protocol/game/s2c/0x0146_inventory_set_begin.h"
@@ -25,12 +24,12 @@
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <iterator>
 #include <limits>
 #include <map>
 #include <optional>
 #include <span>
-#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -46,8 +45,13 @@ using runtime_detail::AppendTradeOfferAddOperations;
 using runtime_detail::AppendTradeOfferingCache;
 using runtime_detail::AppendTradeOfferingCacheToBothSides;
 using runtime_detail::AppendTradeOfferRemovalOperations;
+using runtime_detail::AppendTradeText;
 using runtime_detail::kMaxTradeDistanceYalms;
+using runtime_detail::kTradeCanceledByPlayerTextId;
+using runtime_detail::kTradeCanceledTextId;
+using runtime_detail::kTradeCannotReceiveTextId;
 using runtime_detail::kTradeCompleteTextId;
+using runtime_detail::kTradeTargetTooFarTextId;
 using runtime_detail::ToEventRuntimeError;
 using runtime_detail::TradeCurrencyAdditionsFit;
 
@@ -350,17 +354,22 @@ static void SetTradeSourceQuantities(CharacterCore& owner, const MapTradeOfferin
     return true;
 }
 
-inline constexpr std::string_view kTradeFailureMessage = "Trade failed.";
-inline constexpr std::string_view kTradeFailureSender  = "System";
-
-// Server calibration: server-selected completion text.
+[[nodiscard]] bool AppendTradeText(EventRuntimeResult& result, std::uint16_t textId)
+{
+    return AppendRuntimePacket(
+        result,
+        protocol::map::BuildGameMessageWithoutActorPacket(
+            kWorldMasterActorId,
+            kWorldMasterActorId,
+            textId,
+            protocol::map::kMessageTypeSystem));
+}
 
 [[nodiscard]] bool AppendTradeFailureCleanup(
     EventRuntimeResult& result,
-    MapSession&         session)
+    MapSession&         session,
+    std::uint16_t       textId)
 {
-    const std::uint32_t actorId =
-        session.character.has_value() ? session.character->id : session.sessionId;
     if (!AppendOwnTradeOfferingCache(result, session, session.activeTradeTransaction->offeringPackage, {}))
     {
         return false;
@@ -384,13 +393,7 @@ inline constexpr std::string_view kTradeFailureSender  = "System";
         result.clientSends.push_back(std::move(*closeTray));
     }
 
-    return AppendRuntimePacket(
-        result,
-        protocol::map::BuildSendMessagePacket(
-            actorId,
-            protocol::map::kMessageTypeSystemError,
-            kTradeFailureSender,
-            kTradeFailureMessage));
+    return textId == 0 || session.activeTradeTransaction->cancelTextSent || AppendTradeText(result, textId);
 }
 
 [[nodiscard]] bool AppendTradeOfferRemovalOperations(
@@ -721,6 +724,78 @@ EventRuntimeResult MapRuntimeInventory::AcceptTrade(std::uint32_t sessionId, boo
     return result;
 }
 
+EventRuntimeError CheckTradeItem(
+    const MapSession&                         session,
+    std::uint16_t                             tradeSlot,
+    std::uint16_t                             sourcePackageId,
+    std::uint16_t                             sourceSlot,
+    std::uint32_t                             tradeQuantity,
+    const std::function<bool(std::uint32_t)>& isExclusive)
+{
+    if (!AirshipInventoryReady(session))
+    {
+        return EventRuntimeError::CharacterRepositoryFailed;
+    }
+    if (!session.activeTradeTransaction.has_value())
+    {
+        return EventRuntimeError::MissingTradeTransaction;
+    }
+    if (!session.character.has_value())
+    {
+        return EventRuntimeError::MissingCharacter;
+    }
+    if (tradeSlot >= kTradeOfferingPackageCapacity)
+    {
+        return EventRuntimeError::InvalidTradeSlot;
+    }
+    if (sourcePackageId != kCharacterItemPackageNormal &&
+        sourcePackageId != kCharacterItemPackageCurrencyCrystals)
+    {
+        return EventRuntimeError::InvalidArgument;
+    }
+
+    const CharacterItemPackage* itemPackage = FindCharacterItemPackage(*session.character, sourcePackageId);
+    if (itemPackage == nullptr)
+    {
+        return EventRuntimeError::MissingItemPackage;
+    }
+    if (sourceSlot >= itemPackage->items.size())
+    {
+        return EventRuntimeError::MissingTradeItem;
+    }
+
+    const CharacterInventoryItem& sourceItem = itemPackage->items[sourceSlot];
+    if (tradeQuantity == 0 || tradeQuantity > sourceItem.quantity || sourceItem.dealing.has_value() ||
+        (session.synthesisTransaction && session.synthesisTransaction->transaction.ClaimsItem(sourceItem.serverItemId)))
+    {
+        return EventRuntimeError::InvalidArgument;
+    }
+
+    const auto& equipment = session.character->activeEquipment.entries;
+    const bool  equipped  = std::any_of(
+        equipment.begin(),
+        equipment.end(),
+        [&sourceItem](const CharacterEquipmentEntry& entry)
+        {
+            return entry.serverItemId == sourceItem.serverItemId;
+        });
+    if (equipped || isExclusive(sourceItem.itemId))
+    {
+        return EventRuntimeError::InvalidArgument;
+    }
+
+    const auto& offered = session.activeTradeTransaction->offeringPackage.slots;
+    for (std::uint16_t slot = 0; slot < kTradeOfferingPackageCapacity; ++slot)
+    {
+        if (slot != tradeSlot && offered[slot].has_value() &&
+            offered[slot]->sourcePackageId == sourcePackageId && offered[slot]->sourceSlot == sourceSlot)
+        {
+            return EventRuntimeError::InvalidArgument;
+        }
+    }
+    return EventRuntimeError::None;
+}
+
 EventRuntimeResult MapRuntimeInventory::AddTradeItem(
     std::uint32_t sessionId,
     std::uint16_t tradeSlot,
@@ -735,94 +810,30 @@ EventRuntimeResult MapRuntimeInventory::AddTradeItem(
         result.error = EventRuntimeError::MissingSession;
         return result;
     }
-    if (!AirshipInventoryReady(*session))
-    {
-        result.error                    = EventRuntimeError::CharacterRepositoryFailed;
-        result.characterRepositoryError = CharacterRepositoryError::TransactionFailed;
-        return result;
-    }
 
-    if (!session->activeTradeTransaction.has_value())
-    {
-        return result;
-    }
-
-    if (!session->character.has_value())
-    {
-        result.error = EventRuntimeError::MissingCharacter;
-        return result;
-    }
-
-    if (tradeSlot >= kTradeOfferingPackageCapacity)
-    {
-        result.error = EventRuntimeError::InvalidTradeSlot;
-        return result;
-    }
-
-    if (sourcePackageId != kCharacterItemPackageNormal &&
-        sourcePackageId != kCharacterItemPackageCurrencyCrystals)
-    {
-        result.error = EventRuntimeError::InvalidArgument;
-        return result;
-    }
-
-    CharacterItemPackage* itemPackage =
-        FindCharacterItemPackage(*session->character, sourcePackageId);
-    if (itemPackage == nullptr)
-    {
-        result.error = EventRuntimeError::MissingItemPackage;
-        return result;
-    }
-
-    if (sourceSlot >= itemPackage->items.size())
-    {
-        result.error = EventRuntimeError::MissingTradeItem;
-        return result;
-    }
-
-    const CharacterInventoryItem& sourceItem = itemPackage->items[sourceSlot];
-    if (tradeQuantity == 0 || tradeQuantity > sourceItem.quantity || sourceItem.dealing.has_value() ||
-        (session->synthesisTransaction && session->synthesisTransaction->transaction.ClaimsItem(sourceItem.serverItemId)))
-    {
-        result.error = EventRuntimeError::InvalidArgument;
-        return result;
-    }
-
-    const bool equipped = std::any_of(
-        session->character->activeEquipment.entries.begin(),
-        session->character->activeEquipment.entries.end(),
-        [&sourceItem](const CharacterEquipmentEntry& entry)
+    const EventRuntimeError refusal = CheckTradeItem(
+        *session,
+        tradeSlot,
+        sourcePackageId,
+        sourceSlot,
+        tradeQuantity,
+        [this](std::uint32_t itemId)
         {
-            return entry.serverItemId == sourceItem.serverItemId;
+            const auto catalog = runtime_.luaRuntime_ != nullptr ? runtime_.luaRuntime_->FindItemData(itemId) : std::nullopt;
+            return catalog.has_value() && catalog->isExclusive;
         });
-    if (equipped)
+    if (refusal == EventRuntimeError::MissingTradeTransaction)
     {
-        result.error = EventRuntimeError::InvalidArgument;
         return result;
     }
-
-    if (runtime_.luaRuntime_ != nullptr)
+    if (refusal != EventRuntimeError::None)
     {
-        const std::optional<MapLuaItemEntry> catalog = runtime_.luaRuntime_->FindItemData(sourceItem.itemId);
-        if (catalog.has_value() && catalog->isExclusive)
+        result.error = refusal;
+        if (refusal == EventRuntimeError::CharacterRepositoryFailed)
         {
-            result.error = EventRuntimeError::InvalidArgument;
-            return result;
+            result.characterRepositoryError = CharacterRepositoryError::TransactionFailed;
         }
-    }
-
-    for (std::uint16_t slot = 0; slot < kTradeOfferingPackageCapacity; ++slot)
-    {
-        if (slot == tradeSlot || !session->activeTradeTransaction->offeringPackage.slots[slot].has_value())
-        {
-            continue;
-        }
-        const MapTradeOfferingSlot& existing = *session->activeTradeTransaction->offeringPackage.slots[slot];
-        if (existing.sourcePackageId == sourcePackageId && existing.sourceSlot == sourceSlot)
-        {
-            result.error = EventRuntimeError::InvalidArgument;
-            return result;
-        }
+        return result;
     }
 
     const auto           previousOffering = session->activeTradeTransaction->offeringPackage;
@@ -830,7 +841,7 @@ EventRuntimeResult MapRuntimeInventory::AddTradeItem(
     offeringSlot.sourcePackageId                                      = sourcePackageId;
     offeringSlot.sourceSlot                                           = sourceSlot;
     offeringSlot.tradeQuantity                                        = tradeQuantity;
-    offeringSlot.item                                                 = itemPackage->items[sourceSlot];
+    offeringSlot.item                                                 = FindCharacterItemPackage(*session->character, sourcePackageId)->items[sourceSlot];
     session->activeTradeTransaction->offeringPackage.slots[tradeSlot] = offeringSlot;
     session->activeTradeTransaction->isAccepted                       = false;
     session->activeTradeTransaction->otherTraderAccepted              = false;
@@ -974,7 +985,41 @@ EventRuntimeResult MapRuntimeInventory::ClearTradeItems(std::uint32_t sessionId)
     return result;
 }
 
+void MapRuntimeInventory::AppendTradeCancelTexts(
+    std::vector<protocol::SubPacket>& callerSends,
+    MapSession&                       session,
+    std::uint16_t                     callerTextId)
+{
+    if (!session.activeTradeTransaction || session.activeTradeTransaction->cancelTextSent)
+    {
+        return;
+    }
+    MapTradeTransactionState& trade = *session.activeTradeTransaction;
+    trade.cancelTextSent            = true;
+
+    EventRuntimeResult own;
+    static_cast<void>(AppendTradeText(own, callerTextId));
+    std::move(own.clientSends.begin(), own.clientSends.end(), std::back_inserter(callerSends));
+
+    MapSession* peer = runtime_.sessions_.GetSession(trade.otherTraderActorId);
+    if (peer == nullptr || !peer->activeTradeTransaction ||
+        peer->activeTradeTransaction->relationGroupId != trade.relationGroupId ||
+        peer->activeTradeTransaction->otherTraderActorId != session.ActorId())
+    {
+        return;
+    }
+    peer->activeTradeTransaction->cancelTextSent = true;
+    EventRuntimeResult other;
+    static_cast<void>(AppendTradeText(other, kTradeCanceledTextId));
+    runtime_.AppendPendingSessionSends(peer->sessionId, std::move(other.clientSends));
+}
+
 EventRuntimeResult MapRuntimeInventory::CloseTradeTransaction(std::uint32_t sessionId)
+{
+    return CloseTrade(sessionId, kTradeCanceledByPlayerTextId);
+}
+
+EventRuntimeResult MapRuntimeInventory::CloseTrade(std::uint32_t sessionId, std::uint16_t cancelTextId)
 {
     EventRuntimeResult result;
     MapSession*        session = runtime_.sessions_.GetSession(sessionId);
@@ -995,14 +1040,14 @@ EventRuntimeResult MapRuntimeInventory::CloseTradeTransaction(std::uint32_t sess
         result.error                    = EventRuntimeError::CharacterRepositoryFailed;
         result.characterRepositoryError = CharacterRepositoryError::TransactionFailed;
         const auto relation             = session->activeTradeTransaction->relationGroupId;
-        static_cast<void>(AppendTradeFailureCleanup(result, *session));
+        static_cast<void>(AppendTradeFailureCleanup(result, *session, kTradeCanceledTextId));
         session->activeTradeTransaction.reset();
         if (tradePartner && tradePartner->activeTradeTransaction &&
             tradePartner->activeTradeTransaction->relationGroupId == relation &&
             tradePartner->activeTradeTransaction->otherTraderActorId == session->ActorId())
         {
             EventRuntimeResult peerCleanup;
-            static_cast<void>(AppendTradeFailureCleanup(peerCleanup, *tradePartner));
+            static_cast<void>(AppendTradeFailureCleanup(peerCleanup, *tradePartner, kTradeCanceledTextId));
             runtime_.AppendPendingSessionSends(tradePartner->sessionId, std::move(peerCleanup.clientSends));
             tradePartner->activeTradeTransaction.reset();
         }
@@ -1015,16 +1060,18 @@ EventRuntimeResult MapRuntimeInventory::CloseTradeTransaction(std::uint32_t sess
                                                           otherSession->activeTradeTransaction->relationGroupId == trade.relationGroupId &&
                                                           otherSession->activeTradeTransaction->otherTraderActorId == session->ActorId();
 
-    const auto failCompletion = [&]() -> EventRuntimeResult
+    // The trader who cannot receive reads why. The partner reads only that the
+    // trade was canceled. Text 0 closes the trays without a row.
+    const auto failCompletion = [&](bool ownCannotReceive = false, bool otherCannotReceive = false, std::uint16_t otherwise = kTradeCanceledTextId) -> EventRuntimeResult
     {
         const EventRuntimeError        failureError                    = result.error;
         const CharacterRepositoryError failureCharacterRepositoryError = result.characterRepositoryError;
 
-        static_cast<void>(AppendTradeFailureCleanup(result, *session));
+        static_cast<void>(AppendTradeFailureCleanup(result, *session, ownCannotReceive ? kTradeCannotReceiveTextId : otherwise));
         if (otherRelationMatches)
         {
             EventRuntimeResult otherCleanup;
-            static_cast<void>(AppendTradeFailureCleanup(otherCleanup, *otherSession));
+            static_cast<void>(AppendTradeFailureCleanup(otherCleanup, *otherSession, otherCannotReceive ? kTradeCannotReceiveTextId : otherwise));
             runtime_.AppendPendingSessionSends(
                 otherSession->sessionId,
                 std::move(otherCleanup.clientSends));
@@ -1054,6 +1101,11 @@ EventRuntimeResult MapRuntimeInventory::CloseTradeTransaction(std::uint32_t sess
             return result;
         }
 
+        // The second trader to close finds the partner gone and was already told.
+        if (trade.otherTraderIsTrading)
+        {
+            AppendTradeCancelTexts(result.clientSends, *session, cancelTextId);
+        }
         session->activeTradeTransaction.reset();
         if (otherRelationMatches)
         {
@@ -1064,7 +1116,7 @@ EventRuntimeResult MapRuntimeInventory::CloseTradeTransaction(std::uint32_t sess
         return result;
     };
 
-    if (!trade.isAccepted || !trade.otherTraderAccepted || !trade.otherTraderIsTrading ||
+    if (trade.cancelTextSent || !trade.isAccepted || !trade.otherTraderAccepted || !trade.otherTraderIsTrading ||
         otherSession == nullptr || !otherSession->activeTradeTransaction.has_value() ||
         !otherSession->activeTradeTransaction->otherTraderIsTrading)
     {
@@ -1165,18 +1217,23 @@ EventRuntimeResult MapRuntimeInventory::CloseTradeTransaction(std::uint32_t sess
     attachCatalogMetadata(ownAdditions);
     attachCatalogMetadata(otherAdditions);
 
-    if (!TradeCurrencyAdditionsFit(
-            *session->character,
-            trade,
-            std::span<const InventoryOperation>(ownAdditions.data(), ownAdditions.size())) ||
-        !TradeCurrencyAdditionsFit(
-            *otherSession->character,
-            otherTrade,
-            std::span<const InventoryOperation>(otherAdditions.data(), otherAdditions.size())))
+    const bool ownCurrencyFits = TradeCurrencyAdditionsFit(
+        *session->character,
+        trade,
+        std::span<const InventoryOperation>(ownAdditions.data(), ownAdditions.size()));
+    const bool otherCurrencyFits = TradeCurrencyAdditionsFit(
+        *otherSession->character,
+        otherTrade,
+        std::span<const InventoryOperation>(otherAdditions.data(), otherAdditions.size()));
+    if (!ownCurrencyFits || !otherCurrencyFits)
     {
         result.error = EventRuntimeError::InventoryFull;
-        return failCompletion();
+        return failCompletion(!ownCurrencyFits, !otherCurrencyFits);
     }
+    const auto cannotReceive = [](InventoryOperationError error)
+    {
+        return error == InventoryOperationError::Full || error == InventoryOperationError::AlreadyHasUnique;
+    };
 
     CharacterCore ownCharacter   = *session->character;
     CharacterCore otherCharacter = *otherSession->character;
@@ -1193,21 +1250,15 @@ EventRuntimeResult MapRuntimeInventory::CloseTradeTransaction(std::uint32_t sess
             ownCharacter,
             ownCharacter.id,
             std::span<const InventoryOperation>(ownChanges.data(), ownChanges.size()));
-    if (!ownTransaction.Succeeded())
-    {
-        result.error = ToEventRuntimeError(ownTransaction.error);
-        return failCompletion();
-    }
-
     InventoryOperationResult otherTransaction =
         ApplyInventoryOperations(
             otherCharacter,
             otherCharacter.id,
             std::span<const InventoryOperation>(otherChanges.data(), otherChanges.size()));
-    if (!otherTransaction.Succeeded())
+    if (!ownTransaction.Succeeded() || !otherTransaction.Succeeded())
     {
-        result.error = ToEventRuntimeError(otherTransaction.error);
-        return failCompletion();
+        result.error = ToEventRuntimeError(ownTransaction.Succeeded() ? otherTransaction.error : ownTransaction.error);
+        return failCompletion(cannotReceive(ownTransaction.error), cannotReceive(otherTransaction.error));
     }
 
     if ((session->synthesisTransaction && !session->synthesisTransaction->transaction.PreservesClaims(ownCharacter)) ||
@@ -1221,21 +1272,10 @@ EventRuntimeResult MapRuntimeInventory::CloseTradeTransaction(std::uint32_t sess
 
     // Each trader sees the inventory moves, the completion text, then the empty
     // offer package.
-    const auto appendTradeComplete = [](EventRuntimeResult& packets)
-    {
-        return AppendRuntimePacket(
-            packets,
-            protocol::map::BuildGameMessageWithoutActorPacket(
-                kWorldMasterActorId,
-                kWorldMasterActorId,
-                kTradeCompleteTextId,
-                protocol::map::kMessageTypeSystem));
-    };
-
     EventRuntimeResult ownPackets;
     ownPackets.clientSends = std::move(ownTransaction.clientSends);
     MapTradeOfferingPackageState emptyOffering;
-    if (!appendTradeComplete(ownPackets) ||
+    if (!AppendTradeText(ownPackets, kTradeCompleteTextId) ||
         !AppendTradeOfferingCache(
             ownPackets,
             ownCharacter.id,
@@ -1248,7 +1288,7 @@ EventRuntimeResult MapRuntimeInventory::CloseTradeTransaction(std::uint32_t sess
 
     EventRuntimeResult otherPackets;
     otherPackets.clientSends = std::move(otherTransaction.clientSends);
-    if (!appendTradeComplete(otherPackets) ||
+    if (!AppendTradeText(otherPackets, kTradeCompleteTextId) ||
         !AppendTradeOfferingCache(
             otherPackets,
             otherCharacter.id,
@@ -1288,7 +1328,7 @@ EventRuntimeResult MapRuntimeInventory::CloseTradeTransaction(std::uint32_t sess
         result.characterRepositoryError = saved.save.error == CharacterRepositoryError::None
                                               ? CharacterRepositoryError::TransactionFailed
                                               : saved.save.error;
-        return failCompletion();
+        return failCompletion(false, false, saved.outcome == InventorySaveResult::Unknown ? std::uint16_t{ 0 } : kTradeCanceledTextId);
     }
 
     *session->character      = std::move(ownCharacter);
@@ -1316,7 +1356,7 @@ EventRuntimeResult MapRuntimeInventory::CancelTradeTransaction(std::uint32_t ses
     {
         session->activeTradeTransaction->isAccepted = false;
     }
-    return CloseTradeTransaction(sessionId);
+    return CloseTrade(sessionId, kTradeCanceledTextId);
 }
 
 void MapRuntimeInventory::CancelSeparatedTrade(MapRuntimeResult& result, MapSession& session)
@@ -1362,6 +1402,7 @@ void MapRuntimeInventory::CancelSeparatedTrade(MapRuntimeResult& result, MapSess
         return;
     }
 
+    const bool textSent = session.activeTradeTransaction->cancelTextSent;
     // Map dispatch and synchronous settlement share one thread. Release both
     // offers before any later confirmation can reach settlement.
     const auto ownOffering  = std::move(session.activeTradeTransaction->offeringPackage);
@@ -1393,6 +1434,10 @@ void MapRuntimeInventory::CancelSeparatedTrade(MapRuntimeResult& result, MapSess
             };
             appendEventResult(runtime_.RunCurrentEventFunction(trader->sessionId, "delegateCommand", closeParams));
             appendEventResult(runtime_.EndCurrentEvent(trader->sessionId));
+        }
+        if (!textSent)
+        {
+            static_cast<void>(AppendTradeText(cleanup, kTradeCanceledTextId));
         }
         if (trader == &session)
         {
@@ -1531,9 +1576,26 @@ bool MapRuntime::ApplyLuaWorldManagerRequestTradeOffer(
     }
     if (host != nullptr && target != nullptr && !tradersShareAreaAndRange(*host, *target))
     {
+        EventRuntimeResult refused;
+        static_cast<void>(AppendTradeText(refused, kTradeTargetTooFarTextId));
+        std::move(refused.clientSends.begin(), refused.clientSends.end(), std::back_inserter(result.clientSends));
         return true;
     }
     AppendMapBackendSend(result, actionScope, bahamut::ipc::TradeOffer{ status.sessionId, action.tradeTargetName, action.tradeTargetActorId });
+    return true;
+}
+
+bool MapRuntime::ApplyLuaWorldManagerRequestTradeCancel(
+    MapRuntimeResult&             result,
+    const MapLuaRuntimeStatus&    status,
+    const bahamut::ipc::IpcScope& actionScope)
+{
+    MapSession* session = sessions_.GetSession(status.sessionId);
+    if (session != nullptr && session->activeTradeTransaction.has_value())
+    {
+        Inventory().AppendTradeCancelTexts(result.clientSends, *session, kTradeCanceledByPlayerTextId);
+        AppendMapBackendSend(result, actionScope, bahamut::ipc::TradeCancel{ status.sessionId, session->activeTradeTransaction->relationGroupId });
+    }
     return true;
 }
 
@@ -1543,7 +1605,7 @@ bool MapRuntime::ApplyLuaWorldManagerRequestTradeAccept(
     const MapLuaRuntimeAction&    action,
     const bahamut::ipc::IpcScope& actionScope)
 {
-    const MapSession* session = sessions_.GetSession(status.sessionId);
+    MapSession* session = sessions_.GetSession(status.sessionId);
     if (session == nullptr || !session->activeTradeTransaction.has_value() ||
         session->activeTradeTransaction->otherTraderActorId != action.tradeTargetActorId)
     {
@@ -1554,6 +1616,7 @@ bool MapRuntime::ApplyLuaWorldManagerRequestTradeAccept(
     const MapSession* peer = sessions_.GetSession(action.tradeTargetActorId);
     if (peer != nullptr && !tradersShareAreaAndRange(*session, *peer))
     {
+        Inventory().AppendTradeCancelTexts(result.clientSends, *session, kTradeCanceledTextId);
         AppendMapBackendSend(result, actionScope, bahamut::ipc::TradeCancel{ status.sessionId, session->activeTradeTransaction->relationGroupId });
         return true;
     }

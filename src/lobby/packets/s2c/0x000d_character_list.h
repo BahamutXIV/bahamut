@@ -15,13 +15,20 @@ namespace bahamut::protocol::lobby
 inline constexpr std::uint16_t kCharacterListMaxPerPacket   = 2;
 inline constexpr std::size_t   kCharacterListPayloadSize    = 0x3B0;
 inline constexpr std::size_t   kLobbyCharacterNameSize      = 0x20;
-inline constexpr std::size_t   kLobbyCharacterWorldNameSize = 0x0E;
+inline constexpr std::size_t   kLobbyCharacterWorldNameSize = 0x10;
 inline constexpr std::size_t   kCharacterListEntrySize      = 0x1D0;
 inline constexpr std::size_t   kCharacterListSlotCount      = 8;
 
 // Bits of the per-entry options byte.
 inline constexpr std::uint8_t kCharacterRenameRequiredBit = 0x02;
 inline constexpr std::uint8_t kCharacterLegacyBit         = 0x08;
+
+// The client applies a 0x000E reply to the list record with the same key.
+// xivl-decomp:docs/net/lobby-character-operation.md#callback-effects
+[[nodiscard]] constexpr std::uint32_t CharacterSlotKey(std::uint8_t slot)
+{
+    return static_cast<std::uint32_t>(slot) + 1U;
+}
 
 struct CharacterListEntry
 {

@@ -211,6 +211,23 @@ TEST_CASE("Map Lua resolver server time reads the host clock", "[map][map-lua-ru
     BAHAMUT_REQUIRE((seconds != nullptr && *seconds >= before && *seconds <= after), "getServerTime should read the host's UTC second");
 }
 
+TEST_CASE("Map Lua resolver reads guildleve allowances without saving", "[map][map-lua-runtime-resolver]")
+{
+    bahamut::map::MapSession                          session = MakeSession();
+    std::vector<bahamut::map::MapLuaStaticActorEntry> actors;
+    bahamut::map::MapLuaDispatchContext               context{
+        session, session.zoneId, 1, 0, std::span<const bahamut::map::MapLuaStaticActorEntry>(actors), std::span<const bahamut::map::MapLuaStaticActorEntry>(actors), {}, {}, std::nullopt
+    };
+    bahamut::map::MapLuaHandleResolver          resolver(std::move(context));
+    bahamut::db::testing::KeyedFakeDatabase     database;
+    bahamut::db::testing::ScopedDatabaseInstall install(&database);
+    database.onSelect("SELECT allowance, last_boundary_utc FROM chara_guildleve_allowance WHERE character_id = ?", { "allowance", "last_boundary_utc" });
+    const auto    value     = resolver.CallEntityMethod({ session.character->id }, "getGuildleveAllowance", {});
+    const double* allowance = value.has_value() ? std::get_if<double>(&value->value) : nullptr;
+    BAHAMUT_REQUIRE((allowance != nullptr && *allowance == 8.0), "an unsaved character has the initial allowance");
+    BAHAMUT_REQUIRE(database.calls.size() == 1, "the read saves nothing");
+}
+
 TEST_CASE("Map Lua resolver quest transition applies its overlay and reports already applied on repeat", "[map][map-lua-runtime-resolver]")
 {
     bahamut::map::MapSession             session = MakeSession();

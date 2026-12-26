@@ -394,6 +394,11 @@ ArmResult CallEntityScope::CallGuildleveJournalArms() const
         const auto balances = ReadFactionCredits(character->id);
         return balances ? LuaHandleValue(static_cast<double>((*balances)[*faction - 1])) : LuaHandleValue();
     }
+    if (isPlayer && name == "getGuildleveAllowance")
+    {
+        const auto allowance = ReadGuildleveAllowance(character->id, static_cast<std::int64_t>(std::time(nullptr)), ActiveMapSettings().guildleveResetUtcOffsetSeconds);
+        return allowance ? LuaHandleValue(static_cast<double>(*allowance)) : LuaHandleValue();
+    }
     if (isPlayer && name == "hasClaimedGuildleve")
     {
         const auto guildleveId = arguments.size() == 1 ? AsHandleUnsigned<std::uint16_t>(arguments[0]) : std::nullopt;

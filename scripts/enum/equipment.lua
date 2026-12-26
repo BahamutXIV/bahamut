@@ -39,6 +39,12 @@ bahamut.equipmentParameter =
     INTELLIGENCE          = 15007,
     MIND                  = 15008,
     PIETY                 = 15009,
+    FIRE_RESISTANCE       = 15010,
+    ICE_RESISTANCE        = 15011,
+    WIND_RESISTANCE       = 15012,
+    EARTH_RESISTANCE      = 15013,
+    LIGHTNING_RESISTANCE  = 15014,
+    WATER_RESISTANCE      = 15015,
     ACCURACY              = 15016,
     EVASION               = 15017,
     ATTACK_POWER          = 15018,
@@ -48,6 +54,12 @@ bahamut.equipmentParameter =
     HEALING_MAGIC_POTENCY = 15025,
     MAGIC_ACCURACY        = 15028,
     MAGIC_EVASION         = 15029,
+    CRAFTSMANSHIP         = 15030,
+    MAGIC_CRAFTSMANSHIP   = 15031,
+    CONTROL               = 15032,
+    GATHERING             = 15033,
+    OUTPUT                = 15034,
+    PERCEPTION            = 15035,
 }
 
 ---@enum bahamut.appearanceSlot

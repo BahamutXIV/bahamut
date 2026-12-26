@@ -77,6 +77,18 @@ struct PlayerEquipmentBonuses
     std::int32_t criticalHitRating   = 0;
     std::int32_t attackMagicPotency  = 0;
     std::int32_t healingMagicPotency = 0;
+    std::int32_t fireResistance      = 0;
+    std::int32_t iceResistance       = 0;
+    std::int32_t windResistance      = 0;
+    std::int32_t earthResistance     = 0;
+    std::int32_t lightningResistance = 0;
+    std::int32_t waterResistance     = 0;
+    std::int32_t craftsmanship       = 0;
+    std::int32_t magicCraftsmanship  = 0;
+    std::int32_t control             = 0;
+    std::int32_t gathering           = 0;
+    std::int32_t output              = 0;
+    std::int32_t perception          = 0;
 };
 
 // Flat values of the passive stat traits the active base class holds.

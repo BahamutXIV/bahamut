@@ -324,11 +324,16 @@ LobbyDataResponseBuildResult BuildCharaMakeMutationResponse(
     protocol::lobby::CharaCreatorPacket packet;
     packet.sequence      = command.packet.sequence;
     packet.command       = command.packet.command;
-    packet.pid           = mutation.pid;
     packet.cid           = mutation.cid;
     packet.ticket        = 1;
     packet.characterName = mutation.name;
     packet.worldName     = mutation.worldName;
+
+    if (command.action == LobbyCharaMakeAction::Make || command.action == LobbyCharaMakeAction::Rename || command.action == LobbyCharaMakeAction::Delete)
+    {
+        packet.pid  = protocol::lobby::CharacterSlotKey(command.packet.slot);
+        packet.slot = command.packet.slot;
+    }
 
     std::optional<protocol::SubPacket> subPacket =
         protocol::lobby::BuildCharaCreatorPacket(packet, timestamp);

@@ -992,6 +992,47 @@ TEST_CASE("World client session party invite by name dispatches without a sync",
     BAHAMUT_REQUIRE(plan.backendSends.empty(), "party invite by name should not sync before invite result");
 }
 
+// A refusal answers the offering player with one line and creates nothing.
+static void CheckTradeOfferRefused(
+    bahamut::world::WorldClientSessionRegistry& registry,
+    const bahamut::ipc::TradeOffer&             offer,
+    std::uint16_t                               textId)
+{
+    INFO("refusal text " << textId);
+    const auto plan = registry.ApplyBackendTradeOffer(offer);
+    REQUIRE(plan.Succeeded());
+    CHECK(plan.action != bahamut::world::WorldBackendSessionAction::TradeRelationCreated);
+    CHECK(plan.backendSends.empty());
+    REQUIRE(plan.clientPacketSends.size() == 1);
+    CHECK(ContainsGameMessageTextId(plan.clientPacketSends, offer.sessionId, textId));
+}
+
+TEST_CASE("World trade offer refusals tell only the offering player", "[world][trade][world-client-session]")
+{
+    bahamut::world::RouteTable                 routeTable = MakeRouteTable();
+    bahamut::world::WorldClientSessionRegistry registry;
+    StartZoneSession(registry, routeTable, 4200, 193);
+    StartZoneSession(registry, routeTable, 4300, 193);
+    StartZoneSession(registry, routeTable, 4400, 193);
+    StartZoneSession(registry, routeTable, 4500, 184);
+    registry.SetSessionName(4200, "Bahamut Host");
+
+    CheckTradeOfferRefused(registry, { 4200, "", 4200 }, 25043);
+    CheckTradeOfferRefused(registry, { 4200, "Bahamut Host", 0 }, 25043);
+    CheckTradeOfferRefused(registry, { 4200, "Nobody Online", 0 }, 25042);
+    CheckTradeOfferRefused(registry, { 4200, "", 9999 }, 25042);
+    CheckTradeOfferRefused(registry, { 4200, "", 4500 }, 25042);
+
+    REQUIRE(registry.ApplyBackendTradeOffer({ 4300, "", 4400 }).Succeeded());
+    CheckTradeOfferRefused(registry, { 4200, "", 4300 }, 25044);
+    CheckTradeOfferRefused(registry, { 4200, "", 4400 }, 25044);
+    CheckTradeOfferRefused(registry, { 4300, "", 4200 }, 25045);
+    CheckTradeOfferRefused(registry, { 4400, "", 4200 }, 25045);
+    CheckTradeOfferRefused(registry, { 4300, "", 4300 }, 25043);
+
+    CHECK(registry.ApplyBackendTradeOffer({ 9999, "", 4200 }).error == bahamut::world::WorldBackendSessionError::MissingSession);
+}
+
 TEST_CASE("World client session trade offer creates a relation and syncs the map", "[world][world-client-session]")
 {
     bahamut::world::RouteTable                 routeTable = MakeRouteTable();
@@ -1014,7 +1055,7 @@ TEST_CASE("World client session trade offer creates a relation and syncs the map
 
     BAHAMUT_REQUIRE(plan.clientPacketSends.size() >= 2, "trade offer should emit roster/init packets");
     BAHAMUT_REQUIRE((sync != nullptr && sync->sessionId == 4200 && sync->otherActorId == 4300 && sync->relationGroupId != 0), "trade offer should send a start sync to the shared map");
-    BAHAMUT_REQUIRE(registry.ApplyBackendTradeOffer(bahamut::ipc::TradeOffer{ 4200, "", 4300 }).error == bahamut::world::WorldBackendSessionError::InvalidPacket, "trade offer should reject a duplicate world relation");
+    CheckTradeOfferRefused(registry, bahamut::ipc::TradeOffer{ 4200, "", 4300 }, 25045);
 }
 
 TEST_CASE("World client session trade cancel deletes the relation and closes the peer", "[world][world-client-session]")
@@ -1034,7 +1075,7 @@ TEST_CASE("World client session trade cancel deletes the relation and closes the
         registry.ApplyBackendTradeCancel(
             bahamut::ipc::TradeCancel{ 4200, start->relationGroupId + 1 });
     BAHAMUT_REQUIRE((staleRollback.Succeeded() && staleRollback.backendSends.empty() && staleRollback.clientPacketSends.empty()), "a stale map rollback should not cancel the current relation");
-    BAHAMUT_REQUIRE(registry.ApplyBackendTradeOffer(offer).error == bahamut::world::WorldBackendSessionError::InvalidPacket, "a stale map rollback should leave the current relation indexed");
+    CheckTradeOfferRefused(registry, offer, 25045);
 
     bahamut::world::WorldBackendSessionPlan canceled =
         registry.ApplyBackendTradeCancel(bahamut::ipc::TradeCancel{ 4200, start->relationGroupId });
@@ -3884,8 +3925,7 @@ TEST_CASE("World trade accept opens the widget for both traders", "[world][trade
         registry.ApplyBackendTradeAccept(bahamut::ipc::TradeAccept{ 4300, relationId });
     CHECK(repeat.Succeeded());
     CHECK(repeat.clientPacketSends.empty());
-    CHECK(registry.ApplyBackendTradeOffer(bahamut::ipc::TradeOffer{ 4400, "", 4300 }).error ==
-          bahamut::world::WorldBackendSessionError::InvalidPacket);
+    CheckTradeOfferRefused(registry, bahamut::ipc::TradeOffer{ 4400, "", 4300 }, 25044);
     for (std::uint64_t staleId : { relationId + 1, std::uint64_t{ 0 } })
     {
         const auto stale = registry.ApplyBackendTradeCancel(bahamut::ipc::TradeCancel{ 4300, staleId });
@@ -3995,7 +4035,7 @@ TEST_CASE("accepted World trade releases only its original transfer cancel", "[w
     const bahamut::ipc::ZoneTransferDestination destination{ 184, 1, 0, 0, 0, 0 };
     const auto                                  handoff = registry.ApplyBackendWorldRequestZoneChange(IdentifiedZoneRequest(registry, { 4200, destination }), routes);
     REQUIRE(handoff.Succeeded());
-    CHECK_FALSE(registry.ApplyBackendTradeOffer({ 4400, "", 4300 }).Succeeded());
+    CheckTradeOfferRefused(registry, { 4400, "", 4300 }, 25044);
     const auto canceled = registry.ApplyBackendTradeCancel({ 4200, relation });
     REQUIRE(canceled.Succeeded());
     REQUIRE(canceled.backendSends.size() == 2);

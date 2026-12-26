@@ -998,17 +998,17 @@ bahamut.consumableCatalog =
         { kind = 'mod', modifier = 'VITALITY', percent = 14, cap = 40 },
         { kind = 'mod', modifier = 'DEFENSE', percent = 18, cap = 125 },
     } },
-    [3020518] = { family = 'medicine', use = 'none', recast = 220, duration = 40, effects =
+    [3020518] = { family = 'medicine', use = 'attribute', recast = 220, duration = 40, effects =
     {
         { kind = 'mod', modifier = 'DEXTERITY', percent = 22, cap = 20 },
         { kind = 'mod', modifier = 'ACCURACY', percent = 24, cap = 40 },
     } },
-    [3020519] = { family = 'medicine', use = 'none', recast = 230, duration = 40, effects =
+    [3020519] = { family = 'medicine', use = 'attribute', recast = 230, duration = 40, effects =
     {
         { kind = 'mod', modifier = 'DEXTERITY', percent = 18, cap = 30 },
         { kind = 'mod', modifier = 'ACCURACY', percent = 20, cap = 60 },
     } },
-    [3020520] = { family = 'medicine', use = 'none', recast = 240, duration = 40, effects =
+    [3020520] = { family = 'medicine', use = 'attribute', recast = 240, duration = 40, effects =
     {
         { kind = 'mod', modifier = 'DEXTERITY', percent = 14, cap = 40 },
         { kind = 'mod', modifier = 'ACCURACY', percent = 16, cap = 80 },

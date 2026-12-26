@@ -3240,7 +3240,9 @@ class DbToolTests(unittest.TestCase):
             "CREATE TABLE actions (id INTEGER, status_id INTEGER, "
             "status_duration INTEGER, status_chance REAL)"
         )
-        database.execute("INSERT INTO actions VALUES (23294, 0, 0, 0), (23295, 0, 0, 0)")
+        database.execute(
+            "INSERT INTO actions VALUES (23294, 0, 0, 0), (23295, 0, 0, 0)"
+        )
         cursor = database.cursor()
 
         self.assertTrue(module.needs_to_run(cursor))

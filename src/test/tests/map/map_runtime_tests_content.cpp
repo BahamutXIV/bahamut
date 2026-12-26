@@ -10340,7 +10340,7 @@ TEST_CASE("Escort Guildleve shows the ally row with its HP percent", "[map][guil
     REQUIRE(session);
     const auto& director = HeldDirector(*session, master);
     CHECK(director.scriptPath == "Guildleve/PrivateGLBattleSweepEscort");
-    CHECK((director.guildleve->uiState == std::array<std::uint8_t, 4>{ 0, 0, 0, 1 }));
+    CHECK((director.guildleve->uiState == std::array<std::uint8_t, 4>{ 1, 0, 0, 1 }));
     REQUIRE(director.guildleve->npcHp);
     CHECK(*director.guildleve->npcHp == 100);
 

@@ -535,9 +535,15 @@ static EventResultProbe RunEventResultProbe(std::int32_t choice)
     return probe;
 }
 
-// Parks a talk on a client call, answers it with the given kind word and
-// returns what the resumed script read from player:isSceneCancelled().
-static std::optional<double> RunSceneCancelProbe(std::uint32_t kind)
+struct SceneCancelProbe
+{
+    std::optional<double> resumed;
+    std::optional<double> nextStart;
+};
+
+// Parks a talk on a client call, answers it with the given kind word, then talks
+// again. Records player:isSceneCancelled() after the reply and at the next start.
+static SceneCancelProbe RunSceneCancelProbe(std::uint32_t kind)
 {
     bahamut::map::MapSession fixtureSession = MakeSession();
     bahamut::test::TestChar  characterFixture =
@@ -567,10 +573,16 @@ static std::optional<double> RunSceneCancelProbe(std::uint32_t kind)
         !ProcessClientSubPacket(runtime, *eventStart).Succeeded() ||
         !ProcessClientSubPacket(runtime, *eventUpdate).Succeeded())
     {
-        return std::nullopt;
+        return {};
     }
 
-    return host.GetGlobalNumber("SCENE_CANCEL_PROBE_SEEN");
+    SceneCancelProbe probe;
+    probe.resumed = host.GetGlobalNumber("SCENE_CANCEL_PROBE_SEEN");
+    if (host.ClearGlobal("SCENE_CANCEL_PROBE_AT_START").Succeeded() && ProcessClientSubPacket(runtime, *eventStart).Succeeded())
+    {
+        probe.nextStart = host.GetGlobalNumber("SCENE_CANCEL_PROBE_AT_START");
+    }
+    return probe;
 }
 
 // Routes a real packet through a PopulaceStandard-shaped template into the
@@ -1711,10 +1723,11 @@ TEST_CASE("Map runtime derives quest ENPCs after a same-dispatch transition", "[
 
 TEST_CASE("a cancel kind word resumes the script with a cancelled scene", "[map][map-lua-runtime-event]")
 {
-    const std::optional<double> completed = RunSceneCancelProbe(0);
-    const std::optional<double> cancelled = RunSceneCancelProbe(1);
-    BAHAMUT_REQUIRE((completed.has_value() && NearlyEqual(*completed, 0.0)), "a completion reply should not read as cancelled");
-    BAHAMUT_REQUIRE((cancelled.has_value() && NearlyEqual(*cancelled, 1.0)), "kind 1 should resume the script and read as cancelled");
+    const SceneCancelProbe completed = RunSceneCancelProbe(0);
+    const SceneCancelProbe cancelled = RunSceneCancelProbe(1);
+    BAHAMUT_REQUIRE((completed.resumed.has_value() && NearlyEqual(*completed.resumed, 0.0)), "a completion reply should not read as cancelled");
+    BAHAMUT_REQUIRE((cancelled.resumed.has_value() && NearlyEqual(*cancelled.resumed, 1.0)), "kind 1 should resume the script and read as cancelled");
+    BAHAMUT_REQUIRE((cancelled.nextStart.has_value() && NearlyEqual(*cancelled.nextStart, 0.0)), "a new event should not inherit the cancel");
 }
 
 TEST_CASE("Map runtime exposes the event result to content", "[map][map-lua-runtime-event]")

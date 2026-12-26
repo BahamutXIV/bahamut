@@ -94,6 +94,7 @@ enum class MapSessionAction
     FriendStatusRequested,
     PlayerSearchProfileUpdated,
     PlayerSearchRequested,
+    ItemSearchRequested,
     FaqListRequested,
     FaqBodyRequested,
     GMTicketIssuesRequested,

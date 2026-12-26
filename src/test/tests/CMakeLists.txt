@@ -297,6 +297,7 @@ target_sources(bahamut_test
         map/saved_social_tests.cpp
         map/open_world_coffer_tests.cpp
         map/player_search_tests.cpp
+        map/item_search_tests.cpp
         map/packet_trade_command_tests.cpp
         harness/scoped_ipc_fixture.cpp
         map/ipc_live_tests.cpp

@@ -5,6 +5,7 @@
 #include "harness/starter_actions.h"
 #include "inventory/armoire_persistence.h"
 #include "map/map_runtime_inventory.h"
+#include "map/map_runtime_movement.h"
 #include "map_lua_runtime_tests_common.h"
 #include "protocol/game/s2c/0x0196_set_special_event_work.h"
 #include "zone/zone_definitions.h"
@@ -3123,4 +3124,90 @@ TEST_CASE("CompanyShop recovers a lookup-projected officer before admitting the 
     REQUIRE(run.Live().character->gcRankLimsa == 11);
     REQUIRE(ContainsGameMessageWithActorTextId(bought, kGcExchangeSealsText));
     REQUIRE(IsSealDebitThenItem(run.Mutations(), 1, 1000, kGcRankedItem, 1));
+}
+
+TEST_CASE("the market entrance script opens the item search until the next zone change", "[map][search][item-search][map-lua-runtime-shop-bridge]")
+{
+    using namespace bahamut::map;
+    constexpr std::uint32_t kPlayer = 0x100;
+    constexpr std::uint32_t kSword  = 4030001;
+
+    // One player is enough: a seller in the wards is listed in their own search.
+    const std::uint32_t                actorId = MakeNpcActorId(134, 9);
+    bahamut::lua::LuaHost              host(ProjectScriptsRoot());
+    const std::vector<MapLuaItemEntry> items = { { kSword, "Bronze Gladius", "weapon", 1, 0, false, false } };
+    LuaHostMapRuntime                  luaRuntime(
+        host, {}, { MapLuaStaticActorEntry{ actorId, "market_entrance", 1090238, "chara/npc/object/MarketEntrance", "MarketEntrance" } }, items);
+    luaRuntime.SetMobSpawnPoints(ProductionMobSpawnPoints());
+    ZoneRegistry zoneRegistry = MakeZoneRegistry();
+    for (const std::uint32_t id : { 133U, 134U })
+    {
+        ZoneDefinition zone;
+        zone.id        = id;
+        zone.zoneName  = "sea0Town01";
+        zone.regionId  = 101;
+        zone.classPath = "/Area/Zone/ZoneMasterSeaS0";
+        REQUIRE(zoneRegistry.AddZone(std::move(zone)) == ZoneRegistryError::None);
+    }
+    SeededMapRuntime runtime(zoneRegistry, luaRuntime);
+    runtime.SetMobSpawnPoints(ProductionMobSpawnPoints());
+    CharacterCore seed      = *MakeSession().character;
+    seed.id                 = kPlayer;
+    const auto characterRow = bahamut::test::TestChar::Create(std::move(seed));
+    REQUIRE(runtime.ProcessSessionBegin({ kPlayer, true }).Succeeded());
+
+    const auto move = [&](std::uint32_t zoneId)
+    {
+        MapRuntimeResult moved;
+        const bool       ok = runtime.Movement().ChangePlayerZone(moved, kPlayer, zoneId, {}, 3, std::nullopt, 0);
+        INFO("error " << static_cast<int>(moved.error));
+        REQUIRE(ok);
+    };
+    move(134);
+
+    MapSession* session = runtime.Sessions().GetSession(kPlayer);
+    REQUIRE((session && session->character));
+    session->zoneInComplete           = true;
+    session->character->parameters.hp = 100U;
+    session->character->vars.push_back({ "marketDistrict", 1, 0 });
+    CharacterInventoryItem listing{ 1, kSword, 1, 1, std::nullopt, std::nullopt };
+    listing.dealing                   = CharacterItemDealing{};
+    listing.dealing->dealingMode      = kBazaarDealingMode;
+    listing.dealing->dealingTag       = kBazaarDealingTag;
+    listing.dealing->dealingAttached2 = 900;
+    listing.dealing->bazaarMode       = 11;
+    std::erase_if(session->character->itemPackages, [](const auto& package)
+                  {
+                      return package.packageId == kCharacterItemPackageBazaar;
+                  });
+    session->character->itemPackages.push_back({ kCharacterItemPackageBazaar, { listing } });
+
+    // The number of items a text search for the sword lists.
+    const auto found = [&]() -> std::uint32_t
+    {
+        std::vector<std::uint8_t> payload(280, 0);
+        payload[0]             = 202;
+        const std::string text = "gladius";
+        std::copy(text.begin(), text.end(), payload.begin() + 0x18);
+        const auto packet = bahamut::protocol::MakeGameMessageSubPacket(0x01DF, kPlayer, payload);
+        REQUIRE(packet);
+        const auto result = ProcessClientSubPacket(runtime, *packet);
+        REQUIRE(result.Succeeded());
+        REQUIRE(result.clientSends.size() == 3U);
+        return result.clientSends[1].payload[0];
+    };
+
+    CHECK(found() == 0U);
+
+    const auto talk = BuildEventStartPacket(kPlayer, actorId, actorId, 0x410, 0x510, 3, "talkDefault", { 0x0F });
+    REQUIRE(talk);
+    REQUIRE(ProcessClientSubPacket(runtime, *talk).Succeeded());
+    CHECK(found() == 1U);
+
+    move(133);
+    move(134);
+    session = runtime.Sessions().GetSession(kPlayer);
+    REQUIRE(session);
+    session->zoneInComplete = true;
+    CHECK(found() == 0U);
 }

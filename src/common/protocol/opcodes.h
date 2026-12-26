@@ -89,8 +89,14 @@ enum class MapClientOpcode : std::uint16_t
     GMTicketRequest           = 0x01D4,
     GMSupportTicket           = 0x01D5,
     EndGMTicketRequest        = 0x01D6,
+    ItemSearchRetainerRequest = 0x01D7,
+    ItemSearchListRequest     = 0x01D8,
+    ItemSearchPriceRequest    = 0x01D9,
+    ItemSearchHistoryRequest  = 0x01DA,
     PlayerSearchProfile       = 0x01DC,
-    PlayerSearchRequest       = 0x01DD
+    PlayerSearchRequest       = 0x01DD,
+    ItemSearchPurchaseRequest = 0x01DE,
+    ItemSearchTextRequest     = 0x01DF
 };
 
 enum class MapServerOpcode : std::uint16_t
@@ -227,6 +233,7 @@ enum class MapServerOpcode : std::uint16_t
     Unknown0x18A             = 0x018A,
     SetGroupLayoutId         = 0x018B,
     PartyMapMarkerUpdate     = 0x018D,
+    SetRetainerStar          = 0x018E,
     Unknown0x18F             = 0x018F,
     Unknown0x190             = 0x0190,
     Unknown0x191             = 0x0191,

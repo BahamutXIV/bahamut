@@ -72,6 +72,7 @@ namespace bahamut::protocol::map
 {
 
 struct ActorSubStat;
+struct ItemSearchPurchaseRequest;
 
 } // namespace bahamut::protocol::map
 
@@ -3325,6 +3326,12 @@ private:
     [[nodiscard]] bool LootExclusiveBlocked(std::uint32_t characterId, std::uint32_t itemId) const;
     [[nodiscard]] bool ApplyLootListTransfer(MapRuntimeResult& result, MapSession& session, const MapLuaRuntimeParamDecodeResult& input);
     std::uint64_t      partyLootSequence_ = 0U;
+    // Buys from a searched listing. Returns an empty string once saved and published.
+    [[nodiscard]] std::string PurchaseFromItemSearch(std::uint32_t sessionId, const protocol::map::ItemSearchPurchaseRequest& request);
+    // The 0x018E the summoned retainer needs for the searched item, if any.
+    [[nodiscard]] std::optional<protocol::SubPacket> RetainerSearchStar(MapSession& session);
+    // nullopt for any other opcode. Each handled request with a known reply gets it.
+    [[nodiscard]] std::optional<MapRuntimeResult> ProcessItemSearchRequest(const protocol::SubPacket& packet);
 
     struct LootListEntry
     {

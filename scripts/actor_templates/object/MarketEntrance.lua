@@ -98,7 +98,7 @@ entity.onEventStarted = function(player, npc, triggerName)
     local district = bahamut.market.cities[npcCity]
     local wardListStart = district.firstPlaceKey
     local wardListCount = bahamut.market.districtCount
-    local showItemSearchCounter = false
+    local showItemSearchCounter = true
     local worldMaster = getWorldMaster()
 
     if currZone == bahamut.zone.LIMSA_LOMINSA or currZone == bahamut.zone.LIMSA_LOMINSA_230 or currZone == bahamut.zone.GRIDANIA or currZone == bahamut.zone.GRIDANIA_206 or currZone == bahamut.zone.ULDAH or currZone == bahamut.zone.ULDAH_209 then
@@ -106,6 +106,9 @@ entity.onEventStarted = function(player, npc, triggerName)
     elseif currZone == bahamut.zone.MAELSTROM_COMMAND or currZone == bahamut.zone.ADDERS_NEST or currZone == bahamut.zone.HALL_OF_FLAMES then
         gcHQPlaceName = 0 -- If in GC Office, hide office menu option
     end
+
+    -- The map answers item search requests only in the zone that opened the search.
+    player:setLocalVar('itemSearchZone', currZone)
 
     local choice = callClientFunction(player, 'eventPushChoiceAreaOrQuest', exitPlaceName, wardPlaceName, gcHQPlaceName, questAreaName, showItemSearchCounter, bahamut.item.BADERONS_RECOMMENDATION)
 
@@ -117,6 +120,8 @@ entity.onEventStarted = function(player, npc, triggerName)
                 player:sendGameMessage(player, worldMaster, bahamut.gameMessage.MOVING_TO_PLACE, bahamut.messageType.SYSTEM, wardSelect)
                 local playerRot = math.randomFloat(-3.14, 3.14)
                 wait(1)
+                -- Item search shows a seller under this district.
+                player:setCharVar('marketDistrict', wardSelect - wardListStart + 1)
                 bahamut.teleport.toMarketWard(player, npcCity, playerRot)
                 player:sendUserData('attention', worldMaster, '', bahamut.gameMessage.ID_60003, wardSelect)
 

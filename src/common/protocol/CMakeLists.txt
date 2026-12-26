@@ -43,8 +43,14 @@ target_sources(bahamut_common
         game/c2s/0x01d4_gm_ticket_request.cpp
         game/c2s/0x01d5_gm_support_ticket.cpp
         game/c2s/0x01d6_end_gm_ticket_request.cpp
+        game/c2s/0x01d7_item_search_retainer_request.cpp
+        game/c2s/0x01d8_item_search_list_request.cpp
+        game/c2s/0x01d9_item_search_price_request.cpp
+        game/c2s/0x01da_item_search_history_request.cpp
         game/c2s/0x01dc_player_search_profile.cpp
         game/c2s/0x01dd_player_search_request.cpp
+        game/c2s/0x01de_item_search_purchase_request.cpp
+        game/c2s/0x01df_item_search_text_request.cpp
         game/s2c/0x0001_pong.cpp
         game/s2c/0x0002_unknown_0x02.cpp
         game/s2c/0x0003_send_message.cpp
@@ -113,6 +119,7 @@ target_sources(bahamut_common
         game/s2c/0x018a_unknown_0x18a.cpp
         game/s2c/0x018b_set_group_layout_id.cpp
         game/s2c/0x018d_party_map_marker_update.cpp
+        game/s2c/0x018e_set_retainer_star.cpp
         game/s2c/0x0192_send_addiction_limit_message.cpp
         game/s2c/0x0193_set_control_state.cpp
         game/s2c/0x0194_set_grand_company.cpp

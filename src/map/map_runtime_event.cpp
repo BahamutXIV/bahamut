@@ -1471,23 +1471,18 @@ bool MapRuntime::ApplyLuaEventStarted(
                                                           session->currentEventOwner == (kStaticActorIdBase | static_cast<std::uint32_t>(bahamut::Command::ItemTransfer)) ||
                                                           session->currentEventOwner == (kStaticActorIdBase | static_cast<std::uint32_t>(bahamut::Command::ItemWaste))))
     {
-        const auto input       = DecodeLuaParams(session->currentEventLuaParams);
-        const bool partyWindow = HasPartyLootView(session->ActorId());
-        if (partyWindow && input.Succeeded() && !input.arguments.empty() &&
-            input.arguments[0].type == MapLuaRuntimeActionArgumentType::ItemRef &&
-            (input.arguments[0].itemRefPackageId == 5U || input.arguments[0].itemRefPackageId == 4U))
+        const auto input = DecodeLuaParams(session->currentEventLuaParams);
+        if (session->currentEventOwner != (kStaticActorIdBase | static_cast<std::uint32_t>(bahamut::Command::ItemTransfer)) &&
+            input.Succeeded() && !input.arguments.empty() && input.arguments[0].type == MapLuaRuntimeActionArgumentType::ItemRef &&
+            (input.arguments[0].itemRefPackageId == kCharacterItemPackageLoot || input.arguments[0].itemRefPackageId == 5U))
         {
-            const auto& itemRef = input.arguments[0];
-            const auto* listed  = FindCharacterItemPackage(*session->character, kCharacterItemPackageLoot);
-            if (itemRef.itemRefSlot >= PartyLootListedCount(*session))
-            {
-                return ApplyPartyLootCommand(result, *session, input);
-            }
-            // A row at a listed slot belongs to the loot list commands; a stale or missing echo
-            // must not act on whichever item now sits there.
+            // Loot list rows shift, so a stale reply must not act on whichever item now sits there.
             // xivl-client-structs:manifests/player_command_wire_contract.json (finalizer)
-            if (input.arguments.size() == 10U && input.arguments[9].type == MapLuaRuntimeActionArgumentType::Type9 &&
-                (!listed || input.arguments[9].type9Item1 != listed->items[itemRef.itemRefSlot].serverItemId))
+            const auto* listed = FindCharacterItemPackage(*session->character, kCharacterItemPackageLoot);
+            const auto  slot   = input.arguments[0].itemRefSlot;
+            if (!listed || slot >= listed->items.size() ||
+                (input.arguments.size() == 10U && input.arguments[9].type == MapLuaRuntimeActionArgumentType::Type9 &&
+                 input.arguments[9].type9Item1 != listed->items[slot].serverItemId))
             {
                 const auto ended = EndCurrentEvent(sessionId);
                 result.clientSends.insert(result.clientSends.end(), ended.clientSends.begin(), ended.clientSends.end());

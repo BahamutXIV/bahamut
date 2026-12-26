@@ -3123,7 +3123,7 @@
         { "name": "itemIds", "type": "integer[]", "optional": false }
       ],
       "returns": [],
-      "notes": "Releases the talked content coffer's items once, as a mob drop: the party treasure pool, or the player when solo."
+      "notes": "Releases the talked content coffer's items once into loot lists: each to a random admitted member of a confirmed party, else dealt in turn among the party members in the area."
     },
     {
       "owner": "BahamutDirector",

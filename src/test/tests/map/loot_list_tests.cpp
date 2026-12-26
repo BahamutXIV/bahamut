@@ -354,9 +354,9 @@ void LogInZoner(TestApplication& app, TestPlayer& player, std::size_t freeSlots,
 
 // Two party members in one content area. OpenCoffer is the real producer: a talk on a
 // coffer actor runs its Lua template, whose releaseCofferLoot call lists the sender's
-// two items with their hold deadline. A confirmed party of two or more lots on a coffer
-// instead of using loot lists, so Party() only records the roster and OpenCoffer applies
-// it once the sender's list is filled; the transfer command needs just the live party.
+// two items with their hold deadline. A confirmed party of two or more draws a member
+// for each coffer item, so Party() only records the roster and OpenCoffer applies it
+// once the sender's list is filled; the transfer command needs just the live party.
 struct TransferFixture
 {
     TestApplication app;
@@ -405,7 +405,8 @@ struct TransferFixture
         parties.push_back(std::move(sync));
     }
 
-    void OpenCoffer()
+    // Places the coffer on the sender and talks to it.
+    bahamut::test::EventCallResult TalkToCoffer()
     {
         auto* owner = app.Runtime().Sessions().GetSession(kSessionId);
         REQUIRE(owner);
@@ -428,11 +429,17 @@ struct TransferFixture
         coffer.classPath              = "/chara/npc/object/" + cofferClass;
         coffer.className              = cofferClass;
         coffer.registrationGeneration = 1U;
+        coffer.position               = owner->character->position;
         area.spawnedActorIds.push_back(coffer.actorId);
         area.spawnedActors.push_back(std::move(coffer));
         owner->contentAreas.push_back(std::move(area));
 
-        const auto opened = sender.StartEvent(cofferActorId, "talkDefault", 1U);
+        return sender.StartEvent(cofferActorId, "talkDefault", 1U);
+    }
+
+    void OpenCoffer()
+    {
+        const auto opened = TalkToCoffer();
         INFO(opened.errorName);
         REQUIRE(opened.succeeded);
         app.Runtime().RetryNormalLoot();
@@ -695,9 +702,19 @@ TEST_CASE("Zone-in leaves an item without a catalog row in the loot list", "[map
 TEST_CASE("Loot-list transfer gives the exact coffer item to a party member", "[map][loot][inventory][database][loot-list]")
 {
     const auto itemPackage = static_cast<std::uint8_t>(GENERATE(4, 5));
-    INFO("item reference package: " << static_cast<unsigned>(itemPackage));
+    const bool confirmed   = GENERATE(false, true);
+    INFO("item reference package: " << static_cast<unsigned>(itemPackage) << ", confirmed party " << confirmed);
     TransferFixture fixture(bahamut::test::ProductionMapStaticData(), 0U, kSecondCofferItem);
     fixture.Party({ kSessionId, kRecipientSessionId });
+    if (confirmed)
+    {
+        // Both items are drawn to the sender.
+        REQUIRE(fixture.app.Runtime().Social().ProcessPartySync(fixture.parties.front()).Succeeded());
+        fixture.app.Runtime().SetLootListRecipientDraw([](std::size_t)
+                                                       {
+                                                           return std::size_t{ 0U };
+                                                       });
+    }
     fixture.OpenCoffer();
     const auto first = fixture.SenderFirst();
     REQUIRE(first.item.serverItemId != 0U);
@@ -732,11 +749,16 @@ TEST_CASE("Loot-list transfer gives the exact coffer item to a party member", "[
     REQUIRE(session);
     CHECK(session->currentEventName.empty());
 
-    // The gift keeps the coffer's hold deadline, so the recipient's copy auto-sorts out of its list.
+    // The gift keeps the coffer's hold deadline, and the hold sorts it to its new owner.
     CHECK(fixture.app.Runtime().PendingLootListCount() == 2U);
     fixture.app.AdvanceMobTick(NowMillis() + kPastHoldMillis);
     CHECK(LiveLoot(fixture.app, kRecipientSessionId).empty());
     CHECK(LiveLoot(fixture.app, kSessionId).empty());
+    const auto giver    = LoadCharacterCore(kSessionId);
+    const auto receiver = LoadCharacterCore(kRecipientSessionId);
+    REQUIRE((giver.Succeeded() && receiver.Succeeded()));
+    CHECK(HeldOutsideLoot(*receiver.character, kFirstCofferItem) == 1U);
+    CHECK(HeldOutsideLoot(*giver.character, kFirstCofferItem) == 0U);
 }
 
 TEST_CASE("Loot-list transfer refuses a recipient outside the sender party", "[map][loot][inventory][database][loot-list]")
@@ -1093,4 +1115,74 @@ TEST_CASE("Loot-list release lost save reply waits for the owner to return", "[m
     CHECK(HeldOutsideLoot(*loaded.character, kFirstCofferItem) == 1U);
     CHECK(bahamut::test::CountGameMessages(runtime.ProcessDrainPendingSends(kSessionId).clientSends, kYouUnableObtain) == 0U);
     CHECK(runtime.PendingLootListCount() == 0U);
+}
+
+TEST_CASE("Party coffer lists each item with one drawn member once", "[map][loot][inventory][database][loot-list]")
+{
+    TransferFixture fixture(bahamut::test::ProductionMapStaticData(), 0U, kSecondCofferItem);
+    fixture.Party({ kSessionId, kRecipientSessionId });
+    auto& runtime = fixture.app.Runtime();
+    REQUIRE(runtime.Social().ProcessPartySync(fixture.parties.front()).Succeeded());
+    std::vector<std::size_t> counts;
+    runtime.SetLootListRecipientDraw([&counts](std::size_t count)
+                                     {
+                                         counts.push_back(count);
+                                         return std::min<std::size_t>(counts.size() - 1U, count - 1U);
+                                     });
+    fixture.DrainBoth();
+
+    const auto opened = fixture.TalkToCoffer();
+    INFO(opened.errorName);
+    REQUIRE(opened.succeeded);
+    // The header actor of every 25033 a member received.
+    const auto winners = [](const auto& sends, std::vector<std::uint32_t>& out)
+    {
+        for (const auto& send : sends)
+        {
+            const auto view = bahamut::test::ReadGameMessage(send);
+            if (view && view->textId == 25033U)
+            {
+                out.push_back(static_cast<std::uint32_t>(send.payload[0] | (send.payload[1] << 8) | (send.payload[2] << 16) | (send.payload[3] << 24)));
+            }
+        }
+    };
+    std::vector<std::uint32_t> heardBySender;
+    std::vector<std::uint32_t> heardByRecipient;
+    winners(opened.clientSends, heardBySender);
+    winners(runtime.ProcessDrainPendingSends(kSessionId).clientSends, heardBySender);
+    winners(runtime.ProcessDrainPendingSends(kRecipientSessionId).clientSends, heardByRecipient);
+    const std::vector<std::uint32_t> expected{ kSessionId, kRecipientSessionId };
+    CHECK(heardBySender == expected);
+    CHECK(heardByRecipient == expected);
+    CHECK(counts == std::vector<std::size_t>{ 2U, 2U });
+
+    const auto senderList    = SavedLoot(kSessionId);
+    const auto recipientList = SavedLoot(kRecipientSessionId);
+    REQUIRE(senderList.size() == 1U);
+    CHECK(senderList[0].itemId == kFirstCofferItem);
+    REQUIRE(recipientList.size() == 1U);
+    CHECK(recipientList[0].itemId == kSecondCofferItem);
+    CHECK(runtime.PendingLootListCount() == 2U);
+    fixture.app.TrackRuntimeItemIdsForCleanup(kSessionId);
+    fixture.app.TrackRuntimeItemIdsForCleanup(kRecipientSessionId);
+
+    const auto again = fixture.TalkToCoffer();
+    INFO(again.errorName);
+    CHECK(again.succeeded);
+    runtime.RetryNormalLoot();
+    CHECK(counts.size() == 2U);
+    CHECK(SavedLoot(kSessionId).size() == 1U);
+    CHECK(SavedLoot(kRecipientSessionId).size() == 1U);
+
+    // The hold moves each item to its own winner and to nobody else.
+    fixture.app.AdvanceMobTick(NowMillis() + kPastHoldMillis);
+    const auto sender    = LoadCharacterCore(kSessionId);
+    const auto recipient = LoadCharacterCore(kRecipientSessionId);
+    REQUIRE((sender.Succeeded() && recipient.Succeeded()));
+    CHECK(LootCount(*sender.character) == 0U);
+    CHECK(LootCount(*recipient.character) == 0U);
+    CHECK(HeldOutsideLoot(*sender.character, kFirstCofferItem) == 1U);
+    CHECK(HeldOutsideLoot(*sender.character, kSecondCofferItem) == 0U);
+    CHECK(HeldOutsideLoot(*recipient.character, kSecondCofferItem) == 1U);
+    CHECK(HeldOutsideLoot(*recipient.character, kFirstCofferItem) == 0U);
 }

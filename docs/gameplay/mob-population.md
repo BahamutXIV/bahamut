@@ -264,9 +264,38 @@ transaction.
 
 Shared party drops use the same captured rolls. Connected claim participants
 in the same encounter area within 40 yalms are admitted, with direct inclusion
-of the credited killer. The range is CALIBRATION. Each admitted member reserves
-one of ten pending slots. An exclusive item also requires no owned or pending
-copy. Normal inventory capacity is checked at settlement.
+of the credited killer. The range is CALIBRATION. A member with a full loot
+list is not admitted, and an unsaved list grant holds its slot. A Rare or
+single-stack Exclusive item also requires no owned or pending copy.
+
+Each drop goes to the loot list, inventory package 4, of one admitted member
+drawn at random, as its own row. A quantity above the item's stack limit
+splits. A shard, crystal or cluster instead goes to the currency package of
+every admitted member on the crystal roster, at full quantity, with no loot
+list slot required. That roster is the kill's EXP roster: it leaves out KO'd
+members, members more than 10 levels below the highest, and members whose base
+EXP is not positive.
+
+A list drop is announced with `worldMaster` row 25033 (quantity, item, quality,
+receiving member) with that member as header actor, to the member and to every
+member of the group in the member's area. A shard or crystal is announced to
+each member whose grant was saved with row 25034 (quantity, item, quality,
+credited killer). Both use opcode 0x015A (`xivl-captures` capture
+`party_battle_leve.pcapng`, server frames 1748 and 1583). The killer as the
+actor of row 25034 is INFERRED. A drop that nobody can take, or that is full or
+already held when it saves, is lost with a server log line and is not drawn
+again. A save failure or lost reply keeps the same member.
+
+A mob drop in a loot list has no hold. It stays until it is taken, given away,
+thrown away or settled by a zone-in. Take, Get All, Waste and Transfer are the
+stock loot list commands, and
+`xivl-client-scripts:docs/loot-item-ui-contract.md` owns their tuples. A Move
+or Waste that names an empty slot, or whose type-9 item echo
+(`xivl-client-structs:manifests/player_command_wire_contract.json`,
+`finalizer`) does not match the slot, changes nothing.
+
+Saved awards survive a server restart through saved inventory. Unfinished
+normal drops expire when the server process ends.
 
 A trust is a client-less party member, summoned by a quest script or by the
 optional [trust module](../../modules/trust/README.md). It counts in the EXP share divisor and
@@ -284,20 +313,21 @@ the engine's only knowledge of the rule, so a build with no trust content is
 unaffected.
 
 A content coffer releases a fixed loot list (`player:releaseCofferLoot`, used
-by the instance raid clear coffer) into the opener's loot list, inventory
-package 4. The 1.23b client has no lot window for it. Each listed item arrives
-at quantity one. A coffer releases once per content area. Unique items are
-checked when an item leaves the loot list, not when it enters.
+by the instance raid clear coffer) into loot lists, inventory package 4. The
+1.23b client has no lot window for it. Each listed item arrives at quantity
+one. A coffer releases once per content area. In a confirmed party each item,
+shards included, goes to one random admitted member's loot list and is
+announced with row 25033, under the admission rules of a shared drop. Without a
+confirmed party the items are dealt in turn from the opener among the members
+in the content area, and unique items are checked when an item leaves the loot
+list, not when it enters.
 
-The opener takes items with the loot tab's Take or Get All
+The holder takes a coffer item with the loot tab's Take or Get All
 (`ItemMovePackageCommand`). An item not taken within two minutes
-(`kLootListHoldMillis`) is auto-sorted: one random party member among those in
-the content area at release receives it. A solo opener is the only candidate.
-The recipient sees 25047 and the other members present see 25024 (owner gives
-the item to the recipient). If the drawn member is offline, has left the area,
-has a full bag or already holds a copy of a Rare or Exclusive item, the item is
-lost with no second draw: 25028 to the members present, or 25060 to the owner
-when the recipient is gone. These rules are DESIGN.
+(`kLootListHoldMillis`) is auto-sorted to the member who holds it, the new
+holder after a Transfer. That member sees 25047. If their bag is full or they
+already hold a copy of a Rare or Exclusive item, the item is lost with 25028.
+These rules are DESIGN.
 
 Every zone-in, login included, empties the loot list in slot order from the
 first slot. An item moves to the package its id selects when it fits there, and
@@ -306,42 +336,6 @@ that does not fit is discarded with 25108 and then 25026. A Rare or
 single-stack Exclusive item that the character already holds is discarded with
 25026 alone. A stack moves whole or not at all. An item with no catalog row
 stays listed. `src/map/map_runtime_loot_list.cpp` holds these rules.
-
-The stock loot window receives a scoped package-5 projection. Move casts a
-server lot from 1 through 999 and Waste passes. Lots and responses appear in
-chat using normal item presentation. Transfer does not select a recipient.
-The inclusive lot bounds are CALIBRATION.
-`xivl-client-scripts:docs/loot-item-ui-contract.md` owns the client command
-tuples. `xivl-decomp:docs/net/loot-item-presentation.md` owns presentation.
-Replies require the trailing type-9 item-record echo described by
-`xivl-client-structs:manifests/player_command_wire_contract.json`, `finalizer`.
-The echo binds a pending slot to its current session publication.
-
-The loot package holds the member's listed items first and the held party
-offers after them in one list with no gaps. Every change publishes the whole
-package as a replacement, so a resolved offer disappears and later offers move
-up. Offers and listed items share the package's ten slots: a member with ten
-rows is not offered a drop, and a listed add that would pass ten is refused as
-full. A reply names the offer's current slot and its echo, while a reply at a
-listed slot goes to the loot list commands and needs its own item echo.
-`xivl-decomp:docs/net/retainer-item-storage.md` (Refresh and packet ordering)
-and `xivl-client-scripts:docs/loot-item-ui-contract.md` (Main Menu Booty and the
-initial list) back the replacement and the contiguous list. A replacement on the
-player's loot package, a mixed list of listed and offered rows, and the refresh
-of an open loot list widget are unobserved.
-
-Settlement closes responses when every eligible member answers or the response
-window ends. Only connected lotters enter the frozen ranking. Passers and
-nonresponders receive nothing. Equal lots keep one shuffled tie order. A
-confirmed capacity or exclusive-item refusal tries the next original lotter.
-A save failure retains the selected award for retry. Leaving or removal forfeits
-an open drop permanently. Disconnect retains responses and the original
-deadline. Admission, publication and response ownership reside in one map
-runtime. Changes to a retained session's zone do not recheck admission range.
-Window publication after a handoff requires access to that pending-pool owner.
-
-Saved awards survive a server restart through saved inventory. Unfinished
-normal drops expire when the server process ends.
 
 ## Retail KO
 

@@ -66,8 +66,6 @@ bahamut.settings.main =
     NM_AUTO_ATTACK_MULT = 1.0,     -- Scales notorious auto-attacks instead of MOB_AUTO_ATTACK_MULT.
     NM_MAGIC_DAMAGE_MULT = 1.0,    -- Scales notorious monster offensive spell damage.
     NM_HEALING_MULT = 1.0,         -- Scales notorious monster healing spells.
-    -- Response window for newly admitted shared loot.
-    PARTY_LOOT_RESPONSE_SECONDS = 300,
     EXP_RATE = 1.0,              -- Scales battle experience awards.
     FORCE_CAST_OVERRIDE_MS = 0,  -- Replaces each magic cast time; 0 disables it.
     FORCE_CAST_MULT = 1.0,       -- Scales catalog cast times when no override is set.

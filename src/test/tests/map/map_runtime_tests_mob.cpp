@@ -1,10 +1,12 @@
 #include "harness/require.h"
 #include "harness/starter_actions.h"
+#include "harness/test_game_messages.h"
 #include "map/map_runtime_inventory.h"
 #include "map/map_runtime_movement.h"
 #include "map_runtime_tests_common.h"
 
 #include "ability.h"
+#include "actor/static_actors.h"
 #include "actor/status_effect_catalog.h"
 #include "ai/helpers/mob_detection.h"
 #include "battle/body_radius.h"
@@ -7112,7 +7114,7 @@ TEST_CASE("Party loot a solo kill with a full bag holds the reward in the loot l
     CHECK(runtime.PendingNormalLootCount() == 0U);
 }
 
-TEST_CASE("Party loot a party drop with one admitted member still waits for a lot", "[map][party-loot][loot][lua][database][map-runtime-mob]")
+TEST_CASE("Party loot a party drop with one admitted member lists it at once", "[map][party-loot][loot][lua][database][map-runtime-mob]")
 {
     PartyLootMobFixture fixture;
     auto&               runtime = fixture.app.Runtime();
@@ -7126,18 +7128,22 @@ TEST_CASE("Party loot a party drop with one admitted member still waits for a lo
                                   ++draws;
                                   return 0.0;
                               });
+    std::vector<std::size_t> counts;
+    runtime.SetLootListRecipientDraw([&](std::size_t count)
+                                     {
+                                         counts.push_back(count);
+                                         return std::size_t{ 0U };
+                                     });
     KillPartyLootThroughRealAutoAttack(fixture, actor);
     CHECK(draws == 1U);
+    CHECK(counts == std::vector<std::size_t>{ 1U });
     CHECK(fixture.Quantity() == 5U);
-    CHECK(runtime.PendingPartyLootCount() == 1U);
-    REQUIRE(runtime.Social().ProcessPartySync(fixture.publication.party).Succeeded());
-    runtime.RetryNormalLoot();
-    REQUIRE(runtime.DamageMob(actor, fixture.character.CharacterId(), 100000U).Succeeded());
-    CHECK(draws == 1U);
+    CHECK(fixture.Quantity(10007005U, bahamut::map::kCharacterItemPackageLoot) == 1U);
     CHECK(runtime.PendingNormalLootCount() == 0U);
-    runtime.TickPartyLoot(std::numeric_limits<std::uint64_t>::max());
-    CHECK(runtime.PendingPartyLootCount() == 0U);
-    CHECK(fixture.Quantity() == 5U);
+    REQUIRE(runtime.DamageMob(actor, fixture.character.CharacterId(), 100000U).Succeeded());
+    runtime.RetryNormalLoot();
+    CHECK(draws == 1U);
+    CHECK(fixture.Quantity(10007005U, bahamut::map::kCharacterItemPackageLoot) == 1U);
 }
 
 TEST_CASE("Party loot crystal rows require positive base EXP while normal rows remain eligible", "[map][party-loot][loot][lua][database][map-runtime-mob]")
@@ -7377,6 +7383,16 @@ public:
             }
             skinTransaction = true;
         }
+        if (query == std::string(bahamut::map::kInsertCharacterInventoryItemSql) && listOwner != 0U && !params.empty() && ParamAs<std::uint32_t>(params[0]) == listOwner)
+        {
+            ++listInserts;
+            if (failList)
+            {
+                bahamut::db::detail::SetLastErrorNumber(1U);
+                return nullptr;
+            }
+            skinTransaction = true;
+        }
         auto result = real_->Execute(query, params);
         if (query == "COMMIT" && loseNextCommit && result)
         {
@@ -7416,6 +7432,10 @@ public:
     bool          loseNextCommit = false;
     unsigned      skinWrites     = 0U;
     std::uint32_t skinQuantity   = 6U;
+    // A character whose inventory inserts are counted, faulted or lose their reply.
+    std::uint32_t listOwner   = 0U;
+    bool          failList    = false;
+    unsigned      listInserts = 0U;
 
 private:
     bool                   skinTransaction = false;
@@ -7427,47 +7447,47 @@ private:
 namespace
 {
 
-struct PartyLootWindow
+struct PartyLootLine
 {
-    std::uint64_t identity = 0U;
-    std::uint16_t slot     = 0U;
-    std::uint32_t quantity = 0U;
+    std::uint32_t headerActor = 0U;
+    std::uint32_t quantity    = 0U;
+    std::uint32_t itemId      = 0U;
+    std::uint32_t quality     = 0U;
+    std::uint32_t actor       = 0U;
+
+    bool operator==(const PartyLootLine&) const = default;
 };
 
-bool PartyLootChatContains(const bahamut::map::MapRuntimeResult& result, const std::string& expected)
+// The party loot lines of one text id, with the captured envelope checked on each.
+std::vector<PartyLootLine> PartyLootLines(const std::vector<bahamut::protocol::SubPacket>& sends, std::uint16_t textId)
 {
-    return std::any_of(result.clientSends.begin(), result.clientSends.end(), [&](const auto& packet)
-                       {
-                           return packet.GameOpcode() == 0x0003U && packet.payload.size() > 0x24U &&
-                                  std::string(packet.payload.begin() + 0x24U, packet.payload.end()).find(expected) != std::string::npos;
-                       });
-}
-
-struct PartyLootRow
-{
-    std::uint64_t identity = 0U;
-    std::uint16_t slot     = 0U;
-    std::uint32_t itemId   = 0U;
-    std::uint32_t quantity = 0U;
-};
-
-// Item records of one list packet. Records are 0x70 bytes; the X08 form carries its count at 0x380.
-std::vector<PartyLootRow> PartyLootPacketRows(const bahamut::protocol::SubPacket& packet)
-{
-    std::vector<PartyLootRow> rows;
-    const auto                opcode = packet.GameOpcode();
-    const bool                single = opcode == static_cast<std::uint16_t>(bahamut::protocol::MapServerOpcode::InventoryListX01);
-    if (!single && opcode != static_cast<std::uint16_t>(bahamut::protocol::MapServerOpcode::InventoryListX08))
+    using bahamut::map::MapLuaRuntimeActionArgumentType;
+    std::vector<PartyLootLine> lines;
+    for (const auto& send : sends)
     {
-        return rows;
+        const auto view = bahamut::test::ReadGameMessage(send);
+        if (!view || view->textId != textId)
+        {
+            continue;
+        }
+        REQUIRE(send.GameOpcode() == static_cast<std::uint16_t>(bahamut::protocol::MapServerOpcode::GameMessageWithActor4));
+        CHECK(ReadUInt32At(send.payload, 4U) == bahamut::map::kWorldMasterActorId);
+        CHECK(ReadUInt16At(send.payload, 10U) == 0x20U);
+        const auto decoded = bahamut::map::DecodeLuaParams(std::span<const std::uint8_t>(send.payload).subspan(view->paramsOffset));
+        REQUIRE(decoded.Succeeded());
+        REQUIRE(decoded.arguments.size() == 4U);
+        for (std::size_t i = 0U; i < 3U; ++i)
+        {
+            REQUIRE(decoded.arguments[i].type == MapLuaRuntimeActionArgumentType::Number);
+        }
+        REQUIRE(decoded.arguments[3].type == MapLuaRuntimeActionArgumentType::ActorId);
+        lines.push_back({ ReadUInt32At(send.payload, 0U),
+                          static_cast<std::uint32_t>(decoded.arguments[0].numberValue),
+                          static_cast<std::uint32_t>(decoded.arguments[1].numberValue),
+                          static_cast<std::uint32_t>(decoded.arguments[2].numberValue),
+                          decoded.arguments[3].actorId });
     }
-    const std::size_t count = single ? 1U : ReadUInt32At(packet.payload, 0x380U);
-    for (std::size_t i = 0U; i < count; ++i)
-    {
-        const auto base = static_cast<std::uint32_t>(i * 0x70U);
-        rows.push_back({ ReadUInt64At(packet.payload, base), ReadUInt16At(packet.payload, base + 16U), ReadUInt32At(packet.payload, base + 12U), ReadUInt32At(packet.payload, base + 8U) });
-    }
-    return rows;
+    return lines;
 }
 
 bahamut::map::MapRuntimeResult PartyLootRequestPartyPackage(bahamut::map::MapRuntime& runtime, std::uint32_t characterId)
@@ -7490,46 +7510,15 @@ bahamut::map::MapRuntimeResult PartyLootRequestPartyPackage(bahamut::map::MapRun
     return result;
 }
 
-PartyLootWindow PartyLootReadPartyWindow(bahamut::map::MapRuntime& runtime, std::uint32_t characterId)
-{
-    const auto      result    = PartyLootRequestPartyPackage(runtime, characterId);
-    bool            projected = false;
-    bool            partyView = false;
-    PartyLootWindow window;
-    for (const auto& send : result.clientSends)
-    {
-        if (send.GameOpcode() == 0x0146U)
-        {
-            const auto capacity = ReadUInt16At(send.payload, 4U);
-            CHECK((capacity == 10U || capacity == 4U));
-            // The party view is the wire loot package; a closed pool restores the meld request view.
-            CHECK(ReadUInt16At(send.payload, 6U) == (capacity == 10U ? bahamut::map::kCharacterItemPackageLoot : bahamut::map::kCharacterItemPackageMeldRequest));
-            partyView = capacity == 10U;
-            projected = true;
-        }
-        for (const auto& row : PartyLootPacketRows(send))
-        {
-            REQUIRE(projected);
-            REQUIRE(partyView);
-            window.identity = row.identity;
-            window.quantity = row.quantity;
-            CHECK(row.itemId == 10007005U);
-            window.slot = row.slot;
-            CHECK(send.payload[18U] == 0U);
-            CHECK(send.payload[19U] == 0U);
-        }
-    }
-    CHECK(projected);
-    return window;
-}
-
-bahamut::map::MapRuntimeResult PartyLootReply(bahamut::map::MapRuntime& runtime, std::uint32_t characterId, const PartyLootWindow& window, bool pass, bool metadata = true, std::uint32_t command = 0U)
+// The stock Move (to the bag) or Waste tuple for one loot list slot, with the
+// type-9 echo when identity is set. xivl-client-scripts:docs/loot-item-ui-contract.md
+bahamut::map::MapRuntimeResult PartyLootCommand(bahamut::map::MapRuntime& runtime, std::uint32_t characterId, std::size_t slot, std::optional<std::uint64_t> identity, bool waste)
 {
     using namespace bahamut::protocol::game::support;
     std::vector<std::uint8_t> params;
-    AppendLuaItemRef(params, characterId, 0U, static_cast<std::uint8_t>(window.slot), 5U);
-    AppendLuaInt32(params, pass ? 5 : bahamut::map::kCharacterItemPackageNormal);
-    if (pass)
+    AppendLuaItemRef(params, characterId, 0U, static_cast<std::uint8_t>(slot), 5U);
+    AppendLuaInt32(params, waste ? 5 : bahamut::map::kCharacterItemPackageNormal);
+    if (waste)
     {
         for (unsigned i = 2U; i < 9U; ++i)
         {
@@ -7541,15 +7530,15 @@ bahamut::map::MapRuntimeResult PartyLootReply(bahamut::map::MapRuntime& runtime,
         AppendLuaInt32(params, 5);
         AppendLuaNil(params);
         AppendLuaNil(params);
-        AppendLuaInt32(params, static_cast<std::int32_t>(window.quantity));
+        AppendLuaInt32(params, 1);
         AppendLuaNil(params);
         AppendLuaNil(params);
         AppendLuaNil(params);
     }
-    if (metadata)
+    if (identity)
     {
         params.push_back(LUA_PARAM_TYPE9);
-        for (const auto value : { window.identity, std::uint64_t{ 0U } })
+        for (const auto value : { *identity, std::uint64_t{ 0U } })
         {
             for (unsigned i = 8U; i != 0U; --i)
             {
@@ -7558,32 +7547,70 @@ bahamut::map::MapRuntimeResult PartyLootReply(bahamut::map::MapRuntime& runtime,
         }
     }
     AppendLuaEnd(params);
-    const auto packet = BuildEventStartPacket(characterId, characterId, bahamut::map::kStaticActorIdBase | (command != 0U ? command : pass ? 24226U
-                                                                                                                                           : 24223U),
-                                              0U,
-                                              0U,
-                                              0U,
-                                              "commandRequest",
-                                              params);
+    const auto packet = BuildEventStartPacket(characterId, characterId, bahamut::map::kStaticActorIdBase | (waste ? 24226U : 24223U), 0U, 0U, 0U, "commandRequest", params);
     REQUIRE(packet);
     return ProcessClientPacket(runtime, *packet);
 }
 
-std::uint32_t PartyLootSavedSkinQuantity(std::uint32_t characterId)
+std::uint32_t PartyLootHeld(const bahamut::map::CharacterCore& core, std::uint32_t itemId, std::uint16_t packageId)
 {
-    const auto loaded = bahamut::map::LoadCharacterCore(characterId);
-    REQUIRE(loaded.Succeeded());
-    const auto* normal = FindCharacterItemPackage(*loaded.character, bahamut::map::kCharacterItemPackageNormal);
-    REQUIRE(normal);
     std::uint32_t quantity = 0U;
-    for (const auto& item : normal->items)
+    const auto*   package  = FindCharacterItemPackage(core, packageId);
+    if (package)
     {
-        if (item.itemId == 10007005U)
+        for (const auto& item : package->items)
         {
-            quantity += item.quantity;
+            quantity += item.itemId == itemId ? item.quantity : 0U;
         }
     }
     return quantity;
+}
+
+std::uint32_t PartyLootSavedQuantity(std::uint32_t characterId, std::uint32_t itemId, std::uint16_t packageId)
+{
+    const auto loaded = bahamut::map::LoadCharacterCore(characterId);
+    REQUIRE(loaded.Succeeded());
+    return PartyLootHeld(*loaded.character, itemId, packageId);
+}
+
+std::uint32_t PartyLootSavedSkinQuantity(std::uint32_t characterId)
+{
+    return PartyLootSavedQuantity(characterId, 10007005U, bahamut::map::kCharacterItemPackageNormal);
+}
+
+std::vector<bahamut::map::CharacterInventoryItem> PartyLootLiveList(bahamut::map::MapRuntime& runtime, std::uint32_t characterId)
+{
+    const auto* session = runtime.Sessions().GetSession(characterId);
+    REQUIRE((session && session->character));
+    const auto* loot = FindCharacterItemPackage(*session->character, bahamut::map::kCharacterItemPackageLoot);
+    return loot ? loot->items : std::vector<bahamut::map::CharacterInventoryItem>{};
+}
+
+std::vector<std::uint32_t> PartyLootItemIds(const std::vector<bahamut::map::CharacterInventoryItem>& items)
+{
+    std::vector<std::uint32_t> ids;
+    for (const auto& item : items)
+    {
+        ids.push_back(item.itemId);
+    }
+    return ids;
+}
+
+std::vector<std::uint32_t> PartyLootSavedListIds(std::uint32_t characterId)
+{
+    const auto loaded = bahamut::map::LoadCharacterCore(characterId);
+    REQUIRE(loaded.Succeeded());
+    const auto* loot = FindCharacterItemPackage(*loaded.character, bahamut::map::kCharacterItemPackageLoot);
+    return loot ? PartyLootItemIds(loot->items) : std::vector<std::uint32_t>{};
+}
+
+// Saved unstackable rows, one call each.
+void PartyLootSeedListed(bahamut::map::MapRuntime& runtime, std::uint32_t characterId, std::size_t count)
+{
+    for (std::size_t i = 0U; i < count; ++i)
+    {
+        REQUIRE(runtime.Inventory().ItemPackageAddItem(characterId, characterId, bahamut::map::kCharacterItemPackageLoot, 4070001U, 1U, 1U).Succeeded());
+    }
 }
 
 struct PartyLootFixture
@@ -7593,11 +7620,15 @@ struct PartyLootFixture
     PartyLootWorldPublication secondPublication;
     bahamut::ipc::PartySync   party;
     unsigned                  dropDraws = 0U;
-    unsigned                  lotDraws  = 0U;
-    std::uint16_t             nextLot   = 999U;
+    // Candidate counts seen by each recipient draw.
+    std::vector<std::size_t> recipientCounts;
+    // Recipient indexes in draw order, the last one repeating.
+    std::vector<std::size_t> recipients{ 0U };
+    // Selected once: a kill with its own drop list no longer passes the selection.
+    std::vector<std::uint32_t> mobs;
 
-    explicit PartyLootFixture(bool firstFull = false)
-    : first(true, false, firstFull, 50U, firstFull)
+    PartyLootFixture()
+    : first()
     , second(MakePartyLootMobCharacter())
     , secondPublication(MakePartyLootWorldPublication(second))
     , party(first.publication.party)
@@ -7611,11 +7642,12 @@ struct PartyLootFixture
                                       ++dropDraws;
                                       return 0.0;
                                   });
-        runtime.SetPartyLootLotDraw([this]
-                                    {
-                                        ++lotDraws;
-                                        return nextLot;
-                                    });
+        runtime.SetLootListRecipientDraw([this](std::size_t count)
+                                         {
+                                             const auto draw = std::min(recipientCounts.size(), recipients.size() - 1U);
+                                             recipientCounts.push_back(count);
+                                             return recipients[draw];
+                                         });
     }
 
     ~PartyLootFixture()
@@ -7633,13 +7665,32 @@ struct PartyLootFixture
         }
     }
 
-    std::uint32_t Kill(std::size_t index = 0U, double peerOffset = 0.000)
+    std::uint32_t FirstId() const
     {
-        auto&      runtime = first.app.Runtime();
-        const auto mobs    = first.SelectedMobs();
+        return first.character.CharacterId();
+    }
+
+    std::uint32_t SecondId() const
+    {
+        return second.CharacterId();
+    }
+
+    // Kills one mob with the peer beside it. A non-empty drop list replaces the mob's loot.
+    std::uint32_t Kill(std::vector<bahamut::map::data::mobs::LootDrop> drops = {}, std::size_t index = 0U, double peerOffset = 0.000)
+    {
+        auto& runtime = first.app.Runtime();
+        if (mobs.empty())
+        {
+            mobs = first.SelectedMobs();
+        }
         REQUIRE(index < mobs.size());
         const auto actor = mobs[index];
-        auto*      peer  = runtime.Sessions().GetSession(second.CharacterId());
+        if (!drops.empty())
+        {
+            runtime.Mobs().GetOrCreate(actor).loot = std::make_shared<const bahamut::map::data::mobs::LootDefinition>(
+                bahamut::map::data::mobs::LootDefinition{ std::move(drops) });
+        }
+        auto* peer = runtime.Sessions().GetSession(SecondId());
         REQUIRE((peer && peer->character));
         peer->character->position = runtime.Mobs().Get(actor)->position;
         peer->character->position.x += peerOffset;
@@ -7649,254 +7700,312 @@ struct PartyLootFixture
     }
 };
 
-// One package-4 publication bracket: the 0x016D mode byte, the 0x0146 capacity and the rows in order.
-struct PartyLootPublication
-{
-    bool                      found    = false;
-    std::uint8_t              mode     = 0xFFU;
-    std::uint16_t             capacity = 0U;
-    std::vector<PartyLootRow> rows;
-};
-
-PartyLootPublication PartyLootLastPublication(const std::vector<bahamut::protocol::SubPacket>& sends)
-{
-    PartyLootPublication last;
-    PartyLootPublication current;
-    std::uint8_t         mode      = 0xFFU;
-    bool                 inPackage = false;
-    for (const auto& send : sends)
-    {
-        const auto opcode = send.GameOpcode();
-        if (opcode == 0x016DU && !send.payload.empty())
-        {
-            mode = send.payload[0];
-        }
-        else if (opcode == 0x0146U && ReadUInt16At(send.payload, 6U) == bahamut::map::kCharacterItemPackageLoot)
-        {
-            current          = {};
-            current.mode     = mode;
-            current.capacity = ReadUInt16At(send.payload, 4U);
-            inPackage        = true;
-        }
-        else if (opcode == 0x0147U && inPackage)
-        {
-            current.found = true;
-            last          = current;
-            inPackage     = false;
-        }
-        else if (inPackage)
-        {
-            for (const auto& row : PartyLootPacketRows(send))
-            {
-                current.rows.push_back(row);
-            }
-        }
-    }
-    return last;
-}
-
-PartyLootPublication PartyLootReadView(bahamut::map::MapRuntime& runtime, std::uint32_t characterId)
-{
-    return PartyLootLastPublication(PartyLootRequestPartyPackage(runtime, characterId).clientSends);
-}
-
-PartyLootWindow PartyLootRowWindow(const PartyLootRow& row)
-{
-    return { row.identity, row.slot, row.quantity };
-}
-
-void PartyLootSeedListed(bahamut::map::MapRuntime& runtime, std::uint32_t characterId, std::size_t count)
-{
-    auto* session = runtime.Sessions().GetSession(characterId);
-    REQUIRE((session && session->character));
-    auto* loot = FindCharacterItemPackage(*session->character, bahamut::map::kCharacterItemPackageLoot);
-    if (!loot)
-    {
-        session->character->itemPackages.push_back({ bahamut::map::kCharacterItemPackageLoot, {} });
-        loot = FindCharacterItemPackage(*session->character, bahamut::map::kCharacterItemPackageLoot);
-    }
-    for (std::size_t i = 0U; i < count; ++i)
-    {
-        loot->items.push_back({ 8000U + static_cast<std::uint64_t>(i), 4070001U, 1U, 1U });
-    }
-}
-
-std::size_t PartyLootLiveListedCount(bahamut::map::MapRuntime& runtime, std::uint32_t characterId)
-{
-    const auto* session = runtime.Sessions().GetSession(characterId);
-    REQUIRE((session && session->character));
-    const auto* loot = FindCharacterItemPackage(*session->character, bahamut::map::kCharacterItemPackageLoot);
-    return loot ? loot->items.size() : 0U;
-}
+constexpr std::uint32_t kPartySkin     = 10007005U;
+constexpr std::uint32_t kPartySword    = 4030001U; // unstackable
+constexpr std::uint32_t kPartyDoublet  = 8030002U; // unstackable
+constexpr std::uint32_t kPartyFiller   = 8030001U; // unstackable
+constexpr std::uint32_t kPartyRare     = 4030013U;
+constexpr std::uint32_t kPartyShard    = 1000004U;
+constexpr std::uint16_t kPartyListLine = 25033U;
+constexpr std::uint16_t kPartyCrystal  = 25034U;
 
 } // namespace
 
-TEST_CASE("Party loot resolved offer is removed by a mode 2 replacement", "[map][party-loot][lua][database][map-runtime-mob]")
+TEST_CASE("Party loot a party drop goes to one drawn member's loot list", "[map][party-loot][lua][database][map-runtime-mob]")
+{
+    using namespace bahamut::map;
+    const std::size_t drawn = GENERATE(std::size_t{ 0U }, std::size_t{ 1U });
+    INFO("drawn member " << drawn);
+    PartyLootFixture fixture;
+    auto&            runtime = fixture.first.app.Runtime();
+    fixture.recipients       = { drawn };
+    static_cast<void>(runtime.DrainPendingSessionSends(fixture.FirstId()));
+    static_cast<void>(runtime.DrainPendingSessionSends(fixture.SecondId()));
+    fixture.Kill();
+    const auto winner = drawn == 0U ? fixture.FirstId() : fixture.SecondId();
+    const auto other  = drawn == 0U ? fixture.SecondId() : fixture.FirstId();
+
+    CHECK(fixture.dropDraws == 1U);
+    CHECK(fixture.recipientCounts == std::vector<std::size_t>{ 2U });
+    CHECK(PartyLootItemIds(PartyLootLiveList(runtime, winner)) == std::vector<std::uint32_t>{ kPartySkin });
+    CHECK(PartyLootSavedListIds(winner) == std::vector<std::uint32_t>{ kPartySkin });
+    CHECK(PartyLootLiveList(runtime, other).empty());
+    CHECK(PartyLootSavedListIds(other).empty());
+    CHECK(PartyLootSavedSkinQuantity(fixture.FirstId()) == 5U);
+    CHECK(PartyLootSavedSkinQuantity(fixture.SecondId()) == 5U);
+    for (const auto id : { fixture.FirstId(), fixture.SecondId() })
+    {
+        const auto sends = runtime.DrainPendingSessionSends(id);
+        CHECK(PartyLootLines(sends, kPartyListLine) == std::vector<PartyLootLine>{ { winner, 1U, kPartySkin, 1U, winner } });
+        CHECK(bahamut::test::CountGameMessages(sends, 25047U) == 0U);
+        CHECK(bahamut::test::CountGameMessages(sends, 25246U) == 0U);
+    }
+    CHECK(runtime.PendingNormalLootCount() == 0U);
+
+    // A mob drop has no hold, so no later tick releases it.
+    CHECK(runtime.PendingLootListCount() == 0U);
+    runtime.TickLootList(std::numeric_limits<std::uint64_t>::max());
+    CHECK(PartyLootSavedListIds(winner) == std::vector<std::uint32_t>{ kPartySkin });
+}
+
+TEST_CASE("Party loot draws each drop separately", "[map][party-loot][lua][database][map-runtime-mob]")
 {
     PartyLootFixture fixture;
     auto&            runtime = fixture.first.app.Runtime();
-    fixture.Kill();
-    const auto firstId  = fixture.first.character.CharacterId();
-    const auto secondId = fixture.second.CharacterId();
-    const auto first    = PartyLootReadView(runtime, firstId);
-    const auto second   = PartyLootReadView(runtime, secondId);
-    REQUIRE(first.rows.size() == 1U);
-    REQUIRE(second.rows.size() == 1U);
-    REQUIRE(PartyLootReply(runtime, firstId, PartyLootRowWindow(first.rows[0]), true).Succeeded());
-    static_cast<void>(runtime.ProcessDrainPendingSends(firstId));
-    static_cast<void>(runtime.ProcessDrainPendingSends(secondId));
-    REQUIRE(PartyLootReply(runtime, secondId, PartyLootRowWindow(second.rows[0]), true).Succeeded());
-    REQUIRE(runtime.PendingPartyLootCount() == 0U);
+    fixture.recipients       = { 0U, 1U };
+    fixture.Kill({ { kPartySkin, 1U, 100.0 }, { kPartySword, 1U, 100.0 } });
+    CHECK(fixture.recipientCounts == std::vector<std::size_t>{ 2U, 2U });
+    CHECK(PartyLootSavedListIds(fixture.FirstId()) == std::vector<std::uint32_t>{ kPartySkin });
+    CHECK(PartyLootSavedListIds(fixture.SecondId()) == std::vector<std::uint32_t>{ kPartySword });
+    CHECK(PartyLootItemIds(PartyLootLiveList(runtime, fixture.SecondId())) == std::vector<std::uint32_t>{ kPartySword });
+}
+
+TEST_CASE("Party loot gives each listed drop its own row until a zone-in", "[map][party-loot][lua][database][map-runtime-mob]")
+{
+    using namespace bahamut::map;
+    PartyLootFixture fixture;
+    auto&            runtime = fixture.first.app.Runtime();
+    // The last drop is past its stack limit and has to split.
+    fixture.Kill({ { kPartySkin, 1U, 100.0 }, { kPartySkin, 1U, 100.0 }, { kPartySword, 2U, 100.0 } });
+    const std::vector<std::uint32_t> expected{ kPartySkin, kPartySkin, kPartySword, kPartySword };
+    CHECK(PartyLootItemIds(PartyLootLiveList(runtime, fixture.FirstId())) == expected);
+    CHECK(PartyLootSavedListIds(fixture.FirstId()) == expected);
+    CHECK(runtime.PendingNormalLootCount() == 0U);
+
+    const auto packet = BuildZoneInCompletePacket(fixture.FirstId(), 0U, 0xFFFFFFFFU);
+    REQUIRE(packet);
+    REQUIRE(ProcessClientPacket(runtime, *packet).Succeeded());
+    CHECK(PartyLootSavedListIds(fixture.FirstId()).empty());
+    const auto loaded = LoadCharacterCore(fixture.FirstId());
+    REQUIRE(loaded.Succeeded());
+    const auto* normal = FindCharacterItemPackage(*loaded.character, kCharacterItemPackageNormal);
+    REQUIRE(normal);
+    const auto stacks = std::count_if(normal->items.begin(), normal->items.end(), [](const auto& item)
+                                      {
+                                          return item.itemId == kPartySkin;
+                                      });
+    CHECK(stacks == 1);
+    CHECK(PartyLootSavedSkinQuantity(fixture.FirstId()) == 7U);
+}
+
+TEST_CASE("Party loot crystals go to every member who fought, including at the level cap", "[map][party-loot][lua][database][map-runtime-mob]")
+{
+    using namespace bahamut::map;
+    const bool creditedAtCap = GENERATE(false, true);
+    const bool reachesCap    = GENERATE(false, true);
+    INFO("credited level = " << (creditedAtCap ? 50U : 49U) << ", eligible member reaches cap = " << reachesCap);
+    PartyLootFixture fixture;
+    auto&            runtime    = fixture.first.app.Runtime();
+    const auto       firstId    = fixture.FirstId();
+    const auto       secondId   = fixture.SecondId();
+    const auto       eligibleId = creditedAtCap ? secondId : firstId;
+    auto*            eligible   = runtime.Sessions().GetSession(eligibleId);
+    REQUIRE((eligible && eligible->character));
+    auto& character = *eligible->character;
+    REQUIRE(character.classLevels.SetLevelForClassId(character.parameters.mainSkill, 49U));
+    character.parameters.mainSkillLevel = 49U;
+    runtime.SetLevelGrowth(MakeTestLevelGrowth());
+    REQUIRE(character.classExperience.SetExperienceForClassId(character.parameters.mainSkill, reachesCap ? 99999U : 0U));
+    const auto actor                        = fixture.first.SelectedMobs().front();
+    runtime.Mobs().GetOrCreate(actor).level = 50U;
+    static_cast<void>(runtime.DrainPendingSessionSends(firstId));
+    static_cast<void>(runtime.DrainPendingSessionSends(secondId));
+    fixture.Kill({ { kPartyShard, 3U, 100.0 }, { 1000014U, 1U, 0.0 } });
+
+    INFO("each admitted row is rolled once for the party, including the losing crystal row");
+    REQUIRE(fixture.dropDraws == 2U);
+    INFO("the level-up scenario must publish level 50 before admission");
+    REQUIRE(character.classLevels.GetLevelForClassId(character.parameters.mainSkill) == (reachesCap ? 50U : 49U));
+    CHECK(fixture.recipientCounts.empty());
     for (const auto id : { firstId, secondId })
     {
-        const auto cleared = PartyLootLastPublication(runtime.ProcessDrainPendingSends(id).clientSends);
-        REQUIRE(cleared.found);
-        CHECK(cleared.mode == 2U);
-        CHECK(cleared.capacity == 10U);
-        CHECK(cleared.rows.empty());
+        CHECK(PartyLootSavedQuantity(id, kPartyShard, kCharacterItemPackageCurrencyCrystals) == 3U);
+        CHECK(PartyLootSavedListIds(id).empty());
+        CHECK(PartyLootLiveList(runtime, id).empty());
+        const auto sends = runtime.DrainPendingSessionSends(id);
+        CHECK(PartyLootLines(sends, kPartyCrystal) == std::vector<PartyLootLine>{ { firstId, 3U, kPartyShard, 1U, firstId } });
+        CHECK(bahamut::test::CountGameMessages(sends, kPartyListLine) == 0U);
+        CHECK(bahamut::test::CountGameMessages(sends, 25047U) == 0U);
+        CHECK(bahamut::test::CountGameMessages(sends, 25246U) == 0U);
     }
 }
 
-TEST_CASE("Party loot two offers compact after the first resolves", "[map][party-loot][lua][database][map-runtime-mob]")
+TEST_CASE("Party loot crystals skip members the EXP roster excludes", "[map][party-loot][lua][database][map-runtime-mob]")
 {
-    PartyLootFixture fixture;
-    auto&            runtime = fixture.first.app.Runtime();
-    fixture.Kill(0U);
-    fixture.Kill(1U);
-    const auto firstId  = fixture.first.character.CharacterId();
-    const auto secondId = fixture.second.CharacterId();
-    REQUIRE(runtime.PendingPartyLootCount() == 2U);
-    const auto before = PartyLootReadView(runtime, firstId);
-    REQUIRE(before.rows.size() == 2U);
-    CHECK(before.rows[0].slot == 0U);
-    CHECK(before.rows[1].slot == 1U);
-    const auto secondBefore = PartyLootReadView(runtime, secondId);
-    REQUIRE(secondBefore.rows.size() == 2U);
-    REQUIRE(PartyLootReply(runtime, firstId, PartyLootRowWindow(before.rows[0]), true).Succeeded());
-    REQUIRE(PartyLootReply(runtime, secondId, PartyLootRowWindow(secondBefore.rows[0]), true).Succeeded());
-    REQUIRE(runtime.PendingPartyLootCount() == 1U);
-
-    const auto after = PartyLootReadView(runtime, firstId);
-    REQUIRE(after.rows.size() == 1U);
-    CHECK(after.rows[0].slot == 0U);
-    CHECK(after.rows[0].identity == before.rows[1].identity);
-    // A reply that still names the old slot is stale.
-    REQUIRE(PartyLootReply(runtime, firstId, PartyLootRowWindow(before.rows[1]), false).Succeeded());
-    CHECK(fixture.lotDraws == 0U);
-    REQUIRE(PartyLootReply(runtime, firstId, PartyLootRowWindow(after.rows[0]), false).Succeeded());
-    CHECK(fixture.lotDraws == 1U);
-}
-
-TEST_CASE("Party loot offer is placed after persisted loot list items", "[map][party-loot][lua][database][map-runtime-mob]")
-{
-    PartyLootFixture fixture;
-    auto&            runtime     = fixture.first.app.Runtime();
-    const auto       firstId     = fixture.first.character.CharacterId();
-    const auto       secondId    = fixture.second.CharacterId();
-    constexpr auto   kListedItem = 4030010U;
-    REQUIRE(runtime.Inventory().ItemPackageAddItem(firstId, firstId, bahamut::map::kCharacterItemPackageLoot, kListedItem, 1U, 1U).Succeeded());
-    const auto* session = runtime.Sessions().GetSession(firstId);
-    REQUIRE((session && session->character));
-    const auto* loot = FindCharacterItemPackage(*session->character, bahamut::map::kCharacterItemPackageLoot);
-    REQUIRE((loot && loot->items.size() == 1U));
-    const auto listedIdentity = loot->items[0].serverItemId;
-
-    fixture.Kill();
-    const auto view = PartyLootReadView(runtime, firstId);
-    CHECK(view.mode == 2U);
-    CHECK(view.capacity == 10U);
-    REQUIRE(view.rows.size() == 2U);
-    CHECK(view.rows[0].slot == 0U);
-    CHECK(view.rows[0].identity == listedIdentity);
-    CHECK(view.rows[0].itemId == kListedItem);
-    CHECK(view.rows[1].slot == 1U);
-    CHECK(view.rows[1].itemId == 10007005U);
-    // The other member has no listed item, so the offer leads its list.
-    const auto peer = PartyLootReadView(runtime, secondId);
-    REQUIRE(peer.rows.size() == 1U);
-    CHECK(peer.rows[0].slot == 0U);
-
-    CHECK(PartyLootLiveListedCount(runtime, firstId) == 1U);
-    const auto saved = bahamut::map::LoadCharacterCore(firstId);
-    REQUIRE(saved.Succeeded());
-    const auto* savedLoot = FindCharacterItemPackage(*saved.character, bahamut::map::kCharacterItemPackageLoot);
-    REQUIRE((savedLoot && savedLoot->items.size() == 1U));
-    CHECK(savedLoot->items[0].serverItemId == listedIdentity);
-}
-
-TEST_CASE("Party loot window leaves listed rows to the loot list commands", "[map][party-loot][lua][database][map-runtime-mob]")
-{
+    using namespace bahamut::map;
+    const bool knockedOut = GENERATE(false, true);
+    INFO("peer excluded by " << (knockedOut ? "KO" : "level gap"));
     PartyLootFixture fixture;
     auto&            runtime  = fixture.first.app.Runtime();
-    const auto       firstId  = fixture.first.character.CharacterId();
-    const auto       secondId = fixture.second.CharacterId();
-    REQUIRE(runtime.Inventory().ItemPackageAddItem(firstId, firstId, bahamut::map::kCharacterItemPackageLoot, 4030010U, 1U, 1U).Succeeded());
-    fixture.Kill();
-    const auto view = PartyLootReadView(runtime, firstId);
-    REQUIRE(view.rows.size() == 2U);
+    const auto       killerId = fixture.FirstId();
+    const auto       peerId   = fixture.SecondId();
+    runtime.SetLevelGrowth(MakeTestLevelGrowth());
+    const auto setLevel = [&](std::uint32_t id, std::uint16_t level)
+    {
+        auto* member = runtime.Sessions().GetSession(id);
+        REQUIRE((member && member->character));
+        auto& character = *member->character;
+        REQUIRE(character.classLevels.SetLevelForClassId(character.parameters.mainSkill, level));
+        character.parameters.mainSkillLevel = static_cast<std::uint8_t>(level);
+    };
+    setLevel(killerId, 49U);
+    // Lv38 still earns positive base EXP from a Lv50 mob, so only the roster rule removes it.
+    setLevel(peerId, knockedOut ? 49U : 38U);
+    const auto actor                        = fixture.first.SelectedMobs().front();
+    runtime.Mobs().GetOrCreate(actor).level = 50U;
+    auto* peer                              = runtime.Sessions().GetSession(peerId);
+    REQUIRE(peer);
+    if (knockedOut)
+    {
+        peer->playerState = PlayerLifeState::KO;
+    }
+    static_cast<void>(runtime.DrainPendingSessionSends(killerId));
+    static_cast<void>(runtime.DrainPendingSessionSends(peerId));
+    fixture.Kill({ { kPartyShard, 7U, 100.0 } });
 
-    // A wrong echo on a listed row changes nothing.
-    PartyLootWindow wrong = PartyLootRowWindow(view.rows[0]);
-    wrong.identity += 77U;
-    REQUIRE(PartyLootReply(runtime, firstId, wrong, true).Succeeded());
-    CHECK(PartyLootLiveListedCount(runtime, firstId) == 1U);
-    CHECK(runtime.PendingPartyLootCount() == 1U);
-
-    // A listed row's own echo reaches the Waste command while the offer survives.
-    REQUIRE(PartyLootReply(runtime, firstId, PartyLootRowWindow(view.rows[0]), true).Succeeded());
-    CHECK(PartyLootLiveListedCount(runtime, firstId) == 0U);
-    CHECK(runtime.PendingPartyLootCount() == 1U);
-    CHECK(fixture.lotDraws == 0U);
-
-    // The offer row still answers at its own slot and echo.
-    const auto offer = PartyLootReadView(runtime, firstId);
-    REQUIRE(offer.rows.size() == 1U);
-    CHECK(offer.rows[0].identity == view.rows[1].identity);
-    REQUIRE(PartyLootReply(runtime, firstId, PartyLootRowWindow(offer.rows[0]), true).Succeeded());
-    REQUIRE(PartyLootReply(runtime, secondId, PartyLootRowWindow(PartyLootReadView(runtime, secondId).rows.at(0)), true).Succeeded());
-    CHECK(runtime.PendingPartyLootCount() == 0U);
+    CHECK(PartyLootSavedQuantity(killerId, kPartyShard, kCharacterItemPackageCurrencyCrystals) == 7U);
+    CHECK(PartyLootSavedQuantity(peerId, kPartyShard, kCharacterItemPackageCurrencyCrystals) == 0U);
+    CHECK(bahamut::test::CountGameMessages(runtime.DrainPendingSessionSends(killerId), kPartyCrystal) == 1U);
+    CHECK(bahamut::test::CountGameMessages(runtime.DrainPendingSessionSends(peerId), kPartyCrystal) == 0U);
 }
 
-TEST_CASE("Party loot listed removal re-keys held offers", "[map][party-loot][lua][database][map-runtime-mob]")
+TEST_CASE("Party loot admission needs a free loot list slot, except for crystals", "[map][party-loot][lua][database][map-runtime-mob]")
+{
+    using namespace bahamut::map;
+    const bool        bothFull = GENERATE(false, true);
+    const std::size_t drawn    = GENERATE(std::size_t{ 0U }, std::size_t{ 1U });
+    INFO("both full " << bothFull << ", drawn " << drawn);
+    PartyLootFixture fixture;
+    auto&            runtime = fixture.first.app.Runtime();
+    fixture.recipients       = { drawn };
+    PartyLootSeedListed(runtime, fixture.FirstId(), 10U);
+    if (bothFull)
+    {
+        PartyLootSeedListed(runtime, fixture.SecondId(), 10U);
+    }
+    fixture.Kill({ { kPartySkin, 1U, 100.0 }, { kPartyShard, 2U, 100.0 } });
+
+    CHECK(PartyLootSavedListIds(fixture.FirstId()).size() == 10U);
+    const auto secondList = PartyLootSavedListIds(fixture.SecondId());
+    if (bothFull)
+    {
+        CHECK(fixture.recipientCounts.empty());
+        CHECK(secondList.size() == 10U);
+        CHECK(std::count(secondList.begin(), secondList.end(), kPartySkin) == 0);
+    }
+    else
+    {
+        CHECK(fixture.recipientCounts == std::vector<std::size_t>{ 1U });
+        CHECK(secondList == std::vector<std::uint32_t>{ kPartySkin });
+    }
+    CHECK(PartyLootSavedQuantity(fixture.FirstId(), kPartyShard, kCharacterItemPackageCurrencyCrystals) == 2U);
+    CHECK(PartyLootSavedQuantity(fixture.SecondId(), kPartyShard, kCharacterItemPackageCurrencyCrystals) == 2U);
+}
+
+TEST_CASE("Party loot counts unsaved grants against the ten loot list slots", "[map][party-loot][lua][database][map-runtime-mob]")
+{
+    using namespace bahamut::map;
+    const bool firstSaveFails = GENERATE(false, true);
+    INFO("first save fails: " << firstSaveFails);
+    PartyLootFixture fixture;
+    auto&            runtime = fixture.first.app.Runtime();
+    PartyLootSeedListed(runtime, fixture.FirstId(), 9U);
+    PartyLootSeedListed(runtime, fixture.SecondId(), 9U);
+    PartyLootRuntimeSaveObservation observer;
+    observer.listOwner = fixture.FirstId();
+    observer.failList  = firstSaveFails;
+    {
+        bahamut::db::testing::ScopedDatabaseInstall install(&observer);
+        fixture.Kill({ { kPartySkin, 1U, 100.0 }, { kPartySword, 1U, 100.0 }, { kPartyFiller, 1U, 100.0 }, { kPartyDoublet, 1U, 100.0 } });
+    }
+    CHECK(fixture.recipientCounts == std::vector<std::size_t>{ 2U, 1U });
+    CHECK(runtime.PendingNormalLootCount() == (firstSaveFails ? 1U : 0U));
+    runtime.RetryNormalLoot();
+    CHECK(runtime.PendingNormalLootCount() == 0U);
+    const auto first  = PartyLootSavedListIds(fixture.FirstId());
+    const auto second = PartyLootSavedListIds(fixture.SecondId());
+    REQUIRE(first.size() == 10U);
+    REQUIRE(second.size() == 10U);
+    CHECK(first.back() == kPartySkin);
+    CHECK(second.back() == kPartySword);
+}
+
+TEST_CASE("Party loot lists one drop per row up to ten rows", "[map][party-loot][lua][database][map-runtime-mob]")
 {
     PartyLootFixture fixture;
     auto&            runtime = fixture.first.app.Runtime();
-    const auto       firstId = fixture.first.character.CharacterId();
-    REQUIRE(runtime.Inventory().ItemPackageAddItem(firstId, firstId, bahamut::map::kCharacterItemPackageLoot, 4030010U, 1U, 1U).Succeeded());
-    fixture.Kill();
-    const auto view = PartyLootReadView(runtime, firstId);
-    REQUIRE(view.rows.size() == 2U);
-    static_cast<void>(runtime.ProcessDrainPendingSends(firstId));
-
-    const auto wasted = PartyLootReply(runtime, firstId, PartyLootRowWindow(view.rows[0]), true);
-    REQUIRE(wasted.Succeeded());
-    CHECK(PartyLootLiveListedCount(runtime, firstId) == 0U);
-    const auto rekeyed = PartyLootLastPublication(runtime.ProcessDrainPendingSends(firstId).clientSends);
-    REQUIRE(rekeyed.found);
-    CHECK(rekeyed.mode == 2U);
-    CHECK(rekeyed.capacity == 10U);
-    REQUIRE(rekeyed.rows.size() == 1U);
-    CHECK(rekeyed.rows[0].slot == 0U);
-    CHECK(rekeyed.rows[0].identity == view.rows[1].identity);
+    fixture.Kill(std::vector<bahamut::map::data::mobs::LootDrop>(11U, { kPartySkin, 1U, 100.0 }));
+    CHECK(fixture.dropDraws == 11U);
+    CHECK(PartyLootSavedListIds(fixture.FirstId()).size() == 10U);
+    CHECK(PartyLootSavedListIds(fixture.SecondId()).size() == 1U);
+    CHECK(runtime.PendingNormalLootCount() == 0U);
 }
 
-TEST_CASE("Party loot admission counts listed loot items", "[map][party-loot][lua][database][map-runtime-mob]")
+TEST_CASE("Party loot never admits a second copy of a Rare item", "[map][party-loot][lua][database][map-runtime-mob]")
 {
-    const bool       full = GENERATE(false, true);
+    using namespace bahamut::map;
+    const bool unsaved = GENERATE(false, true);
+    INFO("first copy is an unsaved grant: " << unsaved);
     PartyLootFixture fixture;
     auto&            runtime = fixture.first.app.Runtime();
-    for (const auto id : { fixture.first.character.CharacterId(), fixture.second.CharacterId() })
+    const auto       firstId = fixture.FirstId();
+    const auto       copies  = [](std::uint32_t id)
     {
-        PartyLootSeedListed(runtime, id, full ? 10U : 9U);
-    }
-    fixture.Kill();
-    CHECK(runtime.PendingPartyLootCount() == (full ? 0U : 1U));
-    if (!full)
+        return PartyLootSavedQuantity(id, kPartyRare, kCharacterItemPackageLoot) + PartyLootSavedQuantity(id, kPartyRare, kCharacterItemPackageNormal);
+    };
+    PartyLootRuntimeSaveObservation observer;
+    observer.listOwner = firstId;
+    observer.failList  = unsaved;
+    if (!unsaved)
     {
-        const auto view = PartyLootReadView(runtime, fixture.first.character.CharacterId());
-        REQUIRE(view.rows.size() == 10U);
-        CHECK(view.rows[9].itemId == 10007005U);
+        REQUIRE(runtime.Inventory().ItemPackageAddItem(firstId, firstId, kCharacterItemPackageNormal, kPartyRare, 1U, 1U).Succeeded());
     }
+    {
+        bahamut::db::testing::ScopedDatabaseInstall install(&observer);
+        fixture.Kill({ { kPartyRare, 1U, 100.0 } });
+        if (unsaved)
+        {
+            CHECK(runtime.PendingNormalLootCount() == 1U);
+            fixture.Kill({ { kPartyRare, 1U, 100.0 } }, 1U);
+        }
+    }
+    CHECK(fixture.recipientCounts == (unsaved ? std::vector<std::size_t>{ 2U, 1U } : std::vector<std::size_t>{ 1U }));
+    runtime.RetryNormalLoot();
+    CHECK(runtime.PendingNormalLootCount() == 0U);
+    CHECK(copies(firstId) == 1U);
+    CHECK(copies(fixture.SecondId()) == 1U);
+}
+
+TEST_CASE("Party loot a trust and a member out of range are not admitted", "[map][party-loot][trust][lua][database][map-runtime-mob]")
+{
+    using namespace bahamut::map;
+    // 0: the peer is at the range limit. 1: just past it. 2: the peer is a trust.
+    const int mode = GENERATE(0, 1, 2);
+    INFO("mode " << mode);
+    PartyLootFixture fixture;
+    auto&            runtime = fixture.first.app.Runtime();
+    if (mode == 2)
+    {
+        // An unconnected third member keeps this a party of two humans.
+        auto party = fixture.party;
+        party.memberActorIds.push_back(0x12345678U);
+        REQUIRE(runtime.Social().ProcessPartySync(party).Succeeded());
+        auto* trust = runtime.Sessions().GetSession(fixture.SecondId());
+        REQUIRE(trust);
+        trust->isClientless = true;
+    }
+    static_cast<void>(runtime.DrainPendingSessionSends(fixture.SecondId()));
+    fixture.Kill({ { kPartySkin, 1U, 100.0 }, { kPartyShard, 2U, 100.0 } }, 0U, mode == 1 ? 40.001 : 40.000);
+
+    CHECK(fixture.recipientCounts == std::vector<std::size_t>{ mode == 0 ? 2U : 1U });
+    CHECK(PartyLootSavedListIds(fixture.FirstId()) == std::vector<std::uint32_t>{ kPartySkin });
+    CHECK(PartyLootSavedListIds(fixture.SecondId()).empty());
+    CHECK(PartyLootSavedQuantity(fixture.FirstId(), kPartyShard, kCharacterItemPackageCurrencyCrystals) == 2U);
+    CHECK(PartyLootSavedQuantity(fixture.SecondId(), kPartyShard, kCharacterItemPackageCurrencyCrystals) == (mode == 0 ? 2U : 0U));
+    const auto sends = runtime.DrainPendingSessionSends(fixture.SecondId());
+    CHECK(bahamut::test::CountGameMessages(sends, kPartyCrystal) == (mode == 0 ? 1U : 0U));
+    // A member who could not win still hears who did. A trust hears nothing.
+    CHECK(bahamut::test::CountGameMessages(sends, kPartyListLine) == (mode == 2 ? 0U : 1U));
 }
 
 TEST_CASE("normal Waste removes the whole selected stack", "[map][inventory][lua][database][map-runtime-mob]")
@@ -7951,65 +8060,6 @@ TEST_CASE("normal Waste removes the whole selected stack", "[map][inventory][lua
         CHECK(quantityOf(*core, 3920016U) == 99U);
         CHECK(quantityOf(*core, 4070001U) == 1U);
     }
-}
-
-TEST_CASE("Party loot two member stock loot Move and Waste save one winner", "[map][party-loot][lua][database][map-runtime-mob]")
-{
-    PartyLootFixture fixture;
-    auto&            runtime = fixture.first.app.Runtime();
-    fixture.Kill();
-    const auto firstId  = fixture.first.character.CharacterId();
-    const auto secondId = fixture.second.CharacterId();
-    const auto first    = PartyLootReadPartyWindow(runtime, firstId);
-    const auto second   = PartyLootReadPartyWindow(runtime, secondId);
-    REQUIRE(first.identity != 0U);
-    CHECK(second.identity != 0U);
-    REQUIRE(PartyLootReply(runtime, firstId, first, false).Succeeded());
-    CHECK(PartyLootChatContains(runtime.ProcessDrainPendingSends(secondId), "lots 999 on "));
-    CHECK(fixture.lotDraws == 1U);
-    REQUIRE(PartyLootReply(runtime, firstId, first, false).Succeeded());
-    REQUIRE(PartyLootReply(runtime, firstId, first, true).Succeeded());
-    CHECK(fixture.lotDraws == 1U);
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 5U);
-    REQUIRE(PartyLootReply(runtime, secondId, second, true).Succeeded());
-    CHECK(runtime.PendingPartyLootCount() == 0U);
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 6U);
-    CHECK(PartyLootSavedSkinQuantity(secondId) == 5U);
-    CHECK(PartyLootReadPartyWindow(runtime, firstId).identity == 0U);
-    REQUIRE(PartyLootReply(runtime, secondId, second, false).Succeeded());
-    runtime.RetryNormalLoot();
-    CHECK(fixture.lotDraws == 1U);
-    CHECK(fixture.dropDraws == 1U);
-    REQUIRE(runtime.ProcessSessionBegin(fixture.first.publication.begin).Succeeded());
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 6U);
-    const auto* session = runtime.Sessions().GetSession(firstId);
-    REQUIRE((session && session->character));
-    const auto* normal = FindCharacterItemPackage(*session->character, bahamut::map::kCharacterItemPackageNormal);
-    REQUIRE(normal);
-    const auto skin = std::find_if(normal->items.begin(), normal->items.end(), [](const auto& item)
-                                   {
-                                       return item.itemId == 10007005U;
-                                   });
-    REQUIRE(skin != normal->items.end());
-    CHECK(skin->quantity == 6U);
-}
-
-TEST_CASE("Party loot leader with only a trust beside it loots solo", "[map][party-loot][trust][lua][database][map-runtime-mob]")
-{
-    PartyLootFixture fixture;
-    auto&            runtime = fixture.first.app.Runtime();
-    const auto       firstId = fixture.first.character.CharacterId();
-    // The second member is a trust: it never lots, so the party is one human.
-    auto* trust = runtime.Sessions().GetSession(fixture.second.CharacterId());
-    REQUIRE((trust && trust->character));
-    trust->isClientless = true;
-    fixture.Kill();
-    CHECK(PartyLootReadPartyWindow(runtime, firstId).identity == 0U);
-    CHECK(runtime.PendingPartyLootCount() == 0U);
-    CHECK(fixture.lotDraws == 0U);
-    CHECK(fixture.dropDraws == 1U);
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 6U);
-    CHECK(PartyLootSavedSkinQuantity(fixture.second.CharacterId()) == 5U);
 }
 
 TEST_CASE("normal Waste refuses equipped Normal items", "[map][inventory][lua][database][map-runtime-mob]")
@@ -8090,109 +8140,6 @@ TEST_CASE("normal Waste refuses equipped Normal items", "[map][inventory][lua][d
     CHECK(equippedIds(*session->character) == equipmentBefore);
 }
 
-TEST_CASE("Party loot party inventory refusal tries the original next lotter", "[map][party-loot][lua][database][map-runtime-mob]")
-{
-    PartyLootFixture fixture(true);
-    auto&            runtime = fixture.first.app.Runtime();
-    fixture.Kill();
-    const auto firstId  = fixture.first.character.CharacterId();
-    const auto secondId = fixture.second.CharacterId();
-    const auto first    = PartyLootReadPartyWindow(runtime, firstId);
-    const auto second   = PartyLootReadPartyWindow(runtime, secondId);
-    REQUIRE(PartyLootReply(runtime, firstId, first, false).Succeeded());
-    fixture.nextLot = 1U;
-    REQUIRE(PartyLootReply(runtime, secondId, second, false).Succeeded());
-    CHECK(runtime.PendingPartyLootCount() == 0U);
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 0U);
-    CHECK(PartyLootSavedSkinQuantity(secondId) == 6U);
-    CHECK(fixture.lotDraws == 2U);
-    CHECK(fixture.dropDraws == 1U);
-}
-
-TEST_CASE("Party loot party save failure freezes the winner beyond the response deadline", "[map][party-loot][lua][database][map-runtime-mob]")
-{
-    PartyLootFixture fixture;
-    auto&            runtime = fixture.first.app.Runtime();
-    fixture.Kill();
-    const auto firstId  = fixture.first.character.CharacterId();
-    const auto secondId = fixture.second.CharacterId();
-    const auto first    = PartyLootReadPartyWindow(runtime, firstId);
-    const auto second   = PartyLootReadPartyWindow(runtime, secondId);
-    REQUIRE(PartyLootReply(runtime, firstId, first, false).Succeeded());
-    fixture.nextLot = 1U;
-    PartyLootRuntimeSaveObservation observer;
-    observer.failSkin = true;
-    {
-        bahamut::db::testing::ScopedDatabaseInstall install(&observer);
-        REQUIRE(PartyLootReply(runtime, secondId, second, false).Succeeded());
-        runtime.TickPartyLoot(std::numeric_limits<std::uint64_t>::max());
-    }
-    CHECK(observer.skinWrites > 0U);
-    CHECK(runtime.PendingPartyLootCount() == 1U);
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 5U);
-    CHECK(PartyLootSavedSkinQuantity(secondId) == 5U);
-    auto removed           = fixture.party;
-    removed.memberActorIds = { secondId };
-    removed.ownerActorId   = secondId;
-    REQUIRE(runtime.Social().ProcessPartySync(removed).Succeeded());
-    runtime.TickPartyLoot(std::numeric_limits<std::uint64_t>::max());
-    CHECK(runtime.PendingPartyLootCount() == 0U);
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 6U);
-    CHECK(PartyLootSavedSkinQuantity(secondId) == 5U);
-    CHECK(fixture.lotDraws == 2U);
-    CHECK(fixture.dropDraws == 1U);
-}
-
-TEST_CASE("Party loot party reply requires the echoed drop identity after slot reuse", "[map][party-loot][lua][database][map-runtime-mob]")
-{
-    PartyLootFixture fixture;
-    auto&            runtime = fixture.first.app.Runtime();
-    fixture.Kill();
-    const auto firstId  = fixture.first.character.CharacterId();
-    const auto secondId = fixture.second.CharacterId();
-    const auto old      = PartyLootReadPartyWindow(runtime, firstId);
-    REQUIRE(PartyLootReply(runtime, firstId, old, true).Succeeded());
-    REQUIRE(PartyLootReply(runtime, secondId, PartyLootReadPartyWindow(runtime, secondId), true).Succeeded());
-    CHECK(runtime.PendingPartyLootCount() == 0U);
-    fixture.Kill(1U);
-    const auto fresh = PartyLootReadPartyWindow(runtime, firstId);
-    REQUIRE(fresh.identity != old.identity);
-    CHECK(fresh.slot == old.slot);
-    REQUIRE(PartyLootReply(runtime, firstId, old, false).Succeeded());
-    REQUIRE(PartyLootReply(runtime, firstId, fresh, false, false).Succeeded());
-    REQUIRE(PartyLootReply(runtime, firstId, fresh, false, true, 24225U).Succeeded());
-    CHECK(fixture.lotDraws == 0U);
-    REQUIRE(PartyLootReply(runtime, firstId, fresh, false).Succeeded());
-    REQUIRE(PartyLootReply(runtime, secondId, PartyLootReadPartyWindow(runtime, secondId), true).Succeeded());
-    CHECK(fixture.lotDraws == 1U);
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 6U);
-    CHECK(PartyLootSavedSkinQuantity(secondId) == 5U);
-}
-
-TEST_CASE("Party loot party removal and rejoining never restore the original lot", "[map][party-loot][lua][database][map-runtime-mob]")
-{
-    PartyLootFixture fixture;
-    auto&            runtime = fixture.first.app.Runtime();
-    fixture.Kill();
-    const auto firstId  = fixture.first.character.CharacterId();
-    const auto secondId = fixture.second.CharacterId();
-    const auto first    = PartyLootReadPartyWindow(runtime, firstId);
-    REQUIRE(PartyLootReply(runtime, firstId, first, false).Succeeded());
-    auto removed           = fixture.party;
-    removed.memberActorIds = { secondId };
-    removed.ownerActorId   = secondId;
-    REQUIRE(runtime.Social().ProcessPartySync(removed).Succeeded());
-    REQUIRE(runtime.Social().ProcessPartySync(fixture.party).Succeeded());
-    REQUIRE(PartyLootReply(runtime, firstId, first, false).Succeeded());
-    CHECK(fixture.lotDraws == 1U);
-    CHECK(PartyLootReadPartyWindow(runtime, firstId).identity == 0U);
-    fixture.nextLot = 1U;
-    REQUIRE(PartyLootReply(runtime, secondId, PartyLootReadPartyWindow(runtime, secondId), false).Succeeded());
-    CHECK(runtime.PendingPartyLootCount() == 0U);
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 5U);
-    CHECK(PartyLootSavedSkinQuantity(secondId) == 6U);
-}
-
 TEST_CASE("loot-list Take moves the whole selected stack", "[map][loot][inventory][lua][database][map-runtime-mob]")
 {
     using namespace bahamut::map;
@@ -8227,73 +8174,185 @@ TEST_CASE("loot-list Take moves the whole selected stack", "[map][loot][inventor
     CHECK(loot->items.empty());
 }
 
-TEST_CASE("Party loot party disband solo syncs forfeit pending lots", "[map][party-loot][lua][database][map-runtime-mob]")
+TEST_CASE("Party loot leader with only a trust beside it loots solo", "[map][party-loot][trust][lua][database][map-runtime-mob]")
 {
     PartyLootFixture fixture;
     auto&            runtime = fixture.first.app.Runtime();
+    const auto       firstId = fixture.FirstId();
+    // The second member is a trust: it takes no shared drops, so the party is one human.
+    auto* trust = runtime.Sessions().GetSession(fixture.SecondId());
+    REQUIRE((trust && trust->character));
+    trust->isClientless = true;
     fixture.Kill();
-    const auto firstId  = fixture.first.character.CharacterId();
-    const auto secondId = fixture.second.CharacterId();
-    const auto first    = PartyLootReadPartyWindow(runtime, firstId);
-    REQUIRE(PartyLootReply(runtime, firstId, first, false).Succeeded());
-
-    auto solo           = fixture.party;
-    solo.partyGroupId   = fixture.party.partyGroupId + 1U;
-    solo.memberActorIds = { firstId };
-    solo.ownerActorId   = firstId;
-    REQUIRE(runtime.Social().ProcessPartySync(solo).Succeeded());
-    CHECK(PartyLootReadPartyWindow(runtime, firstId).identity == 0U);
-    REQUIRE(PartyLootReply(runtime, firstId, first, false).Succeeded());
-    CHECK(fixture.lotDraws == 1U);
-    CHECK(runtime.PendingPartyLootCount() == 1U);
-
-    solo.sessionId      = secondId;
-    solo.partyGroupId   = fixture.party.partyGroupId + 2U;
-    solo.memberActorIds = { secondId };
-    solo.ownerActorId   = secondId;
-    REQUIRE(runtime.Social().ProcessPartySync(solo).Succeeded());
-    CHECK(runtime.PendingPartyLootCount() == 0U);
-    CHECK(PartyLootReadPartyWindow(runtime, secondId).identity == 0U);
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 5U);
-    CHECK(PartyLootSavedSkinQuantity(secondId) == 5U);
+    CHECK(PartyLootLiveList(runtime, firstId).empty());
+    CHECK(runtime.PendingNormalLootCount() == 0U);
+    CHECK(fixture.recipientCounts.empty());
+    CHECK(fixture.dropDraws == 1U);
+    CHECK(PartyLootSavedSkinQuantity(firstId) == 6U);
+    CHECK(PartyLootSavedSkinQuantity(fixture.SecondId()) == 5U);
 }
 
-TEST_CASE("Party loot party leave with offline remainder forfeits the leaver lot", "[map][party-loot][lua][database][map-runtime-mob]")
+TEST_CASE("Party loot a failed save keeps the winner through a party change", "[map][party-loot][lua][database][map-runtime-mob]")
 {
+    using namespace bahamut::map;
+    // Where the other member is at the retry: 0 in place, 1 in another area, 2 out of the group.
+    const int  peer      = GENERATE(0, 1, 2);
+    const bool lostReply = GENERATE(false, true);
+    INFO("peer " << peer << ", lost reply " << lostReply);
     PartyLootFixture fixture;
-    auto&            runtime = fixture.first.app.Runtime();
-    fixture.Kill();
-    const auto firstId  = fixture.first.character.CharacterId();
-    const auto secondId = fixture.second.CharacterId();
-    const auto first    = PartyLootReadPartyWindow(runtime, firstId);
-    REQUIRE(PartyLootReply(runtime, firstId, first, false).Succeeded());
-    REQUIRE(runtime.ProcessSessionEnd({ secondId, {}, fixture.secondPublication.begin.worldRegistrationGeneration }).Succeeded());
-    REQUIRE(runtime.Sessions().GetSession(secondId) == nullptr);
+    auto&            runtime  = fixture.first.app.Runtime();
+    const auto       firstId  = fixture.FirstId();
+    const auto       winnerId = fixture.SecondId();
+    fixture.recipients        = { 1U };
+    PartyLootRuntimeSaveObservation observer;
+    observer.listOwner      = winnerId;
+    observer.failList       = !lostReply;
+    observer.loseSkinCommit = lostReply;
+    {
+        bahamut::db::testing::ScopedDatabaseInstall install(&observer);
+        fixture.Kill();
+    }
+    CHECK(observer.listInserts == 1U);
+    CHECK(runtime.PendingNormalLootCount() == 1U);
+    CHECK(PartyLootSavedListIds(winnerId).size() == (lostReply ? 1U : 0U));
 
-    auto solo           = fixture.party;
-    solo.partyGroupId   = fixture.party.partyGroupId + 1U;
-    solo.memberActorIds = { firstId };
-    solo.ownerActorId   = firstId;
-    REQUIRE(runtime.Social().ProcessPartySync(solo).Succeeded());
-    CHECK(PartyLootReadPartyWindow(runtime, firstId).identity == 0U);
-    REQUIRE(PartyLootReply(runtime, firstId, first, false).Succeeded());
-    CHECK(fixture.lotDraws == 1U);
-    runtime.TickPartyLoot(std::numeric_limits<std::uint64_t>::max());
-    CHECK(runtime.PendingPartyLootCount() == 0U);
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 5U);
-    CHECK(PartyLootSavedSkinQuantity(secondId) == 5U);
+    auto changed           = fixture.party;
+    changed.memberActorIds = { peer == 2 ? 0x12345678U : firstId };
+    changed.ownerActorId   = changed.memberActorIds.front();
+    REQUIRE(runtime.Social().ProcessPartySync(changed).Succeeded());
+    REQUIRE(runtime.ProcessSessionEnd({ winnerId, {}, fixture.secondPublication.begin.worldRegistrationGeneration }).Succeeded());
+    REQUIRE(runtime.Sessions().GetSession(winnerId) == nullptr);
+    if (peer == 1)
+    {
+        auto* member = runtime.Sessions().GetSession(firstId);
+        REQUIRE((member && member->character));
+        member->character->currentPrivateArea     = "ContentArea";
+        member->character->currentPrivateAreaType = 1U;
+    }
+    static_cast<void>(runtime.DrainPendingSessionSends(firstId));
+
+    runtime.RetryNormalLoot();
+    runtime.RetryNormalLoot();
+    CHECK(runtime.PendingNormalLootCount() == 0U);
+    CHECK(fixture.recipientCounts.size() == 1U);
+    CHECK(fixture.dropDraws == 1U);
+    CHECK(PartyLootSavedListIds(winnerId) == std::vector<std::uint32_t>{ kPartySkin });
+    CHECK(PartyLootSavedListIds(firstId).empty());
+    const auto lines = PartyLootLines(runtime.DrainPendingSessionSends(firstId), kPartyListLine);
+    if (peer == 0)
+    {
+        CHECK(lines == std::vector<PartyLootLine>{ { winnerId, 1U, kPartySkin, 1U, winnerId } });
+    }
+    else
+    {
+        CHECK(lines.empty());
+    }
 }
 
-TEST_CASE("Party loot closed party pool restores the normal meld request projection", "[map][party-loot][lua][database][map-runtime-mob]")
+TEST_CASE("Party loot a winner uses the stock commands and a stale reply moves nothing", "[map][party-loot][loot-list][lua][database][map-runtime-mob]")
+{
+    using namespace bahamut::map;
+    PartyLootFixture fixture;
+    auto&            runtime  = fixture.first.app.Runtime();
+    const auto       firstId  = fixture.FirstId();
+    const auto       secondId = fixture.SecondId();
+    fixture.Kill({ { kPartySkin, 1U, 100.0 }, { kPartySword, 1U, 100.0 }, { kPartyFiller, 1U, 100.0 } });
+    const auto listed = PartyLootLiveList(runtime, firstId);
+    REQUIRE(PartyLootItemIds(listed) == std::vector<std::uint32_t>{ kPartySkin, kPartySword, kPartyFiller });
+    const auto eventEnded = [&]
+    {
+        const auto* session = runtime.Sessions().GetSession(firstId);
+        return session && session->currentEventName.empty();
+    };
+
+    REQUIRE(PartyLootCommand(runtime, firstId, 0U, listed[0].serverItemId, true).Succeeded());
+    CHECK(PartyLootSavedListIds(firstId) == std::vector<std::uint32_t>{ kPartySword, kPartyFiller });
+    CHECK(PartyLootSavedSkinQuantity(firstId) == 5U);
+
+    // The sword has left slot 1, where the filler now sits.
+    for (const bool waste : { false, true })
+    {
+        REQUIRE(PartyLootCommand(runtime, firstId, 1U, listed[1].serverItemId, waste).Succeeded());
+        CHECK(eventEnded());
+        CHECK(PartyLootSavedListIds(firstId) == std::vector<std::uint32_t>{ kPartySword, kPartyFiller });
+        CHECK(PartyLootSavedQuantity(firstId, kPartyFiller, kCharacterItemPackageNormal) == 0U);
+    }
+
+    REQUIRE(PartyLootCommand(runtime, firstId, 0U, listed[1].serverItemId, false).Succeeded());
+    CHECK(eventEnded());
+    CHECK(PartyLootSavedListIds(firstId) == std::vector<std::uint32_t>{ kPartyFiller });
+    CHECK(PartyLootSavedQuantity(firstId, kPartySword, kCharacterItemPackageNormal) == 1U);
+
+    std::vector<std::uint8_t> params;
+    {
+        using namespace bahamut::protocol::game::support;
+        AppendLuaItemRef(params, firstId, 0U, 0U, 5U);
+        AppendLuaInt32(params, 5);
+        AppendLuaInt32(params, 5);
+        AppendLuaNil(params);
+        AppendLuaActor(params, secondId);
+        for (unsigned i = 0U; i < 4U; ++i)
+        {
+            AppendLuaNil(params);
+        }
+        params.push_back(LUA_PARAM_TYPE9);
+        for (const std::uint64_t value : { listed[2].serverItemId, std::uint64_t{ 0U } })
+        {
+            for (int shift = 56; shift >= 0; shift -= 8)
+            {
+                params.push_back(static_cast<std::uint8_t>(value >> shift));
+            }
+        }
+        AppendLuaEnd(params);
+    }
+    const auto transfer = BuildEventStartPacket(firstId, firstId, kStaticActorIdBase | 24225U, 0U, 0U, 0U, "commandContent", params);
+    REQUIRE(transfer);
+    REQUIRE(ProcessClientPacket(runtime, *transfer).Succeeded());
+    CHECK(PartyLootSavedListIds(firstId).empty());
+    CHECK(PartyLootSavedListIds(secondId) == std::vector<std::uint32_t>{ kPartyFiller });
+}
+
+TEST_CASE("Party loot Move and Waste refuse an empty slot or a wrong echo", "[map][party-loot][loot-list][lua][database][map-runtime-mob]")
+{
+    using namespace bahamut::map;
+    const bool waste = GENERATE(false, true);
+    INFO("waste " << waste);
+    PartyLootFixture fixture;
+    auto&            runtime = fixture.first.app.Runtime();
+    const auto       firstId = fixture.FirstId();
+    const auto       refuse  = [&](std::size_t slot, std::optional<std::uint64_t> identity)
+    {
+        INFO("slot " << slot);
+        const auto before = PartyLootSavedListIds(firstId);
+        const auto result = PartyLootCommand(runtime, firstId, slot, identity, waste);
+        CHECK(result.Succeeded());
+        const auto* session = runtime.Sessions().GetSession(firstId);
+        REQUIRE(session);
+        CHECK(session->currentEventName.empty());
+        CHECK(PartyLootSavedListIds(firstId) == before);
+        CHECK(PartyLootSavedSkinQuantity(firstId) == 5U);
+    };
+    auto* session = runtime.Sessions().GetSession(firstId);
+    REQUIRE(session);
+    session->zoneInComplete = true;
+    // Nothing listed yet.
+    refuse(0U, 1U);
+
+    fixture.Kill();
+    const auto listed = PartyLootLiveList(runtime, firstId);
+    REQUIRE(listed.size() == 1U);
+    refuse(0U, listed[0].serverItemId + 77U);
+    refuse(1U, listed[0].serverItemId);
+    refuse(200U, listed[0].serverItemId);
+    refuse(5U, std::nullopt);
+}
+
+TEST_CASE("Party loot leaves the meld request package to its own request", "[map][party-loot][lua][database][map-runtime-mob]")
 {
     PartyLootFixture fixture;
     auto&            runtime = fixture.first.app.Runtime();
+    const auto       firstId = fixture.FirstId();
     fixture.Kill();
-    const auto firstId  = fixture.first.character.CharacterId();
-    const auto secondId = fixture.second.CharacterId();
-    REQUIRE(PartyLootReply(runtime, firstId, PartyLootReadPartyWindow(runtime, firstId), true).Succeeded());
-    REQUIRE(PartyLootReply(runtime, secondId, PartyLootReadPartyWindow(runtime, secondId), true).Succeeded());
-    REQUIRE(runtime.PendingPartyLootCount() == 0U);
 
     auto* session = runtime.Sessions().GetSession(firstId);
     REQUIRE((session && session->character));
@@ -8323,325 +8382,6 @@ TEST_CASE("Party loot closed party pool restores the normal meld request project
     }
     CHECK(foundSet);
     CHECK(foundItem);
-}
-
-TEST_CASE("Party loot closed party save retry releases every other participant slot", "[map][party-loot][lua][database][map-runtime-mob]")
-{
-    PartyLootFixture fixture;
-    auto&            runtime = fixture.first.app.Runtime();
-    fixture.Kill();
-    const auto firstId  = fixture.first.character.CharacterId();
-    const auto secondId = fixture.second.CharacterId();
-    const auto first    = PartyLootReadPartyWindow(runtime, firstId);
-    const auto second   = PartyLootReadPartyWindow(runtime, secondId);
-    REQUIRE(PartyLootReply(runtime, firstId, first, false).Succeeded());
-    fixture.nextLot = 1U;
-    static_cast<void>(runtime.ProcessDrainPendingSends(secondId));
-    PartyLootRuntimeSaveObservation observer;
-    observer.failSkin = true;
-    {
-        bahamut::db::testing::ScopedDatabaseInstall install(&observer);
-        REQUIRE(PartyLootReply(runtime, secondId, second, false).Succeeded());
-        runtime.TickPartyLoot(std::numeric_limits<std::uint64_t>::max());
-        REQUIRE(runtime.PendingPartyLootCount() == 1U);
-        CHECK(PartyLootReadPartyWindow(runtime, firstId).identity == first.identity);
-        CHECK(PartyLootReadPartyWindow(runtime, secondId).identity == 0U);
-        const auto cleared = PartyLootLastPublication(runtime.ProcessDrainPendingSends(secondId).clientSends);
-        REQUIRE(cleared.found);
-        CHECK(cleared.mode == 2U);
-        CHECK(cleared.capacity == 10U);
-        CHECK(cleared.rows.empty());
-
-        fixture.Kill(1U);
-        CHECK(runtime.PendingPartyLootCount() == 2U);
-        CHECK(PartyLootReadPartyWindow(runtime, secondId).slot == second.slot);
-        CHECK(PartyLootReadPartyWindow(runtime, firstId).slot != first.slot);
-    }
-    CHECK(observer.skinWrites > 1U);
-    runtime.TickPartyLoot(std::numeric_limits<std::uint64_t>::max());
-    CHECK(runtime.PendingPartyLootCount() == 0U);
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 6U);
-    CHECK(PartyLootSavedSkinQuantity(secondId) == 5U);
-    CHECK(fixture.lotDraws == 2U);
-}
-
-TEST_CASE("Party loot party disconnect and rebind preserve replies until settlement", "[map][party-loot][lua][database][map-runtime-mob]")
-{
-    const bool       reconnect = GENERATE(false, true);
-    PartyLootFixture fixture;
-    auto&            runtime = fixture.first.app.Runtime();
-    fixture.Kill();
-    const auto firstId  = fixture.first.character.CharacterId();
-    const auto secondId = fixture.second.CharacterId();
-    const auto first    = PartyLootReadPartyWindow(runtime, firstId);
-    REQUIRE(PartyLootReply(runtime, firstId, first, false).Succeeded());
-    REQUIRE(runtime.ProcessSessionEnd({ firstId, {}, fixture.first.publication.begin.worldRegistrationGeneration }).Succeeded());
-    REQUIRE(runtime.Sessions().GetSession(firstId) == nullptr);
-    CHECK(runtime.PendingPartyLootCount() == 1U);
-    if (reconnect)
-    {
-        REQUIRE(runtime.ProcessSessionBegin(fixture.first.publication.begin).Succeeded());
-        REQUIRE(runtime.Social().ProcessPartySync(fixture.party).Succeeded());
-        const auto rebound = PartyLootReadPartyWindow(runtime, firstId);
-        CHECK(rebound.identity != first.identity);
-        REQUIRE(PartyLootReply(runtime, firstId, rebound, false).Succeeded());
-        CHECK(fixture.lotDraws == 1U);
-    }
-    fixture.nextLot = 1U;
-    REQUIRE(PartyLootReply(runtime, secondId, PartyLootReadPartyWindow(runtime, secondId), false).Succeeded());
-    CHECK(runtime.PendingPartyLootCount() == 0U);
-    CHECK(PartyLootSavedSkinQuantity(firstId) == (reconnect ? 6U : 5U));
-    CHECK(PartyLootSavedSkinQuantity(secondId) == (reconnect ? 5U : 6U));
-}
-
-TEST_CASE("Party loot party stale registration cannot answer an unanswered drop", "[map][party-loot][lua][database][map-runtime-mob]")
-{
-    PartyLootFixture fixture;
-    auto&            runtime = fixture.first.app.Runtime();
-    fixture.Kill();
-    const auto firstId  = fixture.first.character.CharacterId();
-    const auto secondId = fixture.second.CharacterId();
-    const auto old      = PartyLootReadPartyWindow(runtime, firstId);
-    REQUIRE(runtime.ProcessSessionBegin(fixture.first.publication.begin).Succeeded());
-    REQUIRE(runtime.Social().ProcessPartySync(fixture.party).Succeeded());
-    REQUIRE(PartyLootReply(runtime, firstId, old, false).Succeeded());
-    CHECK(fixture.lotDraws == 0U);
-    const auto fresh = PartyLootReadPartyWindow(runtime, firstId);
-    REQUIRE(fresh.identity != old.identity);
-    REQUIRE(PartyLootReply(runtime, firstId, old, false).Succeeded());
-    CHECK(fixture.lotDraws == 0U);
-    REQUIRE(PartyLootReply(runtime, firstId, fresh, false).Succeeded());
-    REQUIRE(PartyLootReply(runtime, secondId, PartyLootReadPartyWindow(runtime, secondId), true).Succeeded());
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 6U);
-}
-
-TEST_CASE("Party loot party moving to another zone preserves its pending lot", "[map][party-loot][lua][database][map-runtime-mob]")
-{
-    PartyLootFixture fixture;
-    auto&            runtime = fixture.first.app.Runtime();
-    fixture.Kill();
-    const auto firstId  = fixture.first.character.CharacterId();
-    const auto secondId = fixture.second.CharacterId();
-    const auto first    = PartyLootReadPartyWindow(runtime, firstId);
-    REQUIRE(PartyLootReply(runtime, firstId, first, false).Succeeded());
-    auto* session = runtime.Sessions().GetSession(firstId);
-    REQUIRE((session && session->character));
-    session->zoneId = session->character->currentZoneId = 133U;
-    session->character->position                        = { 1000.000, 0.000, 1000.000, 0.000 };
-    const auto afterZone                                = PartyLootReadPartyWindow(runtime, firstId);
-    CHECK(afterZone.identity == first.identity);
-    REQUIRE(PartyLootReply(runtime, secondId, PartyLootReadPartyWindow(runtime, secondId), true).Succeeded());
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 6U);
-    CHECK(PartyLootSavedSkinQuantity(secondId) == 5U);
-}
-
-TEST_CASE("Party loot party capacity failure never gives an item to a passer", "[map][party-loot][lua][database][map-runtime-mob]")
-{
-    PartyLootFixture fixture(true);
-    auto&            runtime = fixture.first.app.Runtime();
-    fixture.Kill();
-    const auto firstId  = fixture.first.character.CharacterId();
-    const auto secondId = fixture.second.CharacterId();
-    REQUIRE(PartyLootReply(runtime, firstId, PartyLootReadPartyWindow(runtime, firstId), false).Succeeded());
-    REQUIRE(PartyLootReply(runtime, secondId, PartyLootReadPartyWindow(runtime, secondId), true).Succeeded());
-    CHECK(runtime.PendingPartyLootCount() == 0U);
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 0U);
-    CHECK(PartyLootSavedSkinQuantity(secondId) == 5U);
-}
-
-TEST_CASE("Party loot party uncertain save resolves without a second grant or draw", "[map][party-loot][lua][database][map-runtime-mob]")
-{
-    PartyLootFixture fixture;
-    auto&            runtime = fixture.first.app.Runtime();
-    fixture.Kill();
-    const auto firstId  = fixture.first.character.CharacterId();
-    const auto secondId = fixture.second.CharacterId();
-    REQUIRE(PartyLootReply(runtime, firstId, PartyLootReadPartyWindow(runtime, firstId), false).Succeeded());
-    PartyLootRuntimeSaveObservation observer;
-    observer.loseSkinCommit = true;
-    {
-        bahamut::db::testing::ScopedDatabaseInstall install(&observer);
-        REQUIRE(PartyLootReply(runtime, secondId, PartyLootReadPartyWindow(runtime, secondId), true).Succeeded());
-    }
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 6U);
-    CHECK(runtime.PendingPartyLootCount() == 1U);
-    const auto writes = observer.skinWrites;
-    runtime.TickPartyLoot(std::numeric_limits<std::uint64_t>::max());
-    runtime.TickPartyLoot(std::numeric_limits<std::uint64_t>::max());
-    CHECK(runtime.PendingPartyLootCount() == 0U);
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 6U);
-    CHECK(PartyLootSavedSkinQuantity(secondId) == 5U);
-    CHECK(observer.skinWrites == writes);
-    CHECK(fixture.dropDraws == 1U);
-    CHECK(fixture.lotDraws == 1U);
-}
-
-TEST_CASE("Party loot party admission snapshots the calibrated range", "[map][party-loot][lua][database][map-runtime-mob]")
-{
-    const double     distance = GENERATE(40.000, 40.001);
-    PartyLootFixture fixture;
-    auto&            runtime  = fixture.first.app.Runtime();
-    const auto       actor    = fixture.Kill(0U, distance);
-    const auto       firstId  = fixture.first.character.CharacterId();
-    const auto       secondId = fixture.second.CharacterId();
-    const auto       first    = PartyLootReadPartyWindow(runtime, firstId);
-    REQUIRE(first.identity != 0U);
-    if (distance == 40.000)
-    {
-        REQUIRE(PartyLootReadPartyWindow(runtime, secondId).identity != 0U);
-        REQUIRE(PartyLootReply(runtime, secondId, PartyLootReadPartyWindow(runtime, secondId), true).Succeeded());
-    }
-    else
-    {
-        auto* peer = runtime.Sessions().GetSession(secondId);
-        REQUIRE((peer && peer->character));
-        peer->character->position = runtime.Mobs().Get(actor)->position;
-        REQUIRE(runtime.Social().ProcessPartySync(fixture.party).Succeeded());
-        REQUIRE(PartyLootReply(runtime, secondId, first, false).Succeeded());
-        CHECK(fixture.lotDraws == 0U);
-    }
-    REQUIRE(PartyLootReply(runtime, firstId, first, false).Succeeded());
-    CHECK(runtime.PendingPartyLootCount() == 0U);
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 6U);
-    CHECK(PartyLootSavedSkinQuantity(secondId) == 5U);
-}
-
-TEST_CASE("Party loot party admission reserves ten slots without reopening skipped drops", "[map][party-loot][lua][database][map-runtime-mob]")
-{
-    PartyLootFixture fixture;
-    auto&            runtime = fixture.first.app.Runtime();
-    const auto       actor   = fixture.first.SelectedMobs().front();
-    auto             loot    = std::make_shared<bahamut::map::data::mobs::LootDefinition>();
-    loot->drops.assign(11U, { 10007005U, 1U, 100.0 });
-    runtime.Mobs().GetOrCreate(actor).loot = loot;
-    auto* peer                             = runtime.Sessions().GetSession(fixture.second.CharacterId());
-    REQUIRE((peer && peer->character));
-    peer->character->position = runtime.Mobs().Get(actor)->position;
-    KillPartyLootThroughRealAutoAttack(fixture.first, actor);
-    CHECK(fixture.dropDraws == 11U);
-    CHECK(runtime.PendingPartyLootCount() == 10U);
-    const auto firstId  = fixture.first.character.CharacterId();
-    const auto secondId = fixture.second.CharacterId();
-    REQUIRE(PartyLootReply(runtime, firstId, PartyLootReadPartyWindow(runtime, firstId), true).Succeeded());
-    REQUIRE(PartyLootReply(runtime, secondId, PartyLootReadPartyWindow(runtime, secondId), true).Succeeded());
-    CHECK(runtime.PendingPartyLootCount() == 9U);
-    REQUIRE(runtime.Social().ProcessPartySync(fixture.party).Succeeded());
-    CHECK(runtime.PendingPartyLootCount() == 9U);
-    runtime.TickPartyLoot(std::numeric_limits<std::uint64_t>::max());
-    CHECK(runtime.PendingPartyLootCount() == 0U);
-    CHECK(PartyLootSavedSkinQuantity(firstId) == 5U);
-    CHECK(PartyLootSavedSkinQuantity(secondId) == 5U);
-}
-
-TEST_CASE("Party loot party crystals include members at the level cap in either credit ordering", "[map][party-loot][lua][database][map-runtime-mob]")
-{
-    using namespace bahamut::map;
-    const bool creditedAtCap = GENERATE(false, true);
-    const bool reachesCap    = GENERATE(false, true);
-    INFO("credited level = " << (creditedAtCap ? 50U : 49U) << ", eligible member reaches cap = " << reachesCap);
-    PartyLootFixture fixture;
-    auto&            runtime    = fixture.first.app.Runtime();
-    const auto       firstId    = fixture.first.character.CharacterId();
-    const auto       secondId   = fixture.second.CharacterId();
-    const auto       eligibleId = creditedAtCap ? secondId : firstId;
-    const auto       cappedId   = creditedAtCap ? firstId : secondId;
-    auto*            eligible   = runtime.Sessions().GetSession(eligibleId);
-    REQUIRE((eligible && eligible->character));
-    auto& character = *eligible->character;
-    REQUIRE(character.classLevels.SetLevelForClassId(character.parameters.mainSkill, 49U));
-    character.parameters.mainSkillLevel = 49U;
-    runtime.SetLevelGrowth(MakeTestLevelGrowth());
-    REQUIRE(character.classExperience.SetExperienceForClassId(character.parameters.mainSkill, reachesCap ? 99999U : 0U));
-    const auto actor = fixture.first.SelectedMobs().front();
-    auto&      mob   = runtime.Mobs().GetOrCreate(actor);
-    mob.level        = 50U;
-    mob.loot         = std::make_shared<const data::mobs::LootDefinition>(data::mobs::LootDefinition{
-        { { 10007005U, 1U, 100.0 }, { 1000004U, 7U, 100.0 }, { 1000014U, 1U, 0.0 } } });
-    auto* peer       = runtime.Sessions().GetSession(secondId);
-    REQUIRE((peer && peer->character));
-    peer->character->position = mob.position;
-    peer->zoneInComplete      = true;
-    KillPartyLootThroughRealAutoAttack(fixture.first, actor);
-
-    INFO("each admitted row is rolled once for the party, including the losing crystal row");
-    REQUIRE(fixture.dropDraws == 3U);
-    INFO("the level-up scenario must publish level 50 before pool admission");
-    REQUIRE(character.classLevels.GetLevelForClassId(character.parameters.mainSkill) == (reachesCap ? 50U : 49U));
-    for (const auto id : { eligibleId, cappedId })
-    {
-        INFO("loot window for actor " << id);
-        std::vector<std::uint32_t> items;
-        const auto                 window = PartyLootRequestPartyPackage(runtime, id);
-        for (const auto& packet : window.clientSends)
-        {
-            for (const auto& row : PartyLootPacketRows(packet))
-            {
-                items.push_back(row.itemId);
-            }
-        }
-        std::sort(items.begin(), items.end());
-        INFO("both members see the normal row and the winning crystal; the level cap removes EXP, not crystals");
-        REQUIRE(items == std::vector<std::uint32_t>{ 1000004U, 10007005U });
-    }
-}
-
-TEST_CASE("Party loot party crystals exclude members the EXP roster excludes", "[map][party-loot][lua][database][map-runtime-mob]")
-{
-    using namespace bahamut::map;
-    const bool knockedOut = GENERATE(false, true);
-    INFO("peer excluded by " << (knockedOut ? "KO" : "level gap"));
-    PartyLootFixture fixture;
-    auto&            runtime  = fixture.first.app.Runtime();
-    const auto       killerId = fixture.first.character.CharacterId();
-    const auto       peerId   = fixture.second.CharacterId();
-    runtime.SetLevelGrowth(MakeTestLevelGrowth());
-    const auto setLevel = [&](std::uint32_t id, std::uint16_t level)
-    {
-        auto* member = runtime.Sessions().GetSession(id);
-        REQUIRE((member && member->character));
-        auto& character = *member->character;
-        REQUIRE(character.classLevels.SetLevelForClassId(character.parameters.mainSkill, level));
-        character.parameters.mainSkillLevel = static_cast<std::uint8_t>(level);
-    };
-    setLevel(killerId, 49U);
-    // Lv38 still earns positive base EXP from a Lv50 mob, so only the roster rule removes it.
-    setLevel(peerId, knockedOut ? 49U : 38U);
-    const auto actor = fixture.first.SelectedMobs().front();
-    auto&      mob   = runtime.Mobs().GetOrCreate(actor);
-    mob.level        = 50U;
-    mob.loot         = std::make_shared<const data::mobs::LootDefinition>(data::mobs::LootDefinition{
-        { { 10007005U, 1U, 100.0 }, { 1000004U, 7U, 100.0 }, { 1000014U, 1U, 0.0 } } });
-    auto* peer       = runtime.Sessions().GetSession(peerId);
-    REQUIRE((peer && peer->character));
-    peer->character->position = mob.position;
-    peer->zoneInComplete      = true;
-    if (knockedOut)
-    {
-        peer->playerState = PlayerLifeState::KO;
-    }
-    KillPartyLootThroughRealAutoAttack(fixture.first, actor);
-    // Revive before opening the window so only kill-time eligibility decides the crystal.
-    peer->playerState = PlayerLifeState::Normal;
-
-    for (const auto id : { killerId, peerId })
-    {
-        INFO("loot window for actor " << id);
-        std::vector<std::uint32_t> items;
-        const auto                 window = PartyLootRequestPartyPackage(runtime, id);
-        for (const auto& packet : window.clientSends)
-        {
-            for (const auto& row : PartyLootPacketRows(packet))
-            {
-                items.push_back(row.itemId);
-            }
-        }
-        std::sort(items.begin(), items.end());
-        INFO("both members retain the normal row and only the EXP-roster member sees the crystal");
-        const std::vector<std::uint32_t> expected = id == killerId
-                                                        ? std::vector<std::uint32_t>{ 1000004U, 10007005U }
-                                                        : std::vector<std::uint32_t>{ 10007005U };
-        REQUIRE(items == expected);
-    }
 }
 
 TEST_CASE("Party loot fixed quantities and multiple captured wins survive save retry without draws", "[map][party-loot][loot][lua][database][map-runtime-mob]")

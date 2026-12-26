@@ -204,7 +204,6 @@ set(BAHAMUT_NATIVE_TEST_SOURCES
     map/map_runtime_tests_login.cpp
     map/map_runtime_tests_lord_errant_capture.cpp
     map/map_runtime_tests_mob.cpp
-    map/party_loot_tests.cpp
     map/map_runtime_tests_quest.cpp
     map/map_runtime_tests_quest_gate.cpp
     map/map_admission_barrier_tests.cpp

@@ -122,14 +122,6 @@ and active are capped at native 25.5. NPC movement retains its authored bands.
 The override follows its existing session lifetime. Loading settings does not
 clear a live override or add cross-session persistence.
 
-## Party loot
-
-`main.PARTY_LOOT_RESPONSE_SECONDS` sets the response window for newly admitted
-shared drops. Its default is 300 seconds, a Bahamut policy value rather than retail evidence. It accepts a positive
-uint32 integer and can be overridden with
-`BAHAMUT_MAIN_PARTY_LOOT_RESPONSE_SECONDS`. Existing drops retain their deadline.
-The [mob loot contract](../gameplay/mob-population.md) describes settlement.
-
 ## Weather rotation
 
 Scheduled weather comes from `data/regions/*/weather_rotation.yaml`, not from a

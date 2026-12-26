@@ -759,13 +759,24 @@ bool MapRuntime::RetryNormalLootRecord(const std::shared_ptr<NormalLootRecord>& 
                     AppendPendingSessionSends(session->sessionId, std::move(message.clientSends));
                 }
             }
-            else if (record->lootListAward)
+            // Solo mob drops, unlike party awards and fixed coffer grants.
+            else if (record->lootListAward || (!record->partyAward && !record->refusePartial && crafting::IsCrystalIngredient(change.item.itemId)))
             {
                 // 25047 "You obtain <qty> <item>.": quantity, item and quality.
                 constexpr std::uint16_t kObtainLootItem = 25047;
                 if (const auto params = EncodeThreeNumberLuaParams(change.item.quantity - before, change.item.itemId, change.item.quality))
                 {
                     auto message = SendGameMessage(session->sessionId, kWorldMasterActorId, kWorldMasterActorId, kObtainLootItem, protocol::map::kMessageTypeSystem, *params);
+                    AppendPendingSessionSends(session->sessionId, std::move(message.clientSends));
+                }
+            }
+            else if (!record->partyAward && !record->refusePartial)
+            {
+                // xivl-captures:derived/payload_samples.json, 0x015A 33927: item, quality, quantity.
+                constexpr std::uint16_t kObtainDropItem = 33927;
+                if (const auto params = EncodeThreeNumberLuaParams(change.item.itemId, change.item.quality, change.item.quantity - before))
+                {
+                    auto message = SendGameMessage(session->sessionId, kWorldMasterActorId, kWorldMasterActorId, kObtainDropItem, protocol::map::kMessageTypeSystem, *params);
                     AppendPendingSessionSends(session->sessionId, std::move(message.clientSends));
                 }
             }

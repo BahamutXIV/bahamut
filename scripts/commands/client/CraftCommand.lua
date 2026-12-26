@@ -835,7 +835,7 @@ local function completeCraft(
     end
 
     player:sendGameMessage(getWorldMaster(), bahamut.gameMessage.ITEM_CREATED,
-        bahamut.messageType.SYSTEM, player, resultItemId, grantedQuality, recipe.resultQuantity)
+        bahamut.messageType.SYNTHESIS, player, resultItemId, grantedQuality, recipe.resultQuantity)
     player:playCraftingCompletion(true, resultQuality == 2)
 
     if localAttempt ~= nil then
@@ -1355,7 +1355,7 @@ function commandObject.onEventStarted(
                             if dyed then
                                 player:sendGameMessage(worldMaster,
                                     bahamut.gameMessage.ITEM_CREATED,
-                                    bahamut.messageType.SYSTEM, player,
+                                    bahamut.messageType.SYNTHESIS, player,
                                     chosenRecipe.resultItemID, equipQuality, 1)
                                 player:addRecentRecipe(chosenRecipe.id)
                                 player:addAwardedRecipe(chosenRecipe.id)

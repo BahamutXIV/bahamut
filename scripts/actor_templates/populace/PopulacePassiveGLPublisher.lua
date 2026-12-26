@@ -5,6 +5,10 @@
 ---@type BahamutActorScript
 local entity = {}
 
+-- worldMaster rows sent around an accept: 50152 names the leve, 50141 the remaining allowance.
+local MSG_LEVE_ACCEPTED = 50152
+local MSG_LEVE_ALLOWANCE_REMAINING = 50141
+
 local function callPublisher(player, method, ...)
     local result, detail = player[method](player, ...)
     if detail ~= nil then
@@ -87,7 +91,12 @@ entity.onEventStarted = function(player, npc)
                                             if accepted ~= nil then
                                                 visit.allowance = accepted.allowance
                                                 cards[slot] = nil
+                                                player:sendGameMessage(getWorldMaster(), MSG_LEVE_ACCEPTED,
+                                                    bahamut.messageType.SYSTEM, offer.guildleveId)
                                                 callClientFunction(player, 'talkOfferDecide', nil)
+                                                player:sendGameMessage(getWorldMaster(),
+                                                    MSG_LEVE_ALLOWANCE_REMAINING, bahamut.messageType.SYSTEM,
+                                                    accepted.allowance)
                                             else
                                                 callClientFunction(player, 'talkOfferMaxOver', nil)
                                             end

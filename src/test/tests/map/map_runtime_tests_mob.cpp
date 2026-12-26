@@ -20,6 +20,7 @@
 #include "data/enums/status_effect.h"
 #include "data/loader.h"
 #include "fixtures/mob_part_rules.h"
+#include "harness/test_game_messages.h"
 #include "harness/test_player.h"
 #include "inventory/item_operations.h"
 #include "lua/items.h"
@@ -60,6 +61,7 @@
 #include <optional>
 #include <tuple>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 TEST_CASE("Damage taken up increases mob and player hits by fifty percent", "[map][mob][damage][map-runtime-mob]")
@@ -7007,6 +7009,49 @@ TEST_CASE("Party loot full drop vector can miss every independent roll", "[map][
     CHECK(runtime.PendingNormalLootCount() == 0U);
     runtime.RetryNormalLoot();
     CHECK(draws == expectedDraws);
+}
+
+TEST_CASE("Party loot a solo drop into the bag sends the captured obtain lines", "[map][party-loot][loot][lua][database][map-runtime-mob]")
+{
+    using namespace bahamut::map;
+    constexpr std::uint32_t kSkin    = 10007005U;
+    constexpr std::uint32_t kCrystal = 1000004U;
+    PartyLootMobFixture     fixture;
+    auto&                   runtime = fixture.app.Runtime();
+    const auto              actor   = fixture.SelectedMobs().front();
+    runtime.Mobs().GetOrCreate(actor).loot =
+        std::make_shared<const data::mobs::LootDefinition>(data::mobs::LootDefinition{ { { kSkin, 1U, 100.0 }, { kCrystal, 7U, 100.0 } } });
+    runtime.SetNormalLootDraw([]
+                              {
+                                  return 0.0;
+                              });
+    const auto characterId = fixture.character.CharacterId();
+    KillPartyLootThroughRealAutoAttack(fixture, actor);
+
+    std::vector<std::pair<std::uint16_t, std::vector<double>>> lines;
+    for (const auto& packet : runtime.DrainPendingSessionSends(characterId))
+    {
+        const auto view = bahamut::test::ReadGameMessage(packet);
+        if (!view || (view->textId != 25047U && view->textId != 25246U && view->textId != 33927U))
+        {
+            continue;
+        }
+        const auto decoded = DecodeLuaParams(std::span<const std::uint8_t>(packet.payload).subspan(view->paramsOffset));
+        REQUIRE(decoded.Succeeded());
+        std::vector<double> numbers;
+        for (const auto& argument : decoded.arguments)
+        {
+            numbers.push_back(argument.numberValue);
+        }
+        lines.emplace_back(view->textId, std::move(numbers));
+    }
+    std::sort(lines.begin(), lines.end());
+    // 25047 orders quantity, item, quality. 33927 orders item, quality, quantity.
+    const std::vector<std::pair<std::uint16_t, std::vector<double>>> expected = {
+        { 25047U, { 7.0, static_cast<double>(kCrystal), 1.0 } },
+        { 33927U, { static_cast<double>(kSkin), 1.0, 1.0 } },
+    };
+    CHECK(lines == expected);
 }
 
 TEST_CASE("Party loot a full normal bag still receives successful crystal rows", "[map][party-loot][loot][lua][database][map-runtime-mob]")

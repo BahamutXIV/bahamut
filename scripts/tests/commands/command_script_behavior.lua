@@ -7,6 +7,7 @@ dofile('scripts/enum/music.lua')
 dofile('scripts/enum/mount_state.lua')
 dofile('scripts/enum/actor_state.lua')
 dofile('scripts/enum/equipment.lua')
+dofile('scripts/enum/display_name.lua')
 dofile('scripts/tests/helpers/log_sandbox.lua')
 
 describe('confirmation answer commands', function()
@@ -64,6 +65,7 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
             log = bahamut.test.log.new(),
             messageType = bahamut.messageType,
             gameMessage = bahamut.gameMessage,
+            displayName = bahamut.displayName,
             musicMode = bahamut.musicMode,
             musicSong = bahamut.musicSong,
             mountState = bahamut.mountState,
@@ -1694,6 +1696,8 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
             assert(confirmMessage[1] == 'sendGameMessage',
                 'direct teleport should send its confirmation message')
             -- The client renders the pair as "Anima cost: <cost> of <anima>".
+            assert(confirmMessage[5] == 3, 'line 34101 should read as teleporting')
+            assert(confirmMessage[6] == destination, 'line 34101 should name the destination')
             assert(confirmMessage[7] == 0,
                 'direct teleport confirmation should carry the projected zero anima cost first')
             assert(confirmMessage[8] == 7,
@@ -2782,6 +2786,9 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                     end,
                     endEvent = function() log[#log + 1] = { 'end' } end,
                 }
+                player.sendGameMessageLocalizedDisplayName = function(_self, _owner, row)
+                    log[#log + 1] = { 'say', row }
+                end
                 for name, value in pairs(playerFields or {}) do player[name] = value end
 
                 local step = 0
@@ -2794,7 +2801,7 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                     log[#log + 1] = { 'client', functionName, ... }
                     return unpack(reply, 2)
                 end
-                entity.onEventStarted(player, nil)
+                entity.onEventStarted(player, { getActorClassId = function() return 1000457 end })
                 assert(step == #replies, 'the client script was not fully consumed')
                 return log
             end
@@ -2832,9 +2839,12 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                     })
                 local answered = index(log, 'client', 'eventTalkAfterOffer')
                 local announced = index(log, 'game', 50141)
+                local named = index(log, 'game', 50152)
                 assert(answered ~= nil and announced ~= nil and answered < announced,
                     'the allowance message follows the AfterOffer answer')
                 assert(log[announced][3] == 7, 'the message carries the saved balance')
+                assert(named ~= nil and named < answered and log[named][3] == 12481,
+                    'the accepted line names the leve before the AfterOffer answer')
             end)
 
             it('does not announce an allowance when the held card was not charged', function()

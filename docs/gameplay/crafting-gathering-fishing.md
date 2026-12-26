@@ -105,6 +105,10 @@ and the repair-all reading of the six retail prompts is an inference.
 [`gathering.yaml`](../../data/gathering.yaml) defines node positions,
 classes, commands, grades, visibility flags, land reward pools and items.
 Startup validates these definitions and the selected node policy once.
+The official manual places the Miner's Crystallized Matter in Treespeak and the
+Botanist's Decayed Matter in Humblehearth
+(`xivl-captures:studies/lodestone-manual/derived/tables/materia-catalysts.csv`).
+The node positions in those two areas are CALIBRATION.
 Normal gathering nodes use a connected-session selection for each player and
 zone. Startup policy in `data/gathering.yaml` caps each place, grade,
 class and type group and applies spacing across all selected normal groups.

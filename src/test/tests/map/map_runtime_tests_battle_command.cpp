@@ -6609,6 +6609,261 @@ TEST_CASE("An instant Presence of Mind spell can start while moving", "[map][bat
     }
 }
 
+namespace
+{
+
+constexpr std::uint16_t kPriorityStoneId = 27355U;
+constexpr std::uint32_t kPriorityMobId   = 0x500U;
+
+struct PriorityInputFixture
+{
+    PrimedMapRuntime<PendingSpellRuntime> primed;
+    bahamut::map::MapRuntime&             runtime;
+    PendingSpellRuntime&                  lua;
+    bahamut::map::MapSession*             session;
+
+    explicit PriorityInputFixture(const bool queueEnabled)
+    : primed(MakeCharacter())
+    , runtime(primed.runtime)
+    , lua(primed.luaRuntime)
+    , session(runtime.Sessions().GetSession(0x100U))
+    {
+        REQUIRE(session != nullptr);
+        REQUIRE(session->character.has_value());
+        auto& character              = *session->character;
+        character.actionQueueEnabled = queueEnabled;
+        session->zoneInComplete      = true;
+        session->updatesLocked       = false;
+        character.actorState         = bahamut::protocol::map::kSetActorStateActive;
+        character.parameters.hp = character.parameters.hpMax = 500U;
+        character.parameters.mp = character.parameters.mpMax = 300U;
+        character.parameters.tp                              = 2000U;
+        AddMob(kPriorityMobId);
+        session->currentTarget = kPriorityMobId;
+
+        auto spec       = MakeThunderSpec();
+        spec.castTimeMs = 2000U;
+        Register(kThunderCommandId, spec);
+        spec.scriptName = "actions/spells/stone";
+        Register(kPriorityStoneId, spec);
+    }
+
+    void AddMob(const std::uint32_t actorId)
+    {
+        auto& mob     = runtime.Mobs().GetOrCreate(actorId);
+        mob.actorId   = actorId;
+        mob.classId   = 2201407U;
+        mob.zoneId    = session->zoneId;
+        mob.isHostile = true;
+        mob.hp = mob.hpMax = 1000U;
+        mob.position       = session->character->position;
+    }
+
+    void Register(const std::uint16_t commandId, const bahamut::map::BattleCommandSpec& spec)
+    {
+        runtime.BattleCommands().Register(commandId, spec);
+        runtime.Commands().availabilityIndex.Add(bahamut::ClassId::Thm, 1U, commandId);
+    }
+
+    // The real hotbar path: a commandDefault EventStart owned by the command actor.
+    [[nodiscard]] std::vector<bahamut::protocol::SubPacket> Press(const std::uint16_t commandId)
+    {
+        const auto packet = BuildEventStartPacket(
+            0x100, 0x100, bahamut::map::kStaticActorIdBase | commandId, 0, 0, 0, "commandDefault", { 0x0F });
+        REQUIRE(packet.has_value());
+        const auto result = ProcessClientPacket(runtime, *packet);
+        REQUIRE(result.Succeeded());
+        CHECK(CountOpcode(result.clientSends, bahamut::protocol::MapServerOpcode::EndEvent) == 1U);
+        CHECK(session->currentEventOwner == 0U);
+        return result.clientSends;
+    }
+
+    // Starts Thunder and returns when its cast began.
+    [[nodiscard]] std::uint64_t StartThunder()
+    {
+        static_cast<void>(Press(kThunderCommandId));
+        REQUIRE(session->activeBattleCommand.CurrentState() == bahamut::map::BattleCommandState::Casting);
+        return session->activeBattleCommand.CastStartedAt();
+    }
+};
+
+[[nodiscard]] std::size_t CountRefusalRows(
+    const std::vector<bahamut::protocol::SubPacket>& sends, const std::uint16_t textId)
+{
+    return static_cast<std::size_t>(std::count_if(
+        sends.begin(), sends.end(), [textId](const bahamut::protocol::SubPacket& packet)
+        {
+            return HasOpcode(packet, bahamut::protocol::MapServerOpcode::CommandResultX01) &&
+                   ReadUInt16At(packet.payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == textId;
+        }));
+}
+
+} // namespace
+
+TEST_CASE("Priority input off refuses a press during a running command", "[map][battle][pending-input][map-runtime-battle-command]")
+{
+    using namespace bahamut::map;
+    for (const auto type : { BattleCommandType::Ability, BattleCommandType::Magic, BattleCommandType::WeaponSkill })
+    {
+        CAPTURE(type);
+        PriorityInputFixture f(false);
+        const std::uint16_t  pressId = type == BattleCommandType::Magic     ? kPriorityStoneId
+                                       : type == BattleCommandType::Ability ? std::uint16_t{ 21001U }
+                                                                            : std::uint16_t{ 11001U };
+        BattleCommandSpec    spec;
+        spec.commandType = type;
+        spec.scriptName  = type == BattleCommandType::Magic     ? "actions/spells/stone"
+                           : type == BattleCommandType::Ability ? "actions/abilities/second_wind"
+                                                                : "actions/weaponskills/whirlwind";
+        spec.mainTarget  = 768U;
+        spec.castTimeMs  = type == BattleCommandType::Magic ? 2000U : 0U;
+        f.Register(pressId, spec);
+
+        REQUIRE(f.runtime.ProcessCommandRequest(0x100U, kThunderCommandId, kPriorityMobId, 1000U).Succeeded());
+        const auto early = f.runtime.ProcessCommandRequest(0x100U, pressId, kPriorityMobId, 1500U);
+        CHECK(early.error == MapCastBattleCommandError::CommandSlotBusy);
+        CHECK_FALSE(f.session->activeBattleCommand.HasPendingPlayerCommand());
+
+        CHECK(f.runtime.TickBattleCommandsAt(0x100U, 3000U).finalized);
+        CHECK(f.lua.calls == 1U);
+        CHECK(f.lua.lastRequest.commandId == kThunderCommandId);
+        CHECK_FALSE(f.runtime.TickBattleCommandsAt(0x100U, 4000U).finalized);
+        CHECK_FALSE(f.runtime.TickBattleCommandsAt(0x100U, 200000U).finalized);
+        CHECK(f.lua.calls == 1U);
+    }
+}
+
+TEST_CASE("Priority input off refuses a press until the result floor ends", "[map][battle][pending-input][lockout][map-runtime-battle-command]")
+{
+    using namespace bahamut::map;
+    PriorityInputFixture f(false);
+    REQUIRE(f.runtime.ProcessCommandRequest(0x100U, kThunderCommandId, kPriorityMobId, 1000U).Succeeded());
+    REQUIRE(f.runtime.TickBattleCommandsAt(0x100U, 3000U).finalized);
+
+    const auto early = f.runtime.ProcessCommandRequest(0x100U, kPriorityStoneId, kPriorityMobId, 3999U);
+    CHECK(early.error == MapCastBattleCommandError::CommandSlotBusy);
+    CHECK_FALSE(f.session->activeBattleCommand.HasPendingPlayerCommand());
+    const auto onTime = f.runtime.ProcessCommandRequest(0x100U, kPriorityStoneId, kPriorityMobId, 4000U);
+    REQUIRE(onTime.Succeeded());
+    CHECK(onTime.admission == MapBattleCommandAdmission::Started);
+}
+
+TEST_CASE("A hotbar press during a cast is answered once with priority input on or off", "[map][battle][pending-input][map-runtime-battle-command]")
+{
+    using bahamut::protocol::MapServerOpcode;
+    SECTION("off sends the busy text")
+    {
+        PriorityInputFixture f(false);
+        static_cast<void>(f.StartThunder());
+        const auto sends = f.Press(kPriorityStoneId);
+        CHECK(CountRefusalRows(sends, 32535U) == 1U);
+        CHECK_FALSE(f.session->activeBattleCommand.HasPendingPlayerCommand());
+    }
+    SECTION("on stores the press and its drain ends no second event")
+    {
+        PriorityInputFixture f(true);
+        const std::uint64_t  start = f.StartThunder();
+        const auto           sends = f.Press(kPriorityStoneId);
+        CHECK(CountOpcode(sends, MapServerOpcode::CommandResultX01) == 0U);
+        CHECK(f.session->activeBattleCommand.HasPendingPlayerCommand());
+
+        const auto resolved = f.runtime.TickBattleCommandsAt(0x100U, start + 2000U);
+        const auto drained  = f.runtime.TickBattleCommandsAt(0x100U, start + 3000U);
+        CHECK(CountOpcode(resolved.clientSends, MapServerOpcode::EndEvent) == 0U);
+        CHECK(CountOpcode(drained.clientSends, MapServerOpcode::EndEvent) == 0U);
+        CHECK(f.session->activeBattleCommand.CurrentRequest().commandId == kPriorityStoneId);
+    }
+    SECTION("on keeps only the latest press")
+    {
+        PriorityInputFixture f(true);
+        const std::uint64_t  start = f.StartThunder();
+        static_cast<void>(f.Press(kThunderCommandId));
+        static_cast<void>(f.Press(kPriorityStoneId));
+
+        static_cast<void>(f.runtime.TickBattleCommandsAt(0x100U, start + 2000U));
+        static_cast<void>(f.runtime.TickBattleCommandsAt(0x100U, start + 3000U));
+        static_cast<void>(f.runtime.TickBattleCommandsAt(0x100U, start + 5000U));
+        CHECK(f.lua.calls == 2U);
+        CHECK(f.lua.lastRequest.commandId == kPriorityStoneId);
+        static_cast<void>(f.runtime.TickBattleCommandsAt(0x100U, start + 200000U));
+        CHECK(f.lua.calls == 2U);
+    }
+}
+
+TEST_CASE("Priority input off keeps the stop wait of a moving cast", "[map][battle][pending-input][interrupt][map-runtime-battle-command]")
+{
+    PriorityInputFixture f(false);
+    f.session->moveState = 2U;
+    const auto sends     = f.Press(kThunderCommandId);
+    CHECK(CountRefusalRows(sends, 30211U) == 0U);
+    REQUIRE(f.session->castWaitingForStopSince.has_value());
+    const std::uint64_t since = *f.session->castWaitingForStopSince;
+
+    SECTION("a stop inside the wait starts the cast")
+    {
+        f.session->moveState = 0U;
+        static_cast<void>(f.runtime.TickBattleCommandsAt(0x100U, since + 499U));
+        CHECK(f.session->activeBattleCommand.CurrentState() == bahamut::map::BattleCommandState::Casting);
+    }
+    SECTION("movement through the wait refuses the cast")
+    {
+        CHECK(f.runtime.TickBattleCommandsAt(0x100U, since + 499U).clientSends.empty());
+        const auto refused = f.runtime.TickBattleCommandsAt(0x100U, since + 500U);
+        CHECK(CountRefusalRows(refused.clientSends, 30211U) == 1U);
+    }
+}
+
+TEST_CASE("A waiting press keeps its own target", "[map][battle][pending-input][map-runtime-battle-command]")
+{
+    constexpr std::uint32_t kOtherMobId = 0x501U;
+    PriorityInputFixture    f(true);
+    f.AddMob(kOtherMobId);
+    const std::uint64_t start = f.StartThunder();
+    f.session->currentTarget  = kOtherMobId;
+    static_cast<void>(f.Press(kPriorityStoneId));
+    REQUIRE(f.session->activeBattleCommand.HasPendingPlayerCommand());
+
+    f.session->currentTarget = kPriorityMobId;
+    static_cast<void>(f.runtime.TickBattleCommandsAt(0x100U, start + 2000U));
+    static_cast<void>(f.runtime.TickBattleCommandsAt(0x100U, start + 3000U));
+    static_cast<void>(f.runtime.TickBattleCommandsAt(0x100U, start + 5000U));
+    CHECK(f.lua.calls == 2U);
+    CHECK(f.lua.lastRequest.commandId == kPriorityStoneId);
+    CHECK(f.lua.lastRequest.targetActorId == kOtherMobId);
+}
+
+TEST_CASE("A waiting press whose target is lost is refused once", "[map][battle][pending-input][map-runtime-battle-command]")
+{
+    constexpr std::uint32_t kOtherMobId = 0x501U;
+    for (const bool despawned : { false, true })
+    {
+        CAPTURE(despawned);
+        PriorityInputFixture f(true);
+        f.AddMob(kOtherMobId);
+        const std::uint64_t start = f.StartThunder();
+        f.session->currentTarget  = kOtherMobId;
+        static_cast<void>(f.Press(kPriorityStoneId));
+        REQUIRE(f.session->activeBattleCommand.HasPendingPlayerCommand());
+
+        if (despawned)
+        {
+            f.runtime.Mobs().Remove(kOtherMobId);
+        }
+        else
+        {
+            f.runtime.Mobs().GetOrCreate(kOtherMobId).hp = 0U;
+        }
+        static_cast<void>(f.runtime.TickBattleCommandsAt(0x100U, start + 2000U));
+        const auto drained = f.runtime.TickBattleCommandsAt(0x100U, start + 3000U);
+        CHECK(CountRefusalRows(drained.clientSends, 32511U) == 1U);
+        CHECK(CountOpcode(drained.clientSends, bahamut::protocol::MapServerOpcode::EndEvent) == 0U);
+        CHECK_FALSE(f.session->activeBattleCommand.HasPendingPlayerCommand());
+        const auto next = f.runtime.TickBattleCommandsAt(0x100U, start + 3333U);
+        CHECK(CountRefusalRows(next.clientSends, 32511U) == 0U);
+        CHECK(f.lua.calls == 1U);
+    }
+}
+
 TEST_CASE("Sentinel damage enmity scales with Antagonize", "[map][battle][enmity][map-runtime-battle-command]")
 {
     using namespace bahamut::map;

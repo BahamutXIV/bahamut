@@ -639,6 +639,21 @@ TEST_CASE("Using a trust action reports whether admission took it", "[map][trust
     CHECK_FALSE(world.runtime.UseTrustAction(world.trustId, kAdapterPhalanx, kMobId, now + 5000U));
 }
 
+TEST_CASE("A trust action behind the result floor is refused whatever the priority input setting", "[map][trust][trust-brain-runtime][trust-adapter]")
+{
+    for (const bool enabled : { true, false })
+    {
+        CAPTURE(enabled);
+        BrainWorld          world(ClassId::Gla, kFastBlade);
+        const std::uint64_t now                     = PlaceTrustFacingMob(world, 2.0);
+        world.Trust().character->actionQueueEnabled = enabled;
+
+        REQUIRE(world.runtime.UseTrustAction(world.trustId, kFastBlade, kMobId, now));
+        CHECK_FALSE(world.runtime.UseTrustAction(world.trustId, kAdapterPhalanx, kMobId, now));
+        CHECK_FALSE(world.Trust().activeBattleCommand.HasPendingPlayerCommand());
+    }
+}
+
 TEST_CASE("A trust probe leaves client admission alone", "[map][trust][trust-brain-runtime][trust-adapter]")
 {
     BrainWorld          world(ClassId::Gla, kFastBlade);

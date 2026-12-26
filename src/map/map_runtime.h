@@ -2897,6 +2897,10 @@ private:
         MapRuntimeResult&          result,
         const MapLuaRuntimeStatus& status,
         const MapLuaRuntimeAction& action);
+    [[nodiscard]] bool ApplyLuaPlayerSetActionQueueEnabled(
+        MapRuntimeResult&          result,
+        const MapLuaRuntimeStatus& status,
+        const MapLuaRuntimeAction& action);
 
     [[nodiscard]] bool ApplyLuaQuestCompletionCheck(
         MapRuntimeResult&             result,

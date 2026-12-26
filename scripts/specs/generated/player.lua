@@ -307,6 +307,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field initialTown integer
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field isActionQueueEnabled fun(): boolean # The live player's saved /actionqueue choice.
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field isAlive fun(): boolean
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field isDead fun(): boolean
@@ -438,6 +440,8 @@
 ---@field sendMessage fun(messageType: integer, sender: string, message: string)
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field sendUserData fun(argument?: any) # Packet arguments are forwarded dynamically by the runtime.
+-- Registration: src/map/lua/lua_player_bindings.cpp
+---@field setActionQueueEnabled fun(enabled: boolean) # Saves the /actionqueue choice. Turning it off drops a waiting priority press.
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setAway fun(away: boolean)
 -- Registration: src/map/lua/lua_player_bindings.cpp

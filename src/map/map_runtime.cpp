@@ -5161,6 +5161,8 @@ bool MapRuntime::ApplyLuaRuntimeAction(
             return ApplyLuaPlayerSendAppearance(result, status, action);
         case MapLuaRuntimeActionKind::PlayerSetGearHidden:
             return ApplyLuaPlayerSetGearHidden(result, status, action);
+        case MapLuaRuntimeActionKind::PlayerSetActionQueueEnabled:
+            return ApplyLuaPlayerSetActionQueueEnabled(result, status, action);
         case MapLuaRuntimeActionKind::AddDirector:
             return ApplyLuaDirectorAdd(result, status, action);
         case MapLuaRuntimeActionKind::SetLoginDirector:

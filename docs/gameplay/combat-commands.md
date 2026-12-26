@@ -260,7 +260,8 @@ A player's Ability, Magic and Weaponskill results sit at least 1000 ms apart
 window starts when a resolution sends its result or finalizes a guarded command.
 One that cancels or refuses first starts none. A press inside the window waits
 in the pending slot like a press during execution, and the next tick after the
-window drains it. Per-command recasts and cast times still apply. Item and
+window drains it. [Priority input](#priority-input) covers that slot.
+Per-command recasts and cast times still apply. Item and
 Range keep their own animate time and the 1250 ms recast gate. The catalog
 `animation_duration` column is not read.
 
@@ -284,6 +285,40 @@ saved recast round up to whole seconds. Learned Swift Bloodbath (27202)
 shortens Bloodbath's catalog recast from 60 to 45 s. Swift Necrogenesis
 (27322) shortens Necrogenesis from 90 to 60 s. Fists of Wind multiplies a
 weaponskill's script-adjusted recast by 0.8, rounded down to milliseconds.
+
+## Priority input
+
+`/actionqueue` sends command 12016 with one operand
+(xivl-client-scripts:docs/text-command-clause-census.md#display-and-queue-operands).
+The client manual describes it as a toggle for priority input that reports the
+state when no word is given
+(xivl-captures:studies/lodestone-manual/derived/tables/text-commands.csv row `/actionqueue`).
+
+| Operand | Word | Result | Reply text |
+|---|---|---|---|
+| 2 | `on` | Saves on | 25338 |
+| 1 | `off` | Saves off | 25339 |
+| 0 | none | Reports the state | 25340 when on, 25341 when off |
+
+The operands and texts are STATIC client facts. Every server rule below is
+CALIBRATION, including the default of on and the saved setting.
+
+With the setting on, one Ability, Magic or Weaponskill press waits while
+another command executes or the 1000 ms result window runs. A later press
+replaces it. It keeps the target it was pressed on. When the wait ends it goes
+through normal admission once, so a refusal for recast, range, facing or cost
+arrives then. A dead or missing target refuses it with 32511.
+
+Death, a zone or content change, a class, job or level change, disengaging, a
+control effect that stops the command and an interrupted cast drop the waiting
+press without a message. Turning the setting off does the same.
+
+With the setting off, an Ability, Magic or Weaponskill press during either
+wait is refused with 32535. Item and Range presses never wait. A recast never
+holds a press.
+
+The 500 ms wait for a moving caster to stop ignores the setting. See
+[spell interruption](#spell-interruption).
 
 ## Player auto-attack admission
 

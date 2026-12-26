@@ -142,6 +142,8 @@ struct CharacterCore;
     const lua::LuaCallbackTableRecordedCall& call);
 [[nodiscard]] std::optional<MapLuaRuntimeAction> MakePlayerSetGearHiddenAction(
     const lua::LuaCallbackTableRecordedCall& call);
+[[nodiscard]] std::optional<MapLuaRuntimeAction> MakePlayerSetActionQueueEnabledAction(
+    const lua::LuaCallbackTableRecordedCall& call);
 
 [[nodiscard]] MapLuaRuntimeAction MakePlayerEngageAction(
     const lua::LuaCallbackTableRecordedCall& call);

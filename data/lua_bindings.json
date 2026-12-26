@@ -856,6 +856,21 @@
     },
     {
       "owner": "BahamutPlayer",
+      "name": "setActionQueueEnabled",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "notes": "Saves the /actionqueue choice. Turning it off drops a waiting priority press."
+    },
+    {
+      "owner": "BahamutPlayer",
       "name": "setAway",
       "kind": "function",
       "source": "src/map/lua/lua_player_bindings.cpp",
@@ -2513,6 +2528,17 @@
         { "type": "integer" }
       ],
       "notes": "The live player's GM level, the value a GM command's permission is checked against."
+    },
+    {
+      "owner": "BahamutPlayer",
+      "name": "isActionQueueEnabled",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [],
+      "returns": [
+        { "type": "boolean" }
+      ],
+      "notes": "The live player's saved /actionqueue choice."
     },
     {
       "owner": "BahamutPlayer",

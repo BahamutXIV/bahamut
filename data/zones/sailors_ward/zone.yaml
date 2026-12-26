@@ -18,6 +18,7 @@ night_music: 59
 battle_music: 0
 is_isolated: 0
 is_inn: 0
+is_ward: 1
 can_ride_chocobo: 0
 can_stealth: 0
 is_instance_raid: 0

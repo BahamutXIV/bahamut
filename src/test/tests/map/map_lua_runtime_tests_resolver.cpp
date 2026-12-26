@@ -3107,7 +3107,7 @@ TEST_CASE("stored recipe bands resolve to effective ranks for craft EXP", "[map]
         return std::get<double>(result->value);
     };
 
-    // Recipe 66 (Ash Log to Ash Lumber) stores band 2, which is rank 11.
+    // Recipe 66 (Ash Log to Ash Lumber) is rank 11, the first of band 2.
     const double rank = rankOf(66.0);
     CHECK(rank == 11.0);
     const auto experience = resolver.CallEntityMethod(
@@ -3121,9 +3121,44 @@ TEST_CASE("stored recipe bands resolve to effective ranks for craft EXP", "[map]
     CHECK(rankOf(5387.0) == 20.0);
     CHECK(rankOf(5388.0) == 36.0);
     CHECK(rankOf(5389.0) == 36.0);
-    // Band 1 is rank 1 and band 6 starts at rank 51.
     CHECK(rankOf(1.0) == 1.0);
-    CHECK(rankOf(353.0) == 51.0);
+    CHECK(rankOf(353.0) == 52.0);
+}
+
+TEST_CASE("seeded exact recipe ranks reach craft rank and EXP", "[map][lua][craft][database][map-lua-runtime-resolver]")
+{
+    using namespace bahamut::map;
+    const auto& data                             = bahamut::test::ProductionMapStaticData();
+    auto        session                          = MakeSession();
+    session.character->parameters.mainSkill      = bahamut::ClassId::Crp;
+    session.character->parameters.mainSkillLevel = 30;
+    REQUIRE(session.character->classLevels.SetLevelForClassId(bahamut::ClassId::Crp, 30));
+    MapLuaDispatchContext context{ session, 0U, 0U, 0U, {}, {}, {}, {}, std::nullopt };
+    context.recipes = data->recipes;
+    MapLuaHandleResolver             resolver(std::move(context));
+    const bahamut::lua::LuaEntityKey player{ session.character->id };
+    const auto                       numberOf = [&](const char* method, double first, std::optional<double> second)
+    {
+        std::vector<bahamut::lua::LuaHandleValue> arguments{ bahamut::lua::LuaHandleValue(first) };
+        if (second)
+        {
+            arguments.emplace_back(*second);
+        }
+        const auto result = resolver.CallEntityMethod(player, method, arguments);
+        REQUIRE(result.has_value());
+        return std::get<double>(result->value);
+    };
+
+    for (const auto& [recipeId, rank] : { std::pair{ 122.0, 20.0 }, { 194.0, 30.0 }, { 739.0, 50.0 }, { 1526.0, 40.0 }, { 2242.0, 40.0 }, { 353.0, 52.0 }, { 72.0, 11.0 }, { 128.0, 21.0 } })
+    {
+        INFO("recipe " << recipeId);
+        CHECK(numberOf("getCraftingRecipeRank", recipeId, std::nullopt) == rank);
+    }
+
+    // Recipe 194 is level with a rank 30 crafter, not nine ranks below.
+    const double recipeExperience = numberOf("getCraftingSynthesisExperience", numberOf("getCraftingRecipeRank", 194.0, std::nullopt), 0.0);
+    CHECK(recipeExperience == numberOf("getCraftingSynthesisExperience", 30.0, 0.0));
+    CHECK(recipeExperience != numberOf("getCraftingSynthesisExperience", 21.0, 0.0));
 }
 
 namespace

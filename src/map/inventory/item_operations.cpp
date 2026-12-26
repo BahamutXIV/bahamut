@@ -925,6 +925,20 @@ InventoryOperationResult ApplyShopPurchaseTransaction(
         rejected.error = InventoryOperationError::InsufficientResource;
         return rejected;
     }
+    // Adding a held key item succeeds without adding, so refuse before the debit.
+    if (GetCharacterItemPackageRules(item.packageId).idempotentByItemId)
+    {
+        const CharacterItemPackage* destination = FindCharacterItemPackage(character, item.packageId);
+        if (destination != nullptr &&
+            std::any_of(destination->items.begin(), destination->items.end(), [&](const CharacterInventoryItem& held)
+                        {
+                            return held.itemId == item.itemId;
+                        }))
+        {
+            rejected.error = InventoryOperationError::AlreadyHasUnique;
+            return rejected;
+        }
+    }
 
     InventoryOperation debit;
     debit.kind      = InventoryOperationKind::RemoveItem;

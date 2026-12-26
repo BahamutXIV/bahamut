@@ -19,6 +19,7 @@ meta:
       - {name: battle_music, kind: int}
       - {name: is_isolated, kind: int}
       - {name: is_inn, kind: int}
+      - {name: is_ward, kind: int}
       - {name: can_ride_chocobo, kind: int}
       - {name: can_stealth, kind: int}
       - {name: is_instance_raid, kind: int}

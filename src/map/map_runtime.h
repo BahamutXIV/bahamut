@@ -1773,6 +1773,12 @@ private:
 
     [[nodiscard]] bool ApplyKickRefusal(MapRuntimeResult& result, std::uint32_t sessionId);
     [[nodiscard]] bool ApplyPushAdmission(MapRuntimeResult& result, std::uint32_t sessionId);
+    [[nodiscard]] bool ApplyEventEndRequest(MapRuntimeResult& result, std::uint32_t sessionId);
+    [[nodiscard]] bool ArmRefusedGuildleveNotice(
+        MapRuntimeResult& result,
+        MapSession&       session,
+        std::uint8_t      kind,
+        std::string_view  eventName);
     [[nodiscard]] bool ApplyLuaEventStarted(
         MapRuntimeResult& result,
         std::uint32_t     sessionId,

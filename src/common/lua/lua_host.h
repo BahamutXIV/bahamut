@@ -165,15 +165,17 @@ struct LuaCallbackItemEntry
     std::uint32_t itemId = 0;
     std::string   name;
     std::string   category;
-    std::uint32_t maxStack       = 0;
-    std::int32_t  sellPrice      = 0;
-    bool          isRare         = false;
-    bool          isExclusive    = false;
-    std::int32_t  mainSkill      = 0;
-    std::uint32_t durability     = 0;
-    std::int32_t  equipmentLevel = -1;
-    bool          isRepairable   = false;
-    std::uint32_t npcRepairPrice = 0;
+    std::uint32_t maxStack           = 0;
+    std::int32_t  sellPrice          = 0;
+    bool          isRare             = false;
+    bool          isExclusive        = false;
+    std::int32_t  mainSkill          = 0;
+    std::uint32_t durability         = 0;
+    std::int32_t  equipmentLevel     = -1;
+    bool          isRepairable       = false;
+    std::uint32_t npcRepairPrice     = 0;
+    std::uint32_t repairItem         = 0;
+    std::uint32_t repairItemQuantity = 0;
 };
 
 struct LuaCallbackGuildleveGatherSource

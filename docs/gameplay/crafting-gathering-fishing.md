@@ -82,6 +82,22 @@ quality less one.
 A second materia is refused with `worldMaster` row 40238. The success rate
 query and melding another player's equipment are not served.
 
+## Self repair
+
+The Repair command on a bag item restores it when the active class and level
+meet the item's repair requirement and the bag holds the repair material. A
+refusal sends one `worldMaster` row and changes nothing:
+
+| Refusal | Row |
+| --- | --- |
+| The item data does not mark the item repairable | 40213, INFERRED |
+| The item is at full condition | 40214, INFERRED |
+| The bag holds too little normal quality repair material | 40241 |
+
+A wrong class or a level that is too low is refused without text. The rows
+follow `xivl-client-scripts:docs/item-repair-eligibility-contract.md`, canRepair
+and Self repair from the bag.
+
 ## NPC repair
 
 An item repairer restores any damaged item that the item data marks repairable,

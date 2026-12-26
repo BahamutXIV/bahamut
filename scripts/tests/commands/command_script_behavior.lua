@@ -2011,6 +2011,38 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
             end
         end)
 
+        it('sends the faction and the evaluation value in the camp detail window', function()
+            for _, path in ipairs(
+                {
+                    'scripts/actor_templates/object/aetheryte/AetheryteParent.lua',
+                    'scripts/actor_templates/object/aetheryte/AetheryteChild.lua',
+                }) do
+                local entity, env = loadCommand(path)
+                env.bahamut.guildleve.getById = function()
+                    return { directorClassPath = '/Director/Guildleve/PrivateGLBattleOrbNormal', contentScript = 'content/Battlecraft' }
+                end
+                env.getGuildleveData = function()
+                    return { guildleveId = 12487, factionId = 2, favorCount = 10 }
+                end
+                env.getWorldMaster = function() return 'world' end
+                local seen
+                env.callClientFunction = function(_, method, ...)
+                    if method == 'eventGLSelect' then
+                        if seen then return 0, 0 end
+
+                        return 0, 12487
+                    end
+
+                    if method == 'eventGLSelectDetail' then
+                        seen = { ... }
+                        return true, false
+                    end
+                end
+                entity.doLevequestInit({ sendGameMessage = function() end }, {})
+                assert(seen ~= nil and seen[2] == 2 and seen[7] == 10, path .. ' should send faction 2 and evaluation 10')
+            end
+        end)
+
         it('preserves camp backtracking and rejects false confirmation', function()
             for _, path in ipairs(
                 {
@@ -2032,8 +2064,8 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                     if method == 'eventGLSelectDetail' then
                         detail = detail + 1
                         local args = { ... }
-                        assert(args[2] == 0xa and args[3] == 0xf4241 and args[4] == 611)
-                        assert(args[5] == 3020001 and args[6] == 5 and args[7] == 0 and args[9] == false)
+                        assert(args[2] == 0 and args[3] == 0xf4241 and args[4] == 611)
+                        assert(args[5] == 3020001 and args[6] == 5 and args[7] == 10 and args[9] == false)
                         return true, true
                     end
 
@@ -2730,6 +2762,7 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                 local entity, env = loadCommand('scripts/actor_templates/populace/PopulaceGuildlevePublisher.lua')
                 env.math = math
                 env.getWorldMaster = function() return 'world' end
+                env.getGuildleveData = function() return { favorCount = 10 } end
                 local log = {}
                 local player =
                 {

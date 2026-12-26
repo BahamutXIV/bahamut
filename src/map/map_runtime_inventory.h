@@ -439,15 +439,25 @@ private:
         MapLuaMateriaConversionResult result;
     };
 
-    [[nodiscard]] MapLuaBazaarPurchaseHandler                                   MakeBazaarPurchaseHandlerForSession(MapSession& session, std::uint32_t owner);
-    [[nodiscard]] MapLuaBazaarPurchaseHandler                                   MakeBazaarListingHandlerForSession(MapSession& session, std::uint32_t owner);
-    [[nodiscard]] MapLuaBazaarPurchaseHandler                                   MakePlayerRepairHandlerForSession(MapSession& session, std::uint32_t owner);
-    void                                                                        PublishBazaarSign(MapSession& session, std::uint8_t wasOn);
-    [[nodiscard]] MapLuaMateriaConversionHandler                                MakeMateriaConversionHandlerForSession(MapSession& session, std::uint32_t owner);
-    [[nodiscard]] bool                                                          RetryMateriaConversionRecord(const std::shared_ptr<MateriaConversionRecord>& record);
-    [[nodiscard]] bool                                                          SettleMateriaConversionForAdmission(std::uint32_t characterId);
-    void                                                                        RefreshMateriaConversionHold(std::uint32_t characterId);
-    void                                                                        RetryMateriaConversions();
+    [[nodiscard]] MapLuaBazaarPurchaseHandler    MakeBazaarPurchaseHandlerForSession(MapSession& session, std::uint32_t owner);
+    [[nodiscard]] MapLuaBazaarPurchaseHandler    MakeBazaarListingHandlerForSession(MapSession& session, std::uint32_t owner);
+    [[nodiscard]] MapLuaBazaarPurchaseHandler    MakePlayerRepairHandlerForSession(MapSession& session, std::uint32_t owner);
+    void                                         PublishBazaarSign(MapSession& session, std::uint8_t wasOn);
+    [[nodiscard]] MapLuaMateriaConversionHandler MakeMateriaConversionHandlerForSession(MapSession& session, std::uint32_t owner);
+    [[nodiscard]] bool                           RetryMateriaConversionRecord(const std::shared_ptr<MateriaConversionRecord>& record);
+    [[nodiscard]] bool                           SettleMateriaConversionForAdmission(std::uint32_t characterId);
+    void                                         RefreshMateriaConversionHold(std::uint32_t characterId);
+    void                                         RetryMateriaConversions();
+    [[nodiscard]] MapLuaMateriaMeldHandler       MakeMateriaMeldHandlerForSession(MapSession& session, std::uint32_t owner);
+
+    // The pair the client was asked to confirm. A commit consumes it.
+    struct MateriaMeldOffer
+    {
+        std::uint64_t equipmentServerItemId = 0;
+        std::uint64_t materiaServerItemId   = 0;
+    };
+
+    std::unordered_map<std::uint32_t, MateriaMeldOffer>                         materiaMeldOffers_;
     std::mt19937_64                                                             materiaConversionRandom_{ std::random_device{}() };
     std::function<std::uint32_t(std::uint32_t)>                                 materiaConversionDraw_;
     std::unordered_map<std::uint32_t, std::shared_ptr<MateriaConversionRecord>> materiaConversions_;

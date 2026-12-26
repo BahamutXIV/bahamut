@@ -104,3 +104,21 @@ BahamutXIV is licensed under the [GNU Affero General Public License v3](LICENSE)
 
 BahamutXIV is an unofficial project and is not affiliated with or endorsed by
 Square Enix.
+
+
+# Bahamut Fork
+
+Fork of [BahamutXIV/bahamut](https://github.com/BahamutXIV/bahamut) with local modifications.
+
+## Excluded Files
+
+The following files are **not** updated when syncing from upstream:
+
+| File | Reason |
+|------|--------|
+| `src/common/service/service_descriptor.cpp` | Local modifications |
+
+## Syncing from Upstream
+
+```bash
+git sync-upstream

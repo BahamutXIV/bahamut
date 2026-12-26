@@ -405,7 +405,7 @@ describe('action globals', function()
         for _, row in ipairs(
             {
                 { nil, 5, 2000 }, { 0, 5, 2000 }, { 2.5, 5, 1500 }, { 5, 5, 1000 },
-                { 9, 5, 1000 }, { 3, 0, 2000 },
+                { 9,   5, 1000 }, { 3, 0, 2000 },
             }) do
             local actions, env = loadActions({})
             local leaf = loadCommand(env, 'scripts/actions/spells/flare.lua')
@@ -421,8 +421,14 @@ describe('action globals', function()
                 amount = action.amount
             end
             actions.run(leaf, makeSource(), makeTarget(),
-                makeCommand({ commandType = 3, commandId = 27318, basePotency = 2000,
-                    aoeRange = row[2], aoeTargetDistance = row[1] }))
+                makeCommand(
+                    {
+                        commandType = 3,
+                        commandId = 27318,
+                        basePotency = 2000,
+                        aoeRange = row[2],
+                        aoeTargetDistance = row[1],
+                    }))
             assert(amount == row[3], 'distance ' .. tostring(row[1]) .. ' gave ' .. tostring(amount))
             assert(statusMagnitude == 20, 'the damage-over-time part stays flat')
         end

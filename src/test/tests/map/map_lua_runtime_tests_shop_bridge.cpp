@@ -5,6 +5,7 @@
 #include "harness/starter_actions.h"
 #include "inventory/armoire_persistence.h"
 #include "map/map_runtime_inventory.h"
+#include "map/map_runtime_movement.h"
 #include "map_lua_runtime_tests_common.h"
 #include "protocol/game/s2c/0x0196_set_special_event_work.h"
 #include "zone/zone_definitions.h"
@@ -3138,15 +3139,20 @@ TEST_CASE("the market entrance script opens the item search until the next zone 
     LuaHostMapRuntime                  luaRuntime(
         host, {}, { MapLuaStaticActorEntry{ actorId, "market_entrance", 1090238, "chara/npc/object/MarketEntrance", "MarketEntrance" } }, items);
     luaRuntime.SetMobSpawnPoints(ProductionMobSpawnPoints());
-    ZoneRegistry     zoneRegistry = MakeZoneRegistry({ 23001, 133, 134 });
+    ZoneRegistry zoneRegistry = MakeZoneRegistry();
+    for (const std::uint32_t id : { 133U, 134U })
+    {
+        ZoneDefinition zone;
+        zone.id        = id;
+        zone.zoneName  = "sea0Town01";
+        zone.regionId  = 101;
+        zone.classPath = "/Area/Zone/ZoneMasterSeaS0";
+        REQUIRE(zoneRegistry.AddZone(std::move(zone)) == ZoneRegistryError::None);
+    }
     SeededMapRuntime runtime(zoneRegistry, luaRuntime);
     runtime.SetMobSpawnPoints(ProductionMobSpawnPoints());
     static_cast<void>(runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ kBuyer, true }));
-    std::vector<bahamut::test::TestChar> fixtures;
-    CharacterCore                        other = MakeCharacter();
-    other.id                                   = kSeller;
-    fixtures.push_back(bahamut::test::TestChar::Create(std::move(other)));
-    PrimeSecondSession(fixtures, runtime, kSeller);
+    static_cast<void>(runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ kSeller, true }));
 
     MapSession* seller = runtime.Sessions().GetSession(kSeller);
     REQUIRE(seller);

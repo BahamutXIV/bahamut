@@ -24,6 +24,8 @@ inline constexpr std::string_view kGetItemsSql =
     "armor.defense AS armor_defense, "
     "item.effect_rate, item.effect_magnitude, "
     "item.is_usable, item.effect_duration, item.recast_time, "
+    "equipment.param_bonus_type1, equipment.param_bonus_value1, "
+    "equipment.param_bonus_type2, equipment.param_bonus_value2, "
     "equipment.param_bonus_type4, equipment.param_bonus_value4, "
     "equipment.param_bonus_type5, equipment.param_bonus_value5, "
     "equipment.param_bonus_type6, equipment.param_bonus_value6, "

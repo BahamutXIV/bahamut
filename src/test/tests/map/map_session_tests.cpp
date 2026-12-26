@@ -147,7 +147,7 @@ std::optional<bahamut::protocol::SubPacket> BuildLanguageCodePacket(
 std::optional<bahamut::protocol::SubPacket> BuildZoneInCompletePacket(
     std::uint32_t sessionId,
     std::uint32_t timestamp,
-    std::uint32_t unknown)
+    std::uint32_t unknown = 0xFFFFFFFFU)
 {
     bahamut::protocol::ByteWriter payload(8);
     if (!payload.WriteUInt32(timestamp) || !payload.WriteUInt32(unknown))
@@ -1264,7 +1264,7 @@ TEST_CASE("Zone in complete marks the session", "[map][map-session]")
     bahamut::map::ZoneRegistry                  zoneRegistry = MakeZoneRegistry();
     bahamut::ipc::SessionBegin                  begin{ 0x100, true };
     std::optional<bahamut::protocol::SubPacket> zoneInComplete =
-        BuildZoneInCompletePacket(0x100, 0x11223344, 0xFFFFFFFE);
+        BuildZoneInCompletePacket(0x100, 0x11223344);
 
     BAHAMUT_REQUIRE(zoneInComplete.has_value(), "zone-in complete setup packets should build");
 
@@ -1280,14 +1280,14 @@ TEST_CASE("Zone in complete marks the session", "[map][map-session]")
     BAHAMUT_REQUIRE(plan.zoneId == 23001, "zone-in complete should preserve session zone");
     BAHAMUT_REQUIRE((session != nullptr && session->zoneInComplete), "zone-in complete should mark session complete");
     BAHAMUT_REQUIRE((session != nullptr && session->zoneInCompleteTimestamp == 0x11223344), "zone-in complete should preserve timestamp");
-    BAHAMUT_REQUIRE((session != nullptr && session->zoneInCompleteUnknown == -2), "zone-in complete should preserve signed unknown field");
+    BAHAMUT_REQUIRE((session != nullptr && session->zoneInArrivalValue == -1), "zone-in complete should preserve signed arrival value");
 }
 
 TEST_CASE("Zone in complete rejects missing session", "[map][map-session]")
 {
     bahamut::map::MapSessionContainer           registry;
     std::optional<bahamut::protocol::SubPacket> zoneInComplete =
-        BuildZoneInCompletePacket(0x100, 1, 0);
+        BuildZoneInCompletePacket(0x100, 1);
 
     BAHAMUT_REQUIRE(zoneInComplete.has_value(), "missing-session zone-in complete packet should build");
 
@@ -1876,7 +1876,7 @@ TEST_CASE("Event update stores session state and queues Lua intent", "[map][map-
     BAHAMUT_REQUIRE(plan.runtimeIntents[0] == bahamut::map::MapRuntimeIntent::OnEventUpdate, "event update should queue on-event-update intent");
     BAHAMUT_REQUIRE((session != nullptr && session->lastEventUpdateTriggerActor == 0x200), "event update should store trigger actor");
     BAHAMUT_REQUIRE((session != nullptr && session->lastEventUpdateServerCodes == 0x400), "event update should store server codes");
-    BAHAMUT_REQUIRE((session != nullptr && session->lastEventUpdateUnknown1 == 0x500), "event update should store first unknown");
+    BAHAMUT_REQUIRE((session != nullptr && session->lastEventUpdateKind == 0x500), "event update should store the kind");
     BAHAMUT_REQUIRE((session != nullptr && session->lastEventUpdateUnknown2 == 0x600), "event update should store second unknown");
     BAHAMUT_REQUIRE((session != nullptr && session->lastEventUpdateType == 3), "event update should store event type");
     BAHAMUT_REQUIRE((session != nullptr && session->lastEventUpdateLuaParams == std::vector<std::uint8_t>({ 0x01, 0x00, 0x0F, 0x42, 0x3F, 0x0F })), "event update should store encoded Lua params");
@@ -2366,8 +2366,15 @@ TEST_CASE("Achieved aetheryte projection slices saved unlocks", "[map][map-sessi
     CHECK(BitfieldWindowFrom(packet) == 60);
     CHECK(BitfieldWindowTo(packet) == 68);
     REQUIRE(BitfieldSliceSize(packet) == 2);
-    CHECK(packet.payload[6] == 0x01);
-    CHECK(packet.payload[7] == 0x01);
+    CHECK(packet.payload[6] == 0x10);
+    CHECK(packet.payload[7] == 0x10);
+
+    character.unlockedAetherytes = { 1280091 };
+    const auto region            = bahamut::map::BuildAchievedAetheryteBitfieldData(character, 90, 95);
+    REQUIRE(region.Succeeded());
+    REQUIRE(BitfieldSliceSize(region.clientSends[0]) == 1);
+    CHECK(region.clientSends[0].payload[6] == 0x04);
+    character.unlockedAetherytes = { 0, 1280000, 1280061, 1280061, 1280069, 1280512, 1280513, std::numeric_limits<std::uint32_t>::max() };
 
     const auto full = bahamut::map::BuildAchievedAetheryteBitfieldData(character, 0, 511);
     REQUIRE(full.Succeeded());
@@ -2379,6 +2386,29 @@ TEST_CASE("Achieved aetheryte projection slices saved unlocks", "[map][map-sessi
                                                                      : 0;
         CHECK(full.clientSends[0].payload[6 + index] == expected);
     }
+}
+
+TEST_CASE("Completed quest windows keep each bit's position in its byte", "[map][map-session]")
+{
+    bahamut::map::CharacterCore character = MakeCharacter();
+    character.completedQuests             = { 110060, 110600 };
+
+    const auto unaligned = bahamut::map::BuildCompletedQuestBitfieldData(character, 59, 78);
+    REQUIRE(unaligned.Succeeded());
+    REQUIRE(BitfieldSliceSize(unaligned.clientSends[0]) == 3);
+    CHECK(unaligned.clientSends[0].payload[6] == 0x08);
+
+    const auto journal = bahamut::map::BuildCompletedQuestBitfieldData(character, 599, 970);
+    REQUIRE(journal.Succeeded());
+    CHECK(BitfieldWindowFrom(journal.clientSends[0]) == 599);
+    CHECK(BitfieldWindowTo(journal.clientSends[0]) == 970);
+    REQUIRE(BitfieldSliceSize(journal.clientSends[0]) == 48);
+    CHECK(journal.clientSends[0].payload[6] == 0x80);
+
+    const auto truncated = bahamut::map::BuildCompletedQuestBitfieldData(character, 599, 2047);
+    REQUIRE(truncated.Succeeded());
+    REQUIRE(BitfieldSliceSize(truncated.clientSends[0]) == 87);
+    CHECK(BitfieldWindowTo(truncated.clientSends[0]) == 1287);
 }
 
 TEST_CASE("Aetheryte unlock publishes saved state", "[map][lua][map-session]")

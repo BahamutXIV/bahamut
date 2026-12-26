@@ -1018,6 +1018,8 @@ describe('guildleve battlecraft content', function()
             run.create()
             assert(run.world.mobs[51] ~= nil)
             run.update(0)
+            local work = run.guildleve.work
+            assert(#work == 1 and work[1][1] == 4 and work[1][2] == 0)
             examine(run, run.world.points[1])
             run.update(1)
             assert(count(run.world.messages, POINT_REQUIRES) == 1 and #run.guildleve.credits == 0)
@@ -1025,9 +1027,17 @@ describe('guildleve battlecraft content', function()
             run.update(2)
             -- The fallen supply returns for the next charge.
             assert(run.world.mobs[51].alive and count(run.world.despawned, 51) == 1)
-            examine(run, run.world.points[1])
+            assert(#work == 2 and work[2][1] == 4 and work[2][2] == 1)
+            run.player.isAway = true
             run.update(3)
-            assert(#run.guildleve.credits == 1 and #run.guildleve.work == 0)
+            assert(#work == 2)
+            run.player.isAway = false
+            run.update(4)
+            run.update(5)
+            assert(#work == 3 and work[3][1] == 4 and work[3][2] == 1)
+            examine(run, run.world.points[1])
+            run.update(6)
+            assert(#run.guildleve.credits == 1 and #work == 3)
         end)
 
         it('counts the passed locations of a round and sends them again to a returning owner', function()

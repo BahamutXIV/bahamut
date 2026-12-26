@@ -1,12 +1,14 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
+#include "harness/achievement_categories.h"
 #include "harness/test_application.h"
 #include "harness/test_player.h"
 
 #include "actor/achievement_data.h"
 #include "actor/script/script_actors.h"
 #include "db/database.h"
+#include "hash/murmur2.h"
 #include "ipc_structs.h"
 #include "map/map_runtime_social.h"
 #include "map_runtime.h"
@@ -230,7 +232,94 @@ public:
     std::uint64_t                  now     = 1000;
 };
 
+using SentPacket = decltype(bahamut::test::EventCallResult::clientSends)::value_type;
+
+// The caravan step values in send order, read back from exact work/step packets.
+std::vector<std::uint8_t> SentSteps(const std::vector<SentPacket>& packets, const std::uint32_t directorId, const std::uint32_t finishTime)
+{
+    using namespace bahamut::protocol::map;
+    constexpr std::array<std::uint8_t, 4> kSteps{ 40, 70, 80, 90 };
+    std::vector<std::uint8_t>             steps;
+    for (const auto& packet : packets)
+    {
+        for (const std::uint8_t step : kSteps)
+        {
+            const std::vector<SetActorPropertyValue> values{
+                MakeSetActorPropertyUInt32(bahamut::hash::MurmurHash2("work.finishTime"), finishTime),
+                MakeSetActorPropertyByte(bahamut::hash::MurmurHash2("work.step"), step)
+            };
+            const auto expected = BuildSetActorPropertyValuesPacket(directorId, "work/step", values);
+            REQUIRE(expected);
+            if (packet.sourceId == directorId &&
+                std::equal(expected->payload.begin(), expected->payload.end(), packet.payload.begin(), packet.payload.end()))
+            {
+                steps.push_back(step);
+            }
+        }
+    }
+    return steps;
+}
+
+using Steps = std::vector<std::uint8_t>;
+
 } // namespace
+
+TEST_CASE("Caravan steps open, resolve and never repeat", "[map][caravan][lua][database][map-runtime-caravan]")
+{
+    CaravanRun run;
+    run.Start();
+    const auto director = run.Area().directorActorId;
+    const auto finish   = run.Area().caravanFinishTime;
+    const auto drain    = [&run, director, finish]
+    {
+        return SentSteps(run.player.DrainPendingSessionSends().clientSends, director, finish);
+    };
+    CHECK(drain() == Steps{ 40, 70 });
+    run.Tick(1000);
+    CHECK(drain().empty());
+    SECTION("success")
+    {
+        run.Tick(7000);
+        run.ClearWave();
+        run.Tick(8000);
+        run.ClearWave();
+        CHECK(drain().empty());
+        run.Tick(8000);
+        CHECK(drain() == Steps{ 80 });
+    }
+    SECTION("destroyed escort")
+    {
+        run.app.Runtime().Mobs().GetOrCreate(run.Escort()).SetHp(0);
+        run.Tick(1000);
+        CHECK(drain() == Steps{ 90 });
+    }
+    SECTION("timeout")
+    {
+        run.Tick(300000);
+        CHECK(drain() == Steps{ 90 });
+    }
+    SECTION("owner KO")
+    {
+        run.player.SetHp(0);
+        run.Tick(1000);
+        CHECK(drain() == Steps{ 90 });
+    }
+    SECTION("manager abandon")
+    {
+        const auto& actors  = run.Area().spawnedActors;
+        const auto  manager = std::find_if(actors.begin(), actors.end(), [](const auto& actor)
+                                           {
+                                              return actor.uniqueId == "Caravan_Manager";
+                                           });
+        REQUIRE(manager != actors.end());
+        REQUIRE(run.player.StartEvent(manager->actorId, "talkDefault", 1).succeeded);
+        const auto abandoned = run.player.UpdateEvent(0, std::nullopt, { 0, 0, 0, 0, 1 });
+        REQUIRE(abandoned.succeeded);
+        CHECK(SentSteps(abandoned.clientSends, director, finish).empty());
+        CHECK(drain().empty());
+    }
+    CHECK_FALSE(run.Running());
+}
 
 TEST_CASE("Caravan director spawn carries the client class and route arguments", "[map][caravan][lua][database][map-runtime-caravan]")
 {
@@ -351,6 +440,7 @@ TEST_CASE("Caravan cargo claims complete achievement tiers", "[map][caravan][lua
     constexpr std::array<std::uint32_t, 5>                       thresholds{ 100, 500, 1000, 5000, 10000 };
     const std::uint32_t                                          id = 1558 + tier;
     const std::array<bahamut::map::AchievementProgressChange, 1> seed{ { { id, thresholds[tier] - 9, 0, thresholds[tier], false } } };
+    bahamut::test::UnlockAchievementCategories(0x100, { 1500 });
     REQUIRE(bahamut::map::SaveCharacterAchievementProgress(0x100, seed).save.Succeeded());
     run.Start();
     run.Succeed();
@@ -544,6 +634,37 @@ TEST_CASE("Caravan party participants share rewards and teardown", "[map][carava
     REQUIRE(helper.CompleteZoneIn().succeeded);
     REQUIRE(run.Area().participants.size() == 1);
 
+    SECTION("a member that loads after the owner takes every step once")
+    {
+        const auto director = run.Area().directorActorId;
+        const auto finish   = run.Area().caravanFinishTime;
+        const auto drain    = [&helper, director, finish]
+        {
+            return SentSteps(helper.DrainPendingSessionSends().clientSends, director, finish);
+        };
+        CHECK(drain().empty());
+        run.Tick(0);
+        CHECK(drain() == Steps{ 40, 70 });
+        run.Tick(1000);
+        CHECK(drain().empty());
+        SECTION("success")
+        {
+            run.Tick(7000);
+            run.ClearWave();
+            run.Tick(8000);
+            run.ClearWave();
+            run.Tick(8000);
+            CHECK(drain() == Steps{ 80 });
+        }
+        SECTION("failure with the member down")
+        {
+            helper.SetHp(0);
+            run.app.Runtime().Mobs().GetOrCreate(run.Escort()).SetHp(0);
+            run.Tick(1000);
+            CHECK(drain() == Steps{ 90 });
+        }
+        CHECK_FALSE(run.Running());
+    }
     SECTION("successful escort stores a separate claim for each participant")
     {
         auto* member = run.app.Runtime().Sessions().GetSession(0x200);

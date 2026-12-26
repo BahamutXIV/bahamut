@@ -88,8 +88,12 @@ before leaving on cancel or when the partner's transaction ends.
 
 `player:addTradeItem` returns whether the item can be offered. The script
 answers `set` when it can and `cantset` when it cannot, for example when an
-unfinished synthesis has claimed the item. Both replies clear the client's
-reservation, as described in
+unfinished synthesis has claimed the item. Gear below full condition also gets
+`cantset`, and the offering player alone reads row 25199. Items without
+durability are unaffected. Settlement checks condition again, and gear that
+wore after it was offered ends the trade with nothing moved. The client ships
+the row and leaves the check to the server, so the refusal is INFERRED. Both
+replies clear the client's reservation, as described in
 `xivl-client-scripts:docs/player-trade-lifecycle.md#reply-and-readiness-ordering`.
 
 The Lua script is canonical for operation numbers and reply names.
@@ -132,6 +136,14 @@ normal item-table sell price is a separate value and is not a purchase fallback.
 The client controls quantity. The script rejects values that are not numeric,
 are fractional or non-positive, or overflow the total price before inventory or
 currency changes.
+
+The Black Marketeer holds a gil unit price and a seal price for each row
+(`xivl-client-scripts:docs/npc-shop-transaction-contract.md`). The price values
+come from an era wiki table
+(`xivl-captures:studies/gamerescape-tables/derived/npcs.csv`). Every row is a
+rare item, so both shops sell one item for each selection.
+Buying a key item the character already holds is refused before any payment. The
+unique item message used for it is not established by retail evidence.
 
 Grand-company seal stock loads from `scripts/data/gc_seal_shop_items.lua`.
 Generate it from `data/gc_seal_shop_items.csv` with
@@ -181,8 +193,10 @@ The seller commands run in the seller's own session:
 - Deal lists an item from the bag in one of those kinds. The quantity may be part
   of a stack. The Bazaar actor operand must be the player. Deal refuses another
   mode, an exclusive, equipped, or non-`Normal/` item, a quantity above the
-  stack, a price or total above int32, a partial stack that carries modifiers,
-  and a full Bazaar.
+  stack, a price or total above int32, gear below full condition, a partial
+  stack that carries modifiers, and a full Bazaar. A damaged refusal reads row
+  25115 here and for a retainer Bazaar listing (INFERRED). Repair requests
+  accept worn gear.
 - Deal and Undeal act on the item instance the client displayed. [CL] The client
   appends tag `09` with the first eight bytes of each referenced item record,
   which the server writes as the item's server id. The command is refused when
@@ -213,9 +227,16 @@ withdrawn or sold.
 
 The listing window shows a surcharge percent from
 `charaWork.eventSave.bazaarTax`. Every arrival and peer spawn sends 5 for a
-character in an inn room and 10 for one elsewhere, the split read from
+character in an inn room or a market ward and 10 for one elsewhere. The inn room
+split is read from
 `xivl-captures:studies/property-stream-hash-catalog/derived/property-records.csv`.
-The value is display only. Settlement charges the listed total and deducts nothing.
+The ward value is CALIBRATION.
+A sale debits the buyer the listed total and credits the seller that total less
+the same percent, rounded down, taken from the zone the seller stands in. The
+seller as payer rests on one 2012 player post
+(https://forum.square-enix.com/ffxiv/threads/51072, post 2). The client halves
+the displayed percent for an item of its market street, but market areas are
+sent without a street, so no sale here is halved.
 
 A purchase quotes and settles from live state. The native handler reprices the
 listing and refuses a quote that no longer matches (`stale_quote`) before any

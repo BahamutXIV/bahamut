@@ -167,6 +167,8 @@ struct MapContentParticipant
     bool              guildleveCacheDirty   = true;
     // Set once a helper has been paid its share of the completed run.
     bool guildleveHelperPaid = false;
+    // Set once a member of a running caravan has been sent its opening steps.
+    bool caravanStepSent = false;
 };
 
 struct MapContentAreaState
@@ -238,6 +240,7 @@ struct MapContentAreaState
     std::vector<std::uint32_t> caravanCompletedActorIds;
     std::uint32_t              caravanFinishTime = 0;
     std::uint8_t               caravanProgress   = 0;
+    std::uint8_t               caravanStep       = 0;
 
     // Run clock, started at the first content tick of any family.
     std::optional<std::uint64_t> runStartedAtMillis;

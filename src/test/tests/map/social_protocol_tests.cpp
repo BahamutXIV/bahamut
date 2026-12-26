@@ -2,6 +2,7 @@
 #include "harness/test_player.h"
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include "actor/static_actors.h"
 #include "hash/murmur2.h"
@@ -365,4 +366,65 @@ TEST_CASE("A refused command kick releases its wait and opens no event", "[map][
         CHECK(result.clientSends.empty());
         CHECK(world.Session(kMarker).currentEventName.empty());
     }
+}
+
+TEST_CASE("A refused notice kick releases only the wait it names", "[map][social-protocol]")
+{
+    using bahamut::protocol::game::support::LUA_PARAM_END;
+    using bahamut::protocol::game::support::LUA_PARAM_FALSE;
+    using bahamut::protocol::game::support::LUA_PARAM_TRUE;
+    constexpr std::uint8_t  kNoticeRefusal = 80;
+    constexpr std::uint32_t kKicker        = 0x46400001U;
+
+    TwoPlayers                          world;
+    bahamut::map::MapEventCoroutineWait wait;
+    wait.coroutineId                          = 77;
+    wait.actorId                              = kMarker;
+    wait.eventOwner                           = kKicker;
+    wait.eventType                            = 1;
+    wait.eventName                            = "talkDefault";
+    wait.waitKind                             = bahamut::map::MapCoroutineWaitKind::Event;
+    wait.expectedEventStart                   = bahamut::map::MapEventCoroutineWait::EventStart{ kKicker, 5, "noticeEvent" };
+    world.Session(kMarker).eventCoroutineWait = wait;
+    world.marker.SeedCurrentEvent(kKicker, "talkDefault", 1);
+
+    const std::vector<std::uint8_t> refusal{ LUA_PARAM_FALSE, LUA_PARAM_END };
+
+    SECTION("type 80 with either Boolean")
+    {
+        const std::uint8_t flag = GENERATE(LUA_PARAM_FALSE, LUA_PARAM_TRUE);
+
+        const auto result = world.marker.StartEvent(
+            kMarker, "noticeEvent", kNoticeRefusal, kMarker, { flag, LUA_PARAM_END });
+
+        REQUIRE(result.succeeded);
+        CHECK_FALSE(world.Session(kMarker).eventCoroutineWait.has_value());
+        // The one EndEvent closes the parked script's own event.
+        REQUIRE(CountOpcode(result.clientSends, kEndEvent) == 1);
+        CHECK(world.Session(kMarker).currentEventName.empty());
+    }
+
+    SECTION("another name or kind keeps the wait")
+    {
+        const auto other = world.marker.StartEvent(kMarker, "otherNotice", kNoticeRefusal, kMarker, refusal);
+        const auto kind0 = world.marker.StartEvent(kMarker, "noticeEvent", kKickRefusal, kMarker, refusal);
+
+        CHECK(other.clientSends.empty());
+        CHECK(kind0.clientSends.empty());
+        CHECK(world.Session(kMarker).eventCoroutineWait.has_value());
+        CHECK(world.Session(kMarker).currentEventName == "talkDefault");
+    }
+}
+
+TEST_CASE("A refused notice kick with nothing parked opens no event", "[map][social-protocol]")
+{
+    TwoPlayers                      world;
+    const std::vector<std::uint8_t> refusal{ bahamut::protocol::game::support::LUA_PARAM_FALSE,
+                                             bahamut::protocol::game::support::LUA_PARAM_END };
+
+    const auto result = world.marker.StartEvent(kMarker, "noticeEvent", 80, kMarker, refusal);
+
+    REQUIRE(result.succeeded);
+    CHECK(result.clientSends.empty());
+    CHECK(world.Session(kMarker).currentEventName.empty());
 }

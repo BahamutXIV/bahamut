@@ -750,6 +750,15 @@ ArmResult CallEntityScope::CallItemPackageArms() const
                         const bool                          intoCurrency = packageValue == kCharacterItemPackageCurrencyCrystals;
                         std::vector<CharacterInventoryItem> destination =
                             intoCurrency ? currency : impl_->ProjectedPackage(packageValue);
+                        // A held key item would be paid for and not added.
+                        if (GetCharacterItemPackageRules(packageValue).idempotentByItemId &&
+                            std::any_of(destination.begin(), destination.end(), [&](const CharacterInventoryItem& item)
+                                        {
+                                            return item.itemId == *itemId;
+                                        }))
+                        {
+                            return LuaHandleValue(2.0);
+                        }
                         const ProjectedItemAddition addition{ *itemId, *quantity, static_cast<std::uint16_t>(*quality) };
                         const double                status = projectItemAdditions(
                             destination, packageValue, std::span(&addition, 1), impl_->context.items);

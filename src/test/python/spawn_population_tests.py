@@ -1348,6 +1348,7 @@ class DirectPopulationTests(unittest.TestCase):
             "central_shroud": (150396,),
             "west_shroud": (153394, 153395, 153396),
             "coerthas_eastern_lowlands": (145326, 145327),
+            "ughamaro_mines": (137235,),
         }
         for zone_name, spawn_ids in placed.items():
             zone = self.data["zones"][zone_name]
@@ -2046,6 +2047,7 @@ class ActorClassSeedTests(unittest.TestCase):
         1500431,
         1500432,
         1600107,
+        1600114,
         1600126,
     )
 
@@ -2072,8 +2074,8 @@ class ActorClassSeedTests(unittest.TestCase):
 
     def test_populace_classes_carry_both_talk_and_notice_conditions(self):
         ids = self.POPULACE_TALK_NOTICE_IDS
-        self.assertEqual(len(ids), 180)
-        self.assertEqual(len(set(ids)), 180)
+        self.assertEqual(len(ids), 181)
+        self.assertEqual(len(set(ids)), 181)
         actor_classes = {row[0]: row for row in _seed_rows("actor_class")}
         for actor_id in ids:
             with self.subTest(actor_id=actor_id):
@@ -2104,6 +2106,41 @@ class ActorClassSeedTests(unittest.TestCase):
                     ],
                 )
                 self.assertEqual(tuple(push_commands[actor_id]), (10011, 0, 10))
+
+
+class PlacedMerchantAndKeyHolderTests(unittest.TestCase):
+    """Field merchants are placed with a shop, and coffer keys have a dropper."""
+
+    def test_field_merchants_have_one_spawn_and_a_shop(self):
+        shop = (
+            ROOT / "scripts/actor_templates/populace/shop/PopulaceShopSalesman.lua"
+        ).read_text()
+        spawned = [row[1] for row in _seed_rows("actor_spawn_locations")]
+        for actor_id, name, pack in (
+            (1600114, "PAPAWAZU", 1005),
+            (1600126, "HAWU_BAJIHRI", 3008),
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(spawned.count(actor_id), 1)
+                self.assertIn(
+                    f"[bahamut.enpcClass.{name}] = {{ 281, -8, 0, {pack} }}", shop
+                )
+
+    def test_ughamaro_coffer_keys_drop_from_a_spawned_monster(self):
+        zone = load_yaml(ROOT / "data/zones/ughamaro_mines/mobs.yaml")
+        items = load_yaml(ROOT / "data/enums/item.yaml")["values"]
+        dropped = {
+            items[drop["item"]]
+            for spawn in zone["spawns"].values()
+            for drop in zone["templates"][spawn["template"]]["loot"]["drops"]
+        }
+        keys = {
+            coffer["key_item"]
+            for coffer in load_yaml(ROOT / "data/open_world_coffers.yaml")["coffers"]
+            if coffer["zone"] == 137 and coffer.get("key_item")
+        }
+        self.assertEqual(len(keys), 5)
+        self.assertLessEqual(keys, dropped)
 
 
 class GuildleveEnemyActorClassTests(unittest.TestCase):
@@ -2409,6 +2446,49 @@ class ContentMobDropsTests(unittest.TestCase):
                 {"item": "RAT_FUR", "quantity": 1, "chance": 5},
             ],
         )
+
+
+class CastrumCofferKeyTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        zone = load_yaml(ROOT / "data/zones/mor_dhona/mobs.yaml")
+        cls.templates = zone["templates"]
+        cls.placed = {spawn["template"] for spawn in zone["spawns"].values()}
+
+    def test_placed_coffers_have_a_key_dropper(self):
+        items = load_yaml(ROOT / "data/enums/item.yaml")["values"]
+        coffers = {
+            row["id"]: row
+            for row in load_yaml(ROOT / "data/open_world_coffers.yaml")["coffers"]
+        }
+        dropped = set()
+        for name in self.placed:
+            for drop in self.templates[name].get("loot", {}).get("drops", []):
+                value = items[drop["item"]]
+                dropped.add(value["id"] if isinstance(value, dict) else value)
+        for coffer_id in ("castrum_copper", "castrum_gold"):
+            with self.subTest(coffer_id=coffer_id):
+                self.assertIn(coffers[coffer_id]["key_item"], dropped)
+
+    def test_each_vanguard_drops_its_key_and_the_garlean_materials(self):
+        materials = (
+            "GARLEAN_STEEL_JOINT",
+            "GARLEAN_STEEL_PLATE",
+            "GARLEAN_FIBER",
+            "GARLEAN_RUBBER",
+            "LEGIONARY_VISOR",
+        )
+        for actor, key in (
+            (39717, "COPPER_CASTRUM_COFFER_KEY"),
+            (39718, "SILVER_CASTRUM_COFFER_KEY"),
+            (39719, "GOLD_CASTRUM_COFFER_KEY"),
+        ):
+            name = f"magitek_vanguard_h_i_{actor}"
+            with self.subTest(template=name):
+                self.assertIn(name, self.placed)
+                drops = self.templates[name]["loot"]["drops"]
+                for item in (key, *materials):
+                    self.assertIn({"item": item, "quantity": 1, "chance": 5}, drops)
 
 
 class CampPlacementTests(unittest.TestCase):

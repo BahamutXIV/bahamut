@@ -39,17 +39,18 @@ struct MapPacketProcessorEvent;
 struct MapSession;
 
 [[nodiscard]] MapLuaBazaarPurchasePreparation PrepareBazaarPurchase(
-    const CharacterCore& buyer, const CharacterCore& seller, const MapLuaBazaarPurchaseRequest& request, const MapLuaItemEntry& itemCatalog, const MapLuaItemEntry& gilCatalog);
+    const CharacterCore& buyer, const CharacterCore& seller, const MapLuaBazaarPurchaseRequest& request, const MapLuaItemEntry& itemCatalog, const MapLuaItemEntry& gilCatalog, std::uint8_t taxPercent);
 
 // None when the caller's open trade can offer the item. The Lua binding and
 // AddTradeItem share it so a reply matches what the runtime applies.
+// DamagedItem means only the item's condition refuses it.
 [[nodiscard]] EventRuntimeError CheckTradeItem(
-    const MapSession&                         session,
-    std::uint16_t                             tradeSlot,
-    std::uint16_t                             sourcePackageId,
-    std::uint16_t                             sourceSlot,
-    std::uint32_t                             tradeQuantity,
-    const std::function<bool(std::uint32_t)>& isExclusive);
+    const MapSession&                                                   session,
+    std::uint16_t                                                       tradeSlot,
+    std::uint16_t                                                       sourcePackageId,
+    std::uint16_t                                                       sourceSlot,
+    std::uint32_t                                                       tradeQuantity,
+    const std::function<std::optional<MapLuaItemEntry>(std::uint32_t)>& findItem);
 
 // Trade, bazaar, armoire, repair, crafting, gathering, materia and item-use
 // state. It reaches the session store and the shared send helpers through the

@@ -397,7 +397,7 @@ TEST_CASE("Armoire inn entry replays the desk transfer and streams the armoire i
     const std::array<std::uint8_t, 8> language = { 0, 0, 0, 0, 1, 0, 0, 0 };
     const auto                        login    = bahamut::protocol::MakeGameMessageSubPacket(
         static_cast<std::uint16_t>(bahamut::protocol::MapClientOpcode::Login), sessionId, language);
-    const std::array<std::uint8_t, 8> completePayload = { 1, 0, 0, 0, 0, 0, 0, 0 };
+    const std::array<std::uint8_t, 8> completePayload = { 1, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF };
     const auto                        complete        = bahamut::protocol::MakeGameMessageSubPacket(
         static_cast<std::uint16_t>(bahamut::protocol::MapClientOpcode::ZoneInComplete), sessionId, completePayload);
     REQUIRE(login.has_value());
@@ -1706,7 +1706,7 @@ TEST_CASE("Cold zone Populace event runs the base template", "[map][map-lua-runt
 TEST_CASE("Black Marketeer gil shop charges the gil price", "[map][map-lua-runtime-shop-bridge]")
 {
     const std::uint32_t                                       actorId = bahamut::map::MakeNpcActorId(23001, 7);
-    bahamut::map::MapSession                                  session = MakeGcShopSession(0, 150, 0);
+    bahamut::map::MapSession                                  session = MakeGcShopSession(0, 15000, 0);
     bahamut::tests::harness::ScopedCharacterInterfaceDatabase characterInterface(*session.character);
     bahamut::lua::LuaHost                                     host(ProjectScriptsRoot());
     bahamut::map::LuaHostMapRuntime                           luaRuntime(
@@ -1754,7 +1754,7 @@ TEST_CASE("Black Marketeer gil shop charges the gil price", "[map][map-lua-runti
 
     BAHAMUT_REQUIRE(buyResult.Succeeded(), "gil shop purchase should process");
     BAHAMUT_REQUIRE(operations.size() == 2, "gil shop purchase should persist gil debit + item add");
-    BAHAMUT_REQUIRE((operations[0].kind == bahamut::map::ItemChangeKind::UpdateItemQuantity && operations[0].packageId == bahamut::map::kCharacterItemPackageCurrencyCrystals && operations[0].item.itemId == 1000001 && operations[0].item.quantity == 50), "gil shop should charge gilPrice 100 (column [2]), leaving 50");
+    BAHAMUT_REQUIRE((operations[0].kind == bahamut::map::ItemChangeKind::UpdateItemQuantity && operations[0].packageId == bahamut::map::kCharacterItemPackageCurrencyCrystals && operations[0].item.itemId == 1000001 && operations[0].item.quantity == 5000), "gil shop should charge gilPrice 10000 (column [2]), leaving 5000");
     BAHAMUT_REQUIRE((operations[1].kind == bahamut::map::ItemChangeKind::AddItem && operations[1].packageId == bahamut::map::kCharacterItemPackageNormal && operations[1].item.itemId == 3020202 && operations[1].item.quantity == 1), "gil shop should add the purchased item");
     BAHAMUT_REQUIRE(ContainsGameMessageWithActorTextId(buyResult, 25061), "gil shop should emit the gil purchase message");
 }
@@ -1762,7 +1762,7 @@ TEST_CASE("Black Marketeer gil shop charges the gil price", "[map][map-lua-runti
 TEST_CASE("Black Marketeer seal shop charges the seal price", "[map][map-lua-runtime-shop-bridge]")
 {
     const std::uint32_t                                       actorId = bahamut::map::MakeNpcActorId(23001, 7);
-    bahamut::map::MapSession                                  session = MakeGcShopSession(1, 0, 15000);
+    bahamut::map::MapSession                                  session = MakeGcShopSession(1, 0, 150);
     bahamut::tests::harness::ScopedCharacterInterfaceDatabase characterInterface(*session.character);
     bahamut::lua::LuaHost                                     host(ProjectScriptsRoot());
     bahamut::map::LuaHostMapRuntime                           luaRuntime(
@@ -1811,9 +1811,67 @@ TEST_CASE("Black Marketeer seal shop charges the seal price", "[map][map-lua-run
 
     BAHAMUT_REQUIRE(buyResult.Succeeded(), "seal shop purchase should process");
     BAHAMUT_REQUIRE(operations.size() == 2, "seal shop purchase should persist seal debit + item add");
-    BAHAMUT_REQUIRE((operations[0].kind == bahamut::map::ItemChangeKind::UpdateItemQuantity && operations[0].packageId == bahamut::map::kCharacterItemPackageCurrencyCrystals && operations[0].item.itemId == 1000201 && operations[0].item.quantity == 5000), "seal shop should charge sealPrice 10000 (column [3]), leaving 5000");
+    BAHAMUT_REQUIRE((operations[0].kind == bahamut::map::ItemChangeKind::UpdateItemQuantity && operations[0].packageId == bahamut::map::kCharacterItemPackageCurrencyCrystals && operations[0].item.itemId == 1000201 && operations[0].item.quantity == 50), "seal shop should charge sealPrice 100 (column [3]), leaving 50");
     BAHAMUT_REQUIRE((operations[1].kind == bahamut::map::ItemChangeKind::AddItem && operations[1].item.itemId == 3020202 && operations[1].item.quantity == 1), "seal shop should add the purchased item");
     BAHAMUT_REQUIRE(ContainsGameMessageWithActorTextId(buyResult, 25275), "seal shop should emit the GC-seal exchange message");
+}
+
+TEST_CASE("Black Marketeer refuses a held aetherpass without a charge", "[map][map-lua-runtime-shop-bridge]")
+{
+    const std::uint32_t                actorId = bahamut::map::MakeNpcActorId(23001, 7);
+    bahamut::map::MapSession           session = MakeGcShopSession(0, 500000, 0);
+    bahamut::map::CharacterItemPackage keyItems;
+    keyItems.packageId = bahamut::map::kCharacterItemPackageKeyItems;
+    keyItems.items.push_back(MakeInventoryItem(0x600002, 2001014, 1));
+    session.character->itemPackages.push_back(std::move(keyItems));
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase characterInterface(*session.character);
+    bahamut::lua::LuaHost                                     host(ProjectScriptsRoot());
+    bahamut::map::LuaHostMapRuntime                           luaRuntime(
+        host, {}, { MakeBlackMarketeerActor(actorId) });
+    luaRuntime.SetMobSpawnPoints(ProductionMobSpawnPoints());
+    bahamut::map::ZoneRegistry     zoneRegistry = MakeZoneRegistry();
+    bahamut::map::SeededMapRuntime runtime(zoneRegistry, luaRuntime);
+    runtime.SetMobSpawnPoints(ProductionMobSpawnPoints());
+
+    static_cast<void>(runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ 0x100, true }));
+
+    const std::vector<std::optional<bahamut::protocol::SubPacket>> setup = {
+        BuildEventStartPacket(0x100, actorId, actorId, 0x410, 0x510, 3, "talkDefault", { 0x0F }),
+        BuildEventUpdatePacket(0x100, actorId, 0x411, 0x511, 0x611, 3, LuaNilTail()),
+        BuildEventUpdatePacket(0x100, actorId, 0x412, 0x512, 0x612, 3, LuaNilTail()),
+    };
+    for (const std::optional<bahamut::protocol::SubPacket>& packet : setup)
+    {
+        BAHAMUT_REQUIRE(packet.has_value(), "gil shop setup packet should build");
+        BAHAMUT_REQUIRE(ProcessClientSubPacket(runtime, *packet).Succeeded(), "gil shop setup packet should process");
+    }
+
+    std::optional<bahamut::protocol::SubPacket> buyUpdate =
+        BuildEventUpdatePacket(0x100, actorId, 0x413, 0x513, 0x613, 3, LuaNumberTail({ 0, 1301 }));
+    BAHAMUT_REQUIRE(buyUpdate.has_value(), "gil shop buy packet should build");
+    bahamut::map::MapRuntimeResult buyResult =
+        ProcessClientSubPacket(runtime, *buyUpdate);
+
+    const std::vector<std::optional<bahamut::protocol::SubPacket>> teardown = {
+        BuildEventUpdatePacket(0x100, actorId, 0x414, 0x514, 0x614, 3, LuaNumberTail({ 0, 0 })),
+        BuildEventUpdatePacket(0x100, actorId, 0x415, 0x515, 0x615, 3, LuaNilTail()),
+        BuildEventUpdatePacket(0x100, actorId, 0x416, 0x516, 0x616, 3, LuaNilTail()),
+        BuildEventUpdatePacket(0x100, actorId, 0x417, 0x517, 0x617, 3, LuaNilTail()),
+    };
+    for (const std::optional<bahamut::protocol::SubPacket>& packet : teardown)
+    {
+        if (packet.has_value())
+        {
+            static_cast<void>(ProcessClientSubPacket(runtime, *packet));
+        }
+    }
+
+    const std::vector<RecordedInventoryOperation> operations =
+        RecordedInventoryOperations(characterInterface.db, { &(*session.character) });
+
+    BAHAMUT_REQUIRE(buyResult.Succeeded(), "refused purchase should process");
+    BAHAMUT_REQUIRE(operations.empty(), "a held aetherpass must cost nothing");
+    BAHAMUT_REQUIRE(ContainsGameMessageWithActorTextId(buyResult, 40279), "shop should say the item is already held");
 }
 
 TEST_CASE("Black Marketeer rejects another city index", "[map][map-lua-runtime-shop-bridge]")

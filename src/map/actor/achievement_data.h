@@ -15,12 +15,30 @@ inline constexpr std::string_view kGetAchievementProgressSql =
     "SELECT progress, progress_flags FROM chara_achievements "
     "WHERE character_id = ? AND achievement_id = ?";
 
-// The recent list is newest completion first.
+// The recent list is newest completion first and holds only unlocked categories.
+// The CASE is AchievementCategory in SQL.
 inline constexpr std::string_view kGetLatestAchievementsSql =
     "SELECT chara_achievements.achievement_id FROM chara_achievements "
     "INNER JOIN achievement "
     "ON chara_achievements.achievement_id = achievement.achievement_id "
     "WHERE character_id = ? AND reward_points <> 0 AND completed_at IS NOT NULL "
+    "AND EXISTS (SELECT 1 FROM chara_achievements AS master "
+    "WHERE master.character_id = chara_achievements.character_id AND master.completed_at IS NOT NULL "
+    "AND master.achievement_id <> chara_achievements.achievement_id "
+    "AND master.achievement_id = CASE "
+    "WHEN chara_achievements.achievement_id >= 2000 THEN 1000 "
+    "WHEN chara_achievements.achievement_id >= 1500 THEN 1500 "
+    "WHEN chara_achievements.achievement_id >= 1400 THEN 1400 "
+    "WHEN chara_achievements.achievement_id >= 1300 THEN 1300 "
+    "WHEN chara_achievements.achievement_id >= 1200 THEN 1200 "
+    "WHEN chara_achievements.achievement_id >= 1000 THEN 1000 "
+    "WHEN chara_achievements.achievement_id >= 900 THEN 900 "
+    "WHEN chara_achievements.achievement_id >= 700 THEN 700 "
+    "WHEN chara_achievements.achievement_id >= 600 THEN 600 "
+    "WHEN chara_achievements.achievement_id >= 500 THEN 500 "
+    "WHEN chara_achievements.achievement_id >= 400 THEN 400 "
+    "WHEN chara_achievements.achievement_id >= 200 THEN 200 "
+    "ELSE 100 END) "
     "ORDER BY completed_at DESC, chara_achievements.id DESC LIMIT 8";
 
 inline constexpr std::string_view kGetCompletedAchievementOffsetsSql =
@@ -32,6 +50,17 @@ inline constexpr std::string_view kGetCompletedAchievementOffsetsSql =
 inline constexpr std::string_view kGetCompletedAchievementIdsSql =
     "SELECT achievement_id FROM chara_achievements "
     "WHERE character_id = ? AND completed_at IS NOT NULL";
+
+inline constexpr std::string_view kGetUnclaimedAchievementRewardsSql =
+    "SELECT chara_achievements.achievement_id, achievement_reward_item.item_id FROM chara_achievements "
+    "INNER JOIN achievement_reward_item "
+    "ON chara_achievements.achievement_id = achievement_reward_item.achievement_id "
+    "WHERE character_id = ? AND completed_at IS NOT NULL AND reward_claimed_at IS NULL "
+    "ORDER BY chara_achievements.achievement_id";
+
+inline constexpr std::string_view kClaimAchievementRewardSql =
+    "UPDATE chara_achievements SET reward_claimed_at = UNIX_TIMESTAMP() "
+    "WHERE character_id = ? AND achievement_id = ? AND completed_at IS NOT NULL AND reward_claimed_at IS NULL";
 
 inline constexpr std::string_view kGetStartedAchievementIdsSql =
     "SELECT achievement_id FROM chara_achievements "
@@ -77,6 +106,23 @@ struct AchievementSummaryResult
 
 // Every achievement the character completed, or nothing when the read failed.
 [[nodiscard]] std::optional<std::vector<std::uint32_t>> GetCompletedAchievementIds(std::uint32_t characterId);
+
+struct AchievementReward
+{
+    std::uint32_t achievementId = 0;
+    std::uint32_t itemId        = 0;
+};
+
+struct AchievementRewardResult
+{
+    bool                             loaded = false;
+    std::optional<AchievementReward> reward;
+};
+
+// The lowest unclaimed item reward of the category, none while it is locked.
+[[nodiscard]] AchievementRewardResult GetUnclaimedAchievementReward(
+    std::uint32_t characterId,
+    std::uint32_t categoryId);
 
 // Done steps of a meta achievement, step n in bit n - 1. Zero without a query for any other id, and
 // nothing when the read failed.

@@ -1648,7 +1648,7 @@ bool EstablishPeerVisibilityPair(
     };
     auto sendZoneInComplete = [&runtime](std::uint32_t sessionId, std::uint32_t timestamp)
     {
-        const auto packet = BuildZoneInCompletePacket(sessionId, timestamp, 0);
+        const auto packet = BuildZoneInCompletePacket(sessionId, timestamp);
         if (!packet.has_value())
         {
             return bahamut::map::MapRuntimeResult{};

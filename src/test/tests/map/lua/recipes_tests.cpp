@@ -68,6 +68,67 @@ TEST_CASE("Recipes query loads the recipe columns", "[map][recipes]")
     BAHAMUT_REQUIRE((result.entries[1].crystalId2 == 1000004 && result.entries[1].crystalQuantity2 == 1 && result.entries[1].materials[0] == 10008203 && result.entries[1].materials[1] == 10009216), "recipe load should map the second row's crystal2/materials columns");
 }
 
+TEST_CASE("Recipes query takes an exact rank only inside the stored band", "[map][recipes]")
+{
+    struct Sample
+    {
+        std::int64_t level;
+        Cell         exactRank;
+        std::uint8_t expected;
+    };
+
+    const std::vector<Sample> samples = {
+        { 3, std::int64_t{ 30 }, std::uint8_t{ 30 } },
+        { 3, std::int64_t{ 21 }, std::uint8_t{ 21 } },
+        { 3, std::int64_t{ 25 }, std::uint8_t{ 25 } },
+        { 3, Cell{}, std::uint8_t{ 21 } },
+        { 3, std::int64_t{ 0 }, std::uint8_t{ 21 } },
+        { 3, std::int64_t{ 20 }, std::uint8_t{ 21 } },
+        { 3, std::int64_t{ 31 }, std::uint8_t{ 21 } },
+        { 3, std::int64_t{ 281 }, std::uint8_t{ 21 } },
+        { 21, std::int64_t{ 25 }, std::uint8_t{ 21 } },
+    };
+
+    std::vector<std::string> columns = kRecipeColumns;
+    columns.insert(columns.end(), { "level", "recipe_rank" });
+    std::vector<Row> rows;
+    for (const Sample& sample : samples)
+    {
+        Row row = MakeRecipeRow(static_cast<std::uint32_t>(rows.size() + 1U), 10008504, 1, 1000005, 1, 0, 0, { 10008002, 0, 0, 0, 0, 0, 0, 0 });
+        row.push_back(sample.level);
+        row.push_back(sample.exactRank);
+        rows.push_back(std::move(row));
+    }
+
+    ScopedFakeDatabase fake;
+    fake.db.enqueueSelect(columns, rows);
+    bahamut::map::QueryRecipes  query;
+    bahamut::map::RecipesResult result = query.GetRecipes();
+
+    BAHAMUT_REQUIRE((result.Succeeded() && result.entries.size() == samples.size()), "recipe load should keep every rank sample");
+    for (std::size_t index = 0; index < samples.size(); ++index)
+    {
+        INFO("sample " << index);
+        CHECK(result.entries[index].level == samples[index].expected);
+    }
+}
+
+TEST_CASE("Recipes query without the exact rank column uses the band start", "[map][recipes]")
+{
+    std::vector<std::string> columns = kRecipeColumns;
+    columns.emplace_back("level");
+    Row row = MakeRecipeRow(1, 10008504, 1, 1000005, 1, 0, 0, { 10008002, 0, 0, 0, 0, 0, 0, 0 });
+    row.push_back(std::int64_t{ 3 });
+
+    ScopedFakeDatabase fake;
+    fake.db.enqueueSelect(columns, { row });
+    bahamut::map::QueryRecipes  query;
+    bahamut::map::RecipesResult result = query.GetRecipes();
+
+    BAHAMUT_REQUIRE((result.Succeeded() && result.entries.size() == 1), "recipe load should accept the older shape");
+    CHECK(result.entries[0].level == 21U);
+}
+
 TEST_CASE("Recipes query reports a query failure", "[map][recipes]")
 {
     ScopedFakeDatabase fake;

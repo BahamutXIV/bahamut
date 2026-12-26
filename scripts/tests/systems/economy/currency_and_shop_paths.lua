@@ -772,9 +772,10 @@ describe('currency and shop production paths', function()
     end)
 
     -- Runs the Gagaroon marketeer for an Immortal Flames member. replies answers
-    -- each client function in turn, and the calls made are returned.
+    -- each client function in turn. The calls made and the purchases are returned.
     local function runMarketeer(replies, hasCoin)
         local calls = {}
+        local purchases = {}
         local entity = loadScript(
             'scripts/actor_templates/populace/PopulaceBlackMarketeer.lua',
             {
@@ -784,7 +785,21 @@ describe('currency and shop production paths', function()
                     item = bahamut.item,
                     grandCompany = { sealItem = bahamut.grandCompany.sealItem },
                     inventoryLocation = { NORMAL = 0, KEYITEMS = 1, CURRENCY = 2 },
-                    shop = { purchaseItem = function() calls[#calls + 1] = 'purchase' end },
+                    shop =
+                    {
+                        purchaseItem = function(_, location, itemId, quantity, quality, price, currency)
+                            calls[#calls + 1] = 'purchase'
+                            purchases[#purchases + 1] =
+                            {
+                                location = location,
+                                itemId = itemId,
+                                quantity = quantity,
+                                quality = quality,
+                                price = price,
+                                currency = currency,
+                            }
+                        end,
+                    },
                 },
                 callClientFunction = function(_player, name)
                     calls[#calls + 1] = name
@@ -803,8 +818,31 @@ describe('currency and shop production paths', function()
             endEvent = function() end,
         }
         entity.onEventStarted(player, { getActorClassId = function() return bahamut.enpcClass.GAGAROON end })
-        return table.concat(calls, ' ')
+        return table.concat(calls, ' '), purchases
     end
+
+    it('charges the marketeer gil price from gil and the seal price from seals', function()
+        local rows =
+        {
+            { row = 2001, gil = 10000,  seal = 100,  location = 0 },
+            { row = 2101, gil = 150000, seal = 1500, location = 0 },
+            { row = 2301, gil = 400000, seal = 4000, location = 1 },
+        }
+        for _, expected in ipairs(rows) do
+            local _, gil = runMarketeer(
+                { eventAskMainMenu = { 1 }, eventGilShopMenuAsk = { expected.row } })
+            assert(#gil == 1 and gil[1].price == expected.gil and gil[1].currency == bahamut.item.GIL and
+                gil[1].quantity == 1 and gil[1].location == expected.location,
+                'wrong gil purchase for row ' .. expected.row)
+
+            local _, seal = runMarketeer(
+                { eventAskMainMenu = { 2 }, eventSealShopMenuAsk = { expected.row } })
+            assert(#seal == 1 and seal[1].price == expected.seal and
+                seal[1].currency == bahamut.grandCompany.sealItem[3] and
+                seal[1].quantity == 1 and seal[1].location == expected.location,
+                'wrong seal purchase for row ' .. expected.row)
+        end
+    end)
 
     it('closes the marketeer shop widget on every rejected row', function()
         for _, kind in ipairs({ { menu = 1, name = 'eventGilShopMenu' }, { menu = 2, name = 'eventSealShopMenu' } }) do
@@ -1213,6 +1251,15 @@ describe('currency and shop production paths', function()
                 refused, {}, 'commandForced', itemRef, 1000001, 12, nil, 10, 4, 25)
             assert(refused.messages[1] == bahamut.gameMessage.TRANSACTION_FAILED and refused.ended == 1,
                 'a refused Deal must send TRANSACTION_FAILED and end the event once')
+
+            local damaged = makePlayer(
+                {
+                    dealBazaarItem = function() return { applied = false, error = 'damaged' } end,
+                })
+            loadCommand('BazaarDealCommand').onEventStarted(
+                damaged, {}, 'commandForced', itemRef, 1000001, 11, nil, 10, 1, 25)
+            assert(damaged.messages[1] == bahamut.gameMessage.M25_ITEMS_LESS_THAN_MINT_CONDITION_25115 and damaged.ended == 1,
+                'a damaged listing must send the mint condition row and end the event once')
 
             local calls = 0
             local malformed = makePlayer(

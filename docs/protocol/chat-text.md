@@ -16,6 +16,17 @@ retain the separate UTF-8 writer. Message bytes after the first incoming NUL
 are outside the message and are not relayed. The transport does not validate
 the whole message as UTF-8 because control payloads can contain other bytes.
 
+## Relayed channels
+
+Map `0x0003` lines are relayed to other players for say, shout and custom emote
+(display types 1, 2 and 25). The sender is not echoed, since the client stores
+its own line. Shout reaches the whole zone. Say and custom emote reach the area
+of interest around the sender. The custom emote radius is a CALIBRATION value.
+
+The display types come from `xivl-decomp:docs/resource/chat-display-types.md`.
+The client's local line and send paths are in
+`xivl-decomp:docs/net/chat-sent-line-local-log.md`, SL-03.
+
 ## Undelivered tells
 
 World answers a tell to an offline or blocking target with an empty Chat

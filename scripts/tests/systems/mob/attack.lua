@@ -174,12 +174,13 @@ describe('default mob skill callbacks', function()
             return rows, statuses
         end
 
-        for _, case in ipairs({
-            { status = 0,      roll = 0.10, added = 0 },
-            { status = 0,      roll = 0.99, added = 0 },
-            { status = 223004, roll = 0.10, added = 1 },
-            { status = 223004, roll = 0.99, added = 0 },
-        }) do
+        for _, case in ipairs(
+            {
+                { status = 0,      roll = 0.10, added = 0 },
+                { status = 0,      roll = 0.99, added = 0 },
+                { status = 223004, roll = 0.10, added = 1 },
+                { status = 223004, roll = 0.99, added = 0 },
+            }) do
             local rows, statuses = run(case.status, case.roll)
             assert(#rows == 1 and rows[1] == 0)
             assert(#statuses == case.added and statuses[1] == (case.added == 1 and case.status or nil))

@@ -2052,7 +2052,7 @@ bool MapRuntime::ApplyZoneInIntent(
     initFacts.hasUnspentBonusPoints = HasUnspentBonusPoints(*session);
     initFacts.statusEffects         = &session->statusEffects;
     const ZoneDefinition* initZone  = zoneRegistry_.GetZone(plan.zoneId);
-    initFacts.isInn                 = initZone != nullptr && initZone->isInn;
+    initFacts.lowBazaarTax          = initZone != nullptr && (initZone->isInn || initZone->isWard);
     if (character != nullptr)
     {
         initFacts.learnedCommandIds = LearnedCommandIds(*character);

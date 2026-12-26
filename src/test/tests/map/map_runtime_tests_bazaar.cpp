@@ -325,10 +325,10 @@ struct Shop
     std::uint32_t           sellerId;
     std::uint32_t           buyerId;
 
-    Shop(IMapLuaRuntime& lua, CharacterCore sellerSeed, CharacterCore buyerSeed)
+    Shop(IMapLuaRuntime& lua, CharacterCore sellerSeed, CharacterCore buyerSeed, ZoneRegistry registry = MakeZoneRegistry())
     : seller(bahamut::test::TestChar::Create(std::move(sellerSeed)))
     , buyer(bahamut::test::TestChar::Create(std::move(buyerSeed)))
-    , zones(MakeZoneRegistry())
+    , zones(std::move(registry))
     , runtime(zones, lua)
     , sellerId(seller.CharacterId())
     , buyerId(buyer.CharacterId())
@@ -851,7 +851,7 @@ TEST_CASE("Bazaar purchase settles once per dispatch against a listing created b
                    CHECK(second.applied == first.applied);
                });
     CHECK(BzGil(shop.Buyer()) == 960);
-    CHECK(BzGil(shop.Seller()) == 240);
+    CHECK(BzGil(shop.Seller()) == 236);
     CHECK(BzTotalOf(shop.Buyer(), kCharacterItemPackageNormal, kStackItem) == 2);
     CHECK(BzTotalOf(shop.Seller(), kCharacterItemPackageBazaar, kStackItem) == 3);
     BzExpectSaved(shop.Buyer(), shop.buyerId);
@@ -866,7 +866,7 @@ TEST_CASE("Bazaar purchase settles once per dispatch against a listing created b
                    CHECK(handler(purchase).applied);
                });
     CHECK(BzGil(shop.Buyer()) == 920);
-    CHECK(BzGil(shop.Seller()) == 280);
+    CHECK(BzGil(shop.Seller()) == 272);
     CHECK(BzTotalOf(shop.Buyer(), kCharacterItemPackageNormal, kStackItem) == 4);
     CHECK(BzTotalOf(shop.Seller(), kCharacterItemPackageBazaar, kStackItem) == 1);
 
@@ -879,7 +879,7 @@ TEST_CASE("Bazaar purchase settles once per dispatch against a listing created b
                    CHECK_FALSE(handler(purchase).applied);
                });
     CHECK(BzGil(shop.Buyer()) == 920);
-    CHECK(BzGil(shop.Seller()) == 280);
+    CHECK(BzGil(shop.Seller()) == 272);
 
     // The last item removes the listing.
     BzDispatch(lua, shop, shop.buyerId, kTradeCommand, BzTradeParams(shop.sellerId, 0, 20, 1, kStackItem), [&](const auto& handler)
@@ -890,11 +890,37 @@ TEST_CASE("Bazaar purchase settles once per dispatch against a listing created b
                    CHECK(handler(purchase).applied);
                });
     CHECK(BzGil(shop.Buyer()) == 900);
-    CHECK(BzGil(shop.Seller()) == 300);
+    CHECK(BzGil(shop.Seller()) == 290);
     CHECK(BzPack(shop.Seller(), kCharacterItemPackageBazaar).items.empty());
     CHECK(BzTotalOf(shop.Buyer(), kCharacterItemPackageNormal, kStackItem) == 5);
     BzExpectSaved(shop.Buyer(), shop.buyerId);
     BzExpectSaved(shop.Seller(), shop.sellerId);
+    shop.Finish();
+}
+
+TEST_CASE("Bazaar sale in a market ward taxes the seller at the low rate", "[map][bazaar][database][map-runtime-bazaar]")
+{
+    FakeMapLuaRuntime lua;
+    lua.itemDataEntries = BzCatalog();
+    ZoneRegistry wards;
+    auto         ward = MakeZone(23001);
+    ward.isWard       = true;
+    REQUIRE(wards.AddZone(ward) == ZoneRegistryError::None);
+    Shop shop(lua, BzSeed("Bazaar Warden", 0, { BzItem(0, kStackItem, 5) }), BzSeed("Bazaar Visitor", 1000, {}), std::move(wards));
+
+    BzDispatch(lua, shop, shop.sellerId, kDealCommand, shop.DealParams(0, 12, 5, 20), [&](const auto& handler)
+               {
+                   REQUIRE(handler(BzDealRequest(shop.sellerId, 0, 12, 5, 20)).applied);
+               });
+    BzDispatch(lua, shop, shop.buyerId, kTradeCommand, BzTradeParams(shop.sellerId, 0, 40, 2, kStackItem), [&](const auto& handler)
+               {
+                   auto purchase = BzTradeRequest(shop.sellerId, 0, 40, 2, kStackItem);
+                   REQUIRE(handler(purchase).pending);
+                   purchase.settle = true;
+                   CHECK(handler(purchase).applied);
+               });
+    CHECK(BzGil(shop.Buyer()) == 960);
+    CHECK(BzGil(shop.Seller()) == 38);
     shop.Finish();
 }
 
@@ -942,7 +968,7 @@ TEST_CASE("Bazaar purchase refuses a quote that no longer matches the listing", 
                    CHECK(handler(purchase).applied);
                });
     CHECK(BzGil(shop.Buyer()) == 940);
-    CHECK(BzGil(shop.Seller()) == 60);
+    CHECK(BzGil(shop.Seller()) == 54);
     BzExpectSaved(shop.Buyer(), shop.buyerId);
     BzExpectSaved(shop.Seller(), shop.sellerId);
     shop.Finish();
@@ -1438,7 +1464,7 @@ TEST_CASE("Real Bazaar commands list then inspect then buy then withdraw end to 
     REQUIRE(bought.Succeeded());
     CHECK(endsEvent(bought));
     CHECK(BzGil(shop.Buyer()) == 960);
-    CHECK(BzGil(shop.Seller()) == 240);
+    CHECK(BzGil(shop.Seller()) == 236);
     CHECK(BzTotalOf(shop.Buyer(), kCharacterItemPackageNormal, kStackItem) == 2);
     CHECK(BzTotalOf(shop.Seller(), kCharacterItemPackageBazaar, kStackItem) == 3);
     BzExpectSaved(shop.Buyer(), shop.buyerId);
@@ -1448,7 +1474,7 @@ TEST_CASE("Real Bazaar commands list then inspect then buy then withdraw end to 
     const auto again = shop.Start(shop.buyerId, kTradeCommand, BzTradeParams(shop.sellerId, 0, 40, 2, kStackItem));
     REQUIRE(again.Succeeded());
     CHECK(BzGil(shop.Buyer()) == 920);
-    CHECK(BzGil(shop.Seller()) == 280);
+    CHECK(BzGil(shop.Seller()) == 272);
     CHECK(BzTotalOf(shop.Seller(), kCharacterItemPackageBazaar, kStackItem) == 1);
 
     // Undeal returns the rest.
@@ -1464,7 +1490,7 @@ TEST_CASE("Real Bazaar commands list then inspect then buy then withdraw end to 
     REQUIRE(gone.Succeeded());
     CHECK(endsEvent(gone));
     CHECK(BzGil(shop.Buyer()) == 920);
-    CHECK(BzGil(shop.Seller()) == 280);
+    CHECK(BzGil(shop.Seller()) == 272);
     CHECK(BzTotalOf(shop.Buyer(), kCharacterItemPackageNormal, kStackItem) == 4);
     shop.Finish();
 }
@@ -1530,7 +1556,7 @@ TEST_CASE("Bazaar lot listings price the whole count and sell only whole", "[map
                    CHECK(handler(purchase).applied);
                });
     CHECK(BzGil(shop.Buyer()) == 910);
-    CHECK(BzGil(shop.Seller()) == 90);
+    CHECK(BzGil(shop.Seller()) == 81);
     CHECK(BzTotalOf(shop.Buyer(), kCharacterItemPackageNormal, kStackItem) == 4);
     CHECK(BzPack(shop.Seller(), kCharacterItemPackageBazaar).items.empty());
     BzExpectSaved(shop.Buyer(), shop.buyerId);
@@ -2174,7 +2200,7 @@ TEST_CASE("Bazaar competing buyers settle a single listing once", "[map][bazaar]
     CHECK(BzTotalOf(winner, kCharacterItemPackageNormal, kStackItem) == 1);
     CHECK(BzGil(loser) == 100);
     CHECK(BzTotalOf(loser, kCharacterItemPackageNormal, kStackItem) == 0);
-    CHECK(BzGil(shop.Seller()) == 60);
+    CHECK(BzGil(shop.Seller()) == 54);
     CHECK(BzPack(shop.Seller(), kCharacterItemPackageBazaar).items.empty());
     CHECK(BzTotalOf(shop.Seller(), kCharacterItemPackageNormal, kStackItem) == 0);
     BzExpectSaved(winner, shop.buyerId);

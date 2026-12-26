@@ -8,6 +8,7 @@
 #include "crafting/synthesis_formulas.h"
 #include "crafting/synthesis_session.h"
 #include "data/datasets/guildleves/dataset.h"
+#include "data/enums/command.h"
 #include "data/enums/item.h"
 #include "data/enums/status_effect.h"
 #include "db/database.h"
@@ -2342,6 +2343,103 @@ TEST_CASE("Lua host runtime captures trade execute abort and cancel arms", "[map
     }
 }
 
+TEST_CASE("A command end request keeps the trade wait and its offer", "[map][map-lua-runtime-command]")
+{
+    SingleCommandRuntimeBuilder commandBuilder(
+        ProjectScriptsRoot(),
+        bahamut::map::kStaticActorIdBase | static_cast<std::uint32_t>(bahamut::Command::TradeExecute),
+        "TradeExecuteCommand");
+    auto& [host, commandActorId, staticActorEntries, staticActors] = commandBuilder;
+    REQUIRE(staticActors.Succeeded());
+
+    bahamut::map::MapSession   fixtureSession   = MakeSession();
+    bahamut::test::TestChar    characterFixture = bahamut::test::TestChar::Create(*fixtureSession.character);
+    bahamut::map::ZoneRegistry zoneRegistry     = MakeZoneRegistry();
+
+    bahamut::map::LuaHostMapRuntime luaRuntime = commandBuilder.BuildRuntime();
+    luaRuntime.SetMobSpawnPoints(ProductionMobSpawnPoints());
+    bahamut::map::SeededMapRuntime runtime(zoneRegistry, luaRuntime);
+    runtime.SetMobSpawnPoints(ProductionMobSpawnPoints());
+    REQUIRE(runtime.ProcessSessionBegin({ 0x100, true }).Succeeded());
+    bahamut::map::MapSession* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session != nullptr);
+    session->activeTradeTransaction                           = MakeTradeTransaction();
+    session->activeTradeTransaction->isAccepted               = true;
+    session->activeTradeTransaction->offeringPackage.slots[0] = bahamut::map::MapTradeOfferingSlot{
+        bahamut::map::kCharacterItemPackageNormal, 0, 1, MakeInventoryItem(0xA001, 8100001, 1)
+    };
+
+    std::size_t endEvents      = 0;
+    const auto  countEndEvents = [&endEvents](const std::vector<bahamut::protocol::SubPacket>& packets)
+    {
+        endEvents += static_cast<std::size_t>(std::count_if(packets.begin(), packets.end(), [](const auto& packet)
+                                                            {
+                                                                return HasOpcode(packet, bahamut::protocol::MapServerOpcode::EndEvent);
+                                                            }));
+    };
+    const auto start = [&](std::uint8_t type)
+    {
+        const auto packet = BuildEventStartPacket(0x100, 0x100, commandActorId, 0x410, 0x510, type, "commandContent", { 0x0F });
+        REQUIRE(packet.has_value());
+        const auto result = ProcessClientSubPacket(runtime, *packet);
+        REQUIRE(result.Succeeded());
+        countEndEvents(result.clientSends);
+    };
+    std::uint32_t responseIndex = 0;
+    const auto    reply         = [&](const std::vector<std::uint8_t>& tail)
+    {
+        const std::uint32_t code   = 0x411U + responseIndex++;
+        const auto          packet = BuildEventUpdatePacket(0x100, commandActorId, code, code + 0x100U, code + 0x200U, 2, tail);
+        REQUIRE(packet.has_value());
+        const auto result = ProcessClientSubPacket(runtime, *packet);
+        REQUIRE(result.Succeeded());
+        countEndEvents(result.clientSends);
+    };
+    std::vector<std::uint8_t> widgetOpen;
+    AppendLuaBoolean(widgetOpen, true);
+    AppendLuaEnd(widgetOpen);
+    std::vector<std::uint8_t> widgetClosed;
+    AppendLuaBoolean(widgetClosed, false);
+    AppendLuaEnd(widgetClosed);
+
+    start(0);
+    reply({ 0x0F });
+    reply(widgetOpen);
+    // The script now sits on its poll wait.
+    REQUIRE_FALSE(session->eventCoroutineWait.has_value());
+    REQUIRE((session->backgroundCoroutineWait.has_value() || session->timedCoroutineWait.has_value()));
+    const std::uint64_t waiting = session->timedCoroutineWait ? session->timedCoroutineWait->coroutineId
+                                                              : session->backgroundCoroutineWait->coroutineId;
+
+    start(100);
+
+    CHECK(endEvents == 0U);
+    CHECK(session->currentEventName == "commandContent");
+    REQUIRE((session->backgroundCoroutineWait.has_value() || session->timedCoroutineWait.has_value()));
+    CHECK((session->timedCoroutineWait ? session->timedCoroutineWait->coroutineId
+                                       : session->backgroundCoroutineWait->coroutineId) == waiting);
+    REQUIRE(session->activeTradeTransaction.has_value());
+    CHECK(session->activeTradeTransaction->relationGroupId == MakeTradeTransaction().relationGroupId);
+    CHECK(session->activeTradeTransaction->isAccepted);
+    REQUIRE(session->activeTradeTransaction->offeringPackage.slots[0].has_value());
+    CHECK(session->activeTradeTransaction->offeringPackage.slots[0]->tradeQuantity == 1U);
+
+    runtime.TickEventCoroutines(1000);
+    runtime.TickEventCoroutines(2500);
+    countEndEvents(runtime.DrainPendingSessionSends(0x100));
+    REQUIRE(session->eventCoroutineWait.has_value());
+    CHECK(endEvents == 0U);
+
+    reply(widgetClosed);
+    countEndEvents(runtime.DrainPendingSessionSends(0x100));
+
+    CHECK(endEvents == 1U);
+    CHECK(session->currentEventName.empty());
+    CHECK_FALSE(session->activeTradeTransaction.has_value());
+    start(100);
+    CHECK(endEvents == 1U);
+}
+
 TEST_CASE("Map runtime trade commands emit typed world requests", "[map][map-lua-runtime-command]")
 {
     bahamut::map::MapSession fixtureSession = MakeSession();
@@ -3230,7 +3328,9 @@ enum class GatheringMinigameProbe
     None,
     UnrelatedEventThenDuplicate,
     SecondMinigame,
-    EndAfterBegin
+    EndAfterBegin,
+    // Runs the whole command, with a type 100 end request during the first strike's wait.
+    EndRequestDuringStrikeWait
 };
 
 // Ids come from data/enums/status_effect.yaml. Magnitude and tier come from the
@@ -3282,6 +3382,8 @@ struct LandStatusProbe
     std::size_t expectedStrikes = 5;
     // Item-selection draw for every strike.
     double selectionDraw = 0.0;
+    // Aim slider answer, 0 to 100. Notch s of a sweet spot is aim 50 + 10s.
+    std::int32_t aim = 50;
     // Replaces the second gauge reading; the fixture default is average play.
     std::optional<std::int32_t> strikeGauge;
     // Sends no second gauge reading at all.
@@ -3804,16 +3906,28 @@ static void RunLandGatheringProductionCommand(
     const auto  initialInventory = initialNormal->items;
     std::size_t totalRolls       = 0;
 
-    std::uint64_t nowMillis     = 1000;
-    std::uint32_t responseIndex = 0;
-    const auto    reply         = [&](const std::vector<std::uint8_t>& tail)
+    std::uint64_t nowMillis        = 1000;
+    std::uint32_t responseIndex    = 0;
+    const bool    probeEndRequest  = minigameProbe == GatheringMinigameProbe::EndRequestDuringStrikeWait;
+    bool          endRequestProbed = false;
+    std::size_t   commandEndEvents = 0;
+    const auto    countEndEvents   = [&commandEndEvents](const std::vector<bahamut::protocol::SubPacket>& packets)
+    {
+        commandEndEvents += static_cast<std::size_t>(std::count_if(packets.begin(), packets.end(), [](const auto& packet)
+                                                                   {
+                                                                       return HasOpcode(packet, bahamut::protocol::MapServerOpcode::EndEvent);
+                                                                   }));
+    };
+    const auto reply = [&](const std::vector<std::uint8_t>& tail)
     {
         const std::uint32_t code   = 0x411U + responseIndex++;
         const auto          packet = BuildEventUpdatePacket(
             0x100, commandActorId, code, code + 0x100U, code + 0x200U, 2, tail);
-        return packet.has_value()
-                   ? ProcessClientSubPacket(runtime, *packet)
-                   : bahamut::map::MapRuntimeResult{};
+        auto result = packet.has_value()
+                          ? ProcessClientSubPacket(runtime, *packet)
+                          : bahamut::map::MapRuntimeResult{};
+        countEndEvents(result.clientSends);
+        return result;
     };
     const std::vector<std::uint8_t> noArguments = { 0x0F };
     std::vector<std::uint8_t>       openWidgetReply;
@@ -3974,7 +4088,9 @@ static void RunLandGatheringProductionCommand(
         const bahamut::map::MapRuntimeResult startResult =
             ProcessClientSubPacket(runtime, *readyCommandStart);
         BAHAMUT_REQUIRE((startResult.Succeeded() && startResult.luaRuntimeStatus.executed && startResult.luaRuntimeStatus.scriptPath.ends_with("commands/client/DummyCommand")), "real DummyCommand should start a catalog-backed land session");
-        if (minigameProbe != GatheringMinigameProbe::None)
+        commandEndEvents = 0;
+        countEndEvents(startResult.clientSends);
+        if (minigameProbe != GatheringMinigameProbe::None && !probeEndRequest)
         {
             const auto parked = session->eventCoroutineWait;
             REQUIRE(parked.has_value());
@@ -4022,6 +4138,21 @@ static void RunLandGatheringProductionCommand(
                 REQUIRE(session->eventCoroutineWait.has_value());
                 CHECK(session->eventCoroutineWait->coroutineId == parked->coroutineId);
                 CHECK(session->currentEventName == "commandJudgeMode");
+                const auto staged = BuildEventStartPacket(0x100, candidateActorId, commandActorId, 0x420, 0x520, 50, "commandJudgeMode", noArguments);
+                REQUIRE(staged.has_value());
+                const auto removed = ProcessClientSubPacket(runtime, *staged);
+                REQUIRE(removed.Succeeded());
+                CHECK(std::count_if(removed.clientSends.begin(), removed.clientSends.end(), [](const auto& packet)
+                                    {
+                                        return HasOpcode(packet, bahamut::protocol::MapServerOpcode::EndEvent) && packet.payload[4] == 3;
+                                    }) == 1);
+                const auto endRequest = BuildEventStartPacket(0x100, candidateActorId, commandActorId, 0x420, 0x520, 100, "commandJudgeMode", noArguments);
+                REQUIRE(endRequest.has_value());
+                const auto endRequested = ProcessClientSubPacket(runtime, *endRequest);
+                REQUIRE(endRequested.Succeeded());
+                CHECK(endRequested.clientSends.empty());
+                REQUIRE(session->eventCoroutineWait.has_value());
+                CHECK(session->eventCoroutineWait->coroutineId == parked->coroutineId);
                 // A place-driven request for another node is refused the same way and restores the minigame.
                 const auto other = BuildEventStartPacket(0x100, 0x100, kPlaceDrivenActorId, 0x40F, 0x50F, 0, "commandRequest", GatheringCommandTail(candidateActorId + 1, GatheringCommandVariation(commandId), false));
                 REQUIRE(other.has_value());
@@ -4231,7 +4362,7 @@ static void RunLandGatheringProductionCommand(
             {
                 std::vector<std::uint8_t> beginReply;
                 AppendLuaNumber(beginReply, inputBegin);
-                AppendLuaNumber(beginReply, 50);
+                AppendLuaNumber(beginReply, statusProbe != nullptr ? statusProbe->aim : 50);
                 AppendLuaBoolean(beginReply, true);
                 AppendLuaEnd(beginReply);
                 BAHAMUT_REQUIRE(reply(beginReply).Succeeded(), "land menu choice should resume DummyCommand");
@@ -4315,9 +4446,36 @@ static void RunLandGatheringProductionCommand(
             }
             BAHAMUT_REQUIRE(reply(noArguments).Succeeded(), "land command should display each strike result");
             BAHAMUT_REQUIRE(reply(noArguments).Succeeded(), "land command should update the input widget after each strike");
+            if (probeEndRequest && !endRequestProbed)
+            {
+                REQUIRE_FALSE(session->eventCoroutineWait.has_value());
+                REQUIRE((session->backgroundCoroutineWait.has_value() || session->timedCoroutineWait.has_value()));
+                const std::uint64_t waiting = session->timedCoroutineWait ? session->timedCoroutineWait->coroutineId
+                                                                          : session->backgroundCoroutineWait->coroutineId;
+                REQUIRE(session->activeLandGatheringSession.has_value());
+                REQUIRE_FALSE(session->activeLandGatheringSession->IsTerminal());
+                const auto token      = session->activeLandGatheringSession->CurrentToken();
+                const auto endRequest = BuildEventStartPacket(0x100, candidateActorId, commandActorId, 0x420, 0x520, 100, "commandJudgeMode", noArguments);
+                REQUIRE(endRequest.has_value());
+                const auto held = ProcessClientSubPacket(runtime, *endRequest);
+                REQUIRE(held.Succeeded());
+                countEndEvents(held.clientSends);
+                CHECK(commandEndEvents == 0U);
+                CHECK(session->currentEventName == "commandJudgeMode");
+                REQUIRE((session->backgroundCoroutineWait.has_value() || session->timedCoroutineWait.has_value()));
+                CHECK((session->timedCoroutineWait ? session->timedCoroutineWait->coroutineId
+                                                   : session->backgroundCoroutineWait->coroutineId) == waiting);
+                REQUIRE(session->activeLandGatheringSession.has_value());
+                CHECK(session->activeLandGatheringSession->CurrentToken() == token);
+                endRequestProbed = true;
+            }
             runtime.TickEventCoroutines(nowMillis);
             runtime.TickEventCoroutines(nowMillis + 5000U);
             nowMillis += 10000U;
+            if (probeEndRequest)
+            {
+                countEndEvents(runtime.DrainPendingSessionSends(0x100));
+            }
             if (!session->activeLandGatheringSession.has_value() ||
                 session->activeLandGatheringSession->IsTerminal())
             {
@@ -4528,6 +4686,11 @@ static void RunLandGatheringProductionCommand(
                     "saved spent points must leave normal admission and spawn membership");
     BAHAMUT_REQUIRE(pointDepleted == expectDepleted, "land node should deplete after a saved terminal session");
     BAHAMUT_REQUIRE((!session->activeLandGatheringSession.has_value() && !session->pendingLandGatheringSource.has_value() && !session->eventCoroutineWait.has_value() && session->currentEventOwner == 0), "terminal land commands should release the native session, source handoff and event");
+    if (probeEndRequest)
+    {
+        CHECK(endRequestProbed);
+        CHECK(commandEndEvents == 1U);
+    }
     if (authoredPool)
     {
         WardAwardFault faultDatabase(bahamut::db::GetDatabase());
@@ -4830,6 +4993,51 @@ TEST_CASE("Land mining withholds quest finds while the A Piece of History gate i
 
     const WardShardProbe horizon = RunMineAuthoredPool(30081U, {}, 0.99);
     CheckMineAward(horizon, 10004009U);
+}
+
+// The node is the fixture's own. Its pool, class and command come from the authored point.
+TEST_CASE("Humblehearth and Treespeak pools give their catalyst through the land command", "[map][lua][gathering][database][map-lua-runtime-command]")
+{
+    const bool          logging  = GENERATE(true, false);
+    const std::uint32_t pointId  = logging ? 2963U : 3129U;
+    const std::uint32_t catalyst = logging ? 10013011U : 10013009U;
+    const auto          activity = bahamut::map::LoadActivityCatalogs();
+    REQUIRE((activity.Succeeded() && activity.gathering != nullptr));
+    const auto* point = activity.gathering->PointById(pointId);
+    REQUIRE(point != nullptr);
+    REQUIRE_FALSE(point->requiresTruth);
+    REQUIRE(point->placeId == (logging ? 2020U : 2028U));
+    REQUIRE(point->itemPoolId == (logging ? 20203U : 20281U));
+    REQUIRE(point->commandId == (logging ? bahamut::map::gathering::kCommandLog : bahamut::map::gathering::kCommandMine));
+
+    WardShardProbe ward;
+    ward.authoredPoolId = point->itemPoolId;
+    for (const auto& entry : activity.gathering->EntriesForPool(point->itemPoolId))
+    {
+        ward.rewardItems.push_back(MakeDolTestItem(entry.itemId, entry.itemName, "Normal/Material"));
+    }
+    LandStatusProbe probe;
+    // Catalysts need Fingerprints of the Gods and sit on sweet spot 5.
+    probe.statuses    = { { static_cast<std::uint32_t>(bahamut::StatusEffect::FingerprintsOfTheGods), 60U, 1U, 0U, 0U, 0U } };
+    probe.outcomeDraw = 0.0;
+    probe.aim         = 100;
+    RunLandGatheringProductionCommand(
+        static_cast<std::uint16_t>(point->commandId),
+        point->classId,
+        point->gatheringType,
+        logging ? 7020001U : 7010001U,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        LandGatheringToolFault::None,
+        &probe,
+        &ward);
+    CHECK(ward.liveItems == ward.savedItems);
+    CHECK(WardShardProbe::Count(ward.savedItems, catalyst) > 0U);
 }
 
 TEST_CASE("Land mining reaches quest finds through an open A Piece of History gate", "[map][lua][gathering][database][map-lua-runtime-command]")
@@ -9960,6 +10168,20 @@ enum class SynthesisCommitFault
     Disconnect
 };
 
+// A rank 1 crafter is below the rank 3 test recipes, so Hasty Hand can miss. Its
+// roll is replaced after being drawn, which leaves every other draw in place.
+static void ForceHastyHandSuccess(bahamut::lua::LuaHost& host)
+{
+    sol::state_view lua(host.RawState());
+    lua.script(R"lua(
+        local synthesis = bahamut.crafting.synthesis
+        local applyCraftAbility = synthesis.applyCraftAbility
+        synthesis.applyCraftAbility = function(state, commandId, usedAbilities, hastyRoll)
+            return applyCraftAbility(state, commandId, usedAbilities, hastyRoll and 1)
+        end
+    )lua");
+}
+
 static void CraftCommandCompletesRecipeThroughInventoryBatch(
     std::uint8_t         materialQuality,
     bool                 staleSelection         = false,
@@ -10035,6 +10257,7 @@ static void CraftCommandCompletesRecipeThroughInventoryBatch(
     bahamut::tests::harness::ScopedCharacterInterfaceDatabase characterInterface(*fixtureSession.character);
     bahamut::map::ZoneRegistry                                zoneRegistry = MakeZoneRegistry();
     bahamut::lua::LuaHost                                     host(ProjectScriptsRoot());
+    ForceHastyHandSuccess(host);
 
     const std::array<bahamut::map::StaticActorEntry, 2> staticActorEntries = { { { commandActorId, "CraftCommand", bahamut::map::StaticActorKind::Command },
                                                                                  { bahamut::map::kStaticActorIdBase | 320004U, "CraftJudge", bahamut::map::StaticActorKind::Judge } } };
@@ -11142,7 +11365,7 @@ void RunCraftCapacityScenario(const CraftCapacityScenario& scenario)
     const bahamut::map::MapLuaRecipeEntry recipe            = *recipeRow;
     const std::array<std::uint32_t, 8>    expectedMaterials = { kCopperItemId, kCopperItemId, kTinItemId, 0, 0, 0, 0, 0 };
     REQUIRE(recipe.job == "B");
-    REQUIRE(recipe.level == 1U);
+    REQUIRE(recipe.level == 3U);
     REQUIRE(recipe.resultItemId == kResultItemId);
     REQUIRE(recipe.resultQuantity == 1U);
     REQUIRE(recipe.materials == expectedMaterials);
@@ -13239,7 +13462,7 @@ TEST_CASE("local Guildleve durability exhaustion closes the issued receipt after
 }
 
 // Drives real local Guildleve crafts to a successful result through CraftCommand. Hasty Hand (29502)
-// finishes progress at once for a level-matched recipe, so the final quality is the starting quality,
+// is forced to succeed and finishes progress at once, so the final quality is the starting quality,
 // and one HQ unit of recipe 17's only material starts at 500. The appraisal multiplier then fixes
 // each stored increment: floor(floor(500 / 5) * multiplier). With processReload the multiplier
 // reaches the active settings through the process settings map and the reload refresh. With
@@ -13400,9 +13623,10 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
 
     ZoneRegistry          zones = MakeZoneRegistry();
     bahamut::lua::LuaHost host(ProjectScriptsRoot());
-    const std::array      staticActorEntries = { StaticActorEntry{ kCraftOwner, "CraftCommand", StaticActorKind::Command },
-                                                 StaticActorEntry{ kStaticActorIdBase | 320004U, "CraftJudge", StaticActorKind::Judge } };
-    const auto            staticActors       = BuildStaticActors(staticActorEntries);
+    ForceHastyHandSuccess(host);
+    const std::array staticActorEntries = { StaticActorEntry{ kCraftOwner, "CraftCommand", StaticActorKind::Command },
+                                            StaticActorEntry{ kStaticActorIdBase | 320004U, "CraftJudge", StaticActorKind::Judge } };
+    const auto       staticActors       = BuildStaticActors(staticActorEntries);
     REQUIRE(staticActors.Succeeded());
     auto items = staticData->items;
     if (gearWear)
@@ -13438,7 +13662,7 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
         REQUIRE(loaded->character->localGuildleves.front().attempt.has_value());
         REQUIRE(loaded->character->localGuildleves.front().attempt->state == storedState);
         REQUIRE(loaded->character->localGuildleves.front().attempt->attemptsRemaining == variant.numberOfAttempts - stored);
-        // Hasty Hand is certain at or above the recipe level and the hotbar must hold it for the class.
+        // The hotbar must hold Hasty Hand for the class.
         loaded->character->parameters.mainSkillLevel = 1;
         static_cast<void>(loaded->character->classLevels.SetLevelForClassId(bahamut::ClassId::Crp, 1));
         loaded->character->hotbar.classId = bahamut::ClassId::Crp;
@@ -16332,6 +16556,27 @@ TEST_CASE("ending the gathering minigame resets its land session without a reser
     RunMineMinigameProbe(GatheringMinigameProbe::EndAfterBegin);
 }
 
+TEST_CASE("a command end request keeps a gathering wait and its session", "[map][lua][gathering][map-lua-runtime-command]")
+{
+    // Forced misses keep the node open, so the later strikes use the same session.
+    RunLandGatheringProductionCommand(bahamut::map::gathering::kCommandMine,
+                                      bahamut::ClassId::Min,
+                                      "mining",
+                                      7010001,
+                                      false,
+                                      false,
+                                      false,
+                                      false,
+                                      false,
+                                      false,
+                                      true,
+                                      LandGatheringToolFault::None,
+                                      nullptr,
+                                      nullptr,
+                                      nullptr,
+                                      GatheringMinigameProbe::EndRequestDuringStrikeWait);
+}
+
 TEST_CASE("normal inactive candidate is refused through the real gathering command", "[map][lua][gathering][map-lua-runtime-command]")
 {
     RunLandGatheringProductionCommand(bahamut::map::gathering::kCommandMine,
@@ -17955,7 +18200,7 @@ TEST_CASE("real BazaarTrade decodes its source quote and then asks for purchase"
     lua.SetBazaarPurchaseHandler([&](const auto& request)
                                  {
                                      ++calls;
-                                     observed = PrepareBazaarPurchase(*buyer.character, seller, request, stock, gil);
+                                     observed = PrepareBazaarPurchase(*buyer.character, seller, request, stock, gil, 0);
                                      return *observed;
                                  });
     const auto status = lua.CallEventStartedHook(buyer, buyer.zoneId, "Lower_La_Noscea");

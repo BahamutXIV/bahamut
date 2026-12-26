@@ -222,7 +222,8 @@ the entrance menu. The server offers twenty named districts per city and
 uses its existing single ward zone for each city. Mercantile-house choices
 `1519`, `2534`, and `3533` show the menu again because their destination is
 unbound. Source:
-`xivl-decomp:docs/actor/retainer-ward-districts.md`.
+`xivl-decomp:docs/actor/retainer-ward-districts.md`. A nil, `0` or `-3` reply
+from `eventPushChoiceAreaOrQuest` closes the menu.
 
 The caller resolves the city from the player's market ward zone when it stands
 in one, then from the actor class, so the ward exit classes shared by all three

@@ -6,6 +6,7 @@ import struct
 import re
 import sys
 import unittest
+from collections import Counter
 from pathlib import Path
 
 import yaml
@@ -28,7 +29,7 @@ from tools.codegen.build_status_effect_tables import (  # noqa: E402
 from tools.codegen.enum_pins import load_pins  # noqa: E402
 
 EXPECTED_COUNTS = {
-    "gathering_points": 2941,
+    "gathering_points": 3321,
     "gathering_pools": 70,
     "gathering_pool_items": 306,
     "fishing_pools": 44,
@@ -386,19 +387,24 @@ class GatheringFishingCatalogDataTests(unittest.TestCase):
             count = EXPECTED_COUNTS[table]
             if table == "gathering_points":
                 self.assertEqual(len(actual), count + 20)
-                private = actual[count:]
+                private = [row for row in actual if "guildlevePrivateOnly" in row]
                 self.assertEqual(
                     [row["id"][0] for row in private], list(range(2942, 2962))
                 )
                 for row in private:
                     self.assertEqual(set(row), set(members) | {"guildlevePrivateOnly"})
                     self.assertIs(row["guildlevePrivateOnly"][0], True)
-                actual = actual[:count]
+                actual = [row for row in actual if "guildlevePrivateOnly" not in row]
             self.assertEqual(len(actual), count)
             keys = [tuple(row[key][0] for key in key_names.split()) for row in actual]
             self.assertEqual(keys, sorted(keys))
             self.assertEqual(len(keys), len(set(keys)))
-            if table in ("gathering_points", "fishing_areas"):
+            if table == "gathering_points":
+                self.assertEqual(
+                    [key[0] for key in keys],
+                    [*range(1, 2942), *range(2962, 3342)],
+                )
+            if table == "fishing_areas":
                 self.assertEqual([key[0] for key in keys], list(range(1, count + 1)))
             for index, definition in enumerate(actual):
                 with self.subTest(table=table, row=index + 1):
@@ -460,11 +466,11 @@ class GatheringFishingCatalogDataTests(unittest.TestCase):
             for row in gathering["points"]
             if row["gatheringType"][0] == "spearfishing"
         ]
-        self.assertEqual(len(spear), 156)
+        self.assertEqual(len(spear), 165)
         public_spear = [
             row for row in spear if not row.get("guildlevePrivateOnly", (False, ""))[0]
         ]
-        self.assertEqual(len(public_spear), 148)
+        self.assertEqual(len(public_spear), 157)
         self.assertTrue(
             all(row["itemPoolId"][0] in land_ids & fish_ids for row in public_spear)
         )
@@ -505,6 +511,70 @@ class GatheringFishingCatalogDataTests(unittest.TestCase):
             )
         edge = next(row for row in gathering["points"] if row["id"][0] == 737)
         self.assertEqual(edge["placeName"][0], "Horizon's Edge")
+
+    def test_catalyst_pools_have_an_ordinary_point(self) -> None:
+        gathering = _definition_arrays("gathering")
+        for pool_id, item_id in ((20203, 10013011), (20281, 10013009)):
+            with self.subTest(pool=pool_id):
+                self.assertTrue(
+                    any(
+                        row["poolId"][0] == pool_id and row["itemId"][0] == item_id
+                        for row in gathering["poolItems"]
+                    )
+                )
+                self.assertTrue(
+                    any(
+                        row["itemPoolId"][0] == pool_id
+                        and not row["hidden"][0]
+                        and not row["requiresTruth"][0]
+                        and "guildlevePrivateOnly" not in row
+                        for row in gathering["points"]
+                    )
+                )
+
+    def test_catalyst_area_point_counts(self) -> None:
+        # (place, type, pool): (ordinary, Truth)
+        humblehearth = {
+            ("mining", 20201): (35, 3),
+            ("quarrying", 20202): (18, 4),
+            ("logging", 20203): (36, 5),
+            ("harvesting", 20204): (47, 9),
+            ("spearfishing", 20202): (7, 2),
+        }
+        treespeak = {
+            ("mining", 20281): (55, 9),
+            ("quarrying", 20282): (28, 3),
+            ("logging", 20283): (37, 6),
+            ("harvesting", 20284): (69, 7),
+        }
+        expected = {
+            (place, zone, grade, kind, pool, truth): count
+            for place, zone, grade, groups in (
+                (2020, 150, 4, humblehearth),
+                (2028, 152, 5, treespeak),
+            )
+            for (kind, pool), counts in groups.items()
+            for truth, count in zip((False, True), counts)
+        }
+        actual: Counter = Counter()
+        for row in _definition_arrays("gathering")["points"]:
+            if not 2962 <= row["id"][0] <= 3341:
+                continue
+            self.assertEqual(row["hidden"][0], row["requiresTruth"][0])
+            actual[
+                tuple(
+                    row[key][0]
+                    for key in (
+                        "placeId",
+                        "zoneId",
+                        "grade",
+                        "gatheringType",
+                        "itemPoolId",
+                        "requiresTruth",
+                    )
+                )
+            ] += 1
+        self.assertEqual(dict(actual), expected)
 
     def test_fishing_definitions_are_complete(self) -> None:
         self._assert_definition_projection("fishing")

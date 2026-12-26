@@ -545,6 +545,12 @@ templates:
         - {item: EARTH_SHARD, quantity: 1, chance: 7}
         - {item: EARTH_CRYSTAL, quantity: 1, chance: 2}
         - {item: EARTH_CLUSTER, quantity: 1, chance: 1}
+        - {item: COPPER_CASTRUM_COFFER_KEY, quantity: 1, chance: 5}  # CALIBRATION: Gamer Escape association, no retail rate
+        - {item: GARLEAN_STEEL_JOINT, quantity: 1, chance: 5}  # CALIBRATION: Gamer Escape association, no retail rate
+        - {item: GARLEAN_STEEL_PLATE, quantity: 1, chance: 5}  # CALIBRATION: Gamer Escape association, no retail rate
+        - {item: GARLEAN_FIBER, quantity: 1, chance: 5}  # CALIBRATION: Gamer Escape association, no retail rate
+        - {item: GARLEAN_RUBBER, quantity: 1, chance: 5}  # CALIBRATION: Gamer Escape association, no retail rate
+        - {item: LEGIONARY_VISOR, quantity: 1, chance: 5}  # CALIBRATION: Gamer Escape association, no retail rate
     attributes:
       private_area_name: ''
       private_area_level: 0
@@ -575,6 +581,12 @@ templates:
         - {item: LIGHTNING_SHARD, quantity: 1, chance: 7}
         - {item: LIGHTNING_CRYSTAL, quantity: 1, chance: 2}
         - {item: LIGHTNING_CLUSTER, quantity: 1, chance: 1}
+        - {item: SILVER_CASTRUM_COFFER_KEY, quantity: 1, chance: 5}  # CALIBRATION: Gamer Escape association, no retail rate (the silver coffer has no reward yet)
+        - {item: GARLEAN_STEEL_JOINT, quantity: 1, chance: 5}  # CALIBRATION: Gamer Escape association, no retail rate
+        - {item: GARLEAN_STEEL_PLATE, quantity: 1, chance: 5}  # CALIBRATION: Gamer Escape association, no retail rate
+        - {item: GARLEAN_FIBER, quantity: 1, chance: 5}  # CALIBRATION: Gamer Escape association, no retail rate
+        - {item: GARLEAN_RUBBER, quantity: 1, chance: 5}  # CALIBRATION: Gamer Escape association, no retail rate
+        - {item: LEGIONARY_VISOR, quantity: 1, chance: 5}  # CALIBRATION: Gamer Escape association, no retail rate
     attributes:
       private_area_name: ''
       private_area_level: 0
@@ -605,6 +617,12 @@ templates:
         - {item: WATER_SHARD, quantity: 1, chance: 7}
         - {item: WATER_CRYSTAL, quantity: 1, chance: 2}
         - {item: WATER_CLUSTER, quantity: 1, chance: 1}
+        - {item: GOLD_CASTRUM_COFFER_KEY, quantity: 1, chance: 5}  # CALIBRATION: Gamer Escape association, no retail rate
+        - {item: GARLEAN_STEEL_JOINT, quantity: 1, chance: 5}  # CALIBRATION: Gamer Escape association, no retail rate
+        - {item: GARLEAN_STEEL_PLATE, quantity: 1, chance: 5}  # CALIBRATION: Gamer Escape association, no retail rate
+        - {item: GARLEAN_FIBER, quantity: 1, chance: 5}  # CALIBRATION: Gamer Escape association, no retail rate
+        - {item: GARLEAN_RUBBER, quantity: 1, chance: 5}  # CALIBRATION: Gamer Escape association, no retail rate
+        - {item: LEGIONARY_VISOR, quantity: 1, chance: 5}  # CALIBRATION: Gamer Escape association, no retail rate
     attributes:
       private_area_name: ''
       private_area_level: 0

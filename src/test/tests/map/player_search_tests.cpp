@@ -324,3 +324,33 @@ TEST_CASE("player search backend failure terminates the client stream", "[map][s
     CHECK(result.clientSends[1].payload[6] == 4);
     CHECK(ReadUInt32At(result.clientSends[0].payload, 0) == ReadUInt32At(result.clientSends[1].payload, 0));
 }
+
+TEST_CASE("player search shows a job over its base class", "[map][search][player-search]")
+{
+    auto core                                   = MakeCharacter();
+    core.parameters.mainSkill                   = bahamut::ClassId::Cnj;
+    core.currentJob                             = bahamut::ClassId::Whm;
+    core.classLevels.cnj                        = 50;
+    auto                              character = bahamut::test::TestChar::Create(std::move(core));
+    auto                              zones     = MakeZoneRegistry();
+    bahamut::map::MapSessionContainer registry;
+    REQUIRE(registry.ApplySessionBegin({ 0x100, true }, zones).Succeeded());
+    ReadySearchSession(registry);
+
+    const auto rows = registry.CollectPlayerSearchRows(StartSearch(registry, SearchPacket()));
+    REQUIRE(rows.searchRows.size() == 1);
+    CHECK(rows.searchRows[0].currentClass == 23);
+    CHECK(rows.searchRows[0].jobClasses[0] == 27);
+    for (std::size_t i = 0; i + 1 < rows.searchRows[0].classLevels.size(); i += 2)
+    {
+        CHECK(rows.searchRows[0].classLevels[i] != 27);
+    }
+    const auto result = registry.ApplySocialPresenceResult(rows);
+    CheckCompleted(result, 1);
+    CHECK(result.clientSends[0].payload[12 + 0x0A] == 23);
+    CHECK(result.clientSends[0].payload[12 + 0x54] == 27);
+
+    registry.GetSession(0x100)->nextPlayerSearchAllowedAt = {};
+    const auto filtered                                   = StartSearch(registry, SearchPacket({ 1, 23, 2, 50, 50, 3, 1 }));
+    CHECK(registry.CollectPlayerSearchRows(filtered).searchRows.size() == 1);
+}

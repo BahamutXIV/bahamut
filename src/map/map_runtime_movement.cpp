@@ -1607,10 +1607,6 @@ bool MapRuntimeMovement::ChangePlayerZone(
     session->activeBattleCommand.ClearPendingPlayerCommand();
     // Any zone change past the refusal supersedes a pending participant return.
     runtime_.pendingParticipantReturns_.erase(sessionId);
-    if (session->character && session->character->currentContentInstanceId != 0U)
-    {
-        runtime_.lootListObtainPending_.insert(session->ActorId());
-    }
     // A participant's leave drops it from the owner's run. An owner leaving a
     // running area sends its participants back before the leave releases the group.
     if (session->contentParticipation.has_value())

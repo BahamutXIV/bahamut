@@ -446,6 +446,13 @@ bahamut.journalMarker =
         SISIPU2 = 11050205, -- Sisipu's second Echo
     },
 
+    prideAndDutyWillTakeYouFromTheMountain =
+    {
+        DUTY_ENTRY = 11220002, -- the duty entry in Western Thanalan
+        GORGE = 11220001, -- Curious Gorge in Western Thanalan
+        GORGE_REPORT = 11220003, -- the report back to Curious Gorge
+    },
+
     proceedWithCaution =
     {
         SANDRE = 11065404, -- SEQ_001: Sandre at the Greatloam Growery (xivl-client-data:manifests/tables.json quest_marker.csv row 11065404)

@@ -184,7 +184,8 @@ canonical promoted data. Their evidence is the public
 quest-gating record (xivl-client-data:docs/quest-gating-findings.md).
 The structured eligibility record uses `all`, a discipline family, a named
 class/job pair, or `unclassified` when the source label does not match a known
-form.
+form. A `class` record may pair `secondary_class_id` with `secondary_level`, the
+level that second class must also reach.
 
 ## Member comments
 

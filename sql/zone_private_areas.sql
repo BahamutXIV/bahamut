@@ -133,3 +133,4 @@ INSERT INTO `zone_private_areas` VALUES (92, @ZONE_COERTHAS_EASTERN_LOWLANDS, '/
 -- Calibration: the levels of the An Officer and a Wise Man clearing (93) and Bridge (94) instances, and their music, which copies the day music of zone 130 and of Limsa Lominsa 133.
 INSERT INTO `zone_private_areas` VALUES (93, @ZONE_EASTERN_LA_NOSCEA, '/Area/PrivateArea/PrivateAreaMasterPast', 'PrivateAreaMasterPast', 1, 53, 0, 0);
 INSERT INTO `zone_private_areas` VALUES (94, @ZONE_SAILORS_WARD, '/Area/PrivateArea/PrivateAreaMasterPast', 'PrivateAreaMasterPast', 1, 59, 0, 0);
+INSERT INTO `zone_private_areas` VALUES (95, @ZONE_WESTERN_THANALAN, '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent', 'SimpleContentWar0j101', 1, 68, 68, 25);

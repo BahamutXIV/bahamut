@@ -167,11 +167,13 @@ def _render_eligibility(eligibility: dict[str, Any]) -> str:
             )
         return f"{{ type = 'discipline', discipline = {eligibility['discipline']!r} }}"
     if kind == "class":
-        # secondaryClassId is the named form's trailing class; its own
-        # threshold is unresolved, so the runtime gate fails closed on it.
+        # secondaryClassId is the named form's trailing class. Without a
+        # secondary_level the runtime gate fails closed on the row.
+        level = eligibility.get("secondary_level")
+        secondary_level = "" if level is None else f", secondaryLevel = {level}"
         return (
             f"{{ type = 'class', classId = {eligibility['class_id']}, "
-            f"secondaryClassId = {eligibility['secondary_class_id']} }}"
+            f"secondaryClassId = {eligibility['secondary_class_id']}{secondary_level} }}"
         )
     # "unclassified": the source label did not match a known form, so the
     # framework refuses to gate on it.

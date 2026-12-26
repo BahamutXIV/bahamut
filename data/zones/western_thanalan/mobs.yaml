@@ -3928,6 +3928,33 @@ templates:
       recast_ms: 0
       cast_type: 0
       despawn_on_condition_loss: true
+  # hp is one captured two-player fight with a level 50 helper (war_quest_update2.pcapng in
+  # xivl-captures:sources/pcap-1.23b/manifest.yaml). CALIBRATION for every party size, scaling not found.
+  war0j1_antling_worker:
+    id: 172915
+    pool: war0j1_antling_worker
+    script: ''
+    attributes:
+      private_area_name: SimpleContentWar0j101
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 2973
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
 
 spawns:
   # 4 yalms ahead of the Com0u1_Urianger_Trigger post along its rotation, facing it. y is a zone
@@ -9452,3 +9479,35 @@ spawns:
     unique_id: Com0u6_Charledore
     roams: false
     member: 114
+
+  # Four antling workers at captured positions (war_quest_update2.pcapng in
+  # xivl-captures:sources/pcap-1.23b/manifest.yaml). Level is
+  # xivl-captures:studies/gamerescape-tables/derived/mob-locations.csv, CALIBRATION.
+  172915:
+    template: war0j1_antling_worker
+    at: [-1090.310, 57.070, 18.330, 0.850]
+    level: [33, 33]
+    unique_id: War0j1_Antling_Worker_1
+    roams: false
+    member: 115
+  172916:
+    template: war0j1_antling_worker
+    at: [-1090.500, 57.070, 15.510, 2.420]
+    level: [33, 33]
+    unique_id: War0j1_Antling_Worker_2
+    roams: false
+    member: 116
+  172917:
+    template: war0j1_antling_worker
+    at: [-1093.330, 57.070, 15.700, -2.290]
+    level: [33, 33]
+    unique_id: War0j1_Antling_Worker_3
+    roams: false
+    member: 117
+  172918:
+    template: war0j1_antling_worker
+    at: [-1093.140, 57.070, 18.520, -0.720]
+    level: [33, 33]
+    unique_id: War0j1_Antling_Worker_4
+    roams: false
+    member: 118

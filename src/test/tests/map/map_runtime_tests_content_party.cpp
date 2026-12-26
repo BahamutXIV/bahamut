@@ -45,7 +45,8 @@ using bahamut::tests::harness::BuildEventUpdatePacket;
 
 // Party admission into the Grand Company familiar trials (Breaking the Seals,
 // Career Opportunities, The Price of Integrity): the leader enters with up to
-// two party members, who share the leader's instance.
+// two party members, who share the leader's instance. The Warrior unlock duty
+// (Pride and Duty) admits three.
 
 namespace
 {
@@ -61,6 +62,7 @@ constexpr std::uint32_t kLeader            = 0x100;
 constexpr std::uint32_t kSecond            = 0x200;
 constexpr std::uint32_t kThird             = 0x300;
 constexpr std::uint32_t kFourth            = 0x400;
+constexpr std::uint32_t kFifth             = 0x500;
 // 0x0130 StartServerOrderEventFunction carries a delegated event as a string parameter.
 constexpr std::uint16_t kEventFunctionOpcode    = 0x0130;
 constexpr std::uint16_t kSetMapOpcode           = 0x0005;
@@ -90,8 +92,9 @@ struct TrialProfile
     const char*  entryActor;
     const char*  entryEventName;
     std::uint8_t entryEventType;
-    const char*  entryEvent;
-    const char*  aftermathEvent;
+    // Null when the join answer warps with no further scene.
+    const char* entryEvent;
+    const char* aftermathEvent;
     // The entry actor's post: the trial lands there and returns there.
     bahamut::map::CharacterPosition post;
     // The entrants' quest phase and progress var when the entry opens.
@@ -150,6 +153,23 @@ const TrialProfile kIntegrity{
     { 1528.580, 60.753, -1258.280, 2.474 },
 };
 
+const TrialProfile kAntlings{
+    "Antlings",
+    111201,
+    kWesternThanalan,
+    kCentralThanalan,
+    "SimpleContentWar0j101",
+    "Quest/SimpleQuestBattle/QuestDirectorWar0j101",
+    "war0j1AntlingsDefeated",
+    "Quest[111201]Prog",
+    "War0j1_Battle_Entry",
+    "pushDefault",
+    2,
+    nullptr,
+    nullptr,
+    { -1089.020, 56.660, 41.010, 0.000 },
+};
+
 struct Recruit
 {
     std::uint32_t sessionId = 0;
@@ -187,8 +207,10 @@ constexpr std::uint32_t kBagFillerItemId = 4080001;
             return prefix + "Second";
         case kThird:
             return prefix + "Third";
-        default:
+        case kFourth:
             return prefix + "Fourth";
+        default:
+            return prefix + "Fifth";
     }
 }
 
@@ -474,6 +496,10 @@ public:
         const auto answer = Player(kLeader).UpdateEvent(0, std::nullopt, { 0x00, 0x00, 0x00, 0x00, 0x01 });
         INFO(answer.errorName);
         REQUIRE(answer.succeeded);
+        if (profile_.entryEvent == nullptr)
+        {
+            return answer;
+        }
         REQUIRE(HasDelegatedEvent(answer.clientSends, profile_.entryEvent));
         return Player(kLeader).UpdateEvent();
     }
@@ -3679,4 +3705,163 @@ TEST_CASE("Losing World during a primal raid sets no retry timer", "[map][conten
         REQUIRE(party.Player(sessionId).Login().succeeded);
         CHECK(HardIfritTimer(party, sessionId) == 0);
     }
+}
+
+namespace
+{
+
+[[nodiscard]] std::vector<std::uint32_t> BattleNpcIds(TrialParty& party)
+{
+    std::vector<std::uint32_t> ids;
+    for (const auto& actor : party.LeaderArea().spawnedActors)
+    {
+        if (actor.isBattleNpc)
+        {
+            ids.push_back(actor.actorId);
+        }
+    }
+    return ids;
+}
+
+} // namespace
+
+TEST_CASE("Pride and Duty admits a party of four to four antling workers", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ { kLeader }, { kSecond }, { kThird, false }, { kFourth, false } }, kAntlings);
+    party.SyncParty({ kLeader, kSecond, kThird, kFourth });
+    party.EnterParty({ kSecond, kThird, kFourth });
+
+    CHECK(party.LeaderArea().maxPartySize == 4);
+    CHECK(party.LeaderArea().participants.size() == 3);
+
+    const std::array<std::pair<double, double>, 4> posts{ {
+        { -1090.31, 18.33 },
+        { -1090.50, 15.51 },
+        { -1093.33, 15.70 },
+        { -1093.14, 18.52 },
+    } };
+    const std::vector<std::uint32_t>               mobIds = BattleNpcIds(party);
+    REQUIRE(mobIds.size() == posts.size());
+    for (const auto& [x, z] : posts)
+    {
+        INFO("post " << x << ", " << z);
+        CHECK(std::count_if(
+                  mobIds.begin(),
+                  mobIds.end(),
+                  [&party, x = x, z = z](std::uint32_t actorId)
+                  {
+                      const bahamut::map::MobState* mob = party.Runtime().Mobs().Get(actorId);
+                      return mob != nullptr && mob->hpMax == 2973 &&
+                             std::abs(mob->homePosition.x - x) < 0.01 && std::abs(mob->homePosition.z - z) < 0.01;
+                  }) == 1);
+    }
+    party.RequireOwnerRunIntact();
+}
+
+TEST_CASE("Pride and Duty refuses a party of five and an unready member", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    std::vector<Recruit>       recruits{ { kLeader }, { kSecond }, { kThird } };
+    std::vector<std::uint32_t> members{ kLeader, kSecond, kThird };
+    std::string                refusal;
+    SECTION("five members")
+    {
+        recruits.push_back({ kFourth });
+        recruits.push_back({ kFifth });
+        members.push_back(kFourth);
+        members.push_back(kFifth);
+        refusal = "too large";
+    }
+    SECTION("a member in another zone")
+    {
+        recruits[2].zoneId = kAntlings.otherZoneId;
+        refusal            = "not ready";
+    }
+
+    TrialParty party(recruits, kAntlings);
+    party.SyncParty(members);
+    const std::uint32_t nextContentAreaId = party.Session(kLeader).nextContentAreaId;
+    const auto          talk              = party.Enter();
+    INFO(talk.errorName);
+    REQUIRE(talk.succeeded);
+    party.RequireRefused(talk, nextContentAreaId, refusal);
+}
+
+TEST_CASE("Pride and Duty keeps the leader's run when a helper leaves", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ { kLeader }, { kSecond } }, kAntlings);
+    party.SyncParty({ kLeader, kSecond });
+    party.EnterParty({ kSecond });
+
+    REQUIRE(party.GotoPost(kSecond));
+    party.RequireDetached(kSecond);
+    party.RequireOwnerRunIntact();
+}
+
+TEST_CASE("Pride and Duty returns the helpers when the leader disconnects", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ { kLeader }, { kSecond } }, kAntlings);
+    party.SyncParty({ kLeader, kSecond });
+    party.EnterParty({ kSecond });
+
+    bahamut::ipc::SessionEnd end;
+    end.sessionId                   = kLeader;
+    end.worldRegistrationGeneration = party.Session(kLeader).worldRegistrationGeneration;
+    REQUIRE(party.Runtime().ProcessSessionEnd(end).Succeeded());
+    CHECK_FALSE(party.Session(kSecond).contentParticipation.has_value());
+    party.RequirePublicAtPost(kSecond);
+}
+
+TEST_CASE("Pride and Duty credits only the leader when a helper lands the kills", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ { kLeader }, { kSecond } }, kAntlings);
+    party.SyncParty({ kLeader, kSecond });
+    party.EnterParty({ kSecond });
+
+    // The helper holds the quest and gets its own entry notice.
+    const std::uint32_t helperDirector = party.Player(kSecond).FindDirector(kAntlings.director);
+    REQUIRE(helperDirector != 0);
+    const auto helperNotice = party.Player(kSecond).StartEvent(helperDirector, "noticeEvent", 5);
+    INFO(helperNotice.errorName);
+    REQUIRE(helperNotice.succeeded);
+    REQUIRE(HasDelegatedEvent(helperNotice.clientSends, "questBaseRewardSeting"));
+    REQUIRE(party.Player(kSecond).UpdateEvent(helperDirector, 5).succeeded);
+    CHECK(party.Player(kSecond).CoroutineWaitSignal().empty());
+
+    const std::vector<std::uint32_t> mobIds = BattleNpcIds(party);
+    REQUIRE(mobIds.size() == 4);
+    party.Runtime().TickContentUpdate(party.Now());
+    for (const std::uint32_t mobId : mobIds)
+    {
+        REQUIRE(party.Runtime().DamageMob(mobId, kSecond, 100000).Succeeded());
+    }
+    party.AwaitWin();
+
+    const std::uint32_t director = party.Player(kLeader).FindDirector(kAntlings.director);
+    REQUIRE(director != 0);
+    const auto notice = party.Player(kLeader).StartEvent(director, "noticeEvent", 5);
+    INFO(notice.errorName);
+    REQUIRE(notice.succeeded);
+    REQUIRE(party.Player(kLeader).CoroutineWaitTime() == 7.0);
+
+    const auto messages = party.Player(kLeader).AdvanceEventTime(7.0);
+    INFO(messages.errorName);
+    REQUIRE(messages.succeeded);
+    const std::vector<std::uint16_t> textIds = GameMessageTextIds(messages.clientSends);
+    CHECK(std::count(textIds.begin(), textIds.end(), kObjectivesCompleteText) == 1);
+    CHECK(std::count(textIds.begin(), textIds.end(), kJournalUpdatedText) == 0);
+    CHECK(party.Player(kLeader).GetCharVar(kAntlings.progVar) == 10);
+    REQUIRE(party.Player(kLeader).CoroutineWaitTime() == 3.0);
+
+    const auto finished = party.Player(kLeader).AdvanceEventTime(3.0);
+    INFO(finished.errorName);
+    REQUIRE(finished.succeeded);
+    const std::vector<std::uint16_t> finishedTextIds = GameMessageTextIds(finished.clientSends);
+    CHECK(std::count(finishedTextIds.begin(), finishedTextIds.end(), kJournalUpdatedText) == 1);
+    CHECK(party.Player(kLeader).GetCharVar(kAntlings.progVar) == 20);
+    CHECK(party.Player(kLeader).QuestPhase(kAntlings.questId) == 2);
+    party.RequirePublicAtPost(kLeader);
+    party.RequirePublicAtPost(kSecond);
+    CHECK_FALSE(party.Session(kSecond).contentParticipation.has_value());
+    CHECK(party.Player(kSecond).GetCharVar(kAntlings.progVar) == 10);
+    CHECK(party.Player(kSecond).QuestPhase(kAntlings.questId) == 1);
 }

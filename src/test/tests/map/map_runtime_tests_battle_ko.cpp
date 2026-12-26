@@ -128,6 +128,124 @@ TEST_CASE("Status stat changes publish pools on add removal and expiry", "[map][
     checkRating(brinkExpired.clientSends, "charaWork.battleTemp.generalParameter[23]", 294U);
 }
 
+TEST_CASE("Sanction gear bonuses follow the status", "[map][status][stats][ko][inventory][lua][database][map-runtime-battle-ko]")
+{
+    using namespace bahamut::map;
+    constexpr std::uint32_t kSanction = 223992U;
+    constexpr std::uint32_t kShield   = 4100805U;
+    const auto              effectId  = ToEffectId(kSanction - kCharacterStatusEffectIdBase);
+    const auto              catalog   = QueryItems{}.GetItems();
+    REQUIRE(catalog.Succeeded());
+    const auto data = std::ranges::find(catalog.entries, kShield, &MapLuaItemEntry::itemId);
+    REQUIRE(data != catalog.entries.end());
+
+    auto character                      = MakeCharacter();
+    character.tribe                     = 1U;
+    character.parameters.mainSkill      = bahamut::ClassId::Gla;
+    character.parameters.mainSkillLevel = character.classLevels.gla = 50U;
+    character.currentJob                                            = bahamut::kNoClassId;
+    character.statusEffects.clear();
+    auto* normal = FindCharacterItemPackage(character, kCharacterItemPackageNormal);
+    REQUIRE(normal != nullptr);
+    CharacterInventoryItem item;
+    item.serverItemId = 7100U;
+    item.itemId       = kShield;
+    item.quantity = item.quality = 1U;
+    item.modifiers.emplace();
+    item.modifiers->durability        = data->durability;
+    normal->items                     = { item };
+    character.activeEquipment.entries = { { 1U, item.serverItemId, item.itemId, 0U } };
+
+    auto statuses = LoadStatusEffectCatalog();
+    REQUIRE((statuses.catalog.FindFlags(kSanction) & status_effect_flag::kLostOnDeath) != 0U);
+    const auto nowMillis = static_cast<std::uint64_t>(
+        std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count());
+
+    SECTION("an unexpired row keeps the bonus across login")
+    {
+        const auto expiresAt    = nowMillis + 3600000U;
+        const bool expired      = GENERATE(false, true);
+        character.statusEffects = { { kSanction, 10800U, 0U, 0U, 1U, expired ? 1U : expiresAt } };
+        bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(character);
+        auto                                                      zones = MakeZoneRegistry();
+        bahamut::lua::LuaHost                                     host(bahamut::test::map_lua_runtime::ProjectScriptsRoot());
+        LuaHostMapRuntime                                         lua(host, {}, {}, catalog.entries);
+        SeededMapRuntime                                          runtime(zones, lua);
+        runtime.SetStatusEffectCatalog(std::move(statuses.catalog));
+        REQUIRE(runtime.ProcessSessionBegin({ 0x100U, true }).Succeeded());
+        auto* player = runtime.Sessions().GetSession(0x100U);
+        REQUIRE(player != nullptr);
+        CHECK(player->statusEffects.Has(effectId) == !expired);
+        const auto bonuses = lua.CalculateEquipmentBonuses(*player->character);
+        REQUIRE(bonuses.has_value());
+        CHECK(bonuses->hp == (expired ? 0 : 100));
+    }
+
+    SECTION("gain, expiry, re-bestowal and KO move the maximum")
+    {
+        bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(character);
+        auto                                                      zones = MakeZoneRegistry();
+        bahamut::lua::LuaHost                                     host(bahamut::test::map_lua_runtime::ProjectScriptsRoot());
+        LuaHostMapRuntime                                         lua(host, {}, {}, catalog.entries);
+        SeededMapRuntime                                          runtime(zones, lua);
+        runtime.SetStatusEffectCatalog(std::move(statuses.catalog));
+        REQUIRE(runtime.ProcessSessionBegin({ 0x100U, true }).Succeeded());
+        auto* player = runtime.Sessions().GetSession(0x100U);
+        REQUIRE(player != nullptr);
+        REQUIRE(runtime.RecalculatePlayerStats(*player));
+        auto&      parameters = player->character->parameters;
+        const auto base       = parameters.hpMax;
+        REQUIRE(base > 600U);
+        player->SetHp(500U);
+        const auto publishes = [](const auto& packets, const std::uint32_t hpMax)
+        {
+            bool found = false;
+            for (const auto& packet : packets)
+            {
+                if (const auto field = FindProperty(packet, "charaWork.parameterSave.hpMax[0]"))
+                {
+                    CHECK(ReadUInt16At(packet.payload, field->valueOffset) == hpMax);
+                    found = true;
+                }
+            }
+            CHECK(found);
+        };
+        const auto bestow = [&]
+        {
+            return runtime.AddActorStatusEffect(player->sessionId, player->ActorId(), kSanction, 1U, 0U, 10800U, 0U);
+        };
+
+        const auto gained = bestow();
+        REQUIRE(gained.Succeeded());
+        CHECK(parameters.hpMax == base + 100);
+        CHECK(parameters.hp == 500U);
+        publishes(gained.clientSends, base + 100U);
+        REQUIRE(bestow().Succeeded());
+        CHECK(parameters.hpMax == base + 100);
+
+        player->SetHp(parameters.hpMax);
+        const auto* held = player->statusEffects.Get(effectId);
+        REQUIRE(held != nullptr);
+        const auto expired = runtime.TickStatusEffectsAt(player->sessionId, held->ExpiresAt());
+        REQUIRE(expired.Succeeded());
+        CHECK(parameters.hpMax == base);
+        CHECK(parameters.hp == base);
+        publishes(expired.clientSends, base);
+
+        REQUIRE(bestow().Succeeded());
+        REQUIRE(runtime.DamagePlayer(player->sessionId, 0x200U, 65535U, 1000U).Succeeded());
+        CHECK_FALSE(player->statusEffects.Has(effectId));
+        CHECK(parameters.hpMax < base + 100);
+        CHECK(parameters.hp == 0U);
+        CHECK(player->IsKO());
+        REQUIRE(runtime.RevivePlayer(player->sessionId).Succeeded());
+        CHECK_FALSE(player->statusEffects.Has(effectId));
+        const auto bonuses = lua.CalculateEquipmentBonuses(*player->character);
+        REQUIRE(bonuses.has_value());
+        CHECK(bonuses->hp == 0);
+    }
+}
+
 TEST_CASE("HP Boost preserves current HP for zero HP and KO players", "[map][status][stats][ko][map-runtime-battle-ko]")
 {
     using namespace bahamut::map;

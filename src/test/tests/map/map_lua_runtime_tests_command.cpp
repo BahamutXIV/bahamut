@@ -15726,6 +15726,81 @@ TEST_CASE("production equipment catalog projects tool, gear and materia stats", 
     CHECK(character.parameters.waterResistance == base.waterResistance);
     wear(bahamut::ClassId::Wvr, 1, { { 21, 9050074, 1, 25 } });
     CHECK(character.parameters.earthResistance == base.earthResistance + 11);
+
+    // 4020002 is level 6 Hora with Parry 5.
+    wear(bahamut::ClassId::Pug, 50, {});
+    const auto pugilist = character.parameters;
+    wear(bahamut::ClassId::Pug, 50, { { 0, 4020002 } });
+    CHECK(character.parameters.parry == pugilist.parry + 5);
+    wear(bahamut::ClassId::Pug, 5, { { 0, 4020002 } });
+    CHECK(character.parameters.parry == 0);
+
+    // 8051502 has Enhancing Magic Potency 5, 5020402 Enfeebling Magic Potency 20.
+    wear(bahamut::ClassId::Pug, 50, { { 12, 8051502 } });
+    CHECK(character.parameters.enhancementMagicPotency == pugilist.enhancementMagicPotency + 5);
+    CHECK(character.battleTemp.generalParameters[25] == character.parameters.enhancementMagicPotency);
+    wear(bahamut::ClassId::Thm, 50, {});
+    const auto thaumaturge = character.parameters;
+    wear(bahamut::ClassId::Thm, 50, { { 0, 5020402 } });
+    CHECK(character.battleTemp.generalParameters[26] == thaumaturge.enfeeblingMagicPotency + 20);
+
+    wear(bahamut::ClassId::Lnc, 50, { { 0, 4080502 } });
+    CHECK(character.parameters.criticalHitAttackPower == 100);
+    CHECK(character.parameters.storeTp == 30);
+    wear(bahamut::ClassId::Pug, 50, { { 8, 8010008 } });
+    CHECK(character.parameters.criticalHitEvasion == 10);
+    CHECK(character.parameters.criticalHitResilience == 10);
+    wear(bahamut::ClassId::Pug, 50, { { 13, 8071509 } });
+    CHECK(character.parameters.blockRate == 10);
+    wear(bahamut::ClassId::Pug, 50, { { 13, 8071509, 2 } });
+    CHECK(character.parameters.blockRate == 12);
+
+    // Five Storm pieces meet the Hooks' Attack Power +30.
+    std::vector<Worn> storm{ { 0, 4020404 }, { 8, 8011610 }, { 10, 8032312 }, { 12, 8050133 }, { 13, 8071018 } };
+    wear(bahamut::ClassId::Pug, 50, storm);
+    CHECK(character.parameters.attack == pugilist.attack + 30);
+    storm[3].broken = true;
+    wear(bahamut::ClassId::Pug, 50, storm);
+    CHECK(character.parameters.attack == pugilist.attack);
+    storm[3].broken = false;
+    storm.erase(storm.begin() + 1);
+    wear(bahamut::ClassId::Pug, 50, storm);
+    CHECK(character.parameters.attack == pugilist.attack);
+
+    // 4020408 and 8071306 pay under Sanction.
+    const bahamut::map::CharacterStatusEffect sanction{ 223992U, 10800U, 0U, 0U, 1U, 0U };
+    wear(bahamut::ClassId::Pug, 50, { { 0, 4020408 } });
+    CHECK(character.parameters.intelligence == pugilist.intelligence);
+    wear(bahamut::ClassId::Pug, 50, { { 13, 8071306 } });
+    CHECK(character.parameters.blockRate == 0);
+    CHECK(character.parameters.hpMax == pugilist.hpMax + 100);
+    character.statusEffects = { sanction };
+    wear(bahamut::ClassId::Pug, 50, { { 0, 4020408 } });
+    CHECK(character.parameters.intelligence == pugilist.intelligence + 40);
+    wear(bahamut::ClassId::Pug, 50, { { 13, 8071306 } });
+    CHECK(character.parameters.blockRate == 20);
+    CHECK(character.parameters.hpMax == pugilist.hpMax + 100);
+    character.statusEffects.clear();
+
+    // Grade-0 materia of types 36 and 88 on the Earth Resistance ring.
+    wear(bahamut::ClassId::Pug, 50, { { 21, 9050074, 1, 36 } });
+    CHECK(character.parameters.parry == pugilist.parry + 1);
+    wear(bahamut::ClassId::Pug, 50, { { 21, 9050074, 1, 88 } });
+    CHECK(character.parameters.storeTp == pugilist.storeTp + 1);
+    CHECK(character.parameters.accuracy == pugilist.accuracy + 1);
+
+    // 8051407 has Magic Critical Hit Potency 22.
+    wear(bahamut::ClassId::Thm, 50, { { 12, 8051407 } });
+    auto session      = MakeSession();
+    session.character = character;
+    session.actorModifiers.push_back({ session.ActorId(), 37U, 4 });
+    bahamut::map::MapLuaDispatchContext               context{ session, session.zoneId };
+    bahamut::map::MapLuaHandleResolver                resolver(std::move(context));
+    const std::array<bahamut::lua::LuaHandleValue, 1> arguments{ 37.0 };
+    const auto                                        potency = resolver.CallEntityMethod({ session.ActorId() }, "getMod", arguments);
+    REQUIRE(potency);
+    REQUIRE(std::holds_alternative<double>(potency->value));
+    CHECK(std::get<double>(potency->value) == 26.0);
 }
 
 TEST_CASE("chat-granted consumed item instances leave with their fixture", "[map][lua][database][fixture][map-lua-runtime-command]")
@@ -17883,6 +17958,95 @@ TEST_CASE("company manuals and the Sanction scroll save a wall-clock status", "[
     // The recast outlives the status.
     static_cast<void>(ProcessClientSubPacket(runtime, *packet));
     CHECK(quantity() == 1U);
+}
+
+TEST_CASE("the Sanction scroll raises gear maxima without healing", "[map][lua][inventory][status][manual][map-lua-runtime-command]")
+{
+    using namespace bahamut::map;
+    constexpr std::uint32_t kScroll  = 3020506U;
+    constexpr std::uint32_t kShield  = 4100805U;
+    const auto              scenario = GENERATE("used", "failure", "lostAck-reload");
+    CAPTURE(scenario);
+    const std::string_view name = scenario;
+
+    const auto catalog = QueryItems{}.GetItems();
+    REQUIRE(catalog.Succeeded());
+
+    auto seed                            = MakeSession();
+    seed.character->playTime             = 900;
+    seed.character->tribe                = 1;
+    seed.character->currentJob           = bahamut::kNoClassId;
+    seed.character->parameters.mainSkill = bahamut::ClassId::Gla;
+    seed.character->classLevels.gla      = 50U;
+    seed.character->statusEffects.clear();
+    const auto data = std::ranges::find(catalog.entries, kShield, &MapLuaItemEntry::itemId);
+    REQUIRE(data != catalog.entries.end());
+    auto shield                  = MakeInventoryItem(9007199254740994ULL, kShield, 1U, 1U);
+    shield.modifiers             = CharacterItemModifiers{};
+    shield.modifiers->durability = data->durability;
+    CharacterItemPackage package;
+    package.packageId = kCharacterItemPackageNormal;
+    package.items.push_back(MakeInventoryItem(9007199254740993ULL, kScroll, 2U, 1U));
+    package.items.push_back(shield);
+    seed.character->itemPackages            = { package };
+    seed.character->activeEquipment.entries = { { 1U, shield.serverItemId, shield.itemId, 1U } };
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(*seed.character);
+    auto                                                      zones = MakeZoneRegistry();
+    bahamut::lua::LuaHost                                     host(ProjectScriptsRoot());
+    REQUIRE(host.StartupSucceeded());
+    const auto                            owner = kStaticActorIdBase | 21007U;
+    const std::array<StaticActorEntry, 1> actors{ { { owner, "ItemCommand", StaticActorKind::Command } } };
+    auto                                  built = BuildStaticActors(actors);
+    REQUIRE(built.Succeeded());
+    LuaHostMapRuntime lua(host, BuildMapLuaStaticActorEntries(built.actors), {}, catalog.entries);
+    SeededMapRuntime  runtime(zones, lua);
+    REQUIRE(runtime.ProcessSessionBegin({ seed.sessionId, true }).Succeeded());
+    auto* player = runtime.Sessions().GetSession(seed.sessionId);
+    REQUIRE(player != nullptr);
+    REQUIRE(runtime.RecalculatePlayerStats(*player));
+    player->SetHp(500U);
+    player->character->parameters.mp = 100U;
+    const auto hpMax                 = player->character->parameters.hpMax;
+    REQUIRE(hpMax > 600U);
+    std::vector<std::uint8_t> params{
+        0x07U,
+        static_cast<std::uint8_t>(player->ActorId() >> 24U),
+        static_cast<std::uint8_t>(player->ActorId() >> 16U),
+        static_cast<std::uint8_t>(player->ActorId() >> 8U),
+        static_cast<std::uint8_t>(player->ActorId()),
+        0x00U,
+        0x00U,
+        static_cast<std::uint8_t>(kCharacterItemPackageNormal)
+    };
+    AppendItemUseTarget(params, player->ActorId());
+    AppendLuaEnd(params);
+    const auto packet = BuildEventStartPacket(seed.sessionId, player->ActorId(), owner, 0x410U, 0x510U, 0U, "commandDefault", params);
+    REQUIRE(packet.has_value());
+    if (name == "failure")
+    {
+        dbInterface.db.onFailureOnce(std::string(kSavePlayerStatusEffectSql), 1U);
+    }
+    if (name == "lostAck-reload")
+    {
+        dbInterface.db.onNextCommit([]
+                                    {
+                                    },
+                                    true);
+    }
+    static_cast<void>(ProcessClientSubPacket(runtime, *packet));
+    if (name == "lostAck-reload")
+    {
+        player = runtime.Sessions().GetSession(seed.sessionId);
+        REQUIRE(player != nullptr);
+        CHECK(player->foodReloadPending);
+        static_cast<void>(ProcessClientSubPacket(runtime, *packet));
+    }
+    player = runtime.Sessions().GetSession(seed.sessionId);
+    REQUIRE(player != nullptr);
+    CHECK_FALSE(player->foodReloadPending);
+    CHECK(player->character->parameters.hpMax == (name == "failure" ? hpMax : hpMax + 100));
+    CHECK(player->character->parameters.hp == 500U);
+    CHECK(player->character->parameters.mp == 100U);
 }
 
 TEST_CASE("purchased unprofiled food saves EXP-only Well Fed", "[map][lua][food][inventory][status][shop][map-lua-runtime-command]")

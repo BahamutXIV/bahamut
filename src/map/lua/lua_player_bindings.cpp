@@ -1686,6 +1686,9 @@ ArmResult CallEntityScope::CallPlayerStatArms() const
                 case 26U:
                     owned = parameters.enfeeblingMagicPotency;
                     break;
+                case 37U:
+                    owned = parameters.magicCritPotency;
+                    break;
                 case 59U:
                     owned = static_cast<std::int32_t>(PlayerWeaponAttackDelay(
                         session, impl_->context.items));

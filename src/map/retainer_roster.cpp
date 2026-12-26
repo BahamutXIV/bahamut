@@ -54,6 +54,15 @@ constexpr std::string_view kDeleteCharaRetainerSql =
 
 constexpr std::string_view kDeleteRetainerSql = "DELETE FROM retainers WHERE id = ?";
 
+constexpr std::string_view kSelectBazaarModelingSql =
+    "SELECT bazaar_modeling FROM retainers "
+    "INNER JOIN chara_retainers ON chara_retainers.retainer_id = retainers.id "
+    "WHERE chara_retainers.character_id = ? AND retainers.id = ?";
+
+constexpr std::string_view kUpdateBazaarModelingSql =
+    "UPDATE retainers SET bazaar_modeling = ? WHERE id = ? AND id IN "
+    "(SELECT retainer_id FROM chara_retainers WHERE character_id = ?)";
+
 [[nodiscard]] RetainerRosterResultCode toRosterResultCode(const InventoryTransactionDetail& detail)
 {
     switch (InventoryResultCode(detail))
@@ -304,6 +313,21 @@ std::optional<bool> CanHireRetainer(std::uint32_t characterId)
         return std::nullopt;
     }
     return count->Get<std::uint64_t>("total") < kMaxRetainersPerCharacter;
+}
+
+std::optional<bool> GetRetainerBazaarModeling(std::uint32_t characterId, std::uint32_t retainerId)
+{
+    auto row = db::PreparedStmt(std::string(kSelectBazaarModelingSql), characterId, retainerId);
+    if (row == nullptr || !row->Next())
+    {
+        return std::nullopt;
+    }
+    return row->Get<bool>("bazaar_modeling");
+}
+
+bool SetRetainerBazaarModeling(std::uint32_t characterId, std::uint32_t retainerId, bool enabled)
+{
+    return db::PreparedStmt(std::string(kUpdateBazaarModelingSql), static_cast<std::uint32_t>(enabled ? 1U : 0U), retainerId, characterId) != nullptr;
 }
 
 RetainerReleaseResult ReleaseRetainer(std::uint32_t characterId, std::uint32_t retainerId)

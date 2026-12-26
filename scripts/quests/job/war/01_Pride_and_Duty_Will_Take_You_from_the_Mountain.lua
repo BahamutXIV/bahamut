@@ -107,7 +107,7 @@ local function inDuty(player)
     return area ~= nil and area.name == contentName
 end
 
--- Only the starter is credited. War0j1 has no aftermath scene.
+-- Owner ruling: only the starter is credited. War0j1 has no aftermath scene.
 quest.onEventStarted = function(player, actor, triggerName)
     local activeQuest = player:getQuest(quest.questId)
     if activeQuest == nil then

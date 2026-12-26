@@ -571,7 +571,8 @@ still resolves and removes a held Combo status.
 Some stuns depend on the target or the chain. Shoulder Tackle stuns only when
 a mob target holds no enmity toward a player caster. A player's Heavy Thrust
 stuns only a mob whose top enmity target is that player, and a monster's Heavy
-Thrust always rolls. Rain of Death stuns only as a combo.
+Thrust always rolls. Rain of Death stuns only as a combo. Steel Cyclone stuns
+only while Rampage is held, and only a mob whose top enmity target is the user.
 
 HP absorb emits a drain heal row. MP and TP absorb have no established
 message packet contract. Mob status writes emit a `0x0179` snapshot on the

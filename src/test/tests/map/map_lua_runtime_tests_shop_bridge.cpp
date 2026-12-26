@@ -3156,7 +3156,9 @@ TEST_CASE("the market entrance script opens the item search until the next zone 
     const auto move = [&](std::uint32_t zoneId)
     {
         MapRuntimeResult moved;
-        REQUIRE(runtime.Movement().ChangePlayerZone(moved, kPlayer, zoneId, {}, 3, std::nullopt, 0));
+        const bool       ok = runtime.Movement().ChangePlayerZone(moved, kPlayer, zoneId, {}, 3, std::nullopt, 0);
+        INFO("error " << static_cast<int>(moved.error));
+        REQUIRE(ok);
     };
     move(134);
 

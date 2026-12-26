@@ -1,7 +1,20 @@
 guildleve_id: 11643
-objective_mode: collect
+objective_mode: kill_for_items
 content_area_name: SimpleContentGL11643
-# Placement, difficulty, actor presentation, and rewards below are Bahamut calibration.
+# Placement, difficulty, actor presentation, and drop chance are Bahamut calibration.
+# Parties follow the retail objective text.
+target_actor_classes_by_aim:
+  - [2202102, 2206201]
+  - []
+  - []
+  - []
+target_battle_npc_ids_by_aim:
+  - [61643003, 61643004, 61643005, 61643006, 61643007]
+  - []
+  - []
+  - []
+drops:
+  - {aim_slot: 0, chance: 70, min: 1, max: 1}
 markers:
   - index: 0
     zone_id: 171
@@ -9,48 +22,18 @@ markers:
     y: 264.000
     z: -544.200
     radius: 15.0
-    anchor_battle_npc_id: 61643000 # Bahamut-authored private ring anchor; matching projection is in zone mobs data.
+    anchor_battle_npc_id: 61643000
   - index: 1
     zone_id: 171
     x: 1255.900
     y: 264.000
     z: -544.200
     radius: 15.0
-    anchor_battle_npc_id: 61643001 # Bahamut-authored private ring anchor; matching projection is in zone mobs data.
+    anchor_battle_npc_id: 61643001
   - index: 2
     zone_id: 171
     x: 1250.900
     y: 264.000
     z: -539.200
     radius: 15.0
-    anchor_battle_npc_id: 61643002 # Bahamut-authored private ring anchor; matching projection is in zone mobs data.
-# Generic existing PopulaceStandard actor class 1000001; unique IDs are Bahamut source identities.
-interaction_sources:
-  - stage_index: 0
-    actor_class_id: 1000001
-    unique_id: guildleve_11643_evidence_00
-    marker_index: 0
-    aim_slot: 0
-    item_id: 12000049
-    quantity: 1
-  - stage_index: 1
-    actor_class_id: 1000001
-    unique_id: guildleve_11643_evidence_01
-    marker_index: 1
-    aim_slot: 0
-    item_id: 12000049
-    quantity: 1
-  - stage_index: 2
-    actor_class_id: 1000001
-    unique_id: guildleve_11643_evidence_02
-    marker_index: 2
-    aim_slot: 0
-    item_id: 12000049
-    quantity: 1
-  - stage_index: 3
-    actor_class_id: 1000001
-    unique_id: guildleve_11643_evidence_03
-    marker_index: 0
-    aim_slot: 0
-    item_id: 12000049
-    quantity: 1
+    anchor_battle_npc_id: 61643002

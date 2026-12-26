@@ -9873,7 +9873,7 @@ static constexpr std::uint32_t kSeededQuoteExp = 500U;
 TEST_CASE("Guildleve item collection uses its actual camp sources and terminal owners", "[map][guildleve][lua][database][map-runtime-content]")
 {
     const bool                     complete = GENERATE(false, true);
-    bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    bahamut::test::TestApplication app{ bahamut::test::MapStaticDataWithCollectGuildleves() };
     const std::uint16_t            guildleveId = GENERATE(std::uint16_t{ 10863 }, std::uint16_t{ 11643 }, std::uint16_t{ 10864 });
     const bool                     drybone     = guildleveId == 11643;
     const std::uint32_t            campClassId = drybone ? 1280033U : 1280005U;
@@ -9884,7 +9884,7 @@ TEST_CASE("Guildleve item collection uses its actual camp sources and terminal o
     const auto campRow = bahamut::db::PreparedStmt("SELECT zone_id,position_x AS x,position_y AS y,position_z AS z FROM actor_spawn_locations WHERE actor_class_id=? AND unique_id=?", campClassId, campName);
     REQUIRE(campRow);
     REQUIRE(campRow->Next());
-    std::ifstream input("data/guildleves/" + std::string(drybone ? "eastern_thanalan/" : "eastern_la_noscea/") + std::to_string(guildleveId) + ".yaml");
+    std::ifstream input(bahamut::test::CollectGuildlevePlacementPath(guildleveId));
     REQUIRE(input);
     const std::string text((std::istreambuf_iterator<char>(input)), std::istreambuf_iterator<char>());
     const auto        placement = bahamut::map::data::guildleves::Decode(text);
@@ -10038,7 +10038,7 @@ static constexpr std::uint32_t kBloodshoreAetheryteId = 1280005U;
 
 static bahamut::map::data::guildleves::Placement LoadBloodshorePlacement(std::uint16_t guildleveId)
 {
-    std::ifstream input("data/guildleves/eastern_la_noscea/" + std::to_string(guildleveId) + ".yaml");
+    std::ifstream input(bahamut::test::CollectGuildlevePlacementPath(guildleveId));
     REQUIRE(input);
     const std::string text((std::istreambuf_iterator<char>(input)), std::istreambuf_iterator<char>());
     return bahamut::map::data::guildleves::Decode(text);
@@ -10280,6 +10280,39 @@ static void AbandonAtCamp(bahamut::test::TestPlayer& player, const std::uint32_t
     player.SeedStreamedActor(camp);
     REQUIRE(player.StartEvent(camp, "talkDefault", 2).succeeded);
     REQUIRE(player.UpdateEvent(camp, 2, { 0x00, 0, 0, 0, 6, 0x0f }).succeeded);
+}
+
+TEST_CASE("Guildleve kill-for-item parties drop the leve item until the aim is met", "[map][guildleve][lua][database][map-runtime-content]")
+{
+    using State                                = bahamut::map::CharacterRegionalGuildleve::AttemptState;
+    const std::uint16_t            guildleveId = GENERATE(std::uint16_t{ 10863 }, std::uint16_t{ 10864 }, std::uint16_t{ 11643 });
+    const bool                     drybone     = guildleveId == 11643;
+    const std::uint8_t             items       = guildleveId == 10863 ? std::uint8_t{ 3 } : guildleveId == 10864 ? std::uint8_t{ 5 }
+                                                                                                                 : std::uint8_t{ 4 };
+    bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    bahamut::test::TestPlayer      player(app, 0x100);
+    static_cast<void>(EnterRegionalGuildleve(app, player, guildleveId, drybone ? 1280033U : kBloodshoreAetheryteId, drybone ? "Camp_Drybone_Aetheryte" : "Camp_Bloodshore_Aetheryte", drybone ? "eastern_thanalan" : "eastern_la_noscea"));
+    const auto* session = app.Runtime().Sessions().GetSession(0x100);
+    REQUIRE(session);
+    // An item save replaces the character snapshot, so each read goes through the session.
+    const auto journal = [&]() -> const auto&
+    {
+        return session->character->regionalGuildleves.front();
+    };
+    ContentBeat(player);
+    std::size_t kills = 0;
+    while (journal().state == State::Active)
+    {
+        const auto live = LiveBattleNpcIds(app, 0x100);
+        REQUIRE_FALSE(live.empty());
+        KillBattleNpc(app, 0x100, live.front());
+        ContentBeat(player);
+        ++kills;
+    }
+    CHECK(journal().state == State::Completed);
+    CHECK(journal().aimCurrent[0] == items);
+    // The leve items stack to one, so a kill yields at most one.
+    CHECK(kills >= std::size_t{ items });
 }
 
 TEST_CASE("Staged Guildleve shows its next wave only after the shown wave falls", "[map][guildleve][lua][database][map-runtime-content]")
@@ -11225,7 +11258,7 @@ TEST_CASE("Return or Teleport out of a running Guildleve area abandons the attem
 {
     const bool                     returnHome  = GENERATE(true, false);
     const std::uint16_t            guildleveId = GENERATE(std::uint16_t{ 10863 }, std::uint16_t{ 10861 });
-    bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    bahamut::test::TestApplication app{ bahamut::test::MapStaticDataWithCollectGuildleves() };
     bahamut::test::TestPlayer      player(app, 0x100);
     const auto                     master  = EnterBloodshoreGuildleve(app, player, guildleveId);
     auto*                          session = app.Runtime().Sessions().GetSession(0x100);
@@ -11517,7 +11550,7 @@ private:
 
 TEST_CASE("A Guildleve Return whose abandonment save fails stays in the area", "[map][guildleve][lua][database][travel][map-runtime-content]")
 {
-    bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    bahamut::test::TestApplication app{ bahamut::test::MapStaticDataWithCollectGuildleves() };
     bahamut::test::TestPlayer      player(app, 0x100);
     const auto                     master  = EnterBloodshoreGuildleve(app, player, 10863);
     auto*                          session = app.Runtime().Sessions().GetSession(0x100);
@@ -11560,7 +11593,7 @@ TEST_CASE("A Guildleve Return whose abandonment save fails stays in the area", "
 
 TEST_CASE("A Guildleve Return keeps a saved completion", "[map][guildleve][lua][database][travel][map-runtime-content]")
 {
-    bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    bahamut::test::TestApplication app{ bahamut::test::MapStaticDataWithCollectGuildleves() };
     bahamut::test::TestPlayer      player(app, 0x100);
     static_cast<void>(EnterBloodshoreGuildleve(app, player, 10863));
     auto* session = app.Runtime().Sessions().GetSession(0x100);
@@ -11617,7 +11650,7 @@ std::uint64_t LevequestAchievementProgress(std::uint32_t characterId, std::uint1
 TEST_CASE("A Guildleve reward claim refuses a full inventory before paying", "[map][guildleve][lua][database][map-runtime-content]")
 {
     using namespace bahamut::map;
-    bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    bahamut::test::TestApplication app{ bahamut::test::MapStaticDataWithCollectGuildleves() };
     bahamut::test::TestPlayer      player(app, 0x100);
     static_cast<void>(EnterBloodshoreGuildleve(app, player, 10863));
     app.Runtime().EnableAchievementLookup();
@@ -14738,7 +14771,7 @@ TEST_CASE("Guildleve detached terminal failure retries after its owner session e
 TEST_CASE("Guildleve party interactions and rewards settle each participant once", "[map][guildleve][party][bonus-chest][lua][database][map-runtime-content]")
 {
     using namespace bahamut::map;
-    const auto                     staticData = bahamut::test::ProductionMapStaticData();
+    const auto                     staticData = bahamut::test::MapStaticDataWithCollectGuildleves();
     bahamut::test::TestApplication app{ staticData };
     bahamut::test::TestPlayer      leader(app, 0x100);
     bahamut::test::TestPlayer      member(app, 0x101);
@@ -14877,7 +14910,7 @@ TEST_CASE("Guildleve leader departure continues until the last participant leave
 TEST_CASE("Continuing Guildleve helper receives one bonus chest after starter leaves", "[map][guildleve][party][continuity][bonus-chest][lua][database][map-runtime-content]")
 {
     using namespace bahamut::map;
-    bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    bahamut::test::TestApplication app{ bahamut::test::MapStaticDataWithCollectGuildleves() };
     bahamut::test::TestPlayer      leader(app, 0x100);
     bahamut::test::TestPlayer      member(app, 0x101);
     unsigned                       draws = 0;
@@ -15025,7 +15058,7 @@ TEST_CASE("Guildleve starter removed from the run gets no species drop from its 
 TEST_CASE("Departed-starter Guildleve chest skips a link-dead earlier helper", "[map][guildleve][party][continuity][bonus-chest][lua][database][map-runtime-content]")
 {
     using namespace bahamut::map;
-    bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    bahamut::test::TestApplication app{ bahamut::test::MapStaticDataWithCollectGuildleves() };
     bahamut::test::TestPlayer      leader(app, 0x100);
     bahamut::test::TestPlayer      first(app, 0x101);
     bahamut::test::TestPlayer      second(app, 0x102);
@@ -15307,7 +15340,7 @@ TEST_CASE("Guildleve bonus chests follow completion inventory and area lifetime"
     using namespace bahamut::map;
     const auto scenario = GENERATE(0U, 1U, 2U, 3U, 4U, 5U, 6U);
     INFO("scenario: 0 failure, 1 opening, 2 full bag, 3 area close, 4 expiry, 5 unique item, 6 absent owner: " << scenario);
-    auto staticData = std::make_shared<MapStaticData>(*bahamut::test::ProductionMapStaticData());
+    auto staticData = std::make_shared<MapStaticData>(*bahamut::test::MapStaticDataWithCollectGuildleves());
     if (scenario == 5)
     {
         const auto item = std::find_if(staticData->items.begin(), staticData->items.end(), [](const auto& row)
@@ -15523,7 +15556,7 @@ TEST_CASE("A coffer's loot answers ItemRef package 5 Move and Waste without a pa
     constexpr std::uint32_t        kSecondLoot = 4030507U;
     constexpr std::uint32_t        kMeldFirst  = 10007005U;
     constexpr std::uint32_t        kMeldSecond = 3020403U;
-    bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    bahamut::test::TestApplication app{ bahamut::test::MapStaticDataWithCollectGuildleves() };
     bahamut::test::TestPlayer      player(app, 0x100);
     static_cast<void>(EnterBloodshoreGuildleve(app, player, 10863));
     auto* session = app.Runtime().Sessions().GetSession(0x100);

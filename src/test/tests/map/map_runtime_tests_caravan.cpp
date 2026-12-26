@@ -582,6 +582,14 @@ TEST_CASE("Caravan high level route pays the high seal amounts", "[map][caravan]
     CaravanRun run({}, true);
     run.Start();
     run.Succeed();
+    // The leader must reach the client, not only the content area.
+    const auto leader = run.Leader().actorId;
+    const auto sends  = run.app.Runtime().DrainPendingSessionSends(0x100);
+    CHECK(std::any_of(sends.begin(), sends.end(), [leader](const auto& packet)
+                      {
+                          return packet.header.sourceId == leader &&
+                                 packet.GameOpcode() == static_cast<std::uint16_t>(bahamut::protocol::MapServerOpcode::AddActor);
+                      }));
     run.Claim(run.player);
     CHECK(run.Seals() == 150);
     CHECK_FALSE(run.Session().pendingCaravanResult);

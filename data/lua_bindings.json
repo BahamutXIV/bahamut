@@ -9295,6 +9295,13 @@
     },
     {
       "owner": "BahamutBattleCommand",
+      "name": "aoeTargetDistance",
+      "kind": "field",
+      "source": "src/map/lua/lua_battle_command.cpp",
+      "type": "number"
+    },
+    {
+      "owner": "BahamutBattleCommand",
       "name": "aoeTargetHp",
       "kind": "field",
       "source": "src/map/lua/lua_battle_command.cpp",

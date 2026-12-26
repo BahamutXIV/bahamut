@@ -401,6 +401,33 @@ describe('action globals', function()
         assert(rows[4][1] == 1490 and rows[4][2] == 1, 'the varied pool applies the critical and both stance reductions')
     end)
 
+    it('Flare falls off to half magnitude at the edge of its area', function()
+        for _, row in ipairs(
+            {
+                { nil, 5, 2000 }, { 0, 5, 2000 }, { 2.5, 5, 1500 }, { 5, 5, 1000 },
+                { 9, 5, 1000 }, { 3, 0, 2000 },
+            }) do
+            local actions, env = loadActions({})
+            local leaf = loadCommand(env, 'scripts/actions/spells/flare.lua')
+            local amount, statusMagnitude
+            local onSpellCast = leaf.onSpellCast
+            leaf.onSpellCast = function(caster, target, params, _, container)
+                local action =
+                {
+                    doAction = function() end,
+                    tryStatus = function() statusMagnitude = params.statusMagnitude end,
+                }
+                onSpellCast(caster, target, params, action, container)
+                amount = action.amount
+            end
+            actions.run(leaf, makeSource(), makeTarget(),
+                makeCommand({ commandType = 3, commandId = 27318, basePotency = 2000,
+                    aoeRange = row[2], aoeTargetDistance = row[1] }))
+            assert(amount == row[3], 'distance ' .. tostring(row[1]) .. ' gave ' .. tostring(amount))
+            assert(statusMagnitude == 20, 'the damage-over-time part stays flat')
+        end
+    end)
+
     it('Thundara combo multiplies magnitude by 3.5 and halves recast', function()
         local _, env = loadActions({})
         local leaf = loadCommand(env, 'scripts/actions/spells/thundara.lua')

@@ -411,6 +411,9 @@ bahamut::lua::LuaCallbackArgument MakeBattleCommandArgument(
             "aoeTargetIndex",
             static_cast<double>(stats.aoeTargetIndex)),
         bahamut::lua::LuaCallbackTableField::Number(
+            "aoeTargetDistance",
+            stats.aoeTargetDistance),
+        bahamut::lua::LuaCallbackTableField::Number(
             "sourceCombatDamageMultiplier",
             stats.sourceCombatDamageMultiplier),
         bahamut::lua::LuaCallbackTableField::Number(

@@ -27,6 +27,8 @@
 -- Registration: src/map/lua/lua_battle_command.cpp
 ---@field aoeTarget integer
 -- Registration: src/map/lua/lua_battle_command.cpp
+---@field aoeTargetDistance number
+-- Registration: src/map/lua/lua_battle_command.cpp
 ---@field aoeTargetHp integer[]
 -- Registration: src/map/lua/lua_battle_command.cpp
 ---@field aoeTargetIndex integer

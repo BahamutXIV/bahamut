@@ -77,7 +77,7 @@ class CatalogEnumTests(unittest.TestCase):
         rows = command_registry.read_rows(REPO_ROOT / "sql")
         routes = command_registry.read_routes(REPO_ROOT, rows)
         ids = {int(row["id"]) for records in rows.values() for row in records}
-        self.assertEqual(len(ids), 1327)
+        self.assertEqual(len(ids), 1328)
         self.assertEqual(len(rows["gathering"]), 107)
         self.assertEqual(len(rows["synthesis"]), 52)
         self.assertEqual(len(rows["parley"]), 1)

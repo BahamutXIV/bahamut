@@ -10,6 +10,8 @@ The launcher authenticates with the [auth service](auth.md). It passes the
 returned login session to the client.
 
 The lobby validates that session before reading the account's characters.
+The client keeps the lobby connection alive with its own records, which get no
+reply. The lobby does not limit how many packets one connection may send.
 Character selection returns the world endpoint and the session information
 needed for the next connection.
 

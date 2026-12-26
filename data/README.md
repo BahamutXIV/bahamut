@@ -108,8 +108,10 @@ a chance outside (0, 100] or a repeated item. The values are calibration.
 [`monster_speeds.yaml`](monster_speeds.yaml) owns monster walk and run speeds,
 keyed by actor class. A listed class spawns with its row and moves its server
 position at those speeds. An unlisted class uses walk 2 and run 5. An authored
-run speed scales walk by the class ratio. Map startup loads it with the
-population and refuses an unknown class or a speed that is not positive.
+run speed scales walk by the class ratio. An airborne class also lists `hover`
+heights in yalms. Each actor keeps one of them, and an unlisted class uses 0.
+Map startup loads the file with the population and refuses an unknown class or
+a speed or height that is not positive.
 
 [`mob_race_parts.yaml`](mob_race_parts.yaml) owns race part masks and client
 part names. [`mob_part_rules.yaml`](mob_part_rules.yaml) owns part-break

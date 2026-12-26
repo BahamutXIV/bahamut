@@ -1070,6 +1070,7 @@ TEST_CASE("Private area transfer uses the private area day music", "[map][zone-i
     const std::optional<std::uint16_t> musicId = ReadUInt16At(*musicPacket, 0);
 
     BAHAMUT_REQUIRE((musicId.has_value() && *musicId == expected), "private-area transfer should resolve mount then private-area music");
+    CHECK(ReadUInt16At(*musicPacket, 2) == bahamut::protocol::map::kSetMusicEffectFadeIn);
 }
 
 TEST_CASE("Zone-in dispatch packets reject a missing zone", "[map][zone-in-dispatch]")
@@ -1173,6 +1174,32 @@ TEST_CASE("Login zone-in dispatch expands the known player spawn packets", "[map
     BAHAMUT_REQUIRE(HasOpcode(equipmentBegin, bahamut::protocol::MapServerOpcode::InventorySetBegin), "equipment update begin should carry InventorySetBegin");
     BAHAMUT_REQUIRE(HasOpcode(equipmentEnd, bahamut::protocol::MapServerOpcode::InventorySetEnd), "equipment update end should carry InventorySetEnd");
     BAHAMUT_REQUIRE(HasOpcode(inventoryEnd, bahamut::protocol::MapServerOpcode::InventoryEndChange), "expanded dispatch should materialize inventory end");
+}
+
+TEST_CASE("Login zone-in dispatch sends Calamity event work", "[map][zone-in-dispatch]")
+{
+    const bahamut::map::MapSettings prior    = bahamut::map::ActiveMapSettings();
+    bahamut::map::MapSettings       settings = prior;
+    settings.calamityMode                    = true;
+    bahamut::map::SetActiveMapSettings(settings);
+
+    bahamut::map::MapSession   session      = MakeSession(MakeCharacter());
+    bahamut::map::ZoneRegistry zoneRegistry = MakeZoneRegistry();
+    const auto                 plan =
+        bahamut::map::BuildZoneInDispatchPlan(bahamut::map::PlanLoginZoneIn(session, zoneRegistry));
+    const auto packets = bahamut::map::BuildZoneInDispatchPackets(
+        plan.intents, zoneRegistry, &*session.character, nullptr, 0, nullptr);
+    bahamut::map::SetActiveMapSettings(prior);
+
+    std::vector<std::uint16_t> work;
+    for (const auto& packet : packets.clientSends)
+    {
+        if (HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetSpecialEventWork))
+        {
+            work.push_back(ReadUInt16At(packet, 2).value_or(0));
+        }
+    }
+    CHECK(work == std::vector<std::uint16_t>{ 20U });
 }
 
 TEST_CASE("Login zone-in dispatch projects hydrated profile packets in order", "[map][zone-in-dispatch]")
@@ -1746,6 +1773,10 @@ TEST_CASE("Instance entry text ships on content and private area warps", "[map][
             bahamut::map::PlanContentTransferZoneIn(contentSession, contentRegistry));
     bahamut::map::ZoneInDispatchPacketPlan contentPackets =
         bahamut::map::BuildZoneInDispatchPackets(contentDispatch.intents, contentRegistry, nullptr, nullptr, 0, nullptr);
+
+    const bahamut::protocol::SubPacket* contentMusic = FindMusicPacket(contentPackets);
+    REQUIRE(contentMusic != nullptr);
+    CHECK(ReadUInt16At(*contentMusic, 2) == bahamut::protocol::map::kSetMusicEffectFadeIn);
 
     const bool contentTextLeads =
         !contentDispatch.intents.empty() && contentDispatch.intents[0].kind == bahamut::map::ZoneInDispatchIntentKind::WorldMasterInstanceEntryTextPacket;

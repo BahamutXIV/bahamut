@@ -26,6 +26,7 @@ struct FriendStatusEntry
 [[nodiscard]] std::optional<SubPacket> BuildFriendStatusPacket(
     std::uint32_t                      sourceActorId,
     std::span<const FriendStatusEntry> friendStatuses = {},
+    std::uint32_t                      nextOffset     = 0,
     std::uint32_t                      timestamp      = 0);
 
 } // namespace bahamut::protocol::map

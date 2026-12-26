@@ -25,6 +25,7 @@ enum class PlayerSpawnEntryKind
     SetActorSpeedPacket,
     SetActorPositionPacket,
     AppearancePacket,
+    SheathedWeaponHiddenPacket,
     SetDisplayNamePacket,
     Unknown0xFPacket,
     SetActorStatePacket,

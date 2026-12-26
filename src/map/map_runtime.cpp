@@ -7,6 +7,7 @@
 #include "map_runtime_movement.h"
 #include "map_runtime_social.h"
 #include "mob/mob_parts.h"
+#include "mob/monster_speeds.h"
 #include "navigation/navmesh_loader.h"
 #include "zone/aetheryte_spawn.h"
 
@@ -2284,6 +2285,7 @@ void MapRuntime::TickWorld(const std::uint64_t nowMillis)
         }
     }
     ReconcileAllSaintsWake();
+    static_cast<void>(ReconcileSpecialEventWork());
     ReconcileOpenWorldCoffers(nowMillis);
     seamlessPeerRetentionTickMillis_              = nowMillis;
     const auto                 retentionNowMillis = SeamlessPeerRetentionNowMillis();
@@ -3762,7 +3764,9 @@ void MapRuntime::TickOnUpdate(const std::uint64_t nowMillis)
                     static_cast<float>(entity->position.y),
                     static_cast<float>(entity->position.z),
                     static_cast<float>(entity->position.rotation),
-                    kMoveActorStateRunning);
+                    kMoveActorStateRunning,
+                    0,
+                    mobs_.Get(entity->actorId) ? ResolveActorHoverHeight(mobs_.Get(entity->actorId)->classId, entity->actorId) : 0.0F);
             if (move.has_value())
             {
                 std::vector<protocol::SubPacket> sends;
@@ -4289,6 +4293,7 @@ bool MapRuntime::ApplyLuaRuntimeActions(
             case MapLuaRuntimeActionKind::DirectorEnd:
             case MapLuaRuntimeActionKind::TradeCloseTransaction:
             case MapLuaRuntimeActionKind::CraftingFacilityPurchase:
+            case MapLuaRuntimeActionKind::PlayerResetBonusPointAllocation:
             case MapLuaRuntimeActionKind::PlayerUseFood:
                 return true;
             case MapLuaRuntimeActionKind::PlayerAddQuest:
@@ -4565,6 +4570,8 @@ bool MapRuntime::ApplyLuaRuntimeAction(
             return Inventory().ApplyLuaPlayerUseFood(result, status, action);
         case MapLuaRuntimeActionKind::SendGameMessage:
             return ApplyLuaSendGameMessage(result, status, action, *encodedLuaParams);
+        case MapLuaRuntimeActionKind::BroadcastGameMessage:
+            return Social().ApplyLuaBroadcastGameMessage(result, status, action, *encodedLuaParams);
         case MapLuaRuntimeActionKind::SendGameMessageCustomSender:
             return ApplyLuaSendGameMessageCustomSender(result, status, action, *encodedLuaParams);
         case MapLuaRuntimeActionKind::SendGameMessageDisplayIdSender:
@@ -4616,6 +4623,8 @@ bool MapRuntime::ApplyLuaRuntimeAction(
             return ApplyLuaPlayerChangeJob(result, status, action);
         case MapLuaRuntimeActionKind::PlayerSetBonusPointAllocation:
             return ApplyLuaPlayerSetBonusPointAllocation(result, status, action);
+        case MapLuaRuntimeActionKind::PlayerResetBonusPointAllocation:
+            return ApplyLuaPlayerResetBonusPointAllocation(result, status);
         case MapLuaRuntimeActionKind::PlayerRaise:
             return ApplyLuaPlayerRaise(result, status, action);
         case MapLuaRuntimeActionKind::PlayerOfferRaise:
@@ -4709,12 +4718,7 @@ bool MapRuntime::ApplyLuaRuntimeAction(
         case MapLuaRuntimeActionKind::WorldManagerRequestTradeOffer:
             return ApplyLuaWorldManagerRequestTradeOffer(result, status, action, actionScope);
         case MapLuaRuntimeActionKind::WorldManagerRequestTradeCancel:
-            if (const MapSession* session = sessions_.GetSession(status.sessionId);
-                session != nullptr && session->activeTradeTransaction.has_value())
-            {
-                AppendMapBackendSend(result, actionScope, bahamut::ipc::TradeCancel{ status.sessionId, session->activeTradeTransaction->relationGroupId });
-            }
-            return true;
+            return ApplyLuaWorldManagerRequestTradeCancel(result, status, actionScope);
         case MapLuaRuntimeActionKind::WorldManagerRequestTradeAccept:
             return ApplyLuaWorldManagerRequestTradeAccept(result, status, action, actionScope);
         case MapLuaRuntimeActionKind::PlayerSetPartySign:
@@ -4993,6 +4997,13 @@ bool MapRuntime::ApplyLuaRuntimeAction(
                     status.characterId,
                     action.dalamudLevel),
                 "SetDalamud");
+        case MapLuaRuntimeActionKind::PlayerSetCalamityMode:
+            if (!SetCalamityMode(action.calamityMode))
+            {
+                result.error = MapRuntimeError::PacketBuildFailed;
+                return false;
+            }
+            return true;
         case MapLuaRuntimeActionKind::ZoneCreateDirector:
             return ApplyLuaDirectorCreate(
                 result,
@@ -5133,6 +5144,8 @@ bool MapRuntime::ApplyLuaRuntimeAction(
             return ApplyLuaPlayerGraphicChange(result, status, action);
         case MapLuaRuntimeActionKind::PlayerSendAppearance:
             return ApplyLuaPlayerSendAppearance(result, status, action);
+        case MapLuaRuntimeActionKind::PlayerSetGearHidden:
+            return ApplyLuaPlayerSetGearHidden(result, status, action);
         case MapLuaRuntimeActionKind::AddDirector:
             return ApplyLuaDirectorAdd(result, status, action);
         case MapLuaRuntimeActionKind::SetLoginDirector:

@@ -251,7 +251,7 @@ ScriptActorSpawnPlan BuildScriptActorSpawnPlan(const ScriptActorSpawnDefinition&
             ScriptActorSpawnEntryKind::AddActorPacket,
             protocol::map::BuildAddActorPacket(actor.actorId, protocol::map::kAddActorSpawnValue)) ||
         !addActorEventConditionEntries(plan, actor.actorId, actor.eventConditions) || !AddSpawnPacketEntry(plan, ScriptActorSpawnEntryKind::SetActorSpeedPacket, std::move(speedPacket)) || !AddSpawnPacketEntry(plan, ScriptActorSpawnEntryKind::SetActorPositionPacket, protocol::map::BuildSetActorPositionPacket(actor.actorId, actor.actorId, static_cast<float>(actor.position.x), static_cast<float>(actor.position.y), static_cast<float>(actor.position.z), static_cast<float>(actor.position.rotation), protocol::map::kSetActorPositionSpawnTypeImmediate, false)) ||
-        !AddSpawnPacketEntry(plan, ScriptActorSpawnEntryKind::MoveActorToPositionPacket, protocol::map::BuildMoveActorToPositionPacket(actor.actorId, static_cast<float>(actor.position.x), static_cast<float>(actor.position.y), static_cast<float>(actor.position.z), static_cast<float>(actor.position.rotation), kSpawnMoveState)))
+        !AddSpawnPacketEntry(plan, ScriptActorSpawnEntryKind::MoveActorToPositionPacket, protocol::map::BuildMoveActorToPositionPacket(actor.actorId, static_cast<float>(actor.position.x), static_cast<float>(actor.position.y), static_cast<float>(actor.position.z), static_cast<float>(actor.position.rotation), kSpawnMoveState, 0, ResolveActorHoverHeight(actor.actorClassId, actor.actorId))))
     {
         return plan;
     }

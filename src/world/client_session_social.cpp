@@ -27,6 +27,7 @@
 #include "protocol/game/s2c/0x01c5_recruiter_state.h"
 #include "protocol/game/s2c/0x01c7_recruitment_search_results.h"
 #include "protocol/game/s2c/0x01c8_current_recruitment_details.h"
+#include "protocol/game/s2c/tell_undelivered.h"
 #include "protocol/game/support/group_wire.h"
 #include "protocol/game/support/lua_params.h"
 #include "protocol/opcodes.h"
@@ -73,6 +74,13 @@ inline constexpr std::uint16_t kRecruitmentPostContentRefusedTextId = 30526;
 
 inline constexpr std::uint16_t kTradeOfferSentTextId     = 25101;
 inline constexpr std::uint16_t kTradeOfferReceivedTextId = 25037;
+// Refusal rows read by the offering player. Which cause gets which row is INFERRED.
+// xivl-decomp:docs/script/player-trade-refusals-and-gates.md#worldmaster-rows
+inline constexpr std::uint16_t kTradeOfferFailedTextId            = 25038;
+inline constexpr std::uint16_t kTradeOfferTargetUnreachableTextId = 25042;
+inline constexpr std::uint16_t kTradeOfferSelfTextId              = 25043;
+inline constexpr std::uint16_t kTradeOfferTargetBusyTextId        = 25044;
+inline constexpr std::uint16_t kTradeOfferAlreadyTradingTextId    = 25045;
 // Accept opens the stock widget with an empty 0xFD offer package per trader,
 // inviter first, then kicks commandContent as type 0 with (nil, nil, nil, 16).
 // Server calibration: the widget argument 16.
@@ -83,10 +91,6 @@ inline constexpr std::uint8_t     kTradeExecuteEventType        = 0;
 inline constexpr std::int32_t     kTradeExecuteWidgetArg        = 16;
 inline constexpr std::uint16_t    kTradeOfferingPackageId       = 0x00FD;
 inline constexpr std::uint16_t    kTradeOfferingPackageCapacity = 4;
-// Server calibration: server-selected text. Offline and blocking targets
-// share it so a block is not disclosed.
-
-inline constexpr std::string_view kTellUndeliverableText = "Unable to send tell. Player not found.";
 
 [[nodiscard]] bool EqualsIgnoreAsciiCase(std::string_view left, std::string_view right)
 {
@@ -303,7 +307,9 @@ WorldBackendSessionPlan WorldClientSessionRegistry::ApplyBackendSocialQuery(
             const auto key   = state.has_value() ? static_cast<std::uint64_t>(state->key[0]) |
                                                        (static_cast<std::uint64_t>(state->key[1]) << 32)
                                                  : 0;
-            answer           = protocol::map::BuildRecruiterStatePacket(sessionId, state.has_value(), state.has_value() && state->key[2] == sessionId, key);
+            // Reply-only: 0x01C5 overwrites the client's shared operation word.
+            // xivl-decomp:docs/net/recruitment-request-reply-contract.md#one-operation-word
+            answer = protocol::map::BuildRecruiterStatePacket(sessionId, state.has_value(), state.has_value() && state->key[2] == sessionId, key);
             break;
         }
         case protocol::MapClientOpcode::RecruitingAccepted:
@@ -357,12 +363,7 @@ WorldBackendSessionPlan WorldClientSessionRegistry::ApplyBackendSocialQuery(
     {
         error = AppendClientPacket(*this, plan, sessionId, BuildWorldGameMessage(kRecruitmentPostContentRefusedTextId));
     }
-    if (error == WorldBackendSessionError::None)
-    {
-        // The client has one recruitment operation word, so a push would overwrite the reply.
-        // xivl-decomp:docs/net/recruitment-request-reply-contract.md#one-operation-word
-        error = AppendRecruitmentStateResets(plan, std::chrono::steady_clock::now(), sessionId);
-    }
+    partyManager_.PurgeRecruitment(std::chrono::steady_clock::now());
     return error == WorldBackendSessionError::None ? plan : MakeBackendError(error, sessionId);
 }
 
@@ -496,41 +497,47 @@ WorldBackendSessionPlan WorldClientSessionRegistry::ApplyBackendTradeOffer(
     {
         return MakeBackendError(WorldBackendSessionError::MissingSession, message.sessionId);
     }
-
-    std::uint32_t otherActorId = message.actorId;
-    if (otherActorId == 0)
-    {
-        std::optional<std::uint32_t> found = partyManager_.FindSessionByName(message.name);
-        if (!found.has_value())
-        {
-            return MakeBackendError(WorldBackendSessionError::InvalidPacket, message.sessionId);
-        }
-        otherActorId = *found;
-    }
-
-    auto other = zoneSessions_.find(otherActorId);
-    if (other == zoneSessions_.end())
-    {
-        return MakeBackendError(WorldBackendSessionError::InvalidPacket, message.sessionId);
-    }
-
-    if (!host->second.currentRoute.has_value() || !other->second.currentRoute.has_value())
+    if (!host->second.currentRoute.has_value())
     {
         return MakeBackendError(WorldBackendSessionError::MissingRoute, message.sessionId);
     }
 
+    const auto refuse = [this, &message](std::uint16_t textId)
+    {
+        WorldBackendSessionPlan refused;
+        refused.sessionId = message.sessionId;
+        const auto error  = AppendClientPacket(*this, refused, message.sessionId, BuildWorldGameMessage(textId));
+        return error == WorldBackendSessionError::None ? refused : MakeBackendError(error, message.sessionId);
+    };
+
+    const std::uint32_t otherActorId =
+        message.actorId != 0 ? message.actorId : partyManager_.FindSessionByName(message.name).value_or(0U);
+    if (otherActorId == message.sessionId)
+    {
+        return refuse(kTradeOfferSelfTextId);
+    }
+    if (tradeRelationManager_.Get(message.sessionId).has_value())
+    {
+        return refuse(kTradeOfferAlreadyTradingTextId);
+    }
+
     // MapRuntime::StartTradeTransaction requires both sessions on its map, so do not
     // create a world relation that cannot be synchronized atomically.
-    if (*host->second.currentRoute != *other->second.currentRoute)
+    const auto other = zoneSessions_.find(otherActorId);
+    if (other == zoneSessions_.end() || other->second.currentRoute != host->second.currentRoute)
     {
-        return MakeBackendError(WorldBackendSessionError::InvalidPacket, message.sessionId);
+        return refuse(kTradeOfferTargetUnreachableTextId);
+    }
+    if (tradeRelationManager_.Get(otherActorId).has_value())
+    {
+        return refuse(kTradeOfferTargetBusyTextId);
     }
 
     WorldGroupRelationResult relation =
         tradeRelationManager_.Create(message.sessionId, otherActorId);
     if (!relation.Succeeded() || !relation.relation.has_value())
     {
-        return MakeBackendError(ToBackendSessionError(relation.error), message.sessionId);
+        return refuse(kTradeOfferFailedTextId);
     }
 
     WorldGroupRelationMemberState hostState{
@@ -979,13 +986,10 @@ WorldBackendSessionPlan WorldClientSessionRegistry::BuildPartyBackendPlan(
     RecruitmentTime         now)
 {
     WorldBackendSessionPlan plan;
-    plan.action                 = ToBackendSessionAction(partyResult.operation);
-    plan.sessionId              = sessionId;
-    const auto recruitmentError = AppendRecruitmentStateResets(plan, now);
-    if (recruitmentError != WorldBackendSessionError::None)
-    {
-        return MakeBackendError(recruitmentError, sessionId);
-    }
+    plan.action    = ToBackendSessionAction(partyResult.operation);
+    plan.sessionId = sessionId;
+    // A listing must end at the party change that invalidates it.
+    partyManager_.PurgeRecruitment(now);
 
     // Expired relations close before any replacement offer reaches either client.
     for (const WorldPartyInviteRelation& relation : partyResult.expiredInviteRelations)
@@ -1649,16 +1653,21 @@ WorldBackendSessionPlan WorldClientSessionRegistry::BuildTellPlan(
     plan.sessionId = sessionId;
     if (!targetId.has_value() || IsBlacklistedBy(*targetId, senderName, sessionId))
     {
-        plan.action                    = WorldBackendSessionAction::TellRejected;
-        WorldBackendSessionError error = AppendClientPacket(*this,
-                                                            plan,
-                                                            sessionId,
-                                                            protocol::map::BuildSendMessagePacket(
-                                                                sessionId,
-                                                                protocol::map::kMessageTypeSystemError,
-                                                                "",
-                                                                kTellUndeliverableText));
-        return error == WorldBackendSessionError::None ? plan : MakeBackendError(error, sessionId);
+        plan.action = WorldBackendSessionAction::TellRejected;
+        // INFERRED: 0x00CA answers both cases, so a block is not disclosed.
+        if (!Contains(WorldClientChannel::Chat, sessionId))
+        {
+            ShowWarningFmt("chat: dropped undelivered tell notice for session {} without a Chat connection", sessionId);
+            return plan;
+        }
+        const WorldBackendSessionError error =
+            AppendClientPacket(*this, plan, sessionId, protocol::world::BuildTellUndeliveredPacket(sessionId));
+        if (error != WorldBackendSessionError::None)
+        {
+            return MakeBackendError(error, sessionId);
+        }
+        plan.clientPacketSends.back().targetChannel = WorldClientChannel::Chat;
+        return plan;
     }
 
     // The target sees the sender's actor id and name. Nothing echoes to the sender.

@@ -297,8 +297,8 @@ groups:
       - { name: "WRIST_FLICK", value: 223190 }
       - { name: "GLOSSOLALIA", value: 223191 }
       - { name: "SONOROUS_BLAST", value: 223192, enmity_magnitude_sign: -1 }
-      - { name: "COMRADERY", value: 223193, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30330, loss_text: 30331 } }
-      - { name: "STRENGTH_IN_NUMBERS", value: 223194, sql: { flags: [LOSE_ON_DEATH, LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30330, loss_text: 30331 } }
+      - { name: "COMRADERY", value: 223193, sql: { flags: [LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30330, loss_text: 30331 } }
+      - { name: "STRENGTH_IN_NUMBERS", value: 223194, sql: { flags: [LOSE_ON_DISPEL], overwrite: 2, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30330, loss_text: 30331 } }
 
   - pad: 21
     effects:
@@ -428,7 +428,7 @@ groups:
       - { name: "CHARM", value: 228031 }
       - { name: "FLEE", value: 228041 }
       - { name: "DOOM", value: 228051 }
-      - { name: "SYNTHESIS_SUPPORT", value: 230001, sql: { flags: [], overwrite: 1, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
+      - { name: "SYNTHESIS_SUPPORT", value: 230001, sql: { flags: [LOSE_ON_DEATH], overwrite: 1, tick_ms: 0, hidden: 0, silent_on_gain: 0, silent_on_loss: 0, gain_text: 30328, loss_text: 30331 } }
       - { name: "WOODYARD_ACCESS", value: 230002 }
       - { name: "SMITHS_FORGE_ACCESS", value: 230003 }
       - { name: "ARMORERS_FORGE_ACCESS", value: 230004 }

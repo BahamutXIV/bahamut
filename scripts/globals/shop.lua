@@ -6,12 +6,13 @@
 bahamut = bahamut or {}
 bahamut.shop = bahamut.shop or {}
 
+-- True only when the currency was paid and the item added.
 function bahamut.shop.purchaseItem(player, location, itemId, quantity, quality, price, currency)
     local worldMaster = getWorldMaster()
 
     if not player:getItemPackage(bahamut.inventoryLocation.CURRENCY):hasItem(currency, price) then
         player:sendGameMessage(player, worldMaster, bahamut.gameMessage.NOT_ENOUGH_GIL, bahamut.messageType.SYSTEM)
-        return
+        return false
     end
 
     -- Native purchase debits the currency and adds the item as one outcome.
@@ -31,6 +32,8 @@ function bahamut.shop.purchaseItem(player, location, itemId, quantity, quality, 
             player:sendGameMessage(player, getWorldMaster(), bahamut.gameMessage.TRADE_ITEM, bahamut.messageType.SYSTEM, currency, 1, itemId, 1, price, quantity)
         end
     end
+
+    return invCheck == bahamut.invError.SUCCESS
 end
 
 

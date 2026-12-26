@@ -39,6 +39,8 @@ PACKET_TREE_PATHS = {
 
 PREFIXED_PACKET_RE = re.compile(r"^0x([0-9a-f]{4})_.+")
 OPCODE_COMMENT_RE = re.compile(r"^// opcodes: (.+)$")
+# A World-only packet whose id also names a Map packet in the same tree.
+WORLD_COMMENT_RE = re.compile(r"^// world opcodes: (.+)$")
 SINGLE_OPCODE_RE = re.compile(r"^0x([0-9a-f]{4})$")
 OPCODE_RANGE_RE = re.compile(r"^0x([0-9a-f]{4})-0x([0-9a-f]{4})$")
 
@@ -108,6 +110,20 @@ def packet_sources(packet_dir: Path) -> dict[int, Path]:
     return sources
 
 
+def world_packet_sources(packet_dir: Path) -> dict[int, Path]:
+    sources: dict[int, Path] = {}
+
+    for path in sorted(packet_dir.glob("*.cpp")):
+        lines = path.read_text(encoding="utf-8").splitlines()
+        match = WORLD_COMMENT_RE.fullmatch(lines[0].strip()) if lines else None
+        if match is None:
+            continue
+        for opcode in expand_opcodes(match.group(1)):
+            sources[opcode] = path
+
+    return sources
+
+
 def source_link(root: Path, source: Path) -> str:
     relative = source.relative_to(root).as_posix()
     target = Path("../..") / source.relative_to(root)
@@ -127,6 +143,10 @@ def render(root: Path) -> str:
     }
     packets = {
         packet_tree: packet_sources(root / PACKET_TREE_PATHS[packet_tree])
+        for packet_tree in PACKET_TREE_PATHS
+    }
+    world_packets = {
+        packet_tree: world_packet_sources(root / PACKET_TREE_PATHS[packet_tree])
         for packet_tree in PACKET_TREE_PATHS
     }
 
@@ -159,11 +179,10 @@ def render(root: Path) -> str:
                 ),
                 "",
             )
-            packet = (
-                source_link(root, packets[packet_tree][opcode])
-                if packet_tree and opcode in packets[packet_tree]
-                else ""
-            )
+            sources = packets.get(packet_tree, {})
+            if list_name.startswith("World"):
+                sources = {**sources, **world_packets.get(packet_tree, {})}
+            packet = source_link(root, sources[opcode]) if opcode in sources else ""
             lines.append(f"| `0x{opcode:04X}` | {name} | {packet} |\n")
 
     return "".join(lines)

@@ -19,9 +19,9 @@
 #include "lua_item_package_bindings.h"
 #include "lua_quest_bindings.h"
 #include "lua_zone_bindings.h"
+#include "map_runtime_inventory.h"
 #include "map_session_container.h"
 #include "map_settings.h"
-#include "protocol/game/s2c/0x0196_set_special_event_work.h"
 #include "protocol/game/s2c/packet_defaults.h"
 #include "session_lifecycle.h"
 #include "zone/aetheryte_spawn.h"
@@ -257,6 +257,7 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
             dynamicFields["getGuildleveHistoryBonus"]           = LuaHandleValue::Method("getGuildleveHistoryBonus");
             dynamicFields["acceptGuildleveHistoryBonus"]        = LuaHandleValue::Method("acceptGuildleveHistoryBonus");
             dynamicFields["getFactionCredits"]                  = LuaHandleValue::Method("getFactionCredits");
+            dynamicFields["getGuildleveAllowance"]              = LuaHandleValue::Method("getGuildleveAllowance");
             dynamicFields["hasClaimedGuildleve"]                = LuaHandleValue::Method("hasClaimedGuildleve");
             dynamicFields["getLocalVars"]                       = LuaHandleValue::Method("getLocalVars");
             dynamicFields["getPartyRoster"]                     = LuaHandleValue::Method("getPartyRoster");
@@ -381,10 +382,11 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
         fields.emplace("contentRoster", contentRoster);
         fields.emplace("enmityContainer", selfEnmityContainer());
         for (std::string_view name : {
-                 "useResourceMedicine", "useProtectMedicine", "useAttributeMedicine", "useTonicMedicine", "useHarmfulMedicine", "useCleanseMedicine", "useFood", "openWorldCoffer", "getCursorTarget", "getPlaytime", "getServerTime", "getInitialTown", "getGmLevel", "ownsContentArea", "getSpecialEventWork", "getSNpcSkin", "getSNpcPersonality", "getSNpcCoordinate", "getSNpcNickname", "getSNpcActorClassId", "getZoneId", "getContentGroupId", "isReadyForPositionChange", "getHP", "getMaxHP", "getAnima", "getClassLevel", "getBonusPointAllocation", "getID", "getName", "isAlive", "isDead", "getState", "getMountState", "getPos", "isEngaged", "getPrivateArea", "getEventType", "getEventName", "getEventResult", "hasQuest", "hasCompletedQuest", "getNpcLsQuestForIndex", "getSolePendingNpcLsQuest", "getCharVar", "getLocalVar", "isDiscipleOfWar", "isDiscipleOfMagic", "isDiscipleOfHand", "isDiscipleOfLand", "getPartyEntrants", "setHomePoint", "setHomePointInn", "setFavoredAetheryte", "setGrandCompany", "inductGrandCompanyRecruit", "getHomePoint", "getHomePointInn", "getGuildleveDirector", "getFactionCredits", "hasClaimedGuildleve", "joinLeaderGuildleve", "linkLeaderGuildleve", "getPendingGuildleveRewards", "getGuildleveReward", "claimGuildleveReward", "openGuildleveBonusChest", "getLocalGuildleveDeliveries", "claimLocalGuildleveReward", "abandonLocalGuildleve", "visitGuildlevePublisher", "visitLocalGuildlevePublisher", "acceptLocalGuildlevePublisherOffer", "getLocalGuildleveAttempt", "getLocalGuildleveCraftResults", "getRegionalGuildleveJournalDetail", "acceptGuildlevePublisherOffer", "returnRegionalGuildleve", "breakRegionalGuildleve", "retryRegionalGuildleve", "retryLocalGuildleve", "getLocalGuildleveJournalDetail", "getGuildleveHistoryBonus", "acceptGuildleveHistoryBonus", "hasAetheryteNodeUnlocked", "unlockAetheryteNode", "hasCommand", "learnCommand", "addQuest", "completeQuest", "abandonQuest", "removeCompletedQuest", "setHP", "setMaxHP", "pushActionResult", "sendMessage", "sendGameMessage", "sendGameMessageCustomSender", "sendGameMessageLocalizedDisplayName", "sendUserData", "addDirector", "setLoginDirector", "getDirector", "getActorInInstance", "runEventFunction", "kickEvent", "kickCommandEvent", "changeMusic", "resetMusic", "blockInformationRequests", "playAnimation", "setNpcLinkshellState", "simulateBattleNpcKill", "reloadGlobal", "reloadScript", "logout", "quitGame", "disengage", "engage", "changeState", "setBattleMode", "addExp", "setCharVar", "incrementCharVar", "setCharVarExpiration", "clearVarsWithPrefix", "setLocalVar", "graphicChange", "sendAppearance", "setMP", "setMaxMP", "setTP", "setClassJob", "changeJob", "setBonusPointAllocation", "addStatusEffect", "removeStatusEffect", "raise", "resetRecasts", "setMod", "setMountState", "changeSpeed", "setMovementSpeed", "startChocoboRental", "setChocoboAppearance", "getChocoboAppearance", "setSNpc", "setSNpcNickname", "grantNpcLinkshell", "examinePlayer", "changeEquipment", "equipAbility", "doEmote", "endEvent", "setEventStatus", "spawnRetainer", "despawnRetainer", "getTradeOfferings", "isTrading", "isTradeAccepted", "getTradePartner", "acceptTrade", "addTradeItem", "removeTradeItem", "clearTradeItems", "closeTradeTransaction", "getZone", "getQuest", "getItemPackage", "getEquipment", "hasTrait", "getMod", "addMod", "subtractMod", "getLevel", "getClass", "getJob", "getMP", "addMP", "addHP", "addTP", "getHPP", "delHP", "hasItemEquippedInSlot", "returnHome" })
+                 "useResourceMedicine", "useProtectMedicine", "useAttributeMedicine", "useTonicMedicine", "useHarmfulMedicine", "useCleanseMedicine", "useFood", "openWorldCoffer", "getCursorTarget", "getPlaytime", "getServerTime", "getInitialTown", "getGmLevel", "ownsContentArea", "getSpecialEventWork", "getSNpcSkin", "getSNpcPersonality", "getSNpcCoordinate", "getSNpcNickname", "getSNpcActorClassId", "getZoneId", "getContentGroupId", "isReadyForPositionChange", "getHP", "getMaxHP", "getAnima", "getClassLevel", "getBonusPointAllocation", "getID", "getName", "isAlive", "isDead", "getState", "getMountState", "getPos", "isEngaged", "getPrivateArea", "getEventType", "getEventName", "getEventResult", "hasQuest", "hasCompletedQuest", "getNpcLsQuestForIndex", "getSolePendingNpcLsQuest", "getCharVar", "getLocalVar", "isDiscipleOfWar", "isDiscipleOfMagic", "isDiscipleOfHand", "isDiscipleOfLand", "getPartyEntrants", "setHomePoint", "setHomePointInn", "setFavoredAetheryte", "setGrandCompany", "inductGrandCompanyRecruit", "getHomePoint", "getHomePointInn", "getGuildleveDirector", "getFactionCredits", "getGuildleveAllowance", "hasClaimedGuildleve", "joinLeaderGuildleve", "linkLeaderGuildleve", "getPendingGuildleveRewards", "getGuildleveReward", "claimGuildleveReward", "openGuildleveBonusChest", "getLocalGuildleveDeliveries", "claimLocalGuildleveReward", "abandonLocalGuildleve", "visitGuildlevePublisher", "visitLocalGuildlevePublisher", "acceptLocalGuildlevePublisherOffer", "getLocalGuildleveAttempt", "getLocalGuildleveCraftResults", "getRegionalGuildleveJournalDetail", "acceptGuildlevePublisherOffer", "returnRegionalGuildleve", "breakRegionalGuildleve", "retryRegionalGuildleve", "retryLocalGuildleve", "getLocalGuildleveJournalDetail", "getGuildleveHistoryBonus", "acceptGuildleveHistoryBonus", "hasAetheryteNodeUnlocked", "unlockAetheryteNode", "hasCommand", "learnCommand", "addQuest", "completeQuest", "abandonQuest", "removeCompletedQuest", "setHP", "setMaxHP", "pushActionResult", "sendMessage", "sendGameMessage", "sendGameMessageCustomSender", "sendGameMessageLocalizedDisplayName", "sendUserData", "addDirector", "setLoginDirector", "getDirector", "getActorInInstance", "runEventFunction", "kickEvent", "kickCommandEvent", "changeMusic", "resetMusic", "blockInformationRequests", "playAnimation", "setNpcLinkshellState", "simulateBattleNpcKill", "reloadGlobal", "reloadScript", "setCalamityMode", "logout", "quitGame", "disengage", "engage", "changeState", "setBattleMode", "addExp", "setCharVar", "incrementCharVar", "setCharVarExpiration", "clearVarsWithPrefix", "setLocalVar", "graphicChange", "sendAppearance", "setMP", "setMaxMP", "setTP", "setClassJob", "changeJob", "setBonusPointAllocation", "resetBonusPointAllocation", "addStatusEffect", "removeStatusEffect", "raise", "resetRecasts", "setMod", "setMountState", "changeSpeed", "setMovementSpeed", "startChocoboRental", "setChocoboAppearance", "getChocoboAppearance", "setSNpc", "setSNpcNickname", "grantNpcLinkshell", "examinePlayer", "changeEquipment", "equipAbility", "doEmote", "endEvent", "setEventStatus", "spawnRetainer", "despawnRetainer", "getTradeOfferings", "isTrading", "isTradeAccepted", "getTradePartner", "acceptTrade", "addTradeItem", "removeTradeItem", "clearTradeItems", "closeTradeTransaction", "getZone", "getQuest", "getItemPackage", "getEquipment", "hasTrait", "getMod", "addMod", "subtractMod", "getLevel", "getClass", "getJob", "getMP", "addMP", "addHP", "addTP", "getHPP", "delHP", "hasItemEquippedInSlot", "returnHome" })
         {
             method(name);
         }
+        method("broadcastGameMessage");
         method("offerRaise");
         method("resolveRaiseOffer");
         method("resolvePartyTeleportOffer");
@@ -1060,7 +1062,7 @@ ArmResult CallEntityScope::CallPlayerStateArms() const
     if (name == "getSpecialEventWork")
     {
         // The raw work the self-spawn and explicit publishers both send.
-        return static_cast<double>(protocol::map::kSetSpecialEventWorkBombFestival);
+        return static_cast<double>(ActiveSpecialEventWork());
     }
     if (name == "getZoneId")
     {
@@ -1269,7 +1271,7 @@ ArmResult CallEntityScope::CallPlayerServiceArms() const
         }
         const auto quote      = QuoteGrandCompanyPromotion(*character, *company);
         const bool admissible = quote.error == GrandCompanyProgressError::None || quote.error == GrandCompanyProgressError::InsufficientSeals;
-        return MakeHandleTable({ { "rank", static_cast<double>(quote.rank) }, { "nextRank", static_cast<double>(quote.nextRank) }, { "cost", static_cast<double>(quote.sealCost) }, { "affordable", quote.Affordable() }, { "admissible", admissible } });
+        return MakeHandleTable({ { "rank", static_cast<double>(quote.rank) }, { "nextRank", static_cast<double>(quote.nextRank) }, { "cost", static_cast<double>(quote.sealCost) }, { "affordable", quote.Affordable() }, { "admissible", admissible }, { "prerequisiteMissing", quote.prerequisiteMissing } });
     }
     if (isPlayer && name == "getSecondsToWeeklyReset")
     {
@@ -1857,6 +1859,43 @@ ArmResult CallEntityScope::CallPlayerStatArms() const
     if (name == "isTradeAccepted")
     {
         return session.activeTradeTransaction.has_value() && session.activeTradeTransaction->isAccepted;
+    }
+    if (isPlayer && name == "addTradeItem")
+    {
+        // A refused add must not be recorded: a failed action would drop the
+        // script's reply and leave the tray waiting.
+        const auto tradeSlot = arguments.size() == 3 ? AsHandleUnsigned<std::uint16_t>(arguments[0]) : std::nullopt;
+        const auto quantity  = arguments.size() == 3 ? AsHandleUnsigned<std::uint32_t>(arguments[2]) : std::nullopt;
+        const auto itemRef   = arguments.size() == 3 ? AsHandleTable(arguments[1]) : nullptr;
+        const auto actor     = itemRef ? FindHandleValueField(arguments[1], "actorId") : nullptr;
+        const auto package   = itemRef ? FindHandleValueField(arguments[1], "itemPackage") : nullptr;
+        const auto slot      = itemRef ? FindHandleValueField(arguments[1], "slot") : nullptr;
+        if (!tradeSlot || !quantity || !actor || !package || !slot)
+        {
+            return false;
+        }
+        const auto actorId    = AsHandleUnsigned<std::uint32_t>(*actor);
+        const auto packageId  = AsHandleUnsigned<std::uint16_t>(*package);
+        const auto sourceSlot = AsHandleUnsigned<std::uint16_t>(*slot);
+        if (!actorId || !packageId || !sourceSlot || *actorId != session.ActorId())
+        {
+            return false;
+        }
+        const auto isExclusive = [this](std::uint32_t itemId)
+        {
+            const auto& items = impl_->context.items;
+            const auto  entry = std::find_if(items.begin(), items.end(), [itemId](const MapLuaItemEntry& candidate)
+                                             {
+                                                return candidate.itemId == itemId;
+                                             });
+            return entry != items.end() && entry->isExclusive;
+        };
+        if (CheckTradeItem(session, *tradeSlot, *packageId, *sourceSlot, *quantity, isExclusive) != EventRuntimeError::None)
+        {
+            return false;
+        }
+        impl_->Record(LuaHandleKey::Entity(key), "addTradeItem", arguments);
+        return true;
     }
     if (name == "getTradePartner")
     {
@@ -2493,6 +2532,24 @@ ArmResult CallEntityScope::CallPlayerCleanupArms() const
     MapLuaRuntimeAction action;
     action.kind = MapLuaRuntimeActionKind::PlayerSetAway;
     action.away = *away;
+    return action;
+}
+
+[[nodiscard]] std::optional<MapLuaRuntimeAction> MakePlayerSetGearHiddenAction(
+    const lua::LuaCallbackTableRecordedCall& call)
+{
+    const auto                slot   = ReadSignedNumberArgument<std::int32_t>(call.arguments, 0);
+    const std::optional<bool> hidden = ReadBooleanArgument(call.arguments, 1);
+    if (!slot.has_value() || !hidden.has_value() ||
+        (*slot != kEquipSlotHead && *slot != kEquipSlotMainHand))
+    {
+        return std::nullopt;
+    }
+
+    MapLuaRuntimeAction action;
+    action.kind       = MapLuaRuntimeActionKind::PlayerSetGearHidden;
+    action.gearSlot   = static_cast<std::uint16_t>(*slot);
+    action.gearHidden = *hidden;
     return action;
 }
 
@@ -4101,7 +4158,7 @@ lua::LuaCallbackArgument BuildMapLuaPlayerDescriptor(
 
     std::vector<lua::LuaCallbackTableFunction> functions;
     // The pushes below, plus one per resolver-declared method.
-    functions.reserve(154 + std::size(kResolverDeclaredMethods));
+    functions.reserve(155 + std::size(kResolverDeclaredMethods));
     functions.push_back(
         std::move(getCursorTarget));
     functions.push_back(
@@ -4113,11 +4170,11 @@ lua::LuaCallbackArgument BuildMapLuaPlayerDescriptor(
         lua::LuaCallbackTableFunction::Number("getInitialTown", initialTown));
     functions.push_back(
         lua::LuaCallbackTableFunction::Number("getChocoboAppearance", chocoboAppearance));
-    // Read-only raw work, the same constant both special-event publishers send.
+    // Read-only raw work, the same value the special-event publishers send.
     functions.push_back(
         lua::LuaCallbackTableFunction::Number(
             "getSpecialEventWork",
-            static_cast<double>(protocol::map::kSetSpecialEventWorkBombFestival)));
+            static_cast<double>(ActiveSpecialEventWork())));
     functions.push_back(
         lua::LuaCallbackTableFunction::Number("getSNpcSkin", companionSkin));
     functions.push_back(
@@ -4347,6 +4404,8 @@ lua::LuaCallbackArgument BuildMapLuaPlayerDescriptor(
     functions.push_back(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kSendGameMessageFunction)));
     functions.push_back(
+        lua::LuaCallbackTableFunction::RecordCall(std::string(kBroadcastGameMessageFunction)));
+    functions.push_back(
         lua::LuaCallbackTableFunction::RecordCall(
             std::string(kSendGameMessageCustomSenderFunction)));
     functions.push_back(
@@ -4397,6 +4456,8 @@ lua::LuaCallbackArgument BuildMapLuaPlayerDescriptor(
     functions.push_back(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kReloadScriptFunction)));
     functions.push_back(
+        lua::LuaCallbackTableFunction::RecordCall(std::string(kSetCalamityModeFunction)));
+    functions.push_back(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kLogoutFunction)));
     functions.push_back(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kQuitGameFunction)));
@@ -4404,6 +4465,8 @@ lua::LuaCallbackArgument BuildMapLuaPlayerDescriptor(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kDisengageFunction)));
     functions.push_back(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kSetAwayFunction)));
+    functions.push_back(
+        lua::LuaCallbackTableFunction::RecordCall(std::string(kSetGearHiddenFunction)));
     functions.push_back(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kEngageFunction)));
     functions.push_back(
@@ -4443,6 +4506,9 @@ lua::LuaCallbackArgument BuildMapLuaPlayerDescriptor(
     functions.push_back(
         lua::LuaCallbackTableFunction::RecordCall(
             std::string(kSetBonusPointAllocationFunction)));
+    functions.push_back(
+        lua::LuaCallbackTableFunction::RecordCall(
+            std::string(kResetBonusPointAllocationFunction)));
     functions.push_back(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kAddStatusEffectFunction)));
     functions.push_back(

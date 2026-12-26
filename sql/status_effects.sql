@@ -68,8 +68,8 @@ INSERT INTO `status_effects` VALUES (223180, 'regen', 9, 2, 0, 0, 0, 0, 30328, 3
 INSERT INTO `status_effects` VALUES (223181, 'refresh', 9, 2, 0, 0, 0, 0, 30328, 30331);
 INSERT INTO `status_effects` VALUES (223182, 'regain', 9, 2, 0, 0, 0, 0, 30328, 30331);
 INSERT INTO `status_effects` VALUES (223183, 'tp_bleed', 21, 2, 0, 0, 0, 0, 30335, 30338);
-INSERT INTO `status_effects` VALUES (223193, 'comradery', 9, 2, 0, 0, 0, 0, 30330, 30331);
-INSERT INTO `status_effects` VALUES (223194, 'strength_in_numbers', 9, 2, 0, 0, 0, 0, 30330, 30331);
+INSERT INTO `status_effects` VALUES (223193, 'comradery', 8, 2, 0, 0, 0, 0, 30330, 30331);
+INSERT INTO `status_effects` VALUES (223194, 'strength_in_numbers', 8, 2, 0, 0, 0, 0, 30330, 30331);
 INSERT INTO `status_effects` VALUES (223198, 'crafters_grace', 9, 2, 0, 0, 0, 0, 30328, 30331);
 INSERT INTO `status_effects` VALUES (223199, 'gatherers_grace', 9, 2, 0, 0, 0, 0, 30328, 30331);
 INSERT INTO `status_effects` VALUES (223201, 'stealth', 536871323, 2, 0, 0, 0, 0, 30328, 30331);
@@ -128,7 +128,7 @@ INSERT INTO `status_effects` VALUES (223999, 'well_fed', 9, 2, 0, 0, 0, 0, 30328
 INSERT INTO `status_effects` VALUES (228001, 'sleep', 264273941, 2, 0, 0, 0, 0, 30335, 30338);
 INSERT INTO `status_effects` VALUES (228011, 'bind', 67108885, 2, 0, 0, 0, 0, 30335, 30338);
 INSERT INTO `status_effects` VALUES (228021, 'heavy', 21, 2, 0, 0, 0, 0, 30335, 30338);
-INSERT INTO `status_effects` VALUES (230001, 'synthesis_support', 0, 1, 0, 0, 0, 0, 30328, 30331);
+INSERT INTO `status_effects` VALUES (230001, 'synthesis_support', 1, 1, 0, 0, 0, 0, 30328, 30331);
 INSERT INTO `status_effects` VALUES (230100, 'gathering_success', 9, 2, 0, 1, 1, 1, 30328, 30331);
 INSERT INTO `status_effects` VALUES (230101, 'gathering_yield', 9, 2, 0, 1, 1, 1, 30328, 30331);
 INSERT INTO `status_effects` VALUES (230102, 'gathering_quality', 9, 2, 0, 1, 1, 1, 30328, 30331);

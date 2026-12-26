@@ -837,6 +837,25 @@
     },
     {
       "owner": "BahamutPlayer",
+      "name": "setGearHidden",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        {
+          "name": "slot",
+          "type": "integer",
+          "optional": false
+        },
+        {
+          "name": "hidden",
+          "type": "boolean",
+          "optional": false
+        }
+      ],
+      "returns": []
+    },
+    {
+      "owner": "BahamutPlayer",
       "name": "setAway",
       "kind": "function",
       "source": "src/map/lua/lua_player_bindings.cpp",
@@ -1342,7 +1361,11 @@
           "optional": false
         }
       ],
-      "returns": []
+      "returns": [
+        {
+          "type": "boolean"
+        }
+      ]
     },
     {
       "owner": "BahamutItemOfferings",
@@ -3692,6 +3715,18 @@
       ]
     },
     {
+      "owner": "BahamutPlayer",
+      "name": "isEngaged",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [],
+      "returns": [
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    {
       "owner": "BahamutContentActor",
       "name": "isEngaged",
       "kind": "function",
@@ -4329,6 +4364,17 @@
     },
     {
       "owner": "BahamutPlayer",
+      "name": "setCalamityMode",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        { "name": "enabled", "type": "boolean", "optional": false }
+      ],
+      "returns": [],
+      "notes": "GM commands only. Toggles Calamity mode on this map process and sends online players the new special-event work."
+    },
+    {
+      "owner": "BahamutPlayer",
       "name": "removeCompletedQuest",
       "kind": "function",
       "source": "src/map/lua/lua_player_bindings.cpp",
@@ -4783,6 +4829,41 @@
       ],
       "returns": [],
       "notes": "Packet arguments are forwarded dynamically by the runtime."
+    },
+    {
+      "owner": "BahamutPlayer",
+      "name": "broadcastGameMessage",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        {
+          "name": "sourceActor",
+          "type": "BahamutActor|integer",
+          "optional": false
+        },
+        {
+          "name": "textOwner",
+          "type": "BahamutActor|integer",
+          "optional": false
+        },
+        {
+          "name": "textId",
+          "type": "integer",
+          "optional": false
+        },
+        {
+          "name": "log",
+          "type": "integer",
+          "optional": false
+        },
+        {
+          "name": "argument",
+          "type": "any",
+          "optional": true
+        }
+      ],
+      "returns": [],
+      "notes": "Sends the message to the other players in Say range who share the player's area. Additional message arguments are forwarded dynamically by the runtime."
     },
     {
       "owner": "BahamutPlayer",
@@ -5294,6 +5375,14 @@
           "optional": false
         }
       ],
+      "returns": []
+    },
+    {
+      "owner": "BahamutPlayer",
+      "name": "resetBonusPointAllocation",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [],
       "returns": []
     },
     {
@@ -10637,6 +10726,15 @@
       "parameters": [{ "name": "factionId", "type": "integer", "optional": false }],
       "returns": [{ "type": "integer|nil" }],
       "notes": "Returns the player's faction credits with faction 1 (Broken Blade), 2 (Azeyma's Shields) or 3 (Horn and Hand), or nil for another faction or a failed read."
+    },
+    {
+      "owner": "BahamutPlayer",
+      "name": "getGuildleveAllowance",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [],
+      "returns": [{ "type": "integer|nil" }],
+      "notes": "Returns the player's accrued guildleve allowances without spending one, or nil for a failed read."
     },
     {
       "owner": "BahamutPlayer",

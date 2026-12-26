@@ -10,6 +10,7 @@
 #include "actor/character_session_owner.h"
 #include "actor/character_state.h"
 #include "actor/player_init.h"
+#include "actor/static_actors.h"
 #include "actor/status_effect.h"
 #include "actor/status_effect_container.h"
 #include "battle/combo_presentation.h"
@@ -47,6 +48,9 @@ namespace
 
 constexpr double kAreaOfInterestRadiusYalms = 50.0;
 
+// LogoutCommand: xivl-client-data:manifests/staticactor_class_paths.json
+constexpr std::uint32_t kLogoutCommandOwner = kStaticActorIdBase | 24219U;
+
 bool canBroadcastToRetainedPeer(const protocol::SubPacket& packet)
 {
     const auto opcode = packet.GameOpcode();
@@ -68,6 +72,7 @@ bool canBroadcastToRetainedPeer(const protocol::SubPacket& packet)
         case MapServerOpcode::SetActorSpeed:
         case MapServerOpcode::MoveActorToPosition:
         case MapServerOpcode::SetActorAppearance:
+        case MapServerOpcode::SetSheathedWeaponHidden:
         case MapServerOpcode::SetDisplayName:
             return true;
         case MapServerOpcode::SetActorPosition:
@@ -643,11 +648,14 @@ void MapRuntime::FanStatusToParty(
     {
         return;
     }
-    // The stat sheet is the holder's alone.
+    // The stat sheet and a movement hold are the holder's alone.
     std::vector<protocol::SubPacket> shared = sends;
-    std::erase_if(shared, [](const protocol::SubPacket& packet)
+    std::erase_if(shared, [owner](const protocol::SubPacket& packet)
                   {
-                      return protocol::map::IsSetActorPropertyTarget(packet, protocol::map::kCharaBattleParameterName);
+                      return protocol::map::IsSetActorPropertyTarget(packet, protocol::map::kCharaBattleParameterName) ||
+                             protocol::map::IsSetActorPropertyTarget(packet, kPlayerConsoleTrayTarget) ||
+                             (packet.header.targetId == owner->sessionId &&
+                              packet.GameOpcode() == static_cast<std::uint16_t>(protocol::MapServerOpcode::SetActorSpeed));
                   });
     for (const std::uint32_t memberActorId : owner->currentParty->memberActorIds)
     {
@@ -874,7 +882,8 @@ void MapRuntime::MirrorPeerVisibleSends(
                        is(MapServerOpcode::CommandResultX10) || is(MapServerOpcode::CommandResultX18) ||
                        is(MapServerOpcode::CommandResultX00) || is(MapServerOpcode::Unknown0xDA) ||
                        is(MapServerOpcode::SetActorSubStat) || is(MapServerOpcode::ChocoboGrade) ||
-                       is(MapServerOpcode::SetCurrentMountGoobbue);
+                       is(MapServerOpcode::SetCurrentMountGoobbue) ||
+                       (is(MapServerOpcode::SetActorSpeed) && sourceId == session->character->id);
         if (!visible && is(MapServerOpcode::SetActorProperty))
         {
             const auto& payload = packet.payload;
@@ -1931,6 +1940,20 @@ bool MapRuntime::ApplyZoneInIntent(
         {
             result.clientSends.push_back(std::move(packet));
         }
+
+        // The arrival drops the client's logout widget, so a parked logout can get no answer.
+        if (session->eventCoroutineWait.has_value() && session->eventCoroutineWait->eventOwner == kLogoutCommandOwner)
+        {
+            if (session->currentEventOwner == kLogoutCommandOwner)
+            {
+                EventRuntimeResult ended = EndCurrentEvent(sessionId);
+                result.clientSends.insert(
+                    result.clientSends.end(),
+                    std::make_move_iterator(ended.clientSends.begin()),
+                    std::make_move_iterator(ended.clientSends.end()));
+            }
+            ClearLuaEventCoroutineWait(*session, MapCoroutineWaitSlot::Foreground, "logout-zone-change");
+        }
     }
     PlayerRegistryResult playerResult = players_.AddOrMovePlayer(*session, plan);
     if (!playerResult.Succeeded())
@@ -2028,6 +2051,8 @@ bool MapRuntime::ApplyZoneInIntent(
     PlayerInitSessionFacts initFacts;
     initFacts.hasUnspentBonusPoints = HasUnspentBonusPoints(*session);
     initFacts.statusEffects         = &session->statusEffects;
+    const ZoneDefinition* initZone  = zoneRegistry_.GetZone(plan.zoneId);
+    initFacts.isInn                 = initZone != nullptr && initZone->isInn;
     if (character != nullptr)
     {
         initFacts.learnedCommandIds = LearnedCommandIds(*character);

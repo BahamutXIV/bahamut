@@ -5,6 +5,7 @@
 #include <catch2/generators/catch_generators.hpp>
 
 #include "lua/gathering_catalog.h"
+#include "protocol/game/s2c/0x00d0_set_actor_speed.h"
 #include "protocol/game/s2c/0x0134_set_actor_state.h"
 #include "protocol/game/s2c/0x0144_set_actor_sub_stat.h"
 
@@ -882,12 +883,38 @@ TEST_CASE("Mount family and rental expiry reach visible peers", "[map][mount][ma
                            });
     };
 
+    const auto runSpeeds = [](const auto& packets, std::uint32_t actorId)
+    {
+        std::vector<float> speeds;
+        for (const auto& packet : packets)
+        {
+            if (packet.header.sourceId == actorId && HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorSpeed))
+            {
+                speeds.push_back(ReadFloat32At(packet.payload, 0x10).value_or(-1.0F));
+            }
+        }
+        return speeds;
+    };
+    const auto mountRun = static_cast<float>(bahamut::map::ActiveMapSettings().mountSpeed / 10.0);
+    const auto footRun  = static_cast<float>(bahamut::map::ActiveMapSettings().baseSpeed / 10.0);
+
     const auto goobbue = runtime.SetPlayerMountState(0x100, bahamut::map::kCharacterMountStateGoobbue);
     REQUIRE(goobbue.Succeeded());
     runtime.MirrorPeerVisibleSends(0x100, goobbue.clientSends);
     auto seen = runtime.DrainPendingSessionSends(0x200);
     CHECK(received(seen, bahamut::protocol::MapServerOpcode::SetCurrentMountGoobbue));
     CHECK_FALSE(received(seen, bahamut::protocol::MapServerOpcode::VehicleGrade));
+    CHECK(runSpeeds(seen, owner->ActorId()) == std::vector<float>{ mountRun });
+
+    // A mob's speed has its own senders.
+    constexpr std::uint32_t kMobActorId = 0x7101;
+    auto&                   mob         = runtime.Mobs().GetOrCreate(kMobActorId);
+    mob.actorId                         = kMobActorId;
+    mob.zoneId                          = owner->zoneId;
+    const auto mobSpeed                 = bahamut::protocol::map::BuildSetActorSpeedPacket(kMobActorId);
+    REQUIRE(mobSpeed.has_value());
+    runtime.MirrorPeerVisibleSends(0x100, std::vector<bahamut::protocol::SubPacket>{ *mobSpeed });
+    CHECK(runSpeeds(runtime.DrainPendingSessionSends(0x200), kMobActorId).empty());
 
     owner->character->chocobo.mountState       = bahamut::map::kCharacterMountStateChocobo;
     owner->character->chocobo.rentalExpireTime = 1U;
@@ -896,6 +923,63 @@ TEST_CASE("Mount family and rental expiry reach visible peers", "[map][mount][ma
     seen = runtime.DrainPendingSessionSends(0x200);
     CHECK(received(seen, bahamut::protocol::MapServerOpcode::SetActorState));
     CHECK_FALSE(received(seen, bahamut::protocol::MapServerOpcode::SetHasChocobo));
+    CHECK(runSpeeds(seen, owner->ActorId()) == std::vector<float>{ footRun });
+
+    // A speed status restores the peers' speed when its timer runs out.
+    const auto& rule    = bahamut::kSpeedRules.front();
+    const auto  applied = runtime.AddActorStatusEffect(0x100, owner->ActorId(), rule.id, 1U, 0U, 60U, 0U);
+    REQUIRE(applied.Succeeded());
+    runtime.MirrorPeerVisibleSends(0x100, applied.clientSends);
+    CHECK(runSpeeds(runtime.DrainPendingSessionSends(0x200), owner->ActorId()) != std::vector<float>{ footRun });
+    runtime.TickStatusEffects(std::numeric_limits<std::uint64_t>::max());
+    CHECK(runSpeeds(runtime.DrainPendingSessionSends(0x200), owner->ActorId()) == std::vector<float>{ footRun });
+}
+
+TEST_CASE("Passive recovery and TP decay reach visible peers", "[map][map-runtime-actor-lifecycle]")
+{
+    std::vector<bahamut::test::TestChar> characters;
+    auto                                 first  = MakeCharacter();
+    auto                                 second = first;
+    second.id                                   = 0x200U;
+    second.name                                 = "Naoki";
+    characters.push_back(bahamut::test::TestChar::Create(std::move(first)));
+    characters.push_back(bahamut::test::TestChar::Create(std::move(second)));
+    bahamut::map::ZoneRegistry     zones = MakeZoneRegistry();
+    bahamut::map::SeededMapRuntime runtime(zones);
+    PrimeLoggedInRuntime(runtime);
+    PrimeSecondSession(characters, runtime, 0x200);
+    for (const std::uint32_t sessionId : { 0x100U, 0x200U })
+    {
+        const auto arrived = BuildZoneInCompletePacket(sessionId, 1, 0);
+        REQUIRE(arrived.has_value());
+        REQUIRE(ProcessClientPacket(runtime, *arrived).Succeeded());
+    }
+    auto* owner    = runtime.Sessions().GetSession(0x100);
+    auto* observer = runtime.Sessions().GetSession(0x200);
+    REQUIRE(owner != nullptr);
+    REQUIRE(observer != nullptr);
+    observer->knownPlayerActorIds = { owner->ActorId() };
+    static_cast<void>(runtime.DrainPendingSessionSends(0x100));
+    static_cast<void>(runtime.DrainPendingSessionSends(0x200));
+
+    const auto quickStates = [owner](const auto& packets)
+    {
+        return std::count_if(packets.begin(), packets.end(), [owner](const auto& packet)
+                             {
+                                 return packet.header.sourceId == owner->ActorId() &&
+                                        bahamut::protocol::map::IsSetActorPropertyTarget(packet, "charaWork/stateAtQuicklyForAll");
+                             });
+    };
+    owner->character->actorState       = bahamut::protocol::map::kSetActorStatePassive;
+    owner->character->parameters.hpMax = 100;
+    owner->SetHp(1);
+    runtime.TickPassiveRegen(1000U);
+    CHECK(quickStates(runtime.DrainPendingSessionSends(0x200)) == 1);
+    CHECK(quickStates(runtime.DrainPendingSessionSends(0x100)) == 1);
+
+    owner->character->parameters.tp = 250;
+    runtime.TickPassiveTpDecay(2000U);
+    CHECK(quickStates(runtime.DrainPendingSessionSends(0x200)) == 1);
 }
 
 TEST_CASE("Tool draw and sheathe publish state and position to visible peers", "[map][gathering][crafting][map-runtime-actor-lifecycle]")
@@ -1518,6 +1602,48 @@ TEST_CASE("Status shown time is all ones for an effect that never ends", "[map][
     const auto shifted = runtime.RemoveActorStatusEffect(0x100, 0x300, 223001U);
     REQUIRE(shifted.Succeeded());
     CHECK(LastStatusShownTime(shifted.clientSends, 0x300, 0).value_or(0U) == kNever);
+}
+
+TEST_CASE("Status slot shift clears a held slot before its new status", "[map][map-runtime-actor-lifecycle]")
+{
+    using SlotWrites = std::vector<std::pair<std::uint32_t, std::uint32_t>>;
+    PrimedMapRuntime          primed(MakeCharacter());
+    bahamut::map::MapRuntime& runtime    = primed.runtime;
+    const auto                slotWrites = [](const auto& packets)
+    {
+        SlotWrites writes;
+        for (const auto& packet : packets)
+        {
+            if (HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorStatus))
+            {
+                writes.emplace_back(ReadUInt16At(packet.payload, 0x00), ReadUInt16At(packet.payload, 0x02));
+            }
+        }
+        return writes;
+    };
+    // Untimed statuses share one shown time.
+    for (const std::uint32_t statusId : { 223001U, 223002U })
+    {
+        REQUIRE(runtime.AddActorStatusEffect(0x100, 0x300, statusId, 1, 0, 0, 0).Succeeded());
+    }
+
+    SECTION("removal")
+    {
+        const auto removed = runtime.RemoveActorStatusEffect(0x100, 0x300, 223001U);
+        REQUIRE(removed.Succeeded());
+        CHECK(slotWrites(removed.clientSends) == SlotWrites{ { 0U, 0U }, { 0U, 23002U }, { 1U, 0U } });
+        CHECK(LastStatusShownTime(removed.clientSends, 0x300, 0).value_or(0U) == 0xFFFFFFFFU);
+    }
+    SECTION("replacement with a hidden status and back")
+    {
+        const auto hidden = runtime.ReplaceActorStatusEffect(0x100, 0x300, 223001U, 230105U, 1, 0, 0);
+        REQUIRE(hidden.Succeeded());
+        CHECK(slotWrites(hidden.clientSends) == SlotWrites{ { 0U, 0U }, { 0U, 23002U }, { 1U, 0U } });
+        // Only slot 0 is held now, so slot 1 needs no clear.
+        const auto shown = runtime.ReplaceActorStatusEffect(0x100, 0x300, 230105U, 223003U, 1, 0, 0);
+        REQUIRE(shown.Succeeded());
+        CHECK(slotWrites(shown.clientSends) == SlotWrites{ { 0U, 0U }, { 0U, 23003U }, { 1U, 23002U } });
+    }
 }
 
 TEST_CASE("Removing a status effect handles its edge cases", "[map][map-runtime-actor-lifecycle]")

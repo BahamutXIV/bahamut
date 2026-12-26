@@ -48,6 +48,9 @@ eventGuildleveReward(
 )
 ```
 
+An aetheryte parent or child has no `eventGuildleveReward`. A claim there
+calls `eventGLReward` with the same slots in the same order.
+
 `eventTalkGuildleveWarp(returnAetheryteId1, returnAetheryteId2)` opens the
 choice menu for return aetherytes and returns the selected choice value.
 
@@ -119,7 +122,13 @@ eventDoRankUp(joinStatus, rankEffect)           The officer passes saved newRank
 eventRankUpDone(joinStatus, sealBalance)        The officer passes saved newRank and balance.
 eventTalkJoinedOnly()                           The officer caller passes no arguments.
 eventTalkStepBreak()                            The officer caller passes no arguments.
+eventRankCategoryUpBefore(nextRank)             The officer passes 21 or 31 after a medal payment.
+eventRankCategoryUpAfter()                      Follows the scene above.
+eventTalkQuestUncomplete()                      Rank 27 with the required quest incomplete.
 ```
+
+A payment that leaves the rank unchanged plays the two category scenes in place
+of the rank-up callbacks. Other values than 21 and 31 select the Maelstrom rows.
 
 The officer obtains current rank, next rank, cost, affordability and admission
 from `player:quoteGrandCompanyPromotion(company)`. Affordability is the boolean
@@ -164,6 +173,7 @@ aetheryte scripts under `scripts/actor_templates/object/aetheryte/`.
 ```text
 talkOutsider()                                  The company publisher passes no arguments.
 talkOfferWelcome(player, unknown1)              The passive publisher passes player, 1.
+talkOfferWelcome(allowances)                    Company publisher form.
 eventGLDifficulty(glId)                         Returns the selected difficulty.
 eventGLStart(
     guildleveId, difficulty, factionId, areaFactionStanding,
@@ -176,6 +186,12 @@ eventGLPlay(
 )
 finishTalkTurn()                                The company publisher passes no arguments.
 ```
+
+The company publisher greets an enlisted member of the officer's company with
+`talkOfferWelcome` and offers no leves. Recruits, members of another company and
+unenlisted players hear `talkOutsider`. Its argument is inferred to be the
+allowance count the greeting row prints, read through
+`player:getGuildleveAllowance()`.
 
 The aetheryte callers pass nine slots to both `eventGLStart` and
 `eventGLPlay`. `bahamut.guildleve.playMenuPayload` names the `eventGLPlay`
@@ -275,6 +291,44 @@ Codes 13, 21, and 27 read the fourth payload value, so the slots before it keep
 their positions. Code 20 never enables the Ability button. The next
 `inputNegotiationWidget` enables it from the flags. The client ignores codes
 outside 1 to 29.
+
+## Logout command
+
+`scripts/commands/client/LogoutCommand.lua` reaches the static actor
+`LogoutCommand` through `delegateCommand`. The client contract is
+`xivl-client-scripts:docs/logout-command-contract.md`.
+
+```text
+eventConfirm()                                  Returns 1 to exit, 2 for the character screen.
+eventCountDown()                                Returns true, 1 on completion, true, 2 on cancel,
+                                                or false when the widget fails.
+```
+
+Any other `eventConfirm` answer ends the event and stays in game. An engaged
+player who confirms gets `eventCountDown` next and leaves only on `true, 1`.
+Running the countdown for an engaged player is CALIBRATION. A knockout during
+the count does not cancel it. A zone change ends the event without a logout.
+
+## Rowena exchange
+
+The active caller is `scripts/actor_templates/populace/PopulaceNMReward.lua`.
+The client contract is
+`xivl-client-scripts:docs/nm-reward-exchange-talk-contract.md`.
+
+`eventTalkStep0(player, mode)` runs the whole menu and returns a number. Results
+101 to 112 are runestone armor and 201 to 221 are primal weapons. The server
+takes the payment the client states and adds the item. `eventTalkStep0_1(player)`
+refuses a short payment. A full package or a held unique item keeps the payment.
+Every other result ends the talk. The caller sends mode 0, which hides the
+Soiled Promissory Note option.
+
+That the server charges the stated payment and refuses a shortfall with
+`eventTalkStep0_1` is inferred.
+
+A player listing in
+`xivl-captures:studies/gamerescape-tables/derived/npcs.csv` also names crafted
+materials for each runestone piece. The server takes the runestone alone, as the
+client states. Whether retail asked for more is not established.
 
 ## Request wardens
 

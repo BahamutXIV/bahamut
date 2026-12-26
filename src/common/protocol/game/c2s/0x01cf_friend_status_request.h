@@ -2,6 +2,7 @@
 
 #include "protocol/sub_packet.h"
 
+#include <cstdint>
 #include <optional>
 
 namespace bahamut::protocol::map
@@ -9,6 +10,7 @@ namespace bahamut::protocol::map
 
 struct FriendStatusRequestPacket
 {
+    std::uint32_t offset = 0;
 };
 
 struct FriendStatusRequestPacketParseResult

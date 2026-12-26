@@ -180,6 +180,7 @@ describe('currency and shop production paths', function()
             changeSpeed = function() calls[#calls + 1] = { 'speed' } end,
             changeState = function() calls[#calls + 1] = { 'state' } end,
             endEvent = function() calls[#calls + 1] = { 'end' } end,
+            getPos = function() return { [0] = 0, 0, 0, 0, 0 } end,
         }
 
         entity.onEventStarted(player, { getActorClassId = function() return 1500006 end }, 'talk')
@@ -318,6 +319,7 @@ describe('currency and shop production paths', function()
                 record.appearances[#record.appearances + 1] = code
             end,
             getMountState = function() return options.mountState or 0 end,
+            getPos = function() return options.position or { [0] = 0, 0, 0, 0, 0 } end,
             startChocoboRental = function() record.rentals = record.rentals + 1 end,
             getItemPackage = function(_self, packageId)
                 if packageId == bahamutTable.inventoryLocation.CURRENCY then
@@ -640,6 +642,25 @@ describe('currency and shop production paths', function()
                 'a refused issue should step-break and end the event')
             assert(not record.mounted and record.zoneArgs == nil, 'a refused issue must not mount or teleport')
         end
+    end)
+
+    it('reloads a rental from a stop without a city exit where the player stands', function()
+        local record = runChocoboLender(
+            {
+                classId = bahamut.enpcClass.LDHAKYA,
+                menu = 5,
+                funds = 800,
+                levels = { [bahamut.classId.MIN] = 10 },
+                position = { [0] = -2199, [1] = 14.2, [2] = -432, [3] = 0.5, [4] = 172 },
+            })
+
+        assert(record.rentals == 1 and record.charged == 1 and record.mounted and record.ended,
+            'the rental should start, charge, mount, and end the event')
+        local args = record.zoneArgs
+        assert(args ~= nil and args[2] == nil and args[3] == 0 and args[4] == 3 and
+            args[5] == -2199 and args[6] == 14.2 and args[7] == -432 and args[8] == 0.5 and
+            args[9] == bahamut.zone.WESTERN_THANALAN,
+            'the arrival should keep the position, facing, and zone with the rental spawn')
     end)
 
     it('sends all three chocobo lender city tuples through the native zone-first call', function()
@@ -1626,6 +1647,8 @@ describe('currency and shop production paths', function()
             'threshold-zero normal stock stays open at every context')
         assert(not productionShop.eventStockOpen(8, 18) and not productionShop.eventStockOpen(8, 0),
             'threshold 8 is closed at raw 18 and 0')
+        assert(productionShop.eventStockOpen(0, 20) and not productionShop.eventStockOpen(8, 20)
+            and not productionShop.eventStockOpen(11, 20), 'Calamity raw 20 opens no event stock')
         assert(productionShop.eventStockOpen(8, 8) and productionShop.eventStockOpen(8, 11),
             'threshold 8 passes at contexts 8 and 11')
         assert(not productionShop.eventStockOpen(11, 8) and not productionShop.eventStockOpen(11, 18),

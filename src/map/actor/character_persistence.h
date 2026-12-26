@@ -134,7 +134,8 @@ inline constexpr std::string_view kGetCharacterCoreSql =
     "current_private_area_type, guardian, birth_day, birth_month, initial_town, tribe, "
     "gc_current, gc_limsa_rank, gc_gridania_rank, gc_uldah_rank, current_title, current_job, "
     "rest_bonus, rest_bonus_checkpoint, achievement_points, play_time, homepoint, homepoint_inn, hp, mp, "
-    "main_skill, gm_level, gm_badge, anima, anima_recovery_time, content_return_zone_id, content_return_x, "
+    "main_skill, gm_level, gm_badge, head_hidden, main_hand_hidden, anima, anima_recovery_time, "
+    "content_return_zone_id, content_return_x, "
     "content_return_y, content_return_z, content_return_rotation "
     "FROM chara INNER JOIN chara_parametersave "
     "ON chara.id = chara_parametersave.character_id "
@@ -424,6 +425,9 @@ inline constexpr std::string_view kSaveHomePointSql =
 inline constexpr std::string_view kSaveGmBadgeSql =
     "UPDATE chara SET gm_badge = ? WHERE id = ?";
 
+inline constexpr std::string_view kSaveGearVisibilitySql =
+    "UPDATE chara SET head_hidden = ?, main_hand_hidden = ? WHERE id = ?";
+
 inline constexpr std::string_view kSaveHomePointInnSql =
     "UPDATE chara SET homepoint_inn = ? WHERE id = ?";
 
@@ -538,5 +542,9 @@ struct CharacterHotbarChange
 [[nodiscard]] CharacterSaveResult SaveGmBadge(
     std::uint32_t characterId,
     bool          enabled);
+[[nodiscard]] CharacterSaveResult SaveGearVisibility(
+    std::uint32_t characterId,
+    bool          headHidden,
+    bool          mainHandHidden);
 
 } // namespace bahamut::map

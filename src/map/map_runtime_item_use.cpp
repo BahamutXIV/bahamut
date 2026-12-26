@@ -45,7 +45,7 @@ namespace
 {
 
 // 0x0179 carries ids only, so from the first slot that changes hands or takes an
-// applied row, each slot is resent with its shown time. No `before` resends all.
+// applied row, each slot is resent with its shown time. No `before` clears and resends all.
 bool appendMovedStatusSlots(std::vector<protocol::SubPacket>&      sends,
                             const std::uint32_t                    actorId,
                             std::span<const CharacterStatusEffect> before,
@@ -79,7 +79,9 @@ bool appendMovedStatusSlots(std::vector<protocol::SubPacket>&      sends,
             // An applied row is not live yet, or the container still has the instance it replaces.
             const auto shown = applied ? StatusShownTime(StatusEffect::FromCharacterRow(row, appliedAt))
                                        : StatusShownTime(&live, row, now);
-            auto       plan  = BuildActorStatusUpdatePlan(actorId, slot, *clientId, shown);
+            auto       plan  = before.empty() || (slot < held.size() && held[slot] != *clientId)
+                                   ? BuildActorStatusReplacementPlan(actorId, slot, *clientId, shown)
+                                   : BuildActorStatusUpdatePlan(actorId, slot, *clientId, shown);
             if (!plan.Succeeded())
             {
                 return false;

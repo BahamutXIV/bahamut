@@ -2419,6 +2419,7 @@ TEST_CASE("Map runtime trade commands emit typed world requests", "[map][map-lua
     BAHAMUT_REQUIRE(cancel.backendSends.size() == 1, "MapRuntime trade cancel should emit one world request");
     BAHAMUT_REQUIRE(std::holds_alternative<bahamut::ipc::TradeOffer>(offer.backendSends[0]), "MapRuntime trade offer should emit ipc::TradeOffer");
     BAHAMUT_REQUIRE(std::holds_alternative<bahamut::ipc::TradeCancel>(cancel.backendSends[0]), "MapRuntime trade cancel should emit ipc::TradeCancel");
+    CHECK(bahamut::test::CountGameMessages(cancel.clientSends, 25041) == 1);
     BAHAMUT_REQUIRE((ContainsOpcode(offer, bahamut::protocol::MapServerOpcode::EndEvent) && ContainsOpcode(cancel, bahamut::protocol::MapServerOpcode::EndEvent)), "MapRuntime trade commands should end their events");
 }
 
@@ -2524,6 +2525,86 @@ TEST_CASE("Trade offer command refuses an ineligible target before the world req
                 return std::holds_alternative<bahamut::ipc::TradeOffer>(message);
             });
         CHECK(sentOffer == testCase.expectOffer);
+        CHECK(bahamut::test::CountGameMessages(offer.clientSends, 25042) == (testCase.expectOffer ? 0U : 1U));
+        CHECK(bahamut::test::CountGameMessages(runtime.DrainPendingSessionSends(0x200), 25042) == 0);
+    }
+}
+
+template <typename Sends>
+static std::size_t CountTradeCancelTexts(const Sends& sends)
+{
+    return bahamut::test::CountGameMessages(sends, 25040) + bahamut::test::CountGameMessages(sends, 25041);
+}
+
+TEST_CASE("Withdrawing or declining a trade invitation tells both traders once", "[map][trade][map-lua-runtime-command]")
+{
+    struct EndCase
+    {
+        std::uint32_t caller;
+        bool          decline;
+        const char*   label;
+    };
+
+    for (const EndCase& testCase : { EndCase{ 0x100U, false, "offerer withdraws" }, EndCase{ 0x200U, true, "invitee declines" } })
+    {
+        INFO(testCase.label);
+        bahamut::map::MapSession fixtureSession                        = MakeSession();
+        bahamut::test::TestChar  hostRow                               = bahamut::test::TestChar::Create(*fixtureSession.character);
+        auto                     guestFixture                          = *fixtureSession.character;
+        guestFixture.id                                                = 0x200U;
+        guestFixture.name                                              = "Bahamut Guest";
+        bahamut::test::TestChar                           guestRow     = bahamut::test::TestChar::Create(guestFixture);
+        bahamut::map::ZoneRegistry                        zoneRegistry = MakeZoneRegistry();
+        bahamut::lua::LuaHost                             host(ProjectScriptsRoot());
+        const std::uint32_t                               withdrawCommandActor = bahamut::map::kStaticActorIdBase | 0x0000571BU;
+        const std::uint32_t                               confirmCommandActor  = bahamut::map::kStaticActorIdBase | 0x0000571CU;
+        const std::vector<bahamut::map::StaticActorEntry> staticActorEntries   = {
+            { withdrawCommandActor, "TradeOfferCancelCommand", bahamut::map::StaticActorKind::Command },
+            { confirmCommandActor, "ConfirmTradeCommand", bahamut::map::StaticActorKind::Command }
+        };
+        const auto staticActors = bahamut::map::BuildStaticActors(staticActorEntries);
+        REQUIRE(staticActors.Succeeded());
+        bahamut::map::LuaHostMapRuntime luaRuntime(
+            host, bahamut::map::BuildMapLuaStaticActorEntries(staticActors.actors), {});
+        bahamut::map::SeededMapRuntime runtime(zoneRegistry, luaRuntime);
+        REQUIRE(runtime.ProcessSessionBegin({ 0x100, true }).Succeeded());
+        REQUIRE(runtime.ProcessSessionBegin({ 0x200, true }).Succeeded());
+        const std::uint64_t relation = MakeTradeTransaction().relationGroupId;
+        REQUIRE(runtime.Inventory().StartTradeTransaction(relation, 0x100, 0x200).Succeeded());
+        const std::uint32_t peer = testCase.caller == 0x100U ? 0x200U : 0x100U;
+        static_cast<void>(runtime.DrainPendingSessionSends(0x100));
+        static_cast<void>(runtime.DrainPendingSessionSends(0x200));
+
+        const auto start = BuildEventStartPacket(
+            testCase.caller,
+            testCase.caller,
+            testCase.decline ? confirmCommandActor : withdrawCommandActor,
+            0x410,
+            0x510,
+            2,
+            "commandContent",
+            testCase.decline ? LuaNumberTail({ 30001, 2 }) : std::vector<std::uint8_t>{ 0x0F });
+        REQUIRE(start.has_value());
+        const auto ended = ProcessClientSubPacket(runtime, *start);
+        REQUIRE(ended.Succeeded());
+        REQUIRE(ended.backendSends.size() == 1);
+        CHECK(std::holds_alternative<bahamut::ipc::TradeCancel>(ended.backendSends[0]));
+        CHECK(bahamut::test::CountGameMessages(ended.clientSends, 25041) == 1);
+        CHECK(CountTradeCancelTexts(ended.clientSends) == 1);
+        const auto peerSends = runtime.DrainPendingSessionSends(peer);
+        CHECK(bahamut::test::CountGameMessages(peerSends, 25040) == 1);
+        CHECK(CountTradeCancelTexts(peerSends) == 1);
+
+        // World closes both transactions after the relation is gone.
+        for (const std::uint32_t id : { 0x100U, 0x200U })
+        {
+            const auto closed = runtime.Inventory().CancelTradeTransaction(id);
+            REQUIRE(closed.Succeeded());
+            CHECK(CountTradeCancelTexts(closed.clientSends) == 0);
+            CHECK_FALSE(runtime.Inventory().IsTrading(id));
+        }
+        CHECK(CountTradeCancelTexts(runtime.DrainPendingSessionSends(0x100)) == 0);
+        CHECK(CountTradeCancelTexts(runtime.DrainPendingSessionSends(0x200)) == 0);
     }
 }
 
@@ -2627,6 +2708,15 @@ TEST_CASE("Trade accept revalidates eligibility before the world request", "[map
             REQUIRE(cancel != nullptr);
             CHECK(cancel->sessionId == 0x200);
             CHECK(cancel->relationGroupId == offererTrade.relationGroupId);
+            CHECK(bahamut::test::CountGameMessages(drained.clientSends, 25040) == 1);
+            CHECK(bahamut::test::CountGameMessages(runtime.DrainPendingSessionSends(0x100), 25040) == 1);
+
+            // World answers the cancel for both traders. Neither reads a second line.
+            for (const std::uint32_t id : { 0x100U, 0x200U })
+            {
+                CHECK(CountTradeCancelTexts(runtime.Inventory().CancelTradeTransaction(id).clientSends) == 0);
+                CHECK(CountTradeCancelTexts(runtime.DrainPendingSessionSends(id)) == 0);
+            }
         }
     }
 }
@@ -8376,6 +8466,10 @@ TEST_CASE("Lua host runtime captures trade execute command operations", "[map][m
     session.currentEventName         = "commandContent";
     session.currentEventLuaParams    = { 0x0F };
     session.activeTradeTransaction   = MakeTradeTransaction();
+    bahamut::map::CharacterItemPackage normal;
+    normal.packageId = bahamut::map::kCharacterItemPackageNormal;
+    normal.items.push_back({ 5001, 6001, 2, 1 });
+    session.character->itemPackages = { normal };
 
     bahamut::map::MapLuaRuntimeStatus start =
         runtime.CallEventStartedHook(session, 23001, "sea0Field01");
@@ -9428,7 +9522,7 @@ static bool HasCraftTerminalReopen(
     return false;
 }
 
-TEST_CASE("crafting orb publishes one ordered pair to known visible peers", "[map][lua][craft][map-lua-runtime-command]")
+TEST_CASE("crafting orb publishes one ordered pair to visible peers", "[map][lua][craft][map-lua-runtime-command]")
 {
     using namespace bahamut::map;
     auto                    seed          = MakeSession();
@@ -9450,12 +9544,13 @@ TEST_CASE("crafting orb publishes one ordered pair to known visible peers", "[ma
     const auto ownerCharacter     = *owner->character;
     const auto savedPeerCharacter = *peer->character;
     const auto actorId            = owner->character->id;
+    const auto ownerPlan          = PlanLoginZoneIn(*owner, zones);
     for (std::uint32_t scenario = 0; scenario < 11U; ++scenario)
     {
         INFO("visibility scenario " << scenario);
         *owner->character            = ownerCharacter;
         *peer->character             = savedPeerCharacter;
-        const auto basePlan          = PlanLoginZoneIn(*peer, zones);
+        auto peerPlan                = PlanLoginZoneIn(*peer, zones);
         owner->currentContentGroupId = 0U;
         peer->currentContentGroupId  = 0U;
         peer->zoneInComplete         = true;
@@ -9463,7 +9558,7 @@ TEST_CASE("crafting orb publishes one ordered pair to known visible peers", "[ma
         peer->knownPlayerActorIds    = { actorId };
         if (scenario == 1U)
         {
-            peer->knownPlayerActorIds.clear();
+            peer->character->position.x += 49.9;
         }
         if (scenario == 2U)
         {
@@ -9476,6 +9571,7 @@ TEST_CASE("crafting orb publishes one ordered pair to known visible peers", "[ma
         if (scenario == 4U)
         {
             peer->character->currentZoneId += 1U;
+            peerPlan.zoneId += 1U;
         }
         if (scenario == 5U)
         {
@@ -9493,7 +9589,7 @@ TEST_CASE("crafting orb publishes one ordered pair to known visible peers", "[ma
         {
             peer->currentContentGroupId = 1U;
         }
-        if (scenario >= 9U)
+        if (scenario == 9U)
         {
             peer->character->position.x += 50.001;
         }
@@ -9504,13 +9600,10 @@ TEST_CASE("crafting orb publishes one ordered pair to known visible peers", "[ma
             owner->character->currentContentInstanceId = peer->character->currentContentInstanceId = 11U;
             owner->currentContentGroupId = peer->currentContentGroupId = 22U;
         }
-        // Peer visibility admits only a ready sender and viewer registered in their current area.
-        // An edited zone may have no plan; the stale registration then keeps the peer unready.
-        const auto plan       = PlanLoginZoneIn(*peer, zones);
         owner->zoneInComplete = true;
         owner->updatesLocked  = false;
-        REQUIRE(runtime.Players().AddOrMovePlayer(*owner, PlanLoginZoneIn(*owner, zones)).Succeeded());
-        REQUIRE(runtime.Players().AddOrMovePlayer(*peer, plan.Succeeded() ? plan : basePlan).Succeeded());
+        REQUIRE(runtime.Players().AddOrMovePlayer(*owner, ownerPlan).Succeeded());
+        REQUIRE(runtime.Players().AddOrMovePlayer(*peer, peerPlan).Succeeded());
         static_cast<void>(runtime.DrainPendingSessionSends(0x100U));
         static_cast<void>(runtime.DrainPendingSessionSends(0x200U));
         for (const std::uint8_t chantId : { std::uint8_t{ 65 }, std::uint8_t{ 0 }, std::uint8_t{ 0 } })
@@ -9519,8 +9612,10 @@ TEST_CASE("crafting orb publishes one ordered pair to known visible peers", "[ma
             REQUIRE(result.Succeeded());
             REQUIRE(IsCraftingOrbPair(result.clientSends, actorId, chantId));
             CHECK(runtime.DrainPendingSessionSends(0x100U).empty());
+            // The packet entry point mirrors the finished result once.
+            runtime.MirrorPeerVisibleSends(0x100U, result.clientSends);
             const auto peerSends = runtime.DrainPendingSessionSends(0x200U);
-            if (scenario == 0U || scenario == 10U)
+            if (scenario <= 1U || scenario == 10U)
             {
                 REQUIRE(IsCraftingOrbPair(peerSends, actorId, chantId));
                 for (std::size_t index = 0; index < 2U; ++index)
@@ -11521,7 +11616,10 @@ void RunCraftCapacityScenario(const CraftCapacityScenario& scenario)
         REQUIRE(experienceTexts.size() == 1U);
         CHECK(completions[0].index < experienceTexts[0]);
 
-        const CraftCapacityState liveNow = CaptureCraftCapacityState(*liveSession().character);
+        // The completion recalculates stats from gear, replacing the hand-set ones.
+        liveSession().character->parameters.craftsmanship      = 10000;
+        liveSession().character->parameters.magicCraftsmanship = 10000;
+        const CraftCapacityState liveNow                       = CaptureCraftCapacityState(*liveSession().character);
         ExpectSameLines("live items after the craft", liveNow.items, expectedItems(preterminal, *liveSession().character));
         CHECK(liveNow.idFloor == (scenario.outcome == CraftCapacityOutcome::NewRow ? outputId + 1U : liveBaseline.idFloor));
         CraftCapacityState expectedLive = liveBaseline;
@@ -14257,6 +14355,136 @@ TEST_CASE("Map runtime logout command logs out", "[map][map-lua-runtime-command]
     BAHAMUT_REQUIRE(driven, "LogoutCommand choice 2 should Logout (emit Logout) and end the event");
 }
 
+TEST_CASE("Map runtime logout command counts down for an engaged player", "[map][map-lua-runtime-command]")
+{
+    bahamut::map::MapSession fixtureSession = MakeSession();
+    bahamut::test::TestChar  characterFixture =
+        bahamut::test::TestChar::Create(*fixtureSession.character);
+    bahamut::map::ZoneRegistry   zoneRegistry = MakeZoneRegistry();
+    bahamut::map::ZoneDefinition destination;
+    destination.id        = 24002;
+    destination.zoneName  = "sea0Field02";
+    destination.regionId  = 101;
+    destination.classPath = "/Area/Zone/ZoneMasterSeaS0";
+    REQUIRE(zoneRegistry.AddZone(std::move(destination)) == bahamut::map::ZoneRegistryError::None);
+    bahamut::lua::LuaHost host(ProjectScriptsRoot());
+
+    const std::uint32_t                               commandActorId     = bahamut::map::kStaticActorIdBase | 24219U;
+    const std::vector<bahamut::map::StaticActorEntry> staticActorEntries = {
+        { commandActorId, "LogoutCommand", bahamut::map::StaticActorKind::Command }
+    };
+    const bahamut::map::StaticActorsBuildResult staticActors =
+        bahamut::map::BuildStaticActors(staticActorEntries);
+    REQUIRE(staticActors.Succeeded());
+    bahamut::map::LuaHostMapRuntime luaRuntime(
+        host, bahamut::map::BuildMapLuaStaticActorEntries(staticActors.actors), {});
+    luaRuntime.SetMobSpawnPoints(ProductionMobSpawnPoints());
+    bahamut::map::SeededMapRuntime runtime(zoneRegistry, luaRuntime);
+    runtime.SetMobSpawnPoints(ProductionMobSpawnPoints());
+
+    static_cast<void>(runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ 0x100, true }));
+    bahamut::map::MapSession* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session != nullptr);
+    session->attackTarget        = 0x300U;
+    session->isAutoAttackEnabled = true;
+
+    const auto answer = [&](const std::vector<std::uint8_t>& luaTail)
+    {
+        const auto update = BuildEventUpdatePacket(0x100, commandActorId, 0x431, 0x531, 0x631, 0, luaTail);
+        REQUIRE(update.has_value());
+        return ProcessClientSubPacket(runtime, *update);
+    };
+    const auto tail = [](std::optional<bool> answered, std::optional<std::int32_t> value)
+    {
+        std::vector<std::uint8_t> bytes;
+        if (answered.has_value())
+        {
+            AppendLuaBoolean(bytes, *answered);
+        }
+        if (value.has_value())
+        {
+            AppendLuaNumber(bytes, *value);
+        }
+        AppendLuaEnd(bytes);
+        return bytes;
+    };
+    const auto indexOf = [](const bahamut::map::MapRuntimeResult& result, bahamut::protocol::MapServerOpcode opcode)
+    {
+        const auto found = std::find_if(result.clientSends.begin(), result.clientSends.end(), [opcode](const auto& packet)
+                                        {
+                                            return HasOpcode(packet, opcode);
+                                        });
+        return found == result.clientSends.end() ? std::optional<std::ptrdiff_t>{} : std::optional<std::ptrdiff_t>{ found - result.clientSends.begin() };
+    };
+
+    const std::int32_t choice   = GENERATE(1, 2);
+    const auto         terminal = choice == 1 ? bahamut::protocol::MapServerOpcode::Quit : bahamut::protocol::MapServerOpcode::Logout;
+    const auto         start    = BuildEventStartPacket(0x100, 0x100, commandActorId, 0x430, 0x530, 0, "commandDefault", { 0x0F });
+    REQUIRE(start.has_value());
+    REQUIRE(ProcessClientSubPacket(runtime, *start).Succeeded());
+
+    const auto confirmed = answer(tail(std::nullopt, choice));
+    REQUIRE(confirmed.Succeeded());
+    const auto countdown = indexOf(confirmed, bahamut::protocol::MapServerOpcode::RunEventFunction);
+    REQUIRE(countdown.has_value());
+    const auto&            payload = confirmed.clientSends[static_cast<std::size_t>(*countdown)].payload;
+    const std::string_view method  = "eventCountDown";
+    CHECK(std::search(payload.begin(), payload.end(), method.begin(), method.end()) != payload.end());
+    CHECK_FALSE(indexOf(confirmed, bahamut::protocol::MapServerOpcode::EndEvent).has_value());
+    CHECK_FALSE(indexOf(confirmed, terminal).has_value());
+    session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session != nullptr);
+    REQUIRE(session->eventCoroutineWait.has_value());
+    const std::uint64_t coroutineId = session->eventCoroutineWait->coroutineId;
+    REQUIRE(host.HasCoroutine(coroutineId));
+
+    const auto requireClosed = [&](const bahamut::map::MapRuntimeResult& result, bool leaves)
+    {
+        // A direct zone change carries no packet events, so only the error is checked.
+        REQUIRE(result.error == bahamut::map::MapRuntimeError::None);
+        const auto ended = indexOf(result, bahamut::protocol::MapServerOpcode::EndEvent);
+        const auto left  = indexOf(result, terminal);
+        REQUIRE(ended.has_value());
+        CHECK(left.has_value() == leaves);
+        if (left.has_value())
+        {
+            CHECK(*ended < *left);
+        }
+        const auto* closed = runtime.Sessions().GetSession(0x100);
+        REQUIRE(closed != nullptr);
+        CHECK(closed->currentEventOwner == 0U);
+        CHECK_FALSE(closed->eventCoroutineWait.has_value());
+        CHECK_FALSE(host.HasCoroutine(coroutineId));
+    };
+
+    SECTION("completion leaves")
+    {
+        requireClosed(answer(tail(true, 1)), true);
+    }
+    SECTION("cancel stays")
+    {
+        requireClosed(answer(tail(true, 2)), false);
+    }
+    SECTION("a failed widget stays")
+    {
+        requireClosed(answer(tail(false, std::nullopt)), false);
+    }
+    SECTION("death during the count still closes on the answer")
+    {
+        session->playerState         = bahamut::map::PlayerLifeState::KO;
+        session->attackTarget        = bahamut::protocol::map::kSetTargetNoAttackTarget;
+        session->isAutoAttackEnabled = false;
+        requireClosed(answer(tail(true, 1)), true);
+    }
+    SECTION("a zone change drops the count")
+    {
+        bahamut::map::MapRuntimeResult moved;
+        REQUIRE(runtime.Movement().ChangePlayerZone(
+            moved, 0x100, 24002, bahamut::map::CharacterPosition{ 20.0, 0.0, 20.0, 0.0 }, 0, std::nullopt, 0));
+        requireClosed(moved, false);
+    }
+}
+
 TEST_CASE("Map runtime resolves the logout command from the static actor catalog", "[map][map-lua-runtime-command]")
 {
     bahamut::map::MapSession fixtureSession = MakeSession();
@@ -15180,6 +15408,100 @@ TEST_CASE("production equipment catalog applies and clears armor stats", "[map][
     CHECK(session->character->parameters.attackMagicPotencyBonus == 0);
     CHECK(session->attackMagicPotencyBonus == 0);
     CHECK(session->character->battleTemp.generalParameters[18] == base.defense);
+}
+
+TEST_CASE("production equipment catalog projects tool, gear and materia stats", "[map][map-lua-runtime-command]")
+{
+    bahamut::map::QueryItems query;
+    const auto               catalog = query.GetItems();
+    REQUIRE(catalog.Succeeded());
+
+    bahamut::test::TestApplication  application{ bahamut::test::ProductionMapStaticData() };
+    bahamut::lua::LuaHost           host(ProjectScriptsRoot());
+    bahamut::map::LuaHostMapRuntime policy(host, {}, {}, catalog.entries);
+    auto                            character = *MakeSession().character;
+    character.tribe                           = 1;
+    character.currentJob                      = bahamut::kNoClassId;
+    character.statusEffects.clear();
+
+    struct Worn
+    {
+        std::uint16_t slot;
+        std::uint32_t itemId;
+        std::uint8_t  quality = 1;
+        std::uint16_t materia = 0;
+        bool          broken  = false;
+    };
+
+    const auto wear = [&](const bahamut::ClassId classId, const std::uint16_t level, const std::vector<Worn>& worn)
+    {
+        character.parameters.mainSkill = classId;
+        REQUIRE(character.classLevels.SetLevelForClassId(classId, level));
+        character.itemPackages.clear();
+        character.activeEquipment.entries.clear();
+        bahamut::map::CharacterItemPackage normal;
+        normal.packageId = bahamut::map::kCharacterItemPackageNormal;
+        for (const auto& row : worn)
+        {
+            const auto data = std::ranges::find(catalog.entries, row.itemId, &bahamut::map::MapLuaItemEntry::itemId);
+            REQUIRE(data != catalog.entries.end());
+            auto item                  = MakeInventoryItem(5100U + normal.items.size(), row.itemId, 1, row.quality);
+            item.modifiers             = bahamut::map::CharacterItemModifiers{};
+            item.modifiers->durability = row.broken ? 0U : data->durability;
+            item.modifiers->materia[0] = row.materia;
+            character.activeEquipment.entries.push_back({ row.slot, item.serverItemId, item.itemId, normal.items.size() });
+            normal.items.push_back(item);
+        }
+        character.itemPackages.push_back(normal);
+        const auto bonuses = policy.CalculateEquipmentBonuses(character);
+        REQUIRE(bonuses.has_value());
+        REQUIRE(bahamut::map::RecalculatePlayerParameters(character, *bonuses));
+    };
+    const auto craftGather = [&]()
+    {
+        std::array<std::int32_t, 6> values{};
+        for (std::size_t index = 0; index < values.size(); ++index)
+        {
+            values[index] = character.battleTemp.generalParameters[29U + index];
+        }
+        return values;
+    };
+    using Stats = std::array<std::int32_t, 6>;
+
+    // 7020002 hatchet, 7020108 scythe, 6060006 needle.
+    wear(bahamut::ClassId::Btn, 1, { { 0, 7020002 } });
+    CHECK(craftGather() == Stats{ 0, 0, 0, 9, 8, 7 });
+    wear(bahamut::ClassId::Btn, 1, { { 0, 7020002 }, { 1, 7020108 } });
+    CHECK(craftGather() == Stats{ 0, 0, 0, 9, 8, 7 });
+    wear(bahamut::ClassId::Btn, 1, { { 0, 7020002, 1, 0, true } });
+    CHECK(craftGather() == Stats{});
+    wear(bahamut::ClassId::Btn, 1, { { 0, 7020002, 1, 37 } });
+    CHECK(craftGather() == Stats{ 0, 0, 0, 10, 8, 7 });
+    wear(bahamut::ClassId::Wvr, 1, { { 0, 6060006 } });
+    CHECK(craftGather() == Stats{ 9, 8, 7, 0, 0, 0 });
+    wear(bahamut::ClassId::Wvr, 1, { { 0, 6060006, 2 } });
+    CHECK(craftGather() == Stats{ 10, 9, 8, 0, 0, 0 });
+    wear(bahamut::ClassId::Wvr, 1, { { 0, 6060006, 1, 40 } });
+    CHECK(craftGather() == Stats{ 10, 8, 7, 0, 0, 0 });
+    wear(bahamut::ClassId::Wvr, 1, {});
+    CHECK(craftGather() == Stats{});
+
+    // 8010101 is a level 6 hat with Magic Craftsmanship 3 and Control 1.
+    wear(bahamut::ClassId::Wvr, 6, { { 8, 8010101 } });
+    CHECK(craftGather() == Stats{ 0, 3, 1, 0, 0, 0 });
+
+    // 9050074 is a ring with Earth Resistance 10.
+    wear(bahamut::ClassId::Wvr, 1, {});
+    const auto base = character.parameters;
+    wear(bahamut::ClassId::Wvr, 1, { { 21, 9050074 } });
+    CHECK(character.battleTemp.generalParameters[12] == base.earthResistance + 10);
+    CHECK(character.parameters.fireResistance == base.fireResistance);
+    CHECK(character.parameters.iceResistance == base.iceResistance);
+    CHECK(character.parameters.windResistance == base.windResistance);
+    CHECK(character.parameters.lightningResistance == base.lightningResistance);
+    CHECK(character.parameters.waterResistance == base.waterResistance);
+    wear(bahamut::ClassId::Wvr, 1, { { 21, 9050074, 1, 25 } });
+    CHECK(character.parameters.earthResistance == base.earthResistance + 11);
 }
 
 TEST_CASE("chat-granted consumed item instances leave with their fixture", "[map][lua][database][fixture][map-lua-runtime-command]")
@@ -17021,6 +17343,19 @@ TEST_CASE("owned food saves its native profile and recovers only authoritative W
         }
     }
     CHECK(ready == 106U);
+    const auto foodStats = [&](std::uint32_t foodId)
+    {
+        std::vector<std::array<std::int32_t, 4>> stats;
+        const auto                               profile = lua.FindFoodData(foodId).value();
+        for (const auto& attribute : profile.attributes)
+        {
+            stats.push_back({ static_cast<std::int32_t>(attribute.modifierId), attribute.flat.value_or(0), attribute.percent.value_or(0), attribute.cap.value_or(0) });
+        }
+        return stats;
+    };
+    // modifier, flat, percent, cap
+    CHECK(foodStats(3010009U) == std::vector<std::array<std::int32_t, 4>>{ { 17, 0, 11, 22 }, { 5, 0, 5, 4 } });
+    CHECK(foodStats(3010023U) == std::vector<std::array<std::int32_t, 4>>{ { 0, 0, 5, 230 }, { 4, 10, 0, 0 } });
     SeededMapRuntime runtime(zones, lua);
     REQUIRE(runtime.ProcessSessionBegin({ seed.sessionId, true }).Succeeded());
     auto* player = runtime.Sessions().GetSession(seed.sessionId);
@@ -18027,6 +18362,15 @@ TEST_CASE("item use publishes the shown time of every status slot it moves", "[m
         }
         return shown;
     };
+    std::vector<std::uint32_t> movedIds;
+    for (const auto& send : sends)
+    {
+        if (HasOpcode(send, bahamut::protocol::MapServerOpcode::SetActorStatus) && ReadUInt16At(send.payload, 0U) == 1U)
+        {
+            movedIds.push_back(ReadUInt16At(send.payload, 2U));
+        }
+    }
+    CHECK(movedIds == std::vector<std::uint32_t>{ 0U, 23006U });
     CHECK_FALSE(shownTime(0U).has_value());
     CHECK(shownTime(1U) == static_cast<std::uint32_t>(shifted->ExpiresAt() / 1000U));
     CHECK(shownTime(2U) == static_cast<std::uint32_t>(applied->ExpiresAt() / 1000U));
@@ -18285,7 +18629,7 @@ TEST_CASE("Medicine lookups admit exactly the ids of their native family", "[map
     REQUIRE(built.Succeeded());
     LuaHostMapRuntime                   lua(host, BuildMapLuaStaticActorEntries(built.actors), {}, {});
     const std::array<std::uint32_t, 22> resource{ 3020001U, 3020002U, 3020003U, 3020006U, 3020007U, 3020008U, 3020009U, 3020010U, 3020011U, 3020101U, 3020102U, 3020103U, 3020105U, 3020106U, 3020107U, 3020108U, 3020109U, 3020110U, 3020201U, 3020202U, 3020203U, 3020204U };
-    const std::array<std::uint32_t, 18> attribute{ 3020511U, 3020512U, 3020513U, 3020514U, 3020515U, 3020516U, 3020517U, 3020521U, 3020522U, 3020523U, 3020524U, 3020525U, 3020526U, 3020527U, 3020528U, 3020529U, 3020536U, 3020537U };
+    const std::array<std::uint32_t, 21> attribute{ 3020511U, 3020512U, 3020513U, 3020514U, 3020515U, 3020516U, 3020517U, 3020518U, 3020519U, 3020520U, 3020521U, 3020522U, 3020523U, 3020524U, 3020525U, 3020526U, 3020527U, 3020528U, 3020529U, 3020536U, 3020537U };
     const std::array<std::uint32_t, 1>  tonic{ 3020412U };
     const std::array<std::uint32_t, 7>  harmful{ 3020301U, 3020302U, 3020303U, 3020304U, 3020306U, 3020307U, 3020308U };
     const std::array<std::uint32_t, 8>  cleanse{ 3020401U, 3020402U, 3020403U, 3020404U, 3020406U, 3020407U, 3020408U, 3020409U };
@@ -18294,7 +18638,7 @@ TEST_CASE("Medicine lookups admit exactly the ids of their native family", "[map
     {
         return std::find(ids.begin(), ids.end(), id) != ids.end();
     };
-    // Held rows (Dexterity, Expectorant, Lunar Curtain) and the enmity drops
+    // Held rows (Expectorant, Lunar Curtain) and the enmity drops
     // reach no typed lookup.
     for (std::uint32_t id = 3020000U; id < 3021000U; ++id)
     {
@@ -18499,7 +18843,7 @@ TEST_CASE("Mob getMod covers modifier ids up to 5057", "[map][lua][map-lua-runti
 TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcomes", "[map][lua][Tonic][medicine][inventory][status][database][map-lua-runtime-command]")
 {
     using namespace bahamut::map;
-    const std::string_view mode         = GENERATE("known", "failure", "lostAck", "allPRE", "mixedHP", "staleBrink", "relog", "capacityRemove", "capacityExpiry", "foodLegacyRuntime", "foodLegacyRegistry", "foodProfileRuntime", "foodProfileRegistry");
+    const std::string_view mode         = GENERATE("known", "failure", "lostAck", "allPRE", "mixedHP", "staleBrink", "relog", "capacityRemove", "capacityExpiry", "foodLegacyRuntime", "foodLegacyRegistry", "foodProfileRuntime", "foodProfileRegistry", "weakened");
     const bool             capacityMode = mode == "capacityRemove" || mode == "capacityExpiry";
     const bool             foodMode     = mode.starts_with("food");
     const bool             profiledFood = mode.starts_with("foodProfile");
@@ -18518,6 +18862,10 @@ TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcome
     if (mode == "staleBrink")
     {
         recipientSeed.character->statusEffects.push_back({ 223197U, 1U, 100U, 0U, 0U, 0U });
+    }
+    if (mode == "weakened")
+    {
+        recipientSeed.character->statusEffects = { { 223165U, 180U, 100U, 0U, 0U, 0U }, { 223005U, 3600U, 0U, 0U, 1U, 0U } };
     }
     if (foodMode)
     {
@@ -18564,6 +18912,11 @@ TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcome
     }
     const auto physicalPre = LoadCharacterCore(recipient->ActorId());
     REQUIRE(physicalPre.Succeeded());
+    if (mode == "weakened")
+    {
+        // Load order is not application order.
+        recipient->character->statusEffects = recipientSeed.character->statusEffects;
+    }
     recipient->SetHp(5U);
     REQUIRE(runtime.DamagePlayer(recipientSeed.sessionId, 0x300U, 999999U, 1000U).Succeeded());
     REQUIRE(recipient->playerState == PlayerLifeState::KO);
@@ -18835,6 +19188,21 @@ TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcome
     CHECK(savedSource.character->itemPackages.front().items.front().quantity == 1U);
     CHECK(recipient->playerState == PlayerLifeState::Normal);
     CHECK(recipient->character->actorState == bahamut::protocol::map::kSetActorStatePassive);
+    if (mode == "weakened")
+    {
+        // Brink of Death replaces Weakness, so the held status moves down to slot 0.
+        std::vector<std::pair<std::uint32_t, std::uint32_t>> slotWrites;
+        for (const auto& send : recipientSends)
+        {
+            if (HasOpcode(send, bahamut::protocol::MapServerOpcode::SetActorStatus))
+            {
+                slotWrites.emplace_back(ReadUInt16At(send.payload, 0U), ReadUInt16At(send.payload, 2U));
+            }
+        }
+        CHECK(slotWrites == std::vector<std::pair<std::uint32_t, std::uint32_t>>{ { 0U, 0U }, { 0U, 23005U }, { 1U, 0U }, { 1U, 23197U } });
+        CHECK(TonicSelectedRow(*savedRecipient.character, 223197U));
+        return;
+    }
     const std::uint16_t raisedHp = profiledFood ? 561U : 531U;
     const auto          raisedMp = std::min<std::uint32_t>(before.mp, 254U);
     CHECK(recipient->character->parameters.hpMax == raisedHp);
@@ -19722,7 +20090,8 @@ TEST_CASE("friendly Protect replaces a held Protect II and a failed use keeps it
     REQUIRE(packet);
     static_cast<void>(ProcessClientSubPacket(runtime, *packet));
     runtime.TickMobs(1U);
-    const auto physical = LoadCharacterCore(recipient->ActorId());
+    const auto recipientSends = runtime.ProcessDrainPendingSends(recipientRow.CharacterId()).clientSends;
+    const auto physical       = LoadCharacterCore(recipient->ActorId());
     REQUIRE(physical.Succeeded());
     if (failure)
     {
@@ -19742,6 +20111,15 @@ TEST_CASE("friendly Protect replaces a held Protect II and a failed use keeps it
     CHECK(TonicSelectedRow(*physical.character, 223129U));
     CHECK_FALSE(TonicSelectedRow(*physical.character, 223239U));
     CHECK(FriendlyProtectDefense(*recipient) == 10);
+    std::vector<std::uint16_t> firstSlotIds;
+    for (const auto& send : recipientSends)
+    {
+        if (HasOpcode(send, bahamut::protocol::MapServerOpcode::SetActorStatus) && ReadUInt16At(send.payload, 0x00) == 0U)
+        {
+            firstSlotIds.push_back(ReadUInt16At(send.payload, 0x02));
+        }
+    }
+    CHECK(firstSlotIds == std::vector<std::uint16_t>{ 0U, 23129U });
 }
 
 TEST_CASE("Protect medicine decides the catalog overwrite rule when pending", "[map][lua][Protect][medicine][status][overwrite][database][map-lua-runtime-command]")
@@ -20799,9 +21177,125 @@ struct MapRuntimeInventoryTestAccess
     {
         runtime.Inventory().RetryResourceMedicines(now);
     }
+
+    static void RequireCraftReload(MapRuntime& runtime, const MapSession& session)
+    {
+        runtime.Inventory().RequireInventoryReloadForCraftEvent(session, *session.character);
+    }
 };
 
 } // namespace bahamut::map
+
+TEST_CASE("Dice roll reaches the roller and players in Say range once", "[map][lua][map-lua-runtime-command]")
+{
+    using namespace bahamut::map;
+    constexpr std::uint16_t              kDiceRollText = 25342U;
+    auto                                 seed          = MakeSession();
+    std::vector<bahamut::test::TestChar> rows;
+    rows.push_back(bahamut::test::TestChar::Create(*seed.character));
+    for (const std::uint32_t characterId : { 0x200U, 0x300U, 0x400U })
+    {
+        auto listener = *seed.character;
+        listener.id   = characterId;
+        listener.name = "DiceListener" + std::to_string(characterId);
+        rows.push_back(bahamut::test::TestChar::Create(std::move(listener)));
+    }
+    auto                  zones = MakeZoneRegistry();
+    bahamut::lua::LuaHost host(ProjectScriptsRoot());
+    REQUIRE(host.StartupSucceeded());
+    LuaHostMapRuntime lua(host, ProjectStaticActors(), {}, {});
+    SeededMapRuntime  runtime(zones, lua);
+    for (const std::uint32_t sessionId : { 0x100U, 0x200U, 0x300U, 0x400U })
+    {
+        REQUIRE(runtime.ProcessSessionBegin({ sessionId, true }).Succeeded());
+        auto* session = runtime.Sessions().GetSession(sessionId);
+        REQUIRE((session != nullptr && session->character.has_value()));
+        const auto plan         = PlanLoginZoneIn(*session, zones);
+        session->zoneInComplete = true;
+        session->updatesLocked  = false;
+        if (sessionId == 0x300U)
+        {
+            session->character->position.x += 50.001;
+        }
+        if (sessionId == 0x400U)
+        {
+            session->character->currentPrivateArea = "DiceArea";
+        }
+        REQUIRE(runtime.Players().AddOrMovePlayer(*session, plan).Succeeded());
+    }
+    for (const std::uint32_t sessionId : { 0x200U, 0x300U, 0x400U })
+    {
+        static_cast<void>(runtime.DrainPendingSessionSends(sessionId));
+    }
+
+    const auto start = BuildEventStartPacket(0x100U, 0x100U, kStaticActorIdBase | 24242U, 0U, 0U, 0U, "commandRequest", LuaNumberTail({ 500 }));
+    REQUIRE(start.has_value());
+    const auto rolled = ProcessClientSubPacket(runtime, *start);
+    REQUIRE(rolled.Succeeded());
+    REQUIRE(bahamut::test::CountGameMessages(rolled.clientSends, kDiceRollText) == 1);
+    const auto nearby = runtime.DrainPendingSessionSends(0x200U);
+    REQUIRE(bahamut::test::CountGameMessages(nearby, kDiceRollText) == 1);
+    const auto isRoll = [](const auto& packet)
+    {
+        const auto view = bahamut::test::ReadGameMessage(packet);
+        return view.has_value() && view->textId == kDiceRollText;
+    };
+    const auto own  = std::find_if(rolled.clientSends.begin(), rolled.clientSends.end(), isRoll);
+    const auto seen = std::find_if(nearby.begin(), nearby.end(), isRoll);
+    CHECK(own->GameOpcode() == seen->GameOpcode());
+    CHECK(own->payload == seen->payload);
+    CHECK(bahamut::test::CountGameMessages(runtime.DrainPendingSessionSends(0x300U), kDiceRollText) == 0);
+    CHECK(bahamut::test::CountGameMessages(runtime.DrainPendingSessionSends(0x400U), kDiceRollText) == 0);
+}
+
+TEST_CASE("Craft event end and synthesis reload clear a peer's crafting orb once", "[map][lua][craft][map-lua-runtime-command]")
+{
+    using namespace bahamut::map;
+    const bool              reload        = GENERATE(false, true);
+    auto                    seed          = MakeSession();
+    bahamut::test::TestChar ownerRow      = bahamut::test::TestChar::Create(*seed.character);
+    auto                    peerCharacter = *seed.character;
+    peerCharacter.id                      = 0x200U;
+    peerCharacter.name                    = "CraftOrbPeer";
+    bahamut::test::TestChar peerRow       = bahamut::test::TestChar::Create(peerCharacter);
+    auto                    zones         = MakeZoneRegistry();
+    SeededMapRuntime        runtime(zones);
+    for (const std::uint32_t sessionId : { 0x100U, 0x200U })
+    {
+        REQUIRE(runtime.ProcessSessionBegin({ sessionId, true }).Succeeded());
+        auto* session = runtime.Sessions().GetSession(sessionId);
+        REQUIRE((session != nullptr && session->character.has_value()));
+        session->zoneInComplete = true;
+        session->updatesLocked  = false;
+        REQUIRE(runtime.Players().AddOrMovePlayer(*session, PlanLoginZoneIn(*session, zones)).Succeeded());
+    }
+    auto*      owner   = runtime.Sessions().GetSession(0x100U);
+    const auto actorId = owner->ActorId();
+    // The peer already knows the crafter.
+    runtime.Sessions().GetSession(0x200U)->knownPlayerActorIds = { actorId };
+    owner->currentEventOwner                                   = kStaticActorIdBase | 22001U;
+    owner->currentEventName                                    = "commandRequest";
+    static_cast<void>(runtime.DrainPendingSessionSends(0x200U));
+
+    if (reload)
+    {
+        MapRuntimeInventoryTestAccess::RequireCraftReload(runtime, *owner);
+        runtime.TickEventCoroutines(1000U);
+    }
+    else
+    {
+        const auto ended = runtime.EndCurrentEvent(0x100U);
+        REQUIRE(ended.Succeeded());
+        runtime.MirrorPeerVisibleSends(0x100U, ended.clientSends);
+    }
+    CHECK(owner->currentEventOwner == 0U);
+    const auto peerSends = runtime.DrainPendingSessionSends(0x200U);
+    CHECK(HasCraftingOrbClear(peerSends, actorId));
+    CHECK(std::count_if(peerSends.begin(), peerSends.end(), [](const auto& packet)
+                        {
+                            return HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorSubStat);
+                        }) == 1);
+}
 
 TEST_CASE("Finished resource medicine records are erased once the session event moves on", "[map][lua][medicine][map-lua-runtime-command]")
 {
@@ -21505,7 +21999,7 @@ TEST_CASE("Cleanse ItemCommand owns one no-marker debit and only its frozen reci
         "WHERE character_id=? AND status_id=? FOR UPDATE";
     const std::string normalStatusDeleteSql =
         "DELETE FROM chara_status_effects WHERE character_id = ? AND status_id NOT IN "
-        "(300005,300007,300008,300010,300011,300014,300015)";
+        "(300005,300007,300008,300009,300010,300011,300014,300015)";
     auto seed                                                 = FriendlyProtectSource();
     seed.character->itemPackages.front().items.front().itemId = profile.itemId;
     seed.character->statusEffects                             = { { 223129U, 300U, 10U, 0U, 1U, 0U } };

@@ -559,6 +559,7 @@ enum class MapLuaRuntimeActionKind
 {
     SendSignal,
     SendGameMessage,
+    BroadcastGameMessage,
     SendGameMessageCustomSender,
     SendGameMessageDisplayIdSender,
     SendMessage,
@@ -587,6 +588,7 @@ enum class MapLuaRuntimeActionKind
     PlayerInductGrandCompanyRecruit,
     PlayerChangeJob,
     PlayerSetBonusPointAllocation,
+    PlayerResetBonusPointAllocation,
     PlayerRaise,
     PlayerOfferRaise,
     PlayerResetRecasts,
@@ -652,6 +654,7 @@ enum class MapLuaRuntimeActionKind
     PlayerSetNpcLinkshellState,
     PlayerSimulateBattleNpcKill,
     ReloadScriptFile,
+    PlayerSetCalamityMode,
     PlayerLogout,
     PlayerQuitGame,
     PlayerSetMountState,
@@ -730,6 +733,7 @@ enum class MapLuaRuntimeActionKind
     PlayerSetLocalVar,
     PlayerGraphicChange,
     PlayerSendAppearance,
+    PlayerSetGearHidden,
     AddDirector,
     SetLoginDirector,
     DirectorStartDirector,
@@ -961,6 +965,8 @@ struct MapLuaRuntimeAction
     // Set for a target mark, absent for the player's own sign.
     std::optional<std::uint32_t> partySignTargetActorId;
     bool                         away              = false;
+    std::uint16_t                gearSlot          = 0;
+    bool                         gearHidden        = false;
     bool                         caravanInitialize = false;
     std::uint32_t                caravanCargo      = 0;
     std::uint32_t                caravanCompany    = 0;
@@ -1058,7 +1064,8 @@ struct MapLuaRuntimeAction
     std::uint16_t        musicTrackMode  = 1;
     bool                 resetMusic      = false;
     std::string          reloadScriptPath;
-    std::uint8_t         mountState = 0;
+    bool                 calamityMode = false;
+    std::uint8_t         mountState   = 0;
     std::optional<float> movementSpeed;
     float                stopSpeed             = 0.0F;
     float                walkSpeed             = 0.0F;

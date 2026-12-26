@@ -12,7 +12,7 @@ bahamut.settings = bahamut.settings or {}
 
 bahamut.settings.main =
 {
-    -- World name for network.WORLD_SERVER_ID. Use at most 14 ASCII characters.
+    -- World name for network.WORLD_SERVER_ID. Use at most 15 ASCII characters.
     SERVER_NAME = 'Bahamut',
 
     -- Entire login message. {SERVER_NAME} inserts the name above.
@@ -33,6 +33,9 @@ bahamut.settings.main =
 
     TELEPORT_ANIMA_REQUIRED = true,   -- Requires anima for Teleport and aetherial gates. Return stays free.
     AIRSHIP_REQUIRE_LEVEL_50 = false, -- Native new-admission quotes require active class level 50 when true.
+    -- Camp Black Brush, Horizon, Emerald Moss, Crimson Bark and Dragonhead cost no anima while true.
+    -- Special-event work 20 replaces 18, which enables the Fire Dance emote. !calamity toggles it at runtime.
+    CALAMITY_MODE = false,
 
     -- --------------------------------
     -- Inn

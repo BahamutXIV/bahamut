@@ -21,8 +21,24 @@ local gcOfficer =
     [bahamut.enpcClass.FLAME_SERGEANT_DALVAG] = bahamut.grandCompany.IMMORTAL_FLAMES,
 }
 
+-- Recruit is rank 127, so the range also stops below the unused ranks from 112.
+local MIN_RANK = 11
+local MAX_RANK = 111
+
 entity.onEventStarted = function(player, npc, triggerName)
-    callClientFunction(player, 'talkOutsider')
+    local company = gcOfficer[npc:getActorClassId()]
+    local ranks = { player.gcRankLimsa, player.gcRankGridania, player.gcRankUldah }
+
+    if company ~= nil and player.gcCurrent == company and
+        ranks[company] >= MIN_RANK and ranks[company] <= MAX_RANK then
+        -- The greeting reports the allowances. No company leves are offered.
+        local allowance = player:getGuildleveAllowance()
+        if allowance ~= nil then
+            callClientFunction(player, 'talkOfferWelcome', allowance)
+        end
+    else
+        callClientFunction(player, 'talkOutsider')
+    end
 
     callClientFunction(player, 'finishTalkTurn')
     player:endEvent()

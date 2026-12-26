@@ -37,7 +37,7 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field addTP fun(amount: integer) # Records setTP with current + amount.
 -- Registration: src/map/lua/lua_player_bindings.cpp
----@field addTradeItem fun(tradeSlot: integer, itemRef: BahamutItemReference, quantity: integer)
+---@field addTradeItem fun(tradeSlot: integer, itemRef: BahamutItemReference, quantity: integer): boolean
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field aetheryteGateCosts table
 -- Registration: src/map/lua/lua_player_bindings.cpp
@@ -52,6 +52,8 @@
 ---@field blockInformationRequests fun(seconds: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field breakRegionalGuildleve fun(guildleveId: integer): boolean|nil # Only valid during the Journal command event. Removes the held regional entry of that guildleve and frees its slot when it is Failed, Accepted and never started, or Completed with its reward claimed. Keeps a terminal receipt for a Failed or Completed entry and refunds nothing. Returns true when removed, false when the guildleve is not held in one of those states, or nil when refused.
+-- Registration: src/map/lua/lua_player_bindings.cpp
+---@field broadcastGameMessage fun(sourceActor: BahamutActor|integer, textOwner: BahamutActor|integer, textId: integer, log: integer, argument?: any) # Sends the message to the other players in Say range who share the player's area. Additional message arguments are forwarded dynamically by the runtime.
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field changeEquipment fun(equipSlot: integer, itemPackage: integer|nil, itemSlot: integer|nil)
 -- Registration: src/map/lua/lua_player_bindings.cpp
@@ -180,6 +182,8 @@
 ---@field getFactionCredits fun(factionId: integer): integer|nil # Returns the player's faction credits with faction 1 (Broken Blade), 2 (Azeyma's Shields) or 3 (Horn and Hand), or nil for another faction or a failed read.
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field getGmLevel fun(): integer # The live player's GM level, the value a GM command's permission is checked against.
+-- Registration: src/map/lua/lua_player_bindings.cpp
+---@field getGuildleveAllowance fun(): integer|nil # Returns the player's accrued guildleve allowances without spending one, or nil for a failed read.
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field getGuildleveDirector fun(): BahamutDirector|nil
 -- Registration: src/map/lua/lua_player_bindings.cpp
@@ -313,6 +317,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field isDyeRecipe fun(recipeId: integer): boolean
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field isEngaged fun(): boolean
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field isPartyLeader fun(): boolean
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field isReadyForPositionChange fun(): boolean
@@ -387,6 +393,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field repairRequestedEquipment fun(): { applied: boolean, error: string }
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field resetBonusPointAllocation fun()
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field resetMusic fun()
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field resetRecasts fun()
@@ -425,6 +433,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setBonusPointAllocation fun(classId: integer, strength: integer, vitality: integer, dexterity: integer, intelligence: integer, mind: integer, piety: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field setCalamityMode fun(enabled: boolean) # GM commands only. Toggles Calamity mode on this map process and sends online players the new special-event work.
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setCharVar fun(name: string, value: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setCharVarExpiration fun(name: string, expiry: integer)
@@ -438,6 +448,8 @@
 ---@field setEventStatus fun(conditionName: string, enabled: boolean, eventType: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setFavoredAetheryte fun(slot: integer, aetheryteId: integer)
+-- Registration: src/map/lua/lua_player_bindings.cpp
+---@field setGearHidden fun(slot: integer, hidden: boolean)
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setGrandCompany fun(company: integer, rank: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp

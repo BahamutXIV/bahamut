@@ -56,6 +56,7 @@ Regenerate with `python -m tools.codegen.build_opcode_reference`.
 | `0x0003` | SendMessage | [`src/common/protocol/game/s2c/0x0003_send_message.h`](../../src/common/protocol/game/s2c/0x0003_send_message.h) |
 | `0x00C8` |  |  |
 | `0x00C9` | SelectedGroupChat | [`src/common/protocol/game/s2c/0x00c9_selected_group_chat.h`](../../src/common/protocol/game/s2c/0x00c9_selected_group_chat.h) |
+| `0x00CA` | TellUndelivered | [`src/common/protocol/game/s2c/tell_undelivered.cpp`](../../src/common/protocol/game/s2c/tell_undelivered.cpp) |
 | `0x017A` | SynchGroupWorkValues | [`src/common/protocol/game/s2c/0x017a_synch_group_work_values.h`](../../src/common/protocol/game/s2c/0x017a_synch_group_work_values.h) |
 | `0x017C` | GroupHeader | [`src/common/protocol/game/s2c/0x017c_group_header.h`](../../src/common/protocol/game/s2c/0x017c_group_header.h) |
 | `0x017D` | GroupMembersBegin | [`src/common/protocol/game/s2c/0x017d_group_members_begin.h`](../../src/common/protocol/game/s2c/0x017d_group_members_begin.h) |
@@ -167,7 +168,7 @@ Regenerate with `python -m tools.codegen.build_opcode_reference`.
 | `0x00E1` | Unknown0xE1 | [`src/common/protocol/game/s2c/0x00e1_unknown_0xe1.h`](../../src/common/protocol/game/s2c/0x00e1_unknown_0xe1.h) |
 | `0x00E2` | Unknown0xE2 | [`src/common/protocol/game/s2c/0x00e2_unknown_0xe2.h`](../../src/common/protocol/game/s2c/0x00e2_unknown_0xe2.h) |
 | `0x00E3` | SetActorQuestGraphic | [`src/common/protocol/game/s2c/0x00e3_set_actor_quest_graphic.h`](../../src/common/protocol/game/s2c/0x00e3_set_actor_quest_graphic.h) |
-| `0x00E4` |  |  |
+| `0x00E4` | SetSheathedWeaponHidden | [`src/common/protocol/game/s2c/0x00e4_set_sheathed_weapon_hidden.h`](../../src/common/protocol/game/s2c/0x00e4_set_sheathed_weapon_hidden.h) |
 | `0x00E5` | StartCountdown | [`src/common/protocol/game/s2c/0x00e5_start_countdown.h`](../../src/common/protocol/game/s2c/0x00e5_start_countdown.h) |
 | `0x012C` |  |  |
 | `0x012E` | SetTalkEventCondition | [`src/common/protocol/game/s2c/0x012e_set_talk_event_condition.h`](../../src/common/protocol/game/s2c/0x012e_set_talk_event_condition.h) |

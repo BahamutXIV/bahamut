@@ -1210,7 +1210,10 @@ std::optional<PropertyView> FindProperty(
         const std::uint8_t size = packet.payload[offset];
         if (size >= 0x60)
         {
-            break;
+            // A target closes its group; another group may follow it.
+            offset += 1U + size - (size >= 0xA4 ? 0xA4U : size >= 0x82 ? 0x82U
+                                                                       : 0x60U);
+            continue;
         }
 
         ++offset;

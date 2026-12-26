@@ -160,30 +160,6 @@ EventRuntimeResult MapRuntime::SetTalkEventCondition(
     return result;
 }
 
-EventRuntimeResult MapRuntime::SetNoticeEventCondition(
-    std::uint32_t    sessionId,
-    std::uint32_t    actorId,
-    std::string_view conditionName,
-    std::uint8_t     unknown1,
-    std::uint8_t     unknown2)
-{
-    EventRuntimeResult result;
-    MapSession*        session = ResolveEventTargetSession(sessions_, sessionId, actorId, result);
-    if (session == nullptr)
-    {
-        return result;
-    }
-
-    std::optional<protocol::SubPacket> packet =
-        protocol::map::BuildSetNoticeEventConditionPacket(
-            actorId,
-            conditionName,
-            unknown1,
-            unknown2);
-    runtime_detail::AppendEventPacket(result, std::move(packet));
-    return result;
-}
-
 EventRuntimeResult MapRuntime::SetEmoteEventCondition(
     std::uint32_t    sessionId,
     std::uint32_t    actorId,

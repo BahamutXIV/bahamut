@@ -2362,6 +2362,82 @@ TEST_CASE("A peer spawn carries the target the player already holds", "[map][map
     CHECK(ReadUInt64At(target->payload, 0) == 0x300U);
 }
 
+TEST_CASE("Bazaar tax follows the inn flag at each arrival and peer spawn", "[map][map-runtime-zone]")
+{
+    std::vector<bahamut::test::TestChar> characters;
+    auto                                 first  = MakeCharacter();
+    auto                                 second = first;
+    second.id                                   = 0x200U;
+    second.name                                 = "Naoki";
+    characters.push_back(bahamut::test::TestChar::Create(std::move(first)));
+    characters.push_back(bahamut::test::TestChar::Create(std::move(second)));
+
+    bahamut::map::ZoneRegistry   zones;
+    bahamut::map::ZoneDefinition field = MakeZone(23001);
+    bahamut::map::ZoneDefinition inn   = MakeZone(24002, "prv0Inn01");
+    inn.isInn                          = true;
+    REQUIRE(zones.AddZone(std::move(field)) == bahamut::map::ZoneRegistryError::None);
+    REQUIRE(zones.AddZone(std::move(inn)) == bahamut::map::ZoneRegistryError::None);
+    bahamut::map::SeededMapRuntime runtime(zones);
+
+    const auto process = [&runtime](const std::optional<bahamut::protocol::SubPacket>& packet)
+    {
+        REQUIRE(packet.has_value());
+        auto result = ProcessClientPacket(runtime, *packet);
+        REQUIRE(result.Succeeded());
+        return result;
+    };
+    const auto taxFrom = [](const bahamut::map::MapRuntimeResult& result, std::uint32_t actorId)
+    {
+        std::optional<std::uint8_t> tax;
+        for (const auto* sends : { &result.clientSends, &result.zoneInClientSends })
+        {
+            for (const bahamut::protocol::SubPacket& packet : *sends)
+            {
+                if (packet.header.sourceId != actorId || !HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorProperty))
+                {
+                    continue;
+                }
+                if (const auto property = FindProperty(packet, "charaWork.eventSave.bazaarTax"))
+                {
+                    tax = packet.payload[property->valueOffset];
+                }
+            }
+        }
+        return tax;
+    };
+    // Confirms the arrival and returns every send the viewer got for it.
+    const auto confirm = [&](std::uint32_t sessionId)
+    {
+        auto result  = process(BuildZoneInCompletePacket(sessionId, 1, 0));
+        auto pending = runtime.ProcessDrainPendingSends(sessionId);
+        return MergeRuntimeResults(std::move(result), std::move(pending));
+    };
+    const auto enter = [&](std::uint32_t sessionId)
+    {
+        REQUIRE(runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ sessionId, true }).Succeeded());
+        return process(BuildLanguageCodePacket(sessionId, 1));
+    };
+    const auto move = [&](std::uint32_t sessionId, std::uint32_t zoneId)
+    {
+        bahamut::map::MapRuntimeResult result;
+        REQUIRE(runtime.Movement().ChangePlayerZone(result, sessionId, zoneId, { 5.0, 0.0, 5.0, 0.0 }, 0, std::nullopt, 0));
+        return result;
+    };
+
+    CHECK(taxFrom(enter(0x100U), 0x100U) == std::uint8_t{ 10 });
+    static_cast<void>(confirm(0x100U));
+    CHECK(taxFrom(enter(0x200U), 0x200U) == std::uint8_t{ 10 });
+    CHECK(taxFrom(confirm(0x200U), 0x100U) == std::uint8_t{ 10 });
+
+    CHECK(taxFrom(move(0x100U, 24002U), 0x100U) == std::uint8_t{ 5 });
+    static_cast<void>(confirm(0x100U));
+    CHECK(taxFrom(move(0x200U, 24002U), 0x200U) == std::uint8_t{ 5 });
+    CHECK(taxFrom(confirm(0x200U), 0x100U) == std::uint8_t{ 5 });
+
+    CHECK(taxFrom(move(0x100U, 23001U), 0x100U) == std::uint8_t{ 10 });
+}
+
 TEST_CASE("Seamless crossing keeps mounted music", "[map][music][map-runtime-zone]")
 {
     const std::uint16_t expected = GENERATE(std::uint16_t{ 64 }, std::uint16_t{ 83 }, std::uint16_t{ 98 });
@@ -4202,15 +4278,38 @@ TEST_CASE("Map runtime drops stale same zone move samples", "[map][map-runtime-z
         fixture.runtime.Movement().SetZoneLineRegistry(lines);
         BAHAMUT_REQUIRE((fixture.Establish() && fixture.Knows(0x200U, 0x100U)), "stale same-zone sample setup should establish a ready peer");
 
+        bahamut::map::MapSession* session = fixture.runtime.Sessions().GetSession(0x100U);
+        REQUIRE(session != nullptr);
+        session->moveState = 2U;
+        static_cast<void>(fixture.runtime.ProcessDrainPendingSends(0x200U));
         const auto move = fixture.runtime.Movement().MovePlayerWithinZone(
             0x100U, bahamut::map::CharacterPosition{ -5.000, 0.000, -5.000, 0.500 });
-        bahamut::map::MapSession*      session = fixture.runtime.Sessions().GetSession(0x100U);
-        const bahamut::map::MapPlayer* player  = fixture.runtime.Players().GetPlayer(0x100U);
+        const bahamut::map::MapPlayer* player = fixture.runtime.Players().GetPlayer(0x100U);
         BAHAMUT_REQUIRE((move.Succeeded() && session != nullptr && session->character.has_value() && session->pendingReposition.has_value() && player != nullptr), "same-zone reposition should keep a guarded landing");
         BAHAMUT_REQUIRE(fixture.Knows(0x200U, 0x100U), "the peer should still know the repositioned player");
         static_cast<void>(fixture.runtime.ProcessDrainPendingSends(0x100U));
         const auto warpPeer = fixture.runtime.ProcessDrainPendingSends(0x200U);
         BAHAMUT_REQUIRE(ContainsOpcodeFromSource(warpPeer.clientSends, bahamut::protocol::MapServerOpcode::MoveActorToPosition, 0x100U), "the ready peer should receive the authoritative warp movement");
+        std::vector<bahamut::protocol::SubPacket> warpMoves;
+        std::copy_if(warpPeer.clientSends.begin(), warpPeer.clientSends.end(), std::back_inserter(warpMoves), [](const auto& packet)
+                     {
+                         return packet.header.sourceId == 0x100U &&
+                                (HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorPosition) ||
+                                 HasOpcode(packet, bahamut::protocol::MapServerOpcode::MoveActorToPosition));
+                     });
+        REQUIRE(warpMoves.size() == 2U);
+        CHECK(HasOpcode(warpMoves[0], bahamut::protocol::MapServerOpcode::SetActorPosition));
+        CHECK(ReadUInt32At(warpMoves[0].payload, 0x04) == 0x100U);
+        CHECK(ReadUInt32At(warpMoves[0].payload, 0x24) == 0U);
+        CHECK(HasOpcode(warpMoves[1], bahamut::protocol::MapServerOpcode::MoveActorToPosition));
+        CHECK(ReadUInt16At(warpMoves[1].payload, 0x18) == 0U);
+        for (const auto& packet : warpMoves)
+        {
+            CHECK(ReadFloat32At(packet.payload, 0x08) == -5.0F);
+            CHECK(ReadFloat32At(packet.payload, 0x0C) == 0.0F);
+            CHECK(ReadFloat32At(packet.payload, 0x10) == -5.0F);
+            CHECK(ReadFloat32At(packet.payload, 0x14) == 0.5F);
+        }
         const std::uint64_t timestamp = session->positionUpdateTimestamp;
         const std::uint16_t moveState = session->moveState;
         const std::uint64_t expiry    = session->pendingReposition->expiresAtMillis;
@@ -4232,6 +4331,13 @@ TEST_CASE("Map runtime drops stale same zone move samples", "[map][map-runtime-z
         BAHAMUT_REQUIRE((confirmed.Succeeded() && confirmed.events.size() == 1U && confirmed.events.front().action == bahamut::map::MapSessionAction::PositionUpdated), "destination-side packet should report PositionUpdated");
         BAHAMUT_REQUIRE((!session->pendingReposition.has_value() && session->character->position.x == -4.000 && session->character->position.y == 0.000 && session->character->position.z == -4.000 && session->character->position.rotation == 0.000 && session->moveState == 2U && session->positionUpdateTimestamp == 0x1122334455667788ULL && player->position.x == -4.000 && player->position.y == 0.000 && player->position.z == -4.000 && player->position.rotation == 0.000 && session->seamlessHasLastSample), "destination-side packet should confirm and update both position owners normally");
         BAHAMUT_REQUIRE(ContainsOpcodeFromSource(confirmedPeer.clientSends, bahamut::protocol::MapServerOpcode::MoveActorToPosition, 0x100U), "destination-side packet should broadcast movement to the ready peer");
+        CHECK_FALSE(ContainsOpcodeFromSource(confirmedPeer.clientSends, bahamut::protocol::MapServerOpcode::SetActorPosition, 0x100U));
+
+        // A move to the current position is not a warp.
+        REQUIRE(fixture.runtime.Movement().MovePlayerWithinZone(0x100U, session->character->position).Succeeded());
+        const auto heldPeer = fixture.runtime.ProcessDrainPendingSends(0x200U);
+        CHECK(ContainsOpcodeFromSource(heldPeer.clientSends, bahamut::protocol::MapServerOpcode::MoveActorToPosition, 0x100U));
+        CHECK_FALSE(ContainsOpcodeFromSource(heldPeer.clientSends, bahamut::protocol::MapServerOpcode::SetActorPosition, 0x100U));
 
         // A real zone-in, even back into the same zone, ends the guard.
         const auto rearmed = fixture.runtime.Movement().MovePlayerWithinZone(

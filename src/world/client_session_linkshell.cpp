@@ -199,7 +199,11 @@ std::optional<std::uint32_t> WorldClientSessionRegistry::GetPlayerLinkshellSlot(
     {
         return std::nullopt;
     }
-    return static_cast<std::uint32_t>(slot - session->playerLinkshellSlots.begin());
+    // The client numbers its linkshells by ascending group id, whatever order it learned them in.
+    return static_cast<std::uint32_t>(std::count_if(session->playerLinkshellSlots.begin(), session->playerLinkshellSlots.end(), [groupId](std::uint64_t other)
+                                                    {
+                                                        return other < groupId;
+                                                    }));
 }
 
 std::optional<std::uint64_t> WorldClientSessionRegistry::GetPlayerLinkshellMembershipGeneration(

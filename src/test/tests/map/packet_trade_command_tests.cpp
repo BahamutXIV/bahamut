@@ -1,13 +1,16 @@
 #include "client_session.h"
 #include "harness/scoped_ipc_fixture.h"
 #include "harness/starter_actions.h"
+#include "harness/test_game_messages.h"
 #include "map/map_runtime_inventory.h"
 #include "map_lua_runtime_tests_common.h"
 #include "map_runtime_tests_common.h"
 #include "route/route_table.h"
 
+#include <algorithm>
 #include <array>
 #include <catch2/catch_test_macros.hpp>
+#include <string_view>
 
 namespace
 {
@@ -156,6 +159,10 @@ TEST_CASE("production fixed trade abort and failed completion release exact Worl
         {
             relay(update({ 0x0F }));
         }
+        const auto peerSends = runtime.DrainPendingSessionSends(0x200);
+        CHECK(bahamut::test::CountGameMessages(peerSends, scenario == 3 ? 25102 : 25040) == 1);
+        CHECK(bahamut::test::CountGameMessages(peerSends, scenario == 3 ? 25040 : 25102) == 0);
+        CHECK(bahamut::test::CountGameMessages(peerSends, 25041) == 0);
         std::vector<bahamut::ipc::TradeCancel> cancels;
         for (const auto& envelope : endpoint.TakePublished())
         {
@@ -175,7 +182,7 @@ TEST_CASE("production fixed trade abort and failed completion release exact Worl
         CHECK(InventorySnapshot(*peer) == peerBefore);
         CHECK_FALSE(runtime.Inventory().GetTradeTransaction(0x100).has_value());
         CHECK_FALSE(runtime.Inventory().IsTradeAccepted(0x200));
-        CHECK_FALSE(world.ApplyBackendTradeOffer({ 0x300, "", 0x200 }).Succeeded());
+        CHECK(world.ApplyBackendTradeOffer({ 0x300, "", 0x200 }).action != bahamut::world::WorldBackendSessionAction::TradeRelationCreated);
         const auto canceled = world.ApplyBackendTradeCancel(cancels[0]);
         REQUIRE(canceled.Succeeded());
         REQUIRE(canceled.backendSends.size() == 2);
@@ -376,7 +383,7 @@ TEST_CASE("failed Lua batch forwards terminal trade cancel for another session",
     CHECK(noSettlement.db.calls.empty());
 }
 
-TEST_CASE("trade tray selection naming another actor does not offer the caller's same slot", "[map][lua][trade][packet-trade-command]")
+TEST_CASE("trade tray answers a refused selection with cantset and keeps polling", "[map][lua][trade][packet-trade-command]")
 {
     struct Selection
     {
@@ -384,6 +391,22 @@ TEST_CASE("trade tray selection naming another actor does not offer the caller's
         std::uint8_t  package;
         std::int32_t  quantity;
         std::uint32_t expectedItemId;
+    };
+
+    enum class Source
+    {
+        Own,
+        PeerReference,
+        SynthesisClaim,
+    };
+
+    const auto carries = [](const std::vector<bahamut::protocol::SubPacket>& sends, std::string_view text)
+    {
+        return std::any_of(sends.begin(), sends.end(), [text](const auto& packet)
+                           {
+                               return HasOpcode(packet, bahamut::protocol::MapServerOpcode::RunEventFunction) &&
+                                      std::search(packet.payload.begin(), packet.payload.end(), text.begin(), text.end()) != packet.payload.end();
+                           });
     };
 
     constexpr std::uint32_t peerId = 0x200;
@@ -394,9 +417,9 @@ TEST_CASE("trade tray selection naming another actor does not offer the caller's
 
     for (const auto& selection : selections)
     {
-        for (const bool ownReference : { false, true })
+        for (const auto source : { Source::Own, Source::PeerReference, Source::SynthesisClaim })
         {
-            INFO("operation " << selection.operation << (ownReference ? " own reference" : " peer reference"));
+            INFO("operation " << selection.operation << " source " << static_cast<int>(source));
             auto owner     = MakeCharacterWithTwoNormalItems();
             owner.playTime = 1;
             for (auto& package : owner.itemPackages)
@@ -423,6 +446,30 @@ TEST_CASE("trade tray selection naming another actor does not offer the caller's
             REQUIRE(EstablishPeerVisibilityPair(runtime, 0x100, peerId));
             REQUIRE(runtime.Inventory().StartTradeTransaction(0x8000000000000042ULL, 0x100, peerId).Succeeded());
 
+            if (source == Source::SynthesisClaim)
+            {
+                auto* session = runtime.Sessions().GetSession(0x100);
+                // The offered row is material, so the equipped tool is the other item.
+                session->character->parameters.mainSkill    = bahamut::ClassId::Crp;
+                session->character->activeEquipment.classId = bahamut::ClassId::Crp;
+                session->character->activeEquipment.entries = { { 0, 5002, 6002, 1 } };
+                bahamut::map::MapLuaRecipeEntry recipe;
+                recipe.id               = 1;
+                recipe.resultItemId     = 7001;
+                recipe.resultQuantity   = 1;
+                recipe.job              = "CRP";
+                recipe.materials[0]     = 6001;
+                recipe.crystalId1       = 1000001;
+                recipe.crystalQuantity1 = 1;
+                const std::array debits = {
+                    bahamut::map::crafting::SynthesisIngredient{ true, bahamut::map::kCharacterItemPackageNormal, 6001, 1, 1, 0, 5001 },
+                    bahamut::map::crafting::SynthesisIngredient{ false, bahamut::map::kCharacterItemPackageCurrencyCrystals, 1000001, 1, 1 },
+                };
+                auto transaction = bahamut::map::crafting::SynthesisTransaction::Begin(*session->character, recipe, debits, 0);
+                REQUIRE(transaction.has_value());
+                session->synthesisTransaction = bahamut::map::MapSynthesisTransaction{ std::move(*transaction), session->registrationGeneration, 0, 2, "commandForced" };
+            }
+
             const auto start = lua_fixture::BuildEventStartPacket(0x100, 0x100, command, 0x410, 0x510, 0, "commandContent", { 0x0F });
             REQUIRE(start.has_value());
             REQUIRE(lua_fixture::ProcessClientSubPacket(runtime, *start).Succeeded());
@@ -431,7 +478,7 @@ TEST_CASE("trade tray selection naming another actor does not offer the caller's
             REQUIRE(lua_fixture::ProcessClientSubPacket(runtime, *open).Succeeded());
 
             // widgetOpen, operation, tradeSlot, ItemRef, quantity.
-            const std::uint32_t       referencedActor = ownReference ? 0x100U : peerId;
+            const std::uint32_t       referencedActor = source == Source::PeerReference ? peerId : 0x100U;
             std::vector<std::uint8_t> reply;
             lua_fixture::AppendLuaBoolean(reply, true);
             lua_fixture::AppendLuaNumber(reply, selection.operation);
@@ -448,19 +495,25 @@ TEST_CASE("trade tray selection naming another actor does not offer the caller's
             lua_fixture::AppendLuaEnd(reply);
             const auto selectionPacket = lua_fixture::BuildEventUpdatePacket(0x100, 0x100, 0x410, 0x510, 0, 0, reply);
             REQUIRE(selectionPacket.has_value());
-            static_cast<void>(lua_fixture::ProcessClientSubPacket(runtime, *selectionPacket));
+            const auto answered = lua_fixture::ProcessClientSubPacket(runtime, *selectionPacket);
+            CHECK(answered.Succeeded());
+            CHECK(carries(answered.clientSends, "processTradeCommandReply"));
+            CHECK(carries(answered.clientSends, "cantset") == (source != Source::Own));
 
             const auto trade = runtime.Inventory().GetTradeTransaction(0x100);
-            if (ownReference)
+            REQUIRE(trade.has_value());
+            REQUIRE(trade->offeringPackage.slots[0].has_value() == (source == Source::Own));
+            if (source == Source::Own)
             {
-                REQUIRE(trade.has_value());
-                REQUIRE(trade->offeringPackage.slots[0].has_value());
                 CHECK(trade->offeringPackage.slots[0]->item.itemId == selection.expectedItemId);
             }
-            else if (trade.has_value())
-            {
-                CHECK_FALSE(trade->offeringPackage.slots[0].has_value());
-            }
+
+            // The reply's acknowledgment lets the tray poll again.
+            REQUIRE(runtime.Sessions().GetSession(0x100)->eventCoroutineWait.has_value());
+            REQUIRE(lua_fixture::ProcessClientSubPacket(runtime, *open).Succeeded());
+            runtime.TickEventCoroutines(1000);
+            runtime.TickEventCoroutines(2500);
+            CHECK(carries(runtime.DrainPendingSessionSends(0x100), "processUpdateTradeCommandTrayData"));
         }
     }
 }

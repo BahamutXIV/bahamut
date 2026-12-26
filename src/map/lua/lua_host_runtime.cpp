@@ -1822,6 +1822,21 @@ namespace
     return action;
 }
 
+[[nodiscard]] std::optional<MapLuaRuntimeAction> makeSetCalamityModeAction(
+    const lua::LuaCallbackTableRecordedCall& call)
+{
+    const std::optional<bool> enabled = ReadBooleanArgument(call.arguments, 0);
+    if (!enabled.has_value())
+    {
+        return std::nullopt;
+    }
+
+    MapLuaRuntimeAction action;
+    action.kind         = MapLuaRuntimeActionKind::PlayerSetCalamityMode;
+    action.calamityMode = *enabled;
+    return action;
+}
+
 // reloadGlobal gives the path alone. reloadScript gives the command name first;
 // it is carried in the action message, and the apply replies to the caller
 // under that name.
@@ -1957,6 +1972,14 @@ void applyRecordedRuntimeActions(
         {
             action = makeSendGameMessageAction(call);
         }
+        else if (call.name == kBroadcastGameMessageFunction)
+        {
+            action = makeSendGameMessageAction(call);
+            if (action.has_value())
+            {
+                action->kind = MapLuaRuntimeActionKind::BroadcastGameMessage;
+            }
+        }
         else if (call.name == kSendGameMessageCustomSenderFunction)
         {
             action = makeCustomSenderGameMessageAction(call);
@@ -2076,6 +2099,10 @@ void applyRecordedRuntimeActions(
         else if (call.name == kSetBonusPointAllocationFunction)
         {
             action = MakePlayerSetBonusPointAllocationAction(call);
+        }
+        else if (call.name == kResetBonusPointAllocationFunction)
+        {
+            action.emplace().kind = MapLuaRuntimeActionKind::PlayerResetBonusPointAllocation;
         }
         else if (call.name == kRaiseFunction)
         {
@@ -2676,6 +2703,10 @@ void applyRecordedRuntimeActions(
         {
             action = MakePlayerSimulateBattleNpcKillAction(call);
         }
+        else if (call.name == kSetCalamityModeFunction && status.hook == MapLuaHookKind::GmCommand)
+        {
+            action = makeSetCalamityModeAction(call);
+        }
         else if (call.name == kReloadGlobalFunction)
         {
             action = makeReloadScriptFileAction(call, false);
@@ -2695,6 +2726,10 @@ void applyRecordedRuntimeActions(
         else if (call.name == kSetAwayFunction)
         {
             action = MakePlayerSetAwayAction(call);
+        }
+        else if (call.name == kSetGearHiddenFunction)
+        {
+            action = MakePlayerSetGearHiddenAction(call);
         }
         else if (call.name == kDisengageFunction)
         {
@@ -4868,6 +4903,7 @@ std::optional<PlayerEquipmentBonuses> LuaHostMapRuntime::CalculateEquipmentBonus
 
     std::vector<lua::LuaCallbackTableField> items;
     std::vector<std::uint64_t>              counted;
+    std::array<std::int32_t, 6>             toolStats{};
     const auto*                             normal = FindCharacterItemPackage(character, kCharacterItemPackageNormal);
     if (normal != nullptr)
     {
@@ -4962,7 +4998,30 @@ std::optional<PlayerEquipmentBonuses> LuaHostMapRuntime::CalculateEquipmentBonus
             {
                 defense = HighQualityValue(defense, item.quality, kHighQualityArmorDefensePercent);
             }
-            defense          = ScaleEquipmentValue(defense, EquipmentDegradePercent(character, item, *catalog));
+            const auto degrade = EquipmentDegradePercent(character, item, *catalog);
+            defense            = ScaleEquipmentValue(defense, degrade);
+            // Only the primary tool's own values count. The quality and degrade steps are server policy.
+            if (equipment.equipSlot == 0U && catalog->equipPoint == 39 && fullEffect &&
+                (catalog->mainSkill == 0 || catalog->mainSkill == static_cast<std::int32_t>(ClassIdValue(character.parameters.mainSkill))))
+            {
+                const std::array<std::uint16_t, 6> base = {
+                    catalog->toolCraftsmanship,
+                    catalog->toolMagicCraftsmanship,
+                    catalog->toolControl,
+                    catalog->toolGathering,
+                    catalog->toolOutput,
+                    catalog->toolPerception,
+                };
+                for (std::size_t index = 0; index < base.size(); ++index)
+                {
+                    // The quality step raises by at least 1, so an absent value stays absent.
+                    if (base[index] != 0)
+                    {
+                        toolStats[index] = ScaleEquipmentValue(
+                            HighQualityValue(base[index], item.quality, kHighQualityToolStatPercent), degrade);
+                    }
+                }
+            }
             auto entry       = lua::LuaCallbackTableField::Table("", {
                                                                          lua::LuaCallbackTableField::Boolean("fullEffect", fullEffect),
                                                                          lua::LuaCallbackTableField::Number("level", catalog->equipmentLevel),
@@ -4996,7 +5055,7 @@ std::optional<PlayerEquipmentBonuses> LuaHostMapRuntime::CalculateEquipmentBonus
         lua::LuaCallbackArgument::Number(static_cast<double>(ClassIdValue(character.parameters.mainSkill))),
     };
     const auto result = host_.CallFunctionWithResult(function, arguments);
-    if (!result.Succeeded() || result.returnValues.size() != 17)
+    if (!result.Succeeded() || result.returnValues.size() != 29)
     {
         return std::nullopt;
     }
@@ -5019,6 +5078,18 @@ std::optional<PlayerEquipmentBonuses> LuaHostMapRuntime::CalculateEquipmentBonus
         &bonuses.criticalHitRating,
         &bonuses.attackMagicPotency,
         &bonuses.healingMagicPotency,
+        &bonuses.fireResistance,
+        &bonuses.iceResistance,
+        &bonuses.windResistance,
+        &bonuses.earthResistance,
+        &bonuses.lightningResistance,
+        &bonuses.waterResistance,
+        &bonuses.craftsmanship,
+        &bonuses.magicCraftsmanship,
+        &bonuses.control,
+        &bonuses.gathering,
+        &bonuses.output,
+        &bonuses.perception,
     };
     for (std::size_t index = 0; index < destinations.size(); ++index)
     {
@@ -5032,6 +5103,12 @@ std::optional<PlayerEquipmentBonuses> LuaHostMapRuntime::CalculateEquipmentBonus
         }
         *destinations[index] = static_cast<std::int32_t>(value.numberValue);
     }
+    bonuses.craftsmanship += toolStats[0];
+    bonuses.magicCraftsmanship += toolStats[1];
+    bonuses.control += toolStats[2];
+    bonuses.gathering += toolStats[3];
+    bonuses.output += toolStats[4];
+    bonuses.perception += toolStats[5];
     return bonuses;
 }
 

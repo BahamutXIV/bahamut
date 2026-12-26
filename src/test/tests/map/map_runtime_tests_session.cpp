@@ -1,3 +1,4 @@
+#include "actor/player_init.h"
 #include "data/enums/command.h"
 #include "harness/starter_actions.h"
 
@@ -12,6 +13,7 @@
 // Define protocol enums before Lua dependencies expose Windows message macros.
 #include "map_lua_runtime_tests_common.h"
 
+#include <bit>
 #include <catch2/catch_test_macros.hpp>
 
 #include "ipc_client.h"
@@ -33,7 +35,7 @@ using bahamut::db::testing::Cell;
 
 static constexpr std::string_view kExpectedNormalStatusDeleteSql =
     "DELETE FROM chara_status_effects WHERE character_id = ? AND status_id NOT IN "
-    "(300005,300007,300008,300010,300011,300014,300015)";
+    "(300005,300007,300008,300009,300010,300011,300014,300015)";
 
 TEST_CASE("Map confirms logout only after successful saves", "[map][session][ipc][map-runtime-session]")
 {
@@ -2104,6 +2106,15 @@ TEST_CASE("Map runtime moderation actions route and persist across sessions", "[
         skillPointPacket != nullptr
             ? FindProperty(*skillPointPacket, "charaWork.battleSave.skillPoint[21]")
             : std::nullopt;
+    // Level 42 is four fifths of the way from base 9 at level 38 to base 10 at level 43.
+    const auto potencialPackets = std::count_if(
+        routed.begin(), routed.end(), [](const bahamut::protocol::SubPacket& packet)
+        {
+            const std::optional<PropertyView> potencial = FindProperty(packet, "charaWork.battleSave.potencial");
+            return potencial.has_value() &&
+                   PayloadMatchesString(packet, potencial->valueOffset + potencial->size + 1, "charaWork/potencial") &&
+                   ReadUInt32At(packet.payload, potencial->valueOffset) == std::bit_cast<std::uint32_t>(9.8F);
+        });
     // Byte 2 * (classId - 1) of the first page is THM's slot in the skillLevel array.
     constexpr std::size_t            kThmLevelOffset     = 6 + 2 * 21;
     const std::optional<std::size_t> enabledMessageIndex = FindOpcodeIndex(
@@ -2126,6 +2137,7 @@ TEST_CASE("Map runtime moderation actions route and persist across sessions", "[
     BAHAMUT_REQUIRE((mainSkillLevel.has_value() && ReadUInt16At(levelStatePacket->payload, mainSkillLevel->valueOffset) == 42), "setplayerlevel stateForAll should carry the new state_mainSkillLevel");
     BAHAMUT_REQUIRE((mainSkillLevel.has_value() && PayloadMatchesString(*levelStatePacket, mainSkillLevel->valueOffset + mainSkillLevel->size + 1, "charaWork/stateForAll")), "setplayerlevel level property should target charaWork/stateForAll");
     BAHAMUT_REQUIRE((scalarSkillLevel.has_value() && ReadUInt16At(levelStatePacket->payload, scalarSkillLevel->valueOffset) == 42), "setplayerlevel should send the scalar skillLevel C# pairs with state_mainSkillLevel");
+    BAHAMUT_REQUIRE(potencialPackets >= 1, "setplayerlevel should resend potencial for the new level");
     BAHAMUT_REQUIRE(expPages.size() == bahamut::map::kCharaExperiencePageCount, "setplayerlevel should re-push the whole charaWork/exp group");
     BAHAMUT_REQUIRE((!expPages.empty() && ReadUInt16At(expPages[0]->payload, kThmLevelOffset) == 42), "setplayerlevel exp group should carry the new level in the class slot");
     BAHAMUT_REQUIRE((skillPoint.has_value() && ReadUInt32At(skillPointPacket->payload, skillPoint->valueOffset) == 0), "setplayerlevel should zero the class experience the bar draws");
@@ -3274,6 +3286,10 @@ TEST_CASE("Map runtime answers battle parameter work sync", "[map][map-runtime-s
     bool        carriesRemainingBonus  = false;
     for (const bahamut::protocol::SubPacket& packet : result.clientSends)
     {
+        carriesRemainingBonus =
+            carriesRemainingBonus ||
+            (PacketTargetIs(packet, bahamut::map::kPlayerConsoleTrayTarget) &&
+             FindProperty(packet, "playerWork.isRemainBonusPoint").has_value());
         if (!PacketTargetIs(packet, bahamut::protocol::map::kCharaBattleParameterName))
         {
             continue;
@@ -3283,9 +3299,6 @@ TEST_CASE("Map runtime answers battle parameter work sync", "[map][map-runtime-s
         carriesStrength =
             carriesStrength ||
             FindProperty(packet, "charaWork.battleTemp.generalParameter[3]").has_value();
-        carriesRemainingBonus =
-            carriesRemainingBonus ||
-            FindProperty(packet, "playerWork.isRemainBonusPoint").has_value();
     }
 
     // Only the battleParameter path earns the stat block.
@@ -3304,7 +3317,7 @@ TEST_CASE("Map runtime answers battle parameter work sync", "[map][map-runtime-s
     BAHAMUT_REQUIRE(result.Succeeded(), "battleParameter work-sync should process");
     BAHAMUT_REQUIRE(battleParameterPackets == 3, "battleParameter work-sync should answer with attribute, rating and crafting packets");
     BAHAMUT_REQUIRE(carriesStrength, "battleParameter work-sync should answer with generalParameter[3]");
-    BAHAMUT_REQUIRE(carriesRemainingBonus, "battleParameter work-sync should answer with playerWork.isRemainBonusPoint");
+    BAHAMUT_REQUIRE(carriesRemainingBonus, "battleParameter work-sync should answer with playerWork.isRemainBonusPoint under playerWork/consoleTray");
     BAHAMUT_REQUIRE((otherResult.Succeeded() && !otherCarriesStats), "an unrelated work-sync path must not receive the stat block");
 }
 
@@ -3794,4 +3807,134 @@ TEST_CASE("Toggle GM badge action sends status and persists", "[map][map-runtime
     BAHAMUT_REQUIRE((selfOff.has_value() && *selfOff == bahamut::protocol::map::kSetActorIconNone), "disabling should clear the GM bit for the target");
     BAHAMUT_REQUIRE(characterInterface.db.callsMatching(bahamut::map::kSaveGmBadgeSql).size() == 2, "disabling should persist the flag again");
     BAHAMUT_REQUIRE(!runtime.Sessions().GetSession(0x100)->character->gmBadge, "disabling should clear the live flag");
+}
+
+TEST_CASE("Hidden gear reaches self and peers and survives a reload", "[map][map-runtime-session]")
+{
+    using bahamut::protocol::MapServerOpcode;
+    constexpr std::size_t   mainHandSlot    = 5;
+    constexpr std::size_t   headSlot        = 12;
+    constexpr std::uint32_t mainHandGraphic = 0x50;
+    constexpr std::uint32_t headGraphic     = 0x60;
+
+    std::vector<bahamut::test::TestChar> characters;
+    characters.push_back(bahamut::test::TestChar::Create(MakeCharacter()));
+    bahamut::map::ZoneRegistry zoneRegistry = MakeZoneRegistry({ 23001 });
+    FakeMapLuaRuntime          luaRuntime;
+    luaRuntime.eventHookExecuted = true;
+    bahamut::map::SeededMapRuntime runtime(zoneRegistry, luaRuntime);
+    PrimeLoggedInRuntime(runtime);
+    PrimeSecondSession(characters, runtime, 0x200);
+    bahamut::map::MapSession* session  = runtime.Sessions().GetSession(0x100);
+    bahamut::map::MapSession* observer = runtime.Sessions().GetSession(0x200);
+    REQUIRE((session != nullptr && observer != nullptr));
+    observer->zoneInComplete                                   = true;
+    session->character->actorState                             = bahamut::protocol::map::kSetActorStatePassive;
+    session->character->appearance.appearanceIds[mainHandSlot] = mainHandGraphic;
+    session->character->appearance.appearanceIds[headSlot]     = headGraphic;
+
+    const auto weaponFlag = [](const std::vector<bahamut::protocol::SubPacket>& sends) -> std::optional<std::uint8_t>
+    {
+        const auto packet = std::find_if(sends.begin(), sends.end(), [](const auto& candidate)
+                                         {
+                                             return candidate.header.sourceId == 0x100 &&
+                                                    HasOpcode(candidate, MapServerOpcode::SetSheathedWeaponHidden);
+                                         });
+        return packet == sends.end() ? std::nullopt : std::optional<std::uint8_t>(packet->payload.at(1));
+    };
+    const auto setHidden = [&](std::uint16_t slot, bool hidden)
+    {
+        bahamut::map::MapLuaRuntimeAction action;
+        action.kind                    = bahamut::map::MapLuaRuntimeActionKind::PlayerSetGearHidden;
+        action.gearSlot                = slot;
+        action.gearHidden              = hidden;
+        luaRuntime.eventRuntimeActions = { action };
+        static_cast<void>(runtime.DrainPendingSessionSends(0x200));
+        const auto start = BuildEventStartPacket(0x100, 0x100, kEventOwnerActorId, 0x400, 0x500, 2, "commandRequest", { 0x0F });
+        REQUIRE(start.has_value());
+        const bahamut::map::MapRuntimeResult result = ProcessClientPacket(runtime, *start);
+        REQUIRE(result.Succeeded());
+        return std::array{ result.clientSends, runtime.DrainPendingSessionSends(0x200) };
+    };
+
+    for (const auto& sends : setHidden(bahamut::map::kEquipSlotHead, true))
+    {
+        CHECK(FindSetActorAppearanceSlotFromSource(sends, 0x100, headSlot) == 0U);
+        CHECK(FindSetActorAppearanceSlotFromSource(sends, 0x100, mainHandSlot) == mainHandGraphic);
+        CHECK_FALSE(weaponFlag(sends).has_value());
+    }
+    // The worn graphic stays, so equipment saves never store the hidden view.
+    CHECK(session->character->appearance.appearanceIds[headSlot] == headGraphic);
+
+    for (const auto& sends : setHidden(bahamut::map::kEquipSlotMainHand, true))
+    {
+        CHECK(weaponFlag(sends) == std::uint8_t{ 1 });
+    }
+
+    // The client applies the flag to a sheathed weapon only, so a draw keeps the graphic and the choice.
+    const auto drawn = runtime.SetPlayerBattleMode(0x100, 21001U);
+    REQUIRE(drawn.Succeeded());
+    CHECK_FALSE(weaponFlag(drawn.clientSends).has_value());
+    CHECK(session->character->mainHandHidden);
+    CHECK(session->character->ShownAppearanceIds()[mainHandSlot] == mainHandGraphic);
+
+    const bahamut::map::CharacterLoadResult reloaded = bahamut::map::LoadCharacterCore(0x100);
+    REQUIRE(reloaded.Succeeded());
+    CHECK(reloaded.character->headHidden);
+    CHECK(reloaded.character->mainHandHidden);
+
+    for (const auto& sends : setHidden(bahamut::map::kEquipSlotMainHand, false))
+    {
+        CHECK(weaponFlag(sends) == std::uint8_t{ 0 });
+    }
+    for (const auto& sends : setHidden(bahamut::map::kEquipSlotHead, false))
+    {
+        CHECK(FindSetActorAppearanceSlotFromSource(sends, 0x100, headSlot) == headGraphic);
+    }
+    const bahamut::map::CharacterLoadResult shown = bahamut::map::LoadCharacterCore(0x100);
+    REQUIRE(shown.Succeeded());
+    CHECK_FALSE(shown.character->headHidden);
+    CHECK_FALSE(shown.character->mainHandHidden);
+}
+
+TEST_CASE("Display command 12013 hides the requested part", "[map][lua][map-runtime-session]")
+{
+    using namespace bahamut::map;
+    using bahamut::test::map_lua_runtime::ProcessClientSubPacket;
+    using bahamut::test::map_lua_runtime::ProjectScriptsRoot;
+    using bahamut::test::map_lua_runtime::ProjectStaticActors;
+    const CharacterCore                                       character = MakeCharacter();
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase database(character);
+    database.db.onUpdate(std::string(kSaveGearVisibilitySql), 1);
+    ZoneRegistry          zones = MakeZoneRegistry();
+    bahamut::lua::LuaHost host(ProjectScriptsRoot());
+    LuaHostMapRuntime     lua(host, ProjectStaticActors());
+    SeededMapRuntime      runtime(zones, lua);
+    REQUIRE(runtime.ProcessSessionBegin({ 0x100, true }).Succeeded());
+
+    // xivl-client-scripts:docs/text-command-clause-census.md#actions-items-and-character-requests
+    constexpr std::uint32_t commandActorId = kStaticActorIdBase | 12013U;
+    const auto              request        = [&](std::int32_t part, std::int32_t hidden)
+    {
+        const auto packet = BuildEventStartPacket(
+            0x100, 0x100, commandActorId, 0U, 0U, 0U, "commandRequest", bahamut::tests::harness::LuaNumberTail({ part, hidden }));
+        REQUIRE(packet.has_value());
+        const auto result = ProcessClientSubPacket(runtime, *packet);
+        INFO(result.luaRuntimeStatus.message);
+        REQUIRE(result.Succeeded());
+        REQUIRE(result.luaRuntimeStatus.scriptPath.ends_with("commands/client/EquipPartsShowHideCommand"));
+    };
+    const MapSession* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE((session != nullptr && session->character.has_value()));
+
+    request(1, 1);
+    CHECK(session->character->headHidden);
+    CHECK_FALSE(session->character->mainHandHidden);
+    request(2, 1);
+    CHECK(session->character->mainHandHidden);
+    request(1, 0);
+    CHECK_FALSE(session->character->headHidden);
+    CHECK(session->character->mainHandHidden);
+    request(3, 0);
+    CHECK(session->character->mainHandHidden);
 }

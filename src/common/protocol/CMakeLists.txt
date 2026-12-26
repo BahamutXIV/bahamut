@@ -49,6 +49,7 @@ target_sources(bahamut_common
         game/s2c/0x0002_unknown_0x02.cpp
         game/s2c/0x0003_send_message.cpp
         game/s2c/0x00c9_selected_group_chat.cpp
+        game/s2c/tell_undelivered.cpp
         game/s2c/0x0005_set_map.cpp
         game/s2c/0x0006_mass_delete_actor_start.cpp
         game/s2c/0x0007_delete_all_actors.cpp
@@ -74,6 +75,7 @@ target_sources(bahamut_common
         game/s2c/0x00e1_unknown_0xe1.cpp
         game/s2c/0x00e2_unknown_0xe2.cpp
         game/s2c/0x00e3_set_actor_quest_graphic.cpp
+        game/s2c/0x00e4_set_sheathed_weapon_hidden.cpp
         game/s2c/0x00e5_start_countdown.cpp
         game/s2c/0x012e_set_talk_event_condition.cpp
         game/s2c/0x012f_kick_event.cpp

@@ -1074,6 +1074,8 @@ AirshipRepositoryResult MapRuntimeMovement::EnsureAirshipRecovered(std::uint32_t
     {
         projected.emplace(*session);
         ApplyAirshipInventory(*projected->character, *result.character, reserved);
+        // A lost save reply may have cleared the allocation with its item debit.
+        projected->character->attributeAllocation = result.character->attributeAllocation;
         // Fenced recovery closes Trade before sending the inventory snapshot.
         for (auto& package : projected->character->itemPackages)
         {
@@ -1179,6 +1181,7 @@ AirshipRepositoryResult MapRuntimeMovement::EnsureAirshipRecovered(std::uint32_t
     applyStarterArcherArrowsMarker(*session->character, *result.character);
     if (projected)
     {
+        session->character->attributeAllocation      = projected->character->attributeAllocation;
         session->character->parameters               = projected->character->parameters;
         session->character->battleTemp               = projected->character->battleTemp;
         session->character->foodBonuses              = std::move(projected->character->foodBonuses);
@@ -1705,21 +1708,21 @@ bool MapRuntimeMovement::InviteTransportScene(
     {
         return false;
     }
-    // The notice kick needs the attendant's matching condition and a bound director, then a leading True.
+    // The notice kick needs a bound director and a leading True. The attendant's actor class registers the
+    // matching condition, which the client only takes before it binds the actor's script.
     // xivl-decomp:docs/event/kick-order-event-receiver.md
     std::vector<std::uint8_t> kickParams;
     protocol::game::support::AppendLuaBoolean(kickParams, true);
     protocol::game::support::AppendLuaEnd(kickParams);
     const auto director   = runtime_.luaRuntime_->AirshipSceneDirectorActorId();
-    auto       condition  = runtime_.SetNoticeEventCondition(id, attendantActorId, receipt.eventName, 0, 0);
     auto       bind       = runtime_.ActorInstantiate(id, director, kAirshipSceneDirectorName, kAirshipSceneDirectorName);
     auto       invitation = runtime_.KickEvent(id, attendantActorId, receipt.eventName, receipt.eventType, kickParams);
-    if (!condition.Succeeded() || !bind.Succeeded() || !invitation.Succeeded())
+    if (!bind.Succeeded() || !invitation.Succeeded())
     {
         return false;
     }
     std::vector<protocol::SubPacket> sends;
-    for (auto* part : { &condition, &bind, &invitation })
+    for (auto* part : { &bind, &invitation })
     {
         for (auto& packet : part->clientSends)
         {

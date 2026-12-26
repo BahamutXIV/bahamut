@@ -8,6 +8,7 @@
 #include "map/map_runtime_movement.h"
 #include "map_runtime_tests_common.h"
 #include "settings.h"
+#include "zone/zone_in.h"
 
 #include <algorithm>
 #include <array>
@@ -891,6 +892,29 @@ TEST_CASE("Login runtime zero cost aetheryte warp recovers elapsed anima", "[map
     BAHAMUT_REQUIRE((saves.size() == 1 && bahamut::tests::harness::CharacterInterfaceDatabase::ParamAt<std::uint8_t>(saves[0], 0) == 4U && bahamut::tests::harness::CharacterInterfaceDatabase::ParamAt<std::uint32_t>(saves[0], 1) == base + bahamut::map::kCharacterAnimaRecoveryInterval), "a zero-cost teleport should persist the recovered anima once");
 }
 
+TEST_CASE("Login runtime aetheryte warp charges a Calamity camp only outside Calamity mode", "[map][map-runtime-world-manager]")
+{
+    const bool                 calamity = GENERATE(false, true);
+    ScopedTeleportAnimaSetting setting(true);
+    bahamut::map::MapSettings  settings = bahamut::map::ActiveMapSettings();
+    settings.calamityMode               = calamity;
+    bahamut::map::SetActiveMapSettings(settings);
+    bahamut::map::CharacterCore character = MakeCharacter(230U);
+    character.anima                       = 10U;
+    character.animaRecoveryTime           = AnimaTestNowSeconds() - 60U;
+    character.unlockedAetherytes          = { 1280032U };
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(std::move(character));
+
+    const AetheryteActionOutcome outcome = RunAetheryteAction(
+        MakeAetheryteWarp(1280032U),
+        { 230U, 170U },
+        MakeAetheryteSpawn(1280032U, 170U));
+
+    CHECK(outcome.result.Succeeded());
+    REQUIRE((outcome.session.has_value() && outcome.session->character.has_value()));
+    CHECK(outcome.session->character->anima == (calamity ? 10U : 4U));
+}
+
 TEST_CASE("Login runtime zero cost aetheryte commit failure restores stored anima", "[map][map-runtime-world-manager]")
 {
     ScopedTeleportAnimaSetting  setting(false);
@@ -1536,6 +1560,52 @@ TEST_CASE("Login runtime world manager release player miss echoes instead of abo
     BAHAMUT_REQUIRE(PayloadMatchesString(result.clientSends[*firstEchoIndex], bahamut::protocol::map::kSendMessageTextOffset, "unable to find player"), "login Lua release-player-miss should echo unable to find player");
     BAHAMUT_REQUIRE(secondEchoIndex.has_value(), "login Lua release-player-miss should still run the second queued action");
     BAHAMUT_REQUIRE(PayloadMatchesString(result.clientSends[*secondEchoIndex], bahamut::protocol::map::kSendMessageTextOffset, "unable to find player"), "login Lua release-player-miss should echo unable to find player for the second miss too");
+}
+
+TEST_CASE("Releasing a crafter clears the orb for a nearby peer", "[map][map-runtime-world-manager]")
+{
+    std::vector<bahamut::test::TestChar> characters;
+    for (const std::uint32_t characterId : { 0x100U, 0x200U, 0x300U })
+    {
+        auto character = MakeCharacter();
+        character.id   = characterId;
+        character.name = "ReleaseOrb" + std::to_string(characterId);
+        characters.push_back(bahamut::test::TestChar::Create(std::move(character)));
+    }
+    bahamut::map::ZoneRegistry     zoneRegistry = MakeZoneRegistry({ 23001 });
+    FakeMapLuaRuntime              luaRuntime;
+    bahamut::map::SeededMapRuntime runtime(zoneRegistry, luaRuntime);
+    for (const std::uint32_t sessionId : { 0x100U, 0x200U })
+    {
+        REQUIRE(runtime.ProcessSessionBegin({ sessionId, true }).Succeeded());
+        auto* session = runtime.Sessions().GetSession(sessionId);
+        REQUIRE((session != nullptr && session->character.has_value()));
+        session->zoneInComplete = true;
+        session->updatesLocked  = false;
+        REQUIRE(runtime.Players().AddOrMovePlayer(*session, bahamut::map::PlanLoginZoneIn(*session, zoneRegistry)).Succeeded());
+    }
+    auto* crafter              = runtime.Sessions().GetSession(0x100U);
+    crafter->currentEventOwner = bahamut::map::kStaticActorIdBase | 22001U;
+    crafter->currentEventName  = "commandRequest";
+    static_cast<void>(runtime.DrainPendingSessionSends(0x200U));
+
+    bahamut::map::MapLuaRuntimeAction release;
+    release.kind                 = bahamut::map::MapLuaRuntimeActionKind::WorldManagerReleasePlayer;
+    release.actorId              = 0x100U;
+    luaRuntime.runtimeActionHook = bahamut::map::MapLuaHookKind::OnLogin;
+    luaRuntime.runtimeActions    = { release };
+    const auto login             = BuildLanguageCodePacket(0x300U, 1);
+    REQUIRE(login.has_value());
+    const auto bytes = MakeStream({ *login });
+    REQUIRE(bytes.has_value());
+    REQUIRE(RunControlThenClientStream(runtime, runtime.ProcessSessionBegin({ 0x300U, true }), *bytes).Succeeded());
+
+    CHECK(runtime.Sessions().GetSession(0x100U)->currentEventOwner == 0U);
+    const auto peerSends = runtime.DrainPendingSessionSends(0x200U);
+    CHECK(std::count_if(peerSends.begin(), peerSends.end(), [](const auto& packet)
+                        {
+                            return packet.header.sourceId == 0x100U && HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorSubStat);
+                        }) == 1);
 }
 
 TEST_CASE("Login runtime routes Lua world manager local zone change entrance action", "[map][map-runtime-world-manager]")

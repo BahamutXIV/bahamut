@@ -4,6 +4,7 @@
 #include "harness/test_game_messages.h"
 #include "map_runtime_tests_common.h"
 
+#include <bit>
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
@@ -628,21 +629,21 @@ TEST_CASE("Login runtime Lua player add EXP crosses one level", "[map][map-runti
     const bahamut::map::MapSession* session = runtime.Sessions().GetSession(0x100);
 
     BAHAMUT_REQUIRE(result.Succeeded(), "AddExp level-up stream should process");
-    BAHAMUT_REQUIRE(result.clientSends.size() == 13, "AddExp level-up should ship level, the exp group, experience, growth, and attain packets");
+    BAHAMUT_REQUIRE(result.clientSends.size() == 15, "AddExp level-up should ship level, potencial, the exp group, experience, growth, and attain packets");
 
     const std::optional<PropertyView> skillPoint =
-        FindProperty(result.clientSends[9], "charaWork.battleSave.skillPoint[21]");
+        FindProperty(result.clientSends[11], "charaWork.battleSave.skillPoint[21]");
     const std::optional<PropertyView> mainSkillLevel =
-        FindProperty(result.clientSends[4], "charaWork.parameterSave.state_mainSkillLevel");
+        FindProperty(result.clientSends[5], "charaWork.parameterSave.state_mainSkillLevel");
     const std::optional<PropertyView> restRate =
-        FindProperty(result.clientSends[12], "playerWork.restBonusExpRate");
+        FindProperty(result.clientSends[14], "playerWork.restBonusExpRate");
     // C# LevelUp pairs the indexed skillLevel scalar with state_mainSkillLevel,
     // and the four charaWork/exp pages carry the array form behind it; which of
     // the two the client honours is unobserved, so both are asserted.
     const std::optional<PropertyView> scalarSkillLevel =
-        FindProperty(result.clientSends[4], "charaWork.battleSave.skillLevel[21]");
+        FindProperty(result.clientSends[5], "charaWork.battleSave.skillLevel[21]");
     std::size_t expPages = 0;
-    for (std::size_t index = 5; index < 9; ++index)
+    for (std::size_t index = 7; index < 11; ++index)
     {
         if (FindProperty(result.clientSends[index], "charaWork.battleSave.skillLevel").has_value() ||
             FindProperty(result.clientSends[index], "charaWork.battleSave.skillLevelCap").has_value())
@@ -650,7 +651,11 @@ TEST_CASE("Login runtime Lua player add EXP crosses one level", "[map][map-runti
             ++expPages;
         }
     }
-    constexpr std::size_t kThmLevelOffset = 6 + 2 * 21;
+    constexpr std::size_t             kThmLevelOffset = 6 + 2 * 21;
+    const std::optional<PropertyView> potencial =
+        FindProperty(result.clientSends[6], "charaWork.battleSave.potencial");
+    // Level 2 is a quarter of the way from base 1 at level 1 to base 2 at level 5.
+    BAHAMUT_REQUIRE((potencial.has_value() && ReadUInt32At(result.clientSends[6].payload, potencial->valueOffset) == std::bit_cast<std::uint32_t>(1.25F) && PayloadMatchesString(result.clientSends[6], potencial->valueOffset + potencial->size + 1, "charaWork/potencial")), "AddExp level-up should resend potencial under charaWork/potencial");
 
     BAHAMUT_REQUIRE((SavedClassExperienceCalls(characterInterface.db).size() == 1 && SavedClassExperienceCalls(characterInterface.db)[0].thm == 180), "AddExp level-up should persist the 180 carry-over skill points");
     BAHAMUT_REQUIRE((session != nullptr && session->character.has_value() && session->character->classExperience.thm == 180), "AddExp level-up should update in-memory carry-over");
@@ -658,24 +663,24 @@ TEST_CASE("Login runtime Lua player add EXP crosses one level", "[map][map-runti
     BAHAMUT_REQUIRE(SavedClassJobCalls(characterInterface.db).empty(), "AddExp level-up should not persist a derived level snapshot");
     BAHAMUT_REQUIRE((session != nullptr && session->character.has_value() && session->character->classLevels.thm == 2), "AddExp level-up should update in-memory class level");
     BAHAMUT_REQUIRE((session != nullptr && session->character.has_value() && session->character->parameters.mainSkillLevel == 2), "AddExp level-up should update in-memory mainSkillLevel so the damage formula scales");
-    BAHAMUT_REQUIRE((skillPoint.has_value() && ReadUInt32At(result.clientSends[9].payload, skillPoint->valueOffset) == 180U), "AddExp level-up skillPoint prop should carry the carry-over");
-    BAHAMUT_REQUIRE((HasOpcode(result.clientSends[10], bahamut::protocol::MapServerOpcode::CommandResultX01) && ReadUInt16At(result.clientSends[10].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == 250), "AddExp level-up earn row should carry the applied gain");
-    BAHAMUT_REQUIRE(HasOpcode(result.clientSends[4], bahamut::protocol::MapServerOpcode::SetActorProperty), "AddExp level-up level packet should be a SetActorProperty");
-    BAHAMUT_REQUIRE((scalarSkillLevel.has_value() && ReadUInt16At(result.clientSends[4].payload, scalarSkillLevel->valueOffset) == 2), "AddExp level-up should send the scalar skillLevel C# pairs with state_mainSkillLevel");
+    BAHAMUT_REQUIRE((skillPoint.has_value() && ReadUInt32At(result.clientSends[11].payload, skillPoint->valueOffset) == 180U), "AddExp level-up skillPoint prop should carry the carry-over");
+    BAHAMUT_REQUIRE((HasOpcode(result.clientSends[12], bahamut::protocol::MapServerOpcode::CommandResultX01) && ReadUInt16At(result.clientSends[12].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == 250), "AddExp level-up earn row should carry the applied gain");
+    BAHAMUT_REQUIRE(HasOpcode(result.clientSends[5], bahamut::protocol::MapServerOpcode::SetActorProperty), "AddExp level-up level packet should be a SetActorProperty");
+    BAHAMUT_REQUIRE((scalarSkillLevel.has_value() && ReadUInt16At(result.clientSends[5].payload, scalarSkillLevel->valueOffset) == 2), "AddExp level-up should send the scalar skillLevel C# pairs with state_mainSkillLevel");
     BAHAMUT_REQUIRE(expPages == bahamut::map::kCharaExperiencePageCount, "AddExp level-up should push the whole charaWork/exp group behind the level property");
-    BAHAMUT_REQUIRE(ReadUInt16At(result.clientSends[5].payload, kThmLevelOffset) == 2, "AddExp level-up exp group should carry the new level in the class slot");
-    BAHAMUT_REQUIRE((mainSkillLevel.has_value() && ReadUInt16At(result.clientSends[4].payload, mainSkillLevel->valueOffset) == 2), "AddExp level-up should carry state_mainSkillLevel == 2");
-    BAHAMUT_REQUIRE((mainSkillLevel.has_value() && PayloadMatchesString(result.clientSends[4], mainSkillLevel->valueOffset + mainSkillLevel->size + 1, "charaWork/stateForAll")), "AddExp level-up level prop should target charaWork/stateForAll");
+    BAHAMUT_REQUIRE(ReadUInt16At(result.clientSends[7].payload, kThmLevelOffset) == 2, "AddExp level-up exp group should carry the new level in the class slot");
+    BAHAMUT_REQUIRE((mainSkillLevel.has_value() && ReadUInt16At(result.clientSends[5].payload, mainSkillLevel->valueOffset) == 2), "AddExp level-up should carry state_mainSkillLevel == 2");
+    BAHAMUT_REQUIRE((mainSkillLevel.has_value() && PayloadMatchesString(result.clientSends[5], mainSkillLevel->valueOffset + mainSkillLevel->size + 1, "charaWork/stateForAll")), "AddExp level-up level prop should target charaWork/stateForAll");
     BAHAMUT_REQUIRE(FindProperty(result.clientSends[1], "charaWork.battleTemp.generalParameter[3]").has_value(), "AddExp level-up should project derived attributes");
     BAHAMUT_REQUIRE(FindProperty(result.clientSends[2], "charaWork.battleTemp.generalParameter[18]").has_value(), "AddExp level-up should project Defense");
     BAHAMUT_REQUIRE(FindProperty(result.clientSends[3], "charaWork.battleTemp.generalParameter[29]").has_value(), "AddExp level-up should refresh crafting and gathering stats");
-    BAHAMUT_REQUIRE(HasOpcode(result.clientSends[11], bahamut::protocol::MapServerOpcode::CommandResultX01), "AddExp level-up should send the attain-level CommandResultX01 row");
-    BAHAMUT_REQUIRE(ReadUInt16At(result.clientSends[11].payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == 33909, "AddExp level-up attain row should carry text id 33909");
-    BAHAMUT_REQUIRE(ReadUInt16At(result.clientSends[11].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == 2, "AddExp level-up attain row should carry the new level");
-    BAHAMUT_REQUIRE(ReadUInt8At(result.clientSends[11].payload, bahamut::protocol::map::kCommandResultX01HitNumOffset) == 1, "AddExp level-up attain row should carry hitNum 1");
-    BAHAMUT_REQUIRE(ReadUInt32At(result.clientSends[11].payload, bahamut::protocol::map::kCommandResultAnimationOffset) == 0x7C000062U, "AddExp level-up attain row should carry the no-motion message animation");
+    BAHAMUT_REQUIRE(HasOpcode(result.clientSends[13], bahamut::protocol::MapServerOpcode::CommandResultX01), "AddExp level-up should send the attain-level CommandResultX01 row");
+    BAHAMUT_REQUIRE(ReadUInt16At(result.clientSends[13].payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == 33909, "AddExp level-up attain row should carry text id 33909");
+    BAHAMUT_REQUIRE(ReadUInt16At(result.clientSends[13].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == 2, "AddExp level-up attain row should carry the new level");
+    BAHAMUT_REQUIRE(ReadUInt8At(result.clientSends[13].payload, bahamut::protocol::map::kCommandResultX01HitNumOffset) == 1, "AddExp level-up attain row should carry hitNum 1");
+    BAHAMUT_REQUIRE(ReadUInt32At(result.clientSends[13].payload, bahamut::protocol::map::kCommandResultAnimationOffset) == 0x7C000062U, "AddExp level-up attain row should carry the no-motion message animation");
     BAHAMUT_REQUIRE((session != nullptr && session->charaExperienceStep == 0 && session->charaExperiencePosition == 0), "AddExp level-up should rewind the client's exp paging cursor");
-    BAHAMUT_REQUIRE((restRate.has_value() && PayloadMatchesString(result.clientSends[12], restRate->valueOffset + sizeof(float) + 1, "playerWork/expBonus")), "AddExp level-up should publish the rested rate under playerWork/expBonus");
+    BAHAMUT_REQUIRE((restRate.has_value() && PayloadMatchesString(result.clientSends[14], restRate->valueOffset + sizeof(float) + 1, "playerWork/expBonus")), "AddExp level-up should publish the rested rate under playerWork/expBonus");
 }
 
 TEST_CASE("Level changes publish main skill level to visible peer", "[map][map-runtime-quest]")
@@ -704,15 +709,23 @@ TEST_CASE("Level changes publish main skill level to visible peer", "[map][map-r
     const auto update = BuildEventUpdatePacket(0x100, 0x200, 0x400, 0x500, 0, 2, { 0x0F });
     REQUIRE(update.has_value());
 
-    const auto peerLevel = [&]() -> std::optional<std::uint16_t>
+    std::vector<std::uint32_t> peerPotencials;
+    const auto                 peerLevel = [&]() -> std::optional<std::uint16_t>
     {
         std::optional<std::uint16_t> level;
+        peerPotencials.clear();
         for (const auto& packet : runtime.ProcessDrainPendingSends(0x200).clientSends)
         {
             const auto property = FindProperty(packet, "charaWork.parameterSave.state_mainSkillLevel");
             if (property.has_value() && packet.header.sourceId == 0x100)
             {
                 level = ReadUInt16At(packet.payload, property->valueOffset);
+            }
+            const auto potencial = FindProperty(packet, "charaWork.battleSave.potencial");
+            if (potencial.has_value() && packet.header.sourceId == 0x100 &&
+                PayloadMatchesString(packet, potencial->valueOffset + potencial->size + 1, "charaWork/potencial"))
+            {
+                peerPotencials.push_back(ReadUInt32At(packet.payload, potencial->valueOffset));
             }
         }
         return level;
@@ -731,6 +744,7 @@ TEST_CASE("Level changes publish main skill level to visible peer", "[map][map-r
     const auto afterLevelUp = peerLevel();
     REQUIRE(afterLevelUp.has_value());
     CHECK(*afterLevelUp == 2);
+    CHECK(peerPotencials == std::vector{ std::bit_cast<std::uint32_t>(1.25F) });
 
     MapLuaRuntimeAction changeClass;
     changeClass.kind          = MapLuaRuntimeActionKind::PlayerSetClassJob;
@@ -739,6 +753,7 @@ TEST_CASE("Level changes publish main skill level to visible peer", "[map][map-r
     const auto afterClassSwap = peerLevel();
     REQUIRE(afterClassSwap.has_value());
     CHECK(*afterClassSwap == 5);
+    CHECK(peerPotencials == std::vector{ std::bit_cast<std::uint32_t>(2.0F) });
 }
 
 TEST_CASE("Login runtime Lua player add EXP crosses multiple levels", "[map][map-runtime-quest]")
@@ -774,16 +789,16 @@ TEST_CASE("Login runtime Lua player add EXP crosses multiple levels", "[map][map
     const bahamut::map::MapSession* session = runtime.Sessions().GetSession(0x100);
 
     BAHAMUT_REQUIRE(result.Succeeded(), "AddExp multi-level stream should process");
-    BAHAMUT_REQUIRE(result.clientSends.size() == 15, "AddExp multi-level should ship growth, the exp group, and one attain row per crossed level");
+    BAHAMUT_REQUIRE(result.clientSends.size() == 17, "AddExp multi-level should ship growth, the exp group, and one attain row per crossed level");
 
     BAHAMUT_REQUIRE((SavedClassExperienceCalls(characterInterface.db).size() == 1 && SavedClassExperienceCalls(characterInterface.db)[0].thm == 0), "AddExp multi-level should persist zero carry-over");
     BAHAMUT_REQUIRE((SavedClassLevelsCalls(characterInterface.db).size() == 1 && SavedClassLevelsCalls(characterInterface.db)[0].thm == 4), "AddExp multi-level should persist level 4");
     BAHAMUT_REQUIRE(SavedClassJobCalls(characterInterface.db).empty(), "AddExp multi-level should not persist a derived level snapshot");
     BAHAMUT_REQUIRE((session != nullptr && session->character.has_value() && session->character->classLevels.thm == 4), "AddExp multi-level should update in-memory class level to 4");
     BAHAMUT_REQUIRE((session != nullptr && session->character.has_value() && session->character->parameters.mainSkillLevel == 4), "AddExp multi-level should update in-memory mainSkillLevel to 4");
-    BAHAMUT_REQUIRE((HasOpcode(result.clientSends[11], bahamut::protocol::MapServerOpcode::CommandResultX01) && ReadUInt16At(result.clientSends[11].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == 2), "AddExp multi-level first attain row should be level 2 (oldest first)");
-    BAHAMUT_REQUIRE((HasOpcode(result.clientSends[12], bahamut::protocol::MapServerOpcode::CommandResultX01) && ReadUInt16At(result.clientSends[12].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == 3), "AddExp multi-level second attain row should be level 3");
-    BAHAMUT_REQUIRE((HasOpcode(result.clientSends[13], bahamut::protocol::MapServerOpcode::CommandResultX01) && ReadUInt16At(result.clientSends[13].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == 4), "AddExp multi-level third attain row should be level 4");
+    BAHAMUT_REQUIRE((HasOpcode(result.clientSends[13], bahamut::protocol::MapServerOpcode::CommandResultX01) && ReadUInt16At(result.clientSends[13].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == 2), "AddExp multi-level first attain row should be level 2 (oldest first)");
+    BAHAMUT_REQUIRE((HasOpcode(result.clientSends[14], bahamut::protocol::MapServerOpcode::CommandResultX01) && ReadUInt16At(result.clientSends[14].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == 3), "AddExp multi-level second attain row should be level 3");
+    BAHAMUT_REQUIRE((HasOpcode(result.clientSends[15], bahamut::protocol::MapServerOpcode::CommandResultX01) && ReadUInt16At(result.clientSends[15].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == 4), "AddExp multi-level third attain row should be level 4");
 }
 
 TEST_CASE("Login runtime Lua player add EXP level up grants command", "[map][map-runtime-quest]")
@@ -826,27 +841,27 @@ TEST_CASE("Login runtime Lua player add EXP level up grants command", "[map][map
     const bahamut::map::MapSession* session = runtime.Sessions().GetSession(0x100);
 
     BAHAMUT_REQUIRE(result.Succeeded(), "AddExp grant stream should process");
-    BAHAMUT_REQUIRE(result.clientSends.size() == 16, "AddExp grant should ship hotbar, level, the exp group, experience, growth, attain, and learn packets");
+    BAHAMUT_REQUIRE(result.clientSends.size() == 18, "AddExp grant should ship hotbar, level, potencial, the exp group, experience, growth, attain, and learn packets");
 
     const std::uint32_t packedCommand =
         bahamut::map::kCharacterHotbarCommandPrefix | kThmLevel2Command;
     const std::optional<PropertyView> command =
-        FindProperty(result.clientSends[4], "charaWork.command[32]");
+        FindProperty(result.clientSends[5], "charaWork.command[32]");
     const std::optional<PropertyView> recast =
-        FindProperty(result.clientSends[5], "charaWork.parameterSave.commandSlot_recastTime[0]");
+        FindProperty(result.clientSends[6], "charaWork.parameterSave.commandSlot_recastTime[0]");
     const std::optional<PropertyView> mainSkillLevel =
-        FindProperty(result.clientSends[6], "charaWork.parameterSave.state_mainSkillLevel");
+        FindProperty(result.clientSends[7], "charaWork.parameterSave.state_mainSkillLevel");
     const std::optional<PropertyView> skillPoint =
-        FindProperty(result.clientSends[11], "charaWork.battleSave.skillPoint[21]");
+        FindProperty(result.clientSends[13], "charaWork.battleSave.skillPoint[21]");
 
-    BAHAMUT_REQUIRE((command.has_value() && ReadUInt32At(result.clientSends[4].payload, command->valueOffset) == packedCommand), "AddExp grant should push the masked command into hotbar slot 0 (commandBorder+0 == 32)");
-    BAHAMUT_REQUIRE((recast.has_value() && ReadUInt32At(result.clientSends[5].payload, recast->valueOffset) == EquippedCommandCalls(characterInterface.db).front().recastTime), "AddExp grant commandDetailForSelf push should carry the persisted recast-end");
-    BAHAMUT_REQUIRE((mainSkillLevel.has_value() && ReadUInt16At(result.clientSends[6].payload, mainSkillLevel->valueOffset) == 2), "AddExp grant should carry state_mainSkillLevel == 2 after the hotbar pushes");
-    BAHAMUT_REQUIRE((skillPoint.has_value() && ReadUInt32At(result.clientSends[11].payload, skillPoint->valueOffset) == 180U), "AddExp grant skillPoint prop should carry the 180 carry-over");
-    BAHAMUT_REQUIRE((HasOpcode(result.clientSends[12], bahamut::protocol::MapServerOpcode::CommandResultX01) && ReadUInt16At(result.clientSends[12].payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == 33940), "AddExp grant earn row should carry the Thaumaturge exp text id");
-    BAHAMUT_REQUIRE((ReadUInt16At(result.clientSends[13].payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == 33909 && ReadUInt16At(result.clientSends[13].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == 2), "AddExp grant attain row should be 33909 level 2");
-    BAHAMUT_REQUIRE((ReadUInt16At(result.clientSends[14].payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == 33926 && ReadUInt16At(result.clientSends[14].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == kThmLevel2Command), "AddExp grant learn row should be 33926 with amount == command id");
-    BAHAMUT_REQUIRE((ReadUInt32At(result.clientSends[12].payload, bahamut::protocol::map::kCommandResultAnimationOffset) == 0x7C000062U && ReadUInt32At(result.clientSends[13].payload, bahamut::protocol::map::kCommandResultAnimationOffset) == 0x7C000062U && ReadUInt32At(result.clientSends[14].payload, bahamut::protocol::map::kCommandResultAnimationOffset) == 0x7C000062U), "AddExp grant earn, attain and learn rows should carry the no-motion message animation");
+    BAHAMUT_REQUIRE((command.has_value() && ReadUInt32At(result.clientSends[5].payload, command->valueOffset) == packedCommand), "AddExp grant should push the masked command into hotbar slot 0 (commandBorder+0 == 32)");
+    BAHAMUT_REQUIRE((recast.has_value() && ReadUInt32At(result.clientSends[6].payload, recast->valueOffset) == EquippedCommandCalls(characterInterface.db).front().recastTime), "AddExp grant commandDetailForSelf push should carry the persisted recast-end");
+    BAHAMUT_REQUIRE((mainSkillLevel.has_value() && ReadUInt16At(result.clientSends[7].payload, mainSkillLevel->valueOffset) == 2), "AddExp grant should carry state_mainSkillLevel == 2 after the hotbar pushes");
+    BAHAMUT_REQUIRE((skillPoint.has_value() && ReadUInt32At(result.clientSends[13].payload, skillPoint->valueOffset) == 180U), "AddExp grant skillPoint prop should carry the 180 carry-over");
+    BAHAMUT_REQUIRE((HasOpcode(result.clientSends[14], bahamut::protocol::MapServerOpcode::CommandResultX01) && ReadUInt16At(result.clientSends[14].payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == 33940), "AddExp grant earn row should carry the Thaumaturge exp text id");
+    BAHAMUT_REQUIRE((ReadUInt16At(result.clientSends[15].payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == 33909 && ReadUInt16At(result.clientSends[15].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == 2), "AddExp grant attain row should be 33909 level 2");
+    BAHAMUT_REQUIRE((ReadUInt16At(result.clientSends[16].payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == 33926 && ReadUInt16At(result.clientSends[16].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == kThmLevel2Command), "AddExp grant learn row should be 33926 with amount == command id");
+    BAHAMUT_REQUIRE((ReadUInt32At(result.clientSends[14].payload, bahamut::protocol::map::kCommandResultAnimationOffset) == 0x7C000062U && ReadUInt32At(result.clientSends[15].payload, bahamut::protocol::map::kCommandResultAnimationOffset) == 0x7C000062U && ReadUInt32At(result.clientSends[16].payload, bahamut::protocol::map::kCommandResultAnimationOffset) == 0x7C000062U), "AddExp grant earn, attain and learn rows should carry the no-motion message animation");
     BAHAMUT_REQUIRE((EquippedCommandCalls(characterInterface.db).size() == 1 && EquippedCommandCalls(characterInterface.db)[0].characterId == 0x100 && EquippedCommandCalls(characterInterface.db)[0].classId == 22 && EquippedCommandCalls(characterInterface.db)[0].hotbarSlot == 0 && EquippedCommandCalls(characterInterface.db)[0].commandId == kThmLevel2Command), "AddExp grant should persist EquipCommand for character 0x100 class 22 slot 0");
     BAHAMUT_REQUIRE((EquippedCommandCalls(characterInterface.db).size() == 1 && EquippedCommandCalls(characterInterface.db)[0].recastTime != 0), "AddExp grant should persist a nonzero recast-end so the fresh skill starts cooling");
     BAHAMUT_REQUIRE((session != nullptr && session->character.has_value() && session->character->hotbar.entries.size() == 1 && session->character->hotbar.entries[0].hotbarSlot == 0 && session->character->hotbar.entries[0].commandId == kThmLevel2Command && session->character->hotbar.entries[0].recastTime == EquippedCommandCalls(characterInterface.db).front().recastTime), "AddExp grant should mirror the equip in the in-memory hotbar with the persisted recast-end");
@@ -942,7 +957,7 @@ TEST_CASE("Login runtime Lua player add EXP full bar learns without equip", "[ma
         *bytes);
 
     BAHAMUT_REQUIRE(result.Succeeded(), "AddExp full-bar stream should process");
-    BAHAMUT_REQUIRE(result.clientSends.size() == 15, "AddExp full-bar should ship level, the exp group, experience, growth, the acquired byte, attain, and learn packets");
+    BAHAMUT_REQUIRE(result.clientSends.size() == 17, "AddExp full-bar should ship level, potencial, the exp group, experience, growth, the acquired byte, attain, and learn packets");
 
     bool anyCommandPush = false;
     for (const bahamut::protocol::SubPacket& packet : result.clientSends)
@@ -955,8 +970,8 @@ TEST_CASE("Login runtime Lua player add EXP full bar learns without equip", "[ma
 
     BAHAMUT_REQUIRE(EquippedCommandCalls(characterInterface.db).empty(), "a full hotbar should never persist an EquipCommand");
     BAHAMUT_REQUIRE(!anyCommandPush, "a full hotbar should push no charaWork.command hotbar-slot update");
-    BAHAMUT_REQUIRE((ReadUInt16At(result.clientSends[12].payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == 33909 && ReadUInt16At(result.clientSends[12].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == 2), "AddExp full-bar attain row should be 33909 level 2");
-    BAHAMUT_REQUIRE((ReadUInt16At(result.clientSends[13].payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == 33926 && ReadUInt16At(result.clientSends[13].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == kThmLevel2Command), "AddExp full-bar should still emit the 33926 learn row");
+    BAHAMUT_REQUIRE((ReadUInt16At(result.clientSends[14].payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == 33909 && ReadUInt16At(result.clientSends[14].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == 2), "AddExp full-bar attain row should be 33909 level 2");
+    BAHAMUT_REQUIRE((ReadUInt16At(result.clientSends[15].payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == 33926 && ReadUInt16At(result.clientSends[15].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == kThmLevel2Command), "AddExp full-bar should still emit the 33926 learn row");
 }
 
 TEST_CASE("Login runtime Lua player add EXP write failure learns without equip", "[map][map-runtime-quest]")
@@ -1042,17 +1057,19 @@ TEST_CASE("Login runtime Lua player set bonus point allocation persists and upda
 
     const auto&                       save = observation.saves.front();
     const std::optional<PropertyView> remain =
-        observation.result.clientSends.size() >= 2
-            ? FindProperty(observation.result.clientSends[1], "playerWork.isRemainBonusPoint")
+        observation.result.clientSends.size() >= 5
+            ? FindProperty(observation.result.clientSends[4], "playerWork.isRemainBonusPoint")
             : std::nullopt;
     BAHAMUT_REQUIRE(save.params.size() == 14, "PlayerSetBonusPointAllocation valid save should bind insert and update values");
     BAHAMUT_REQUIRE((ParamAs<std::uint32_t>(save.params[0]) == 0x100 && ParamAs<std::uint8_t>(save.params[1]) == 22), "PlayerSetBonusPointAllocation valid save should bind character and class");
     BAHAMUT_REQUIRE((ParamAs<std::uint32_t>(save.params[2]) == 2 && ParamAs<std::uint32_t>(save.params[3]) == 3 && ParamAs<std::uint32_t>(save.params[4]) == 1 && ParamAs<std::uint32_t>(save.params[5]) == 0 && ParamAs<std::uint32_t>(save.params[6]) == 0 && ParamAs<std::uint32_t>(save.params[7]) == 0), "PlayerSetBonusPointAllocation valid save should bind all spent values");
     BAHAMUT_REQUIRE((observation.allocation->strength == 2 && observation.allocation->vitality == 3 && observation.allocation->dexterity == 1 && observation.allocation->intelligence == 0 && observation.allocation->mind == 0 && observation.allocation->piety == 0), "PlayerSetBonusPointAllocation valid stream should update memory");
     BAHAMUT_REQUIRE((observation.parameters.has_value() && observation.parameters->strength == 51 && observation.parameters->vitality == 54 && observation.parameters->dexterity == 53), "PlayerSetBonusPointAllocation should recalculate derived attributes");
-    BAHAMUT_REQUIRE((observation.result.clientSends.size() == 4 && FindProperty(observation.result.clientSends[1], "charaWork.battleTemp.generalParameter[3]").has_value()), "PlayerSetBonusPointAllocation should project derived attributes");
+    BAHAMUT_REQUIRE((observation.result.clientSends.size() == 5 && FindProperty(observation.result.clientSends[1], "charaWork.battleTemp.generalParameter[3]").has_value()), "PlayerSetBonusPointAllocation should project derived attributes");
     BAHAMUT_REQUIRE(FindProperty(observation.result.clientSends[2], "charaWork.battleTemp.generalParameter[18]").has_value(), "PlayerSetBonusPointAllocation should project Defense");
-    BAHAMUT_REQUIRE((remain.has_value() && ReadUInt8At(observation.result.clientSends[1].payload, remain->valueOffset) == 1), "PlayerSetBonusPointAllocation with budget left should set isRemainBonusPoint 1");
+    BAHAMUT_REQUIRE((remain.has_value() && ReadUInt8At(observation.result.clientSends[4].payload, remain->valueOffset) == 1), "PlayerSetBonusPointAllocation with budget left should set isRemainBonusPoint 1");
+    BAHAMUT_REQUIRE(PayloadMatchesString(observation.result.clientSends[4], remain->valueOffset + remain->size + 1, "playerWork/consoleTray"), "isRemainBonusPoint should close under playerWork/consoleTray");
+    BAHAMUT_REQUIRE(!FindProperty(observation.result.clientSends[1], "playerWork.isRemainBonusPoint").has_value(), "the battleParameter group should not carry isRemainBonusPoint");
     BAHAMUT_REQUIRE(observation.deletes.empty(), "PlayerSetBonusPointAllocation valid stream should not delete");
 }
 
@@ -1067,11 +1084,12 @@ TEST_CASE("Login runtime Lua player set bonus point allocation full spend clears
         RunBonusPointRuntimeAction(std::move(character), action);
 
     BAHAMUT_REQUIRE(observation.result.Succeeded(), "PlayerSetBonusPointAllocation full-spend stream should process");
-    BAHAMUT_REQUIRE(observation.result.clientSends.size() == 4, "PlayerSetBonusPointAllocation full-spend stream should project attributes");
+    BAHAMUT_REQUIRE(observation.result.clientSends.size() == 5, "PlayerSetBonusPointAllocation full-spend stream should project attributes");
 
     const std::optional<PropertyView> remain = FindProperty(
-        observation.result.clientSends[1], "playerWork.isRemainBonusPoint");
-    BAHAMUT_REQUIRE((remain.has_value() && ReadUInt8At(observation.result.clientSends[1].payload, remain->valueOffset) == 0), "PlayerSetBonusPointAllocation with the whole budget spent should clear isRemainBonusPoint");
+        observation.result.clientSends[4], "playerWork.isRemainBonusPoint");
+    BAHAMUT_REQUIRE((remain.has_value() && ReadUInt8At(observation.result.clientSends[4].payload, remain->valueOffset) == 0), "PlayerSetBonusPointAllocation with the whole budget spent should clear isRemainBonusPoint");
+    BAHAMUT_REQUIRE(PayloadMatchesString(observation.result.clientSends[4], remain->valueOffset + remain->size + 1, "playerWork/consoleTray"), "a cleared isRemainBonusPoint should close under playerWork/consoleTray");
 }
 
 // The zone-in init stream carries the flag from the session budget, so a

@@ -2118,6 +2118,40 @@ class DbToolTests(unittest.TestCase):
             self.assertEqual(result, 1)
             self.assertIn("Could not determine", stdout.getvalue())
 
+    def test_transport_notice_migration_updates_only_rows_missing_their_scene(
+        self,
+    ) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "020_transport_scene_notices.py"
+        )
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.rows = {
+                    class_id: "{}" for _, ids in module.ROWS for class_id in ids
+                }
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if query.startswith("UPDATE"):
+                    self.rows[params[1]] = params[0]
+                elif query.startswith("SELECT event_conditions"):
+                    self.row = (self.rows[params[0]],)
+                else:
+                    self.row = (1,)
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        sql = (REPO_ROOT / "sql" / "actor_class.sql").read_text(encoding="utf-8")
+        for scene, _ in module.ROWS:
+            self.assertIn(module.CONDITIONS % scene, sql)
+
     def test_discover_migration_files_missing_dir_returns_empty(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             files = dbtool.DiscoverMigrationFiles(Path(temp_dir) / "nope")
@@ -2325,6 +2359,46 @@ class DbToolTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("`clear_seconds` int unsigned NOT NULL DEFAULT 0", sql)
+
+    def test_gear_visibility_migration_adds_missing_columns_once(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "017_chara_gear_visibility.py"
+        )
+
+        class _Cursor:
+            def __init__(self, columns: set[str]) -> None:
+                self.columns = set(columns)
+                self.altered: list[str] = []
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if query.startswith("ALTER TABLE"):
+                    self.altered.append(query)
+                    self.columns.add(query.split("ADD COLUMN `")[1].split("`")[0])
+                elif "information_schema.columns" in query:
+                    self.row = (1,) if params[1] in self.columns else None
+                else:
+                    self.row = (1,)
+
+            def fetchone(self):
+                return self.row
+
+        for present, expected in (({"gm_badge"}, 2), ({"gm_badge", "head_hidden"}, 1)):
+            cursor = _Cursor(present)
+            self.assertTrue(module.check_preconditions(cursor))
+            self.assertTrue(module.needs_to_run(cursor))
+            module.migrate(cursor, None)
+            self.assertEqual(len(cursor.altered), expected)
+            self.assertIn("AFTER `head_hidden`", cursor.altered[-1])
+            self.assertFalse(module.needs_to_run(cursor))
+
+        sql = (REPO_ROOT / "sql" / "chara.sql").read_text(encoding="utf-8")
+        self.assertIn(
+            "  `gm_badge` tinyint(1) unsigned NOT NULL DEFAULT 0,\n"
+            "  `head_hidden` tinyint(1) unsigned NOT NULL DEFAULT 0,\n"
+            "  `main_hand_hidden` tinyint(1) unsigned NOT NULL DEFAULT 0,\n",
+            sql,
+        )
 
     def test_support_area_radius_migration_updates_only_seeded_rows_once(self) -> None:
         path = REPO_ROOT / "tools" / "migrations" / "002_player_support_area_radius.py"
@@ -2793,6 +2867,37 @@ class DbToolTests(unittest.TestCase):
         expected.update({27277: 53, 27150: 768})
         self.assertEqual(dict(database.execute("SELECT * FROM actions")), expected)
 
+    def test_ko_status_loss_migration_matches_the_seeds(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT
+            / "tools"
+            / "migrations"
+            / "016_party_bonus_and_synthesis_support_ko_loss.py"
+        )
+        statuses = (REPO_ROOT / "sql" / "status_effects.sql").read_text(
+            encoding="utf-8"
+        )
+        for status_id, _, flags in module.STATUS_FLAGS:
+            row = re.search(rf"VALUES \({status_id}, '[^']+', (\d+),", statuses)
+            self.assertEqual(int(row.group(1)), flags, status_id)
+
+        database = sqlite3.connect(":memory:")
+        database.execute("CREATE TABLE status_effects (id INTEGER, flags INTEGER)")
+        for status_id, seeded, _ in module.STATUS_FLAGS:
+            database.execute(
+                "INSERT INTO status_effects VALUES (?, ?)", (status_id, seeded)
+            )
+        database.execute("UPDATE status_effects SET flags = 7 WHERE id = 223194")
+        cursor = database.cursor()
+
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        self.assertEqual(
+            dict(database.execute("SELECT * FROM status_effects")),
+            {223193: 8, 223194: 7, 230001: 1},
+        )
+
     def test_cone_angle_migration_matches_the_seeds(self) -> None:
         module = dbtool.LoadMigrationModule(
             REPO_ROOT / "tools" / "migrations" / "015_cone_angle_pi_fractions.py"
@@ -2834,6 +2939,64 @@ class DbToolTests(unittest.TestCase):
         self.assertEqual(cones[23123], 0.6666682)
         for action_id, angle in cones.items():
             self.assertTrue(0 < angle < 1, (action_id, angle))
+
+    def test_monster_command_migration_matches_the_seeds(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "019_monster_command_sheet_values.py"
+        )
+        columns = {"cast_time": 31, "tp_cost": 34}
+        seeded = {}
+        for line in (REPO_ROOT / "sql" / "actions.sql").read_text().splitlines():
+            prefix = "INSERT INTO `actions` VALUES ("
+            if line.startswith(prefix):
+                row = line[len(prefix) : line.rindex(")")].split(", ")
+                seeded[int(row[0])] = row
+        self.assertEqual(len(module.CHANGES), 44)
+        for action_id, column, previous, value in module.CHANGES:
+            self.assertEqual(int(seeded[action_id][columns[column]]), value)
+            self.assertNotEqual(previous, value)
+
+        database = sqlite3.connect(":memory:")
+        database.execute(
+            "CREATE TABLE actions (id INTEGER, cast_time INTEGER, tp_cost INTEGER)"
+        )
+        rows = {
+            action_id: {
+                column: int(seeded[action_id][index])
+                for column, index in columns.items()
+            }
+            for action_id, _, _, _ in module.CHANGES
+        }
+        for action_id, row in rows.items():
+            database.execute(
+                "INSERT INTO actions VALUES (?, ?, ?)",
+                (action_id, row["cast_time"], row["tp_cost"]),
+            )
+        cursor = database.cursor()
+        cursor.execute("SELECT * FROM actions ORDER BY id")
+        target = cursor.fetchall()
+        # The seed shape is the target shape.
+        self.assertFalse(module.needs_to_run(cursor))
+
+        for action_id, column, previous, _ in module.CHANGES:
+            database.execute(
+                f"UPDATE actions SET {column} = ? WHERE id = ?", (previous, action_id)
+            )
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        cursor.execute("SELECT * FROM actions ORDER BY id")
+        self.assertEqual(cursor.fetchall(), target)
+
+        database.execute("UPDATE actions SET cast_time = 1234 WHERE id = 28636")
+        database.execute("UPDATE actions SET tp_cost = 500 WHERE id = 23311")
+        database.execute("INSERT INTO actions VALUES (23002, 3000, 0)")
+        cursor.execute("SELECT * FROM actions ORDER BY id")
+        custom = cursor.fetchall()
+        self.assertFalse(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        cursor.execute("SELECT * FROM actions ORDER BY id")
+        self.assertEqual(cursor.fetchall(), custom)
 
     def test_load_migration_module_requires_all_four_functions(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:

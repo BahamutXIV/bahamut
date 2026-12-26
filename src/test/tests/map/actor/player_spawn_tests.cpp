@@ -1,9 +1,11 @@
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <algorithm>
 #include <array>
 #include <chrono>
 #include <cstdint>
+#include <iterator>
 #include <optional>
 #include <span>
 #include <string_view>
@@ -16,6 +18,7 @@
 #include "protocol/game/s2c/0x00ca_add_actor.h"
 #include "protocol/game/s2c/0x00ce_set_actor_position.h"
 #include "protocol/game/s2c/0x00d6_set_actor_appearance.h"
+#include "protocol/game/s2c/0x00e4_set_sheathed_weapon_hidden.h"
 #include "protocol/game/s2c/0x0134_set_actor_state.h"
 #include "protocol/game/s2c/0x013d_set_display_name.h"
 #include "protocol/game/s2c/0x0145_set_actor_icon.h"
@@ -761,7 +764,39 @@ TEST_CASE("Initial self spawn builds inn packets when requested", "[map][player-
     BAHAMUT_REQUIRE(PayloadMatchesString(cutsceneBook, bahamut::protocol::map::kSetCutsceneBookNpcNameOffset, "<Path Companion>"), "inn player spawn should fall back to the path companion name");
     BAHAMUT_REQUIRE((cutsceneBook.payload[4] == 1 && cutsceneBook.payload[6] == 1 && cutsceneBook.payload[7] == 1), "inn player spawn without a companion should ship the companion defaults");
     BAHAMUT_REQUIRE(HasOpcode(playerDream, bahamut::protocol::MapServerOpcode::SetPlayerDream), "inn player spawn should build SetPlayerDream");
-    BAHAMUT_REQUIRE((playerDream.payload[0] == 0x16 && playerDream.payload[1] == 3), "inn player spawn should write dream id and Limsa inn code");
+    BAHAMUT_REQUIRE((playerDream.payload[0] == 0x16 && playerDream.payload[1] == 3), "inn player spawn should write dream id and Ul'dah inn code");
+}
+
+TEST_CASE("Inn dream follows the inn room at the first self spawn only", "[map][player-spawn]")
+{
+    struct InnRoom
+    {
+        double       coordinate;
+        std::uint8_t code;
+    };
+
+    const InnRoom room  = GENERATE(InnRoom{ -160.0, 1 }, InnRoom{ 160.0, 2 }, InnRoom{ 0.0, 3 });
+    const bool    first = GENERATE(true, false);
+    CAPTURE(room.coordinate, first);
+
+    bahamut::map::CharacterCore character = MakeCharacter();
+    character.position.x                  = static_cast<decltype(character.position.x)>(room.coordinate);
+    character.position.z                  = static_cast<decltype(character.position.z)>(room.coordinate);
+    bahamut::map::PlayerSpawnContext context;
+    context.isInn            = true;
+    context.isFirstSelfSpawn = first;
+
+    const bahamut::map::PlayerSpawnPlan plan =
+        bahamut::map::BuildInitialSelfPlayerSpawnPlan(character, context);
+    REQUIRE(plan.Succeeded());
+    CHECK(HasEntryKind(plan, bahamut::map::PlayerSpawnEntryKind::SetCutsceneBookPacket));
+    REQUIRE(HasEntryKind(plan, bahamut::map::PlayerSpawnEntryKind::SetPlayerDreamPacket) == first);
+    if (first)
+    {
+        const bahamut::protocol::SubPacket& dream = *plan.entries[23].packet;
+        CHECK(dream.payload[0] == 0x16);
+        CHECK(dream.payload[1] == room.code);
+    }
 }
 
 TEST_CASE("Inn replay flags include only completed quests", "[map][player-spawn]")
@@ -874,6 +909,49 @@ TEST_CASE("Peer spawn plan preserves order", "[map][player-spawn]")
     {
         BAHAMUT_REQUIRE(plan.entries[index].kind == expectedOrder[index], "peer player spawn plan should preserve order");
         BAHAMUT_REQUIRE(plan.entries[index].HasPacket(), "peer player spawn plan should materialize every entry");
+    }
+}
+
+TEST_CASE("Self and peer spawns apply hidden gear", "[map][player-spawn]")
+{
+    constexpr std::size_t mainHand  = 5;
+    constexpr std::size_t head      = 12;
+    const auto            slotValue = [](const bahamut::map::PlayerSpawnEntry& entry, std::size_t slot)
+    {
+        return ReadUInt32At(*entry.packet, 0x08 + (slot * 8));
+    };
+
+    bahamut::map::CharacterCore character        = MakeCharacter();
+    character.appearance.appearanceIds[mainHand] = 0x50;
+    character.appearance.appearanceIds[head]     = 0x60;
+    for (const bool hidden : { false, true })
+    {
+        character.headHidden     = hidden;
+        character.mainHandHidden = hidden;
+        const std::array<bahamut::map::PlayerSpawnPlan, 2> plans{
+            bahamut::map::BuildInitialSelfPlayerSpawnPlan(character),
+            bahamut::map::BuildPeerPlayerSpawnPlan(character, {})
+        };
+        for (const bahamut::map::PlayerSpawnPlan& plan : plans)
+        {
+            REQUIRE(plan.Succeeded());
+            const auto appearance = std::find_if(plan.entries.begin(), plan.entries.end(), [](const auto& entry)
+                                                 {
+                                                     return entry.kind == bahamut::map::PlayerSpawnEntryKind::AppearancePacket;
+                                                 });
+            REQUIRE(appearance != plan.entries.end());
+            CHECK(slotValue(*appearance, head) == (hidden ? 0U : 0x60U));
+            CHECK(slotValue(*appearance, mainHand) == 0x50U);
+
+            CHECK(HasEntryKind(plan, bahamut::map::PlayerSpawnEntryKind::SheathedWeaponHiddenPacket) == hidden);
+            if (hidden)
+            {
+                const auto weapon = std::next(appearance);
+                REQUIRE(weapon->kind == bahamut::map::PlayerSpawnEntryKind::SheathedWeaponHiddenPacket);
+                CHECK(weapon->packet->payload[0] == bahamut::protocol::map::kSheathedWeaponHiddenKind);
+                CHECK(weapon->packet->payload[1] == 1);
+            }
+        }
     }
 }
 

@@ -2,7 +2,10 @@
 #include "player_titles.h"
 
 #include <algorithm>
+#include <array>
+#include <cstddef>
 #include <cstdint>
+#include <iterator>
 #include <memory>
 #include <optional>
 #include <string>
@@ -46,6 +49,30 @@ namespace
         rset.Get<std::uint32_t>("progress_flags")
     };
 }
+
+// One Behest at a camp marks its step. The other metas need the step's achievement complete.
+constexpr std::uint32_t kBehestEveryCampAchievementId = 1065;
+
+struct AchievementSteps
+{
+    std::uint32_t                 achievementId;
+    std::array<std::uint32_t, 21> steps;
+};
+
+// xivl-decomp:docs/script/achievement-reward-parents-and-list-steps.md#step-lists
+// The client lists 1065 by camp aetheryte. Its steps here are those camps' achievements.
+constexpr AchievementSteps kAchievementSteps[] = {
+    { 226, { 205, 210, 215, 220, 225 } },
+    { 237, { 231, 236 } },
+    { 238, { 226, 237 } },
+    { 279, { 243, 248, 253, 258, 263, 268, 273, 278 } },
+    { 295, { 284, 289, 294 } },
+    { kBehestEveryCampAchievementId, { 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1075, 1076, 1077, 1078, 1079, 1080, 1082, 1083, 1084, 1085, 1086, 1087, 1088 } },
+    { 1073, { 1066, 1067, 1068, 1069, 1070, 1071, 1072 } },
+    { 1081, { 1074, 1075, 1076, 1077, 1078, 1079, 1080 } },
+    { 1089, { 1082, 1083, 1084, 1085, 1086, 1087, 1088 } },
+    { 1090, { 1073, 1081, 1089 } },
+};
 
 } // namespace
 
@@ -138,6 +165,42 @@ std::optional<std::vector<std::uint32_t>> GetCompletedAchievementIds(std::uint32
         return std::nullopt;
     }
     return makeUInt32List(*rset, "achievement_id");
+}
+
+std::optional<std::uint32_t> GetAchievementStepMask(
+    std::uint32_t characterId,
+    std::uint32_t achievementId)
+{
+    const auto meta = std::find_if(std::begin(kAchievementSteps), std::end(kAchievementSteps), [&](const auto& row)
+                                   {
+                                       return row.achievementId == achievementId;
+                                   });
+    if (meta == std::end(kAchievementSteps))
+    {
+        return 0;
+    }
+
+    const std::string_view         sql  = achievementId == kBehestEveryCampAchievementId ? kGetStartedAchievementIdsSql : kGetCompletedAchievementIdsSql;
+    std::unique_ptr<db::ResultSet> rset = db::PreparedStmt(std::string(sql), characterId);
+    if (rset == nullptr)
+    {
+        return std::nullopt;
+    }
+    const auto done = makeUInt32List(*rset, "achievement_id");
+    if (!done)
+    {
+        return std::nullopt;
+    }
+
+    std::uint32_t mask = 0;
+    for (std::size_t index = 0; index < meta->steps.size() && meta->steps[index] != 0; ++index)
+    {
+        if (std::find(done->begin(), done->end(), meta->steps[index]) != done->end())
+        {
+            mask |= 1U << index;
+        }
+    }
+    return mask;
 }
 
 } // namespace bahamut::map

@@ -3,6 +3,7 @@
 #include "harness/level_growth_harness.h"
 #include "harness/require.h"
 #include "harness/starter_actions.h"
+#include "harness/test_application.h"
 #include "inventory/armoire_persistence.h"
 #include "map/map_runtime_inventory.h"
 #include "map/map_runtime_movement.h"

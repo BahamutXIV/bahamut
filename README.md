@@ -122,3 +122,30 @@ The following files are **not** updated when syncing from upstream:
 
 ```bash
 git sync-upstream
+
+
+
+##Build to transfer and docker load on a Server:
+# 
+# # Build
+DOCKER_BUILDKIT=1 docker compose -f docker-compose.yml build
+
+# Save
+docker save \
+  bahamut-auth:latest \
+  bahamut-lobby:latest \
+  bahamut-world:latest \
+  bahamut-map:latest \
+  bahamut-tools:latest \
+  -o bahamut-images.tar
+
+  Gotcha: docker compose build tags images as <project>-<service> (e.g. bahamut-auth). The db-init service gets tagged as bahamut-db-init, not bahamut-tools. If your compose references bahamut-tools for both db-init and tools, re-tag before saving:
+
+docker tag bahamut-db-init:latest bahamut-tools:latest
+
+2. Transfer to NAS
+scp bahamut-images.tar admin@192.168.1.76:/volume1/docker/bahamut/
+
+3. Load Images on NAS
+sudo docker load -i /volume1/docker/bahamut/bahamut-images.tar
+sudo docker images | grep bahamut

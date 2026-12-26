@@ -1,6 +1,8 @@
 #include "achievement_data.h"
 #include "player_titles.h"
 
+#include "achievement_category.h"
+
 #include <algorithm>
 #include <array>
 #include <cstddef>
@@ -165,6 +167,41 @@ std::optional<std::vector<std::uint32_t>> GetCompletedAchievementIds(std::uint32
         return std::nullopt;
     }
     return makeUInt32List(*rset, "achievement_id");
+}
+
+AchievementRewardResult GetUnclaimedAchievementReward(
+    std::uint32_t characterId,
+    std::uint32_t categoryId)
+{
+    std::unique_ptr<db::ResultSet> master = db::PreparedStmt(std::string(kGetCompletedAchievementIdsSql), characterId);
+    if (master == nullptr)
+    {
+        return {};
+    }
+    const auto completed = makeUInt32List(*master, "achievement_id");
+    if (!completed)
+    {
+        return {};
+    }
+    if (std::find(completed->begin(), completed->end(), categoryId) == completed->end())
+    {
+        return { true, std::nullopt };
+    }
+
+    std::unique_ptr<db::ResultSet> rset = db::PreparedStmt(std::string(kGetUnclaimedAchievementRewardsSql), characterId);
+    if (rset == nullptr)
+    {
+        return {};
+    }
+    while (rset->Next())
+    {
+        const auto achievementId = rset->Get<std::uint32_t>("achievement_id");
+        if (AchievementCategory(achievementId) == categoryId)
+        {
+            return { true, AchievementReward{ achievementId, rset->Get<std::uint32_t>("item_id") } };
+        }
+    }
+    return { true, std::nullopt };
 }
 
 std::optional<std::uint32_t> GetAchievementStepMask(

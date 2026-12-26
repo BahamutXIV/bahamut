@@ -202,6 +202,12 @@ constexpr std::string_view kGuildleveWorkInfoTarget = "work/info";
     return protocol::map::MakeSetActorPropertyByte(hash::MurmurHash2("work.detectNumber"), number);
 }
 
+// xivl-client-scripts:docs/guildleve-objective-rows-by-director.md, Row 5.
+[[nodiscard]] protocol::map::SetActorPropertyValue SearchNumberValue(std::uint8_t number)
+{
+    return protocol::map::MakeSetActorPropertyByte(hash::MurmurHash2("work.searchNumber"), number);
+}
+
 [[nodiscard]] std::array<protocol::map::SetActorPropertyValue, 2> RoundCountValues(const MapDirectorState::Guildleve::RoundCount& count)
 {
     return { protocol::map::MakeSetActorPropertyByte(hash::MurmurHash2("work.roundNumber"), count.passed),
@@ -223,6 +229,10 @@ BuildGuildleveWorkInfoValues(const MapDirectorState::Guildleve& guildleve)
     if (guildleve.detectNumber)
     {
         values.push_back(DetectNumberValue(*guildleve.detectNumber));
+    }
+    if (guildleve.searchNumber)
+    {
+        values.push_back(SearchNumberValue(*guildleve.searchNumber));
     }
     if (guildleve.roundCount)
     {
@@ -916,7 +926,7 @@ bool MapRuntime::SyncGuildleveParticipants(MapSession& owner, MapContentAreaStat
             }
         }
         const bool infoChanged    = held->guildleveCacheDirty || previous.aimNum != next.aimNum || previous.aimNumNow != next.aimNumNow || previous.uiState != next.uiState;
-        const bool rowFiveChanged = held->guildleveCacheDirty || previous.detectNumber != next.detectNumber || previous.roundCount != next.roundCount || previous.defenseClock != next.defenseClock;
+        const bool rowFiveChanged = held->guildleveCacheDirty || previous.detectNumber != next.detectNumber || previous.searchNumber != next.searchNumber || previous.roundCount != next.roundCount || previous.defenseClock != next.defenseClock;
         const bool markersChanged = held->guildleveCacheDirty || !std::equal(previous.markers.begin(), previous.markers.end(), next.markers.begin(), [](const auto& left, const auto& right)
                                                                              {
                                                                                  return left.x == right.x && left.y == right.y && left.z == right.z;
@@ -3736,7 +3746,7 @@ bool MapRuntime::ApplyLuaGuildleveUpdateWork(
     const auto [first, second] = action.guildleveWork;
     // Withdrawing the content command stays allowed once the leve has ended, so its cleanup can run.
     const bool withdraw = action.guildleveIndex == 0 && first == 0;
-    if (director == nullptr || action.guildleveIndex > 3 ||
+    if (director == nullptr || action.guildleveIndex > 4 ||
         (!withdraw && (director->guildleve->phase != MapDirectorState::Guildleve::Phase::Started || director->guildleve->pendingTerminalJournal)))
     {
         return FailLuaAction(result, status, "DirectorUpdateGuildleveWork");
@@ -3756,6 +3766,13 @@ bool MapRuntime::ApplyLuaGuildleveUpdateWork(
         target                            = kGuildleveWorkInfoTarget;
         director->guildleve->detectNumber = static_cast<std::uint8_t>(std::min<std::uint32_t>(first, 255));
         values.push_back(DetectNumberValue(*director->guildleve->detectNumber));
+    }
+    else if (action.guildleveIndex == 4)
+    {
+        // No retail capture of the search count. The client reads it signed and hides the row below 0.
+        target                            = kGuildleveWorkInfoTarget;
+        director->guildleve->searchNumber = static_cast<std::uint8_t>(std::min<std::uint32_t>(first, 127));
+        values.push_back(SearchNumberValue(*director->guildleve->searchNumber));
     }
     else if (action.guildleveIndex == 3)
     {

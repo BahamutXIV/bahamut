@@ -48,6 +48,7 @@
 #include <iterator>
 #include <map>
 #include <numeric>
+#include <span>
 #include <sstream>
 
 // The helpers defined in this file are used by this domain only, so they
@@ -10134,7 +10135,7 @@ static std::uint32_t EnterRegionalGuildleve(bahamut::test::TestApplication& app,
     REQUIRE(player.UpdateEvent(camp, 2, { 0x00, 0, 0, 0, 3, 0x0f }).succeeded);
     // The Director class follows the leve's objective.
     std::uint32_t master = 0;
-    for (const char* name : { "Guildleve/PrivateGLBattleSweepNormal", "Guildleve/PrivateGLBattleGatherNormal", "Guildleve/PrivateGLBattleOrbNormal", "Guildleve/PrivateGLBattleSurviveNormal", "Guildleve/PrivateGLBattleDetectNormal", "Guildleve/PrivateGLHarvestFindPoint", "Guildleve/PrivateGLBattleRoundNormal" })
+    for (const char* name : { "Guildleve/PrivateGLBattleSweepNormal", "Guildleve/PrivateGLBattleGatherNormal", "Guildleve/PrivateGLBattleOrbNormal", "Guildleve/PrivateGLBattleSurviveNormal", "Guildleve/PrivateGLBattleDetectNormal", "Guildleve/PrivateGLHarvestFindPoint", "Guildleve/PrivateGLBattleRoundNormal", "Guildleve/PrivateGLBattleHuntNormal" })
     {
         if (master == 0)
         {
@@ -14597,6 +14598,61 @@ TEST_CASE("Guildleve Fieldcraft native party gathers interleave across receipt r
     {
         app.TrackRuntimeItemIdsForCleanup(player->SessionId());
     }
+}
+
+// True when one work/info packet carries the search count.
+template <typename Packets>
+bool SendsSearchNumber(const Packets& packets, const std::uint32_t directorId, const std::uint8_t number)
+{
+    const auto expected = bahamut::protocol::map::MakeSetActorPropertyByte(bahamut::hash::MurmurHash2("work.searchNumber"), number);
+    const auto packet   = bahamut::protocol::map::BuildSetActorPropertyValuesPacket(directorId, "work/info", std::span(&expected, 1));
+    REQUIRE(packet);
+    return std::any_of(packets.begin(), packets.end(), [&](const auto& sent)
+                       {
+                           return sent.sourceId == directorId && std::equal(packet->payload.begin(), packet->payload.end(), sent.payload.begin(), sent.payload.end());
+                       });
+}
+
+TEST_CASE("Hunt Guildleves count the carried item on their fifth row", "[map][guildleve][party][lua][database][map-runtime-content]")
+{
+    bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    bahamut::test::TestPlayer      player(app, 0x100);
+    bahamut::test::TestPlayer      member(app, 0x101);
+    const auto                     master = EnterRegionalGuildleve(app, player, 10929, 1280006, "Camp_Ironlake_Aetheryte", "upper_la_noscea");
+    PrepareGuildlevePartyEntrant(app, member, true, true, true, 1280006, "Camp_Ironlake_Aetheryte");
+    static_cast<void>(player.DrainPendingSessionSends());
+    static_cast<void>(member.DrainPendingSessionSends());
+    const auto held = [&app, master]
+    {
+        const auto* session = app.Runtime().Sessions().GetSession(0x100);
+        REQUIRE(session);
+        const auto director = std::find_if(session->directors.begin(), session->directors.end(), [master](const auto& row)
+                                           {
+                                               return row.actorId == master;
+                                           });
+        REQUIRE(director != session->directors.end());
+        CHECK(director->scriptPath == "Guildleve/PrivateGLBattleHuntNormal");
+        return director->guildleve->searchNumber;
+    };
+    ContentBeat(player);
+    ContentBeat(player);
+    CHECK(held() == std::uint8_t{ 0 });
+    // The starting count went out with the run, before these beats.
+    static_cast<void>(player.DrainPendingSessionSends());
+    static_cast<void>(member.DrainPendingSessionSends());
+
+    KillBattleNpc(app, 0x100, 60929009);
+    ContentBeat(player);
+    ContentBeat(player);
+    CHECK(held() == std::uint8_t{ 1 });
+    CHECK(SendsSearchNumber(player.DrainPendingSessionSends().clientSends, master, 1));
+    CHECK(SendsSearchNumber(member.DrainPendingSessionSends().clientSends, master, 1));
+
+    // A zone-in carries the held count again.
+    REQUIRE(app.Runtime().ProcessSessionEnd(bahamut::ipc::SessionEnd{ 0x100, MakeDestination(0) }).Succeeded());
+    const auto relog = player.Login();
+    REQUIRE(relog.succeeded);
+    CHECK(SendsProperty(relog.zoneInClientSends, "work.searchNumber"));
 }
 
 TEST_CASE("Guildleve stale participant caches detach without blocking the owner", "[map][guildleve][party][lua][database][map-runtime-content]")

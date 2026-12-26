@@ -13,11 +13,20 @@ local speed = 5
 local limitSeconds = 5 * 60
 local arrivalRadius = 2
 
-local function finish(player, area, state, success)
+-- Director steps. xivl-client-scripts:docs/director-duty-presentation.md, Caravan escort steps
+local step = { COMMENCE = 40, ESCORT = 70, SUCCESS = 80, FAILURE = 90 }
+
+-- An abandoned run sends no outcome step, so the client shows its own abandon banner.
+local function finish(player, area, state, success, abandoned)
     state.outcome = success
+    local director = area:getContentDirector()
     if success then
         local route = state.route
-        area:getContentDirector():completeCaravan(route.cargo, route.company, route.offset)
+        director:completeCaravan(route.cargo, route.company, route.offset)
+    end
+
+    if not abandoned then
+        director:setCaravanStep(success and step.SUCCESS or step.FAILURE)
     end
 
     -- Teardown clears the run, so presence is asked before the close.
@@ -51,7 +60,7 @@ function content.onCreate(player, area, director)
             wave = 0,
             waiting = false,
             engaged = {},
-            uiInitialized = false,
+            commenced = false,
         })
 end
 
@@ -61,8 +70,13 @@ function content.onUpdate(player, area, director)
         return
     end
 
+    if not content:ownerPresent(player, area) then
+        finish(player, area, state, false, true)
+        return
+    end
+
     local now = area.runElapsedSeconds
-    if player:isDead() or player:getHP() <= 0 or now >= limitSeconds or not content:ownerPresent(player, area) then
+    if player:isDead() or player:getHP() <= 0 or now >= limitSeconds then
         finish(player, area, state, false)
         return
     end
@@ -129,9 +143,14 @@ function content.onUpdate(player, area, director)
     chocobo:moveTo(x, route.y, z, route.rot)
     local ratio = chocobo:getHP() / math.max(1, chocobo:getMaxHP())
     local hpStatus = ratio <= 0.25 and 3 or (ratio <= 0.5 and 2 or 1)
-    director:updateCaravan(not state.uiInitialized, state.finishTime, math.floor(state.distance * 100 / route.distance),
+    if not state.commenced then
+        director:setCaravanStep(step.COMMENCE)
+        director:setCaravanStep(step.ESCORT)
+        state.commenced = true
+    end
+
+    director:updateCaravan(state.finishTime, math.floor(state.distance * 100 / route.distance),
         state.waiting and 2 or 1, hpStatus, x, route.y, z)
-    state.uiInitialized = true
     if not state.waiting and state.wave == 2 and route.distance - state.distance <= arrivalRadius then
         finish(player, area, state, true)
     end
@@ -140,7 +159,7 @@ end
 function content.onAbort(player, area, director)
     local state = content:runOf(area)
     if state then
-        finish(player, area, state, false)
+        finish(player, area, state, false, true)
     end
 end
 

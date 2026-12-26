@@ -273,8 +273,8 @@ std::string MapRuntime::PurchaseFromItemSearch(std::uint32_t sessionId, const pr
     purchase.quantity      = request.quantity;
     purchase.quotedTotal   = total;
     purchase.itemId        = request.itemId;
-    const auto* zone    = zoneRegistry_.GetZone(seller->zoneId);
-    auto        pending = PrepareBazaarPurchase(*buyer->character, *seller->character, purchase, *item, *gil, BazaarTaxPercent(zone && (zone->isInn || zone->isWard)), PurchaseFee(total));
+    const auto* zone       = zoneRegistry_.GetZone(seller->zoneId);
+    auto        pending    = PrepareBazaarPurchase(*buyer->character, *seller->character, purchase, *item, *gil, BazaarTaxPercent(zone && (zone->isInn || zone->isWard)), PurchaseFee(total));
     if (!pending.pending)
     {
         return pending.error;

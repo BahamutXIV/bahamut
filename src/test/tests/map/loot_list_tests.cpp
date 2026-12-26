@@ -20,6 +20,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 #include <chrono>
+#include <cstddef>
 #include <cstdint>
 #include <memory>
 #include <string>
@@ -64,38 +65,6 @@ std::size_t LootCount(const CharacterCore& core)
 }
 
 } // namespace
-
-TEST_CASE("zone-in empties the loot list and reports each lost item", "[map][loot][inventory][database][loot-list]")
-{
-    TestApplication           app{ bahamut::test::ProductionMapStaticData() };
-    bahamut::test::PlayerSpec spec;
-    spec.sessionId     = kSessionId;
-    spec.name          = "Loot List Fixture";
-    CharacterCore core = bahamut::test::MakeTestCharacter(spec);
-    LootPackage(core).items.push_back(fixtures::MakeInventoryItem(0U, kSkinItemId, 1U));
-    app.RegisterCharacter(std::move(core));
-
-    TestPlayer player(app, kSessionId);
-    const auto login = player.Login();
-    INFO(login.errorName);
-    REQUIRE(login.succeeded);
-    const auto* session = app.Runtime().Sessions().GetSession(kSessionId);
-    REQUIRE((session && session->character));
-    REQUIRE(LootCount(*session->character) == 1U);
-
-    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U, 0U);
-    REQUIRE(packet.has_value());
-    REQUIRE(fixtures::ProcessClientSubPacket(app.Runtime(), *packet).Succeeded());
-
-    session = app.Runtime().Sessions().GetSession(kSessionId);
-    REQUIRE((session && session->character));
-    CHECK(LootCount(*session->character) == 0U);
-    const auto loaded = LoadCharacterCore(kSessionId);
-    REQUIRE(loaded.Succeeded());
-    CHECK(LootCount(*loaded.character) == 0U);
-    CHECK(bahamut::test::CountGameMessages(app.Runtime().ProcessDrainPendingSends(kSessionId).clientSends, kYouUnableObtain) == 1U);
-    CHECK(app.Runtime().PendingLootListCount() == 0U);
-}
 
 namespace
 {
@@ -271,6 +240,118 @@ std::vector<std::uint16_t> Opcodes(const MapRuntimeResult& drained)
     return opcodes;
 }
 
+constexpr std::uint16_t kYouObtain     = 25047U;
+constexpr std::uint16_t kBagFull       = 25108U;
+constexpr std::uint16_t kItemDiscarded = 25026U;
+
+constexpr std::uint32_t kFillerItem    = 8030001U; // unstackable
+constexpr std::uint32_t kSwordItem     = 4030001U; // unstackable, with durability
+constexpr std::uint32_t kDoubletItem   = 8030002U; // unstackable
+constexpr std::uint32_t kNoCatalogItem = 9999999U;
+
+CharacterItemPackage& Package(CharacterCore& core, std::uint16_t packageId)
+{
+    auto* package = FindCharacterItemPackage(core, packageId);
+    REQUIRE(package != nullptr);
+    return *package;
+}
+
+std::size_t BagCapacity()
+{
+    return static_cast<std::size_t>(GetCharacterItemPackageCapacity(kCharacterItemPackageNormal).value());
+}
+
+// A bag with the given number of free slots and the given loot list.
+CharacterCore MakeZoner(std::size_t freeSlots, const std::vector<CharacterInventoryItem>& listed)
+{
+    CharacterCore core = MakeLootHolder(kSessionId, "Loot Zoner", 0U, kFillerItem);
+    auto&         bag  = Package(core, kCharacterItemPackageNormal);
+    for (std::size_t i = freeSlots; i < BagCapacity(); ++i)
+    {
+        bag.items.push_back(fixtures::MakeInventoryItem(0U, kFillerItem, 1U));
+    }
+    LootPackage(core).items = listed;
+    return core;
+}
+
+std::vector<bahamut::protocol::SubPacket> CompleteZoneInAndDrain(TestApplication& app)
+{
+    static_cast<void>(app.Runtime().ProcessDrainPendingSends(kSessionId));
+    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U, 0xFFFFFFFFU);
+    REQUIRE(packet.has_value());
+    const auto processed = fixtures::ProcessClientSubPacket(app.Runtime(), *packet);
+    REQUIRE(processed.Succeeded());
+    auto       sends   = processed.clientSends;
+    const auto pending = app.Runtime().ProcessDrainPendingSends(kSessionId).clientSends;
+    sends.insert(sends.end(), pending.begin(), pending.end());
+    return sends;
+}
+
+// The zone-in loot texts in send order.
+std::vector<std::uint16_t> LootTexts(const std::vector<bahamut::protocol::SubPacket>& sends)
+{
+    std::vector<std::uint16_t> texts;
+    for (const auto& send : sends)
+    {
+        const auto view = bahamut::test::ReadGameMessage(send);
+        if (view && (view->textId == kYouObtain || view->textId == kBagFull || view->textId == kItemDiscarded))
+        {
+            texts.push_back(view->textId);
+        }
+    }
+    return texts;
+}
+
+bool NamesItem(const bahamut::protocol::SubPacket& send, std::uint32_t itemId, std::uint32_t quantity)
+{
+    std::vector<std::uint8_t> expected;
+    support::AppendLuaItem(expected, itemId, quantity, 1U);
+    support::AppendLuaEnd(expected);
+    const auto view = bahamut::test::ReadGameMessage(send);
+    return view && send.payload.size() >= view->paramsOffset + expected.size() &&
+           std::equal(expected.begin(), expected.end(), send.payload.begin() + static_cast<std::ptrdiff_t>(view->paramsOffset));
+}
+
+std::uint32_t HeldIn(const CharacterCore& core, std::uint16_t packageId, std::uint32_t itemId)
+{
+    std::uint32_t held    = 0U;
+    const auto*   package = FindCharacterItemPackage(core, packageId);
+    if (package != nullptr)
+    {
+        for (const auto& item : package->items)
+        {
+            held += item.itemId == itemId ? item.quantity : 0U;
+        }
+    }
+    return held;
+}
+
+// The live and the saved character, in that order.
+std::vector<CharacterCore> LiveAndSaved(TestApplication& app)
+{
+    const auto* session = app.Runtime().Sessions().GetSession(kSessionId);
+    REQUIRE((session && session->character));
+    const auto loaded = LoadCharacterCore(kSessionId);
+    REQUIRE(loaded.Succeeded());
+    return { *session->character, *loaded.character };
+}
+
+void LogInZoner(TestApplication& app, TestPlayer& player, std::size_t freeSlots, const std::vector<CharacterInventoryItem>& listed)
+{
+    app.RegisterCharacter(MakeZoner(freeSlots, listed));
+    const auto login = player.Login();
+    INFO(login.errorName);
+    REQUIRE(login.succeeded);
+    REQUIRE(LiveLoot(app, kSessionId).size() == listed.size());
+    const auto* session = app.Runtime().Sessions().GetSession(kSessionId);
+    REQUIRE((session && session->character));
+    const auto* bag = FindCharacterItemPackage(*session->character, kCharacterItemPackageNormal);
+    REQUIRE(bag != nullptr);
+    REQUIRE(bag->items.size() == BagCapacity() - freeSlots);
+    // Moved and discarded items keep their item_instances rows.
+    app.TrackRuntimeItemIdsForCleanup(kSessionId);
+}
+
 // Two party members in one content area. OpenCoffer is the real producer: a talk on a
 // coffer actor runs its Lua template, whose releaseCofferLoot call lists the sender's
 // two items with their hold deadline. A confirmed party of two or more lots on a coffer
@@ -296,7 +377,7 @@ struct TransferFixture
         app.RegisterCharacter(MakeLootHolder(kRecipientSessionId, "Loot Recipient", recipientLoot, fillerItemId));
         REQUIRE(sender.Login().succeeded);
         REQUIRE(recipient.Login().succeeded);
-        // The loot list survives until the client ZoneInComplete, which these cases never send.
+        // The loot list survives until the client ZoneInComplete, which the party cases never send.
         for (const auto id : { kSessionId, kRecipientSessionId })
         {
             PlaceInCofferArea(id);
@@ -410,6 +491,206 @@ struct TransferFixture
 };
 
 } // namespace
+
+TEST_CASE("Zone-in moves what fits from the loot list and discards the rest", "[map][loot][inventory][database][loot-list]")
+{
+    // Login and a later zone change follow the same rule.
+    const bool zoneChange = GENERATE(false, true);
+    INFO("zone change: " << zoneChange);
+    TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    TestPlayer      player(app, kSessionId);
+    LogInZoner(app, player, 1U, { fixtures::MakeInventoryItem(0U, kSwordItem, 1U), fixtures::MakeInventoryItem(0U, kDoubletItem, 1U) });
+    if (zoneChange)
+    {
+        REQUIRE(player.GotoZone(130U));
+    }
+
+    const auto sends = CompleteZoneInAndDrain(app);
+    CHECK(LootTexts(sends) == std::vector<std::uint16_t>{ kYouObtain, kBagFull, kItemDiscarded });
+    for (const auto& send : sends)
+    {
+        const auto view = bahamut::test::ReadGameMessage(send);
+        if (view && view->textId == kBagFull)
+        {
+            CHECK(send.GameOpcode() == static_cast<std::uint16_t>(MapServerOpcode::GameMessageWithoutActor1));
+        }
+        if (view && view->textId == kItemDiscarded)
+        {
+            CHECK(NamesItem(send, kDoubletItem, 1U));
+        }
+    }
+    for (const auto& core : LiveAndSaved(app))
+    {
+        CHECK(LootCount(core) == 0U);
+        CHECK(HeldIn(core, kCharacterItemPackageNormal, kSwordItem) == 1U);
+        CHECK(HeldOutsideLoot(core, kDoubletItem) == 0U);
+    }
+    CHECK(app.Runtime().PendingLootListCount() == 0U);
+
+    // A repeated zone-in complete says nothing more.
+    CHECK(LootTexts(CompleteZoneInAndDrain(app)).empty());
+}
+
+TEST_CASE("Zone-in with a full bag discards in slot order", "[map][loot][inventory][database][loot-list]")
+{
+    TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    TestPlayer      player(app, kSessionId);
+    LogInZoner(app, player, 0U, { fixtures::MakeInventoryItem(0U, kSwordItem, 1U), fixtures::MakeInventoryItem(0U, kDoubletItem, 1U) });
+
+    const auto sends = CompleteZoneInAndDrain(app);
+    CHECK(LootTexts(sends) == std::vector<std::uint16_t>{ kBagFull, kItemDiscarded, kBagFull, kItemDiscarded });
+    std::vector<std::uint32_t> discarded;
+    std::size_t                lastInventory = 0U;
+    std::size_t                firstText     = sends.size();
+    for (std::size_t index = 0U; index < sends.size(); ++index)
+    {
+        const auto opcode = sends[index].GameOpcode();
+        const auto view   = bahamut::test::ReadGameMessage(sends[index]);
+        if (opcode && *opcode >= static_cast<std::uint16_t>(MapServerOpcode::InventoryRemoveX01) &&
+            *opcode <= static_cast<std::uint16_t>(MapServerOpcode::InventoryRemoveX64))
+        {
+            lastInventory = index;
+        }
+        if (view && (view->textId == kBagFull || view->textId == kItemDiscarded))
+        {
+            firstText = std::min(firstText, index);
+            if (view->textId == kItemDiscarded)
+            {
+                discarded.push_back(NamesItem(sends[index], kSwordItem, 1U) ? kSwordItem : NamesItem(sends[index], kDoubletItem, 1U) ? kDoubletItem
+                                                                                                                                     : 0U);
+            }
+        }
+    }
+    CHECK(discarded == std::vector<std::uint32_t>{ kSwordItem, kDoubletItem });
+    CHECK(lastInventory != 0U);
+    CHECK(lastInventory < firstText);
+    for (const auto& core : LiveAndSaved(app))
+    {
+        CHECK(LootCount(core) == 0U);
+        CHECK(HeldOutsideLoot(core, kSwordItem) == 0U);
+        CHECK(HeldOutsideLoot(core, kDoubletItem) == 0U);
+    }
+}
+
+TEST_CASE("Zone-in merges a listed stack into a full bag", "[map][loot][inventory][database][loot-list]")
+{
+    TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    TestPlayer      player(app, kSessionId);
+    CharacterCore   core = MakeZoner(1U, { fixtures::MakeInventoryItem(0U, kSkinItemId, 2U) });
+    Package(core, kCharacterItemPackageNormal).items.push_back(fixtures::MakeInventoryItem(0U, kSkinItemId, 1U));
+    app.RegisterCharacter(std::move(core));
+    REQUIRE(player.Login().succeeded);
+    app.TrackRuntimeItemIdsForCleanup(kSessionId);
+
+    CHECK(LootTexts(CompleteZoneInAndDrain(app)) == std::vector<std::uint16_t>{ kYouObtain });
+    for (const auto& held : LiveAndSaved(app))
+    {
+        CHECK(LootCount(held) == 0U);
+        CHECK(HeldIn(held, kCharacterItemPackageNormal, kSkinItemId) == 3U);
+    }
+}
+
+TEST_CASE("Zone-in puts a listed crystal in the currency package despite a full bag", "[map][loot][inventory][database][loot-list]")
+{
+    TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    TestPlayer      player(app, kSessionId);
+    LogInZoner(app, player, 0U, { fixtures::MakeInventoryItem(0U, kSecondCofferItem, 3U) });
+
+    CHECK(LootTexts(CompleteZoneInAndDrain(app)) == std::vector<std::uint16_t>{ kYouObtain });
+    for (const auto& core : LiveAndSaved(app))
+    {
+        CHECK(LootCount(core) == 0U);
+        CHECK(HeldIn(core, kCharacterItemPackageCurrencyCrystals, kSecondCofferItem) == 3U);
+    }
+}
+
+TEST_CASE("Zone-in discards a second copy of a Rare item", "[map][loot][inventory][database][loot-list]")
+{
+    const bool          alreadyHeld = GENERATE(true, false);
+    const std::uint32_t listedCount = alreadyHeld ? 1U : 2U;
+    INFO("copy already in the bag: " << alreadyHeld);
+    TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    TestPlayer      player(app, kSessionId);
+    CharacterCore   core = MakeZoner(BagCapacity(), std::vector<CharacterInventoryItem>(listedCount, fixtures::MakeInventoryItem(0U, kRareCofferItem, 1U)));
+    if (alreadyHeld)
+    {
+        Package(core, kCharacterItemPackageNormal).items.push_back(fixtures::MakeInventoryItem(0U, kRareCofferItem, 1U));
+    }
+    app.RegisterCharacter(std::move(core));
+    REQUIRE(player.Login().succeeded);
+    REQUIRE(LiveLoot(app, kSessionId).size() == listedCount);
+    app.TrackRuntimeItemIdsForCleanup(kSessionId);
+
+    const auto expected = alreadyHeld ? std::vector<std::uint16_t>{ kItemDiscarded } : std::vector<std::uint16_t>{ kYouObtain, kItemDiscarded };
+    CHECK(LootTexts(CompleteZoneInAndDrain(app)) == expected);
+    for (const auto& held : LiveAndSaved(app))
+    {
+        CHECK(LootCount(held) == 0U);
+        CHECK(HeldOutsideLoot(held, kRareCofferItem) == 1U);
+    }
+}
+
+TEST_CASE("Zone-in moves an unstackable item as the same instance", "[map][loot][inventory][database][loot-list]")
+{
+    auto                   listed = fixtures::MakeInventoryItem(0U, kSwordItem, 1U);
+    CharacterItemModifiers modifiers;
+    modifiers.durability = 1234U;
+    listed.modifiers     = modifiers;
+    TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    TestPlayer      player(app, kSessionId);
+    LogInZoner(app, player, 1U, { listed });
+    const auto identity = LiveLoot(app, kSessionId).front().serverItemId;
+    REQUIRE(identity != 0U);
+
+    static_cast<void>(CompleteZoneInAndDrain(app));
+    for (const auto& core : LiveAndSaved(app))
+    {
+        const auto* bag = FindCharacterItemPackage(core, kCharacterItemPackageNormal);
+        REQUIRE(bag != nullptr);
+        const auto moved = FindHeld(bag->items, kSwordItem).item;
+        CHECK(moved.serverItemId == identity);
+        REQUIRE(moved.modifiers.has_value());
+        CHECK(moved.modifiers->durability == 1234U);
+    }
+}
+
+TEST_CASE("Zone-in keeps the loot list when its save fails and finishes on the next tick", "[map][loot][inventory][database][loot-list]")
+{
+    TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    TestPlayer      player(app, kSessionId);
+    LogInZoner(app, player, 1U, { fixtures::MakeInventoryItem(0U, kSwordItem, 1U), fixtures::MakeInventoryItem(0U, kDoubletItem, 1U) });
+
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(MakeLootHolder(kInterfaceSessionId, "Loot Interface Anchor", 0U, kSecondCofferItem));
+    dbInterface.db.onFailureOnce(std::string(kDeleteCharacterInventoryItemSql), 1U);
+    CHECK(LootTexts(CompleteZoneInAndDrain(app)).empty());
+    CHECK(LiveLoot(app, kSessionId).size() == 2U);
+    CHECK(SavedLoot(kSessionId).size() == 2U);
+
+    app.Runtime().TickLootList(NowMillis());
+    CHECK(LootTexts(app.Runtime().ProcessDrainPendingSends(kSessionId).clientSends) == std::vector<std::uint16_t>{ kYouObtain, kBagFull, kItemDiscarded });
+    for (const auto& core : LiveAndSaved(app))
+    {
+        CHECK(LootCount(core) == 0U);
+        CHECK(HeldOutsideLoot(core, kSwordItem) == 1U);
+    }
+}
+
+TEST_CASE("Zone-in leaves an item without a catalog row in the loot list", "[map][loot][inventory][database][loot-list]")
+{
+    TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    TestPlayer      player(app, kSessionId);
+    LogInZoner(app, player, 2U, { fixtures::MakeInventoryItem(0U, kNoCatalogItem, 1U), fixtures::MakeInventoryItem(0U, kSwordItem, 1U) });
+
+    CHECK(LootTexts(CompleteZoneInAndDrain(app)) == std::vector<std::uint16_t>{ kYouObtain });
+    app.Runtime().TickLootList(NowMillis());
+    CHECK(LootTexts(app.Runtime().ProcessDrainPendingSends(kSessionId).clientSends).empty());
+    for (const auto& core : LiveAndSaved(app))
+    {
+        CHECK(LootCount(core) == 1U);
+        CHECK(HeldIn(core, kCharacterItemPackageLoot, kNoCatalogItem) == 1U);
+        CHECK(HeldOutsideLoot(core, kSwordItem) == 1U);
+    }
+}
 
 TEST_CASE("Loot-list transfer gives the exact coffer item to a party member", "[map][loot][inventory][database][loot-list]")
 {
@@ -665,12 +946,14 @@ TEST_CASE("Loot-list release that rolled back behind a lost reply redraws", "[ma
     requireAwardedOnce(*loaded.character);
 }
 
-TEST_CASE("Leaving content with a lost save reply still obtains the item once", "[map][loot][inventory][database][loot-list]")
+TEST_CASE("Zone-in with a lost save reply moves each item once", "[map][loot][inventory][database][loot-list]")
 {
+    const bool applied = GENERATE(true, false);
+    INFO("batch saved behind the lost reply: " << applied);
     TestApplication           app{ bahamut::test::ProductionMapStaticData() };
     bahamut::test::PlayerSpec spec;
     spec.sessionId     = kSessionId;
-    spec.name          = "Loot Leaver";
+    spec.name          = "Loot Zoner";
     CharacterCore core = bahamut::test::MakeTestCharacter(spec);
     LootPackage(core).items.push_back(fixtures::MakeInventoryItem(0U, kFirstCofferItem, 1U));
     LootPackage(core).items.push_back(fixtures::MakeInventoryItem(0U, kSecondCofferItem, 1U));
@@ -680,26 +963,21 @@ TEST_CASE("Leaving content with a lost save reply still obtains the item once", 
     auto* session = app.Runtime().Sessions().GetSession(kSessionId);
     REQUIRE((session && session->character));
     REQUIRE(LootCount(*session->character) == 2U);
-    // The obtain removals keep their item_instances rows, so the fixture must know the ids first.
+    // The removals keep their item_instances rows, so the fixture must know the ids first.
     app.TrackRuntimeItemIdsForCleanup(kSessionId);
-    // Leaving a content instance is what marks the loot list to be obtained, not cleared.
-    session->character->currentContentInstanceId = 1U;
-    REQUIRE(player.GotoZone(130U));
 
     bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(MakeLootHolder(kInterfaceSessionId, "Loot Interface Anchor", 0U, kSecondCofferItem));
-    ArmLostRemovalSaveReply(dbInterface, true);
-    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U, 0U);
+    ArmLostRemovalSaveReply(dbInterface, applied);
+    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U, 0xFFFFFFFFU);
     REQUIRE(packet.has_value());
     REQUIRE(fixtures::ProcessClientSubPacket(app.Runtime(), *packet).Succeeded());
     auto& runtime = app.Runtime();
     session       = runtime.Sessions().GetSession(kSessionId);
     REQUIRE((session && session->character));
     CHECK(session->airshipInventoryStatus == AirshipInventoryStatus::CacheResyncRequired);
-    CHECK(SavedLoot(kSessionId).size() == 1U);
+    CHECK(SavedLoot(kSessionId).size() == (applied ? 0U : 2U));
 
     runtime.TickInventoryReload();
-    runtime.TickLootList(NowMillis());
-    runtime.RetryNormalLoot();
     runtime.TickLootList(NowMillis());
     session = runtime.Sessions().GetSession(kSessionId);
     REQUIRE((session && session->character));
@@ -733,8 +1011,8 @@ TEST_CASE("Zone-in after a lost save reply on a release keeps the award", "[map]
     runtime.TickInventoryReload();
     CHECK(fixture.InventoryStatusFor(kSessionId) == AirshipInventoryStatus::Current);
 
-    // The client's zone-in clears the list before the next tick; only that route is under test.
-    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U, 0U);
+    // The client's zone-in settles the list before the next tick; only that route is under test.
+    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U, 0xFFFFFFFFU);
     REQUIRE(packet.has_value());
     static_cast<void>(fixtures::ProcessClientSubPacket(runtime, *packet));
     CHECK(LiveLoot(fixture.app, kSessionId).empty());
@@ -742,16 +1020,15 @@ TEST_CASE("Zone-in after a lost save reply on a release keeps the award", "[map]
     runtime.TickLootList(past);
     runtime.RetryNormalLoot();
     runtime.TickLootList(past);
-    // A saved removal is awarded once; a rolled-back one was cleared as lost with the list.
-    const std::uint32_t expectedFirst = applied ? 1U : 0U;
-    const auto          loaded        = LoadCharacterCore(kSessionId);
+    // A saved removal is awarded once, and a rolled-back one moves to the bag at zone-in.
+    const auto loaded = LoadCharacterCore(kSessionId);
     REQUIRE(loaded.Succeeded());
     const auto* live = runtime.Sessions().GetSession(kSessionId);
     REQUIRE((live && live->character));
-    const auto requireOutcome = [expectedFirst](const CharacterCore& core)
+    const auto requireOutcome = [](const CharacterCore& core)
     {
-        CHECK(HeldOutsideLoot(core, kFirstCofferItem) == expectedFirst);
-        CHECK(HeldOutsideLoot(core, kSecondCofferItem) == 0U);
+        CHECK(HeldOutsideLoot(core, kFirstCofferItem) == 1U);
+        CHECK(HeldOutsideLoot(core, kSecondCofferItem) == 1U);
         CHECK(LootCount(core) == 0U);
     };
     requireOutcome(*live->character);

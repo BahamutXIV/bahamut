@@ -297,9 +297,15 @@ The recipient sees 25047 and the other members present see 25024 (owner gives
 the item to the recipient). If the drawn member is offline, has left the area,
 has a full bag or already holds a copy of a Rare or Exclusive item, the item is
 lost with no second draw: 25028 to the members present, or 25060 to the owner
-when the recipient is gone. Every zone-in, login included, empties the loot
-list. Each lost item is announced with 25060. These rules are DESIGN.
-`src/map/map_runtime_loot_list.cpp` holds them.
+when the recipient is gone. These rules are DESIGN.
+
+Every zone-in, login included, empties the loot list in slot order from the
+first slot. An item moves to the package its id selects when it fits there, and
+is announced with 25047. An unstackable bag item keeps its instance. An item
+that does not fit is discarded with 25108 and then 25026. A Rare or
+single-stack Exclusive item that the character already holds is discarded with
+25026 alone. A stack moves whole or not at all. An item with no catalog row
+stays listed. `src/map/map_runtime_loot_list.cpp` holds these rules.
 
 The stock loot window receives a scoped package-5 projection. Move casts a
 server lot from 1 through 999 and Waste passes. Lots and responses appear in

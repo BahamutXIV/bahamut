@@ -1760,7 +1760,7 @@ bool MapRuntime::ApplyZoneInCompleteReestablish(
     // for the party, whose earlier arrivals could not count this member yet.
     ReconcilePartyBonus(*session, true);
 
-    // Loot-list items never survive a zone change or relog [DESIGN].
+    // A zone change or login moves what fits out of the loot list and discards the rest.
     lootListClearPending_.insert(session->ActorId());
     if (ClearLootList(session->ActorId()))
     {

@@ -3356,15 +3356,12 @@ private:
     [[nodiscard]] bool                          InLootListArea(const MapSession& session, const LootListArea& area) const;
     void                                        TrackLootListGrant(const NormalLootRecord& record, const MapSession& owner);
     [[nodiscard]] bool                          ClearLootList(std::uint32_t characterId);
-    [[nodiscard]] bool                          ObtainLootList(MapSession& owner);
     void                                        StartLootListAward(const std::shared_ptr<LootListEntry>& entry, const MapSession& recipient);
     void                                        AnnounceLootListAward(const LootListEntry& entry);
     void                                        AnnounceLootListLoss(const LootListEntry& entry);
     std::vector<std::shared_ptr<LootListEntry>> lootList_;
-    // Characters whose loot list a zone-in must still empty.
-    std::unordered_set<std::uint32_t> lootListClearPending_;
-    // Characters who left a content instance: their loot list is obtained, not dropped.
-    std::unordered_set<std::uint32_t>       lootListObtainPending_;
+    // Characters whose loot list a zone-in must still settle.
+    std::unordered_set<std::uint32_t>       lootListClearPending_;
     std::function<std::size_t(std::size_t)> lootListRecipientDraw_;
 
     // Sessions whose chocobo issuance lost its save reply, by character id.

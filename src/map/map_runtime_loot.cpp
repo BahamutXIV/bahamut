@@ -31,6 +31,7 @@ using runtime_detail::EncodeActorAndThreeNumberLuaParams;
 using runtime_detail::EncodeThreeNumberLuaParams;
 using runtime_detail::EncodeTwoNumberLuaParams;
 using runtime_detail::KillRewardRecipients;
+using runtime_detail::LootDestinationPackage;
 
 namespace
 {
@@ -615,10 +616,7 @@ bool MapRuntime::RetryNormalLootRecord(const std::shared_ptr<NormalLootRecord>& 
             }
             InventoryOperation itemOperation;
             itemOperation.kind      = InventoryOperationKind::AddItem;
-            itemOperation.packageId = record->toLootList                                   ? kCharacterItemPackageLoot
-                                      : drop.itemId >= 1000000U && drop.itemId <= 1999999U ? kCharacterItemPackageCurrencyCrystals
-                                      : drop.itemId >= 2000001U && drop.itemId <= 2002048U ? kCharacterItemPackageKeyItems
-                                                                                           : kCharacterItemPackageNormal;
+            itemOperation.packageId = record->toLootList ? kCharacterItemPackageLoot : LootDestinationPackage(drop.itemId);
             itemOperation.itemId    = drop.itemId;
             itemOperation.quantity  = drop.quantity;
             itemOperation.quality   = record->quality;

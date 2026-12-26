@@ -27,6 +27,10 @@ inline constexpr std::string_view kFindReserveCharacterNameConflictSql =
 inline constexpr std::string_view kGetReservedCharacterForUserSql =
     "SELECT id FROM chara WHERE account_id = ? AND state = 0 LIMIT 1";
 
+// Binds the account so a make can only resume that account's own reservation.
+inline constexpr std::string_view kGetReservedCharacterByIdSql =
+    "SELECT id, slot, server_id, name FROM chara WHERE id = ? AND account_id = ? AND state = 0";
+
 inline constexpr std::string_view kUpdateReservedCharacterSql =
     "UPDATE chara SET server_id = ?, name = ? WHERE id = ?";
 
@@ -152,7 +156,7 @@ inline constexpr std::string_view kDeleteCharacterDependentSql[] = {
 inline constexpr std::string_view kMakeCharacterCoreSql =
     "UPDATE chara SET state = 2, current_zone_id = ?, position_x = ?, position_y = ?, position_z = ?, "
     "rotation = ?, guardian = ?, birth_day = ?, birth_month = ?, initial_town = ?, tribe = ? "
-    "WHERE account_id = ? AND id = ?";
+    "WHERE account_id = ? AND id = ? AND state = 0";
 
 inline constexpr std::string_view kMakeCharacterCoreWithGmLevelSql =
     "UPDATE chara SET gm_level = ?, state = 2, current_zone_id = ?, position_x = ?, position_y = ?, position_z = ?, "
@@ -242,6 +246,18 @@ struct LobbyCharaMakeCharacterResult
     [[nodiscard]] bool Succeeded() const;
 };
 
+struct LobbyReservedCharacterResult
+{
+    LobbyCharaMakeQueryError error = LobbyCharaMakeQueryError::None;
+    db::DbStatus             dbStatus;
+    std::uint32_t            characterId = 0;
+    std::uint8_t             slot        = 0;
+    std::uint32_t            worldId     = 0;
+    std::string              name;
+
+    [[nodiscard]] bool Succeeded() const;
+};
+
 struct LobbyCharacterReserveResult
 {
     LobbyCharaMakeQueryError error = LobbyCharaMakeQueryError::None;
@@ -272,7 +288,10 @@ struct LobbyCharaMakeResult
 // Reads and writes character modification data.
 [[nodiscard]] LobbyCharaMakeWorldResult     GetWorld(std::uint32_t worldId);
 [[nodiscard]] LobbyCharaMakeCharacterResult GetCharacterWorld(std::uint32_t characterId);
-[[nodiscard]] LobbyCharacterReserveResult   ReserveCharacter(
+[[nodiscard]] LobbyReservedCharacterResult  GetReservedCharacter(
+    std::uint32_t userId,
+    std::uint32_t characterId);
+[[nodiscard]] LobbyCharacterReserveResult ReserveCharacter(
     std::uint32_t    userId,
     std::uint8_t     slot,
     std::uint32_t    worldId,

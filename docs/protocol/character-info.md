@@ -168,6 +168,14 @@ leaves the name screen background black.
 A missing reservation, invalid character information, the character limit and
 an unsupported command send no reply.
 
+The client replaces a lobby connection older than 900 seconds before it sends a
+request (`xivl-decomp:docs/net/lobby-client-timing.md`), so a make can arrive on
+a connection that saw no reserve. It resumes the reserved row of the
+authenticated account by character id. Only a make with no such row is a missing
+reservation. INFERRED: the new connection logs in again before the make
+(`xivl-client-structs:docs/login-state-boundaries.md`) and the make carries the
+reserved id (`xivl-decomp:docs/net/lobby-character-operation.md`).
+
 ## Retainer list records
 
 [`0x0017_retainer_list.cpp`](../../src/lobby/packets/s2c/0x0017_retainer_list.cpp)

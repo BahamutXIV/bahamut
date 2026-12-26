@@ -201,4 +201,47 @@ describe('retainer market selections', function()
     it('keeps an open trade widget through a result with no item', function()
         assert(table.concat(runTrade(1), ',') == '1,2,2,3')
     end)
+
+    it('stores the bazaar modeling answer and passes it back', function()
+        local stored = 0
+        local writes = 0
+        local modes = {}
+        local answer
+        local player =
+        {
+            getRetainerBazaarModeling = function()
+                return stored
+            end,
+            setRetainerBazaarModeling = function(_self, mode)
+                stored = mode
+                writes = writes + 1
+            end,
+        }
+        local chunk = assert(loadfile('scripts/globals/retainer.lua'))
+        local env =
+        {
+            callClientFunction = function(_player, name, mode)
+                assert(name == 'eventTalkRetainerMannequin')
+                modes[#modes + 1] = mode
+                return answer or mode
+            end,
+        }
+        setfenv(chunk, env)
+        chunk()
+
+        local function ask(reply)
+            answer = reply
+            env.bahamut.retainer.showMannequin(player)
+        end
+
+        ask(nil) -- No while off
+        assert(writes == 0 and stored == 0)
+        ask(1)
+        assert(writes == 1 and stored == 1)
+        ask(nil) -- No while on returns 1 and writes nothing
+        assert(writes == 1 and stored == 1)
+        ask(2)
+        assert(writes == 2 and stored == 0)
+        assert(table.concat(modes, ',') == '0,0,1,1')
+    end)
 end)

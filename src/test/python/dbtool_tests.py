@@ -3116,6 +3116,43 @@ class DbToolTests(unittest.TestCase):
             [(0, None), (module.PROPERTY_FLAGS, module.EVENT_CONDITIONS)],
         )
 
+    def test_bazaar_modeling_migration_adds_the_column_once(self) -> None:
+        path = (
+            REPO_ROOT / "tools" / "migrations" / "023_add_retainer_bazaar_modeling.py"
+        )
+        module = dbtool.LoadMigrationModule(path)
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.columns = {"level"}
+                self.altered: list[str] = []
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if query.startswith("ALTER TABLE"):
+                    self.altered.append(query)
+                    self.columns.add("bazaar_modeling")
+                    return
+                if "information_schema.columns" in query:
+                    self.row = (1,) if params[1] in self.columns else None
+                else:
+                    self.row = (1,)
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertEqual(len(cursor.altered), 1)
+        self.assertIn("ADD COLUMN `bazaar_modeling`", cursor.altered[0])
+        self.assertIn("AFTER `level`", cursor.altered[0])
+        self.assertFalse(module.needs_to_run(cursor))
+
+        sql = (REPO_ROOT / "sql" / "retainers.sql").read_text(encoding="utf-8")
+        self.assertIn("`bazaar_modeling` tinyint(1) unsigned NOT NULL DEFAULT 0", sql)
+
     def test_rain_of_death_stun_migration_matches_the_seed_and_runs_once(
         self,
     ) -> None:
@@ -3724,6 +3761,63 @@ class RetainerOffsetWidthMigrationTests(unittest.TestCase):
 
         sql = (REPO_ROOT / "sql" / "retainers.sql").read_text(encoding="utf-8")
         self.assertIn("`cd_id_offset` smallint(5) unsigned NOT NULL DEFAULT 0", sql)
+
+
+class AchievementUnlockMigrationTests(unittest.TestCase):
+    def test_existing_characters_unlock_once_and_rewards_match_the_seed(self) -> None:
+        path = (
+            REPO_ROOT / "tools" / "migrations" / "022_achievement_category_unlocks.py"
+        )
+        module = dbtool.LoadMigrationModule(path)
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.column = False
+                self.statements: list[tuple[str, tuple]] = []
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if "information_schema.columns" in query:
+                    self.row = (1,) if self.column else None
+                elif "information_schema.tables" in query:
+                    self.row = (2,)
+                else:
+                    self.statements.append((query, params))
+                    self.column = self.column or query.startswith("ALTER TABLE")
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+
+        unlocked = [
+            params[0]
+            for query, params in cursor.statements
+            if query.startswith("INSERT INTO chara_achievements")
+        ]
+        self.assertEqual(unlocked, list(module.CATEGORY_IDS))
+        self.assertEqual(len(unlocked), 12)
+        self.assertTrue(cursor.statements[-1][0].startswith("ALTER TABLE"))
+
+        seed = (REPO_ROOT / "sql" / "achievement_reward_item.sql").read_text(
+            encoding="utf-8"
+        )
+        rows = [
+            (int(a), int(b))
+            for a, b in re.findall(
+                r"INSERT INTO achievement_reward_item VALUES \((\d+), (\d+)\);", seed
+            )
+        ]
+        self.assertEqual(rows, list(module.REWARD_ITEMS))
+        self.assertEqual(len(rows), 26)
+        schema = (REPO_ROOT / "sql" / "chara_achievements.sql").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("`reward_claimed_at` int(10) unsigned DEFAULT NULL", schema)
 
 
 class RecipeRankMigrationTests(unittest.TestCase):

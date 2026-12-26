@@ -4,6 +4,7 @@
 #include "map_runtime_tests_common.h"
 
 #include "actor/achievement_data.h"
+#include "harness/achievement_categories.h"
 #include "map/map_runtime_social.h"
 #include "map_static_data.h"
 #include "mob/mob_claim.h"
@@ -2030,6 +2031,7 @@ TEST_CASE("Achievement summary keeps the eight newest", "[map][map-runtime-group
     using namespace bahamut::map;
     auto fixture = bahamut::test::TestChar::Create(MakeCharacter());
     REQUIRE(fixture.Error().empty());
+    bahamut::test::UnlockAchievementCategories(fixture.CharacterId(), { 200 });
     std::vector<AchievementProgressChange> changes;
     for (std::uint32_t id = 205; id <= 213; ++id)
     {
@@ -2097,6 +2099,7 @@ TEST_CASE("Achievement threshold earns once and zone-in projects it", "[map][map
     using namespace bahamut::map;
     auto fixture = bahamut::test::TestChar::Create(MakeCharacter());
     REQUIRE(fixture.Error().empty());
+    bahamut::test::UnlockAchievementCategories(fixture.CharacterId(), { 100 });
     const std::array<AchievementProgressChange, 1> change{ { { 101, 100, 0, 100, true } } };
     const auto                                     earned = SaveCharacterAchievementProgress(fixture.CharacterId(), change);
     REQUIRE(earned.save.Succeeded());
@@ -2150,8 +2153,9 @@ TEST_CASE("Achievement level event persists and publishes the earn", "[map][map-
     character.classLevels.thm           = 9;
     character.parameters.mainSkillLevel = 9;
     bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(character);
-    auto                                                      zones = MakeZoneRegistry();
-    FakeMapLuaRuntime                                         lua;
+    bahamut::test::UnlockAchievementCategories(0x100, { 200 });
+    auto              zones = MakeZoneRegistry();
+    FakeMapLuaRuntime lua;
     lua.runtimeActionHook = MapLuaHookKind::OnLogin;
     MapLuaRuntimeAction level;
     level.kind         = MapLuaRuntimeActionKind::WorldManagerSetPlayerLevel;
@@ -2284,8 +2288,9 @@ TEST_CASE("Achievement class groups earn once across level-up and relog", "[map]
         missingSibling            = true;
     }
     bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(character);
-    auto                                                      zones = MakeZoneRegistry();
-    const auto                                                login = BuildLanguageCodePacket(0x100, 1);
+    bahamut::test::UnlockAchievementCategories(0x100, { 200 });
+    auto       zones = MakeZoneRegistry();
+    const auto login = BuildLanguageCodePacket(0x100, 1);
     REQUIRE(login);
     const auto bytes = MakeStream({ *login });
     REQUIRE(bytes);
@@ -2336,7 +2341,7 @@ TEST_CASE("Achievement class groups earn once across level-up and relog", "[map]
     CHECK(EarnedAchievementIds(run({ level, level })).empty());
     auto rows = bahamut::db::PreparedStmt(
         "SELECT COUNT(*) AS count, COUNT(DISTINCT achievement_id) AS distinct_count "
-        "FROM chara_achievements WHERE character_id = ? AND completed_at IS NOT NULL",
+        "FROM chara_achievements WHERE character_id = ? AND completed_at IS NOT NULL AND achievement_id <> 200",
         std::uint32_t{ 0x100 });
     REQUIRE(rows);
     REQUIRE(rows->Next());
@@ -2358,6 +2363,7 @@ TEST_CASE("Achievement class group save failure retries without EXP replay", "[m
     character.parameters.mainSkillLevel = 49;
     character.classExperience.thm       = 99999;
     bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(character);
+    bahamut::test::UnlockAchievementCategories(0x100, { 200 });
     dbInterface.db.onFailureOnce("UPDATE chara SET achievement_points = ? WHERE id = ?", 0);
     auto       zones = MakeZoneRegistry();
     const auto login = BuildLanguageCodePacket(0x100, 1);
@@ -2419,6 +2425,7 @@ TEST_CASE("Enemy death increments an achievement once", "[map][map-runtime-group
     using namespace bahamut::map;
     auto fixture = bahamut::test::TestChar::Create(MakeCharacter());
     REQUIRE(fixture.Error().empty());
+    bahamut::test::UnlockAchievementCategories(fixture.CharacterId(), { 100 });
     const std::array<AchievementProgressChange, 1> initial{ { { 101, 99, 0, 100, false } } };
     REQUIRE(SaveCharacterAchievementProgress(fixture.CharacterId(), initial).save.Succeeded());
     auto             zones = MakeZoneRegistry();
@@ -2457,6 +2464,7 @@ TEST_CASE("Achievement party kill credits in-range members once", "[map][map-run
     std::vector<bahamut::test::TestChar> characters;
     characters.push_back(bahamut::test::TestChar::Create(MakeCharacter()));
     REQUIRE(characters.front().Error().empty());
+    bahamut::test::UnlockAchievementCategories(holderId, { 100 });
     const std::array<AchievementProgressChange, 1> initial{ { { 101, 99, 0, 100, false } } };
     REQUIRE(SaveCharacterAchievementProgress(holderId, initial).save.Succeeded());
     auto             zones = MakeZoneRegistry();
@@ -2465,6 +2473,7 @@ TEST_CASE("Achievement party kill credits in-range members once", "[map][map-run
     PrimeLoggedInRuntime(runtime);
     PrimeSecondSession(characters, runtime, attackerId);
     REQUIRE(characters.back().Error().empty());
+    bahamut::test::UnlockAchievementCategories(attackerId, { 100 });
     REQUIRE(SaveCharacterAchievementProgress(attackerId, initial).save.Succeeded());
     auto* holder   = runtime.Sessions().GetSession(holderId);
     auto* attacker = runtime.Sessions().GetSession(attackerId);
@@ -2560,7 +2569,9 @@ TEST_CASE("Achievement party kill credits in-range members once", "[map][map-run
         const auto summary = GetAchievementSummary(characterId);
         REQUIRE(summary.Succeeded());
         CHECK(summary.summary->latestAchievementIds == std::vector<std::uint32_t>{ 101 });
-        CHECK(summary.summary->completedPacketOffsets == std::vector<std::uint32_t>{ 1 });
+        auto offsets = summary.summary->completedPacketOffsets;
+        std::sort(offsets.begin(), offsets.end());
+        CHECK(offsets == std::vector<std::uint32_t>{ 0, 1 });
         auto rows = bahamut::db::PreparedStmt(
             "SELECT COUNT(*) AS count FROM chara_achievements WHERE character_id = ? AND achievement_id = ?",
             characterId,
@@ -2676,6 +2687,7 @@ TEST_CASE("Achievement party kill excludes a non-party bystander", "[map][map-ru
     for (auto* player : { holder, member, bystander })
     {
         player->character->position = holder->character->position;
+        bahamut::test::UnlockAchievementCategories(player->ActorId(), { 100 });
         REQUIRE(SaveCharacterAchievementProgress(player->ActorId(), initial).save.Succeeded());
     }
     REQUIRE_FALSE(bystander->currentParty.has_value());
@@ -2721,6 +2733,7 @@ TEST_CASE("Achievement point write failure rolls back the earn", "[map][map-runt
 {
     using namespace bahamut::map;
     bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(MakeCharacter());
+    bahamut::test::UnlockAchievementCategories(0x100, { 100 });
     dbInterface.db.onFailureOnce("UPDATE chara SET achievement_points = ? WHERE id = ?", 0);
     const std::array<AchievementProgressChange, 1> change{ { { 101, 100, 0, 100, true } } };
     const auto                                     result = SaveCharacterAchievementProgress(0x100, change);

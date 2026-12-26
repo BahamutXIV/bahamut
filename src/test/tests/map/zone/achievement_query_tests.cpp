@@ -5,6 +5,7 @@
 #include <string_view>
 #include <vector>
 
+#include "actor/achievement_category.h"
 #include "actor/achievement_data.h"
 #include "common/db/fake_database.h"
 #include "harness/require.h"
@@ -29,6 +30,30 @@ Row MakeAchievementProgressRow(std::int64_t progress, std::int64_t progressFlags
 Row MakeSingleUInt32Row(std::uint32_t value)
 {
     return Row{ static_cast<std::int64_t>(value) };
+}
+
+TEST_CASE("Achievement ids belong to their category", "[map][achievement-query]")
+{
+    using bahamut::map::AchievementCategory;
+    CHECK(AchievementCategory(99) == 0);
+    CHECK(AchievementCategory(199) == 100);
+    CHECK(AchievementCategory(394) == 200);
+    CHECK(AchievementCategory(899) == 700);
+    CHECK(AchievementCategory(1199) == 1000);
+    CHECK(AchievementCategory(1698) == 1500);
+    CHECK(AchievementCategory(2082) == 1000);
+}
+
+TEST_CASE("A locked category offers no achievement reward", "[map][achievement-query]")
+{
+    ScopedFakeDatabase fake;
+    fake.db.enqueueSelect(kLatestColumns, { MakeSingleUInt32Row(107) });
+
+    const auto result = bahamut::map::GetUnclaimedAchievementReward(0x100, 100);
+
+    REQUIRE(result.loaded);
+    CHECK_FALSE(result.reward.has_value());
+    CHECK(fake.db.calls.size() == 1);
 }
 
 TEST_CASE("Achievement progress query loads and maps progress", "[map][achievement-query]")

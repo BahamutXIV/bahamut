@@ -3151,7 +3151,10 @@ TEST_CASE("the market entrance script opens the item search until the next zone 
     }
     SeededMapRuntime runtime(zoneRegistry, luaRuntime);
     runtime.SetMobSpawnPoints(ProductionMobSpawnPoints());
-    static_cast<void>(runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ kPlayer, true }));
+    CharacterCore seed      = *MakeSession().character;
+    seed.id                 = kPlayer;
+    const auto characterRow = bahamut::test::TestChar::Create(std::move(seed));
+    REQUIRE(runtime.ProcessSessionBegin({ kPlayer, true }).Succeeded());
 
     const auto move = [&](std::uint32_t zoneId)
     {

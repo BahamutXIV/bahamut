@@ -28,6 +28,7 @@
 ---@field rangeHeight? number
 ---@field recastTimeMs? integer
 ---@field statusChance? number
+---@field rampageHeld? boolean
 ---@field statusDuration? integer
 ---@field statusId? integer
 ---@field statusMagnitude? integer

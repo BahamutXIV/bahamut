@@ -13111,6 +13111,126 @@ TEST_CASE("real Steel Cyclone spends the Rampage stacks without modifier writes"
 namespace
 {
 
+enum class SteelCycloneEnmity
+{
+    OnUser,
+    OnAnother,
+    UserBelowTop,
+    None,
+};
+
+// Runs one real Steel Cyclone against two mobs and reports which were stunned.
+std::array<std::uint64_t, 2> RunSteelCycloneStun(const bool rampageHeld, const std::uint64_t stacks, const std::array<SteelCycloneEnmity, 2>& enmity)
+{
+    using namespace bahamut::map;
+    constexpr std::uint32_t kSteelCyclone = 27192U;
+    constexpr std::uint32_t kRampage2     = 223208U;
+    constexpr std::uint32_t kFirstId      = 0x40001001U;
+    constexpr std::uint32_t kSecondId     = 0x40001002U;
+    RealLuaActionRuntime    application;
+    auto& [seed, dbInterface, zones, host, lua, runtime] = application;
+    REQUIRE(runtime.ProcessSessionBegin({ seed.sessionId, true }).Succeeded());
+    auto* player = runtime.Sessions().GetSession(seed.sessionId);
+    REQUIRE(player != nullptr);
+    REQUIRE(player->character.has_value());
+    auto& character                     = *player->character;
+    character.parameters.mainSkill      = bahamut::ClassId::Mrd;
+    character.parameters.mainSkillLevel = 50U;
+    REQUIRE(character.classLevels.SetLevelForClassId(bahamut::ClassId::Mrd, 50U));
+    character.currentJob    = bahamut::ClassId::War;
+    character.parameters.hp = character.parameters.hpMax = 1000U;
+    character.parameters.tp                              = 3000U;
+    character.actorState                                 = bahamut::protocol::map::kSetActorStateActive;
+    // Facing +x toward both mobs.
+    character.position         = { 0.0, 0.0, 0.0, std::numbers::pi / 2.0 };
+    character.acquiredCommands = { kSteelCyclone };
+    character.hotbar.classId   = bahamut::ClassId::Mrd;
+    character.hotbar.entries   = { { 0U, kSteelCyclone, 0U } };
+    player->statusEffects.RemoveAll();
+    character.statusEffects.clear();
+    runtime.Commands() = LoadCommandAcquisition();
+    for (const auto& skill : LoadWeaponSkillsList())
+    {
+        REQUIRE(runtime.BattleCommands().Register(skill.id, skill.battle));
+    }
+    const auto login = PlanLoginZoneIn(*player, zones);
+    REQUIRE(login.Succeeded());
+    REQUIRE(runtime.Players().AddOrMovePlayer(*player, login).Succeeded());
+    player->accuracy          = 1000U;
+    player->criticalHitRating = 0U;
+    player->actorModifiers.clear();
+    if (rampageHeld)
+    {
+        REQUIRE(runtime.AddActorStatusEffect(player->sessionId, player->ActorId(), kRampage2, 1U, 0U, 60U, 0U).Succeeded());
+        const auto* rampage = player->statusEffects.Get(ToEffectId(kRampage2 - kCharacterStatusEffectIdBase));
+        REQUIRE(rampage != nullptr);
+        if (stacks > 0U)
+        {
+            REQUIRE(runtime.UpdateActorStatusEffect(player->sessionId, player->ActorId(), kRampage2, MapLuaStatusUpdateField::Extra, stacks, rampage->instanceGeneration, true).Succeeded());
+        }
+    }
+    constexpr std::uint32_t kOtherActor = 0x20000999U;
+    const std::array        mobIds{ kFirstId, kSecondId };
+    const std::array        positions{ CharacterPosition{ 2.0, 0.0, 0.0, 0.0 }, CharacterPosition{ 3.0, 0.0, 2.0, 0.0 } };
+    for (std::size_t index = 0U; index < mobIds.size(); ++index)
+    {
+        auto& mob  = runtime.Mobs().GetOrCreate(mobIds[index]);
+        mob.zoneId = player->zoneId;
+        mob.hp = mob.hpMax     = 100000U;
+        mob.level              = 50U;
+        mob.evasion            = 0U;
+        mob.criticalHitEvasion = 0U;
+        mob.position           = positions[index];
+        mob.homePosition       = positions[index];
+        mob.isHostile          = true;
+        mob.noExperience       = true;
+        mob.currentAIState     = MobAIState::Engaged;
+        if (enmity[index] == SteelCycloneEnmity::OnUser)
+        {
+            mob.enmity.AddEnmity(player->ActorId(), 100.0);
+        }
+        else if (enmity[index] == SteelCycloneEnmity::OnAnother)
+        {
+            mob.enmity.AddEnmity(kOtherActor, 100000.0);
+        }
+        else if (enmity[index] == SteelCycloneEnmity::UserBelowTop)
+        {
+            mob.enmity.AddEnmity(player->ActorId(), 1.0);
+            mob.enmity.AddEnmity(kOtherActor, 100000.0);
+        }
+    }
+    sol::state_view state(host.RawState());
+    state.script("math.random = function() return 0.5 end");
+    const auto started = runtime.ProcessCommandRequest(player->sessionId, kSteelCyclone, kFirstId, 20000U);
+    INFO(ToString(started.error));
+    REQUIRE(started.Succeeded());
+    REQUIRE(runtime.TickBattleCommandsAt(player->sessionId, 22000U).Succeeded());
+    std::array<std::uint64_t, 2> stunMs{};
+    for (std::size_t index = 0U; index < mobIds.size(); ++index)
+    {
+        const auto mob = runtime.Mobs().Get(mobIds[index]);
+        REQUIRE(mob);
+        CHECK(mob->hp < 100000U);
+        const auto* stun = mob->statusEffects.Get(ToEffectId(23015U));
+        stunMs[index]    = stun != nullptr ? stun->durationMs : 0U;
+    }
+    return stunMs;
+}
+
+} // namespace
+
+TEST_CASE("Steel Cyclone stuns only during Rampage and only mobs on the user", "[map][lua][combat-completion][action-runtime]")
+{
+    using enum SteelCycloneEnmity;
+    CHECK(RunSteelCycloneStun(true, 3U, { OnUser, OnAnother }) == std::array<std::uint64_t, 2>{ 3000U, 0U });
+    CHECK(RunSteelCycloneStun(true, 0U, { OnUser, UserBelowTop }) == std::array<std::uint64_t, 2>{ 3000U, 0U });
+    CHECK(RunSteelCycloneStun(false, 0U, { OnUser, OnUser }) == std::array<std::uint64_t, 2>{ 0U, 0U });
+    CHECK(RunSteelCycloneStun(true, 3U, { None, None }) == std::array<std::uint64_t, 2>{ 0U, 0U });
+}
+
+namespace
+{
+
 struct BerserkWeaponskillOutcome
 {
     std::uint64_t extra   = 0U;

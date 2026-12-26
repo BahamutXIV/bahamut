@@ -13,6 +13,12 @@ target_battle_npc_ids_by_aim:
   - [62421003, 62421004, 62421005]
   - []
   - []
+# Waves follow the retail objective text, a calibration.
+stages:
+  - [62421000, 62421003]
+  - [62421001, 62421004]
+  - [62421002, 62421005]
+stage_markers: [0, 1, 2]
 markers:
   - index: 0
     zone_id: 150

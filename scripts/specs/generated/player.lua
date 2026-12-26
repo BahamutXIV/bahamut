@@ -67,6 +67,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field charaWork table
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field checkMateriaMeld fun(equipment: table, materia: table): { ok: boolean, error: string, equipmentItemId: integer|nil, materiaItemId: integer|nil, polishMax: boolean|nil }
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field claimBehestReward fun(wardenActorId: integer, cycle: integer, gil: integer, experience: integer): boolean # Pays the reward amounts the content script names, once per participant and cycle.
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field claimCaravanReward fun(greensOnly?: boolean) # Pays the pending cargo, seals and greens that can be taken now. greensOnly limits the payment to greens.
@@ -343,6 +345,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field logout fun()
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field meldMateria fun(equipment: table, materia: table): { ok: boolean, error: string, equipmentItemId: integer|nil, materiaItemId: integer|nil, polishMax: boolean|nil }
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field mp integer
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field mpMax integer
@@ -387,7 +391,7 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field raise fun(actorId?: integer, successChance?: number)
 -- Registration: src/map/lua/lua_player_bindings.cpp
----@field releaseCofferLoot fun(itemIds: integer[]) # Releases the talked content coffer's items once, as a mob drop: the party treasure pool, or the player when solo.
+---@field releaseCofferLoot fun(itemIds: integer[]) # Releases the talked content coffer's items once into loot lists: each to a random admitted member of a confirmed party, else dealt in turn among the party members in the area.
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field reloadGlobal fun(path: string)
 -- Registration: src/map/lua/lua_player_bindings.cpp

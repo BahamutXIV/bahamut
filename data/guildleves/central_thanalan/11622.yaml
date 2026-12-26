@@ -8,6 +8,17 @@ target_actor_classes_by_aim:
   - [2205601]
   - []
   - []
+target_battle_npc_ids_by_aim:
+  - [61622000, 61622001]
+  - [61622002, 61622003, 61622004, 61622005]
+  - []
+  - []
+# Waves follow the retail objective text, a calibration.
+stages:
+  - [61622000, 61622001]
+  - [61622002, 61622003]
+  - [61622004, 61622005]
+stage_markers: [0, 1, 2]
 markers:
   # Bahamut-authored encounter centers near Camp Black Brush.
   - index: 0

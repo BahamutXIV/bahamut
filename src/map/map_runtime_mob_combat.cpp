@@ -798,9 +798,7 @@ void MapRuntime::TickMobs(const std::uint64_t nowMillis, const MobTickPhase phas
     if (phase != MobTickPhase::Combat)
     {
         RetryNormalLoot();
-        TickPartyLoot(nowMillis);
         TickLootList(nowMillis);
-        ReconcilePartyLootViews();
         Inventory().RetryMateriaConversions();
         Inventory().RetryResourceMedicines(nowMillis);
     }

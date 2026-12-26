@@ -29,6 +29,7 @@
 #include "db/libmariadb/libmariadb_database.h"
 #include "guildleve_journal.h"
 #include "harness/test_char.h"
+#include "harness/test_game_messages.h"
 #include "inventory/item_persistence.h"
 #include "inventory/materia.h"
 #include "inventory/repair.h"
@@ -5477,6 +5478,135 @@ TEST_CASE("Save-retry conversion refuses changed state and freezes admitted resu
     REQUIRE(live);
     CHECK_FALSE(live->materiaConversionInventoryUnknown);
     CHECK_FALSE(live->normalLootInventoryUnknown);
+    REQUIRE(row.Cleanup());
+}
+
+TEST_CASE("Materia melding fills only an empty first slot", "[map][conversion][lua][database][character-persistence]")
+{
+    using namespace bahamut::map;
+    namespace fixture = bahamut::test::map_lua_runtime;
+    bool decline      = false;
+    bool occupied     = false;
+    bool missing      = false;
+    bool noCatalyst   = false;
+    bool wrongClass   = false;
+    SECTION("an accepted meld attaches the materia and debits it with one catalyst")
+    {
+    }
+    SECTION("a declined meld changes nothing")
+    {
+        decline = true;
+    }
+    SECTION("a second slot is refused with a message")
+    {
+        occupied = true;
+    }
+    SECTION("a missing materia is refused without a prompt")
+    {
+        missing = true;
+    }
+    SECTION("a missing catalyst is refused without a prompt")
+    {
+        noCatalyst = true;
+    }
+    SECTION("the wrong crafting class is refused without a prompt")
+    {
+        wrongClass = true;
+    }
+    constexpr std::uint32_t kEquipmentId = 8030420U;
+    constexpr std::uint32_t kMateriaId   = 10100001U;
+    constexpr std::uint32_t kCatalystId  = 10013010U;
+    const auto              catalog      = QueryItems{}.GetItems();
+    REQUIRE(catalog.Succeeded());
+    CharacterCore seed;
+    seed.name          = "Meld Fixture";
+    seed.currentZoneId = 23001U;
+    seed.tribe         = 1;
+    seed.parameters.hp = seed.parameters.hpMax = 1000U;
+    seed.parameters.mainSkill                  = wrongClass ? bahamut::ClassId::Crp : bahamut::ClassId::Wvr;
+    seed.parameters.mainSkillLevel = seed.classLevels.wvr = seed.classLevels.crp = 10;
+    CharacterInventoryItem equipment{ 0U, kEquipmentId, 1U, 1U };
+    equipment.modifiers             = CharacterItemModifiers{};
+    equipment.modifiers->durability = 100U;
+    if (occupied)
+    {
+        equipment.modifiers->materia[0] = 4U;
+    }
+    seed.itemPackages.push_back({ kCharacterItemPackageNormal, { equipment, { 0U, kMateriaId, 2U, 3U } } });
+    if (!noCatalyst)
+    {
+        seed.itemPackages.back().items.push_back({ 0U, kCatalystId, 2U, 1U });
+    }
+    auto row = bahamut::test::TestChar::Create(std::move(seed));
+    REQUIRE(row.Error().empty());
+    const auto            characterId = row.CharacterId();
+    auto                  zones       = fixture::MakeZoneRegistry();
+    bahamut::lua::LuaHost host(fixture::ProjectScriptsRoot());
+    REQUIRE(host.StartupSucceeded());
+    LuaHostMapRuntime lua(host, fixture::ProjectStaticActors(), {}, catalog.entries);
+    SeededMapRuntime  runtime(zones, lua);
+    REQUIRE(runtime.ProcessSessionBegin({ characterId, true }).Succeeded());
+
+    constexpr std::uint32_t   command = kStaticActorIdBase | 22014U;
+    std::vector<std::uint8_t> params;
+    bahamut::protocol::game::support::AppendLuaItemRef(params, characterId, 0U, 0U, static_cast<std::uint8_t>(kCharacterItemPackageNormal));
+    bahamut::protocol::game::support::AppendLuaItemRef(params, characterId, 0U, static_cast<std::uint8_t>(missing ? 9U : 1U), static_cast<std::uint8_t>(kCharacterItemPackageNormal));
+    params.push_back(0x0FU);
+    const auto start = bahamut::tests::harness::BuildEventStartPacket(characterId, characterId, command, 0x410U, 0x510U, 2U, "commandForced", params);
+    REQUIRE(start);
+    const auto started = fixture::ProcessClientSubPacket(runtime, *start);
+    REQUIRE(started.Succeeded());
+    const bool prompted = !occupied && !missing && !noCatalyst && !wrongClass;
+    CHECK(fixture::ContainsRunEventFunction(started, "delegateCommand") == prompted);
+    const bool messaged = std::ranges::any_of(started.clientSends, [](const auto& packet)
+                                              {
+                                                  const auto message = bahamut::test::ReadGameMessage(packet);
+                                                  return message && message->textId == 40238U;
+                                              });
+    CHECK(messaged == occupied);
+    if (prompted)
+    {
+        const auto answer = bahamut::tests::harness::BuildEventUpdatePacket(
+            characterId, command, 0x411U, 0x511U, 0x611U, 2U, { static_cast<std::uint8_t>(decline ? 0x04U : 0x03U), 0x0FU });
+        REQUIRE(answer);
+        const auto answered = fixture::ProcessClientSubPacket(runtime, *answer);
+        REQUIRE(answered.Succeeded());
+        CHECK(fixture::ContainsRunEventFunction(answered, "delegateCommand") == !decline);
+        if (!decline)
+        {
+            const auto finished = bahamut::tests::harness::BuildEventUpdatePacket(characterId, command, 0x412U, 0x512U, 0x612U, 2U, { 0x0FU });
+            REQUIRE(finished);
+            REQUIRE(fixture::ProcessClientSubPacket(runtime, *finished).Succeeded());
+        }
+    }
+    const auto* session = runtime.Sessions().GetSession(characterId);
+    REQUIRE(session);
+    CHECK(session->currentEventOwner == 0U);
+
+    const bool melded = prompted && !decline;
+    const auto after  = LoadCharacterCore(characterId);
+    REQUIRE(after.Succeeded());
+    std::uint32_t                materia  = 0U;
+    std::uint32_t                catalyst = 0U;
+    std::array<std::uint16_t, 5> attached{};
+    for (const auto& package : after.character->itemPackages)
+    {
+        for (const auto& item : package.items)
+        {
+            materia += item.itemId == kMateriaId ? item.quantity : 0U;
+            catalyst += item.itemId == kCatalystId ? item.quantity : 0U;
+            if (item.itemId == kEquipmentId)
+            {
+                REQUIRE(item.modifiers);
+                attached = item.modifiers->materia;
+            }
+        }
+    }
+    CHECK(materia == (melded ? 1U : 2U));
+    CHECK(catalyst == (noCatalyst ? 0U : (melded ? 1U : 2U)));
+    // Materia sheet row 1, grade 2 of the first item tier.
+    const auto expected = static_cast<std::uint16_t>(melded ? 0x0201U : (occupied ? 4U : 0U));
+    CHECK(attached == std::array<std::uint16_t, 5>{ expected, 0U, 0U, 0U, 0U });
     REQUIRE(row.Cleanup());
 }
 

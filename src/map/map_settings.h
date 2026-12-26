@@ -1,6 +1,5 @@
 #pragma once
 
-#include "mob/party_loot.h"
 #include "weekly_reset.h"
 
 #include <cstdint>
@@ -34,7 +33,6 @@ inline constexpr char kNmMpMultKey[]                       = "NM_MP_MULT";
 inline constexpr char kNmStatsMultKey[]                    = "NM_STATS_MULT";
 inline constexpr char kNmTpGainMultKey[]                   = "NM_TP_GAIN_MULT";
 inline constexpr char kExpRateKey[]                        = "EXP_RATE";
-inline constexpr char kPartyLootResponseSecondsKey[]       = "PARTY_LOOT_RESPONSE_SECONDS";
 inline constexpr char kGearWearEnabledKey[]                = "GEAR_WEAR_ENABLED";
 inline constexpr char kGearWearMobKillLossKey[]            = "GEAR_WEAR_MOB_KILL_LOSS_PERCENT";
 inline constexpr char kSpiritbondEnabledKey[]              = "SPIRITBOND_ENABLED";
@@ -95,8 +93,6 @@ struct MapSettings
     double nmTpGainMult     = 1.0;
     // Scales battle experience awards. 1.0 is the retail baseline.
     double expRate = 1.0;
-    // Applies only to newly admitted shared drops.
-    std::uint32_t partyLootResponseSeconds = kPartyLootResponseSeconds;
     // Gear wear is disabled and spiritbond is enabled by default.
     bool   gearWearEnabled            = false;
     double gearWearMobKillLossPercent = 1.0;

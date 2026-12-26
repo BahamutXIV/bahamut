@@ -29,6 +29,8 @@ namespace
 using protocol::game::support::AppendLuaActor;
 using protocol::game::support::AppendLuaEnd;
 using protocol::game::support::AppendLuaItem;
+using runtime_detail::EncodeThreeNumberLuaParams;
+using runtime_detail::LootDestinationPackage;
 
 // An unclaimed loot-list item is auto-sorted this long after it arrives [DESIGN].
 constexpr std::uint64_t kLootListHoldMillis = 2U * 60U * 1000U;
@@ -36,6 +38,9 @@ constexpr std::uint64_t kLootListHoldMillis = 2U * 60U * 1000U;
 constexpr std::uint16_t kGivesItemTo     = 25024; // "{obj2} give(s) {item} to {obj3}."
 constexpr std::uint16_t kUnableToObtain  = 25028; // "{obj3} was unable to obtain {item}."
 constexpr std::uint16_t kYouUnableObtain = 25060; // "You are unable to obtain {item}."
+constexpr std::uint16_t kYouObtain       = 25047; // "You obtain <qty> <item>."
+constexpr std::uint16_t kBagFull         = 25108; // "Your bag is full."
+constexpr std::uint16_t kItemDiscarded   = 25026;
 
 // The client addresses the loot list as package 5; the backend keeps it in package 4.
 constexpr std::uint8_t kLootClientPackage = 5U;
@@ -213,107 +218,143 @@ bool MapRuntime::ClearLootList(std::uint32_t characterId)
     const auto* loot = FindCharacterItemPackage(*session->character, kCharacterItemPackageLoot);
     if (loot && !loot->items.empty())
     {
-        if (outerGenericVars_ || !AirshipInventoryReady(*session))
+        if (outerGenericVars_ || !AirshipInventoryReady(*session) || !luaRuntime_)
         {
             return false;
         }
-        if (lootListObtainPending_.contains(characterId))
-        {
-            return ObtainLootList(*session);
-        }
-        // A frozen entry whose removal rolled back is lost with the rest of the list.
+        // A frozen entry whose removal rolled back is settled with the rest of the list.
         eraseOwnerLootEntries(lootList_, characterId, loot);
-        const std::vector<CharacterInventoryItem> lost = loot->items;
-        std::vector<InventoryOperation>           removals;
-        // Erasing compacts the package, so remove from the last slot down.
-        for (std::size_t slot = lost.size(); slot-- > 0U;)
-        {
-            removals.push_back(lootSlotRemoval(slot, lost[slot]));
-        }
-        const NormalInventoryOwner owner(*session);
-        auto                       removed = ApplyInventoryOperationsWithPersistence(sessions_, *session, characterId, removals);
-        session                            = owner.Find(sessions_);
-        if (!removed.Succeeded() || !session)
-        {
-            ShowWarningFmt("Loot list of character {} not cleared on zone-in; retrying", characterId);
-            return false;
-        }
-        AppendPendingSessionSends(session->sessionId, std::move(removed.clientSends));
-        ShowInfoFmt("Loot list of character {} cleared on zone-in: {} item(s) lost", characterId, lost.size());
-        for (const auto& item : lost)
-        {
-            auto message = SendGameMessage(session->sessionId, kWorldMasterActorId, kWorldMasterActorId, kYouUnableObtain, protocol::map::kMessageTypeSystem, itemParams(item.itemId, item.quantity, item.quality));
-            AppendPendingSessionSends(session->sessionId, std::move(message.clientSends));
-        }
-    }
-    lootListObtainPending_.erase(characterId);
-    eraseOwnerLootEntries(lootList_, characterId, session->character ? FindCharacterItemPackage(*session->character, kCharacterItemPackageLoot) : nullptr);
-    return true;
-}
+        const std::vector<CharacterInventoryItem> listed = loot->items;
 
-// Leaving a content instance obtains what is left in the loot list; an item the
-// bags refuse is lost with the usual text.
-bool MapRuntime::ObtainLootList(MapSession& owner)
-{
-    const std::uint32_t characterId = owner.ActorId();
-    // A frozen entry whose item is still listed is obtained below.
-    eraseOwnerLootEntries(lootList_, characterId, FindCharacterItemPackage(*owner.character, kCharacterItemPackageLoot));
-    const auto makeEntry = [characterId](const MapSession& session, const CharacterInventoryItem& item)
-    {
-        auto entry              = std::make_shared<LootListEntry>();
-        entry->ownerCharacterId = characterId;
-        entry->recipientId      = characterId;
-        entry->candidates       = { characterId };
-        entry->area             = { session.zoneId, session.character->currentPrivateArea, session.character->currentPrivateAreaType, session.character->currentContentInstanceId };
-        entry->serverItemId     = item.serverItemId;
-        entry->itemId           = item.itemId;
-        entry->quantity         = item.quantity;
-        entry->quality          = item.quality;
-        return entry;
-    };
-    MapSession* session = &owner;
-    while (true)
-    {
-        const auto* loot = FindCharacterItemPackage(*session->character, kCharacterItemPackageLoot);
-        if (!loot || loot->items.empty())
+        // A removed instance keeps its row, so its id must not be issued again.
+        for (const auto& item : listed)
         {
-            break;
+            auto& nextId = session->character->nextGeneratedServerItemIdFloor;
+            nextId       = std::max(nextId, item.serverItemId + 1U);
         }
-        const std::size_t            slot = loot->items.size() - 1U;
-        const CharacterInventoryItem item = loot->items[slot];
 
-        const auto                 removal = lootSlotRemoval(slot, item);
-        const NormalInventoryOwner guard(*session);
-        auto                       removed = ApplyInventoryOperationsWithPersistence(sessions_, *session, characterId, std::span(&removal, 1U));
-        session                            = guard.Find(sessions_);
-        if (!removed.Succeeded() || !session || !session->character)
+        enum class Outcome
         {
-            ShowWarningFmt("Loot list of character {} not obtained on leaving content; retrying", characterId);
-            if (!removed.Succeeded() && session && session->character && !AirshipInventoryReady(*session))
+            Kept,
+            Moved,
+            Full,
+            Unique,
+        };
+        std::vector<Outcome>            outcomes(listed.size(), Outcome::Kept);
+        std::vector<InventoryOperation> additions;
+        CharacterCore                   trial = *session->character;
+        for (std::size_t slot = 0U; slot < listed.size(); ++slot)
+        {
+            const auto& item    = listed[slot];
+            const auto  catalog = luaRuntime_->FindItemData(item.itemId);
+            if (!catalog)
             {
-                // A lost save reply may have removed the item; the tick awards it after reload.
-                lootList_.push_back(makeEntry(*session, item));
+                ShowWarningFmt("Loot list item {} of character {} has no catalog row and stays listed", item.itemId, characterId);
+                continue;
             }
-            return false;
-        }
-        AppendPendingSessionSends(session->sessionId, std::move(removed.clientSends));
-        if (partyLootSequence_ == std::numeric_limits<std::uint64_t>::max())
-        {
-            continue;
+            const bool limitedCopy = catalog->isRare || (catalog->isExclusive && catalog->maxStack <= 1U);
+            const bool held        = std::any_of(trial.itemPackages.begin(), trial.itemPackages.end(), [&](const auto& package)
+                                                 {
+                                              return package.packageId != kCharacterItemPackageLoot &&
+                                                     std::any_of(package.items.begin(), package.items.end(), [&](const auto& other)
+                                                                 {
+                                                                     return other.itemId == item.itemId && other.quantity != 0U;
+                                                                 });
+                                                 });
+            if (limitedCopy && held)
+            {
+                outcomes[slot] = Outcome::Unique;
+                continue;
+            }
+
+            InventoryOperation addition;
+            addition.kind        = InventoryOperationKind::AddItem;
+            addition.packageId   = LootDestinationPackage(item.itemId);
+            addition.itemId      = item.itemId;
+            addition.quantity    = item.quantity;
+            addition.quality     = item.quality;
+            addition.maxStack    = catalog->maxStack;
+            addition.isRare      = catalog->isRare;
+            addition.isExclusive = catalog->isExclusive;
+            addition.modifiers   = item.modifiers;
+            // An unstackable bag item moves as the same instance.
+            if (catalog->maxStack <= 1U && addition.packageId == kCharacterItemPackageNormal)
+            {
+                addition.exactItem = item;
+            }
+            const auto added = ApplyInventoryOperations(trial, characterId, std::span(&addition, 1U));
+            if (added.Succeeded())
+            {
+                outcomes[slot] = Outcome::Moved;
+                additions.push_back(std::move(addition));
+            }
+            else if (added.error == InventoryOperationError::Full)
+            {
+                outcomes[slot] = Outcome::Full;
+            }
+            else if (added.error == InventoryOperationError::AlreadyHasUnique)
+            {
+                outcomes[slot] = Outcome::Unique;
+            }
+            else
+            {
+                ShowWarningFmt("Loot list item {} of character {} cannot be added and stays listed", item.itemId, characterId);
+            }
         }
 
-        auto entry = makeEntry(*session, item);
-        lootList_.push_back(entry);
-        StartLootListAward(entry, *session);
-        static_cast<void>(RetryNormalLootRecord(entry->award));
-        session = sessions_.FindSessionByCharacterId(characterId);
-        if (!session || !session->character)
+        std::vector<InventoryOperation> operations;
+        // Erasing compacts the package, so remove from the last slot down.
+        for (std::size_t slot = listed.size(); slot-- > 0U;)
         {
-            break;
+            if (outcomes[slot] != Outcome::Kept)
+            {
+                operations.push_back(lootSlotRemoval(slot, listed[slot]));
+            }
+        }
+        operations.insert(operations.end(), std::make_move_iterator(additions.begin()), std::make_move_iterator(additions.end()));
+
+        if (!operations.empty())
+        {
+            const NormalInventoryOwner owner(*session);
+            auto                       saved = ApplyInventoryOperationsWithPersistence(sessions_, *session, characterId, operations);
+            session                          = owner.Find(sessions_);
+            if (!saved.Succeeded() || !session)
+            {
+                ShowWarningFmt("Loot list of character {} not settled on zone-in; retrying", characterId);
+                return false;
+            }
+            AppendPendingSessionSends(session->sessionId, std::move(saved.clientSends));
+        }
+
+        const auto say = [&](std::uint16_t textId, std::span<const std::uint8_t> params)
+        {
+            auto message = SendGameMessage(session->sessionId, kWorldMasterActorId, kWorldMasterActorId, textId, protocol::map::kMessageTypeSystem, params);
+            AppendPendingSessionSends(session->sessionId, std::move(message.clientSends));
+        };
+        for (std::size_t slot = 0U; slot < listed.size(); ++slot)
+        {
+            const auto& item = listed[slot];
+            if (outcomes[slot] == Outcome::Moved)
+            {
+                if (const auto params = EncodeThreeNumberLuaParams(item.quantity, item.itemId, item.quality))
+                {
+                    say(kYouObtain, *params);
+                }
+                continue;
+            }
+            if (outcomes[slot] == Outcome::Kept)
+            {
+                continue;
+            }
+            if (outcomes[slot] == Outcome::Full)
+            {
+                say(kBagFull, {});
+            }
+            say(kItemDiscarded, itemParams(item.itemId, item.quantity, item.quality));
+            ShowInfoFmt("Loot list item {} of character {} was lost on zone-in", item.itemId, characterId);
         }
     }
-    lootListObtainPending_.erase(characterId);
-    ShowInfoFmt("Loot list of character {} obtained on leaving content", characterId);
+    eraseOwnerLootEntries(lootList_, characterId, session->character ? FindCharacterItemPackage(*session->character, kCharacterItemPackageLoot) : nullptr);
     return true;
 }
 
@@ -543,8 +584,8 @@ bool MapRuntime::ApplyLootListTransfer(MapRuntimeResult& result, MapSession& ses
     }
 
     const auto catalog = luaRuntime_ ? luaRuntime_->FindItemData(item.itemId) : std::nullopt;
-    // The party-loot one-copy rule for Rare and single-stack Exclusive items.
-    if (catalog && (catalog->isRare || (catalog->isExclusive && catalog->maxStack <= 1U)) && PartyLootExclusiveBlocked(recipientId, item.itemId))
+    // The one-copy rule for Rare and single-stack Exclusive items.
+    if (catalog && (catalog->isRare || (catalog->isExclusive && catalog->maxStack <= 1U)) && LootExclusiveBlocked(recipientId, item.itemId))
     {
         return finish(kUnique);
     }
@@ -582,7 +623,7 @@ bool MapRuntime::ApplyLootListTransfer(MapRuntimeResult& result, MapSession& ses
         }
         return finish(recipientTransaction.error == InventoryOperationError::AlreadyHasUnique ? kUnique : kRefused);
     }
-    if (PartyLootListExceedsCapacity(recipientCopy, recipientId))
+    if (LootListExceedsCapacity(recipientCopy, recipientId, nullptr))
     {
         return finish(kFull);
     }
@@ -628,10 +669,11 @@ bool MapRuntime::ApplyLootListTransfer(MapRuntimeResult& result, MapSession& ses
         AppendPendingSessionSends(liveRecipient->sessionId, std::move(recipientTransaction.clientSends));
     }
 
-    // The gift keeps the item's hold deadline and auto-sort candidates under its new owner.
+    // The gift keeps the item's hold deadline, and the hold then sorts it to its new owner.
     if (entry)
     {
         entry->ownerCharacterId = recipientId;
+        entry->candidates       = { recipientId };
     }
     ShowInfoFmt("Loot list item {} of character {} given to character {}", item.itemId, senderId, recipientId);
 

@@ -4,6 +4,17 @@ content_area_name: SimpleContentGL11621
 # Catalog display target 3204008 (Nutbiter Marmot) uses actor class 2204008
 # (NuteaterStandard), the class of that name, as a calibration.
 target_actor_classes: [2204008]
+target_battle_npc_ids_by_aim:
+  - [61621000, 61621001, 61621002, 61621003, 61621004, 61621005]
+  - []
+  - []
+  - []
+# Waves follow the retail objective text, a calibration.
+stages:
+  - [61621000, 61621001]
+  - [61621003, 61621004]
+  - [61621002, 61621005]
+stage_markers: [0, 1, 2]
 markers:
   # Bahamut-authored encounter centers near Camp Black Brush.
   - index: 0

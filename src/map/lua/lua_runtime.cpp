@@ -151,6 +151,10 @@ void IMapLuaRuntime::SetMateriaConversionHandler(MapLuaMateriaConversionHandler 
 {
 }
 
+void IMapLuaRuntime::SetMateriaMeldHandler(MapLuaMateriaMeldHandler /*handler*/)
+{
+}
+
 void IMapLuaRuntime::SetArmoireHandler(MapLuaArmoireHandler /*handler*/)
 {
 }

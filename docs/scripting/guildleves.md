@@ -217,6 +217,8 @@ classes of the same names. The class paths and property flags of these classes
 are CALIBRATION: each takes the path of a sibling class of its family and the
 guildleve enemy flags, and the migration `009_guildleve_exact_name_actor_classes`
 carries them into an existing database.
+The amateur highwayman (leve 10863) takes the same CALIBRATION through
+`021_guildleve_highwayman_actor_class`.
 A leve with an aim that has no usable class of that name is held back whole by
 `held_back: true` in its placement. The publisher never offers a held back
 leve, the GM `accept` and `start` verbs and the camp refuse it, and the native
@@ -588,15 +590,19 @@ same source owner. Its three non-item stages preserve zero catalog aims.
 Only the complete ordered prefix can save the terminal result.
 
 
-Guildleve 10863 uses the calibrated `collect` placement through
-the same owned Populace caller and ordered stage prefix. Each of its three
-stages adds one isolated Bent Silver Ingot instance in the journal transaction.
-Replayed stages read that saved prefix and inventory snapshot. The stage
-receipt retains the exact item instance and quantity through terminal save.
-Reward claim, failure and interrupted-attempt admission consume only those
-outputs. A lost reply holds inventory operations until native reload applies
-the saved snapshot. Lua creates the sources and signals the saved
-result. It does not grant stage items.
+The `collect` mode runs through the same owned Populace caller and ordered
+stage prefix, and each stage adds one isolated item instance in the journal
+transaction. Replayed stages read that saved prefix and inventory snapshot. The
+stage receipt retains the exact item instance and quantity through terminal
+save. Reward claim, failure and interrupted-attempt admission consume only
+those outputs. A lost reply holds inventory operations until native reload
+applies the saved snapshot. Lua creates the sources and signals the saved
+result. It does not grant stage items. No shipped placement uses this mode, and
+its tests run on fixture placements.
+
+Guildleves 10863, 10864 and 11643 use `kill_for_items` with the enemy parties
+of the objective text. The drop chance, the positions and the beetle class are
+CALIBRATION.
 
 ## Regional publisher menu
 
@@ -898,7 +904,7 @@ slots, targets, circles and Horizon camp route.
 
 The Drybone Battlecraft set has 15 explicit definitions in Eastern Thanalan.
 Guildleves 11641, 11642 and 11644-11655 use owned roster clear. Guildleve
-11643 uses four ordered Floatstone collection sources. All rows retain their
+11643 uses exact roster item acquisition. All rows retain their
 four aim slots, targets, circles and Drybone camp route.
 
 Fourteen Camp Tranquil Battlecraft definitions use their authored South Shroud

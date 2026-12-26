@@ -7983,7 +7983,7 @@ TEST_CASE("Guildleve roster items save exact output and progress once", "[map][i
 TEST_CASE("Guildleve ordered item stages keep exact output with their journal", "[map][inventory][guildleve][map-runtime-inventory]")
 {
     using namespace bahamut::map;
-    std::ifstream input("data/guildleves/eastern_la_noscea/10863.yaml");
+    std::ifstream input("src/test/tests/data/guildleves/collect_10863.yaml");
     REQUIRE(input);
     const std::string text((std::istreambuf_iterator<char>(input)), std::istreambuf_iterator<char>());
     const auto        placement = data::guildleves::Decode(text);

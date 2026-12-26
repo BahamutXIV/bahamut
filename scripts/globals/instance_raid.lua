@@ -563,8 +563,7 @@ function raid.openCoffer(player, npc)
         return
     end
 
-    -- Every open asks: the native side releases a coffer's loot only once, and
-    -- an open it refused (a party world has not confirmed yet) leaves it for the next.
+    -- Every open asks: the native side releases a coffer's loot only once.
     if run.loot ~= nil then
         player:releaseCofferLoot(run.loot)
     end

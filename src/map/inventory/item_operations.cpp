@@ -163,7 +163,7 @@ void normalizeRemovedSlots(InventoryPackageUpdate& update)
 
     if (operation.isolateInstance)
     {
-        if (operation.packageId != kCharacterItemPackageNormal || operation.exactItem || operation.quality > 255 ||
+        if ((operation.packageId != kCharacterItemPackageNormal && operation.packageId != kCharacterItemPackageLoot) || operation.exactItem || operation.quality > 255 ||
             operation.quantity == 0 || (operation.maxStack != 0 && operation.quantity > operation.maxStack))
         {
             result.error = InventoryOperationError::InvalidOperation;

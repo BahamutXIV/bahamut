@@ -34,7 +34,7 @@ inline constexpr std::string_view kGetItemsSql =
     "equipment.param_bonus_type9, equipment.param_bonus_value9, "
     "equipment.param_bonus_type10, equipment.param_bonus_value10, "
     "equipment.item_id AS equipment_item_id, item.kind, "
-    "equipment.materialize_table, item.materia_row_id, "
+    "equipment.materialize_table, equipment.materia_bind_permission, item.materia_row_id, "
     "weapon.ammo_virtual_damage_power, weapon.frequency AS weapon_frequency, "
     "weapon.craft_processing, weapon.craft_magic_processing, weapon.craft_process_control, "
     "weapon.harvest_potency, weapon.harvest_limit, weapon.harvest_rate "

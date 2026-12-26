@@ -114,16 +114,17 @@ namespace
     }
 
     MapLuaItemEntry entry;
-    entry.itemId           = rset.Get<std::uint32_t>("item_id");
-    entry.name             = rset.Get<std::string>("name");
-    entry.category         = rset.Get<std::string>("category");
-    entry.maxStack         = rset.Get<std::uint32_t>("max_stack");
-    entry.sellPrice        = *sellPrice;
-    entry.rarity           = readOptionalInt32(rset, "rarity");
-    entry.mainSkill        = *mainSkill;
-    entry.kind             = *kind;
-    entry.materializeTable = readOptionalInt32(rset, "materialize_table");
-    entry.materiaRowId     = readOptionalInt32(rset, "materia_row_id");
+    entry.itemId                = rset.Get<std::uint32_t>("item_id");
+    entry.name                  = rset.Get<std::string>("name");
+    entry.category              = rset.Get<std::string>("category");
+    entry.maxStack              = rset.Get<std::uint32_t>("max_stack");
+    entry.sellPrice             = *sellPrice;
+    entry.rarity                = readOptionalInt32(rset, "rarity");
+    entry.mainSkill             = *mainSkill;
+    entry.kind                  = *kind;
+    entry.materializeTable      = readOptionalInt32(rset, "materialize_table");
+    entry.materiaRowId          = readOptionalInt32(rset, "materia_row_id");
+    entry.materiaBindPermission = readOptionalInt32(rset, "materia_bind_permission") != 0;
     if (rset.ColumnCount() > 7U)
     {
         if (std::optional<std::uint16_t> damagePower = readUInt16(rset, "damage_power"))

@@ -477,7 +477,6 @@ MapRuntimeResult MapRuntimeSocial::ProcessPartySync(const bahamut::ipc::PartySyn
     MapSessionPlan                   plan          = runtime_.sessions_.ApplyPartySync(message);
     if (plan.Succeeded())
     {
-        runtime_.ReconcilePartyLootMembership(message);
         // Record the consumed World snapshot, independent of presentation state.
         for (const auto id : runtime_.sessions_.SessionIds())
         {

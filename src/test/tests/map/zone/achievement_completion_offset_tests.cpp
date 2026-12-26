@@ -18,13 +18,13 @@ TEST_CASE("Unproven achievement completion offsets do not project into the compl
     {
         INFO("achievement 100 completed: " << completedAchievement100);
         ScopedFakeDatabase fake;
-        std::vector<Row>   completedRows(5, Row{ std::int64_t{ 65535 } });
+        std::vector<Row>   completedRows(5, Row{ std::int64_t{ 65535 }, std::int64_t{ 0 } });
         if (completedAchievement100)
         {
-            completedRows.push_back(Row{ std::int64_t{ 0 } });
+            completedRows.push_back(Row{ std::int64_t{ 0 }, std::int64_t{ 0 } });
         }
         fake.db.enqueueSelect({ "achievement_id" }, {});
-        fake.db.enqueueSelect({ "packet_offset_id" }, completedRows);
+        fake.db.enqueueSelect({ "packet_offset_id", "title_collected" }, completedRows);
 
         const auto summary = bahamut::map::GetAchievementSummary(0x100);
         REQUIRE(summary.Succeeded());
@@ -47,7 +47,7 @@ TEST_CASE("The completed packet carries the title parent of a listed achievement
 {
     bahamut::db::testing::ScopedFakeDatabase fake;
     fake.db.enqueueSelect({ "achievement_id" }, {});
-    fake.db.enqueueSelect({ "packet_offset_id" }, { bahamut::db::testing::Row{ std::int64_t{ 6 } } });
+    fake.db.enqueueSelect({ "packet_offset_id", "title_collected" }, { bahamut::db::testing::Row{ std::int64_t{ 6 }, std::int64_t{ 1 } } });
 
     const auto summary = bahamut::map::GetAchievementSummary(0x100);
     REQUIRE(summary.Succeeded());
@@ -57,4 +57,18 @@ TEST_CASE("The completed packet carries the title parent of a listed achievement
     // Ordinal 6 is row 106 and ordinal 18 is its parent 197, most significant bit first.
     CHECK(packet->payload[0] == 0x02);
     CHECK(packet->payload[2] == 0x20);
+}
+
+TEST_CASE("An uncollected title sends no parent bit", "[map][player-titles]")
+{
+    using bahamut::db::testing::Row;
+    bahamut::db::testing::ScopedFakeDatabase fake;
+    fake.db.enqueueSelect({ "achievement_id" }, {});
+    // Listed row 106 and a saved parent row 198, neither collected.
+    fake.db.enqueueSelect({ "packet_offset_id", "title_collected" },
+                          { Row{ std::int64_t{ 6 }, std::int64_t{ 0 } }, Row{ std::int64_t{ 19 }, std::int64_t{ 0 } } });
+
+    const auto summary = bahamut::map::GetAchievementSummary(0x100);
+    REQUIRE(summary.Succeeded());
+    CHECK(summary.summary->completedPacketOffsets == std::vector<std::uint32_t>{ 6 });
 }

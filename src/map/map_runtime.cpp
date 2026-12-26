@@ -603,13 +603,10 @@ MapRuntimeResult MapRuntime::ProcessClientPacketStream(std::span<const std::uint
             result.characterRepositoryError   = packetResult.characterRepositoryError;
             result.achievementRepositoryError = packetResult.achievementRepositoryError;
             result.luaRuntimeStatus           = std::move(packetResult.luaRuntimeStatus);
-            ReconcilePartyLootViews();
             return result;
         }
     }
 
-    // A listed-item change moves held offers; the replacement queues behind this packet's own sends.
-    ReconcilePartyLootViews();
     return result;
 }
 
@@ -861,10 +858,6 @@ MapRuntimeResult MapRuntime::ProcessClientSubPacket(const protocol::SubPacket& s
                 }
             }
         }
-    }
-    if (auto loot = ProcessPartyLootPackageRequest(subPacket))
-    {
-        return std::move(*loot);
     }
     // Reserved backend opcodes must never enter the client dispatch path.
     if (std::optional<std::uint16_t> gameOpcode = subPacket.GameOpcode();

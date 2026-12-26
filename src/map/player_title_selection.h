@@ -14,7 +14,8 @@ struct MapSession;
 inline constexpr std::string_view kLoadSelectedPlayerTitleSql =
     "SELECT current_title FROM chara WHERE id = ? FOR UPDATE";
 inline constexpr std::string_view kLoadTitleCompletionsSql =
-    "SELECT achievement_id FROM chara_achievements WHERE character_id = ? AND completed_at IS NOT NULL";
+    "SELECT achievement_id FROM chara_achievements "
+    "WHERE character_id = ? AND completed_at IS NOT NULL AND title_claimed_at IS NOT NULL";
 inline constexpr std::string_view kSaveSelectedPlayerTitleSql =
     "UPDATE chara SET current_title = ? WHERE id = ?";
 

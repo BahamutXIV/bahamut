@@ -3184,7 +3184,7 @@
         { "name": "itemIds", "type": "integer[]", "optional": false }
       ],
       "returns": [],
-      "notes": "Releases the talked content coffer's items once, as a mob drop: the party treasure pool, or the player when solo."
+      "notes": "Releases the talked content coffer's items once into loot lists: each to a random admitted member of a confirmed party, else dealt in turn among the party members in the area."
     },
     {
       "owner": "BahamutDirector",
@@ -10331,6 +10331,52 @@
         },
         {
           "type": "string|nil"
+        }
+      ]
+    },
+    {
+      "owner": "BahamutPlayer",
+      "name": "checkMateriaMeld",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        {
+          "name": "equipment",
+          "type": "table",
+          "optional": false
+        },
+        {
+          "name": "materia",
+          "type": "table",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "type": "{ ok: boolean, error: string, equipmentItemId: integer|nil, materiaItemId: integer|nil, polishMax: boolean|nil }"
+        }
+      ]
+    },
+    {
+      "owner": "BahamutPlayer",
+      "name": "meldMateria",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        {
+          "name": "equipment",
+          "type": "table",
+          "optional": false
+        },
+        {
+          "name": "materia",
+          "type": "table",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "type": "{ ok: boolean, error: string, equipmentItemId: integer|nil, materiaItemId: integer|nil, polishMax: boolean|nil }"
         }
       ]
     },

@@ -374,6 +374,27 @@ struct MapLuaMateriaConversionResult
 
 using MapLuaMateriaConversionHandler = std::function<MapLuaMateriaConversionResult(const MapLuaMateriaConversionRequest&)>;
 
+struct MapLuaMateriaMeldRequest
+{
+    std::uint32_t actorId            = 0;
+    std::uint16_t equipmentPackageId = 0;
+    std::uint16_t equipmentSlot      = 0;
+    std::uint16_t materiaPackageId   = 0;
+    std::uint16_t materiaSlot        = 0;
+    bool          commit             = false;
+};
+
+struct MapLuaMateriaMeldResult
+{
+    bool          ok              = false;
+    std::uint32_t equipmentItemId = 0;
+    std::uint32_t materiaItemId   = 0;
+    bool          polishMax       = false;
+    std::string   error;
+};
+
+using MapLuaMateriaMeldHandler = std::function<MapLuaMateriaMeldResult(const MapLuaMateriaMeldRequest&)>;
+
 enum class MapLuaArmoireOperation
 {
     Open,
@@ -1392,6 +1413,7 @@ public:
     virtual void SetSynthesisSessionHandler(MapLuaSynthesisSessionHandler handler);
     virtual void SetResourceMedicineHandler(MapLuaResourceMedicineHandler handler);
     virtual void SetMateriaConversionHandler(MapLuaMateriaConversionHandler handler);
+    virtual void SetMateriaMeldHandler(MapLuaMateriaMeldHandler handler);
     virtual void SetArmoireHandler(MapLuaArmoireHandler handler);
     virtual void SetBazaarPurchaseHandler(MapLuaBazaarPurchaseHandler handler);
     virtual void SetAirshipHandler(MapLuaAirshipHandler handler);

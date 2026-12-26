@@ -12241,6 +12241,50 @@ static void ClearReleasedStage(bahamut::test::TestApplication& app, bahamut::tes
     }
 }
 
+TEST_CASE("Guildleve run still completes when the client refuses the area notice", "[map][guildleve][lua][database][map-runtime-content]")
+{
+    using namespace bahamut::map;
+    bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    bahamut::test::TestPlayer      leader(app, 0x100);
+    static_cast<void>(EnterRegionalGuildleve(app, leader, 10862, kBloodshoreAetheryteId, "Camp_Bloodshore_Aetheryte", "eastern_la_noscea", nullptr, false, true));
+    const auto resumed = leader.AdvanceEventTime(3.0);
+    REQUIRE(resumed.succeeded);
+    const auto kick = std::find_if(resumed.clientSends.begin(), resumed.clientSends.end(), [](const bahamut::test::ClientSendView& send)
+                                   {
+                                       return send.opcode == static_cast<std::uint16_t>(bahamut::protocol::MapServerOpcode::KickEvent);
+                                   });
+    REQUIRE(kick != resumed.clientSends.end());
+    const std::uint32_t areaDirector = ReadUInt32At(kick->payload, 4);
+
+    // Type 80 refuses a notice kick.
+    const auto refused = leader.StartEvent(leader.SessionId(), "noticeEvent", 80, areaDirector, { 0x04, 0x0F });
+    REQUIRE(refused.succeeded);
+    CHECK_FALSE(SendsEndEvent(refused));
+    CHECK(leader.CoroutineWaitSignal() == "battleComplete");
+
+    auto* owner = app.Runtime().Sessions().GetSession(0x100);
+    REQUIRE(owner);
+    CHECK(owner->currentEventName.empty());
+    leader.TickContentUpdate();
+    const auto targets = owner->contentAreas.front().spawnedActors;
+    for (const auto& actor : targets)
+    {
+        if (actor.isBattleNpc && actor.isHostile)
+        {
+            app.DamageMob(actor.actorId, leader.SessionId(), 65535);
+            leader.TickContentUpdate();
+        }
+    }
+    ClearReleasedStage(app, leader, leader.SessionId(), leader.SessionId());
+    REQUIRE(owner->character->regionalGuildleves.front().state == CharacterRegionalGuildleve::AttemptState::Completed);
+    leader.TickContentUpdate();
+    const auto& actors = owner->contentAreas.front().spawnedActors;
+    CHECK(std::count_if(actors.begin(), actors.end(), [](const auto& row)
+                        {
+                            return row.actorClassId == 1200040;
+                        }) == 1);
+}
+
 // Joining makes every member a helper. A member holding the same leve links its own attempt
 // from the camp's play menu, which announces it with 50080. A helper without the leve cannot.
 TEST_CASE("Guildleve party member links the leader's leve from the camp menu", "[map][guildleve][party][lua][database][map-runtime-content]")

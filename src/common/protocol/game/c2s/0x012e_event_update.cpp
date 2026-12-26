@@ -45,10 +45,10 @@ EventUpdatePacketParseResult ParseEventUpdatePacket(const SubPacket& subPacket)
     ByteReader                   reader(subPacket.payload);
     std::optional<std::uint32_t> triggerActorId = reader.ReadUInt32();
     std::optional<std::uint32_t> serverCodes    = reader.ReadUInt32();
-    std::optional<std::uint32_t> unknown1       = reader.ReadUInt32();
+    std::optional<std::uint32_t> kind           = reader.ReadUInt32();
     std::optional<std::uint32_t> unknown2       = reader.ReadUInt32();
     std::optional<std::uint8_t>  eventType      = reader.ReadUInt8();
-    if (!triggerActorId.has_value() || !serverCodes.has_value() || !unknown1.has_value() || !unknown2.has_value() || !eventType.has_value())
+    if (!triggerActorId.has_value() || !serverCodes.has_value() || !kind.has_value() || !unknown2.has_value() || !eventType.has_value())
     {
         return { std::nullopt, PacketParseError::Incomplete };
     }
@@ -65,7 +65,7 @@ EventUpdatePacketParseResult ParseEventUpdatePacket(const SubPacket& subPacket)
         EventUpdatePacket{
             *triggerActorId,
             *serverCodes,
-            *unknown1,
+            *kind,
             *unknown2,
             *eventType,
             CopyBytes(luaTail.subspan(0, *luaEnd + 1)) },

@@ -238,8 +238,9 @@ cities land the player in their own city.
 
 The caller passes the city's quest area place name for `questAreaName` when
 the city's `questAreaRoutes` row in `MarketEntrance.lua` names a quest that
-offers the area to the player, and `0` otherwise. It passes `0` for `excludeWard` and `false` for
-`showItemSearchCounter`. The trigger box and warp table data is actor
+offers the area to the player, and `0` otherwise. It passes `0` for `excludeWard` and `true` for
+`showItemSearchCounter`, which offers the
+[item search](../gameplay/trade-transactions.md#item-search). The trigger box and warp table data is actor
 configuration, not a client event contract, so it is kept in the script rather
 than repeated here.
 

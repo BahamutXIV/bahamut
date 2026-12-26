@@ -29,7 +29,7 @@ namespace bahamut::map
 using runtime_detail::BazaarSignFlags;
 
 MapLuaBazaarPurchasePreparation PrepareBazaarPurchase(
-    const CharacterCore& buyer, const CharacterCore& seller, const MapLuaBazaarPurchaseRequest& request, const MapLuaItemEntry& itemCatalog, const MapLuaItemEntry& gilCatalog, const std::uint8_t taxPercent)
+    const CharacterCore& buyer, const CharacterCore& seller, const MapLuaBazaarPurchaseRequest& request, const MapLuaItemEntry& itemCatalog, const MapLuaItemEntry& gilCatalog, const std::uint8_t taxPercent, std::uint32_t buyerFee)
 {
     MapLuaBazaarPurchasePreparation result;
     result.request    = request;
@@ -114,7 +114,9 @@ MapLuaBazaarPurchasePreparation PrepareBazaarPurchase(
     {
         return refuse("invalid_balance");
     }
-    if (*buyerGil < total)
+    // The buyer alone pays the fee on top of the price.
+    const std::uint64_t debitTotal = total + buyerFee;
+    if (*buyerGil < debitTotal)
     {
         return refuse("insufficient_gil");
     }
@@ -142,19 +144,23 @@ MapLuaBazaarPurchasePreparation PrepareBazaarPurchase(
     result.sellerCopy.nextGeneratedServerItemIdFloor = floor;
     std::vector<InventoryOperation> buyerChanges;
     std::vector<InventoryOperation> sellerChanges;
+    InventoryOperation              debit;
+    debit.kind      = InventoryOperationKind::RemoveItem;
+    debit.packageId = kCharacterItemPackageCurrencyCrystals;
+    debit.itemId    = kGilItemId;
+    debit.quantity  = static_cast<std::uint32_t>(debitTotal);
+    debit.quality   = 1;
+    if (debitTotal != 0)
+    {
+        buyerChanges.push_back(debit);
+    }
     if (total != 0)
     {
-        InventoryOperation debit;
-        debit.kind      = InventoryOperationKind::RemoveItem;
-        debit.packageId = kCharacterItemPackageCurrencyCrystals;
-        debit.itemId    = kGilItemId;
-        debit.quantity  = static_cast<std::uint32_t>(total);
-        debit.quality   = 1;
-        buyerChanges.push_back(debit);
-        debit.kind     = InventoryOperationKind::AddItem;
-        debit.maxStack = gilCatalog.maxStack;
-        debit.quantity = static_cast<std::uint32_t>(proceeds);
-        sellerChanges.push_back(debit);
+        auto credit     = debit;
+        credit.kind     = InventoryOperationKind::AddItem;
+        credit.quantity = static_cast<std::uint32_t>(proceeds);
+        credit.maxStack = gilCatalog.maxStack;
+        sellerChanges.push_back(credit);
     }
     InventoryOperation removal;
     removal.kind         = InventoryOperationKind::RemoveItemAtSlot;
@@ -186,6 +192,15 @@ MapLuaBazaarPurchasePreparation PrepareBazaarPurchase(
         delivery.exactItem->dealing.reset();
     }
     buyerChanges.push_back(delivery);
+    // A rare item on sale in the buyer's own Bazaar is still held.
+    const auto* ownListings = FindCharacterItemPackage(buyer, kCharacterItemPackageBazaar);
+    if (itemCatalog.isRare && ownListings && std::any_of(ownListings->items.begin(), ownListings->items.end(), [&](const auto& row)
+                                                         {
+                                                             return row.itemId == item.itemId;
+                                                         }))
+    {
+        return refuse("buyer_inventory_full");
+    }
     // Preview only. The existing inventory owner validates capacity and stack
     // rules on copies; no packets or generated IDs escape as an issued sale.
     auto buyerPlan = ApplyInventoryOperations(result.buyerCopy, buyer.id, buyerChanges);
@@ -654,6 +669,15 @@ MapLuaBazaarPurchaseHandler MapRuntimeInventory::MakeBazaarListingHandlerForSess
             InventorySaveResult resultCode                     = InventorySaveResult::NotSaved;
             const auto          saved                          = SaveRetainerBazaarListing(characterId, plan, resultCode);
             session                                            = runtime_.sessions_.GetSession(sessionId);
+            // A listing or delisting changes the star, also when the save reply was lost.
+            if (session && resultCode != InventorySaveResult::NotSaved)
+            {
+                if (auto star = runtime_.RetainerSearchStar(*session))
+                {
+                    runtime_.AppendPendingSessionSends(sessionId, { std::move(*star) });
+                }
+                session = runtime_.sessions_.GetSession(sessionId);
+            }
             if (resultCode != InventorySaveResult::Saved || !saved.Succeeded())
             {
                 // No retainer inventory is cached in the session. A subsequent

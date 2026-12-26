@@ -192,7 +192,7 @@ TEST_CASE("Retainer result update packet builds its shape", "[common][search-pac
 TEST_CASE("Retainer result body packet builds its shape", "[common][search-packet]")
 {
     std::optional<bahamut::protocol::SubPacket> packet =
-        bahamut::protocol::map::BuildRetainerResultBodyPacket(0x300, 0x11223344);
+        bahamut::protocol::map::BuildRetainerResultBodyPacket(0x300, {}, 0x11223344);
 
     BAHAMUT_REQUIRE(packet.has_value(), "retainer result body packet should build");
 

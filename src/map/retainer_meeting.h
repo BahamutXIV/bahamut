@@ -69,6 +69,8 @@ struct RetainerMeetingRetainerState
     CharacterPosition                                                    position;
     // The bell actor whose event summoned the retainer; 0 when none did.
     std::uint32_t bellActorId = 0;
+    // The item whose search star the client shows on this actor, 0 when none.
+    std::uint32_t searchStarItemId = 0;
 };
 
 // The retainer's own event, or the bell event that summoned it, may act on the

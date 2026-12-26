@@ -3179,6 +3179,85 @@ class DbToolTests(unittest.TestCase):
             dict(database.execute("SELECT * FROM actions")), {27232: 0, 27273: 0.75}
         )
 
+    def test_non_damaging_monster_skill_migration_matches_the_seeds(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "034_non_damaging_monster_skills.py"
+        )
+        columns = {"action_type": 3, "status_id": 27, "status_duration": 28}
+        columns.update({"status_chance": 29, "cast_time": 31})
+        seeded = {
+            int(row[0]): row
+            for row in _seed_rows(REPO_ROOT / "sql" / "actions.sql", "actions")
+        }
+        self.assertEqual(len(module.SKILL_IDS), 30)
+        self.assertEqual(len(set(module.SKILL_IDS)), 30)
+        for action_id in module.SKILL_IDS:
+            self.assertEqual(seeded[action_id][columns["action_type"]], "4", action_id)
+        for action_id, status_id in ((23023, 223004), (23094, 223004), (23259, 223007)):
+            row = seeded[action_id]
+            self.assertEqual(
+                [
+                    row[columns[column]]
+                    for column in ("status_id", "status_duration", "status_chance")
+                ],
+                [str(status_id), "30", "1"],
+            )
+        # No damage class on the client sheet, but the era wiki marks damage.
+        for action_id in (23049, 23116, 23129, 23239, 23379, 23482):
+            self.assertNotIn(action_id, module.SKILL_IDS)
+            self.assertEqual(seeded[action_id][columns["action_type"]], "2", action_id)
+        for action_id in (23083, 23085, 23095, 23144, 23394):
+            self.assertNotIn(action_id, module.SKILL_IDS)
+            self.assertEqual(seeded[action_id][columns["action_type"]], "2", action_id)
+
+        database = sqlite3.connect(":memory:")
+        database.execute(
+            "CREATE TABLE actions (id INTEGER, action_type INTEGER, "
+            "status_id INTEGER, cast_time INTEGER)"
+        )
+        for action_id in module.SKILL_IDS:
+            database.execute(
+                "INSERT INTO actions VALUES (?, ?, ?, ?)",
+                (
+                    action_id,
+                    *(
+                        int(seeded[action_id][columns[column]])
+                        for column in ("action_type", "status_id", "cast_time")
+                    ),
+                ),
+            )
+        cursor = database.cursor()
+
+        def Rows() -> list:
+            cursor.execute("SELECT * FROM actions ORDER BY id")
+            return cursor.fetchall()
+
+        target = Rows()
+        self.assertFalse(module.needs_to_run(cursor))
+        for action_id in module.SKILL_IDS:
+            database.execute(
+                "UPDATE actions SET action_type = 2 WHERE id = ?", (action_id,)
+            )
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        self.assertEqual(Rows(), target)
+        module.migrate(cursor, None)
+        self.assertEqual(Rows(), target)
+
+        database.execute("UPDATE actions SET action_type = 1 WHERE id = 23011")
+        database.execute(
+            "UPDATE actions SET action_type = 2, status_id = 223001, cast_time = 1234 "
+            "WHERE id = 23023"
+        )
+        database.execute("INSERT INTO actions VALUES (23394, 2, 0, 2000)")
+        module.migrate(cursor, None)
+        migrated = {row[0]: row[1:] for row in Rows()}
+        self.assertEqual(migrated[23011][0], 1)
+        self.assertEqual(migrated[23023], (4, 223001, 1234))
+        self.assertEqual(migrated[23394], (2, 0, 2000))
+        self.assertFalse(module.needs_to_run(cursor))
+
     def test_load_migration_module_requires_all_four_functions(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / "001_partial.py"

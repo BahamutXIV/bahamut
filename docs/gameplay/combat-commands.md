@@ -805,6 +805,13 @@ mob physical damage calculation. Supported shared spells run their spell
 callback with native actor-context validation. Unscripted mob spells
 retain native scaled damage or healing.
 
+A mob skill row of action type 4 that resolves through the default script
+deals no damage and applies only the status its row names. Thirty skills of
+this type have a client sheet row with no damage class and are marked by the
+era wiki as dealing no damage. The selection takes both, since some skills
+without a damage class are marked as damaging. Under the default script, a
+skill among the thirty whose row names no status has no effect.
+
 Hoofkick 23079 and Head Butt 23091 knock a target back 10 units, Head Butt
 23167 3 units, and Vulcan Burst 10 units, on hits that are not blocked or
 parried. The result row's effect id carries the move. The target is sent no

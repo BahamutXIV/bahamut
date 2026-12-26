@@ -1,4 +1,5 @@
 #include "actor/status_effect_catalog.h"
+#include "battle/combat_status.h"
 #include "harness/starter_actions.h"
 #include "map_lua_runtime_tests_common.h"
 #include "map_runtime_tests_common.h"
@@ -9,6 +10,7 @@
 #include "spell.h"
 #include "zone/zone_in.h"
 
+#include <array>
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
@@ -128,6 +130,154 @@ std::size_t CommandRows(const std::vector<bahamut::protocol::SubPacket>& packets
                                                              ReadUInt16At(packet.payload, kCommandResultCommandIdOffset) == commandId;
                                                   }));
 }
+
+constexpr std::uint32_t kListMobActorId = 0x40001001U;
+constexpr std::uint32_t kSecondPlayerId = 0x101U;
+constexpr std::uint16_t kListMobTp      = 3000U;
+
+struct ResultRow
+{
+    std::uint16_t commandId;
+    std::uint32_t targetActorId;
+    std::uint16_t amount;
+    std::uint16_t textId;
+};
+
+std::vector<ResultRow> ResultRows(const std::vector<bahamut::protocol::SubPacket>& packets)
+{
+    using namespace bahamut::protocol::map;
+    std::vector<ResultRow> rows;
+    for (const auto& packet : packets)
+    {
+        const bool x01 = HasOpcode(packet, bahamut::protocol::MapServerOpcode::CommandResultX01);
+        const bool x10 = HasOpcode(packet, bahamut::protocol::MapServerOpcode::CommandResultX10);
+        if (!x01 && !x10)
+        {
+            continue;
+        }
+        const auto count = ReadUInt32At(packet.payload, kCommandResultCountOffset);
+        for (std::uint32_t i = 0U; i < count; ++i)
+        {
+            const auto targetOffset = x01 ? kCommandResultX01TargetIdOffset : kCommandResultX10TargetIdsOffset + i * 4U;
+            const auto amountOffset = x01 ? kCommandResultX01AmountOffset : kCommandResultX10AmountsOffset + i * 2U;
+            const auto textOffset   = x01 ? kCommandResultX01TextIdOffset : kCommandResultX10TextIdsOffset + i * 2U;
+            rows.push_back({ ReadUInt16At(packet.payload, kCommandResultCommandIdOffset),
+                             ReadUInt32At(packet.payload, targetOffset),
+                             ReadUInt16At(packet.payload, amountOffset),
+                             ReadUInt16At(packet.payload, textOffset) });
+        }
+    }
+    return rows;
+}
+
+std::vector<ResultRow> RowsFor(const std::vector<bahamut::protocol::SubPacket>& packets, std::uint16_t commandId)
+{
+    auto rows = ResultRows(packets);
+    std::erase_if(rows, [commandId](const ResultRow& row)
+                  {
+                      return row.commandId != commandId;
+                  });
+    return rows;
+}
+
+MapSession MakeSkillSeed()
+{
+    auto seed = luaFixtures::MakeSession();
+    seed.character->statusEffects.clear();
+    return seed;
+}
+
+// The seeded skill rows run by the shipped Lua, a list monster two yalms from the player.
+struct LuaSkillFixture
+{
+    MapSession                                                seed = MakeSkillSeed();
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface{ *seed.character };
+    ZoneRegistry                                              zones = luaFixtures::MakeZoneRegistry();
+    bahamut::lua::LuaHost                                     host{ luaFixtures::ProjectScriptsRoot() };
+    LuaHostMapRuntime                                         mapLua{ host };
+    SeededMapRuntime                                          runtime{ zones, mapLua };
+    std::vector<MobSkill>                                     skills = LoadMobSkillsList();
+    MobState*                                                 mob    = nullptr;
+
+    LuaSkillFixture()
+    {
+        auto statuses = LoadStatusEffectCatalog();
+        REQUIRE(statuses.Succeeded());
+        runtime.SetStatusEffectCatalog(std::move(statuses.catalog));
+        AddPlayer(seed.sessionId, { 0.0, 0.0, 0.0, 0.0 });
+
+        mob          = &runtime.Mobs().GetOrCreate(kListMobActorId);
+        mob->actorId = kListMobActorId;
+        mob->zoneId  = Player().zoneId;
+        mob->level   = 30;
+        mob->hp = mob->hpMax = 5000;
+        mob->position = mob->homePosition = { 2.0, 0.0, 0.0, 0.0 };
+        mob->isHostile                    = true;
+        mob->noAutoAttack                 = true;
+        mob->skillListId                  = 5044U;
+        mob->currentAIState               = MobAIState::Engaged;
+        mob->enmity.AddEnmity(Player().ActorId(), 100.0);
+    }
+
+    MapSession& Player(std::uint32_t sessionId = 0x100U)
+    {
+        auto* player = runtime.Sessions().GetSession(sessionId);
+        REQUIRE(player != nullptr);
+        REQUIRE(player->character.has_value());
+        return *player;
+    }
+
+    void AddPlayer(std::uint32_t sessionId, const CharacterPosition& position)
+    {
+        REQUIRE(runtime.ProcessSessionBegin({ sessionId, true }).Succeeded());
+        MapSession& player                 = Player(sessionId);
+        player.character->parameters.hp    = 20000U;
+        player.character->parameters.hpMax = 20000U;
+        player.character->position         = position;
+        const auto plan                    = PlanLoginZoneIn(player, zones);
+        REQUIRE(plan.Succeeded());
+        REQUIRE(runtime.Players().AddOrMovePlayer(player, plan).Succeeded());
+    }
+
+    void AddSecondPlayer(const CharacterPosition& position)
+    {
+        auto second = *seed.character;
+        second.id   = kSecondPlayerId;
+        second.name = "Second";
+        dbInterface.db.AddCharacter(std::move(second));
+        AddPlayer(kSecondPlayerId, position);
+    }
+
+    // Puts one skill on the monster's list with TP to use it at once.
+    BattleCommandSpec Use(std::uint16_t skillId)
+    {
+        const auto row = std::find_if(skills.begin(), skills.end(), [skillId](const MobSkill& entry)
+                                      {
+                                          return entry.id == skillId;
+                                      });
+        REQUIRE(row != skills.end());
+        REQUIRE(runtime.BattleCommands().Register(skillId, row->battle));
+        MobSkillListCatalog lists;
+        lists.Add(5044U, skillId);
+        runtime.SetMobSkillLists(std::move(lists));
+        mob->tp              = kListMobTp;
+        mob->nextSkillMillis = 0U;
+        const auto spec      = runtime.BattleCommands().Lookup(skillId);
+        REQUIRE(spec.has_value());
+        return *spec;
+    }
+
+    // Queues the listed skill, then resolves it when its cast ends.
+    std::vector<bahamut::protocol::SubPacket> Resolve(std::uint16_t skillId, std::uint64_t nowMillis)
+    {
+        REQUIRE(runtime.TickMobAt(kListMobActorId, nowMillis).Succeeded());
+        REQUIRE(mob->activeSkillRequest);
+        REQUIRE(mob->activeSkillRequest->commandId == skillId);
+        auto resolved = runtime.TickMobAt(kListMobActorId, std::max(mob->skillResolveMillis, nowMillis + 1U));
+        REQUIRE(resolved.Succeeded());
+        return std::move(resolved.clientSends);
+    }
+};
 
 std::vector<std::uint32_t> ResultTargets(const std::vector<bahamut::protocol::SubPacket>& packets, std::uint16_t commandId)
 {
@@ -409,4 +559,126 @@ TEST_CASE("A monster spell area is centred on its target", "[map][lua][mob][mob-
         CHECK(nearby->statusEffects.HasActiveStatus(statusId, 14000U));
         CHECK_FALSE(outside->statusEffects.HasActiveStatus(statusId, 14000U));
     }
+}
+
+TEST_CASE("Non-damaging monster skills leave the player's HP alone", "[map][lua][mob][mob-command-data]")
+{
+    constexpr std::array<std::uint16_t, 28> kSkillIds{
+        23011U, 23023U, 23034U, 23062U, 23081U, 23094U, 23097U, 23119U, 23140U, 23143U, 23156U, 23157U, 23160U, 23161U, 23162U, 23163U, 23164U, 23165U, 23189U, 23190U, 23196U, 23229U, 23236U, 23259U, 23306U, 23380U, 23396U, 23560U
+    };
+    LuaSkillFixture fixture;
+    std::uint64_t   nowMillis = 10000U;
+    for (const std::uint16_t skillId : kSkillIds)
+    {
+        CAPTURE(skillId);
+        const auto spec  = fixture.Use(skillId);
+        const auto sends = fixture.Resolve(skillId, nowMillis);
+        CHECK(fixture.Player().character->parameters.hp == 20000U);
+        const auto rows = RowsFor(sends, skillId);
+        REQUIRE(rows.size() == 1U);
+        CHECK(rows.front().targetActorId == fixture.Player().ActorId());
+        CHECK(rows.front().amount == 0U);
+        CHECK_FALSE(fixture.mob->activeSkillRequest);
+        CHECK(fixture.mob->tp == kListMobTp - spec.tpCost);
+        nowMillis += 20000U;
+    }
+
+    // The Gigantoad commands never start on a monster outside that cohort.
+    constexpr std::array<std::uint16_t, 2> kCohortIds{ 23264U, 23269U };
+    for (const std::uint16_t skillId : kCohortIds)
+    {
+        CAPTURE(skillId);
+        static_cast<void>(fixture.Use(skillId));
+        REQUIRE(fixture.runtime.TickMobAt(kListMobActorId, nowMillis).Succeeded());
+        CHECK_FALSE(fixture.mob->activeSkillRequest);
+        nowMillis += 20000U;
+    }
+}
+
+TEST_CASE("A monster uses a non-damaging skill again after its recast", "[map][lua][mob][mob-command-data]")
+{
+    constexpr std::uint16_t kShriek = 23081U;
+    LuaSkillFixture         fixture;
+    const auto              spec = fixture.Use(kShriek);
+    static_cast<void>(fixture.Resolve(kShriek, 10000U));
+    CHECK_FALSE(fixture.mob->activeSkillRequest);
+
+    fixture.mob->tp               = kListMobTp;
+    const std::uint64_t readyAtMs = 10000U + spec.castTimeMs + static_cast<std::uint64_t>(spec.recastSeconds) * 1000U;
+    REQUIRE(fixture.runtime.TickMobAt(kListMobActorId, readyAtMs - 1U).Succeeded());
+    CHECK_FALSE(fixture.mob->activeSkillRequest);
+    REQUIRE(fixture.runtime.TickMobAt(kListMobActorId, readyAtMs).Succeeded());
+    REQUIRE(fixture.mob->activeSkillRequest);
+    CHECK(fixture.mob->activeSkillRequest->commandId == kShriek);
+}
+
+TEST_CASE("A non-damaging area skill gives each target its own empty row", "[map][lua][mob][mob-command-data]")
+{
+    LuaSkillFixture fixture;
+
+    SECTION("a circle reaches both players")
+    {
+        constexpr std::uint16_t kBellowingGrunt = 23157U;
+        fixture.AddSecondPlayer({ 2.0, 0.0, 8.0, 0.0 });
+        static_cast<void>(fixture.Use(kBellowingGrunt));
+        const auto rows = RowsFor(fixture.Resolve(kBellowingGrunt, 10000U), kBellowingGrunt);
+        REQUIRE(rows.size() == 2U);
+        CHECK(rows[0].targetActorId != rows[1].targetActorId);
+        CHECK(rows[0].amount == 0U);
+        CHECK(rows[1].amount == 0U);
+        CHECK(fixture.Player().character->parameters.hp == 20000U);
+        CHECK(fixture.Player(kSecondPlayerId).character->parameters.hp == 20000U);
+    }
+
+    SECTION("a cone leaves out the player behind the monster")
+    {
+        constexpr std::uint16_t kStoneGaze = 23023U;
+        fixture.AddSecondPlayer({ 5.0, 0.0, 0.0, 0.0 });
+        static_cast<void>(fixture.Use(kStoneGaze));
+        const auto rows = RowsFor(fixture.Resolve(kStoneGaze, 10000U), kStoneGaze);
+        REQUIRE(rows.size() == 1U);
+        CHECK(rows.front().targetActorId == fixture.Player().ActorId());
+        CHECK(rows.front().amount == 0U);
+        CHECK(fixture.Player().character->parameters.hp == 20000U);
+        CHECK(fixture.Player(kSecondPlayerId).character->parameters.hp == 20000U);
+    }
+}
+
+TEST_CASE("Decoy answers a non-damaging ranged monster skill once", "[map][lua][mob][mob-command-data][decoy]")
+{
+    constexpr std::uint16_t kBrainSpike = 23140U;
+    constexpr std::uint32_t kDecoyId    = 223108U;
+    constexpr std::uint16_t kLossTextId = 30331U;
+    LuaSkillFixture         fixture;
+    REQUIRE(fixture.runtime.AddActorStatusEffect(fixture.Player().sessionId, fixture.Player().ActorId(), kDecoyId, 0U, 0U, 300U, 0U).Succeeded());
+    REQUIRE(FindCombatStatus(fixture.Player().statusEffects, kDecoyId) != nullptr);
+    const auto losses = [](const std::vector<ResultRow>& rows)
+    {
+        return std::count_if(rows.begin(), rows.end(), [](const ResultRow& row)
+                             {
+                                 return row.textId == kLossTextId;
+                             });
+    };
+
+    static_cast<void>(fixture.Use(kBrainSpike));
+    CHECK(losses(ResultRows(fixture.Resolve(kBrainSpike, 10000U))) == 1);
+    CHECK(fixture.Player().character->parameters.hp == 20000U);
+    CHECK(FindCombatStatus(fixture.Player().statusEffects, kDecoyId) == nullptr);
+
+    static_cast<void>(fixture.Use(kBrainSpike));
+    CHECK(losses(ResultRows(fixture.Resolve(kBrainSpike, 30000U))) == 0);
+    CHECK(fixture.Player().character->parameters.hp == 20000U);
+}
+
+TEST_CASE("A damaging monster skill beside them still hurts", "[map][lua][mob][mob-command-data]")
+{
+    constexpr std::uint16_t kWingClipper = 23394U;
+    LuaSkillFixture         fixture;
+    // No resist and no critical hit.
+    sol::state_view(fixture.host.RawState()).script("math.random = function() return 0.99 end");
+    static_cast<void>(fixture.Use(kWingClipper));
+    const auto rows = RowsFor(fixture.Resolve(kWingClipper, 10000U), kWingClipper);
+    REQUIRE(rows.size() == 1U);
+    CHECK(rows.front().amount > 0U);
+    CHECK(fixture.Player().character->parameters.hp < 20000U);
 }

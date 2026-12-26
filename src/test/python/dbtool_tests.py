@@ -3181,7 +3181,7 @@ class DbToolTests(unittest.TestCase):
 
     def test_non_damaging_monster_skill_migration_matches_the_seeds(self) -> None:
         module = dbtool.LoadMigrationModule(
-            REPO_ROOT / "tools" / "migrations" / "031_non_damaging_monster_skills.py"
+            REPO_ROOT / "tools" / "migrations" / "034_non_damaging_monster_skills.py"
         )
         columns = {"action_type": 3, "status_id": 27, "status_duration": 28}
         columns.update({"status_chance": 29, "cast_time": 31})

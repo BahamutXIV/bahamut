@@ -110,7 +110,7 @@ TEST_CASE("LinkshellPlate sends the crest to the player and to players in range"
     PrimeSecondSession(characterFixtures, runtime, kPeerSessionId);
     for (const auto id : { kCreatorSessionId, kPeerSessionId })
     {
-        const auto acknowledged = BuildZoneInCompletePacket(id, 1, 0);
+        const auto acknowledged = BuildZoneInCompletePacket(id, 1);
         REQUIRE(acknowledged.has_value());
         REQUIRE(ProcessClientPacket(runtime, *acknowledged).Succeeded());
     }

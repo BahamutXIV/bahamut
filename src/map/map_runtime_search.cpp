@@ -194,17 +194,10 @@ bahamut::ipc::SocialPresenceResult MapSessionContainer::CollectPlayerSearchRows(
         }
         if (CharacterJobMatchesClass(character.parameters.mainSkill, character.currentJob))
         {
-            row.currentClass = ClassIdValue<std::uint8_t>(character.currentJob);
-            // The first sparse job slot carries the current job.
-            row.jobClasses[0]         = row.currentClass;
-            const auto level          = character.classLevels.GetLevelForClassId(character.parameters.mainSkill).value_or(0);
-            row.classLevels[cursor++] = row.currentClass;
-            row.classLevels[cursor++] = static_cast<std::uint8_t>(std::min<std::uint16_t>(level, 255));
-            for (std::size_t i = cursor - 2; i >= 2 && row.classLevels[i] < row.classLevels[i - 2]; i -= 2)
-            {
-                std::swap(row.classLevels[i], row.classLevels[i - 2]);
-                std::swap(row.classLevels[i + 1], row.classLevels[i - 1]);
-            }
+            // The current class stays the base class: the client reads a job key there as level 1
+            // and draws no job icon.
+            // xivl-client-scripts:docs/search-recruitment-native-boundaries.md#search-class-and-job-level-lookup
+            row.jobClasses[0] = ClassIdValue<std::uint8_t>(character.currentJob);
         }
         if (protocol::map::MatchesPlayerSearch(*query, row))
         {

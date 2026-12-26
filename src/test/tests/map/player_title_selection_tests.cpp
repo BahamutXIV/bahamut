@@ -72,7 +72,7 @@ TEST_CASE("Saved title selection sends the new title to the owner and visible pe
     }
     fixture.dbInterface.db.AddCharacter(outsider);
     REQUIRE(LoginHarnessPlayer(runtime, 0x300));
-    const auto ack = BuildZoneInCompletePacket(0x300, 1, 0);
+    const auto ack = BuildZoneInCompletePacket(0x300, 1);
     REQUIRE(ack);
     REQUIRE(ProcessClientPacket(runtime, *ack).Succeeded());
     auto* excluded = runtime.Sessions().GetSession(0x300);
@@ -147,7 +147,7 @@ TEST_CASE("A saved title appears on relog and in a late peer spawn", "[map][data
     }
     REQUIRE(CountOpcode(login.clientSends, bahamut::protocol::MapServerOpcode::SetPlayerTitle) == 0U);
     REQUIRE(CountOpcode(login.zoneInClientSends, bahamut::protocol::MapServerOpcode::SetPlayerTitle) == (expected == 0U ? 0U : 1U));
-    const auto ack = BuildZoneInCompletePacket(0x100, 1, 0);
+    const auto ack = BuildZoneInCompletePacket(0x100, 1);
     REQUIRE(ack);
     REQUIRE(ProcessClientPacket(runtime, *ack).Succeeded());
     if (saved == 200U)
@@ -165,7 +165,7 @@ TEST_CASE("A saved title appears on relog and in a late peer spawn", "[map][data
     peer.id   = 0x200;
     fixture.dbInterface.db.AddCharacter(peer);
     REQUIRE(LoginHarnessPlayer(runtime, 0x200));
-    const auto peerAck = BuildZoneInCompletePacket(0x200, 1, 0);
+    const auto peerAck = BuildZoneInCompletePacket(0x200, 1);
     REQUIRE(peerAck);
     const auto arrival = ProcessClientPacket(runtime, *peerAck);
     REQUIRE(arrival.Succeeded());

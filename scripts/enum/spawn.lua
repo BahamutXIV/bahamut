@@ -16,8 +16,8 @@ bahamut.spawn =
     UKN1           = 0x5,
     WARP_DUTY2     = 0x6,
     UKN2           = 0x7,
-    -- Lua-only: no C++ name; wire meaning unresolved.
     NO_ANIM        = 0xF,
+    -- Lua-only: no C++ name; wire meaning unresolved.
     LOADING2       = 0x10,
     INSTANCE_ERROR = 0x12,
     CHOCOBO_GET    = 0x13,

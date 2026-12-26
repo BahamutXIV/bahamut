@@ -1576,7 +1576,7 @@ void RunComposedStarterCityLoginHarness(const StarterCityCase& testCase)
         OrderedMapClientSends(mapResult);
 
     std::optional<bahamut::protocol::SubPacket> zoneInComplete =
-        MakeZoneInCompletePacket(0x6A0565BB, 0x0000010A);
+        MakeZoneInCompletePacket(0x6A0565BB, 0xFFFFFFFFU);
     std::optional<std::vector<std::uint8_t>> zoneCompleteBytes;
     if (zoneInComplete.has_value())
     {

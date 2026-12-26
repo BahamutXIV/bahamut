@@ -146,7 +146,8 @@ bool statusChangesPlayerStats(const std::uint32_t id)
            id == static_cast<std::uint32_t>(bahamut::StatusEffect::BrinkOfDeath) ||
            id == static_cast<std::uint32_t>(bahamut::StatusEffect::HpBoost) ||
            id == static_cast<std::uint32_t>(bahamut::StatusEffect::Comradery) ||
-           id == static_cast<std::uint32_t>(bahamut::StatusEffect::StrengthInNumbers);
+           id == static_cast<std::uint32_t>(bahamut::StatusEffect::StrengthInNumbers) ||
+           id == static_cast<std::uint32_t>(bahamut::StatusEffect::Sanction);
 }
 
 bool isFistsStance(const std::uint32_t id)

@@ -3925,7 +3925,7 @@ MapMobDamageResult MapRuntime::DamageMob(
                 protocol::map::BuildSetEnmityIndicatorPacket(
                     mobActorId,
                     protocol::map::kSetEnmityIndicatorNoTarget,
-                    0);
+                    protocol::map::kSetEnmityIndicatorAmountLocked);
             std::optional<protocol::SubPacket> resetHead =
                 protocol::map::BuildResetHeadPacket(mobActorId);
             if (enmityClear.has_value() && resetHead.has_value())
@@ -4271,7 +4271,7 @@ void AppendMobCombatExit(
     static_cast<void>(AppendNpcHateTypeUpdate(sends, mobActorId, 1U));
     std::optional<protocol::SubPacket> enmityClear =
         protocol::map::BuildSetEnmityIndicatorPacket(
-            mobActorId, protocol::map::kSetEnmityIndicatorNoTarget, 0);
+            mobActorId, protocol::map::kSetEnmityIndicatorNoTarget, protocol::map::kSetEnmityIndicatorAmountLocked);
     std::optional<protocol::SubPacket> resetHead = protocol::map::BuildResetHeadPacket(mobActorId);
     if (enmityClear.has_value() && resetHead.has_value())
     {

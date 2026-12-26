@@ -48,6 +48,7 @@
 #include <iterator>
 #include <map>
 #include <numeric>
+#include <span>
 #include <sstream>
 
 // The helpers defined in this file are used by this domain only, so they
@@ -2169,7 +2170,7 @@ TEST_CASE("Peer visibility spawns both directions on zone-in complete", "[map][m
     };
     auto sendZoneInComplete = [&runtime](std::uint32_t sessionId, std::uint32_t timestamp)
     {
-        const auto packet = BuildZoneInCompletePacket(sessionId, timestamp, 0);
+        const auto packet = BuildZoneInCompletePacket(sessionId, timestamp);
         if (!packet.has_value())
         {
             return bahamut::map::MapRuntimeResult{};
@@ -2229,7 +2230,7 @@ TEST_CASE("Peer visibility spawn publishes the live status expiry", "[map][map-r
     const auto                       join = [&runtime](std::uint32_t sessionId)
     {
         const auto login    = BuildLanguageCodePacket(sessionId, 1);
-        const auto complete = BuildZoneInCompletePacket(sessionId, 1, 0);
+        const auto complete = BuildZoneInCompletePacket(sessionId, 1);
         REQUIRE(login.has_value());
         REQUIRE(complete.has_value());
         const auto loginBytes    = MakeStream({ *login });
@@ -2276,7 +2277,7 @@ TEST_CASE("Peer visibility waits for both ready sessions", "[map][map-runtime-co
     };
     const auto ready = [&runtime](std::uint32_t id)
     {
-        const auto packet = BuildZoneInCompletePacket(id, 1, 0);
+        const auto packet = BuildZoneInCompletePacket(id, 1);
         return packet && ProcessClientPacket(runtime, *packet).Succeeded();
     };
     const auto move = [&runtime](std::uint32_t id)
@@ -2507,7 +2508,7 @@ static bool SendZoneInComplete(
     std::uint32_t             sessionId,
     std::uint32_t             timestamp)
 {
-    const std::optional<bahamut::protocol::SubPacket> packet = BuildZoneInCompletePacket(sessionId, timestamp, 0);
+    const std::optional<bahamut::protocol::SubPacket> packet = BuildZoneInCompletePacket(sessionId, timestamp);
     const std::optional<std::vector<std::uint8_t>>    bytes =
         packet.has_value() ? MakeStream({ *packet }) : std::nullopt;
     return bytes.has_value() && runtime.ProcessClientPacketStream(*bytes).Succeeded();
@@ -2830,7 +2831,7 @@ TEST_CASE("Content instances are not visibility or emote peers", "[map][map-runt
 
     auto sendZoneInComplete = [&runtime](std::uint32_t sessionId, std::uint32_t timestamp)
     {
-        const auto packet = BuildZoneInCompletePacket(sessionId, timestamp, 0);
+        const auto packet = BuildZoneInCompletePacket(sessionId, timestamp);
         if (!packet.has_value())
         {
             return bahamut::map::MapRuntimeResult{};
@@ -3451,7 +3452,7 @@ static void ConfigureContentFailBeatOnUpdate(
 static bool CompleteZoneIn(bahamut::map::MapRuntime& runtime, std::uint32_t sessionId)
 {
     const std::optional<bahamut::protocol::SubPacket> packet =
-        BuildZoneInCompletePacket(sessionId, 1, 0);
+        BuildZoneInCompletePacket(sessionId, 1);
     const std::optional<std::vector<std::uint8_t>> bytes =
         packet.has_value() ? MakeStream({ *packet }) : std::nullopt;
     return bytes.has_value() && runtime.ProcessClientPacketStream(*bytes).Succeeded();
@@ -3932,7 +3933,7 @@ TEST_CASE("Content finish after the owner left erases the area before landing", 
     BAHAMUT_REQUIRE(session->contentAreas.empty(), "the late finish should erase the area");
 
     const std::size_t                                 refreshesBefore = luaRuntime.refreshQuestEnpcsCalls;
-    const std::optional<bahamut::protocol::SubPacket> landed          = BuildZoneInCompletePacket(0x100, 2, 0);
+    const std::optional<bahamut::protocol::SubPacket> landed          = BuildZoneInCompletePacket(0x100, 2);
     BAHAMUT_REQUIRE(landed.has_value(), "the landing ack should build");
     const bahamut::map::MapRuntimeResult landing = ProcessClientPacket(runtime, *landed);
     BAHAMUT_REQUIRE(landing.Succeeded(), "the landing ack should process");
@@ -3964,7 +3965,7 @@ TEST_CASE("Content left unfinished reestablishes on landing", "[map][map-runtime
 
     const std::size_t                                 zoneInsBefore   = session->zoneInLuaCallCount;
     const std::size_t                                 refreshesBefore = luaRuntime.refreshQuestEnpcsCalls;
-    const std::optional<bahamut::protocol::SubPacket> landed          = BuildZoneInCompletePacket(0x100, 2, 0);
+    const std::optional<bahamut::protocol::SubPacket> landed          = BuildZoneInCompletePacket(0x100, 2);
     BAHAMUT_REQUIRE(landed.has_value(), "the landing ack should build");
     const bahamut::map::MapRuntimeResult landing = ProcessClientPacket(runtime, *landed);
     BAHAMUT_REQUIRE(landing.Succeeded(), "the landing ack should process");
@@ -4006,7 +4007,7 @@ TEST_CASE("Content finish with the owner inside keeps the area for exit", "[map]
     BAHAMUT_REQUIRE(LeaveForPublicZone(runtime), "the warp out should land in the public zone");
     BAHAMUT_REQUIRE((session->contentAreas.empty() && session->contentGroups.empty() && session->currentContentGroupId == 0 && NoDirectorHoldsContentGroup(*session)), "the exit cleanup should release the finished area and its group");
 
-    const std::optional<bahamut::protocol::SubPacket> landed = BuildZoneInCompletePacket(0x100, 2, 0);
+    const std::optional<bahamut::protocol::SubPacket> landed = BuildZoneInCompletePacket(0x100, 2);
     BAHAMUT_REQUIRE(landed.has_value(), "the landing ack should build");
     const bahamut::map::MapRuntimeResult landing = ProcessClientPacket(runtime, *landed);
     BAHAMUT_REQUIRE(landing.Succeeded(), "the landing ack should process");
@@ -10134,7 +10135,7 @@ static std::uint32_t EnterRegionalGuildleve(bahamut::test::TestApplication& app,
     REQUIRE(player.UpdateEvent(camp, 2, { 0x00, 0, 0, 0, 3, 0x0f }).succeeded);
     // The Director class follows the leve's objective.
     std::uint32_t master = 0;
-    for (const char* name : { "Guildleve/PrivateGLBattleSweepNormal", "Guildleve/PrivateGLBattleGatherNormal", "Guildleve/PrivateGLBattleOrbNormal", "Guildleve/PrivateGLBattleSurviveNormal", "Guildleve/PrivateGLBattleDetectNormal", "Guildleve/PrivateGLHarvestFindPoint", "Guildleve/PrivateGLBattleRoundNormal" })
+    for (const char* name : { "Guildleve/PrivateGLBattleSweepNormal", "Guildleve/PrivateGLBattleGatherNormal", "Guildleve/PrivateGLBattleOrbNormal", "Guildleve/PrivateGLBattleSurviveNormal", "Guildleve/PrivateGLBattleDetectNormal", "Guildleve/PrivateGLHarvestFindPoint", "Guildleve/PrivateGLBattleRoundNormal", "Guildleve/PrivateGLBattleHuntNormal" })
     {
         if (master == 0)
         {
@@ -14597,6 +14598,61 @@ TEST_CASE("Guildleve Fieldcraft native party gathers interleave across receipt r
     {
         app.TrackRuntimeItemIdsForCleanup(player->SessionId());
     }
+}
+
+// True when one work/info packet carries the search count.
+template <typename Packets>
+bool SendsSearchNumber(const Packets& packets, const std::uint32_t directorId, const std::uint8_t number)
+{
+    const auto expected = bahamut::protocol::map::MakeSetActorPropertyByte(bahamut::hash::MurmurHash2("work.searchNumber"), number);
+    const auto packet   = bahamut::protocol::map::BuildSetActorPropertyValuesPacket(directorId, "work/info", std::span(&expected, 1));
+    REQUIRE(packet);
+    return std::any_of(packets.begin(), packets.end(), [&](const auto& sent)
+                       {
+                           return sent.sourceId == directorId && std::equal(packet->payload.begin(), packet->payload.end(), sent.payload.begin(), sent.payload.end());
+                       });
+}
+
+TEST_CASE("Hunt Guildleves count the carried item on their fifth row", "[map][guildleve][party][lua][database][map-runtime-content]")
+{
+    bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    bahamut::test::TestPlayer      player(app, 0x100);
+    bahamut::test::TestPlayer      member(app, 0x101);
+    const auto                     master = EnterRegionalGuildleve(app, player, 10929, 1280006, "Camp_Ironlake_Aetheryte", "upper_la_noscea");
+    PrepareGuildlevePartyEntrant(app, member, true, true, true, 1280006, "Camp_Ironlake_Aetheryte");
+    static_cast<void>(player.DrainPendingSessionSends());
+    static_cast<void>(member.DrainPendingSessionSends());
+    const auto held = [&app, master]
+    {
+        const auto* session = app.Runtime().Sessions().GetSession(0x100);
+        REQUIRE(session);
+        const auto director = std::find_if(session->directors.begin(), session->directors.end(), [master](const auto& row)
+                                           {
+                                               return row.actorId == master;
+                                           });
+        REQUIRE(director != session->directors.end());
+        CHECK(director->scriptPath == "Guildleve/PrivateGLBattleHuntNormal");
+        return director->guildleve->searchNumber;
+    };
+    ContentBeat(player);
+    ContentBeat(player);
+    CHECK(held() == std::uint8_t{ 0 });
+    // The starting count went out with the run, before these beats.
+    static_cast<void>(player.DrainPendingSessionSends());
+    static_cast<void>(member.DrainPendingSessionSends());
+
+    KillBattleNpc(app, 0x100, 60929009);
+    ContentBeat(player);
+    ContentBeat(player);
+    CHECK(held() == std::uint8_t{ 1 });
+    CHECK(SendsSearchNumber(player.DrainPendingSessionSends().clientSends, master, 1));
+    CHECK(SendsSearchNumber(member.DrainPendingSessionSends().clientSends, master, 1));
+
+    // A zone-in carries the held count again.
+    REQUIRE(app.Runtime().ProcessSessionEnd(bahamut::ipc::SessionEnd{ 0x100, MakeDestination(0) }).Succeeded());
+    const auto relog = player.Login();
+    REQUIRE(relog.succeeded);
+    CHECK(SendsProperty(relog.zoneInClientSends, "work.searchNumber"));
 }
 
 TEST_CASE("Guildleve stale participant caches detach without blocking the owner", "[map][guildleve][party][lua][database][map-runtime-content]")

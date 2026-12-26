@@ -38,24 +38,24 @@ ZoneInCompletePacketParseResult ParseZoneInCompletePacket(const SubPacket& subPa
     }
 
     ByteReader                   reader(subPacket.payload);
-    std::optional<std::uint32_t> timestamp = reader.ReadUInt32();
-    std::optional<std::uint32_t> unknown   = reader.ReadUInt32();
-    if (!timestamp.has_value() || !unknown.has_value())
+    std::optional<std::uint32_t> timestamp    = reader.ReadUInt32();
+    std::optional<std::uint32_t> arrivalValue = reader.ReadUInt32();
+    if (!timestamp.has_value() || !arrivalValue.has_value())
     {
         return { std::nullopt, PacketParseError::Incomplete };
     }
 
-    return { ZoneInCompletePacket{ *timestamp, std::bit_cast<std::int32_t>(*unknown) }, PacketParseError::None };
+    return { ZoneInCompletePacket{ *timestamp, std::bit_cast<std::int32_t>(*arrivalValue) }, PacketParseError::None };
 }
 
 std::optional<SubPacket> BuildZoneInCompletePacket(
     std::uint32_t sessionId,
     std::uint32_t payloadTimestamp,
-    std::int32_t  payloadUnknown,
+    std::int32_t  payloadArrivalValue,
     std::uint32_t timestamp)
 {
     ByteWriter payload(kZoneInCompletePayloadSize);
-    if (!payload.WriteUInt32(payloadTimestamp) || !payload.WriteUInt32(std::bit_cast<std::uint32_t>(payloadUnknown)))
+    if (!payload.WriteUInt32(payloadTimestamp) || !payload.WriteUInt32(std::bit_cast<std::uint32_t>(payloadArrivalValue)))
     {
         return std::nullopt;
     }

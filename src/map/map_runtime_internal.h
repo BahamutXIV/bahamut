@@ -721,6 +721,7 @@ inline constexpr std::uint16_t kTradeCanceledTextId         = 25040;
 inline constexpr std::uint16_t kTradeCanceledByPlayerTextId = 25041;
 inline constexpr std::uint16_t kTradeTargetTooFarTextId     = 25042;
 inline constexpr std::uint16_t kTradeCannotReceiveTextId    = 25102;
+inline constexpr std::uint16_t kTradeDamagedItemTextId      = 25199;
 
 // Maximum player trade separation in XZ yalms.
 inline constexpr double kMaxTradeDistanceYalms = 5.0;

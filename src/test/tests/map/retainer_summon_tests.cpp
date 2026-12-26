@@ -294,7 +294,7 @@ struct SummonRig
         const auto result = RunControlThenClientStream(runtime, runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ id, true }), *bytes);
         CAPTURE(id, static_cast<int>(result.error), result.luaRuntimeStatus.message);
         REQUIRE(result.Succeeded());
-        const auto zoneIn = BuildZoneInCompletePacket(id, 1, 0);
+        const auto zoneIn = BuildZoneInCompletePacket(id, 1);
         REQUIRE(zoneIn);
         REQUIRE(ProcessClientPacket(runtime, *zoneIn).Succeeded());
     }
@@ -1101,7 +1101,7 @@ struct LuaRig
         REQUIRE(bytes);
         const auto result = RunControlThenClientStream(runtime, runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ id, true }), *bytes);
         REQUIRE(result.Succeeded());
-        const auto zoneIn = BuildZoneInCompletePacket(id, 1, 0);
+        const auto zoneIn = BuildZoneInCompletePacket(id, 1);
         REQUIRE(zoneIn);
         REQUIRE(ProcessClientPacket(runtime, *zoneIn).Succeeded());
         static_cast<void>(runtime.DrainPendingSessionSends(id));
@@ -1435,7 +1435,7 @@ TEST_CASE("a crossing or transfer during retainer talk ends the event and frees 
         CHECK_FALSE(session.eventCoroutineWait.has_value());
         CHECK(session.currentEventOwner == 0);
         CHECK_FALSE(session.currentSpawnedRetainer.has_value());
-        const auto ack = BuildZoneInCompletePacket(rig.ownerId, 1, 0);
+        const auto ack = BuildZoneInCompletePacket(rig.ownerId, 1);
         REQUIRE(ack);
         REQUIRE(ProcessClientPacket(rig.runtime, *ack).Succeeded());
         CHECK(laterStart(rig).action == MapSessionAction::EventStarted);

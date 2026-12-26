@@ -1267,6 +1267,7 @@ void CheckGuildleveBattleSourceJoins(bool itemRoster)
         const bool hunt = routed.objectiveMode == ObjectiveMode::KillForItems;
         CHECK(definition->directorPath == (routed.survive                            ? "Guildleve/PrivateGLBattleSurviveNormal"
                                            : routed.supply && routed.supply->command ? "Guildleve/PrivateGLBattleDetectNormal"
+                                           : routed.supply                           ? "Guildleve/PrivateGLBattleHuntNormal"
                                            : definition->catalog.objective == 10081  ? "Guildleve/PrivateGLBattleRoundNormal"
                                            : !hunt                                   ? "Guildleve/PrivateGLBattleSweepNormal"
                                            : definition->catalog.objective == 10051  ? "Guildleve/PrivateGLBattleOrbNormal"

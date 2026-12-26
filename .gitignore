@@ -91,3 +91,5 @@ __pycache__/
 # Lint tool cache
 .ruff_cache/
 docker-compose.override.yml
+README-Upgrade-Troubleshooting.md
+bahamut-images.tar

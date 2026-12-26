@@ -18,6 +18,8 @@ namespace bahamut::map
 
 inline constexpr std::uint16_t    kQuestJournalScenarioSlotCount = 16;
 inline constexpr std::string_view kQuestJournalTargetName        = "playerWork/journal";
+// Closes work.guildleve* updates: xivl-captures:studies/property-stream-hash-catalog/derived/property-records.csv.
+inline constexpr std::string_view kGuildleveJournalTargetName = "work/guildleve";
 
 // Find-or-insert write for a CharVar: storage only, no clamping or delta
 // policy. Callers compute the final value and pass it in.

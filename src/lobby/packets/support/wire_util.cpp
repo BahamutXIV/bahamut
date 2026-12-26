@@ -41,57 +41,6 @@ bool WritePaddedAscii(ByteWriter& writer, std::string_view value, std::size_t si
     return true;
 }
 
-bool WriteSevenBitEncodedUInt32(ByteWriter& writer, std::uint32_t value)
-{
-    while (value >= 0x80)
-    {
-        if (!writer.WriteUInt8(static_cast<std::uint8_t>((value & 0x7F) | 0x80)))
-        {
-            return false;
-        }
-
-        value >>= 7;
-    }
-
-    return writer.WriteUInt8(static_cast<std::uint8_t>(value));
-}
-
-bool WriteLengthPrefixedBytes(ByteWriter& writer, std::span<const std::uint8_t> bytes)
-{
-    if (bytes.size() > std::numeric_limits<std::uint32_t>::max())
-    {
-        return false;
-    }
-
-    return WriteSevenBitEncodedUInt32(writer, static_cast<std::uint32_t>(bytes.size())) && writer.WriteBytes(bytes);
-}
-
-std::optional<std::uint32_t> ReadSevenBitEncodedUInt32(ByteReader& reader)
-{
-    std::uint32_t value = 0;
-    unsigned      shift = 0;
-    while (true)
-    {
-        std::optional<std::uint8_t> byteValue = reader.ReadUInt8();
-        if (!byteValue.has_value())
-        {
-            return std::nullopt;
-        }
-
-        value |= static_cast<std::uint32_t>(*byteValue & 0x7F) << shift;
-        if ((*byteValue & 0x80) == 0)
-        {
-            return value;
-        }
-
-        shift += 7;
-        if (shift >= 32)
-        {
-            return std::nullopt;
-        }
-    }
-}
-
 bool PadPayload(ByteWriter& writer)
 {
     std::vector<std::uint8_t> padding(writer.Remaining(), 0);

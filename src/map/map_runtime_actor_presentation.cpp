@@ -1,5 +1,6 @@
 #include "map_runtime.h"
 
+#include "actor/character_persistence.h"
 #include "battle/battle_entity.h"
 #include "hash/murmur2.h"
 #include "map_runtime_internal.h"
@@ -13,6 +14,7 @@
 #include "protocol/game/s2c/0x00db_set_actor_target.h"
 #include "protocol/game/s2c/0x00e1_unknown_0xe1.h"
 #include "protocol/game/s2c/0x00e3_set_actor_quest_graphic.h"
+#include "protocol/game/s2c/0x00e4_set_sheathed_weapon_hidden.h"
 #include "protocol/game/s2c/0x0130_run_event_function.h"
 #include "protocol/game/s2c/0x0134_set_actor_state.h"
 #include "protocol/game/s2c/0x0137_set_actor_property.h"
@@ -749,7 +751,7 @@ bool MapRuntime::ApplyLuaPlayerSendAppearance(
         protocol::map::BuildSetActorAppearancePacket(
             character.id,
             character.appearance.modelId,
-            character.appearance.appearanceIds);
+            character.ShownAppearanceIds());
     if (!packet.has_value())
     {
         SetLuaActionFailure(
@@ -759,6 +761,62 @@ bool MapRuntime::ApplyLuaPlayerSendAppearance(
         return false;
     }
 
+    result.clientSends.push_back(*packet);
+    BroadcastToZone(
+        character.EffectiveZoneId(),
+        { std::move(*packet) },
+        session->sessionId,
+        character.position,
+        SessionBroadcastScope(*session));
+    return true;
+}
+
+bool MapRuntime::ApplyLuaPlayerSetGearHidden(
+    MapRuntimeResult&          result,
+    const MapLuaRuntimeStatus& status,
+    const MapLuaRuntimeAction& action)
+{
+    MapSession* session = sessions_.GetSession(status.sessionId);
+    if (session == nullptr || !session->character.has_value())
+    {
+        result.error = MapRuntimeError::MissingSession;
+        return false;
+    }
+
+    CharacterCore& character = *session->character;
+    const bool     isHead    = action.gearSlot == kEquipSlotHead;
+    const bool     current   = isHead ? character.headHidden : character.mainHandHidden;
+    if (current == action.gearHidden)
+    {
+        return true;
+    }
+
+    const bool headHidden     = isHead ? action.gearHidden : character.headHidden;
+    const bool mainHandHidden = isHead ? character.mainHandHidden : action.gearHidden;
+    if (!SaveGearVisibility(character.id, headHidden, mainHandHidden).Succeeded())
+    {
+        result.error                    = MapRuntimeError::CharacterSaveFailed;
+        result.characterRepositoryError = CharacterRepositoryError::TransactionFailed;
+        return false;
+    }
+    character.headHidden     = headHidden;
+    character.mainHandHidden = mainHandHidden;
+
+    if (isHead)
+    {
+        MapLuaRuntimeAction appearanceAction;
+        appearanceAction.kind    = MapLuaRuntimeActionKind::PlayerSendAppearance;
+        appearanceAction.actorId = character.id;
+        return ApplyLuaPlayerSendAppearance(result, status, appearanceAction);
+    }
+
+    std::optional<protocol::SubPacket> packet =
+        protocol::map::BuildSetSheathedWeaponHiddenPacket(character.id, mainHandHidden);
+    if (!packet.has_value())
+    {
+        result.error = MapRuntimeError::PacketBuildFailed;
+        return false;
+    }
     result.clientSends.push_back(*packet);
     BroadcastToZone(
         character.EffectiveZoneId(),

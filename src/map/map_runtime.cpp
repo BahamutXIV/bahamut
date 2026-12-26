@@ -4570,6 +4570,8 @@ bool MapRuntime::ApplyLuaRuntimeAction(
             return Inventory().ApplyLuaPlayerUseFood(result, status, action);
         case MapLuaRuntimeActionKind::SendGameMessage:
             return ApplyLuaSendGameMessage(result, status, action, *encodedLuaParams);
+        case MapLuaRuntimeActionKind::BroadcastGameMessage:
+            return Social().ApplyLuaBroadcastGameMessage(result, status, action, *encodedLuaParams);
         case MapLuaRuntimeActionKind::SendGameMessageCustomSender:
             return ApplyLuaSendGameMessageCustomSender(result, status, action, *encodedLuaParams);
         case MapLuaRuntimeActionKind::SendGameMessageDisplayIdSender:
@@ -5142,6 +5144,8 @@ bool MapRuntime::ApplyLuaRuntimeAction(
             return ApplyLuaPlayerGraphicChange(result, status, action);
         case MapLuaRuntimeActionKind::PlayerSendAppearance:
             return ApplyLuaPlayerSendAppearance(result, status, action);
+        case MapLuaRuntimeActionKind::PlayerSetGearHidden:
+            return ApplyLuaPlayerSetGearHidden(result, status, action);
         case MapLuaRuntimeActionKind::AddDirector:
             return ApplyLuaDirectorAdd(result, status, action);
         case MapLuaRuntimeActionKind::SetLoginDirector:

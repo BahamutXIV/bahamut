@@ -1393,6 +1393,34 @@ TEST_CASE("A fresh event releases the craft time park", "[map][map-runtime-event
     }
 }
 
+TEST_CASE("A queued emote is admitted before its hook", "[map][map-runtime-event]")
+{
+    PrimedMapRuntime<FakeMapLuaRuntime> primed(MakeCharacter());
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+
+    const std::uint32_t owner  = bahamut::map::MakeNpcActorId(23001, 8);
+    const auto          queued = BuildEventStartPacket(0x100, 0x100, owner, 0x410, 0x510, 53, "emoteDefault1", { 0x0F });
+    const auto          emote  = BuildEventStartPacket(0x100, 0x100, owner, 0x410, 0x510, 3, "emoteDefault1", { 0x0F });
+    REQUIRE(queued.has_value());
+    REQUIRE(emote.has_value());
+
+    const auto admitted = ProcessClientPacket(runtime, *queued);
+    REQUIRE(admitted.Succeeded());
+    REQUIRE(admitted.clientSends.size() == 1);
+    const auto& admission = admitted.clientSends[0];
+    CHECK(HasOpcode(admission, bahamut::protocol::MapServerOpcode::EndEvent));
+    CHECK(ReadUInt32At(admission.payload, 0) == 0x100);
+    CHECK(admission.payload[4] == 2);
+    CHECK(admission.payload[8] == 53);
+    CHECK(PayloadMatchesString(admission, 9, "emoteDefault1"));
+    CHECK(luaRuntime.eventHookCalls.empty());
+
+    REQUIRE(ProcessClientPacket(runtime, *emote).Succeeded());
+    REQUIRE(luaRuntime.eventHookCalls.size() == 1);
+    CHECK(luaRuntime.eventHookCalls[0].eventOwner == owner);
+    CHECK(luaRuntime.eventHookCalls[0].eventName == "emoteDefault1");
+}
+
 TEST_CASE("A rejected synthesis clears the prior craft time park", "[map][map-runtime-event]")
 {
     bahamut::map::CharacterCore character = MakeCharacter();

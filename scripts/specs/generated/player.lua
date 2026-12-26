@@ -53,6 +53,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field breakRegionalGuildleve fun(guildleveId: integer): boolean|nil # Only valid during the Journal command event. Removes the held regional entry of that guildleve and frees its slot when it is Failed, Accepted and never started, or Completed with its reward claimed. Keeps a terminal receipt for a Failed or Completed entry and refunds nothing. Returns true when removed, false when the guildleve is not held in one of those states, or nil when refused.
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field broadcastGameMessage fun(sourceActor: BahamutActor|integer, textOwner: BahamutActor|integer, textId: integer, log: integer, argument?: any) # Sends the message to the other players in Say range who share the player's area. Additional message arguments are forwarded dynamically by the runtime.
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field changeEquipment fun(equipSlot: integer, itemPackage: integer|nil, itemSlot: integer|nil)
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field changeJob fun(mode: integer)
@@ -315,6 +317,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field isDyeRecipe fun(recipeId: integer): boolean
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field isEngaged fun(): boolean
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field isPartyLeader fun(): boolean
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field isReadyForPositionChange fun(): boolean
@@ -444,6 +448,8 @@
 ---@field setEventStatus fun(conditionName: string, enabled: boolean, eventType: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setFavoredAetheryte fun(slot: integer, aetheryteId: integer)
+-- Registration: src/map/lua/lua_player_bindings.cpp
+---@field setGearHidden fun(slot: integer, hidden: boolean)
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setGrandCompany fun(company: integer, rank: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp

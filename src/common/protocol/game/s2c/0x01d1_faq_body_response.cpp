@@ -12,6 +12,7 @@ namespace support = bahamut::protocol::game::support;
 
 using support::MakeMapServerPacket;
 using support::PadPayload;
+using support::Utf8Truncated;
 using support::WriteAsciiLimited;
 
 std::optional<SubPacket> BuildFaqBodyResponsePacket(
@@ -20,7 +21,9 @@ std::optional<SubPacket> BuildFaqBodyResponsePacket(
     std::uint32_t    timestamp)
 {
     ByteWriter payload(kFaqBodyResponsePayloadSize);
-    if (!payload.WriteUInt32(0) || !WriteAsciiLimited(payload, bodyText, kFaqBodyResponseTextSize))
+    // The client copies the whole block and needs a NUL inside it.
+    const std::string_view text = Utf8Truncated(bodyText, kFaqBodyResponseTextSize - 1);
+    if (!payload.WriteUInt32(0) || !WriteAsciiLimited(payload, text, kFaqBodyResponseTextSize))
     {
         return std::nullopt;
     }

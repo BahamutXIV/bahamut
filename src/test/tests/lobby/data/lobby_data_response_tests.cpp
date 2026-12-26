@@ -31,21 +31,6 @@ std::string TrimNullPaddedString(const std::vector<std::uint8_t>& bytes)
     return std::string(reinterpret_cast<const char*>(bytes.data()), size);
 }
 
-std::vector<std::uint8_t> MakeLengthPrefixedBytes(std::span<const std::uint8_t> bytes)
-{
-    std::vector<std::uint8_t> encoded;
-    std::uint32_t             size = static_cast<std::uint32_t>(bytes.size());
-    while (size >= 0x80)
-    {
-        encoded.push_back(static_cast<std::uint8_t>((size & 0x7F) | 0x80));
-        size >>= 7;
-    }
-
-    encoded.push_back(static_cast<std::uint8_t>(size));
-    encoded.insert(encoded.end(), bytes.begin(), bytes.end());
-    return encoded;
-}
-
 bahamut::protocol::ByteReader MakeReaderAt(
     const bahamut::protocol::SubPacket& packet,
     std::size_t                         offset)
@@ -180,14 +165,14 @@ TEST_CASE("Lobby character list response maps world names", "[lobby][lobby-data-
     bahamut::protocol::ByteReader firstAppearanceReader =
         MakeReaderAt(packet, 0x10 + kAppearanceOffsetInEntry);
     std::optional<std::vector<std::uint8_t>> firstAppearance =
-        firstAppearanceReader.ReadBytes(346);
+        firstAppearanceReader.ReadBytes(345);
 
     bahamut::protocol::ByteReader secondAppearanceReader =
         MakeReaderAt(
             packet,
             0x10 + bahamut::protocol::lobby::kCharacterListEntrySize + kAppearanceOffsetInEntry);
     std::optional<std::vector<std::uint8_t>> secondAppearanceSignature =
-        secondAppearanceReader.ReadBytes(6);
+        secondAppearanceReader.ReadBytes(4);
 
     BAHAMUT_REQUIRE(firstWorldName.has_value(), "first character should include world name bytes");
     BAHAMUT_REQUIRE(secondWorldName.has_value(), "second character should include world name bytes");
@@ -210,8 +195,8 @@ TEST_CASE("Lobby character list response maps world names", "[lobby][lobby-data-
     std::vector<std::uint8_t> expectedAppearanceBytes(
         expectedAppearance->begin(),
         expectedAppearance->end());
-    expectedAppearanceBytes                                     = MakeLengthPrefixedBytes(expectedAppearanceBytes);
-    const std::vector<std::uint8_t> expectedAppearanceSignature = { 0xD8, 0x02, 'w', 'A', 'Q', 'A' };
+    expectedAppearanceBytes.push_back(0);
+    const std::vector<std::uint8_t> expectedAppearanceSignature = { 'w', 'A', 'Q', 'A' };
 
     BAHAMUT_REQUIRE(HasOpcode(packet, bahamut::protocol::LobbyOpcode::CharacterList), "character list response should use character list opcode");
     BAHAMUT_REQUIRE(packet.gameMessage->timestamp == 77, "character list response should preserve timestamp");
@@ -220,8 +205,8 @@ TEST_CASE("Lobby character list response maps world names", "[lobby][lobby-data-
     BAHAMUT_REQUIRE(count == 2, "first character list response should contain two entries");
     BAHAMUT_REQUIRE(TrimNullPaddedString(*firstWorldName) == "Rabanastre", "character list response should map known world name");
     BAHAMUT_REQUIRE(TrimNullPaddedString(*secondWorldName) == "Unknown", "character list response should use Unknown fallback for missing world");
-    BAHAMUT_REQUIRE(*firstAppearance == expectedAppearanceBytes, "character list response should preserve persisted length-prefixed appearance row");
-    BAHAMUT_REQUIRE(*secondAppearanceSignature == expectedAppearanceSignature, "character list response should write fallback length-prefixed CharaInfo payload");
+    BAHAMUT_REQUIRE(*firstAppearance == expectedAppearanceBytes, "character list response should preserve the persisted appearance row up to its NUL");
+    BAHAMUT_REQUIRE(*secondAppearanceSignature == expectedAppearanceSignature, "character list response should write the fallback CharaInfo payload");
 }
 
 TEST_CASE("Lobby character list sends a displayable guardian and nameday", "[lobby][lobby-data-response]")
@@ -258,8 +243,7 @@ TEST_CASE("Lobby character list sends a displayable guardian and nameday", "[lob
             bahamut::protocol::lobby::BuildCharaInfoForCharaList("Alice", expectedCharaInfo);
         BAHAMUT_REQUIRE(expected.has_value(), "test should build the expected appearance data");
 
-        const std::vector<std::uint8_t> expectedBytes =
-            MakeLengthPrefixedBytes(std::vector<std::uint8_t>(expected->begin(), expected->end()));
+        const std::vector<std::uint8_t> expectedBytes(expected->begin(), expected->end());
 
         constexpr std::size_t kAppearanceOffsetInEntry =
             sizeof(std::uint32_t) + sizeof(std::uint32_t) + sizeof(std::uint8_t) + sizeof(std::uint8_t) + sizeof(std::uint16_t) + sizeof(std::uint32_t) + bahamut::protocol::lobby::kLobbyCharacterNameSize + bahamut::protocol::lobby::kLobbyCharacterWorldNameSize;

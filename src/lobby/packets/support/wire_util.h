@@ -20,14 +20,6 @@ bool IsAscii(std::string_view value);
 
 bool WritePaddedAscii(ByteWriter& writer, std::string_view value, std::size_t size);
 
-bool WriteSevenBitEncodedUInt32(ByteWriter& writer, std::uint32_t value);
-
-bool WriteLengthPrefixedBytes(ByteWriter& writer, std::span<const std::uint8_t> bytes);
-
-// Mirrors WriteSevenBitEncodedUInt32 above for the client-side CharacterList
-// appearance-data length prefix.
-std::optional<std::uint32_t> ReadSevenBitEncodedUInt32(ByteReader& reader);
-
 bool PadPayload(ByteWriter& writer);
 
 bool WriteListHeader(ByteWriter& writer, std::uint64_t sequence, std::uint8_t listTracker, std::uint32_t count);

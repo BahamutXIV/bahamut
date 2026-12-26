@@ -837,6 +837,25 @@
     },
     {
       "owner": "BahamutPlayer",
+      "name": "setGearHidden",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        {
+          "name": "slot",
+          "type": "integer",
+          "optional": false
+        },
+        {
+          "name": "hidden",
+          "type": "boolean",
+          "optional": false
+        }
+      ],
+      "returns": []
+    },
+    {
+      "owner": "BahamutPlayer",
       "name": "setAway",
       "kind": "function",
       "source": "src/map/lua/lua_player_bindings.cpp",
@@ -3696,6 +3715,18 @@
       ]
     },
     {
+      "owner": "BahamutPlayer",
+      "name": "isEngaged",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [],
+      "returns": [
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    {
       "owner": "BahamutContentActor",
       "name": "isEngaged",
       "kind": "function",
@@ -4798,6 +4829,41 @@
       ],
       "returns": [],
       "notes": "Packet arguments are forwarded dynamically by the runtime."
+    },
+    {
+      "owner": "BahamutPlayer",
+      "name": "broadcastGameMessage",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        {
+          "name": "sourceActor",
+          "type": "BahamutActor|integer",
+          "optional": false
+        },
+        {
+          "name": "textOwner",
+          "type": "BahamutActor|integer",
+          "optional": false
+        },
+        {
+          "name": "textId",
+          "type": "integer",
+          "optional": false
+        },
+        {
+          "name": "log",
+          "type": "integer",
+          "optional": false
+        },
+        {
+          "name": "argument",
+          "type": "any",
+          "optional": true
+        }
+      ],
+      "returns": [],
+      "notes": "Sends the message to the other players in Say range who share the player's area. Additional message arguments are forwarded dynamically by the runtime."
     },
     {
       "owner": "BahamutPlayer",

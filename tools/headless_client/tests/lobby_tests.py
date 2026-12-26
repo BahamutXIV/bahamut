@@ -27,7 +27,7 @@ CLIENT_NUMBER = 1
 # from the module under test would follow it wherever it drifted.
 FIXTURE_ACCOUNT_NAME_SIZE = 0x40
 FIXTURE_CHARACTER_NAME_SIZE = 0x20
-FIXTURE_CHARACTER_WORLD_NAME_SIZE = 0x0E
+FIXTURE_CHARACTER_WORLD_NAME_SIZE = 0x10
 FIXTURE_CHARACTER_ENTRY_SIZE = 0x1D0
 FIXTURE_SESSION_TOKEN_CONFIRM_SIZE = 0x42
 FIXTURE_WORLD_ADDRESS_SIZE = 0x38
@@ -77,7 +77,7 @@ def character_entry(
         entry += world_name.encode("ascii").ljust(
             FIXTURE_CHARACTER_WORLD_NAME_SIZE, b"\x00"
         )
-        entry += bytes([len(appearance)]) + appearance
+        entry += appearance
 
     return bytes(entry).ljust(FIXTURE_CHARACTER_ENTRY_SIZE, b"\x00")
 

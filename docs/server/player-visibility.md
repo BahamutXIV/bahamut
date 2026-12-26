@@ -35,7 +35,9 @@ plus grand company, title, job, and mount packets when the character has
 them. The position packet targets actor `0` and does not mark the actor as
 zoning. The instantiate binds the `Player` class with the non-self parameter
 list. A `SetActorProperty` core snapshot follows the bundle so the viewer
-sees correct parameters when targeting the peer.
+sees correct parameters when targeting the peer. It includes the peer's bazaar
+sign and surcharge percent, described under
+[Player Bazaar](../gameplay/trade-transactions.md#player-bazaar).
 
 A player with a target also ships `0x00D3` after the instantiate, because
 `/assist` reads the target from that packet alone.
@@ -52,7 +54,19 @@ drops the party's marks. The client draws a target mark only for members of a
 content group of kind 30001, which the server does not publish.
 
 Groups visible only to their owner never ship to a peer: command palette, achievements,
-special event work, inn packets, hotbar, quest, and bazaar properties.
+special event work, inn packets, hotbar, and quest properties.
+
+## Hidden gear
+
+`/display` sends command 12013 with a part, `1` for the head or `2` for the
+main hand, and then `0` to show it or `1` to hide it. The choice is saved with
+the character and applies to the player's own client and to every viewer.
+
+A hidden head is an empty head slot in each `SetActorAppearance`. A hidden main
+hand keeps its graphic and sends `0x00E4` kind `2` with value `1` after the
+appearance. The client is INFERRED to apply that flag to a sheathed weapon only,
+so the weapon shows while it is drawn. See
+`xivl-decomp:docs/actor/weapon-slot-attach-and-sheathe.md#hide-gate`.
 
 ## Triggers
 
@@ -64,7 +78,15 @@ movement, and removal packets for an actor in order.
 
 Movement relays to exactly the sessions that hold the mover spawned, through
 the same queue, so a move never reaches a client before the actor's spawn or
-after its removal.
+after its removal. A position report relays as `0x00CF`, which gives the
+client a point to walk the actor toward. A teleport within the same zone sends
+`0x00CE` spawn type 0, which places the actor at once, and then `0x00CF` with
+state 0 at the same point, so the actor does not walk back to its earlier
+target.
+
+A player's own `0x00D0` goes out as a zone broadcast when a mount, a status or
+a script changes its speed, because the client walks other actors at the speeds
+of the last `0x00D0`.
 
 Zone broadcasts originating from a session carry the sender's private area name and
 type plus content instance identity. A receiver accepts the packet only when

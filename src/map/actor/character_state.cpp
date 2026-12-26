@@ -257,6 +257,16 @@ std::uint32_t CharacterAppearance::GetId(CharacterAppearanceSlot slot) const
     return appearanceIds[appearanceIndex(slot)];
 }
 
+std::array<std::uint32_t, kCharacterAppearanceIdCount> CharacterCore::ShownAppearanceIds() const
+{
+    std::array<std::uint32_t, kCharacterAppearanceIdCount> shown = appearance.appearanceIds;
+    if (headHidden)
+    {
+        shown[appearanceIndex(CharacterAppearanceSlot::HeadGear)] = 0;
+    }
+    return shown;
+}
+
 std::optional<std::uint16_t> CharacterStatusEffect::ClientStatusId() const
 {
     if (statusId < kCharacterStatusEffectIdBase)

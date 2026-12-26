@@ -8,6 +8,7 @@
 #include "protocol/game/s2c/0x00ce_set_actor_position.h"
 #include "protocol/game/s2c/0x00d0_set_actor_speed.h"
 #include "protocol/game/s2c/0x00d6_set_actor_appearance.h"
+#include "protocol/game/s2c/0x00e4_set_sheathed_weapon_hidden.h"
 #include "protocol/game/s2c/0x0132_unknown_0x132.h"
 #include "protocol/game/s2c/0x0134_set_actor_state.h"
 #include "protocol/game/s2c/0x013d_set_display_name.h"
@@ -54,9 +55,9 @@ using protocol::game::support::AppendLuaString;
 
 inline constexpr std::uint32_t    kSelfSpawnActorIdField   = 0xFFFFFFFF;
 inline constexpr double           kInnDistanceLimitSquared = 20.0 * 20.0;
-inline constexpr double           kLimsaInnCoordinate      = 0.0;
+inline constexpr double           kLimsaInnCoordinate      = -160.0;
 inline constexpr double           kGridaniaInnCoordinate   = 160.0;
-inline constexpr double           kUldahInnCoordinate      = -160.0;
+inline constexpr double           kUldahInnCoordinate      = 0.0;
 inline constexpr std::string_view kPathCompanionName       = "<Path Companion>";
 inline constexpr std::string_view kPlayerScriptClassName   = "Player";
 inline constexpr std::string_view kPlayerScriptBindPath    = "/Chara/Player/Player_work";
@@ -104,6 +105,16 @@ inline constexpr CommandPalettePacketDefinition kCommandPalettePackets[] = {
     }
 
     return true;
+}
+
+// A new client actor shows its weapon, so only a hidden one needs the packet.
+[[nodiscard]] bool addSheathedWeaponHiddenEntry(PlayerSpawnPlan& plan, const CharacterCore& character)
+{
+    return !character.mainHandHidden ||
+           AddSpawnPacketEntry(
+               plan,
+               PlayerSpawnEntryKind::SheathedWeaponHiddenPacket,
+               protocol::map::BuildSetSheathedWeaponHiddenPacket(character.id, true));
 }
 
 [[nodiscard]] bool addInitStatusEntry(PlayerSpawnPlan& plan, const CharacterCore& character)
@@ -247,7 +258,7 @@ inline constexpr CommandPalettePacketDefinition kCommandPalettePackets[] = {
 {
     if (isWithinInnPoint(character, kLimsaInnCoordinate, kLimsaInnCoordinate))
     {
-        return 3;
+        return 1;
     }
 
     if (isWithinInnPoint(character, kGridaniaInnCoordinate, kGridaniaInnCoordinate))
@@ -257,7 +268,7 @@ inline constexpr CommandPalettePacketDefinition kCommandPalettePackets[] = {
 
     if (isWithinInnPoint(character, kUldahInnCoordinate, kUldahInnCoordinate))
     {
-        return 1;
+        return 3;
     }
 
     return 0;
@@ -304,28 +315,33 @@ inline constexpr CommandPalettePacketDefinition kCommandPalettePackets[] = {
 [[nodiscard]] bool addInnEntries(
     PlayerSpawnPlan&     plan,
     const CharacterCore& character,
-    bool                 isInn,
-    bool                 unlockAllCutscenes)
+    PlayerSpawnContext   context)
 {
-    if (!isInn)
+    if (!context.isInn)
     {
         return true;
     }
 
     const std::array<bool, protocol::map::kSetCutsceneBookFlagCount> cutsceneFlags =
-        buildInnCutsceneFlags(character.completedQuests, unlockAllCutscenes);
+        buildInnCutsceneFlags(character.completedQuests, context.unlockAllCutscenes);
     const CharacterCompanion& companion = character.companion;
-    return AddSpawnPacketEntry(
-               plan,
-               PlayerSpawnEntryKind::SetCutsceneBookPacket,
-               protocol::map::BuildSetCutsceneBookPacket(
-                   character.id,
-                   cutsceneFlags,
-                   companion.nickname.empty() ? kPathCompanionName
-                                              : std::string_view(companion.nickname),
-                   static_cast<std::int16_t>(companion.skin),
-                   companion.personality,
-                   static_cast<std::uint8_t>(companion.coordinate))) &&
+    if (!AddSpawnPacketEntry(
+            plan,
+            PlayerSpawnEntryKind::SetCutsceneBookPacket,
+            protocol::map::BuildSetCutsceneBookPacket(
+                character.id,
+                cutsceneFlags,
+                companion.nickname.empty() ? kPathCompanionName
+                                           : std::string_view(companion.nickname),
+                static_cast<std::int16_t>(companion.skin),
+                companion.personality,
+                static_cast<std::uint8_t>(companion.coordinate))))
+    {
+        return false;
+    }
+
+    // Retail sends it at login, not on a later inn arrival. xivl-captures:derived/sequences.json
+    return !context.isFirstSelfSpawn ||
            AddSpawnPacketEntry(
                plan,
                PlayerSpawnEntryKind::SetPlayerDreamPacket,
@@ -447,7 +463,7 @@ inline constexpr CommandPalettePacketDefinition kCommandPalettePackets[] = {
                        ? std::span<const std::uint32_t>{}
                        : std::span<const std::uint32_t>(
                              context.achievementSummary->completedPacketOffsets))) &&
-           addCurrentMountEntries(plan, character) && addInnEntries(plan, character, context.isInn, context.unlockAllCutscenes);
+           addCurrentMountEntries(plan, character) && addInnEntries(plan, character, context);
 }
 
 } // namespace
@@ -532,7 +548,12 @@ PlayerSpawnPlan BuildInitialSelfPlayerSpawnPlan(
             protocol::map::BuildSetActorAppearancePacket(
                 character.id,
                 character.appearance.modelId,
-                character.appearance.appearanceIds)))
+                character.ShownAppearanceIds())))
+    {
+        return plan;
+    }
+
+    if (!addSheathedWeaponHiddenEntry(plan, character))
     {
         return plan;
     }
@@ -672,7 +693,12 @@ PlayerSpawnPlan BuildPeerPlayerSpawnPlan(
             protocol::map::BuildSetActorAppearancePacket(
                 character.id,
                 character.appearance.modelId,
-                character.appearance.appearanceIds)))
+                character.ShownAppearanceIds())))
+    {
+        return plan;
+    }
+
+    if (!addSheathedWeaponHiddenEntry(plan, character))
     {
         return plan;
     }

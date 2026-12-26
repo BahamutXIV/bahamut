@@ -29,6 +29,43 @@
 namespace bahamut::map
 {
 
+namespace
+{
+
+std::uint32_t TakePlayerSearchToken(MapSession& session)
+{
+    std::uint32_t token = session.nextPlayerSearchToken++;
+    if (token == 0)
+    {
+        token = session.nextPlayerSearchToken++;
+    }
+    return token;
+}
+
+bool AppendPlayerSearchSend(MapSessionPlan& plan, std::optional<protocol::SubPacket> packet)
+{
+    if (!packet)
+    {
+        plan.clientSends.clear();
+        plan.error = MapSessionError::PacketBuildFailed;
+        return false;
+    }
+    plan.clientSends.push_back(std::move(*packet));
+    return true;
+}
+
+void AppendPlayerSearchFailure(MapSessionPlan& plan, MapSession& session)
+{
+    using protocol::game::support::PlayerSearchCompletion;
+    const std::uint32_t token = TakePlayerSearchToken(session);
+    if (AppendPlayerSearchSend(plan, protocol::map::BuildPlayerSearchInfoResultPacket(session.sessionId, token, PlayerSearchCompletion::Begin, {})))
+    {
+        AppendPlayerSearchSend(plan, protocol::map::BuildPlayerSearchCommentResultPacket(session.sessionId, token, PlayerSearchCompletion::Error, {}));
+    }
+}
+
+} // namespace
+
 MapSessionPlan MapSessionContainer::ApplyPlayerSearchProfile(const protocol::SubPacket& packet)
 {
     MapSessionPlan plan;
@@ -67,9 +104,18 @@ MapSessionPlan MapSessionContainer::ApplyPlayerSearchRequest(const protocol::Sub
         return plan;
     }
     const auto now = std::chrono::steady_clock::now();
-    if ((session->pendingPlayerSearchRequestId != 0 && now < session->pendingPlayerSearchStartedAt + kPlayerSearchPendingTimeout) ||
-        now < session->nextPlayerSearchAllowedAt)
+    if (session->pendingPlayerSearchRequestId != 0 && now < session->pendingPlayerSearchStartedAt + kPlayerSearchPendingTimeout)
     {
+        return plan;
+    }
+    if (now < session->nextPlayerSearchAllowedAt)
+    {
+        // A search with no reply disables the client Search button for 30 seconds.
+        // xivl-decomp:docs/net/player-search-request-lifetime.md#admission-of-a-new-request
+        plan.scope  = session->ipcScope;
+        plan.action = MapSessionAction::PlayerSearchRequested;
+        plan.zoneId = session->zoneId;
+        AppendPlayerSearchFailure(plan, *session);
         return plan;
     }
     session->nextPlayerSearchAllowedAt = now + kPlayerSearchCooldown;
@@ -181,7 +227,12 @@ MapSessionPlan MapSessionContainer::ApplyPlayerSearchResult(const bahamut::ipc::
     plan.scope                            = session->pendingPlayerSearchScope;
     plan.action                           = MapSessionAction::PlayerSearchRequested;
     plan.zoneId                           = session->zoneId;
-    auto rows                             = message.searchRows;
+    if (message.searchFailed)
+    {
+        AppendPlayerSearchFailure(plan, *session);
+        return plan;
+    }
+    auto rows = message.searchRows;
     std::sort(rows.begin(), rows.end(), [](const auto& left, const auto& right)
               {
                   return left.name < right.name;
@@ -195,30 +246,11 @@ MapSessionPlan MapSessionContainer::ApplyPlayerSearchResult(const bahamut::ipc::
                       const auto* local = FindSessionByCharacterId(row.characterId);
                       return (local && local->isLinkDead) || IsPlayerSearchBlockedBy(*session, row.characterId, row.name);
                   });
-    std::uint32_t token = session->nextPlayerSearchToken++;
-    if (token == 0)
-    {
-        token = session->nextPlayerSearchToken++;
-    }
-    const auto append = [&](std::optional<protocol::SubPacket> packet)
-    {
-        if (!packet)
-        {
-            plan.clientSends.clear();
-            plan.error = MapSessionError::PacketBuildFailed;
-            return false;
-        }
-        plan.clientSends.push_back(std::move(*packet));
-        return true;
-    };
-    if (message.searchFailed)
-    {
-        rows.clear();
-    }
-    std::size_t offset = 0;
+    const std::uint32_t token  = TakePlayerSearchToken(*session);
+    std::size_t         offset = 0;
     do
     {
-        if (!append(protocol::map::BuildPlayerSearchInfoResultPacket(message.sessionId, token, offset == 0 ? protocol::game::support::PlayerSearchCompletion::Begin : protocol::game::support::PlayerSearchCompletion::None, rows, offset)))
+        if (!AppendPlayerSearchSend(plan, protocol::map::BuildPlayerSearchInfoResultPacket(message.sessionId, token, offset == 0 ? protocol::game::support::PlayerSearchCompletion::Begin : protocol::game::support::PlayerSearchCompletion::None, rows, offset)))
         {
             return plan;
         }
@@ -228,10 +260,9 @@ MapSessionPlan MapSessionContainer::ApplyPlayerSearchResult(const bahamut::ipc::
     do
     {
         const auto count = protocol::map::PlayerSearchCommentChunkCount(rows, offset);
-        const auto flags = message.searchFailed            ? protocol::game::support::PlayerSearchCompletion::Error
-                           : offset + count >= rows.size() ? protocol::game::support::PlayerSearchCompletion::Complete
-                                                           : protocol::game::support::PlayerSearchCompletion::None;
-        if (!append(protocol::map::BuildPlayerSearchCommentResultPacket(message.sessionId, token, flags, rows, offset)))
+        const auto flags = offset + count >= rows.size() ? protocol::game::support::PlayerSearchCompletion::Complete
+                                                         : protocol::game::support::PlayerSearchCompletion::None;
+        if (!AppendPlayerSearchSend(plan, protocol::map::BuildPlayerSearchCommentResultPacket(message.sessionId, token, flags, rows, offset)))
         {
             return plan;
         }

@@ -3219,7 +3219,7 @@ TEST_CASE("real Bloodletter leaves its combo bleed only at the end of the Archer
         mob.level              = 50U;
         mob.evasion            = 0U;
         mob.criticalHitEvasion = 0U;
-        mob.position           = { 4.0, 0.0, 0.0, 0.0 };
+        mob.position           = { 12.0, 0.0, 0.0, 0.0 }; // past the 8 yalm combo minimum
         mob.homePosition       = mob.position;
         mob.isHostile          = true;
         mob.noExperience       = true;
@@ -3253,6 +3253,112 @@ TEST_CASE("real Bloodletter leaves its combo bleed only at the end of the Archer
     use(kBloodletter, combo);
     CHECK(held(kComboBleed) == combo);
     CHECK(held(kPlainBleed) == !combo);
+}
+
+TEST_CASE("real Heavy Thrust and Shoulder Tackle stun by the target's enmity", "[map][lua][enmity][action-runtime]")
+{
+    using namespace bahamut::map;
+    constexpr std::uint32_t kShoulderTackle = 27108U;
+    constexpr std::uint32_t kTrueThrust     = 27269U;
+    constexpr std::uint32_t kHeavyThrust    = 27273U;
+    constexpr std::uint32_t kStun           = 223015U;
+    constexpr std::uint32_t kOtherActorId   = 0x999U;
+
+    struct Row
+    {
+        std::uint32_t commandId;
+        double        ownEnmity;
+        double        otherEnmity;
+        bool          combo;
+        std::uint32_t stunMs;
+    };
+
+    const Row row = GENERATE_COPY(
+        Row{ kShoulderTackle, 0.0, 0.0, false, 10000U },
+        Row{ kShoulderTackle, 1.0, 0.0, false, 0U },
+        Row{ kHeavyThrust, 100.0, 500.0, false, 0U },
+        Row{ kHeavyThrust, 500.0, 100.0, false, 4000U },
+        Row{ kHeavyThrust, 500.0, 100.0, true, 10000U });
+    CAPTURE(row.commandId, row.ownEnmity, row.otherEnmity, row.combo);
+    const bool           tackle  = row.commandId == kShoulderTackle;
+    const auto           classId = tackle ? bahamut::ClassId::Pug : bahamut::ClassId::Lnc;
+    RealLuaActionRuntime application;
+    auto& [seed, dbInterface, zones, host, lua, runtime] = application;
+    REQUIRE(runtime.ProcessSessionBegin({ seed.sessionId, true }).Succeeded());
+    auto* player = runtime.Sessions().GetSession(seed.sessionId);
+    REQUIRE(player != nullptr);
+    REQUIRE(player->character.has_value());
+    auto& character                     = *player->character;
+    character.parameters.mainSkill      = classId;
+    character.parameters.mainSkillLevel = 50U;
+    REQUIRE(character.classLevels.SetLevelForClassId(classId, 50U));
+    character.currentJob    = tackle ? bahamut::ClassId::Mnk : bahamut::kNoClassId;
+    character.parameters.hp = character.parameters.hpMax = 1000U;
+    character.parameters.tp                              = 3000U;
+    character.actorState                                 = bahamut::protocol::map::kSetActorStateActive;
+    character.position                                   = { 0.0, 0.0, 0.0, std::numbers::pi / 2.0 };
+    character.acquiredCommands                           = { kShoulderTackle, kTrueThrust, kHeavyThrust };
+    character.hotbar.classId                             = classId;
+    character.hotbar.entries                             = { { 0U, kShoulderTackle, 0U }, { 1U, kTrueThrust, 0U }, { 2U, kHeavyThrust, 0U } };
+    player->statusEffects.RemoveAll();
+    runtime.Commands() = LoadCommandAcquisition();
+    for (const auto& skill : LoadAbilitiesList())
+    {
+        REQUIRE(runtime.BattleCommands().Register(skill.id, skill.battle));
+    }
+    for (const auto& skill : LoadWeaponSkillsList())
+    {
+        REQUIRE(runtime.BattleCommands().Register(skill.id, skill.battle));
+    }
+    const auto login = PlanLoginZoneIn(*player, zones);
+    REQUIRE(login.Succeeded());
+    REQUIRE(runtime.Players().AddOrMovePlayer(*player, login).Succeeded());
+    player->accuracy          = 1000U;
+    player->criticalHitRating = 0U;
+    player->actorModifiers.clear();
+    sol::state_view state(host.RawState());
+    state.script("math.random = function() return 0.01 end");
+    constexpr std::uint32_t mobId = 0x40001001U;
+    auto&                   mob   = runtime.Mobs().GetOrCreate(mobId);
+    mob.zoneId                    = player->zoneId;
+    mob.hp = mob.hpMax     = 100000U;
+    mob.level              = 50U;
+    mob.evasion            = 0U;
+    mob.criticalHitEvasion = 0U;
+    mob.position           = { 2.0, 0.0, 0.0, 0.0 };
+    mob.homePosition       = mob.position;
+    mob.isHostile          = true;
+    mob.noExperience       = true;
+    mob.currentAIState     = MobAIState::Engaged;
+    std::uint64_t clockMs  = 30000U;
+    const auto    use      = [&](std::uint32_t commandId)
+    {
+        const auto hpBefore = mob.hp;
+        REQUIRE(runtime.ProcessCommandRequest(player->sessionId, static_cast<std::uint16_t>(commandId), mobId, clockMs).Succeeded());
+        REQUIRE(runtime.TickBattleCommandsAt(player->sessionId, clockMs + 2000U).Succeeded());
+        CHECK(mob.hp < hpBefore);
+        clockMs += 4000U;
+    };
+    if (row.combo)
+    {
+        use(kTrueThrust);
+    }
+    mob.enmity.Reset();
+    if (row.ownEnmity > 0.0)
+    {
+        mob.enmity.AddEnmity(player->ActorId(), row.ownEnmity);
+    }
+    if (row.otherEnmity > 0.0)
+    {
+        mob.enmity.AddEnmity(kOtherActorId, row.otherEnmity);
+    }
+    use(row.commandId);
+    const auto* stun = mob.statusEffects.Get(ToEffectId(kStun - kCharacterStatusEffectIdBase));
+    CHECK((stun != nullptr) == (row.stunMs != 0U));
+    if (stun != nullptr)
+    {
+        CHECK(stun->durationMs == row.stunMs);
+    }
 }
 
 TEST_CASE("real Enhanced Rampart reaches members around the caster's live position", "[map][lua][abilities][action-runtime]")

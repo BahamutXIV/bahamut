@@ -33,7 +33,7 @@ using bahamut::db::testing::Row;
 using bahamut::db::testing::ScopedFakeDatabase;
 
 const std::vector<std::string> kColumns = {
-    "id", "class_job", "level", "tp_cost", "recast_time", "cast_time", "cast_type", "battle_animation", "animation_duration", "num_hits", "position_bonus", "aoe_type", "aoe_range", "aoe_min_range", "aoe_cone_angle", "aoe_rotate_angle", "aoe_target", "command_type", "action_type", "action_property", "base_potency", "mp_cost", "range", "min_range", "range_height", "range_width", "is_ranged", "status_id", "status_duration", "main_target", "valid_target", "status_chance", "accuracy_mod", "combo_id1", "combo_id2", "combo_step", "proc_requirement"
+    "id", "class_job", "level", "tp_cost", "recast_time", "cast_time", "cast_type", "battle_animation", "animation_duration", "num_hits", "position_bonus", "aoe_type", "aoe_range", "aoe_min_range", "aoe_cone_angle", "aoe_rotate_angle", "aoe_target", "command_type", "action_type", "action_property", "base_potency", "mp_cost", "range", "min_range", "best_range", "range_height", "range_width", "is_ranged", "status_id", "status_duration", "main_target", "valid_target", "status_chance", "accuracy_mod", "combo_id1", "combo_id2", "combo_step", "proc_requirement"
 };
 
 Row MakeRow(
@@ -70,7 +70,8 @@ Row MakeRow(
     std::uint32_t comboId1       = 0,
     std::uint32_t comboId2       = 0,
     std::uint32_t comboStep      = 0,
-    std::uint32_t isRanged       = 0)
+    std::uint32_t isRanged       = 0,
+    std::uint32_t bestRange      = 0)
 {
     Row row{
         static_cast<std::int64_t>(id),
@@ -97,6 +98,7 @@ Row MakeRow(
         static_cast<std::int64_t>(mpCost),
         static_cast<std::int64_t>(range),
         static_cast<std::int64_t>(minRange),
+        static_cast<std::int64_t>(bestRange),
         static_cast<std::int64_t>(rangeHeight),
         static_cast<std::int64_t>(rangeWidth),
         static_cast<std::int64_t>(isRanged),
@@ -142,7 +144,7 @@ TEST_CASE("Action definitions map the command type and read the combat data colu
     ScopedFakeDatabase fake;
     fake.db.enqueueSelect(kColumns, { MakeRow(27313, 22, 1, 0, 6, 16781815, 4, 100, 75, 20, 0, 10) });
     const auto spells = bahamut::map::LoadSpellList();
-    fake.db.enqueueSelect(kColumns, { MakeRow(27150, 3, 1, 1000, 10, 301995007, 2, 100, 0, 5, 0, 10, 0, 0, 768, 0, 1000, 3, 1500, 1, 0, 2, 1, 6, 0.0, 0.0, 0.0, 1, 0.75, 12.5, 27151, 27152, 1, 1) });
+    fake.db.enqueueSelect(kColumns, { MakeRow(27150, 3, 1, 1000, 10, 301995007, 2, 100, 0, 5, 0, 10, 0, 0, 768, 0, 1000, 3, 1500, 1, 0, 2, 1, 6, 0.0, 0.0, 0.0, 1, 0.75, 12.5, 27151, 27152, 1, 1, 8) });
     const auto weapons = bahamut::map::LoadWeaponSkillsList();
     fake.db.enqueueSelect(kColumns, { MakeRow(27100, 2, 6, 0, 45, 234889735, 3, 0, 0, 0, 0, 10), MakeRow(27142, 3, 2, 0, 60, 234889752, 3, 100, 0, 0, 0, 10, 223064, 60, 31) });
     const auto abilities = bahamut::map::LoadAbilitiesList();
@@ -163,6 +165,7 @@ TEST_CASE("Action definitions map the command type and read the combat data colu
     BAHAMUT_REQUIRE((weaponSkill.castTimeMs == 1000 && weaponSkill.castType == 3 && weaponSkill.numHits == 1 && weaponSkill.positionBonus == 0 && weaponSkill.rangeWidth == 2 && weaponSkill.isRanged && weaponSkill.aoeType == 1 && weaponSkill.aoeRange == 6 && weaponSkill.aoeTarget == 1), "weapon-skill row should read cast/geometry fields");
     BAHAMUT_REQUIRE((weaponSkill.statusChance == 0.75F && weaponSkill.accuracyModifier == 12.5F), "weapon-skill row should read status_chance and accuracy_mod");
     BAHAMUT_REQUIRE((weaponSkill.comboId1 == 27151 && weaponSkill.comboId2 == 27152 && weaponSkill.comboStep == 1), "weapon-skill row should read combo_id1/combo_id2/combo_step");
+    BAHAMUT_REQUIRE((weaponSkill.bestRange == 8 && magic.bestRange == 0), "weapon-skill row should read best_range");
     BAHAMUT_REQUIRE(weaponSkill.basePotency == 100, "Fast Blade row should read base_potency");
     BAHAMUT_REQUIRE(ability.commandType == bahamut::map::BattleCommandType::Ability, "command_type 3 should map to Ability");
     BAHAMUT_REQUIRE((selfBuff.statusId == 223064 && selfBuff.statusDuration == 60 && selfBuff.mainTarget == 31), "a self-buff row should read status_id/status_duration/main_target");

@@ -27,12 +27,12 @@ std::vector<BattleActionRow> ReadBattleActionRows(
         "SELECT id, class_job, level, tp_cost, recast_time, cast_time, cast_type, "
         "battle_animation, animation_duration, num_hits, position_bonus, "
         "aoe_type, aoe_range, aoe_min_range, aoe_cone_angle, aoe_rotate_angle, aoe_target, "
-        "command_type, action_type, action_property, base_potency, mp_cost, `range`, min_range, range_height, range_width, is_ranged, "
+        "command_type, action_type, action_property, base_potency, mp_cost, `range`, min_range, best_range, range_height, range_width, is_ranged, "
         "status_id, status_duration, main_target, valid_target, status_chance, accuracy_mod, "
         "combo_id1, combo_id2, combo_step, proc_requirement "
         "FROM actions WHERE family = ? ORDER BY id";
     auto rset = db::PreparedStmt(query, std::string(family));
-    if (!rset || rset->ColumnCount() < 37)
+    if (!rset || rset->ColumnCount() < 38)
     {
         throw std::runtime_error(std::string(family) + " definition query failed");
     }
@@ -76,6 +76,7 @@ std::vector<BattleActionRow> ReadBattleActionRows(
         spec.mpCost              = static_cast<std::uint16_t>(readUInt32OrZero(*rset, "mp_cost"));
         spec.range               = readUInt32OrZero(*rset, "range");
         spec.minRange            = readUInt32OrZero(*rset, "min_range");
+        spec.bestRange           = readUInt32OrZero(*rset, "best_range");
         spec.rangeHeight         = readUInt32OrZero(*rset, "range_height");
         spec.rangeWidth          = readUInt32OrZero(*rset, "range_width");
         spec.isRanged            = readUInt32OrZero(*rset, "is_ranged") != 0U;

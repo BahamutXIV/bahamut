@@ -7808,6 +7808,26 @@ TEST_CASE("Combo chain opens only from a landed step one or a valid follow-up", 
     }
 }
 
+TEST_CASE("Combo chain opens from a best range command only at that distance", "[map][battle][combo][map-runtime-battle-command]")
+{
+    ComboChainFixture fixture;
+    auto              opener = *fixture.runtime.BattleCommands().Lookup(kChainFirstId);
+    opener.bestRange         = 8U;
+    REQUIRE(fixture.runtime.BattleCommands().Register(kChainFirstId, opener));
+    fixture.session->character->position = {};
+    bahamut::map::MobState& target       = fixture.runtime.Mobs().GetOrCreate(0x200);
+    target.position                      = { 0.0, 0.0, 15.0, 0.0 };
+    fixture.Use(kChainFirstId);
+    CHECK(fixture.ChainOpen());
+    target.position = { 0.0, 0.0, 5.0, 0.0 };
+    // Recasts run on the wall clock, not the fixture clock.
+    fixture.session->battleCommandReadyAt.clear();
+    fixture.Use(kChainFirstId);
+    CHECK_FALSE(fixture.ChainOpen());
+    fixture.Use(kChainSecondId);
+    CHECK_FALSE(fixture.lua.combos.back());
+}
+
 TEST_CASE("Combo chain follows the landed outcome and not the mitigated damage", "[map][battle][combo][map-runtime-battle-command]")
 {
     using bahamut::map::BattleCommandType;

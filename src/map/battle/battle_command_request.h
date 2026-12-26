@@ -130,6 +130,8 @@ struct BattleCommandRequest
     // The spec's declared enmity limits, frozen at admission.
     std::uint16_t enmityCutMax = 0;
     bool          partyEnmity  = false;
+    // False when the shot was cast inside the command's combo minimum distance.
+    bool comboDistanceMet = true;
 };
 
 // Runtime-only combat values supplied when a command is dispatched to Lua.
@@ -261,6 +263,9 @@ struct BattleCommandDispatchStats
     std::array<double, 6> targetElementalAffinity{ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0 };
     // Slow through Heavy, in modifier-id order 73 through 82.
     std::array<std::int32_t, 10> targetAilmentResistance{};
+    // Mob target only, read before this hit adds its own enmity.
+    bool targetHasSourceEnmity   = false;
+    bool targetIsAttackingSource = false;
 };
 
 struct ActionResult

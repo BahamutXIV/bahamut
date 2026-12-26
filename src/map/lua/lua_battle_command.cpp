@@ -231,6 +231,8 @@ bahamut::lua::LuaCallbackArgument MakeBattleCommandArgument(
         bahamut::lua::LuaCallbackTableField::Number("gigantoadBehavior", stats.gigantoadBehavior ? 1.0 : 0.0),
         bahamut::lua::LuaCallbackTableField::Number("gladiatorStatus", stats.gladiatorStatus ? 1.0 : 0.0),
         bahamut::lua::LuaCallbackTableField::Number("targetFacingGazeSource", stats.targetFacingGazeSource ? 1.0 : 0.0),
+        bahamut::lua::LuaCallbackTableField::Number("targetHasSourceEnmity", stats.targetHasSourceEnmity ? 1.0 : 0.0),
+        bahamut::lua::LuaCallbackTableField::Number("targetIsAttackingSource", stats.targetIsAttackingSource ? 1.0 : 0.0),
         bahamut::lua::LuaCallbackTableField::Number(
             "sourceActorId",
             static_cast<double>(request.sourceActorId)),

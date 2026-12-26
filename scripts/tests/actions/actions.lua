@@ -1085,15 +1085,9 @@ describe('action globals', function()
     end)
 
     it('Shoulder Tackle hits like a weaponskill at the reference potency', function()
-        local hated =
-        {
-            enmityContainer =
-            {
-                addBaseEnmity = function() end,
-                hasEnmityForTarget = function() return true end,
-            },
-        }
-        local tackle = swing('scripts/actions/abilities/shoulder_tackle.lua', { commandId = 27108 }, hated)
+        local hated = { enmityContainer = { addBaseEnmity = function() end } }
+        local tackle = swing('scripts/actions/abilities/shoulder_tackle.lua',
+            { commandId = 27108, targetHasSourceEnmity = 1 }, hated)
         assert(tackle == 503, 'a Lv50 Shoulder Tackle should deal 503, got ' .. tostring(tackle))
 
         -- The same weapon through a plain weaponskill at potency 100.
@@ -2667,7 +2661,81 @@ describe('action globals', function()
 
             assert(count == (row[5] ~= 0 and 1 or 0))
             assert(observed.basePotency == (row[2] == 27193 and 120 or 100))
+            if row[2] == 27190 then assert(observed.accuracyModifier == 50) end
+
             assert(#sourceCalls > 0)
+        end
+    end)
+
+    -- Runs one leaf against a fresh target with low rolls and returns the status
+    -- durations it applied and the params it finished with.
+    local function conditionalRun(path, hook, overrides)
+        local actions, env = loadActions({ 0.01, 0.5, 0.99, 0.01 })
+        local leaf = loadCommand(env, path)
+        local observed
+        local finish = leaf[hook]
+        leaf[hook] = function(caster, target, params, action, container)
+            observed = params
+            return finish(caster, target, params, action, container)
+        end
+        local source = makeSource()
+        local target, calls = makeTarget()
+        local command = makeCommand(
+            { sourceAccuracy = 1000, sourceLevel = 50, targetLevel = 50, basePotency = 100, isCombo = 0 })
+        for key, value in pairs(overrides) do
+            command[key] = value
+        end
+
+        actions.run(leaf, source, target, command)
+        local durations = {}
+        for _, call in ipairs(calls) do
+            if call[1] == 'addstatus' and call[2] == 223015 then
+                durations[#durations + 1] = call[5]
+            end
+        end
+
+        return durations, observed
+    end
+
+    it('Heavy Swing gains accuracy only from the front', function()
+        for _, row in ipairs({ { 1, 50 }, { 4, 0 } }) do
+            local _, params = conditionalRun('scripts/actions/weaponskills/heavy_swing.lua', 'onUseWeaponSkill',
+                { commandId = 27190, positionBonus = 1, hitDirection = row[1] })
+            assert(params.accuracyModifier == row[2])
+        end
+    end)
+
+    it('stuns only when the client condition of the skill is met', function()
+        local thrust = { 'scripts/actions/weaponskills/heavy_thrust.lua', 'onUseWeaponSkill', 27273, 4, 4 }
+        local tackle = { 'scripts/actions/abilities/shoulder_tackle.lua', 'onUseAbility', 27108, 10, 2 }
+        local rain = { 'scripts/actions/weaponskills/rain_of_death.lua', 'onUseWeaponSkill', 27232, 5, 4 }
+        -- leaf, chance in the catalog, command fields, expected stun duration
+        local rows =
+        {
+            { thrust, 0.75, { targetIsAttackingSource = 0 } },
+            { thrust, 0.75, { targetIsAttackingSource = 1 },              4 },
+            { thrust, 0.75, { targetIsAttackingSource = 1, isCombo = 1 }, 10 },
+            { tackle, 0.75, { targetHasSourceEnmity = 1 } },
+            { tackle, 0.75, { targetHasSourceEnmity = 0 },                10 },
+            { rain,   0,    {} },
+            { rain,   0,    { isCombo = 1 },                              5 },
+        }
+        for index, row in ipairs(rows) do
+            local leaf = row[1]
+            local overrides =
+            {
+                commandId = leaf[3],
+                commandType = leaf[5],
+                statusId = 223015,
+                statusDuration = leaf[4],
+                statusChance = row[2],
+            }
+            for key, value in pairs(row[3]) do
+                overrides[key] = value
+            end
+
+            local durations = conditionalRun(leaf[1], leaf[2], overrides)
+            assert(#durations == (row[4] and 1 or 0) and durations[1] == row[4], 'row ' .. index)
         end
     end)
 

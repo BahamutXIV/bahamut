@@ -28,9 +28,7 @@ function bahamut.jobUtils.monk.useFistsOfWind(caster, target, params, action, ac
 end
 
 function bahamut.jobUtils.monk.useShoulderTackle(caster, target, params, action, actionContainer)
-    if not target.enmityContainer.hasEnmityForTarget(caster) then
-        params.statusChance = 0.50
-    end
+    params.statusChance = params.targetHasSourceEnmity and 0 or 0.50
 
     -- The tackle hits like a weaponskill at the reference potency.
     action.formula = { kind = 'weaponskill', potency = 1.0 }

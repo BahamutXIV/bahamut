@@ -613,6 +613,10 @@ struct CharacterItemPackage
     std::vector<CharacterItemTradeQuantity> tradeQuantities{};
 };
 
+// Worn-gear slots that /display can hide; ids match bahamut.equipmentSlot.
+inline constexpr std::uint16_t kEquipSlotMainHand = 0;
+inline constexpr std::uint16_t kEquipSlotHead     = 8;
+
 struct CharacterEquipmentEntry
 {
     std::uint16_t              equipSlot    = 0;
@@ -713,8 +717,14 @@ struct CharacterCore
     std::optional<CharacterContentReturn> contentReturn;
     // Persistent GM nameplate badge (chara.gm_badge); trails the struct for the same reason.
     bool gmBadge = false;
+    // Persistent /display choices; appearance keeps the worn graphics.
+    bool headHidden     = false;
+    bool mainHandHidden = false;
 
     [[nodiscard]] bool IsSexMale() const;
+
+    // The appearance every client draws, with a hidden head slot emptied.
+    [[nodiscard]] std::array<std::uint32_t, kCharacterAppearanceIdCount> ShownAppearanceIds() const;
 
     std::uint64_t RegisterScenarioQuest(CharacterScenarioQuest& quest) noexcept
     {

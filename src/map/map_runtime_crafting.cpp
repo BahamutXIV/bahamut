@@ -1032,6 +1032,7 @@ bool MapRuntimeInventory::RecoverSynthesis(std::uint32_t characterId)
             live = runtime_.sessions_.FindSessionByCharacterId(characterId);
             if (!noEvent && live && live->registrationGeneration == reload.generation)
             {
+                runtime_.MirrorPeerVisibleSends(sessionId, ended.clientSends);
                 runtime_.AppendPendingSessionSends(sessionId, std::move(ended.clientSends));
             }
         }
@@ -1204,17 +1205,6 @@ EventRuntimeResult MapRuntimeInventory::SetCraftingOrb(
         result.clientSends.end(),
         std::make_move_iterator(latch.clientSends.begin()),
         std::make_move_iterator(latch.clientSends.end()));
-    for (const std::uint32_t peerSessionId : runtime_.CollectPlayerVisibilityPeers(*session))
-    {
-        const MapSession* peer = runtime_.sessions_.GetSession(peerSessionId);
-        if (peer == nullptr || !peer->zoneInComplete || peer->updatesLocked ||
-            std::find(peer->knownPlayerActorIds.begin(), peer->knownPlayerActorIds.end(), actorId) ==
-                peer->knownPlayerActorIds.end())
-        {
-            continue;
-        }
-        runtime_.AppendPendingSessionSends(peerSessionId, { result.clientSends.begin(), result.clientSends.end() });
-    }
     return result;
 }
 

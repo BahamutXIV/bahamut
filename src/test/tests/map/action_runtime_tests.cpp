@@ -1,4 +1,5 @@
 #include "ability.h"
+#include "actor/player_init.h"
 #include "ai/helpers/target_find.h"
 #include "battle/battle_command_target_policy.h"
 #include "battle/body_radius.h"
@@ -3810,8 +3811,10 @@ TEST_CASE("Party status fan-out leaves the holder's stat sheet out", "[map][stat
     {
         REQUIRE(change.Succeeded());
         CHECK(count(change.clientSends, bahamut::protocol::map::kCharaBattleParameterName) == 3);
+        CHECK(count(change.clientSends, kPlayerConsoleTrayTarget) == 1);
         const auto fanned = f.runtime.DrainPendingSessionSends(member.sessionId);
         CHECK(count(fanned, bahamut::protocol::map::kCharaBattleParameterName) == 0);
+        CHECK(count(fanned, kPlayerConsoleTrayTarget) == 0);
         CHECK(count(fanned, "charaWork/stateAtQuicklyForAll") == 1);
         CHECK(std::any_of(fanned.begin(), fanned.end(), [](const bahamut::protocol::SubPacket& packet)
                           {

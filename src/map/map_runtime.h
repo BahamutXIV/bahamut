@@ -2876,6 +2876,10 @@ private:
         MapRuntimeResult&          result,
         const MapLuaRuntimeStatus& status,
         const MapLuaRuntimeAction& action);
+    [[nodiscard]] bool ApplyLuaPlayerSetGearHidden(
+        MapRuntimeResult&          result,
+        const MapLuaRuntimeStatus& status,
+        const MapLuaRuntimeAction& action);
 
     [[nodiscard]] bool ApplyLuaQuestCompletionCheck(
         MapRuntimeResult&             result,

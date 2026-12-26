@@ -1171,7 +1171,7 @@ static void DriveGridaniaMagicTutorialToPhase10(bool firstSpellFinishesBattle = 
     {
         BAHAMUT_REQUIRE(strayNotice.has_value(), "mismatched pending notice packet should build");
         const auto ignoredNotice = ProcessClientSubPacket(runtime, *strayNotice);
-        BAHAMUT_REQUIRE((ignoredNotice.Succeeded() && ignoredNotice.clientSends.empty() && session->eventCoroutineWait.has_value() && session->eventCoroutineWait->coroutineId == retainedId), "a pending notice with the wrong owner or name must retain the tutorial wait");
+        BAHAMUT_REQUIRE((ignoredNotice.Succeeded() && ignoredNotice.clientSends.size() == 1 && HasOpcode(ignoredNotice.clientSends[0], bahamut::protocol::MapServerOpcode::EndEvent) && ignoredNotice.clientSends[0].payload[4] == 3 && ignoredNotice.clientSends[0].payload[8] == 55 && session->eventCoroutineWait.has_value() && session->eventCoroutineWait->coroutineId == retainedId), "a pending notice with the wrong owner or name must be removed and retain the tutorial wait");
     }
     const auto admittedNotice      = ProcessClientSubPacket(runtime, *pendingNotice);
     const bool admitsPendingNotice = std::any_of(
@@ -3009,6 +3009,13 @@ TEST_CASE("Map runtime Limsa Rostnsthal push chain delegates the tab tutorial", 
 
     const auto earlyQueuedTalk = ProcessClientSubPacket(runtime, *queuedTalkStart);
     BAHAMUT_REQUIRE((earlyQueuedTalk.Succeeded() && !ContainsRunEventFunction(earlyQueuedTalk, "processTtrNomal003") && session->eventCoroutineWait.has_value() && session->eventCoroutineWait->coroutineId == targetCoroutineId && session->currentEventOwner == rostnsthalId && session->currentEventType == 2 && session->currentEventName == "pushDefault"), "an early queued talk must not consume or relabel the target delegate");
+    REQUIRE(earlyQueuedTalk.clientSends.size() == 1);
+    const auto& removal = earlyQueuedTalk.clientSends[0];
+    CHECK(HasOpcode(removal, bahamut::protocol::MapServerOpcode::EndEvent));
+    CHECK(ReadUInt32At(removal.payload, 0) == 0x100);
+    CHECK(removal.payload[4] == 3);
+    CHECK(removal.payload[8] == 51);
+    CHECK(std::string(removal.payload.begin() + 9, removal.payload.begin() + 20) == "talkDefault");
 
     const bahamut::map::MapRuntimeResult resumeResult =
         ProcessClientSubPacket(runtime, *eventUpdate);

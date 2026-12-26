@@ -29,6 +29,9 @@ Accounts, progression, inventory, bait and equipment remain saved player data.
 `chara_appearance` stores exactly one row per character. Its `character_id`
 primary key owns that one-to-one relationship.
 
+`chara.head_hidden` and `chara.main_hand_hidden` hold the player's `/display`
+choices. `chara_appearance` keeps the worn graphics whatever these columns say.
+
 The `chara.content_return_zone_id`, `content_return_x`, `content_return_y`,
 `content_return_z` and `content_return_rotation` columns hold the public
 position a character held before entering a content area such as a trial or a

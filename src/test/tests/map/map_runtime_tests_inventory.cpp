@@ -25,6 +25,7 @@
 #include "protocol/game/s2c/0x0146_inventory_set_begin.h"
 #include "quest_journal.h"
 #include <array>
+#include <bit>
 #include <filesystem>
 #include <fstream>
 #include <functional>
@@ -4550,7 +4551,7 @@ TEST_CASE("Login runtime changes class from equipped weapon", "[map][map-runtime
           { static_cast<std::int64_t>(13), static_cast<std::uint64_t>(5999) } });
     const bahamut::map::MapRuntimeResult result =
         RunControlThenClientStream(runtime, std::move(sessionBegin), *bytes);
-    BAHAMUT_REQUIRE(result.clientSends.size() >= 24, "weapon class change should emit its complete packet stream");
+    BAHAMUT_REQUIRE(result.clientSends.size() >= 29, "weapon class change should emit its complete packet stream");
     const bahamut::map::MapSession*        session = runtime.Sessions().GetSession(0x100);
     const std::vector<SavedItemChangeCall> equipmentSaves =
         SavedItemChangeCalls(characterInterface.db);
@@ -4583,13 +4584,13 @@ TEST_CASE("Login runtime changes class from equipped weapon", "[map][map-runtime
         result.clientSends[14],
         "charaWork.parameterSave.state_mainSkillLevel");
     const std::optional<PropertyView> restBonus = FindProperty(
-        result.clientSends[20],
+        result.clientSends[22],
         "playerWork.restBonusExpRate");
     const std::optional<PropertyView> clearedHotbarSlot = FindProperty(
-        result.clientSends[22],
+        result.clientSends[24],
         "charaWork.parameterSave.commandSlot_compatibility[2]");
     const std::optional<PropertyView> targetHotbarSlot = FindProperty(
-        result.clientSends[24],
+        result.clientSends[26],
         "charaWork.parameterSave.commandSlot_compatibility[4]");
 
     const std::array expectedOpcodes = {
@@ -4620,6 +4621,8 @@ TEST_CASE("Login runtime changes class from equipped weapon", "[map][map-runtime
         bahamut::protocol::MapServerOpcode::SetActorProperty,
         bahamut::protocol::MapServerOpcode::SetActorProperty,
         bahamut::protocol::MapServerOpcode::SetActorProperty,
+        bahamut::protocol::MapServerOpcode::SetActorProperty,
+        bahamut::protocol::MapServerOpcode::SetActorProperty,
     };
 
     BAHAMUT_REQUIRE(loginAppearanceCleared, "session begin should discard stale persisted equipment appearance");
@@ -4635,9 +4638,11 @@ TEST_CASE("Login runtime changes class from equipped weapon", "[map][map-runtime
     BAHAMUT_REQUIRE((result.clientSends[10].payload.size() == 0x08 && ReadUInt32At(result.clientSends[10].payload, 0) == 0 && ReadUInt32At(result.clientSends[10].payload, 4) == 0), "class change should preserve the retail current-job payload");
     BAHAMUT_REQUIRE((result.clientSends[12].payload[bahamut::protocol::map::kGameMessageWithActorLuaParamsOffset] == 0x00 && ReadBigEndianUInt32At(result.clientSends[12].payload, bahamut::protocol::map::kGameMessageWithActorLuaParamsOffset + 1) == 0 && result.clientSends[12].payload[bahamut::protocol::map::kGameMessageWithActorLuaParamsOffset + 5] == 0x00 && ReadBigEndianUInt32At(result.clientSends[12].payload, bahamut::protocol::map::kGameMessageWithActorLuaParamsOffset + 6) == 0 && result.clientSends[12].payload[bahamut::protocol::map::kGameMessageWithActorLuaParamsOffset + 10] == 0x06 && ReadBigEndianUInt32At(result.clientSends[12].payload, bahamut::protocol::map::kGameMessageWithActorLuaParamsOffset + 11) == 0x100 && result.clientSends[12].payload[bahamut::protocol::map::kGameMessageWithActorLuaParamsOffset + 15] == 0x00 && ReadBigEndianUInt32At(result.clientSends[12].payload, bahamut::protocol::map::kGameMessageWithActorLuaParamsOffset + 16) == 3 && result.clientSends[12].payload[bahamut::protocol::map::kGameMessageWithActorLuaParamsOffset + 20] == 0x0F), "class change message should preserve the retail parameter shape");
     BAHAMUT_REQUIRE((mainSkill.has_value() && mainSkillLevel.has_value() && !FindProperty(result.clientSends[14], "charaWork.parameterSave.state_mainSkill[2]").has_value() && ReadUInt8At(result.clientSends[14].payload, mainSkill->valueOffset) == 3 && ReadUInt16At(result.clientSends[14].payload, mainSkillLevel->valueOffset) == 12 && PayloadMatchesString(result.clientSends[14], mainSkillLevel->valueOffset + sizeof(std::uint16_t) + 1, "charaWork/stateForAll")), "class change should preserve the retail class HUD property group");
-    BAHAMUT_REQUIRE(FindProperty(result.clientSends[19], "charaWork.battleTemp.generalParameter[29]").has_value(), "class change should refresh crafting and gathering stats after the derived attributes");
-    BAHAMUT_REQUIRE((restBonus.has_value() && PayloadMatchesString(result.clientSends[20], restBonus->valueOffset + sizeof(float) + 1, "playerWork/expBonus")), "class change should use the retail rest-bonus target");
-    BAHAMUT_REQUIRE((clearedHotbarSlot.has_value() && ReadUInt8At(result.clientSends[22].payload, clearedHotbarSlot->valueOffset) == 0 && targetHotbarSlot.has_value() && ReadUInt8At(result.clientSends[24].payload, targetHotbarSlot->valueOffset) == 1), "class change should clear the previous hotbar and set the target hotbar");
+    const std::optional<PropertyView> potencial = FindProperty(result.clientSends[15], "charaWork.battleSave.potencial");
+    BAHAMUT_REQUIRE((potencial.has_value() && ReadUInt32At(result.clientSends[15].payload, potencial->valueOffset) == std::bit_cast<std::uint32_t>(3.75F) && PayloadMatchesString(result.clientSends[15], potencial->valueOffset + sizeof(float) + 1, "charaWork/potencial")), "class change should resend the new level's potencial under charaWork/potencial");
+    BAHAMUT_REQUIRE(FindProperty(result.clientSends[20], "charaWork.battleTemp.generalParameter[29]").has_value(), "class change should refresh crafting and gathering stats after the derived attributes");
+    BAHAMUT_REQUIRE((restBonus.has_value() && PayloadMatchesString(result.clientSends[22], restBonus->valueOffset + sizeof(float) + 1, "playerWork/expBonus")), "class change should use the retail rest-bonus target");
+    BAHAMUT_REQUIRE((clearedHotbarSlot.has_value() && ReadUInt8At(result.clientSends[24].payload, clearedHotbarSlot->valueOffset) == 0 && targetHotbarSlot.has_value() && ReadUInt8At(result.clientSends[26].payload, targetHotbarSlot->valueOffset) == 1), "class change should clear the previous hotbar and set the target hotbar");
     BAHAMUT_REQUIRE(session->character->appearance.GetId(bahamut::map::CharacterAppearanceSlot::MainHand) == bahamut::map::PackItemGraphic(76, 1, 10, 0), "weapon equip should update the visible main hand");
     BAHAMUT_REQUIRE((session->character->hotbar.classId == bahamut::ClassId::Gla && session->character->hotbar.entries.size() == 1 && session->character->hotbar.entries[0].hotbarSlot == 4 && session->character->hotbar.entries[0].commandId == 26001), "weapon equip should load the target class hotbar");
     BAHAMUT_REQUIRE((classWrite != dbCalls.end() && classWrite->params.size() == 3 && bahamut::db::testing::ParamAs<std::uint16_t>(classWrite->params[0]) == 3 && bahamut::db::testing::ParamAs<std::uint8_t>(classWrite->params[1]) == 0), "weapon equip should persist the target class");
@@ -4895,6 +4900,7 @@ TEST_CASE("Login runtime equips visible equipment without changing class", "[map
         bahamut::protocol::MapServerOpcode::SetActorProperty,
         bahamut::protocol::MapServerOpcode::SetActorProperty,
         bahamut::protocol::MapServerOpcode::SetActorProperty,
+        bahamut::protocol::MapServerOpcode::SetActorProperty,
     };
 
     BAHAMUT_REQUIRE(result.Succeeded(), "same-class equipment should equip");
@@ -4954,6 +4960,7 @@ TEST_CASE("Login runtime unequips visible equipment", "[map][map-runtime-invento
         bahamut::protocol::MapServerOpcode::InventorySetEnd,
         bahamut::protocol::MapServerOpcode::InventoryEndChange,
         bahamut::protocol::MapServerOpcode::SetActorAppearance,
+        bahamut::protocol::MapServerOpcode::SetActorProperty,
         bahamut::protocol::MapServerOpcode::SetActorProperty,
         bahamut::protocol::MapServerOpcode::SetActorProperty,
         bahamut::protocol::MapServerOpcode::SetActorProperty,

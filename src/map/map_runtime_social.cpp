@@ -11,6 +11,7 @@
 #include "protocol/game/s2c/0x01cd_friendlist_removed.h"
 #include "protocol/game/s2c/0x01ce_send_friendlist.h"
 #include "protocol/game/s2c/0x01cf_friend_status.h"
+#include "protocol/game/s2c/game_message_variants.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -208,6 +209,43 @@ bool MapRuntime::ApplyPlayerChatDispatch(
         event.sessionId,
         sourcePosition,
         SessionBroadcastScope(*session));
+    return true;
+}
+
+bool MapRuntimeSocial::ApplyLuaBroadcastGameMessage(
+    MapRuntimeResult&             result,
+    const MapLuaRuntimeStatus&    status,
+    const MapLuaRuntimeAction&    action,
+    std::span<const std::uint8_t> encodedLuaParams)
+{
+    const MapSession* session = runtime_.sessions_.GetSession(status.sessionId);
+    if (session == nullptr || !session->character.has_value())
+    {
+        SetLuaActionFailure(result, status, "missing game message broadcaster");
+        return false;
+    }
+
+    const CharacterCore&               character = *session->character;
+    std::optional<protocol::SubPacket> packet =
+        protocol::map::BuildGameMessageWithActorPacket(
+            kWorldMasterActorId,
+            action.actorId != 0 ? action.actorId : character.id,
+            action.textOwnerActorId,
+            action.textId,
+            action.log,
+            encodedLuaParams);
+    if (!packet.has_value())
+    {
+        result.error = MapRuntimeError::PacketBuildFailed;
+        return false;
+    }
+
+    runtime_.BroadcastToZone(
+        character.EffectiveZoneId(),
+        { std::move(*packet) },
+        status.sessionId,
+        character.position,
+        runtime_.SessionBroadcastScope(*session));
     return true;
 }
 

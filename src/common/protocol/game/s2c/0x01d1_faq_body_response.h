@@ -10,7 +10,8 @@
 namespace bahamut::protocol::map
 {
 
-inline constexpr std::size_t kFaqBodyResponsePayloadSize = 0x567;
+// xivl-decomp:docs/net/support-desk-exchange.md#replies
+inline constexpr std::size_t kFaqBodyResponsePayloadSize = 0x804;
 inline constexpr std::size_t kFaqBodyResponseTextOffset  = 0x04;
 inline constexpr std::size_t kFaqBodyResponseTextSize =
     kFaqBodyResponsePayloadSize - kFaqBodyResponseTextOffset;

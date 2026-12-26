@@ -14,6 +14,7 @@
 #include <algorithm>
 #include <array>
 #include <cstddef>
+#include <iterator>
 #include <limits>
 #include <optional>
 #include <span>
@@ -30,8 +31,10 @@ namespace
 inline constexpr std::string_view kPlayerInitTarget = "/_init";
 inline constexpr std::string_view kCharaStateAtQuicklyForAllTarget =
     "charaWork/stateAtQuicklyForAll";
-inline constexpr std::uint8_t                     kDefaultBazaarTax                      = 5;
-inline constexpr float                            kDefaultPotencial                      = 6.6F;
+// Percent rows for hash 0x0db5a5bf. The inn split is read from two captured inn arrivals.
+// xivl-captures:studies/property-stream-hash-catalog/derived/property-records.csv
+inline constexpr std::uint8_t                     kBazaarTax                             = 10;
+inline constexpr std::uint8_t                     kInnBazaarTax                          = 5;
 inline constexpr std::uint8_t                     kVisibleProperty                       = 1;
 inline constexpr std::uint16_t                    kInitialTp                             = 0;
 inline constexpr std::uint8_t                     kInitialNegotiationFlag                = 1;
@@ -167,8 +170,8 @@ inline constexpr std::array<bahamut::Command, 16> kStarterCommandIds            
     std::vector<protocol::map::SetActorPropertyValue> values;
     values.reserve(
         19 + kCharacterGeneralParameterCount + std::min(character.statusEffects.size(), protocol::map::kSetActorStatusAllCount));
-    values.push_back(ByteProperty("charaWork.eventSave.bazaarTax", kDefaultBazaarTax));
-    values.push_back(Float32Property("charaWork.battleSave.potencial", kDefaultPotencial));
+    values.push_back(ByteProperty("charaWork.eventSave.bazaarTax", facts.isInn ? kInnBazaarTax : kBazaarTax));
+    values.push_back(Float32Property("charaWork.battleSave.potencial", PlayerPotencial(character.parameters.mainSkillLevel)));
     values.push_back(ByteProperty("charaWork.property[0]", kVisibleProperty));
     values.push_back(ByteProperty("charaWork.property[1]", kVisibleProperty));
     values.push_back(ByteProperty("charaWork.property[2]", kVisibleProperty));
@@ -800,11 +803,13 @@ bool PlayerInitPlan::Succeeded() const
 PlayerInitPlan BuildPeerPlayerInitPlan(
     const CharacterCore&         character,
     std::uint32_t                currentUnixTimeUtc,
-    const StatusEffectContainer* statusEffects)
+    const StatusEffectContainer* statusEffects,
+    bool                         isInn)
 {
     PlayerInitPlan         plan;
     PlayerInitSessionFacts facts;
     facts.statusEffects = statusEffects;
+    facts.isInn         = isInn;
 
     std::vector<protocol::map::SetActorPropertyValue> properties;
     std::vector<PlayerInitEntryKind>                  propertyKinds;
@@ -889,6 +894,32 @@ std::array<protocol::map::SetActorPropertyValue, 4> ContextualCommandProperties(
         ByteProperty("charaWork.commandCategory[20]", primary != 0 ? kContextualCommandCategory : 0),
         ByteProperty("charaWork.commandCategory[21]", secondary != 0 ? kContextualCommandCategory : 0)
     };
+}
+
+float PlayerPotencial(const std::uint16_t level)
+{
+    // Row n holds base n + 1. xivl-client-scripts:docs/actor-potential-and-level-gap.md#calcpotencial
+    constexpr std::array<std::uint16_t, 21> kBaseLevels = {
+        1, 5, 9, 13, 18, 23, 28, 33, 38, 43, 48, 53, 58, 63, 68, 73, 78, 83, 88, 93, 98
+    };
+    const auto upper = std::upper_bound(kBaseLevels.begin(), kBaseLevels.end(), level);
+    if (upper == kBaseLevels.begin())
+    {
+        return 1.0F;
+    }
+    const auto base = static_cast<double>(std::distance(kBaseLevels.begin(), upper));
+    if (upper == kBaseLevels.end())
+    {
+        return static_cast<float>(base);
+    }
+    const std::uint16_t lower = *std::prev(upper);
+    return static_cast<float>(base + static_cast<double>(level - lower) / static_cast<double>(*upper - lower));
+}
+
+std::optional<protocol::SubPacket> BuildPlayerPotencialPacket(const std::uint32_t actorId, const std::uint16_t level)
+{
+    const std::array values = { Float32Property("charaWork.battleSave.potencial", PlayerPotencial(level)) };
+    return protocol::map::BuildSetActorPropertyValuesPacket(actorId, "charaWork/potencial", values);
 }
 
 PlayerInitPlan BuildInitialPlayerInitPlan(

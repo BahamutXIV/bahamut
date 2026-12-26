@@ -387,6 +387,7 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
         {
             method(name);
         }
+        method("broadcastGameMessage");
         method("offerRaise");
         method("resolveRaiseOffer");
         method("resolvePartyTeleportOffer");
@@ -2535,6 +2536,24 @@ ArmResult CallEntityScope::CallPlayerCleanupArms() const
     return action;
 }
 
+[[nodiscard]] std::optional<MapLuaRuntimeAction> MakePlayerSetGearHiddenAction(
+    const lua::LuaCallbackTableRecordedCall& call)
+{
+    const auto                slot   = ReadSignedNumberArgument<std::int32_t>(call.arguments, 0);
+    const std::optional<bool> hidden = ReadBooleanArgument(call.arguments, 1);
+    if (!slot.has_value() || !hidden.has_value() ||
+        (*slot != kEquipSlotHead && *slot != kEquipSlotMainHand))
+    {
+        return std::nullopt;
+    }
+
+    MapLuaRuntimeAction action;
+    action.kind       = MapLuaRuntimeActionKind::PlayerSetGearHidden;
+    action.gearSlot   = static_cast<std::uint16_t>(*slot);
+    action.gearHidden = *hidden;
+    return action;
+}
+
 [[nodiscard]] std::optional<MapLuaRuntimeAction> MakePlayerSetModAction(
     const lua::LuaCallbackTableRecordedCall& call,
     std::uint32_t                            characterId)
@@ -4386,6 +4405,8 @@ lua::LuaCallbackArgument BuildMapLuaPlayerDescriptor(
     functions.push_back(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kSendGameMessageFunction)));
     functions.push_back(
+        lua::LuaCallbackTableFunction::RecordCall(std::string(kBroadcastGameMessageFunction)));
+    functions.push_back(
         lua::LuaCallbackTableFunction::RecordCall(
             std::string(kSendGameMessageCustomSenderFunction)));
     functions.push_back(
@@ -4445,6 +4466,8 @@ lua::LuaCallbackArgument BuildMapLuaPlayerDescriptor(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kDisengageFunction)));
     functions.push_back(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kSetAwayFunction)));
+    functions.push_back(
+        lua::LuaCallbackTableFunction::RecordCall(std::string(kSetGearHiddenFunction)));
     functions.push_back(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kEngageFunction)));
     functions.push_back(

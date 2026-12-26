@@ -1,6 +1,7 @@
 #include "map_runtime.h"
 
 #include "actor/actor_event_conditions.h"
+#include "actor/player_init.h"
 #include "actor/system_actor_spawn.h"
 #include "battle/battle_command_state_machine.h"
 #include "battle/battle_entity.h"
@@ -469,11 +470,13 @@ inline constexpr std::uint32_t kPlayerMessageResultAnim = 0x7C000062U;
     };
     std::optional<protocol::SubPacket> packet =
         protocol::map::BuildSetActorPropertyValuesPacket(actorId, "charaWork/stateForAll", values);
-    if (!packet.has_value())
+    std::optional<protocol::SubPacket> potencialPacket = BuildPlayerPotencialPacket(actorId, newLevel);
+    if (!packet.has_value() || !potencialPacket.has_value())
     {
         return false;
     }
     sends.push_back(std::move(*packet));
+    sends.push_back(std::move(*potencialPacket));
 
     return true;
 }
@@ -1408,7 +1411,9 @@ void MapRuntime::PublishPlayerLevelToPeers(const MapSession& session)
     };
     const std::optional<protocol::SubPacket> packet =
         protocol::map::BuildSetActorPropertyValuesPacket(character.id, "charaWork/stateForAll", values);
-    if (!packet.has_value())
+    const std::optional<protocol::SubPacket> potencialPacket =
+        BuildPlayerPotencialPacket(character.id, character.parameters.mainSkillLevel);
+    if (!packet.has_value() || !potencialPacket.has_value())
     {
         return;
     }
@@ -1421,7 +1426,7 @@ void MapRuntime::PublishPlayerLevelToPeers(const MapSession& session)
         {
             continue;
         }
-        AppendPendingSessionSends(peerSessionId, { *packet });
+        AppendPendingSessionSends(peerSessionId, { *packet, *potencialPacket });
     }
 }
 
@@ -1523,6 +1528,11 @@ bool MapRuntime::ApplyLuaWorldManagerSetPlayerLevel(
     EventRuntimeResult packet = SetActorPropertyValues(
         status.sessionId, character.id, "charaWork/stateForAll", values);
     if (!packet.Succeeded())
+    {
+        SetLuaActionFailure(result, status, "WorldManagerSetPlayerLevel");
+        return false;
+    }
+    if (!AppendRuntimePacket(packet, BuildPlayerPotencialPacket(character.id, action.playerLevel)))
     {
         SetLuaActionFailure(result, status, "WorldManagerSetPlayerLevel");
         return false;
@@ -1861,7 +1871,8 @@ bool MapRuntime::ApplyLuaPlayerSetClassJob(
         SetLuaActionFailure(result, status, "PlayerSetClassJob");
         return false;
     }
-    if ((initializesClass && !AppendCharaExperienceRefresh(classPacket.clientSends, character)) ||
+    if (!AppendRuntimePacket(classPacket, BuildPlayerPotencialPacket(character.id, activeLevel)) ||
+        (initializesClass && !AppendCharaExperienceRefresh(classPacket.clientSends, character)) ||
         !AppendExpSkillPointUpdate(
             classPacket.clientSends,
             character.id,

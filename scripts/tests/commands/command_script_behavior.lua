@@ -6,6 +6,7 @@ dofile('scripts/enum/message_type.lua')
 dofile('scripts/enum/music.lua')
 dofile('scripts/enum/mount_state.lua')
 dofile('scripts/enum/actor_state.lua')
+dofile('scripts/enum/equipment.lua')
 dofile('scripts/tests/helpers/log_sandbox.lua')
 
 describe('confirmation answer commands', function()
@@ -58,7 +59,17 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
         end
 
         -- Real message-channel vocabulary; converted commands read it at run time.
-        env.bahamut = { log = bahamut.test.log.new(), messageType = bahamut.messageType, gameMessage = bahamut.gameMessage, musicMode = bahamut.musicMode, musicSong = bahamut.musicSong, mountState = bahamut.mountState, actorState = bahamut.actorState }
+        env.bahamut =
+        {
+            log = bahamut.test.log.new(),
+            messageType = bahamut.messageType,
+            gameMessage = bahamut.gameMessage,
+            musicMode = bahamut.musicMode,
+            musicSong = bahamut.musicSong,
+            mountState = bahamut.mountState,
+            actorState = bahamut.actorState,
+            equipmentSlot = bahamut.equipmentSlot,
+        }
         env._G = env
 
         local enumChunk, enumErr = loadfile('scripts/enum/emote.lua')
@@ -1444,6 +1455,43 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                         assert(#calls == 2 and calls[1][1] == 'setAway' and calls[1][2] == case[3],
                             'away operand should drive the away state')
                         assert(calls[2][1] == 'endEvent', 'away should end the event')
+                    end
+                end
+            end)
+        end)
+
+        describe('EquipPartsShowHideCommand', function()
+            it('maps the part and the show or hide operand', function()
+                local cases =
+                {
+                    { 1, 1, bahamut.equipmentSlot.HEAD,      true },
+                    { 1, 0, bahamut.equipmentSlot.HEAD,      false },
+                    { 2, 1, bahamut.equipmentSlot.MAIN_HAND, true },
+                    { 2, 0, bahamut.equipmentSlot.MAIN_HAND, false },
+                    { 3, 1 },
+                    { 1, 2 },
+                    { 1 },
+                    {},
+                }
+                for _, case in ipairs(cases) do
+                    local calls = {}
+                    local player =
+                    {
+                        setGearHidden = function(_self, slot, hidden)
+                            table.insert(calls, { 'setGearHidden', slot, hidden })
+                        end,
+                        endEvent = function() table.insert(calls, { 'endEvent' }) end,
+                    }
+                    local command = loadCommand('scripts/commands/client/EquipPartsShowHideCommand.lua')
+
+                    command.onEventStarted(player, nil, 'commandRequest', case[1], case[2])
+
+                    if case[3] == nil then
+                        assertOnlyEndEvent(calls, 'ignored display operands')
+                    else
+                        assert(#calls == 2 and calls[1][1] == 'setGearHidden' and calls[1][2] == case[3] and
+                            calls[1][3] == case[4], 'display operands should pick the slot and state')
+                        assert(calls[2][1] == 'endEvent', 'display should end the event')
                     end
                 end
             end)

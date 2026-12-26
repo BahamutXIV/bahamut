@@ -574,18 +574,18 @@ bool RecalculatePlayerParameters(
     parameters.intelligence         = scaleStat(*intelligence);
     parameters.mind                 = scaleStat(*mind);
     parameters.piety                = scaleStat(*piety);
-    parameters.fireResistance       = tribe.fireResistance;
-    parameters.iceResistance        = tribe.iceResistance;
-    parameters.windResistance       = tribe.windResistance;
-    parameters.earthResistance      = tribe.earthResistance;
-    parameters.lightningResistance  = tribe.lightningResistance;
-    parameters.waterResistance      = tribe.waterResistance;
     const auto addBonus             = [](const std::int64_t base, const std::int32_t bonus, const std::int64_t minimum = 0)
     {
         return static_cast<std::uint16_t>(std::clamp<std::int64_t>(
             base + bonus, minimum, std::numeric_limits<std::uint16_t>::max()));
     };
-    const auto addResourceBonus = [](const std::int64_t base, const std::int64_t minimum)
+    parameters.fireResistance      = addBonus(tribe.fireResistance, equipment.fireResistance);
+    parameters.iceResistance       = addBonus(tribe.iceResistance, equipment.iceResistance);
+    parameters.windResistance      = addBonus(tribe.windResistance, equipment.windResistance);
+    parameters.earthResistance     = addBonus(tribe.earthResistance, equipment.earthResistance);
+    parameters.lightningResistance = addBonus(tribe.lightningResistance, equipment.lightningResistance);
+    parameters.waterResistance     = addBonus(tribe.waterResistance, equipment.waterResistance);
+    const auto addResourceBonus    = [](const std::int64_t base, const std::int64_t minimum)
     {
         return static_cast<std::uint16_t>(std::clamp<std::int64_t>(
             base, minimum, kPlayerResourceMaximum));
@@ -621,6 +621,13 @@ bool RecalculatePlayerParameters(
         addBonus(calculateMagicRatingBase(level, parameters.vitality), traits.enhancementMagicPotency);
     parameters.enfeeblingMagicPotency =
         addBonus(calculateMagicRatingBase(level, parameters.piety), traits.enfeeblingMagicPotency);
+
+    parameters.craftsmanship      = addBonus(0, equipment.craftsmanship);
+    parameters.magicCraftsmanship = addBonus(0, equipment.magicCraftsmanship);
+    parameters.control            = addBonus(0, equipment.control);
+    parameters.gathering          = addBonus(0, equipment.gathering);
+    parameters.output             = addBonus(0, equipment.output);
+    parameters.perception         = addBonus(0, equipment.perception);
 
     const auto statusTier = [&character](const bahamut::StatusEffect id)
     {
@@ -711,6 +718,12 @@ bool RecalculatePlayerParameters(
     general[26]                                 = parameters.enfeeblingMagicPotency;
     general[27]                                 = parameters.magicAccuracy;
     general[28]                                 = parameters.magicEvasion;
+    general[29]                                 = parameters.craftsmanship;
+    general[30]                                 = parameters.magicCraftsmanship;
+    general[31]                                 = parameters.control;
+    general[32]                                 = parameters.gathering;
+    general[33]                                 = parameters.output;
+    general[34]                                 = parameters.perception;
     return true;
 }
 

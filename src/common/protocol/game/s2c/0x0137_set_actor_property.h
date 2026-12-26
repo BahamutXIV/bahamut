@@ -112,7 +112,20 @@ struct SetActorPropertyValue
     bool                                   isArrayMode = false,
     std::uint32_t                          timestamp   = 0);
 
-// True for a SetActorProperty values packet with a single-target block of this name.
+// Values that one trailing target closes.
+struct SetActorPropertyGroup
+{
+    std::string_view                       targetName;
+    std::span<const SetActorPropertyValue> values;
+};
+
+// Packs several closed groups into one property stream, in order.
+[[nodiscard]] std::optional<SubPacket> BuildSetActorPropertyGroupsPacket(
+    std::uint32_t                          sourceActorId,
+    std::span<const SetActorPropertyGroup> groups,
+    std::uint32_t                          timestamp = 0);
+
+// True for a SetActorProperty values packet whose last target has this name.
 [[nodiscard]] bool IsSetActorPropertyTarget(const SubPacket& packet, std::string_view targetName);
 
 [[nodiscard]] std::optional<SubPacket> BuildSetActorPropertyBufferPacket(

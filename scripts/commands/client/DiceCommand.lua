@@ -14,6 +14,7 @@ function commandObject.onEventStarted(player, actor, triggerName, maxNumber)
 
     local worldMaster = getWorldMaster()
     player:sendGameMessage(player, worldMaster, bahamut.gameMessage.DICE_ROLL, bahamut.messageType.SYSTEM, result, maxNumber)
+    player:broadcastGameMessage(player, worldMaster, bahamut.gameMessage.DICE_ROLL, bahamut.messageType.SYSTEM, result, maxNumber)
 
     player:endEvent()
 end

@@ -326,7 +326,6 @@ struct LobbyCharaMakeMutationResult
 {
     LobbyCharaMakeMutationError error = LobbyCharaMakeMutationError::None;
     db::DbStatus                dbStatus;
-    std::uint32_t               pid = 0;
     std::uint32_t               cid = 0;
     std::string                 name;
     std::string                 worldName;

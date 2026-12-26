@@ -495,7 +495,7 @@ TEST_CASE("Production ambient mob rows carry visible actor class flags and pinne
 
     const auto loaded = bahamut::map::QueryAmbientMobs{ population }.GetAmbientMobRows();
     REQUIRE(loaded.Succeeded());
-    CHECK(loaded.rows.size() == 7169U);
+    CHECK(loaded.rows.size() == 7170U);
     for (const ExpectedSpawn& value : expected)
     {
         const auto found = std::find_if(

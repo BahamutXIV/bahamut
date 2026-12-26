@@ -163,6 +163,7 @@ local shopInfo =
     [bahamut.enpcClass.ETGAR] = { 281, -1, 2, 0 },
     [bahamut.enpcClass.DAUID] = { 281, -8, 0, 1005 },
     [bahamut.enpcClass.AYLUFA] = { 281, -8, 0, 1005 },
+    [bahamut.enpcClass.PAPAWAZU] = { 281, -8, 0, 1005 },
 
 }
 

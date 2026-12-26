@@ -3090,6 +3090,32 @@ class DbToolTests(unittest.TestCase):
         cursor.execute("SELECT * FROM actions ORDER BY id")
         self.assertEqual(cursor.fetchall(), custom)
 
+    def test_field_merchant_migration_fills_only_the_unfilled_row_once(self) -> None:
+        path = (
+            REPO_ROOT / "tools" / "migrations" / "025_field_merchant_talk_conditions.py"
+        )
+        module = dbtool.LoadMigrationModule(path)
+
+        connection = sqlite3.connect(":memory:")
+        self.addCleanup(connection.close)
+        cursor = connection.cursor()
+        cursor.execute(
+            "CREATE TABLE actor_class (id INTEGER, property_flags INTEGER, event_conditions TEXT)"
+        )
+        cursor.execute(
+            "INSERT INTO actor_class VALUES (?, 0, NULL), (1, 0, NULL)",
+            (module.CLASS_ID,),
+        )
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        self.assertEqual(
+            cursor.execute(
+                "SELECT property_flags, event_conditions FROM actor_class ORDER BY id"
+            ).fetchall(),
+            [(0, None), (module.PROPERTY_FLAGS, module.EVENT_CONDITIONS)],
+        )
+
     def test_load_migration_module_requires_all_four_functions(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / "001_partial.py"

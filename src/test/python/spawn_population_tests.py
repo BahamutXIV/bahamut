@@ -2411,6 +2411,49 @@ class ContentMobDropsTests(unittest.TestCase):
         )
 
 
+class CastrumCofferKeyTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        zone = load_yaml(ROOT / "data/zones/mor_dhona/mobs.yaml")
+        cls.templates = zone["templates"]
+        cls.placed = {spawn["template"] for spawn in zone["spawns"].values()}
+
+    def test_placed_coffers_have_a_key_dropper(self):
+        items = load_yaml(ROOT / "data/enums/item.yaml")["values"]
+        coffers = {
+            row["id"]: row
+            for row in load_yaml(ROOT / "data/open_world_coffers.yaml")["coffers"]
+        }
+        dropped = set()
+        for name in self.placed:
+            for drop in self.templates[name].get("loot", {}).get("drops", []):
+                value = items[drop["item"]]
+                dropped.add(value["id"] if isinstance(value, dict) else value)
+        for coffer_id in ("castrum_copper", "castrum_gold"):
+            with self.subTest(coffer_id=coffer_id):
+                self.assertIn(coffers[coffer_id]["key_item"], dropped)
+
+    def test_each_vanguard_drops_its_key_and_the_garlean_materials(self):
+        materials = (
+            "GARLEAN_STEEL_JOINT",
+            "GARLEAN_STEEL_PLATE",
+            "GARLEAN_FIBER",
+            "GARLEAN_RUBBER",
+            "LEGIONARY_VISOR",
+        )
+        for actor, key in (
+            (39717, "COPPER_CASTRUM_COFFER_KEY"),
+            (39718, "SILVER_CASTRUM_COFFER_KEY"),
+            (39719, "GOLD_CASTRUM_COFFER_KEY"),
+        ):
+            name = f"magitek_vanguard_h_i_{actor}"
+            with self.subTest(template=name):
+                self.assertIn(name, self.placed)
+                drops = self.templates[name]["loot"]["drops"]
+                for item in (key, *materials):
+                    self.assertIn({"item": item, "quantity": 1, "chance": 5}, drops)
+
+
 class CampPlacementTests(unittest.TestCase):
     def test_drybone_battlewarden_stands_at_the_observed_spot(self):
         # navmut observation 77cf3f04-1562-45b8-8838-48162ff65b0e. It sits 22 yalms

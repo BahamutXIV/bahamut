@@ -47,7 +47,8 @@ namespace
 ArmResult CallEntityScope::CallGuildleveRewardArm() const
 {
     if (isPlayer && (name == "joinLeaderGuildleve" || name == "linkLeaderGuildleve" || name == "getPendingGuildleveRewards" || name == "getGuildleveReward" || name == "claimGuildleveReward" || name == "openGuildleveBonusChest" ||
-                     name == "getLocalGuildleveDeliveries" || name == "claimLocalGuildleveReward" || name == "abandonLocalGuildleve"))
+                     name == "getLocalGuildleveDeliveries" || name == "claimLocalGuildleveReward" || name == "abandonLocalGuildleve" ||
+                     name == "unlockAchievementCategory" || name == "claimAchievementReward"))
     {
         if (impl_->context.guildleveRewardHandler)
         {

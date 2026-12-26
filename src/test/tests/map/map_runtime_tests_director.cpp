@@ -2807,7 +2807,7 @@ TEST_CASE("Completing Gridania starter content cleans up its instance", "[map][m
         51073,
         2,
         "Gridania completion attention packet");
-    BAHAMUT_REQUIRE((result.clientSends[3].header.sourceId == ydaActorId && ReadUInt32At(result.clientSends[3].payload, 0x00) == bahamut::protocol::map::kSetEnmityIndicatorNoTarget), "Gridania completion disengage should clear the prior target's enmity gem");
+    BAHAMUT_REQUIRE((result.clientSends[3].header.sourceId == ydaActorId && ReadUInt32At(result.clientSends[3].payload, 0x00) == bahamut::protocol::map::kSetEnmityIndicatorNoTarget && ReadUInt16At(result.clientSends[3].payload, 0x04) == bahamut::protocol::map::kSetEnmityIndicatorAmountLocked), "Gridania completion disengage should clear the prior target's enmity gem");
     BAHAMUT_REQUIRE(result.clientSends[4].header.sourceId == ydaActorId, "Gridania completion disengage should reset the prior target's head tracking");
     ExpectQuestGameMessagePacket(result.clientSends[5], 25116, 110005, "Gridania completion nextPhase message");
     BAHAMUT_REQUIRE((HasOpcode(result.clientSends[6], bahamut::protocol::MapServerOpcode::RunEventFunction) && PayloadMatchesString(result.clientSends[6], 0x29, "delegateEvent") && PayloadMatchesString(result.clientSends[6], 0x54, "processEvent020_1")), "Gridania completion should send processEvent020_1 delegate event");

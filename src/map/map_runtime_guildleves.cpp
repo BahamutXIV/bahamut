@@ -1938,17 +1938,37 @@ MapLuaGuildleveRewardHandler MapRuntime::MakeGuildleveRewardHandlerForSession(
     const auto generation = owner.registrationGeneration;
     return [this, &result, id, generation, eventOwner](std::uint32_t actorId, std::string_view method, std::span<const lua::LuaHandleValue> arguments) -> std::optional<lua::LuaHandleValue>
     {
-        using Value = lua::LuaHandleValue;
-        using State = CharacterRegionalGuildleve::AttemptState;
-        auto* live  = sessions_.GetSession(id);
+        using Value              = lua::LuaHandleValue;
+        using State              = CharacterRegionalGuildleve::AttemptState;
+        auto*      live          = sessions_.GetSession(id);
+        const bool isAchievement = method == "unlockAchievementCategory" || method == "claimAchievementReward";
         if (!live || !live->character || live->registrationGeneration != generation || live->character->id != actorId ||
             eventOwner == 0 || live->currentEventOwner != eventOwner || outerGenericVars_)
         {
+            if (isAchievement)
+            {
+                return Value();
+            }
             if (method == "openGuildleveBonusChest")
             {
                 return Value(static_cast<double>(GuildleveBonusChestOpenResult::Busy));
             }
             return Value(false);
+        }
+        if (isAchievement)
+        {
+            const auto* category = arguments.size() == 1 ? std::get_if<double>(&arguments[0].value) : nullptr;
+            if (category == nullptr || *category < 0 || *category > 2000)
+            {
+                return Value();
+            }
+            const auto categoryId = static_cast<std::uint32_t>(*category);
+            if (method == "claimAchievementReward")
+            {
+                return ClaimAchievementReward(*live, categoryId, result.clientSends);
+            }
+            const auto unlocked = UnlockAchievementCategory(*live, categoryId, result.clientSends);
+            return unlocked ? Value(*unlocked) : Value();
         }
         if (method == "openGuildleveBonusChest")
         {

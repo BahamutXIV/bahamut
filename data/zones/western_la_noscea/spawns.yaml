@@ -467,3 +467,18 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+  # CALIBRATION position beside the Halfstone NPCs, inside sourced map cell
+  # 7,20. xivl-captures:studies/elemen-shop-inventory/derived/shop-sales.csv.
+  - id: 3441
+    actor_class_id: 1600114
+    unique_id: 'Papawazu'
+    zone_id: 129
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1805.000
+    position_y: 60.800
+    position_z: -930.000
+    rotation: 2.300
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

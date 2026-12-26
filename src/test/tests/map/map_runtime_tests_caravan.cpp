@@ -1,6 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
+#include "harness/achievement_categories.h"
 #include "harness/test_application.h"
 #include "harness/test_player.h"
 
@@ -564,6 +565,7 @@ TEST_CASE("Caravan cargo claims complete achievement tiers", "[map][caravan][lua
     constexpr std::array<std::uint32_t, 5>                       thresholds{ 100, 500, 1000, 5000, 10000 };
     const std::uint32_t                                          id = 1558 + tier;
     const std::array<bahamut::map::AchievementProgressChange, 1> seed{ { { id, thresholds[tier] - 9, 0, thresholds[tier], false } } };
+    bahamut::test::UnlockAchievementCategories(0x100, { 1500 });
     REQUIRE(bahamut::map::SaveCharacterAchievementProgress(0x100, seed).save.Succeeded());
     run.Start();
     run.Succeed();

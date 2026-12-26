@@ -133,6 +133,11 @@ enum class LevequestKind
 [[nodiscard]] CharacterSaveResult SaveCharacterAchievementProgressInCurrentTransaction(
     std::uint32_t characterId, std::span<const AchievementProgressChange> changes, AchievementSaveResult& result);
 
+// Completes the category's master row and pays what the category already holds.
+// earnedIds starts with the category and is empty when it was already unlocked.
+[[nodiscard]] AchievementSaveResult SaveAchievementCategoryUnlock(
+    std::uint32_t characterId, std::uint32_t categoryId);
+
 inline constexpr std::string_view kGetCharacterCoreSql =
     "SELECT chara.id, name, position_x, position_y, position_z, rotation, actor_state, "
     "current_zone_id, destination_zone_id, destination_spawn_type, current_private_area, "

@@ -630,7 +630,8 @@ taken, and row 20 on closing the menu after a paid accept. A paid accept empties
 the card, which is then sent as 0. `eventTalkType` argument 2 is true only on
 the first menu, so the opening speech plays once. Speaking these rows for
 faction, Fieldcraft and tutorial packs, and row 20 after a menu that a capture
-does not cover, extends the retail observation.
+does not cover, extends the retail observation. Emptying the card after a paid retry is
+the same kind of extension.
 
 The history evaluation results (4 and 5) first ask
 `player:getGuildleveHistoryBonus()`. With six to eight history entries it offers

@@ -13,6 +13,12 @@ function abilityObject.onAbilityStart(caster, target, params)
 end
 
 function abilityObject.onUseAbility(caster, target, params, action, actionContainer)
+    -- CALIBRATION: the use costs 10 % of current HP.
+    local cost = math.floor(caster.getHP() * 0.10)
+    if cost > 0 then
+        caster.delHP(cost, actionContainer)
+    end
+
     bahamut.actions.selfStatus(caster, target, params, action, actionContainer)
 end
 

@@ -3124,3 +3124,78 @@ TEST_CASE("CompanyShop recovers a lookup-projected officer before admitting the 
     REQUIRE(ContainsGameMessageWithActorTextId(bought, kGcExchangeSealsText));
     REQUIRE(IsSealDebitThenItem(run.Mutations(), 1, 1000, kGcRankedItem, 1));
 }
+
+TEST_CASE("the market entrance script opens the item search until the next zone change", "[map][search][item-search][map-lua-runtime-shop-bridge]")
+{
+    using namespace bahamut::map;
+    constexpr std::uint32_t kBuyer  = 0x100;
+    constexpr std::uint32_t kSeller = 0x101;
+    constexpr std::uint32_t kSword  = 4030001;
+
+    const std::uint32_t                actorId = MakeNpcActorId(23001, 9);
+    bahamut::lua::LuaHost              host(ProjectScriptsRoot());
+    const std::vector<MapLuaItemEntry> items = { { kSword, "Bronze Gladius", "weapon", 1, 0, false, false } };
+    LuaHostMapRuntime                  luaRuntime(
+        host, {}, { MapLuaStaticActorEntry{ actorId, "market_entrance", 1090238, "chara/npc/object/MarketEntrance", "MarketEntrance" } }, items);
+    luaRuntime.SetMobSpawnPoints(ProductionMobSpawnPoints());
+    ZoneRegistry     zoneRegistry = MakeZoneRegistry({ 23001, 133, 134 });
+    SeededMapRuntime runtime(zoneRegistry, luaRuntime);
+    runtime.SetMobSpawnPoints(ProductionMobSpawnPoints());
+    static_cast<void>(runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ kBuyer, true }));
+    std::vector<bahamut::test::TestChar> fixtures;
+    CharacterCore                        other = MakeCharacter();
+    other.id                                   = kSeller;
+    fixtures.push_back(bahamut::test::TestChar::Create(std::move(other)));
+    PrimeSecondSession(fixtures, runtime, kSeller);
+
+    MapSession* seller = runtime.Sessions().GetSession(kSeller);
+    REQUIRE(seller);
+    seller->zoneId         = 134;
+    seller->zoneInComplete = true;
+    seller->character->vars.push_back({ "marketDistrict", 1, 0 });
+    CharacterInventoryItem listing{ 1, kSword, 1, 1, std::nullopt, std::nullopt };
+    listing.dealing                   = CharacterItemDealing{};
+    listing.dealing->dealingMode      = kBazaarDealingMode;
+    listing.dealing->dealingTag       = kBazaarDealingTag;
+    listing.dealing->dealingAttached2 = 900;
+    listing.dealing->bazaarMode       = 11;
+    std::erase_if(seller->character->itemPackages, [](const auto& package)
+                  {
+                      return package.packageId == kCharacterItemPackageBazaar;
+                  });
+    seller->character->itemPackages.push_back({ kCharacterItemPackageBazaar, { listing } });
+
+    MapSession* buyer = runtime.Sessions().GetSession(kBuyer);
+    REQUIRE((buyer && buyer->character));
+    buyer->character->parameters.hp = 100U;
+    const std::uint32_t home        = buyer->zoneId;
+
+    // The number of items a text search for the sword lists.
+    const auto found = [&]() -> std::uint32_t
+    {
+        std::vector<std::uint8_t> payload(280, 0);
+        payload[0]             = 202;
+        const std::string text = "gladius";
+        std::copy(text.begin(), text.end(), payload.begin() + 0x18);
+        const auto packet = bahamut::protocol::MakeGameMessageSubPacket(0x01DF, kBuyer, payload);
+        REQUIRE(packet);
+        const auto result = ProcessClientSubPacket(runtime, *packet);
+        REQUIRE(result.Succeeded());
+        REQUIRE(result.clientSends.size() == 3U);
+        return result.clientSends[1].payload[0];
+    };
+
+    CHECK(found() == 0U);
+
+    const auto talk = BuildEventStartPacket(kBuyer, actorId, actorId, 0x410, 0x510, 3, "talkDefault", { 0x0F });
+    REQUIRE(talk);
+    REQUIRE(ProcessClientSubPacket(runtime, *talk).Succeeded());
+    CHECK(found() == 1U);
+
+    for (const std::uint32_t zoneId : { std::uint32_t{ 133 }, home })
+    {
+        MapRuntimeResult moved;
+        REQUIRE(runtime.Movement().ChangePlayerZone(moved, kBuyer, zoneId, {}, 3, std::nullopt, 0));
+    }
+    CHECK(found() == 0U);
+}

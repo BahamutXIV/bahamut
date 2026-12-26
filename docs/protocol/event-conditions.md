@@ -38,10 +38,13 @@ selectors do nothing
 | Talk | `51` | Admit | Remove |
 | Emote | `53` | Admit | Remove |
 
-An order runs no script hook. After admission the client sends the ordinary
-talk type `1` or emote type `3`, which dispatches the hook
-(`xivl-decomp:docs/event/npc-emote-condition-wire.md`, "Admission"). A removed
-order leaves the held wait and its current event unchanged. An ordinary start
-dropped during the wait gets no reply. Admission applies to zone NPC owners.
+An admitted or removed order runs no script hook. After admission the client
+sends the ordinary talk type `1` or emote type `3`, which dispatches the hook
+(`xivl-decomp:docs/event/server-order-talk-admission.md`, "EndEvent selector",
+and `xivl-decomp:docs/event/npc-emote-condition-wire.md`, "Admission"). A
+removed order leaves the held wait and its current event unchanged. An ordinary
+start dropped during the wait gets no reply. Admission applies to zone NPC
+owners. A craft command wait does not count as held, because the order releases
+it and is admitted.
 
 Which answer retail's server chose is INFERRED from the client's handling.

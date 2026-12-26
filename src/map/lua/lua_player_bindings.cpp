@@ -245,6 +245,7 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
             dynamicFields["getSecondsToWeeklyReset"]            = LuaHandleValue::Method("getSecondsToWeeklyReset");
             dynamicFields["visitGuildlevePublisher"]            = LuaHandleValue::Method("visitGuildlevePublisher");
             dynamicFields["getRegionalGuildleveJournalDetail"]  = LuaHandleValue::Method("getRegionalGuildleveJournalDetail");
+            dynamicFields["getGuildleveHistoryIds"]             = LuaHandleValue::Method("getGuildleveHistoryIds");
             dynamicFields["visitLocalGuildlevePublisher"]       = LuaHandleValue::Method("visitLocalGuildlevePublisher");
             dynamicFields["acceptLocalGuildlevePublisherOffer"] = LuaHandleValue::Method("acceptLocalGuildlevePublisherOffer");
             dynamicFields["getLocalGuildleveAttempt"]           = LuaHandleValue::Method("getLocalGuildleveAttempt");
@@ -382,7 +383,7 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
         fields.emplace("contentRoster", contentRoster);
         fields.emplace("enmityContainer", selfEnmityContainer());
         for (std::string_view name : {
-                 "useResourceMedicine", "useProtectMedicine", "useAttributeMedicine", "useTonicMedicine", "useHarmfulMedicine", "useCleanseMedicine", "useFood", "openWorldCoffer", "getCursorTarget", "getPlaytime", "getServerTime", "getInitialTown", "getGmLevel", "ownsContentArea", "getSpecialEventWork", "getSNpcSkin", "getSNpcPersonality", "getSNpcCoordinate", "getSNpcNickname", "getSNpcActorClassId", "getZoneId", "getContentGroupId", "isReadyForPositionChange", "getHP", "getMaxHP", "getAnima", "getClassLevel", "getBonusPointAllocation", "getID", "getName", "isAlive", "isDead", "getState", "getMountState", "getPos", "isEngaged", "getPrivateArea", "getEventType", "getEventName", "getEventResult", "hasQuest", "hasCompletedQuest", "getNpcLsQuestForIndex", "getSolePendingNpcLsQuest", "getCharVar", "getLocalVar", "isDiscipleOfWar", "isDiscipleOfMagic", "isDiscipleOfHand", "isDiscipleOfLand", "getPartyEntrants", "setHomePoint", "setHomePointInn", "setFavoredAetheryte", "setGrandCompany", "inductGrandCompanyRecruit", "getHomePoint", "getHomePointInn", "getGuildleveDirector", "getFactionCredits", "getGuildleveAllowance", "hasClaimedGuildleve", "joinLeaderGuildleve", "linkLeaderGuildleve", "getPendingGuildleveRewards", "getGuildleveReward", "claimGuildleveReward", "openGuildleveBonusChest", "getLocalGuildleveDeliveries", "claimLocalGuildleveReward", "abandonLocalGuildleve", "visitGuildlevePublisher", "visitLocalGuildlevePublisher", "acceptLocalGuildlevePublisherOffer", "getLocalGuildleveAttempt", "getLocalGuildleveCraftResults", "getRegionalGuildleveJournalDetail", "acceptGuildlevePublisherOffer", "returnRegionalGuildleve", "breakRegionalGuildleve", "retryRegionalGuildleve", "retryLocalGuildleve", "getLocalGuildleveJournalDetail", "getGuildleveHistoryBonus", "acceptGuildleveHistoryBonus", "hasAetheryteNodeUnlocked", "unlockAetheryteNode", "hasCommand", "learnCommand", "addQuest", "completeQuest", "abandonQuest", "removeCompletedQuest", "setHP", "setMaxHP", "pushActionResult", "sendMessage", "sendGameMessage", "sendGameMessageCustomSender", "sendGameMessageLocalizedDisplayName", "sendUserData", "addDirector", "setLoginDirector", "getDirector", "getActorInInstance", "runEventFunction", "kickEvent", "kickCommandEvent", "changeMusic", "resetMusic", "blockInformationRequests", "playAnimation", "setNpcLinkshellState", "simulateBattleNpcKill", "reloadGlobal", "reloadScript", "setCalamityMode", "logout", "quitGame", "disengage", "engage", "changeState", "setBattleMode", "addExp", "setCharVar", "incrementCharVar", "setCharVarExpiration", "clearVarsWithPrefix", "setLocalVar", "graphicChange", "sendAppearance", "setMP", "setMaxMP", "setTP", "setClassJob", "changeJob", "setBonusPointAllocation", "resetBonusPointAllocation", "addStatusEffect", "removeStatusEffect", "raise", "resetRecasts", "setMod", "setMountState", "changeSpeed", "setMovementSpeed", "startChocoboRental", "setChocoboAppearance", "getChocoboAppearance", "setSNpc", "setSNpcNickname", "grantNpcLinkshell", "examinePlayer", "changeEquipment", "equipAbility", "doEmote", "endEvent", "setEventStatus", "spawnRetainer", "despawnRetainer", "getTradeOfferings", "isTrading", "isTradeAccepted", "getTradePartner", "acceptTrade", "addTradeItem", "removeTradeItem", "clearTradeItems", "closeTradeTransaction", "getZone", "getQuest", "getItemPackage", "getEquipment", "hasTrait", "getMod", "addMod", "subtractMod", "getLevel", "getClass", "getJob", "getMP", "addMP", "addHP", "addTP", "getHPP", "delHP", "hasItemEquippedInSlot", "returnHome", "unlockAchievementCategory", "claimAchievementReward" })
+                 "useResourceMedicine", "useProtectMedicine", "useAttributeMedicine", "useTonicMedicine", "useHarmfulMedicine", "useCleanseMedicine", "useFood", "openWorldCoffer", "getCursorTarget", "getPlaytime", "getServerTime", "getInitialTown", "getGmLevel", "ownsContentArea", "getSpecialEventWork", "getSNpcSkin", "getSNpcPersonality", "getSNpcCoordinate", "getSNpcNickname", "getSNpcActorClassId", "getZoneId", "getContentGroupId", "isReadyForPositionChange", "getHP", "getMaxHP", "getAnima", "getClassLevel", "getBonusPointAllocation", "getID", "getName", "isAlive", "isDead", "getState", "getMountState", "getPos", "isEngaged", "getPrivateArea", "getEventType", "getEventName", "getEventResult", "hasQuest", "hasCompletedQuest", "getNpcLsQuestForIndex", "getSolePendingNpcLsQuest", "getCharVar", "getLocalVar", "isDiscipleOfWar", "isDiscipleOfMagic", "isDiscipleOfHand", "isDiscipleOfLand", "getPartyEntrants", "setHomePoint", "setHomePointInn", "setFavoredAetheryte", "setGrandCompany", "inductGrandCompanyRecruit", "getHomePoint", "getHomePointInn", "getGuildleveDirector", "getFactionCredits", "getGuildleveAllowance", "hasClaimedGuildleve", "joinLeaderGuildleve", "linkLeaderGuildleve", "getPendingGuildleveRewards", "getGuildleveReward", "claimGuildleveReward", "openGuildleveBonusChest", "getLocalGuildleveDeliveries", "claimLocalGuildleveReward", "abandonLocalGuildleve", "visitGuildlevePublisher", "visitLocalGuildlevePublisher", "acceptLocalGuildlevePublisherOffer", "getLocalGuildleveAttempt", "getLocalGuildleveCraftResults", "getRegionalGuildleveJournalDetail", "getGuildleveHistoryIds", "acceptGuildlevePublisherOffer", "returnRegionalGuildleve", "breakRegionalGuildleve", "retryRegionalGuildleve", "retryLocalGuildleve", "getLocalGuildleveJournalDetail", "getGuildleveHistoryBonus", "acceptGuildleveHistoryBonus", "hasAetheryteNodeUnlocked", "unlockAetheryteNode", "hasCommand", "learnCommand", "addQuest", "completeQuest", "abandonQuest", "removeCompletedQuest", "setHP", "setMaxHP", "pushActionResult", "sendMessage", "sendGameMessage", "sendGameMessageCustomSender", "sendGameMessageLocalizedDisplayName", "sendUserData", "addDirector", "setLoginDirector", "getDirector", "getActorInInstance", "runEventFunction", "kickEvent", "kickCommandEvent", "changeMusic", "resetMusic", "blockInformationRequests", "playAnimation", "setNpcLinkshellState", "simulateBattleNpcKill", "reloadGlobal", "reloadScript", "setCalamityMode", "logout", "quitGame", "disengage", "engage", "changeState", "setBattleMode", "addExp", "setCharVar", "incrementCharVar", "setCharVarExpiration", "clearVarsWithPrefix", "setLocalVar", "graphicChange", "sendAppearance", "setMP", "setMaxMP", "setTP", "setClassJob", "changeJob", "setBonusPointAllocation", "resetBonusPointAllocation", "addStatusEffect", "removeStatusEffect", "raise", "resetRecasts", "setMod", "setMountState", "changeSpeed", "setMovementSpeed", "startChocoboRental", "setChocoboAppearance", "getChocoboAppearance", "setSNpc", "setSNpcNickname", "grantNpcLinkshell", "examinePlayer", "changeEquipment", "equipAbility", "doEmote", "endEvent", "setEventStatus", "spawnRetainer", "despawnRetainer", "getTradeOfferings", "isTrading", "isTradeAccepted", "getTradePartner", "acceptTrade", "addTradeItem", "removeTradeItem", "clearTradeItems", "closeTradeTransaction", "getZone", "getQuest", "getItemPackage", "getEquipment", "hasTrait", "getMod", "addMod", "subtractMod", "getLevel", "getClass", "getJob", "getMP", "addMP", "addHP", "addTP", "getHPP", "delHP", "hasItemEquippedInSlot", "returnHome", "unlockAchievementCategory", "claimAchievementReward" })
         {
             method(name);
         }
@@ -1686,6 +1687,9 @@ ArmResult CallEntityScope::CallPlayerStatArms() const
                 case 26U:
                     owned = parameters.enfeeblingMagicPotency;
                     break;
+                case 37U:
+                    owned = parameters.magicCritPotency;
+                    break;
                 case 59U:
                     owned = static_cast<std::int32_t>(PlayerWeaponAttackDelay(
                         session, impl_->context.items));
@@ -1881,21 +1885,23 @@ ArmResult CallEntityScope::CallPlayerStatArms() const
         {
             return false;
         }
-        const auto isExclusive = [this](std::uint32_t itemId)
+        const auto findItem = [this](std::uint32_t itemId) -> std::optional<MapLuaItemEntry>
         {
             const auto& items = impl_->context.items;
             const auto  entry = std::find_if(items.begin(), items.end(), [itemId](const MapLuaItemEntry& candidate)
                                              {
                                                 return candidate.itemId == itemId;
                                              });
-            return entry != items.end() && entry->isExclusive;
+            return entry != items.end() ? std::optional<MapLuaItemEntry>(*entry) : std::nullopt;
         };
-        if (CheckTradeItem(session, *tradeSlot, *packageId, *sourceSlot, *quantity, isExclusive) != EventRuntimeError::None)
+        const EventRuntimeError refusal = CheckTradeItem(session, *tradeSlot, *packageId, *sourceSlot, *quantity, findItem);
+        if (refusal != EventRuntimeError::None && refusal != EventRuntimeError::DamagedItem)
         {
             return false;
         }
+        // A damaged item is still recorded so the runtime sends its refusal row.
         impl_->Record(LuaHandleKey::Entity(key), "addTradeItem", arguments);
-        return true;
+        return refusal == EventRuntimeError::None;
     }
     if (name == "getTradePartner")
     {

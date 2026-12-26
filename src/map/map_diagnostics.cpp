@@ -127,6 +127,8 @@ namespace bahamut::map
             return "LoginReady";
         case MapSessionAction::ZoneInComplete:
             return "ZoneInComplete";
+        case MapSessionAction::ZoneInStageReported:
+            return "ZoneInStageReported";
         case MapSessionAction::PositionUpdated:
             return "PositionUpdated";
         case MapSessionAction::PositionRejected:

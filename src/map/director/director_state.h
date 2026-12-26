@@ -68,6 +68,8 @@ struct MapDirectorState
         };
 
         std::optional<std::uint8_t> detectNumber{};
+        // Row 5 of the Hunt Director.
+        std::optional<std::uint8_t> searchNumber{};
 
         // Row 5 of the Round Director.
         struct RoundCount

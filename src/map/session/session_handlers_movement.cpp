@@ -42,13 +42,19 @@ MapSessionPlan MapSessionContainer::ApplyZoneInComplete(const protocol::SubPacke
         return plan;
     }
 
+    MapSessionPlan plan;
+    plan.zoneId = found->second.zoneId;
+    if (parsed.packet->arrivalValue != protocol::map::kZoneInArrivalEndRecord)
+    {
+        plan.action = MapSessionAction::ZoneInStageReported;
+        return plan;
+    }
+
     found->second.zoneInComplete          = true;
     found->second.zoneInCompleteTimestamp = parsed.packet->timestamp;
-    found->second.zoneInCompleteUnknown   = parsed.packet->unknown;
+    found->second.zoneInArrivalValue      = parsed.packet->arrivalValue;
 
-    MapSessionPlan plan;
     plan.action = MapSessionAction::ZoneInComplete;
-    plan.zoneId = found->second.zoneId;
     return plan;
 }
 

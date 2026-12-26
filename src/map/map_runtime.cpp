@@ -5031,6 +5031,7 @@ bool MapRuntime::ApplyLuaRuntimeAction(
                 *encodedLuaParams);
         case MapLuaRuntimeActionKind::DirectorUpdateCaravan:
         case MapLuaRuntimeActionKind::DirectorCompleteCaravan:
+        case MapLuaRuntimeActionKind::DirectorSetCaravanStep:
         case MapLuaRuntimeActionKind::PlayerClaimCaravanReward:
             return ApplyLuaCaravan(result, status, action);
         case MapLuaRuntimeActionKind::PlayerReleaseCofferLoot:

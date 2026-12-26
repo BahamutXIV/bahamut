@@ -353,7 +353,7 @@ struct Shop
         CAPTURE(static_cast<int>(result.error), static_cast<int>(result.packetError), static_cast<int>(result.zoneInError), static_cast<int>(result.characterRepositoryError), static_cast<int>(result.zoneInApplyError), static_cast<int>(result.zoneInDispatchError));
         CAPTURE(id, result.luaRuntimeStatus.message, result.luaRuntimeStatus.scriptPath, result.luaRuntimeStatus.functionName, static_cast<int>(result.luaRuntimeStatus.error));
         REQUIRE(result.Succeeded());
-        const auto zoneIn = BuildZoneInCompletePacket(id, 1, 0);
+        const auto zoneIn = BuildZoneInCompletePacket(id, 1);
         REQUIRE(zoneIn);
         REQUIRE(ProcessClientPacket(runtime, *zoneIn).Succeeded());
     }
@@ -729,6 +729,14 @@ TEST_CASE("Bazaar plans refuse equipped items and modified items and full invent
         worn.itemId       = kStackItem;
         seller.activeEquipment.entries.push_back(worn);
         CHECK(PlanBazaarDeal(seller, 0, 12, 1, 20, catalog).error == "equipped");
+    }
+    SECTION("gear below full condition is refused")
+    {
+        catalog.durability                        = 100;
+        seller.itemPackages[0].items[0].modifiers = CharacterItemModifiers{ .durability = 99 };
+        CHECK(PlanBazaarDeal(seller, 0, 12, 5, 20, catalog).error == "damaged");
+        seller.itemPackages[0].items[0].modifiers->durability = 100;
+        CHECK(PlanBazaarDeal(seller, 0, 12, 5, 20, catalog).Succeeded());
     }
     SECTION("a partial stack that carries modifiers is refused")
     {

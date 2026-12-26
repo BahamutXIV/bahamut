@@ -23,6 +23,28 @@ namespace
 
 constexpr std::string_view kCaravanAreaName = "SimpleContentCaravan";
 
+// Step values: xivl-client-scripts:docs/director-duty-presentation.md, Caravan escort steps.
+constexpr std::uint8_t kCaravanStepCommence = 40;
+constexpr std::uint8_t kCaravanStepEscort   = 70;
+constexpr std::uint8_t kCaravanStepSuccess  = 80;
+constexpr std::uint8_t kCaravanStepFailure  = 90;
+
+[[nodiscard]] std::optional<protocol::SubPacket> buildCaravanStepPacket(
+    const std::uint32_t directorActorId, const std::uint32_t finishTime, const std::uint8_t step, const std::uint32_t sessionId)
+{
+    using namespace protocol::map;
+    const std::vector<SetActorPropertyValue> values{
+        MakeSetActorPropertyUInt32(hash::MurmurHash2("work.finishTime"), finishTime),
+        MakeSetActorPropertyByte(hash::MurmurHash2("work.step"), step)
+    };
+    auto packet = BuildSetActorPropertyValuesPacket(directorActorId, "work/step", values);
+    if (packet)
+    {
+        packet->header.targetId = sessionId;
+    }
+    return packet;
+}
+
 } // namespace
 
 bool MapRuntime::ApplyLuaCaravan(
@@ -110,6 +132,53 @@ bool MapRuntime::ApplyLuaCaravan(
     if (director == nullptr || area == nullptr || director->scriptPath != "CaravanGuard/CaravanGuardDirector")
     {
         return FailLuaAction(result, status, "Caravan Director ownership");
+    }
+    const auto isLoadedMember = [this, area](const MapContentParticipant& participant)
+    {
+        const MapSession* member = sessions_.GetSession(participant.sessionId);
+        return member != nullptr && member->registrationGeneration == participant.registrationGeneration &&
+               member->zoneInComplete && ResolveParticipantArea(*member) == area;
+    };
+    if (action.kind == MapLuaRuntimeActionKind::DirectorSetCaravanStep)
+    {
+        const std::uint8_t step = action.caravanStep;
+        if (status.hook != MapLuaHookKind::Content || area->caravanFinishTime == 0 ||
+            (step != kCaravanStepCommence && step != kCaravanStepEscort && step != kCaravanStepSuccess && step != kCaravanStepFailure))
+        {
+            return FailLuaAction(result, status, "Caravan step");
+        }
+        // Steps only advance and an outcome is final, so a repeated close reopens no banner.
+        if (step <= area->caravanStep || area->caravanStep >= kCaravanStepSuccess)
+        {
+            return true;
+        }
+        if (session->zoneInComplete)
+        {
+            auto packet = buildCaravanStepPacket(action.actorId, area->caravanFinishTime, step, session->sessionId);
+            if (!packet)
+            {
+                return FailLuaAction(result, status, "Caravan step packet");
+            }
+            result.clientSends.push_back(std::move(*packet));
+        }
+        // Finishing the area returns the members before the beat's broadcast, so each gets its own copy.
+        for (MapContentParticipant& participant : area->participants)
+        {
+            // A member still loading takes the opening steps from a later update.
+            if (!isLoadedMember(participant))
+            {
+                continue;
+            }
+            auto packet = buildCaravanStepPacket(action.actorId, area->caravanFinishTime, step, participant.sessionId);
+            if (!packet)
+            {
+                return FailLuaAction(result, status, "Caravan step packet");
+            }
+            participant.caravanStepSent = true;
+            AppendPendingSessionSends(participant.sessionId, { std::move(*packet) });
+        }
+        area->caravanStep = step;
+        return true;
     }
     if (action.kind == MapLuaRuntimeActionKind::DirectorCompleteCaravan)
     {
@@ -210,9 +279,24 @@ bool MapRuntime::ApplyLuaCaravan(
     }
     updates.push_back({ "work/status", std::move(movement) });
     updates.push_back({ "work/hp", std::move(health) });
-    if (action.caravanInitialize)
+    for (MapContentParticipant& participant : area->participants)
     {
-        updates.push_back({ "work/step", { MakeSetActorPropertyUInt32(hash::MurmurHash2("work.finishTime"), action.caravanFinishTime), MakeSetActorPropertyByte(hash::MurmurHash2("work.step"), 70) } });
+        if (area->caravanStep != kCaravanStepEscort || participant.caravanStepSent || !isLoadedMember(participant))
+        {
+            continue;
+        }
+        std::vector<protocol::SubPacket> opening;
+        for (const std::uint8_t step : { kCaravanStepCommence, kCaravanStepEscort })
+        {
+            auto packet = buildCaravanStepPacket(action.actorId, area->caravanFinishTime, step, participant.sessionId);
+            if (!packet)
+            {
+                return FailLuaAction(result, status, "Caravan step packet");
+            }
+            opening.push_back(std::move(*packet));
+        }
+        participant.caravanStepSent = true;
+        AppendPendingSessionSends(participant.sessionId, std::move(opening));
     }
     for (const auto& [target, values] : updates)
     {

@@ -631,7 +631,7 @@ std::optional<bahamut::protocol::SubPacket> BuildLanguageCodePacket(
 std::optional<bahamut::protocol::SubPacket> BuildZoneInCompletePacket(
     std::uint32_t sessionId,
     std::uint32_t timestamp,
-    std::uint32_t unknown);
+    std::uint32_t unknown = 0xFFFFFFFFU);
 
 std::optional<bahamut::protocol::SubPacket> BuildPositionUpdatePacket(
     std::uint32_t sessionId,

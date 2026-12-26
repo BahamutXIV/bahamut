@@ -1023,7 +1023,7 @@ TEST_CASE("Login runtime zone in resends a running return recast", "[map][map-ru
         session->currentContentGroupId = 1U;
     }
 
-    const auto complete = BuildZoneInCompletePacket(0x100, 1, 0);
+    const auto complete = BuildZoneInCompletePacket(0x100, 1);
     REQUIRE(complete.has_value());
     const auto completeBytes = MakeStream({ *complete });
     REQUIRE(completeBytes.has_value());
@@ -2184,7 +2184,7 @@ TEST_CASE("Login runtime content area create honors destination zone", "[map][ma
     BAHAMUT_REQUIRE(onUpdateCalls() == 0, "content onUpdate must not run before the content transfer completes");
 
     std::optional<bahamut::protocol::SubPacket> zoneInComplete =
-        BuildZoneInCompletePacket(0x100, 1, 0);
+        BuildZoneInCompletePacket(0x100, 1);
     BAHAMUT_REQUIRE(zoneInComplete.has_value(), "content-area destination-zone zone-in-complete packet should build");
     bahamut::map::MapRuntimeResult zoneInResult =
         ProcessClientPacket(runtime, *zoneInComplete);

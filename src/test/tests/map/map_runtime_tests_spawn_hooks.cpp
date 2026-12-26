@@ -277,7 +277,7 @@ struct LimsaSpawnFixture
 
     void ZoneInComplete(bahamut::map::MapRuntimeResult& ackResult)
     {
-        std::optional<bahamut::protocol::SubPacket> ack = BuildZoneInCompletePacket(0x100, 1, 0);
+        std::optional<bahamut::protocol::SubPacket> ack = BuildZoneInCompletePacket(0x100, 1);
         std::optional<std::vector<std::uint8_t>>    bytes =
             ack.has_value() ? MakeStream({ *ack }) : std::nullopt;
         BAHAMUT_REQUIRE(bytes.has_value(), "spawn hook zone-in ack stream should build");

@@ -317,7 +317,7 @@ TEST_CASE("failed Lua batch forwards terminal trade cancel for another session",
         rows.push_back(bahamut::test::TestChar::Create(std::move(character)));
         REQUIRE(runtime.ProcessSessionBegin({ id, true }).Succeeded());
         const auto login = BuildLanguageCodePacket(id, 1);
-        const auto ack   = BuildZoneInCompletePacket(id, 1, 0);
+        const auto ack   = BuildZoneInCompletePacket(id, 1);
         REQUIRE(login.has_value());
         REQUIRE(ack.has_value());
         REQUIRE(ProcessClientPacket(runtime, *login).Succeeded());

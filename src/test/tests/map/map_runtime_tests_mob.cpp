@@ -6596,7 +6596,7 @@ TEST_CASE("Ambient private instances isolate actors and packet audience", "[map]
             .battleNpcId = kBnpcId }
     };
     first->zoneInComplete    = false;
-    const auto managerPacket = BuildZoneInCompletePacket(first->sessionId, 1U, 0U);
+    const auto managerPacket = BuildZoneInCompletePacket(first->sessionId, 1U);
     const auto managerBytes =
         managerPacket.has_value() ? MakeStream({ *managerPacket }) : std::nullopt;
     const auto managerResult = managerBytes.has_value()

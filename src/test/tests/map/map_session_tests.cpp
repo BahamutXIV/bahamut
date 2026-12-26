@@ -147,7 +147,7 @@ std::optional<bahamut::protocol::SubPacket> BuildLanguageCodePacket(
 std::optional<bahamut::protocol::SubPacket> BuildZoneInCompletePacket(
     std::uint32_t sessionId,
     std::uint32_t timestamp,
-    std::uint32_t unknown)
+    std::uint32_t unknown = 0xFFFFFFFFU)
 {
     bahamut::protocol::ByteWriter payload(8);
     if (!payload.WriteUInt32(timestamp) || !payload.WriteUInt32(unknown))
@@ -1264,7 +1264,7 @@ TEST_CASE("Zone in complete marks the session", "[map][map-session]")
     bahamut::map::ZoneRegistry                  zoneRegistry = MakeZoneRegistry();
     bahamut::ipc::SessionBegin                  begin{ 0x100, true };
     std::optional<bahamut::protocol::SubPacket> zoneInComplete =
-        BuildZoneInCompletePacket(0x100, 0x11223344, 0xFFFFFFFE);
+        BuildZoneInCompletePacket(0x100, 0x11223344);
 
     BAHAMUT_REQUIRE(zoneInComplete.has_value(), "zone-in complete setup packets should build");
 
@@ -1280,14 +1280,14 @@ TEST_CASE("Zone in complete marks the session", "[map][map-session]")
     BAHAMUT_REQUIRE(plan.zoneId == 23001, "zone-in complete should preserve session zone");
     BAHAMUT_REQUIRE((session != nullptr && session->zoneInComplete), "zone-in complete should mark session complete");
     BAHAMUT_REQUIRE((session != nullptr && session->zoneInCompleteTimestamp == 0x11223344), "zone-in complete should preserve timestamp");
-    BAHAMUT_REQUIRE((session != nullptr && session->zoneInCompleteUnknown == -2), "zone-in complete should preserve signed unknown field");
+    BAHAMUT_REQUIRE((session != nullptr && session->zoneInArrivalValue == -1), "zone-in complete should preserve signed arrival value");
 }
 
 TEST_CASE("Zone in complete rejects missing session", "[map][map-session]")
 {
     bahamut::map::MapSessionContainer           registry;
     std::optional<bahamut::protocol::SubPacket> zoneInComplete =
-        BuildZoneInCompletePacket(0x100, 1, 0);
+        BuildZoneInCompletePacket(0x100, 1);
 
     BAHAMUT_REQUIRE(zoneInComplete.has_value(), "missing-session zone-in complete packet should build");
 

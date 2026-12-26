@@ -2749,7 +2749,7 @@ TEST_CASE("KO Return transfer arrives revived", "[map][recovery][login][ko][map-
     REQUIRE(session->returnRevivePending);
     CHECK(session->returnReviveAtMs == 0U);
 
-    const auto zoneIn = BuildZoneInCompletePacket(0x100, 1, 0);
+    const auto zoneIn = BuildZoneInCompletePacket(0x100, 1);
     REQUIRE(zoneIn.has_value());
     const auto bytes = MakeStream({ *zoneIn });
     REQUIRE(bytes.has_value());
@@ -2799,7 +2799,7 @@ TEST_CASE("Scripted Dead2 KO does not persist Return revival", "[map][recovery][
     CHECK(session->playerState == bahamut::map::PlayerLifeState::KO);
     CHECK_FALSE(session->returnRevivePending);
 
-    const auto zoneIn = BuildZoneInCompletePacket(0x100, 1, 0);
+    const auto zoneIn = BuildZoneInCompletePacket(0x100, 1);
     REQUIRE(zoneIn.has_value());
     const auto bytes = MakeStream({ *zoneIn });
     REQUIRE(bytes.has_value());

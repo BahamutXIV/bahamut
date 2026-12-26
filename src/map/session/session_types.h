@@ -61,6 +61,7 @@ enum class MapSessionAction
     ChatReceived,
     LoginReady,
     ZoneInComplete,
+    ZoneInStageReported,
     PositionUpdated,
     PositionRejected,
     TargetSet,

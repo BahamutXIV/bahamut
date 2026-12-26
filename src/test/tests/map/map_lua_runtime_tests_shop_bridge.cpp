@@ -397,7 +397,7 @@ TEST_CASE("Armoire inn entry replays the desk transfer and streams the armoire i
     const std::array<std::uint8_t, 8> language = { 0, 0, 0, 0, 1, 0, 0, 0 };
     const auto                        login    = bahamut::protocol::MakeGameMessageSubPacket(
         static_cast<std::uint16_t>(bahamut::protocol::MapClientOpcode::Login), sessionId, language);
-    const std::array<std::uint8_t, 8> completePayload = { 1, 0, 0, 0, 0, 0, 0, 0 };
+    const std::array<std::uint8_t, 8> completePayload = { 1, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF };
     const auto                        complete        = bahamut::protocol::MakeGameMessageSubPacket(
         static_cast<std::uint16_t>(bahamut::protocol::MapClientOpcode::ZoneInComplete), sessionId, completePayload);
     REQUIRE(login.has_value());

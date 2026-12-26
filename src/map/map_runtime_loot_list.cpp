@@ -584,8 +584,8 @@ bool MapRuntime::ApplyLootListTransfer(MapRuntimeResult& result, MapSession& ses
     }
 
     const auto catalog = luaRuntime_ ? luaRuntime_->FindItemData(item.itemId) : std::nullopt;
-    // The party-loot one-copy rule for Rare and single-stack Exclusive items.
-    if (catalog && (catalog->isRare || (catalog->isExclusive && catalog->maxStack <= 1U)) && PartyLootExclusiveBlocked(recipientId, item.itemId))
+    // The one-copy rule for Rare and single-stack Exclusive items.
+    if (catalog && (catalog->isRare || (catalog->isExclusive && catalog->maxStack <= 1U)) && LootExclusiveBlocked(recipientId, item.itemId))
     {
         return finish(kUnique);
     }
@@ -623,7 +623,7 @@ bool MapRuntime::ApplyLootListTransfer(MapRuntimeResult& result, MapSession& ses
         }
         return finish(recipientTransaction.error == InventoryOperationError::AlreadyHasUnique ? kUnique : kRefused);
     }
-    if (PartyLootListExceedsCapacity(recipientCopy, recipientId))
+    if (LootListExceedsCapacity(recipientCopy, recipientId, nullptr))
     {
         return finish(kFull);
     }
@@ -669,10 +669,11 @@ bool MapRuntime::ApplyLootListTransfer(MapRuntimeResult& result, MapSession& ses
         AppendPendingSessionSends(liveRecipient->sessionId, std::move(recipientTransaction.clientSends));
     }
 
-    // The gift keeps the item's hold deadline and auto-sort candidates under its new owner.
+    // The gift keeps the item's hold deadline, and the hold then sorts it to its new owner.
     if (entry)
     {
         entry->ownerCharacterId = recipientId;
+        entry->candidates       = { recipientId };
     }
     ShowInfoFmt("Loot list item {} of character {} given to character {}", item.itemId, senderId, recipientId);
 

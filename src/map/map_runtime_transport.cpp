@@ -1369,18 +1369,6 @@ bool MapRuntime::DrainAdmissionCharacter(std::uint32_t sessionId, CharacterSessi
     {
         return false;
     }
-    // A ranking can issue a future award even while no NormalLootRecord exists.
-    for (const auto& [id, record] : partyLoot_)
-    {
-        static_cast<void>(id);
-        if (std::any_of(record->responses.Participants().begin(), record->responses.Participants().end(), [&](const auto& member)
-                        {
-                            return member.characterId == sessionId;
-                        }))
-        {
-            return false;
-        }
-    }
     for (const auto& [id, record] : normalLoot_)
     {
         static_cast<void>(id);
@@ -1507,17 +1495,6 @@ bool MapRuntime::DrainAdmissionCharacter(std::uint32_t sessionId, CharacterSessi
         if ((record->characterId == sessionId || record->crystalCandidates.contains(sessionId) ||
              std::find(record->partyCandidates.begin(), record->partyCandidates.end(), sessionId) != record->partyCandidates.end()) &&
             record->transaction->sharedStatus->status != NormalLootStatus::Terminal)
-        {
-            return false;
-        }
-    }
-    for (const auto& [id, record] : partyLoot_)
-    {
-        static_cast<void>(id);
-        if (std::any_of(record->responses.Participants().begin(), record->responses.Participants().end(), [&](const auto& member)
-                        {
-                            return member.characterId == sessionId;
-                        }))
         {
             return false;
         }
@@ -1831,11 +1808,6 @@ bool MapRuntime::ApplyZoneInCompleteReestablish(
     }
 
     zoneInCompleteReestablishedArrivalCount_[event.sessionId] = session->zoneInArrivalCount;
-    partyLootPublished_.erase(session->ActorId());
-    if (HasPartyLootView(session->ActorId()))
-    {
-        PublishPartyLoot(session->ActorId(), true);
-    }
     return true;
 }
 

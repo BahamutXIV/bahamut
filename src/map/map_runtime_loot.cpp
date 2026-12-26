@@ -42,7 +42,7 @@ namespace
     return !(leve.guildleveOwnerRemoved && member.sessionId == leve.ownerSessionId) && CharacterInContentScope(member, leve);
 }
 
-// A party of one human plus trusts loots as a solo player: trusts never lot.
+// A party of one human plus trusts loots as a solo player: trusts take no shared drops.
 [[nodiscard]] bool HasMultipleHumanMembers(const MapSessionContainer& sessions, const MapPartyState& party)
 {
     return std::count_if(party.memberActorIds.begin(), party.memberActorIds.end(), [&sessions](const std::uint32_t id)
@@ -89,6 +89,25 @@ namespace runtime_detail
     arguments[1].numberValue = static_cast<double>(first);
     arguments[2].numberValue = static_cast<double>(second);
     arguments[3].numberValue = static_cast<double>(third);
+    return EncodeLuaRuntimeActionParams(arguments);
+}
+
+[[nodiscard]] std::optional<std::vector<std::uint8_t>> EncodeThreeNumberAndActorLuaParams(
+    std::uint32_t first,
+    std::uint32_t second,
+    std::uint32_t third,
+    std::uint32_t actorId)
+{
+    std::array<MapLuaRuntimeActionArgument, 4> arguments{};
+    for (std::size_t i = 0; i < 3; ++i)
+    {
+        arguments[i].type = MapLuaRuntimeActionArgumentType::Number;
+    }
+    arguments[0].numberValue = static_cast<double>(first);
+    arguments[1].numberValue = static_cast<double>(second);
+    arguments[2].numberValue = static_cast<double>(third);
+    arguments[3].type        = MapLuaRuntimeActionArgumentType::ActorId;
+    arguments[3].actorId     = actorId;
     return EncodeLuaRuntimeActionParams(arguments);
 }
 
@@ -337,7 +356,7 @@ std::vector<std::uint32_t> MapRuntime::PartyLootCandidates(
     for (const auto id : party.memberActorIds)
     {
         const auto* member = sessions_.FindSessionByCharacterId(id);
-        // A trust never lots, so it cannot hold a loot window open.
+        // A trust never takes a shared drop.
         if (!member || !member->character || member->isClientless || member->zoneId != source.zoneId ||
             member->character->currentPrivateArea != source.character->currentPrivateArea ||
             member->character->currentPrivateAreaType != source.character->currentPrivateAreaType ||
@@ -410,7 +429,7 @@ bool MapRuntime::ApplyLuaReleaseCofferLoot(MapRuntimeResult& result, const MapLu
     }
     const auto sharedLoot = std::make_shared<const data::mobs::LootDefinition>(std::move(loot));
     area->lootReleasedActorIds.push_back(coffer->actorId);
-    // A party lots or passes on each item, as on a shared kill; it goes out once all have answered.
+    // In a confirmed party each item goes to a random member's loot list, as on a shared kill.
     if (const MapPartyState* party = ConfirmedLootParty(*session); party && HasMultipleHumanMembers(sessions_, *party))
     {
         auto record                      = std::make_shared<NormalLootRecord>();
@@ -420,6 +439,7 @@ bool MapRuntime::ApplyLuaReleaseCofferLoot(MapRuntimeResult& result, const MapLu
         record->worldGeneration          = session->worldRegistrationGeneration;
         record->partyGroupId             = party->groupId;
         record->partyCandidates          = PartyLootCandidates(*session, *party, coffer->position, {});
+        record->toLootList               = true;
         record->loot                     = sharedLoot;
         record->transaction->characterId = record->characterId;
         record->transaction->markerName  = NormalLootReceiptName(coffer->actorId, area->registrationGeneration);
@@ -579,7 +599,7 @@ bool MapRuntime::RetryNormalLootRecord(const std::shared_ptr<NormalLootRecord>& 
                                                       });
                                });
         };
-        // Listed items and held party offers share the loot package's slots; a listed add past them is Full.
+        // Unsaved list grants hold their slots too; a listed add past the free ones is Full.
         const auto applyOperation = [&](const InventoryOperation& operation)
         {
             if (operation.packageId != kCharacterItemPackageLoot)
@@ -588,7 +608,7 @@ bool MapRuntime::RetryNormalLootRecord(const std::shared_ptr<NormalLootRecord>& 
             }
             CharacterCore trial = copy;
             auto          added = ApplyInventoryOperations(trial, record->characterId, std::span(&operation, 1U));
-            if (added.Succeeded() && PartyLootListExceedsCapacity(trial, record->characterId))
+            if (added.Succeeded() && LootListExceedsCapacity(trial, record->characterId, record.get()))
             {
                 added       = {};
                 added.error = InventoryOperationError::Full;
@@ -614,16 +634,20 @@ bool MapRuntime::RetryNormalLootRecord(const std::shared_ptr<NormalLootRecord>& 
             {
                 continue;
             }
+            const bool         partyList = record->announcement == NormalLootRecord::Announcement::PartyList;
+            const bool         listed    = record->toLootList || partyList;
             InventoryOperation itemOperation;
             itemOperation.kind      = InventoryOperationKind::AddItem;
-            itemOperation.packageId = record->toLootList ? kCharacterItemPackageLoot : LootDestinationPackage(drop.itemId);
+            itemOperation.packageId = listed ? kCharacterItemPackageLoot : LootDestinationPackage(drop.itemId);
             itemOperation.itemId    = drop.itemId;
             itemOperation.quantity  = drop.quantity;
             itemOperation.quality   = record->quality;
             itemOperation.maxStack  = catalog->maxStack;
             // Uniqueness is checked when the item leaves the loot list.
-            itemOperation.isRare      = catalog->isRare && !record->toLootList;
-            itemOperation.isExclusive = catalog->isExclusive && !record->toLootList;
+            itemOperation.isRare      = catalog->isRare && !listed;
+            itemOperation.isExclusive = catalog->isExclusive && !listed;
+            // A party drop takes its own list row. A quantity past the stack limit has to split.
+            itemOperation.isolateInstance = partyList && (catalog->maxStack == 0U || drop.quantity <= catalog->maxStack);
             if (catalog->durability > 0)
             {
                 CharacterItemModifiers modifiers;
@@ -662,7 +686,11 @@ bool MapRuntime::RetryNormalLootRecord(const std::shared_ptr<NormalLootRecord>& 
         if (changes.empty())
         {
             // Capacity/exclusivity consumes this fixed outcome, without a new draw.
-            record->capacityRefused          = true;
+            record->capacityRefused = true;
+            if (record->announcement != NormalLootRecord::Announcement::None)
+            {
+                ShowInfoFmt("Party loot {} of character {} was lost: no room or already held", record->loot->drops.front().itemId, record->characterId);
+            }
             transaction.sharedStatus->status = NormalLootStatus::Terminal;
             normalLoot_.erase(transaction.markerName);
             RefreshNormalLootHold(record->characterId);
@@ -714,7 +742,9 @@ bool MapRuntime::RetryNormalLootRecord(const std::shared_ptr<NormalLootRecord>& 
         for (const auto& change : transaction.changes)
         {
             const auto before = change.expectedQuantity.value_or(0);
-            if ((change.kind != ItemChangeKind::AddItem && change.kind != ItemChangeKind::UpdateItemQuantity) ||
+            // A party grant is announced once, to its own audience, after it settles.
+            if (record->announcement != NormalLootRecord::Announcement::None ||
+                (change.kind != ItemChangeKind::AddItem && change.kind != ItemChangeKind::UpdateItemQuantity) ||
                 change.item.quantity <= before)
             {
                 continue;
@@ -756,6 +786,7 @@ bool MapRuntime::RetryNormalLootRecord(const std::shared_ptr<NormalLootRecord>& 
     normalLoot_.erase(transaction.markerName);
     RefreshNormalLootHold(record->characterId);
     static_cast<void>(CleanupNormalLootReceipt(transaction));
+    AnnouncePartyGrant(*record);
     return true;
 }
 

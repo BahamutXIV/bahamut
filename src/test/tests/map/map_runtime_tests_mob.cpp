@@ -5978,6 +5978,55 @@ TEST_CASE("Mob caster damage row carries hit text", "[map][map-runtime-mob]")
     BAHAMUT_REQUIRE((damageRow.has_value() && (ReadUInt32At(damageRow->payload, bahamut::protocol::map::kCommandResultX01EffectIdOffset) & 0x08000600U) == 0x08000600U), "the cast row should carry the hit effect bits");
 }
 
+TEST_CASE("A landed Sticky Web rolls its Slow", "[map][mob][lua][map-runtime-mob]")
+{
+    using namespace bahamut::map;
+    bahamut::lua::LuaHost host(std::filesystem::current_path() / "scripts");
+    LuaHostMapRuntime     lua(host);
+    REQUIRE(host.StartupSucceeded());
+
+    MobState mob;
+    mob.actorId   = MakeContentNpcActorId(23001U, 21U);
+    mob.zoneId    = 23001U;
+    mob.level     = 20U;
+    mob.isHostile = true;
+    mob.hp = mob.hpMax = 500U;
+
+    BattleCommandRequest request;
+    request.sourceActorId = mob.actorId;
+    request.targetActorId = 0x100U;
+    request.commandType   = BattleCommandType::WeaponSkill;
+    request.commandId     = 23294U;
+
+    // The row in sql/actions.sql.
+    BattleCommandDispatchStats stats;
+    stats.sourceLevel = stats.targetLevel = 20U;
+    stats.sourceAccuracy                  = 2000U;
+    stats.skillBasePotency                = 100U;
+    stats.skillActionType                 = 2U;
+    stats.skillStatusId                   = 223003U;
+    stats.skillStatusDuration             = 30U;
+    stats.skillStatusChance               = 0.5F;
+
+    // Every draw returns the roll. 0.7 is above the 0.65 cap of a 0.5 chance.
+    const float roll                                   = GENERATE(0.4F, 0.7F);
+    stats.targetForcedMiss                             = GENERATE(false, true);
+    sol::state_view(host.RawState())["math"]["random"] = [roll]
+    {
+        return roll;
+    };
+
+    const MapLuaRuntimeStatus status = lua.FireMobBattleCommand(mob, 23001U, "sea0Field01", request, stats);
+    REQUIRE(status.Succeeded());
+    REQUIRE(status.executed);
+    const auto slows = std::count_if(status.runtimeActions.begin(), status.runtimeActions.end(), [](const MapLuaRuntimeAction& action)
+                                     {
+                                         return action.kind == MapLuaRuntimeActionKind::StatusEffectAdd && action.statusEffectId == 223003U &&
+                                                action.actorId == 0x100U && action.statusDuration == 30U;
+                                     });
+    CHECK(slows == (roll < 0.5F && !stats.targetForcedMiss ? 1 : 0));
+}
+
 TEST_CASE("Mob caster absorbs use resource and status runtime actions", "[map][map-runtime-mob]")
 {
     bahamut::test::TestChar characterFixture =

@@ -3865,7 +3865,7 @@ TEST_CASE("Map runtime routes content actor talk to the actor template", "[map][
 // Parks a talk on its client function, then crosses a push fence owned by
 // another actor before the talk's EventUpdate arrives. The session layer drops
 // the fence's EventStart while the talk's wait is held.
-static void RunMapRuntimeSessionFilterDropsStrayStartDuringTalkPark(std::string& traceOutput)
+static void RunMapRuntimeSessionFilterDropsStrayStartDuringTalkPark(std::string& traceOutput, std::uint8_t strayType = 2)
 {
     TraceEventsCapture       capture(true, traceOutput, "stray-event-start-talk-park.log");
     bahamut::map::MapSession fixtureSession = MakeSession();
@@ -3891,7 +3891,7 @@ static void RunMapRuntimeSessionFilterDropsStrayStartDuringTalkPark(std::string&
     std::optional<bahamut::protocol::SubPacket> talkStart =
         BuildEventStartPacket(0x100, talkActorId, talkActorId, 0x410, 0x510, 3, "talkDefault", { 0x00, 0x00, 0x00, 0x00, 0x2A, 0x0F });
     std::optional<bahamut::protocol::SubPacket> fenceStart =
-        BuildEventStartPacket(0x100, 0x100, fenceActorId, 0x420, 0x520, 2, "caution", { 0x0F });
+        BuildEventStartPacket(0x100, 0x100, fenceActorId, 0x420, 0x520, strayType, "caution", { 0x0F });
     std::optional<bahamut::protocol::SubPacket> talkUpdate =
         BuildEventUpdatePacket(0x100, talkActorId, 0x411, 0x511, 0x611, 3, LuaNumberTail({ 7 }));
     BAHAMUT_REQUIRE((talkStart.has_value() && fenceStart.has_value() && talkUpdate.has_value()), "stray EventStart packets should build");
@@ -3919,8 +3919,17 @@ static void RunMapRuntimeSessionFilterDropsStrayStartDuringTalkPark(std::string&
     const bahamut::map::MapSession*      afterUpdate  = runtime.Sessions().GetSession(0x100);
 
     BAHAMUT_REQUIRE(fenceResult.Succeeded(), "the fence's EventStart should process");
-    BAHAMUT_REQUIRE(!ContainsOpcode(fenceResult, bahamut::protocol::MapServerOpcode::EndEvent), "the dropped fence must not be ended");
-    BAHAMUT_REQUIRE((fenceResult.clientSends.empty() && fenceResult.zoneInClientSends.empty()), "the dropped fence should send nothing");
+    if (strayType == 2)
+    {
+        BAHAMUT_REQUIRE(fenceResult.clientSends.empty(), "the dropped fence should send nothing");
+    }
+    else
+    {
+        BAHAMUT_REQUIRE((fenceResult.clientSends.size() == 1 && SendsEndEventFor(fenceResult, strayType, "caution")), "a dropped order should get one EndEvent under its own type and name");
+        BAHAMUT_REQUIRE(ReadUInt32At(fenceResult.clientSends[0].payload, 0) == 0x100, "the removal should name the player");
+        BAHAMUT_REQUIRE(fenceResult.clientSends[0].payload[4] == 3, "the removal should use selector 3");
+    }
+    BAHAMUT_REQUIRE(fenceResult.zoneInClientSends.empty(), "the dropped start should send no zone-in packets");
     BAHAMUT_REQUIRE(parkKept, "the talk's park should survive the fence");
     BAHAMUT_REQUIRE(talkUnchanged, "the talk should remain the current event across the fence");
     BAHAMUT_REQUIRE(updateResult.Succeeded(), "the talk's EventUpdate should process");
@@ -3939,6 +3948,17 @@ TEST_CASE("Map runtime session filter drops a stray start during a talk park", "
 
     BAHAMUT_REQUIRE(traceOutput.find("trace-events action=EVENT_START result=ignored reason=foreground-wait") != std::string::npos, "the fence's EventStart should trace as ignored under the foreground wait");
     BAHAMUT_REQUIRE(traceOutput.find("reason=owner-mismatch") == std::string::npos, "the dropped fence must not reach the runtime owner gate");
+}
+
+TEST_CASE("Map runtime removes a stray server order during a talk park", "[map][map-lua-runtime-event]")
+{
+    for (const std::uint8_t orderType : { std::uint8_t{ 51 }, std::uint8_t{ 53 } })
+    {
+        CAPTURE(orderType);
+        std::string traceOutput;
+        RunMapRuntimeSessionFilterDropsStrayStartDuringTalkPark(traceOutput, orderType);
+        BAHAMUT_REQUIRE(traceOutput.find("reason=owner-mismatch") == std::string::npos, "the order must not reach the runtime owner gate");
+    }
 }
 
 // A command parked on a client function has no expected EventStart, so the

@@ -7,6 +7,7 @@ local directors =
 {
     PrivateGLBattleDetectNormal = bahamut.guildleve.startInPlace,
     PrivateGLBattleGatherNormal = bahamut.guildleve.startInPlace,
+    PrivateGLBattleHuntNormal = bahamut.guildleve.startInPlace,
     PrivateGLBattleOrbNormal = bahamut.guildleve.startInPlace,
     PrivateGLBattleRoundNormal = bahamut.guildleve.startInPlace,
     PrivateGLBattleSurviveNormal = bahamut.guildleve.startInPlace,

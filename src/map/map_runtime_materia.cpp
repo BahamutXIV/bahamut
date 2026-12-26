@@ -363,6 +363,187 @@ MapLuaMateriaConversionHandler MapRuntimeInventory::MakeMateriaConversionHandler
     };
 }
 
+MapLuaMateriaMeldHandler MapRuntimeInventory::MakeMateriaMeldHandlerForSession(MapSession& source, std::uint32_t owner)
+{
+    const auto sessionId       = source.sessionId;
+    const auto characterId     = source.character ? source.character->id : 0U;
+    const auto mapGeneration   = source.registrationGeneration;
+    const auto worldGeneration = source.worldRegistrationGeneration;
+    return [this, sessionId, characterId, mapGeneration, worldGeneration, owner](const MapLuaMateriaMeldRequest& request)
+    {
+        const auto refused = [](std::string error)
+        {
+            MapLuaMateriaMeldResult result;
+            result.error = std::move(error);
+            return result;
+        };
+        const MapRuntime::OperationScope operation(runtime_);
+        constexpr std::uint32_t          kMeldOwner = kStaticActorIdBase | 22014U;
+        auto*                            session    = runtime_.sessions_.GetSession(sessionId);
+        if (owner != kMeldOwner || !session || !session->character || session->registrationGeneration != mapGeneration ||
+            session->worldRegistrationGeneration != worldGeneration || session->currentEventOwner != owner ||
+            session->character->id != characterId || request.actorId != session->ActorId() || runtime_.outerGenericVars_ ||
+            !runtime_.luaRuntime_ || !AirshipInventoryReady(*session) || session->synthesisTransaction ||
+            session->activeTradeTransaction || session->playerState == PlayerLifeState::KO || session->character->parameters.hp == 0U)
+        {
+            return refused("unavailable");
+        }
+        const CharacterCore& character = *session->character;
+        const auto           package   = std::find_if(character.itemPackages.begin(), character.itemPackages.end(), [](const auto& value)
+                                                      {
+                                              return value.packageId == kCharacterItemPackageNormal;
+                                                      });
+        if (package == character.itemPackages.end() || request.equipmentPackageId != kCharacterItemPackageNormal ||
+            request.materiaPackageId != kCharacterItemPackageNormal || request.equipmentSlot >= package->items.size() ||
+            request.materiaSlot >= package->items.size() || request.equipmentSlot == request.materiaSlot)
+        {
+            return refused("invalid_input");
+        }
+        const auto equipment = package->items[request.equipmentSlot];
+        const auto materia   = package->items[request.materiaSlot];
+        const auto listed    = [](const CharacterInventoryItem& item)
+        {
+            return item.dealing && (item.dealing->dealingValue != 0 || item.dealing->dealingMode != 0 || item.dealing->bazaarMode != 0);
+        };
+        const bool equipped            = std::any_of(character.activeEquipment.entries.begin(), character.activeEquipment.entries.end(), [&](const auto& item)
+                                                     {
+                                              return item.serverItemId == equipment.serverItemId;
+                                                     });
+        const auto equipmentDefinition = runtime_.luaRuntime_->FindItemData(equipment.itemId);
+        const auto materiaDefinition   = runtime_.luaRuntime_->FindItemData(materia.itemId);
+        if (equipment.serverItemId == 0 || materia.serverItemId == 0 || equipment.quantity != 1 || materia.quantity == 0 ||
+            materia.quality < 1U || materia.quality > 4U || !equipmentDefinition || !equipmentDefinition->isEquipment ||
+            !materiaDefinition || materiaDefinition->category != "Normal/MateriaItem" || equipped || listed(equipment) || listed(materia))
+        {
+            return refused("ineligible");
+        }
+        const MateriaConversionCatalogRow* family = nullptr;
+        std::size_t                        tier   = 0;
+        for (const auto& row : kMateriaConversionCatalog)
+        {
+            const auto found = std::find(row.tierItemIds.begin(), row.tierItemIds.end(), materia.itemId);
+            if (found != row.tierItemIds.end())
+            {
+                family = &row;
+                tier   = static_cast<std::size_t>(found - row.tierItemIds.begin());
+                break;
+            }
+        }
+        const auto flag = MateriaConversionHostFlag(*equipmentDefinition);
+        if (!equipmentDefinition->materiaBindPermission)
+        {
+            return refused("no_bind");
+        }
+        if (!family || flag == 0U || (family->hostFlags & (1ULL << (flag - 1U))) == 0U ||
+            materiaDefinition->equipmentLevel > equipmentDefinition->equipmentLevel)
+        {
+            return refused("unfit");
+        }
+        // Only the guaranteed first slot melds.
+        if (equipment.modifiers && std::any_of(equipment.modifiers->materia.begin(), equipment.modifiers->materia.end(), [](std::uint16_t value)
+                                               {
+                                                   return value != 0U;
+                                               }))
+        {
+            return refused("occupied");
+        }
+        // The host item's crafting class and level.
+        const auto classId = character.parameters.mainSkill;
+        if (equipmentDefinition->repairSkill != static_cast<std::int32_t>(ClassIdValue(classId)))
+        {
+            return refused("class");
+        }
+        if (equipmentDefinition->equipmentLevel > character.classLevels.GetLevelForClassId(classId).value_or(character.parameters.mainSkillLevel))
+        {
+            return refused("level");
+        }
+        const auto catalyst = std::find_if(package->items.begin(), package->items.end(), [&](const auto& item)
+                                           {
+                                               return item.itemId == materiaDefinition->repairItem && item.quantity != 0 && !listed(item);
+                                           });
+        if (materiaDefinition->repairItem == 0U || catalyst == package->items.end())
+        {
+            return refused("catalyst");
+        }
+
+        MapLuaMateriaMeldResult result;
+        result.ok              = true;
+        result.equipmentItemId = equipment.itemId;
+        result.materiaItemId   = materia.itemId;
+        result.polishMax       = equipment.modifiers && equipment.modifiers->spiritbind == kSpiritbondMax;
+        if (!request.commit)
+        {
+            materiaMeldOffers_[characterId] = { equipment.serverItemId, materia.serverItemId };
+            return result;
+        }
+        const auto offer = materiaMeldOffers_.extract(characterId);
+        if (offer.empty() || offer.mapped().equipmentServerItemId != equipment.serverItemId ||
+            offer.mapped().materiaServerItemId != materia.serverItemId)
+        {
+            return refused("ineligible");
+        }
+
+        const auto debit = [](const CharacterInventoryItem& item, std::size_t slot)
+        {
+            InventoryOperation removal;
+            removal.kind         = InventoryOperationKind::RemoveItemAtSlot;
+            removal.packageId    = kCharacterItemPackageNormal;
+            removal.slot         = static_cast<std::uint16_t>(slot);
+            removal.serverItemId = item.serverItemId;
+            removal.itemId       = item.itemId;
+            removal.quality      = item.quality;
+            removal.quantity     = 1U;
+            return removal;
+        };
+        const std::array<InventoryOperation, 2> operations{
+            debit(materia, request.materiaSlot),
+            debit(*catalyst, static_cast<std::size_t>(catalyst - package->items.begin())),
+        };
+        CharacterCore copy = character;
+        const auto    plan = ApplyCraftInventoryOperations(copy, characterId, operations, true);
+        if (!plan.Succeeded())
+        {
+            return refused("ineligible");
+        }
+        CharacterItemModifiers melded = equipment.modifiers.value_or(CharacterItemModifiers{});
+        if (!equipment.modifiers)
+        {
+            melded.durability = equipmentDefinition->durability;
+        }
+        // Low byte is the materia sheet row, high byte the grade: four per item tier.
+        melded.materia[0] = static_cast<std::uint16_t>(family->rowId | ((tier * 4U + materia.quality - 1U) << 8U));
+        for (auto& pack : copy.itemPackages)
+        {
+            for (auto& item : pack.items)
+            {
+                if (item.serverItemId == equipment.serverItemId)
+                {
+                    item.modifiers = melded;
+                }
+            }
+        }
+        const auto saved = SaveMateriaMeldInventory(characterId, equipment.serverItemId, melded, plan.stateChanges);
+        if (saved.outcome != InventorySaveResult::Saved)
+        {
+            // A lost save reply is not a rollback; reload applies the saved rows.
+            if (saved.outcome == InventorySaveResult::Unknown)
+            {
+                RequireInventoryReloadForCraftEvent(*session, copy);
+            }
+            return refused("persistenceFailed");
+        }
+        std::vector<protocol::SubPacket> sends;
+        if (!BuildInventoryResync(session->ActorId(), copy, *session->character, sends))
+        {
+            RequireInventoryReloadForCraftEvent(*session, copy);
+            return refused("persistenceFailed");
+        }
+        ApplyAirshipInventory(*session->character, copy, 0);
+        runtime_.AppendPendingSessionSends(sessionId, std::move(sends));
+        return result;
+    };
+}
+
 void MapRuntimeInventory::RefreshMateriaConversionHold(std::uint32_t characterId)
 {
     const auto found = materiaConversions_.find(characterId);

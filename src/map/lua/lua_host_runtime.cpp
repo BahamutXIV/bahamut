@@ -2872,6 +2872,10 @@ void applyRecordedRuntimeActions(
         {
             action = MakePlayerDoEmoteAction(call);
         }
+        else if (call.name == kSetLoginDreamFunction)
+        {
+            action = MakePlayerSetLoginDreamAction(call);
+        }
         else if (call.name == kSetMountStateFunction)
         {
             action = MakePlayerSetMountStateAction(call);
@@ -4121,6 +4125,7 @@ std::shared_ptr<MapLuaHandleResolver> LuaHostMapRuntime::MakeHandleResolver(
     context.synthesisSessionHandler       = synthesisSessionHandler_;
     context.resourceMedicineHandler       = resourceMedicineHandler_;
     context.materiaConversionHandler      = materiaConversionHandler_;
+    context.materiaMeldHandler            = materiaMeldHandler_;
     context.armoireHandler                = armoireHandler_;
     context.bazaarPurchaseHandler         = bazaarPurchaseHandler_;
     context.chocoboIssuanceHandler        = chocoboIssuanceHandler_;
@@ -4418,6 +4423,11 @@ void LuaHostMapRuntime::SetResourceMedicineHandler(MapLuaResourceMedicineHandler
 void LuaHostMapRuntime::SetMateriaConversionHandler(MapLuaMateriaConversionHandler handler)
 {
     materiaConversionHandler_ = std::move(handler);
+}
+
+void LuaHostMapRuntime::SetMateriaMeldHandler(MapLuaMateriaMeldHandler handler)
+{
+    materiaMeldHandler_ = std::move(handler);
 }
 
 void LuaHostMapRuntime::SetArmoireHandler(MapLuaArmoireHandler handler)
@@ -5033,6 +5043,10 @@ std::optional<PlayerEquipmentBonuses> LuaHostMapRuntime::CalculateEquipmentBonus
                                                                          lua::LuaCallbackTableField::Number("defense", defense),
                                                                          lua::LuaCallbackTableField::Table("ids", std::move(ids)),
                                                                          lua::LuaCallbackTableField::Table("values", std::move(values)),
+                                                                         lua::LuaCallbackTableField::Number("conditionId", catalog->conditionId),
+                                                                         lua::LuaCallbackTableField::Number("conditionValue", catalog->conditionValue),
+                                                                         lua::LuaCallbackTableField::Number("conditionalParameterId", catalog->conditionalParameterId),
+                                                                         lua::LuaCallbackTableField::Number("conditionalParameterValue", catalog->conditionalParameterValue),
                                                                      });
             entry.key        = lua::LuaCallbackTableFieldKey::Integer;
             entry.integerKey = static_cast<std::int32_t>(items.size() + 1);
@@ -5057,9 +5071,13 @@ std::optional<PlayerEquipmentBonuses> LuaHostMapRuntime::CalculateEquipmentBonus
         lua::LuaCallbackArgument::Table(std::move(items), {}),
         lua::LuaCallbackArgument::Number(std::max<std::uint16_t>(*level, 1)),
         lua::LuaCallbackArgument::Number(static_cast<double>(ClassIdValue(character.parameters.mainSkill))),
+        lua::LuaCallbackArgument::Boolean(std::ranges::any_of(character.statusEffects, [](const CharacterStatusEffect& row)
+                                                              {
+                                                                  return row.statusId == static_cast<std::uint32_t>(bahamut::StatusEffect::Sanction);
+                                                              })),
     };
     const auto result = host_.CallFunctionWithResult(function, arguments);
-    if (!result.Succeeded() || result.returnValues.size() != 29)
+    if (!result.Succeeded() || result.returnValues.size() != 38)
     {
         return std::nullopt;
     }
@@ -5094,6 +5112,15 @@ std::optional<PlayerEquipmentBonuses> LuaHostMapRuntime::CalculateEquipmentBonus
         &bonuses.gathering,
         &bonuses.output,
         &bonuses.perception,
+        &bonuses.criticalHitEvasion,
+        &bonuses.criticalHitAttackPower,
+        &bonuses.criticalHitResilience,
+        &bonuses.enhancementMagicPotency,
+        &bonuses.enfeeblingMagicPotency,
+        &bonuses.magicCritPotency,
+        &bonuses.parry,
+        &bonuses.blockRate,
+        &bonuses.storeTp,
     };
     for (std::size_t index = 0; index < destinations.size(); ++index)
     {

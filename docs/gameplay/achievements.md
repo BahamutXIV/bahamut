@@ -3,6 +3,36 @@
 The map service owns achievement progress. Each character's counts and
 completion times persist in `chara_achievements`.
 
+## Category unlocks
+
+Every category starts locked. Talking to a category's NPC unlocks it, stores
+the category's own achievement row as completed and shows the unlock notice. The
+Grand Company category needs enlistment and the NPC of the player's company.
+Progress is counted and completions are recorded while a category is locked. A
+locked completion pays no points, sends no `0x019E` and stays off the recent
+list until the unlock pays it. The completed list in `0x019A` always holds every
+recorded completion, and the client shows an entry as complete only when its
+category bit is also set
+(`xivl-decomp:docs/script/player-achievement-titles.md`, "Initializer category
+and master rule"). That a
+locked completion is recorded and paid later is INFERRED from the official 1.x
+manual, which says locked achievements cannot be achieved and their progress is
+still recorded. NPC assignments follow
+`xivl-captures:studies/lodestone-manual/derived/tables/achievement-npcs.csv`.
+
+## Rewards
+
+A later talk grants one unclaimed reward of the category's completed
+achievements, an item or a [title](player-titles.md), lowest achievement id
+first, and records the claim. A bag that cannot take an item leaves it claimable
+and does not block a pending title, which is a server choice. Collecting items
+and titles from the NPC follows the official 1.x manual. A title claim adds no
+points and does not select the title. An upgraded database counts the title of
+every achievement it already records as completed as collected.
+
+Talking to Terremiaux while wearing all of
+the Templar, Buccaneer or Harlequin set completes its achievement.
+
 ## Recent list
 
 Login and zone-in send the newest completed achievements that award points in

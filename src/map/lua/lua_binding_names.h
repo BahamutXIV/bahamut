@@ -172,6 +172,7 @@ inline constexpr std::string_view kSetNpcLinkshellStateFunction  = "setNpcLinksh
 inline constexpr std::string_view kSimulateBattleNpcKillFunction = "simulateBattleNpcKill";
 inline constexpr std::string_view kSetBattleModeFunction         = "setBattleMode";
 inline constexpr std::string_view kAddDirectorFunction           = "addDirector";
+inline constexpr std::string_view kSetLoginDreamFunction         = "setLoginDream";
 inline constexpr std::string_view kSetLoginDirectorFunction      = "setLoginDirector";
 
 } // namespace bahamut::map

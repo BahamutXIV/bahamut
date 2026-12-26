@@ -76,6 +76,11 @@ function bahamut.retainer.doBazaar(player, retainer)
             local key = 'r:' .. tostring(item.itemPackage) .. ':' .. tostring(item.slot)
             local result = player:dealBazaarItem(item, mode, quantity, price, view[key])
             applied = type(result) == 'table' and result.applied == true
+            -- INFERRED: the server answers a damaged listing with this row.
+            if type(result) == 'table' and result.error == 'damaged' then
+                player:sendGameMessage(player, getWorldMaster(),
+                    bahamut.gameMessage.M25_ITEMS_LESS_THAN_MINT_CONDITION_25115, bahamut.messageType.SYSTEM)
+            end
         end
 
         callClientFunction(player, 'eventReturnResult', code, applied)
@@ -93,5 +98,18 @@ function bahamut.retainer.doBazaar(player, retainer)
 end
 
 function bahamut.retainer.showMannequin(player)
-    callClientFunction(player, 'eventTalkRetainerMannequin', 0)
+    local mode = player:getRetainerBazaarModeling()
+    if mode == nil then
+        return
+    end
+
+    -- Mode 1 asks to disable and returns 2 on Yes, mode 0 asks to enable and returns 1.
+    -- Any other answer returns the mode unchanged.
+    -- xivl-decomp:docs/script/retainer-menus-hire-and-transfer-gates.md, "Modeling toggle".
+    local result = callClientFunction(player, 'eventTalkRetainerMannequin', mode)
+    if mode == 0 and result == 1 then
+        player:setRetainerBazaarModeling(1)
+    elseif result == 2 then
+        player:setRetainerBazaarModeling(0)
+    end
 end

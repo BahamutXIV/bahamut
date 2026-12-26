@@ -61,6 +61,7 @@ enum class MapSessionAction
     ChatReceived,
     LoginReady,
     ZoneInComplete,
+    ZoneInStageReported,
     PositionUpdated,
     PositionRejected,
     TargetSet,
@@ -72,6 +73,8 @@ enum class MapSessionAction
     EventUpdated,
     EventKickRefused,
     PushAdmissionRequested,
+    EventEndRequested,
+    CommandAdmissionRequested,
     ActorWorkUpdated,
     GroupWorkUpdate,
     AchievementRateRequested,
@@ -115,6 +118,7 @@ enum class MapRuntimeIntent
     OnEventUpdate,
     OnKickRefused,
     OnPushAdmission,
+    OnEventEndRequested,
     SendGroupInit
 };
 

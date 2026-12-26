@@ -307,9 +307,14 @@ inline constexpr CommandPalettePacketDefinition kCommandPalettePackets[] = {
 
 [[nodiscard]] std::uint16_t selfSpawnType(PlayerSpawnContext context)
 {
-    return context.isFirstSelfSpawn
-               ? protocol::map::kSetActorPositionSpawnTypePlayerWake
-               : context.spawnType;
+    if (context.isFirstSelfSpawn)
+    {
+        return protocol::map::kSetActorPositionSpawnTypePlayerWake;
+    }
+    // The client sends no arrival end record for types 11 to 14 or above 24.
+    // xivl-decomp:docs/actor/zone-arrival-and-loading-release.md
+    const bool neverEnds = (context.spawnType >= 11U && context.spawnType <= 14U) || context.spawnType > 24U;
+    return neverEnds ? protocol::map::kSetActorPositionSpawnTypeZoneDefault : context.spawnType;
 }
 
 [[nodiscard]] bool addInnEntries(
@@ -345,7 +350,7 @@ inline constexpr CommandPalettePacketDefinition kCommandPalettePackets[] = {
            AddSpawnPacketEntry(
                plan,
                PlayerSpawnEntryKind::SetPlayerDreamPacket,
-               protocol::map::BuildSetPlayerDreamPacket(character.id, kInnDreamId, innCode(character)));
+               protocol::map::BuildSetPlayerDreamPacket(character.id, context.loginDreamCode != 0 ? context.loginDreamCode : kInnDreamId, innCode(character)));
 }
 
 [[nodiscard]] bool addJobGrandCompanyTitleEntries(

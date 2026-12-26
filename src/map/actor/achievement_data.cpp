@@ -1,6 +1,8 @@
 #include "achievement_data.h"
 #include "player_titles.h"
 
+#include "achievement_category.h"
+
 #include <algorithm>
 #include <array>
 #include <cstddef>
@@ -139,21 +141,38 @@ AchievementSummaryResult GetAchievementSummary(std::uint32_t characterId)
         return { AchievementRepositoryError::QueryFailed, { db::DbError::QueryFailed, "completed achievements query failed" }, std::nullopt };
     }
 
-    std::optional<std::vector<std::uint32_t>> completedPacketOffsets = makeUInt32List(*completedRset, "packet_offset_id");
-    if (!completedPacketOffsets.has_value())
+    std::vector<std::uint32_t> completedPacketOffsets;
+    std::vector<std::uint32_t> collectedOffsets;
+    while (completedRset->Next())
     {
-        return {
-            AchievementRepositoryError::InvalidRow,
-            { db::DbError::QueryFailed, "completed achievements query returned an invalid row" },
-            std::nullopt
-        };
+        if (completedRset->IsNull("packet_offset_id") || completedRset->IsNull("title_collected"))
+        {
+            return {
+                AchievementRepositoryError::InvalidRow,
+                { db::DbError::QueryFailed, "completed achievements query returned an invalid row" },
+                std::nullopt
+            };
+        }
+        const auto offset    = completedRset->Get<std::uint32_t>("packet_offset_id");
+        const bool collected = completedRset->Get<std::uint32_t>("title_collected") != 0;
+        if (collected)
+        {
+            collectedOffsets.push_back(offset);
+        }
+        // A title parent bit is sent only once the title is collected.
+        if (collected || !IsTitleParentOffset(offset))
+        {
+            completedPacketOffsets.push_back(offset);
+        }
     }
-    AppendTitleParentOffsets(*completedPacketOffsets);
+    const auto collectedCount = static_cast<std::ptrdiff_t>(collectedOffsets.size());
+    AppendTitleParentOffsets(collectedOffsets);
+    completedPacketOffsets.insert(completedPacketOffsets.end(), collectedOffsets.begin() + collectedCount, collectedOffsets.end());
 
     return {
         AchievementRepositoryError::None,
         {},
-        AchievementSummary{ std::move(*latestAchievementIds), std::move(*completedPacketOffsets) }
+        AchievementSummary{ std::move(*latestAchievementIds), std::move(completedPacketOffsets) }
     };
 }
 
@@ -165,6 +184,52 @@ std::optional<std::vector<std::uint32_t>> GetCompletedAchievementIds(std::uint32
         return std::nullopt;
     }
     return makeUInt32List(*rset, "achievement_id");
+}
+
+AchievementRewardResult GetUnclaimedAchievementRewards(
+    std::uint32_t characterId,
+    std::uint32_t categoryId)
+{
+    std::unique_ptr<db::ResultSet> master = db::PreparedStmt(std::string(kGetCompletedAchievementIdsSql), characterId);
+    if (master == nullptr)
+    {
+        return {};
+    }
+    const auto completed = makeUInt32List(*master, "achievement_id");
+    if (!completed)
+    {
+        return {};
+    }
+    AchievementRewardResult result{ true, std::nullopt, std::nullopt };
+    if (std::find(completed->begin(), completed->end(), categoryId) == completed->end())
+    {
+        return result;
+    }
+
+    std::unique_ptr<db::ResultSet> rset = db::PreparedStmt(std::string(kGetAchievementRewardStateSql), characterId);
+    if (rset == nullptr)
+    {
+        return {};
+    }
+    while (rset->Next())
+    {
+        const auto achievementId = rset->Get<std::uint32_t>("achievement_id");
+        if (AchievementCategory(achievementId) != categoryId)
+        {
+            continue;
+        }
+        if (!result.item && !rset->IsNull("item_id") && rset->Get<std::uint32_t>("reward_claimed") == 0)
+        {
+            result.item = AchievementReward{ achievementId, rset->Get<std::uint32_t>("item_id"), 0, 0 };
+        }
+        const auto* parent = TitleParentForListed(achievementId);
+        if (!result.title && parent != nullptr && rset->Get<std::uint32_t>("title_collected") == 0)
+        {
+            const auto title = PlayerTitleForAchievement(parent->predicateParentId);
+            result.title     = AchievementReward{ achievementId, 0, static_cast<std::uint32_t>(title), parent->predicateParentId };
+        }
+    }
+    return result;
 }
 
 std::optional<std::uint32_t> GetAchievementStepMask(

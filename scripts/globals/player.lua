@@ -124,6 +124,7 @@ end
 
 function playerObject.onBeginLogin(player)
     bahamut.quest.clearCompletions(player:getID())
+    bahamut.innDream.onLogin(player)
 
     local firstLogin = player:getPlaytime(false) == 0
     if firstLogin then

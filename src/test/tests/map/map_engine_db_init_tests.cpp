@@ -102,7 +102,7 @@ void EnqueueCharsetProbe(FakeDatabase& db)
 
 const std::vector<std::string> kServerZoneColumns     = { "id", "server_ip", "server_port" };
 const std::vector<std::string> kZoneDefinitionColumns = {
-    "id", "zone_name", "place_name", "region_id", "class_path", "day_music", "night_music", "battle_music", "is_isolated", "is_inn", "can_ride_chocobo", "can_stealth", "is_instance_raid", "load_nav_mesh"
+    "id", "zone_name", "place_name", "region_id", "class_path", "day_music", "night_music", "battle_music", "is_isolated", "is_inn", "can_ride_chocobo", "can_stealth", "is_instance_raid", "load_nav_mesh", "is_ward"
 };
 const std::vector<std::string> kZonePrivateAreaColumns = {
     "id", "parent_zone_id", "class_path", "private_area_name", "private_area_type", "day_music", "night_music", "battle_music"
@@ -260,7 +260,7 @@ void EnqueueGatheringActorClasses(FakeDatabase& db)
 
 const std::vector<std::string> kMobSkillListColumns  = { "skill_list_id", "skill_id" };
 const std::vector<std::string> kBattleCommandColumns = {
-    "id", "class_job", "level", "tp_cost", "recast_time", "cast_time", "cast_type", "battle_animation", "animation_duration", "num_hits", "position_bonus", "aoe_type", "aoe_range", "aoe_min_range", "aoe_cone_angle", "aoe_rotate_angle", "aoe_target", "command_type", "action_type", "action_property", "base_potency", "mp_cost", "range", "min_range", "range_height", "range_width", "is_ranged", "status_id", "status_duration", "main_target", "valid_target", "status_chance", "accuracy_mod", "combo_id1", "combo_id2", "combo_step", "proc_requirement"
+    "id", "class_job", "level", "tp_cost", "recast_time", "cast_time", "cast_type", "battle_animation", "animation_duration", "num_hits", "position_bonus", "aoe_type", "aoe_range", "aoe_min_range", "aoe_cone_angle", "aoe_rotate_angle", "aoe_target", "command_type", "action_type", "action_property", "base_potency", "mp_cost", "range", "min_range", "best_range", "range_height", "range_width", "is_ranged", "status_id", "status_duration", "main_target", "valid_target", "status_chance", "accuracy_mod", "combo_id1", "combo_id2", "combo_step", "proc_requirement"
 };
 
 const std::vector<std::string> kAppearanceColumns = {
@@ -384,7 +384,7 @@ Row MakeZoneDefinitionRow(
     std::string   classPath)
 {
     return Row{
-        static_cast<std::int64_t>(id), std::move(zoneName), std::string(), static_cast<std::int64_t>(regionId), std::move(classPath), static_cast<std::int64_t>(60), static_cast<std::int64_t>(61), static_cast<std::int64_t>(21), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(1), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0)
+        static_cast<std::int64_t>(id), std::move(zoneName), std::string(), static_cast<std::int64_t>(regionId), std::move(classPath), static_cast<std::int64_t>(60), static_cast<std::int64_t>(61), static_cast<std::int64_t>(21), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(1), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0)
     };
 }
 
@@ -726,8 +726,8 @@ void TestEngineComposesDbRuntime(bool includeSkin = true, const std::filesystem:
     EnqueueStatusEffects(fake.db, seedStatusEffects);
     fake.db.enqueueSelect(
         kBattleCommandColumns,
-        { Row{ static_cast<std::int64_t>(kProvokeCommandId), static_cast<std::int64_t>(4), static_cast<std::int64_t>(14), static_cast<std::int64_t>(0), static_cast<std::int64_t>(30), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(234889816), static_cast<std::int64_t>(0), static_cast<std::int64_t>(1), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), 0.0, 0.0, 0.0, static_cast<std::int64_t>(0), static_cast<std::int64_t>(3), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(100), static_cast<std::int64_t>(0), static_cast<std::int64_t>(15), static_cast<std::int64_t>(0), static_cast<std::int64_t>(10), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(223034), static_cast<std::int64_t>(30), static_cast<std::int64_t>(768), static_cast<std::int64_t>(0), 0.0, 0.0, static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0) },
-          Row{ static_cast<std::int64_t>(kUnregisteredCommandId), static_cast<std::int64_t>(1), static_cast<std::int64_t>(1), static_cast<std::int64_t>(100), static_cast<std::int64_t>(5), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(4096), static_cast<std::int64_t>(0), static_cast<std::int64_t>(1), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), 0.0, 0.0, 0.0, static_cast<std::int64_t>(0), static_cast<std::int64_t>(3), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(100), static_cast<std::int64_t>(0), static_cast<std::int64_t>(5), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(768), static_cast<std::int64_t>(0), 0.0, 0.0, static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0) } });
+        { Row{ static_cast<std::int64_t>(kProvokeCommandId), static_cast<std::int64_t>(4), static_cast<std::int64_t>(14), static_cast<std::int64_t>(0), static_cast<std::int64_t>(30), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(234889816), static_cast<std::int64_t>(0), static_cast<std::int64_t>(1), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), 0.0, 0.0, 0.0, static_cast<std::int64_t>(0), static_cast<std::int64_t>(3), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(100), static_cast<std::int64_t>(0), static_cast<std::int64_t>(15), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(10), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(223034), static_cast<std::int64_t>(30), static_cast<std::int64_t>(768), static_cast<std::int64_t>(0), 0.0, 0.0, static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0) },
+          Row{ static_cast<std::int64_t>(kUnregisteredCommandId), static_cast<std::int64_t>(1), static_cast<std::int64_t>(1), static_cast<std::int64_t>(100), static_cast<std::int64_t>(5), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(4096), static_cast<std::int64_t>(0), static_cast<std::int64_t>(1), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), 0.0, 0.0, 0.0, static_cast<std::int64_t>(0), static_cast<std::int64_t>(3), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(100), static_cast<std::int64_t>(0), static_cast<std::int64_t>(5), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(768), static_cast<std::int64_t>(0), 0.0, 0.0, static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0) } });
     for (int owner = 0; owner < 3; ++owner)
     {
         fake.db.enqueueSelect(kBattleCommandColumns, {});
@@ -878,7 +878,7 @@ TEST_CASE("Engine spawns actors for every owned zone", "[map][map-engine-db-init
     EnqueueStatusEffects(fake.db);
     fake.db.enqueueSelect(
         kBattleCommandColumns,
-        { Row{ static_cast<std::int64_t>(kUnregisteredCommandId), static_cast<std::int64_t>(1), static_cast<std::int64_t>(1), static_cast<std::int64_t>(100), static_cast<std::int64_t>(5), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(4096), static_cast<std::int64_t>(0), static_cast<std::int64_t>(1), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), 0.0, 0.0, 0.0, static_cast<std::int64_t>(0), static_cast<std::int64_t>(3), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(100), static_cast<std::int64_t>(0), static_cast<std::int64_t>(5), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(768), static_cast<std::int64_t>(0), 0.0, 0.0, static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0) } });
+        { Row{ static_cast<std::int64_t>(kUnregisteredCommandId), static_cast<std::int64_t>(1), static_cast<std::int64_t>(1), static_cast<std::int64_t>(100), static_cast<std::int64_t>(5), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(4096), static_cast<std::int64_t>(0), static_cast<std::int64_t>(1), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), 0.0, 0.0, 0.0, static_cast<std::int64_t>(0), static_cast<std::int64_t>(3), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(100), static_cast<std::int64_t>(0), static_cast<std::int64_t>(5), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(768), static_cast<std::int64_t>(0), 0.0, 0.0, static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0) } });
     for (int owner = 0; owner < 3; ++owner)
     {
         fake.db.enqueueSelect(kBattleCommandColumns, {});
@@ -942,7 +942,7 @@ TEST_CASE("Selected mob rows load with level bounds", "[map][map-engine-db-init]
 {
     const bahamut::map::data::Population population = bahamut::map::data::LoadMobPopulation(bahamut::test::ProductionMapStaticData()->items);
     const auto                           loaded     = bahamut::map::QueryAmbientMobs{ population }.GetAmbientMobRows();
-    BAHAMUT_REQUIRE((loaded.Succeeded() && loaded.rows.size() == 7169U), "the selected ambient mob set should load without row loss");
+    BAHAMUT_REQUIRE((loaded.Succeeded() && loaded.rows.size() == 7170U), "the selected ambient mob set should load without row loss");
     const auto spawns = bahamut::map::BuildAmbientMobSpawns(
         loaded.rows, {}, bahamut::test::ProductionZoneRegistry());
     BAHAMUT_REQUIRE(spawns.size() == loaded.rows.size(), "every selected ambient row should project to a runtime spawn");

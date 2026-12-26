@@ -2,6 +2,7 @@
 #include "actor/character_persistence.h"
 #include "ai/helpers/target_find.h"
 #include "fixtures/map_engine_test_access.h"
+#include "harness/achievement_categories.h"
 #include "harness/behest_harness.h"
 #include "harness/character_interface_database.h"
 #include "harness/level_growth_harness.h"
@@ -158,6 +159,27 @@ std::uint32_t GilOf(bahamut::test::BehestHarness& fixture, std::uint32_t session
         }
     }
     return gil;
+}
+
+// The session's loot list item ids, live.
+std::vector<std::uint32_t> ListedLoot(bahamut::test::BehestHarness& fixture, std::uint32_t sessionId)
+{
+    const auto* session = fixture.app.Runtime().Sessions().GetSession(sessionId);
+    REQUIRE((session && session->character));
+    fixture.app.TrackRuntimeItemIdsForCleanup(sessionId);
+    std::vector<std::uint32_t> ids;
+    for (const auto& package : session->character->itemPackages)
+    {
+        if (package.packageId != bahamut::map::kCharacterItemPackageLoot)
+        {
+            continue;
+        }
+        for (const auto& item : package.items)
+        {
+            ids.push_back(item.itemId);
+        }
+    }
+    return ids;
 }
 
 using PropertyValue  = std::pair<std::uint32_t, std::uint32_t>;
@@ -857,6 +879,11 @@ TEST_CASE("Behest targets roll their species' content drops for the roster only"
     const auto drops = std::make_shared<const bahamut::map::data::mobs::LootDefinition>(
         bahamut::map::data::mobs::LootDefinition{ { { 10007005U, 1U, 100.0 } } });
     runtime.SetContentMobDrops({ { 2205702U, drops } });
+    // The last candidate would be the non-roster member.
+    runtime.SetLootListRecipientDraw([](std::size_t count)
+                                     {
+                                         return count - 1U;
+                                     });
     unsigned draws = 0U;
     runtime.SetNormalLootDraw([&draws]
                               {
@@ -872,22 +899,11 @@ TEST_CASE("Behest targets roll their species' content drops for the roster only"
         REQUIRE(runtime.Mobs().Get(target));
         CHECK(runtime.Mobs().Get(target)->loot == drops);
     }
-    static_cast<void>(runtime.DrainPendingSessionSends(0x100));
-    static_cast<void>(runtime.DrainPendingSessionSends(0x101));
     fixture.DefeatWave();
     CHECK(draws == 2U);
-    // The party member who did not sign up is offered none of the rolled drops.
-    const auto offered = [&runtime](std::uint32_t sessionId)
-    {
-        constexpr std::string_view text  = "has been added to the loot list.";
-        const auto                 sends = runtime.DrainPendingSessionSends(sessionId);
-        return std::any_of(sends.begin(), sends.end(), [&text](const auto& packet)
-                           {
-                               return std::search(packet.payload.begin(), packet.payload.end(), text.begin(), text.end()) != packet.payload.end();
-                           });
-    };
-    CHECK(offered(0x100));
-    CHECK_FALSE(offered(0x101));
+    // The party member who did not sign up is given none of the rolled drops.
+    CHECK(ListedLoot(fixture, 0x100) == std::vector<std::uint32_t>{ 10007005U, 10007005U });
+    CHECK(ListedLoot(fixture, 0x101).empty());
 }
 
 TEST_CASE("Behest targets drop for a roster killer after their claimant leaves the roster", "[map][behest][loot]")
@@ -907,6 +923,11 @@ TEST_CASE("Behest targets drop for a roster killer after their claimant leaves t
     const auto drops = std::make_shared<const bahamut::map::data::mobs::LootDefinition>(
         bahamut::map::data::mobs::LootDefinition{ { { 10007005U, 1U, 100.0 } } });
     runtime.SetContentMobDrops({ { 2205702U, drops } });
+    // The last candidate would be the non-roster member.
+    runtime.SetLootListRecipientDraw([](std::size_t count)
+                                     {
+                                         return count - 1U;
+                                     });
     unsigned draws = 0U;
     runtime.SetNormalLootDraw([&draws]
                               {
@@ -926,16 +947,10 @@ TEST_CASE("Behest targets drop for a roster killer after their claimant leaves t
     REQUIRE(runtime.Mobs().Get(target)->claim->holderActorId == claimant);
     // The claimant leaves the roster but stays in the zone, so the claim stands.
     runtime.Sessions().GetSession(0x101)->currentContentGroupId = 0;
-    static_cast<void>(runtime.DrainPendingSessionSends(0x100));
-    static_cast<void>(runtime.DrainPendingSessionSends(0x101));
     fixture.app.DamageMob(target, runtime.Sessions().GetSession(0x100)->ActorId(), 100000);
     CHECK(draws == 1U);
-    constexpr std::string_view text  = "has been added to the loot list.";
-    const auto                 sends = runtime.DrainPendingSessionSends(0x100);
-    CHECK(std::any_of(sends.begin(), sends.end(), [&text](const auto& packet)
-                      {
-                          return std::search(packet.payload.begin(), packet.payload.end(), text.begin(), text.end()) != packet.payload.end();
-                      }));
+    CHECK(ListedLoot(fixture, 0x100) == std::vector<std::uint32_t>{ 10007005U });
+    CHECK(ListedLoot(fixture, 0x101).empty());
 }
 
 TEST_CASE("Behest targets keep the drops of a species the zone places", "[map][behest][loot]")
@@ -2345,6 +2360,7 @@ TEST_CASE("Behest completion grants a region meta when its last camp lands", "[m
 {
     BehestHarness fixture;
     fixture.app.Runtime().EnableAchievementLookup();
+    bahamut::test::UnlockAchievementCategories(0x100, { 1000 });
     // Every other La Noscea camp served ten times, and Bearded Rock nine.
     std::vector<bahamut::map::AchievementProgressChange> seeded;
     for (std::uint32_t campId = 1066; campId <= 1072; ++campId)

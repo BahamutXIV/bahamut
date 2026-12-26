@@ -875,7 +875,11 @@ describe('currency and shop production paths', function()
             local entity = loadScript(
                 'scripts/actor_templates/object/ObjectBed.lua',
                 {
-                    bahamut = { actorState = bahamut.actorState },
+                    bahamut =
+                    {
+                        actorState = bahamut.actorState,
+                        innDream = { recordBedLogout = function() end },
+                    },
                     callClientFunction = function() return choice end,
                 })
             local player =
@@ -1251,6 +1255,15 @@ describe('currency and shop production paths', function()
                 refused, {}, 'commandForced', itemRef, 1000001, 12, nil, 10, 4, 25)
             assert(refused.messages[1] == bahamut.gameMessage.TRANSACTION_FAILED and refused.ended == 1,
                 'a refused Deal must send TRANSACTION_FAILED and end the event once')
+
+            local damaged = makePlayer(
+                {
+                    dealBazaarItem = function() return { applied = false, error = 'damaged' } end,
+                })
+            loadCommand('BazaarDealCommand').onEventStarted(
+                damaged, {}, 'commandForced', itemRef, 1000001, 11, nil, 10, 1, 25)
+            assert(damaged.messages[1] == bahamut.gameMessage.M25_ITEMS_LESS_THAN_MINT_CONDITION_25115 and damaged.ended == 1,
+                'a damaged listing must send the mint condition row and end the event once')
 
             local calls = 0
             local malformed = makePlayer(

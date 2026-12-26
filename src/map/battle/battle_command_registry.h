@@ -59,8 +59,10 @@ struct BattleCommandSpec
     std::uint16_t     mpCost        = 0;
     std::uint32_t     range         = 0;
     std::uint32_t     minRange      = 0;
-    std::uint32_t     rangeHeight   = 0;
-    bool              isRanged      = false;
+    // Catalog best_range: the shortest gap at which the command can open a combo.
+    std::uint32_t bestRange   = 0;
+    std::uint32_t rangeHeight = 0;
+    bool          isRanged    = false;
     // A status with main_target 31 is a self buff. Enemy commands use 768.
     std::uint32_t statusId       = 0;
     std::uint32_t statusDuration = 0;

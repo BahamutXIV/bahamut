@@ -164,6 +164,8 @@ struct CharacterCore;
 
 [[nodiscard]] MapLuaRuntimeAction MakePlayerQuitGameAction();
 
+[[nodiscard]] std::optional<MapLuaRuntimeAction> MakePlayerSetLoginDreamAction(
+    const lua::LuaCallbackTableRecordedCall& call);
 [[nodiscard]] std::optional<MapLuaRuntimeAction> MakePlayerSetMountStateAction(
     const lua::LuaCallbackTableRecordedCall& call);
 

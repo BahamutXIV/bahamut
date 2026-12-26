@@ -34,7 +34,7 @@ inline constexpr std::string_view kCharaStateAtQuicklyForAllTarget =
 // Percent rows for hash 0x0db5a5bf. The inn split is read from two captured inn arrivals.
 // xivl-captures:studies/property-stream-hash-catalog/derived/property-records.csv
 inline constexpr std::uint8_t                     kBazaarTax                             = 10;
-inline constexpr std::uint8_t                     kInnBazaarTax                          = 5;
+inline constexpr std::uint8_t                     kLowBazaarTax                          = 5;
 inline constexpr std::uint8_t                     kVisibleProperty                       = 1;
 inline constexpr std::uint16_t                    kInitialTp                             = 0;
 inline constexpr std::uint8_t                     kInitialNegotiationFlag                = 1;
@@ -170,7 +170,7 @@ inline constexpr std::array<bahamut::Command, 16> kStarterCommandIds            
     std::vector<protocol::map::SetActorPropertyValue> values;
     values.reserve(
         19 + kCharacterGeneralParameterCount + std::min(character.statusEffects.size(), protocol::map::kSetActorStatusAllCount));
-    values.push_back(ByteProperty("charaWork.eventSave.bazaarTax", facts.isInn ? kInnBazaarTax : kBazaarTax));
+    values.push_back(ByteProperty("charaWork.eventSave.bazaarTax", BazaarTaxPercent(facts.lowBazaarTax)));
     values.push_back(Float32Property("charaWork.battleSave.potencial", PlayerPotencial(character.parameters.mainSkillLevel)));
     values.push_back(ByteProperty("charaWork.property[0]", kVisibleProperty));
     values.push_back(ByteProperty("charaWork.property[1]", kVisibleProperty));
@@ -757,6 +757,11 @@ void appendPropertyGroup(
 
 } // namespace
 
+std::uint8_t BazaarTaxPercent(const bool lowBazaarTax) noexcept
+{
+    return lowBazaarTax ? kLowBazaarTax : kBazaarTax;
+}
+
 protocol::map::SetActorPropertyValue JobActionAcquiredProperty(const JobAction& action, bool learned)
 {
     // Scalar booleans use one byte: xivl-decomp:docs/script/job-action-acquisition.md.
@@ -804,12 +809,12 @@ PlayerInitPlan BuildPeerPlayerInitPlan(
     const CharacterCore&         character,
     std::uint32_t                currentUnixTimeUtc,
     const StatusEffectContainer* statusEffects,
-    bool                         isInn)
+    bool                         lowBazaarTax)
 {
     PlayerInitPlan         plan;
     PlayerInitSessionFacts facts;
     facts.statusEffects = statusEffects;
-    facts.isInn         = isInn;
+    facts.lowBazaarTax  = lowBazaarTax;
 
     std::vector<protocol::map::SetActorPropertyValue> properties;
     std::vector<PlayerInitEntryKind>                  propertyKinds;

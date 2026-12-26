@@ -524,6 +524,36 @@ TEST_CASE("Later self spawn uses the transfer position", "[map][player-spawn]")
     BAHAMUT_REQUIRE(ReadUInt16At(position, 0x26) == 1, "later self spawn should set zoning-player flag");
 }
 
+TEST_CASE("A chosen bed scene replaces the default login notice", "[map][player-spawn]")
+{
+    bahamut::map::PlayerSpawnContext context;
+    context.isInn          = true;
+    context.loginDreamCode = 1;
+    const auto plan        = bahamut::map::BuildInitialSelfPlayerSpawnPlan(MakeCharacter(), context);
+    REQUIRE(plan.Succeeded());
+    const auto dream = std::find_if(plan.entries.begin(), plan.entries.end(), [](const auto& entry)
+                                    {
+                                        return entry.kind == bahamut::map::PlayerSpawnEntryKind::SetPlayerDreamPacket;
+                                    });
+    REQUIRE(dream != plan.entries.end());
+    REQUIRE(dream->packet.has_value());
+    CHECK(dream->packet->payload[0] == 1);
+}
+
+TEST_CASE("A spawn type that never ends an arrival is not sent to the player", "[map][player-spawn]")
+{
+    for (const std::uint16_t spawnType : { std::uint16_t{ 11 }, std::uint16_t{ 14 }, std::uint16_t{ 25 } })
+    {
+        bahamut::map::PlayerSpawnContext context;
+        context.spawnType        = spawnType;
+        context.isFirstSelfSpawn = false;
+        const auto plan          = bahamut::map::BuildInitialSelfPlayerSpawnPlan(MakeCharacter(), context);
+        REQUIRE(plan.Succeeded());
+        REQUIRE(plan.entries[10].packet.has_value());
+        CHECK(ReadUInt16At(*plan.entries[10].packet, 0x24) == bahamut::protocol::map::kSetActorPositionSpawnTypeZoneDefault);
+    }
+}
+
 TEST_CASE("Initial self spawn builds conditional player-related packets", "[map][player-spawn]")
 {
     bahamut::map::CharacterCore character = MakeCharacter();

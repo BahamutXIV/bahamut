@@ -721,6 +721,7 @@ inline constexpr std::uint16_t kTradeCanceledTextId         = 25040;
 inline constexpr std::uint16_t kTradeCanceledByPlayerTextId = 25041;
 inline constexpr std::uint16_t kTradeTargetTooFarTextId     = 25042;
 inline constexpr std::uint16_t kTradeCannotReceiveTextId    = 25102;
+inline constexpr std::uint16_t kTradeDamagedItemTextId      = 25199;
 
 // Maximum player trade separation in XZ yalms.
 inline constexpr double kMaxTradeDistanceYalms = 5.0;
@@ -1064,6 +1065,17 @@ void AppendTradeOfferAddOperations(
 [[nodiscard]] CharacterNpcLinkshell* FindNpcLinkshellChat(
     CharacterCore& character,
     std::uint16_t  npcLinkshellId);
+
+// The package a loot item is stored in outside the loot list.
+[[nodiscard]] inline std::uint16_t LootDestinationPackage(std::uint32_t itemId)
+{
+    if (itemId >= 1000000U && itemId <= 1999999U)
+    {
+        return kCharacterItemPackageCurrencyCrystals;
+    }
+    return itemId >= 2000001U && itemId <= 2002048U ? kCharacterItemPackageKeyItems : kCharacterItemPackageNormal;
+}
+
 [[nodiscard]] std::optional<std::vector<std::uint8_t>> EncodeSingleNumberLuaParam(
     std::uint32_t value);
 [[nodiscard]] std::optional<std::vector<std::uint8_t>> EncodeTwoNumberLuaParams(
@@ -1078,6 +1090,11 @@ void AppendTradeOfferAddOperations(
     std::uint32_t first,
     std::uint32_t second,
     std::uint32_t third);
+[[nodiscard]] std::optional<std::vector<std::uint8_t>> EncodeThreeNumberAndActorLuaParams(
+    std::uint32_t first,
+    std::uint32_t second,
+    std::uint32_t third,
+    std::uint32_t actorId);
 [[nodiscard]] bool FirstReturnValueIsTrue(
     const MapLuaRuntimeStatus& status);
 [[nodiscard]] bool AppendQuestCompletionDataPacket(

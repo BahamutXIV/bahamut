@@ -45,8 +45,9 @@ namespace
     std::optional<bool>          canStealth     = ReadBool(rset, "can_stealth");
     std::optional<bool>          isInstanceRaid = ReadBool(rset, "is_instance_raid");
     std::optional<bool>          loadNavMesh    = ReadBool(rset, "load_nav_mesh");
+    std::optional<bool>          isWard         = ReadBool(rset, "is_ward");
 
-    if (!regionId.has_value() || !dayMusic.has_value() || !nightMusic.has_value() || !battleMusic.has_value() || !isIsolated.has_value() || !isInn.has_value() || !canRideChocobo.has_value() || !canStealth.has_value() || !isInstanceRaid.has_value() || !loadNavMesh.has_value())
+    if (!regionId.has_value() || !dayMusic.has_value() || !nightMusic.has_value() || !battleMusic.has_value() || !isIsolated.has_value() || !isInn.has_value() || !canRideChocobo.has_value() || !canStealth.has_value() || !isInstanceRaid.has_value() || !loadNavMesh.has_value() || !isWard.has_value())
     {
         return std::nullopt;
     }
@@ -65,7 +66,8 @@ namespace
         *canRideChocobo,
         *canStealth,
         *isInstanceRaid,
-        *loadNavMesh
+        *loadNavMesh,
+        *isWard
     };
 }
 

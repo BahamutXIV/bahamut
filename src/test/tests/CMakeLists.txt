@@ -192,6 +192,7 @@ set(BAHAMUT_NATIVE_TEST_SOURCES
     map/behest_tests.cpp
     map/map_runtime_tests_ally.cpp
     map/map_runtime_tests_content.cpp
+    map/map_runtime_tests_achievement_npc.cpp
     map/map_runtime_tests_caravan.cpp
     map/map_runtime_tests_content_party.cpp
     map/map_runtime_tests_director.cpp
@@ -204,7 +205,6 @@ set(BAHAMUT_NATIVE_TEST_SOURCES
     map/map_runtime_tests_login.cpp
     map/map_runtime_tests_lord_errant_capture.cpp
     map/map_runtime_tests_mob.cpp
-    map/party_loot_tests.cpp
     map/map_runtime_tests_quest.cpp
     map/map_runtime_tests_quest_gate.cpp
     map/map_admission_barrier_tests.cpp

@@ -70,11 +70,27 @@ using runtime_detail::AppendNpcChantClear;
 using runtime_detail::AppendWeaponStateFlushCompanions;
 using runtime_detail::CastChantId;
 using runtime_detail::GetCombatModifier;
+using runtime_detail::kEnmityIndicatorPendingResend;
 using runtime_detail::kWeaponStateFlushAnimX01;
 using runtime_detail::SpellCastChantId;
 
 namespace
 {
+
+// The viewer's icon was cleared while the mob may still hold them, so the next mob tick sends it again.
+void ResendEnmityIndicator(MobRegistry& mobs, std::uint32_t mobActorId, std::uint32_t characterId)
+{
+    MobState* mob = mobs.Find(mobActorId);
+    if (mob == nullptr)
+    {
+        return;
+    }
+    const auto cached = mob->enmityIndicators.find(characterId);
+    if (cached != mob->enmityIndicators.end())
+    {
+        cached->second.second = kEnmityIndicatorPendingResend;
+    }
+}
 
 [[nodiscard]] std::optional<std::uint16_t> resolveCommandRefusalTextId(
     MapCastBattleCommandError error) noexcept;
@@ -1746,6 +1762,9 @@ MapBattleCommandTickResult MapRuntime::ResolveWeaponSkillOrAbility(
                 dispatchStats.targetStatusEffects.assign(
                     target->statusEffects.Effects().begin(), target->statusEffects.Effects().end());
                 dispatchStats.targetElementalAffinity = data::FindMobRaceAffinity(target->mobRaceId).multipliers;
+                dispatchStats.targetHasSourceEnmity =
+                    target->enmity.EnmityForEntity(prevRequest.sourceActorId).value_or(0.0) > 0.0;
+                dispatchStats.targetIsAttackingSource = target->enmity.TopTarget() == prevRequest.sourceActorId;
                 for (std::size_t index = 0; index < dispatchStats.targetAilmentResistance.size(); ++index)
                 {
                     dispatchStats.targetAilmentResistance[index] = GetMobModifier(
@@ -2774,7 +2793,7 @@ MapBattleCommandTickResult MapRuntime::ResolveWeaponSkillOrAbility(
                             });
             const bool opensCombo =
                 landed && comboSession->Hp() > 0U && spec.has_value() && spec->comboStep > 0 && (spec->comboId1 != 0U || spec->comboId2 != 0U) &&
-                (spec->comboStep == 1 || comboNow);
+                (spec->comboStep == 1 || comboNow) && prevRequest.comboDistanceMet;
 
             const auto         comboStatusId = static_cast<std::uint32_t>(bahamut::StatusEffect::Combo);
             EventRuntimeResult comboResult =
@@ -3926,6 +3945,7 @@ MapCastBattleCommandResult MapRuntime::AdmitBattleCommand(
         return result;
     }
 
+    bool comboDistanceMet = true;
     if (spec->range > 0U)
     {
         // Player and mob targets use the same range and height validation.
@@ -3949,6 +3969,7 @@ MapCastBattleCommandResult MapRuntime::AdmitBattleCommand(
                 session->character->id, casterPosition, effectiveTargetActorId, *targetPosition);
             const double factor     = resonanceRangeFactor(session->statusEffects, spec->commandType, nowMillis);
             const double halfHeight = static_cast<double>(spec->rangeHeight) * factor / 2.0;
+            comboDistanceMet        = spec->bestRange == 0U || gap >= static_cast<double>(spec->bestRange);
 
             if (gap > static_cast<double>(spec->range) * factor)
             {
@@ -4119,6 +4140,7 @@ MapCastBattleCommandResult MapRuntime::AdmitBattleCommand(
     request.scriptName          = spec->scriptName;
     request.enmityCutMax        = spec->enmityCutMax;
     request.partyEnmity         = spec->partyEnmity;
+    request.comboDistanceMet    = comboDistanceMet;
     request.effectiveMpQuote    = effectiveMpQuote;
     request.parsimonyGeneration = parsimonyGeneration;
     request.nominalTpQuote      = nominalTpQuote;
@@ -4785,7 +4807,7 @@ EventRuntimeResult MapRuntime::DisengagePlayer(std::uint32_t sessionId)
             protocol::map::BuildSetEnmityIndicatorPacket(
                 priorTarget,
                 protocol::map::kSetEnmityIndicatorNoTarget,
-                0);
+                protocol::map::kSetEnmityIndicatorAmountLocked);
         std::optional<protocol::SubPacket> resetHead =
             protocol::map::BuildResetHeadPacket(priorTarget);
         if (!enmityClear.has_value() || !resetHead.has_value())
@@ -4796,6 +4818,7 @@ EventRuntimeResult MapRuntime::DisengagePlayer(std::uint32_t sessionId)
 
         result.clientSends.push_back(std::move(*enmityClear));
         result.clientSends.push_back(std::move(*resetHead));
+        ResendEnmityIndicator(mobs_, priorTarget, character.id);
     }
 
     return result;
@@ -4879,7 +4902,7 @@ EventRuntimeResult MapRuntime::SetPlayerBattleMode(
                 protocol::map::BuildSetEnmityIndicatorPacket(
                     priorTarget,
                     protocol::map::kSetEnmityIndicatorNoTarget,
-                    0);
+                    protocol::map::kSetEnmityIndicatorAmountLocked);
             std::optional<protocol::SubPacket> resetHead =
                 protocol::map::BuildResetHeadPacket(priorTarget);
             if (!enmityClear.has_value() || !resetHead.has_value())
@@ -4890,6 +4913,7 @@ EventRuntimeResult MapRuntime::SetPlayerBattleMode(
 
             result.clientSends.push_back(std::move(*enmityClear));
             result.clientSends.push_back(std::move(*resetHead));
+            ResendEnmityIndicator(mobs_, priorTarget, character.id);
         }
 
         return result;

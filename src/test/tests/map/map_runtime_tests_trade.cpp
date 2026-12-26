@@ -718,7 +718,7 @@ TEST_CASE("Map runtime trade moves complete stack identity and modifiers", "[map
     BAHAMUT_REQUIRE(!hostStillOwnsSource, "complete-stack trade should detach the source from the offering owner");
 }
 
-TEST_CASE("Map runtime trade delivers gear repaired while offered", "[map][map-runtime-trade]")
+TEST_CASE("Map runtime trade refuses worn gear until it is repaired", "[map][map-runtime-trade]")
 {
     // Slot 0 is worn, bonded gear. Slot 1 is its single repair material.
     bahamut::map::CharacterCore hostCharacter  = MakeCharacterWithTwoNormalItems();
@@ -766,7 +766,14 @@ TEST_CASE("Map runtime trade delivers gear repaired while offered", "[map][map-r
     }
 
     REQUIRE(runtime.Inventory().StartTradeTransaction(0x8000000000000042ULL, 0x100, 0x200).Succeeded());
-    REQUIRE(runtime.Inventory().AddTradeItem(0x100, 0, bahamut::map::kCharacterItemPackageNormal, 0, 1).Succeeded());
+    static_cast<void>(runtime.ProcessDrainPendingSends(0x200));
+    const bahamut::map::EventRuntimeResult refused =
+        runtime.Inventory().AddTradeItem(0x100, 0, bahamut::map::kCharacterItemPackageNormal, 0, 1);
+    REQUIRE(refused.Succeeded());
+    CHECK(refused.clientSends.size() == 1);
+    CHECK(bahamut::test::CountGameMessages(refused.clientSends, 25199) == 1);
+    CHECK_FALSE(runtime.Inventory().GetTradeTransaction(0x100)->offeringPackage.slots[0].has_value());
+    CHECK(runtime.ProcessDrainPendingSends(0x200).clientSends.empty());
     const bahamut::map::EventRuntimeResult repair =
         runtime.Inventory().ItemPackageRepairItem(0x100, 0x100, bahamut::map::kCharacterItemPackageNormal, 0);
     REQUIRE(repair.Succeeded());
@@ -774,7 +781,9 @@ TEST_CASE("Map runtime trade delivers gear repaired while offered", "[map][map-r
     REQUIRE(repairedRow.has_value());
     const auto& repairedPayload = repair.clientSends[*repairedRow].payload;
     CHECK(ReadUInt64At(repairedPayload, 0) == 5001);
-    CHECK(ReadUInt32At(repairedPayload, 0x1C) == 1);
+    CHECK(ReadUInt32At(repairedPayload, 0x1C) == 0);
+    REQUIRE(runtime.Inventory().AddTradeItem(0x100, 0, bahamut::map::kCharacterItemPackageNormal, 0, 1).Succeeded());
+    REQUIRE(runtime.Inventory().GetTradeTransaction(0x100)->offeringPackage.slots[0].has_value());
     REQUIRE(runtime.Inventory().AcceptTrade(0x100, true).Succeeded());
     REQUIRE(runtime.Inventory().AcceptTrade(0x200, true).Succeeded());
     static_cast<void>(runtime.ProcessDrainPendingSends(0x200));
@@ -842,6 +851,54 @@ TEST_CASE("Map runtime trade delivers gear repaired while offered", "[map][map-r
     CHECK(savedItem->modifiers->spiritbind == 0);
     CHECK(savedItem->modifiers->mainQuality == 3);
     CHECK(savedItem->modifiers->materia[0] == 0x0203);
+}
+
+TEST_CASE("Gear damaged after being offered fails the trade with nothing moved", "[map][map-runtime-trade]")
+{
+    bahamut::map::CharacterCore hostCharacter = MakeCharacterWithTwoNormalItems();
+    for (bahamut::map::CharacterItemPackage& package : hostCharacter.itemPackages)
+    {
+        if (package.packageId == bahamut::map::kCharacterItemPackageNormal)
+        {
+            package.items[0].quantity  = 1;
+            package.items[0].modifiers = bahamut::map::CharacterItemModifiers{ .durability = 500 };
+        }
+    }
+    bahamut::map::CharacterCore guestCharacter = MakeCharacter();
+    guestCharacter.id                          = 0x200;
+
+    std::vector<bahamut::test::TestChar> characterFixtures;
+    characterFixtures.push_back(bahamut::test::TestChar::Create(std::move(hostCharacter)));
+    characterFixtures.push_back(bahamut::test::TestChar::Create(std::move(guestCharacter)));
+    FakeMapLuaRuntime luaRuntime;
+    luaRuntime.itemData                         = bahamut::map::MapLuaItemEntry{ .itemId = 6001, .maxStack = 1 };
+    luaRuntime.itemData->durability             = 500;
+    bahamut::map::ZoneRegistry     zoneRegistry = MakeZoneRegistry();
+    bahamut::map::SeededMapRuntime runtime(zoneRegistry, luaRuntime);
+
+    StartHydratedSession(characterFixtures, runtime, 0x100, "Bahamut Host");
+    StartHydratedSession(characterFixtures, runtime, 0x200, "Bahamut Guest");
+
+    REQUIRE(runtime.Inventory().StartTradeTransaction(0x8000000000000042ULL, 0x100, 0x200).Succeeded());
+    REQUIRE(runtime.Inventory().AddTradeItem(0x100, 0, bahamut::map::kCharacterItemPackageNormal, 0, 1).Succeeded());
+    REQUIRE(runtime.Inventory().GetTradeTransaction(0x100)->offeringPackage.slots[0].has_value());
+    REQUIRE(runtime.Inventory().AcceptTrade(0x100, true).Succeeded());
+    REQUIRE(runtime.Inventory().AcceptTrade(0x200, true).Succeeded());
+
+    auto* host = runtime.Sessions().GetSession(0x100);
+    auto* bag  = FindCharacterItemPackage(*host->character, bahamut::map::kCharacterItemPackageNormal);
+    REQUIRE((bag != nullptr && bag->items[0].modifiers.has_value()));
+    bag->items[0].modifiers->durability = 499;
+
+    const bahamut::map::EventRuntimeResult complete = runtime.Inventory().CloseTradeTransaction(0x100);
+
+    CHECK(complete.error == bahamut::map::EventRuntimeError::DamagedItem);
+    CheckOnlyTradeEndText(complete.clientSends, 25040);
+    bag = FindCharacterItemPackage(*host->character, bahamut::map::kCharacterItemPackageNormal);
+    REQUIRE(bag != nullptr);
+    CHECK(std::ranges::find(bag->items, std::uint64_t{ 5001 }, &bahamut::map::CharacterInventoryItem::serverItemId) != bag->items.end());
+    CHECK_FALSE(runtime.Inventory().IsTrading(0x100));
+    CHECK_FALSE(runtime.Inventory().IsTrading(0x200));
 }
 
 TEST_CASE("Map runtime accepts mixed item and currency trade offer", "[map][map-runtime-trade]")
@@ -1470,7 +1527,7 @@ struct TradeRangeFixture
             const auto login = BuildLanguageCodePacket(id, 1);
             REQUIRE(login.has_value());
             REQUIRE(ProcessClientPacket(runtime, *login).Succeeded());
-            const auto ack = BuildZoneInCompletePacket(id, 1, 0);
+            const auto ack = BuildZoneInCompletePacket(id, 1);
             REQUIRE(ack.has_value());
             REQUIRE(ProcessClientPacket(runtime, *ack).Succeeded());
         }
@@ -2003,7 +2060,7 @@ TEST_CASE("Bazaar purchase preparation freezes the priced source without issuing
     MapLuaItemEntry gil;
     gil.itemId = 1000001;
     MapLuaBazaarPurchaseRequest request{ seller.id, 0x71, kCharacterItemPackageBazaar, 0, 2, 40, listing.itemId };
-    const auto                  pending = PrepareBazaarPurchase(buyer, seller, request, stock, gil);
+    const auto                  pending = PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0);
     REQUIRE(pending.pending);
     CHECK(pending.listing.serverItemId == listing.serverItemId);
     CHECK_FALSE(pending.listing.modifiers);
@@ -2020,10 +2077,10 @@ TEST_CASE("Bazaar purchase preparation freezes the priced source without issuing
     seller.itemPackages[1].items.front().modifiers->durability = 12345;
     seller.itemPackages[1].items.front().modifiers->param1     = 101;
     seller.itemPackages[1].items.front().modifiers->spiritbind = 4321;
-    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil).error == "held_modified_partial");
+    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0).error == "held_modified_partial");
     request.quantity    = 5;
     request.quotedTotal = 100;
-    const auto whole    = PrepareBazaarPurchase(buyer, seller, request, stock, gil);
+    const auto whole    = PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0);
     REQUIRE(whole.pending);
     CHECK(whole.buyerCopy.itemPackages[0].items.front().serverItemId == listing.serverItemId);
     CHECK(whole.buyerCopy.itemPackages[0].items.front().modifiers->durability == 12345);
@@ -2039,20 +2096,20 @@ TEST_CASE("Bazaar purchase preparation freezes the priced source without issuing
     seller.itemPackages[1].items.front().modifiers.reset();
     request.quantity    = 2;
     request.quotedTotal = 41;
-    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil).error == "stale_quote");
+    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0).error == "stale_quote");
     request.quotedTotal                                      = 40;
     seller.itemPackages[1].items.front().dealing->bazaarMode = 14;
-    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil).error == "held_mode");
+    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0).error == "held_mode");
     // [CL] Mode 13 prices the whole count: attached2 is the total and a partial
     // take is refused.
     seller.itemPackages[1].items.front().dealing->bazaarMode       = 13;
     seller.itemPackages[1].items.front().dealing->dealingAttached2 = 90;
-    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil).error == "invalid_listing");
+    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0).error == "invalid_listing");
     request.quantity    = 5;
     request.quotedTotal = 100;
-    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil).error == "stale_quote");
+    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0).error == "stale_quote");
     request.quotedTotal = 90;
-    const auto lot      = PrepareBazaarPurchase(buyer, seller, request, stock, gil);
+    const auto lot      = PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0);
     REQUIRE(lot.pending);
     CHECK(lot.buyerCopy.itemPackages[1].items.front().quantity == 910);
     CHECK(lot.sellerCopy.itemPackages[2].items.front().quantity == 290);
@@ -2066,16 +2123,28 @@ TEST_CASE("Bazaar purchase preparation freezes the priced source without issuing
     request.quantity                                               = 1;
     request.quotedTotal                                            = 20;
     stock.maxStack                                                 = 1;
-    const auto single                                              = PrepareBazaarPurchase(buyer, seller, request, stock, gil);
+    const auto single                                              = PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0);
     REQUIRE(single.pending);
     CHECK(single.buyerCopy.itemPackages[0].items.front().serverItemId == listing.serverItemId);
     CHECK_FALSE(single.buyerCopy.itemPackages[0].items.front().dealing);
     CHECK(single.sellerCopy.itemPackages[1].items.empty());
-    buyer.itemPackages[1].items.front().quantity = 19;
-    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil).error == "insufficient_gil");
+    // The buyer pays the listed total; the seller receives it less the tax, rounded down.
+    seller.itemPackages[1].items.front().dealing->dealingAttached2 = 509;
+    request.quotedTotal                                            = 509;
+    for (const auto& [taxPercent, proceeds] : { std::pair{ 10, 459U }, std::pair{ 5, 484U } })
+    {
+        const auto taxed = PrepareBazaarPurchase(buyer, seller, request, stock, gil, static_cast<std::uint8_t>(taxPercent));
+        REQUIRE(taxed.pending);
+        CHECK(taxed.buyerCopy.itemPackages[1].items.front().quantity == 1000 - 509);
+        CHECK(taxed.sellerCopy.itemPackages[2].items.front().quantity == 200 + proceeds);
+    }
+    seller.itemPackages[1].items.front().dealing->dealingAttached2 = 20;
+    request.quotedTotal                                            = 20;
+    buyer.itemPackages[1].items.front().quantity                   = 19;
+    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0).error == "insufficient_gil");
     buyer.itemPackages[1].items.front().quantity  = 1000;
     seller.itemPackages[2].items.front().quantity = std::numeric_limits<std::uint32_t>::max();
-    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil).error == "seller_balance_full");
+    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0).error == "seller_balance_full");
 }
 
 namespace

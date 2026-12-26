@@ -573,6 +573,12 @@ struct CharacterInventoryItem
     bool exclusive = false;
 };
 
+// Below full condition. Items without catalog durability never wear.
+[[nodiscard]] inline bool IsDamagedGear(const CharacterInventoryItem& item, std::uint32_t catalogDurability)
+{
+    return catalogDurability > 0 && item.modifiers.has_value() && item.modifiers->durability < catalogDurability;
+}
+
 enum class ItemChangeKind
 {
     AddItem,

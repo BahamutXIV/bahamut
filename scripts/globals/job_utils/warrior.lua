@@ -22,7 +22,7 @@ function bahamut.jobUtils.warrior.applyAntagonizeGearBonus(caster, params)
 end
 
 function bahamut.jobUtils.warrior.applyCollusionGearBonus(caster, params)
-    if caster.hasItemEquippedInSlot(bahamut.item.GALLANT_SURCOAT, 13) then
+    if caster.hasItemEquippedInSlot(bahamut.item.FIGHTERS_GAUNTLETS, bahamut.equipmentSlot.HANDS) then
         params.recastTimeMs = params.recastTimeMs - 10000
     end
 end

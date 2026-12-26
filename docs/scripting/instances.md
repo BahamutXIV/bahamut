@@ -101,10 +101,10 @@ to each player who opens it. It also holds two different weapons drawn at the
 clear from the definition's `lootSet` (`ifrit` or `garuda`). Each open calls
 `player:releaseCofferLoot(itemIds)`. The map releases a coffer's loot once,
 through the normal loot path a mob drop takes. In a confirmed party the items
-go to the treasure pool for the members in the area and in range of the coffer.
-Solo they go straight to the opener. Later opens release nothing. While the
-opener's party is unconfirmed by world, the open releases nothing and the next
-open tries again. The exit asks `askExit` and warps out only the
+go to loot lists, each to one random member in the area and in range of the
+coffer. Solo they go to the opener's loot list. While the opener's party is
+unconfirmed by world, they are dealt in turn among the members in the area.
+Later opens release nothing. The exit asks `askExit` and warps out only the
 player who answers Yes. The owner gets `clearEvent` first. Sixty seconds after
 the win the owner's notice event finishes the area, which returns the
 participants still inside, and warps the owner if the owner is still there.

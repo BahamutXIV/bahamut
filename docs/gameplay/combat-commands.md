@@ -599,6 +599,15 @@ follow-up pays its normal TP and MP quote. The published
 `comboCostBonusRate` is 1 when a follow-up is a weaponskill or ranged skill and
 0 otherwise, so the client shows a spell follow-up at its full cost.
 
+Heavy Shot and Piercing Arrow open a combo only when the gap to the target at
+cast admission is at least the catalog `best_range` of 8 yalms. A closer shot
+still resolves and removes a held Combo status.
+
+Some stuns depend on the target or the chain. Shoulder Tackle stuns only when
+a mob target holds no enmity toward a player caster. A player's Heavy Thrust
+stuns only a mob whose top enmity target is that player, and a monster's Heavy
+Thrust always rolls. Rain of Death stuns only as a combo.
+
 HP absorb emits a drain heal row. MP and TP absorb have no established
 message packet contract. Mob status writes emit a `0x0179` snapshot on the
 command channel. Player status changes reach the party roster, with nearby

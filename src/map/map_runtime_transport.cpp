@@ -1369,18 +1369,6 @@ bool MapRuntime::DrainAdmissionCharacter(std::uint32_t sessionId, CharacterSessi
     {
         return false;
     }
-    // A ranking can issue a future award even while no NormalLootRecord exists.
-    for (const auto& [id, record] : partyLoot_)
-    {
-        static_cast<void>(id);
-        if (std::any_of(record->responses.Participants().begin(), record->responses.Participants().end(), [&](const auto& member)
-                        {
-                            return member.characterId == sessionId;
-                        }))
-        {
-            return false;
-        }
-    }
     for (const auto& [id, record] : normalLoot_)
     {
         static_cast<void>(id);
@@ -1507,17 +1495,6 @@ bool MapRuntime::DrainAdmissionCharacter(std::uint32_t sessionId, CharacterSessi
         if ((record->characterId == sessionId || record->crystalCandidates.contains(sessionId) ||
              std::find(record->partyCandidates.begin(), record->partyCandidates.end(), sessionId) != record->partyCandidates.end()) &&
             record->transaction->sharedStatus->status != NormalLootStatus::Terminal)
-        {
-            return false;
-        }
-    }
-    for (const auto& [id, record] : partyLoot_)
-    {
-        static_cast<void>(id);
-        if (std::any_of(record->responses.Participants().begin(), record->responses.Participants().end(), [&](const auto& member)
-                        {
-                            return member.characterId == sessionId;
-                        }))
         {
             return false;
         }
@@ -1760,7 +1737,7 @@ bool MapRuntime::ApplyZoneInCompleteReestablish(
     // for the party, whose earlier arrivals could not count this member yet.
     ReconcilePartyBonus(*session, true);
 
-    // Loot-list items never survive a zone change or relog [DESIGN].
+    // A zone change or login moves what fits out of the loot list and discards the rest.
     lootListClearPending_.insert(session->ActorId());
     if (ClearLootList(session->ActorId()))
     {
@@ -1831,11 +1808,6 @@ bool MapRuntime::ApplyZoneInCompleteReestablish(
     }
 
     zoneInCompleteReestablishedArrivalCount_[event.sessionId] = session->zoneInArrivalCount;
-    partyLootPublished_.erase(session->ActorId());
-    if (HasPartyLootView(session->ActorId()))
-    {
-        PublishPartyLoot(session->ActorId(), true);
-    }
     return true;
 }
 
@@ -2052,7 +2024,7 @@ bool MapRuntime::ApplyZoneInIntent(
     initFacts.hasUnspentBonusPoints = HasUnspentBonusPoints(*session);
     initFacts.statusEffects         = &session->statusEffects;
     const ZoneDefinition* initZone  = zoneRegistry_.GetZone(plan.zoneId);
-    initFacts.isInn                 = initZone != nullptr && initZone->isInn;
+    initFacts.lowBazaarTax          = initZone != nullptr && (initZone->isInn || initZone->isWard);
     if (character != nullptr)
     {
         initFacts.learnedCommandIds = LearnedCommandIds(*character);

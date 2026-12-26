@@ -39,7 +39,6 @@
 #include "mob/mob_skill_list.h"
 #include "mob/mob_spell_list.h"
 #include "mob/mob_state_machine.h"
-#include "mob/party_loot.h"
 #include "navigation/navmesh_loader.h"
 #include "protocol/game/s2c/0x0137_set_actor_property.h"
 #include "protocol/game/s2c/command_results.h"
@@ -969,10 +968,7 @@ public:
     [[nodiscard]] std::string NormalLootReceiptName(std::uint32_t mobActorId, std::uint64_t generation) const;
     void                      RetryNormalLoot();
     [[nodiscard]] std::size_t PendingNormalLootCount() const noexcept;
-    void                      SetPartyLootLotDraw(std::function<std::uint16_t()> draw);
-    void                      TickPartyLoot(std::uint64_t nowMillis);
-    [[nodiscard]] std::size_t PendingPartyLootCount() const noexcept;
-    // Picks the index of an expired loot-list item's recipient among count candidates.
+    // Picks the index of the recipient among count candidates, for a party drop and an expired loot-list item.
     void                      SetLootListRecipientDraw(std::function<std::size_t(std::size_t)> draw);
     void                      TickLootList(std::uint64_t nowMillis);
     [[nodiscard]] std::size_t PendingLootListCount() const noexcept;
@@ -1285,6 +1281,17 @@ private:
         MapSession&                                session,
         std::span<const AchievementProgressChange> changes,
         std::vector<protocol::SubPacket>&          sends);
+    // True when this call unlocked the category, false when it already was.
+    [[nodiscard]] std::optional<bool> UnlockAchievementCategory(
+        MapSession&                       session,
+        std::uint32_t                     categoryId,
+        std::vector<protocol::SubPacket>& sends);
+    // A table of achievementId and itemId once granted, false when the bag
+    // cannot take the item, nil when there is nothing to grant.
+    [[nodiscard]] lua::LuaHandleValue ClaimAchievementReward(
+        MapSession&                       session,
+        std::uint32_t                     categoryId,
+        std::vector<protocol::SubPacket>& sends);
     // Appends the saved points and lists, then one notice per earned id, all
     // addressed to the session. False when a packet could not be built.
     [[nodiscard]] bool PublishEarnedAchievements(
@@ -1773,6 +1780,12 @@ private:
 
     [[nodiscard]] bool ApplyKickRefusal(MapRuntimeResult& result, std::uint32_t sessionId);
     [[nodiscard]] bool ApplyPushAdmission(MapRuntimeResult& result, std::uint32_t sessionId);
+    [[nodiscard]] bool ApplyEventEndRequest(MapRuntimeResult& result, std::uint32_t sessionId);
+    [[nodiscard]] bool ArmRefusedGuildleveNotice(
+        MapRuntimeResult& result,
+        MapSession&       session,
+        std::uint8_t      kind,
+        std::string_view  eventName);
     [[nodiscard]] bool ApplyLuaEventStarted(
         MapRuntimeResult& result,
         std::uint32_t     sessionId,
@@ -3229,8 +3242,18 @@ private:
         bool                                              partyAward      = false;
         bool                                              lootListAward   = false;
         std::uint8_t                                      quality         = 1U;
-        LootListArea                                      lootListArea;
-        std::vector<std::uint32_t>                        lootListCandidates;
+
+        // The party line a shared grant sends in place of the obtain lines.
+        enum class Announcement : std::uint8_t
+        {
+            None,
+            PartyList,
+            PartyCrystal
+        };
+        Announcement               announcement    = Announcement::None;
+        std::uint32_t              creditedActorId = 0U;
+        LootListArea               lootListArea;
+        std::vector<std::uint32_t> lootListCandidates;
         // A raid coffer fills the opener's loot list (package 4), held items included.
         bool                                   toLootList  = false;
         std::uint8_t                           brokenParts = 0U;
@@ -3294,48 +3317,14 @@ private:
     // Pre-EXP predicates survive reward callbacks until loot capture consumes them.
     std::unordered_map<std::uint32_t, PartyCrystalEligibility> partyCrystalEligibility_;
 
-    struct PartyLootRecord
-    {
-        struct Presentation
-        {
-            std::uint32_t sessionId       = 0U;
-            std::uint64_t mapGeneration   = 0U;
-            std::uint64_t worldGeneration = 0U;
-            std::uint64_t identity        = 0U;
-        };
-
-        std::uint64_t                                   groupId = 0U;
-        data::mobs::LootDrop                            drop;
-        std::string                                     itemName;
-        PartyLootResponses                              responses{ {}, 0U };
-        std::size_t                                     nextCandidate = 0U;
-        bool                                            settling      = false;
-        std::shared_ptr<NormalLootRecord>               award;
-        std::unordered_map<std::uint32_t, Presentation> presentations;
-    };
-
-    void                                                                                  CreatePartyLoot(const NormalLootRecord& source);
-    [[nodiscard]] static bool                                                             HoldsPartyLootSlot(const PartyLootRecord& record, const PartyLootParticipant& member);
-    [[nodiscard]] bool                                                                    HasPartyLootView(std::uint32_t characterId) const;
-    [[nodiscard]] std::size_t                                                             PartyLootListedCount(const MapSession& session) const;
-    [[nodiscard]] std::vector<std::pair<std::uint64_t, std::shared_ptr<PartyLootRecord>>> HeldPartyLootOffers(std::uint32_t characterId) const;
-    [[nodiscard]] std::optional<std::uint16_t>                                            PartyLootOfferSlot(const MapSession& session, std::uint64_t recordKey) const;
-    [[nodiscard]] bool                                                                    PartyLootListExceedsCapacity(const CharacterCore& character, std::uint32_t characterId) const;
-    void                                                                                  ReconcilePartyLootViews();
-    void                                                                                  PublishPartyLoot(std::uint32_t characterId, bool replayResponse = false);
-    void                                                                                  AnnouncePartyLoot(const PartyLootRecord& record, const std::string& message);
-    void                                                                                  ReconcilePartyLootMembership(const bahamut::ipc::PartySync& message);
-    [[nodiscard]] bool                                                                    ApplyPartyLootCommand(MapRuntimeResult& result, MapSession& session, const MapLuaRuntimeParamDecodeResult& input);
-    [[nodiscard]] bool                                                                    ApplyLootListTransfer(MapRuntimeResult& result, MapSession& session, const MapLuaRuntimeParamDecodeResult& input);
-    [[nodiscard]] std::optional<MapRuntimeResult>                                         ProcessPartyLootPackageRequest(const protocol::SubPacket& packet);
-    [[nodiscard]] std::vector<protocol::SubPacket>                                        PartyLootPackets(const MapSession& session);
-    [[nodiscard]] bool                                                                    PartyLootExclusiveBlocked(std::uint32_t characterId, std::uint32_t itemId) const;
-    std::unordered_map<std::uint64_t, std::shared_ptr<PartyLootRecord>>                   partyLoot_;
-    std::function<std::uint16_t()>                                                        partyLootLotDraw_;
-    // Rows the client last received in the loot package: listed ids, then offer identities.
-    std::unordered_map<std::uint32_t, std::vector<std::uint64_t>> partyLootPublished_;
-    std::uint64_t                                                 partyLootSequence_             = 0U;
-    std::uint64_t                                                 partyLootPresentationSequence_ = 0U;
+    void CreatePartyLoot(const NormalLootRecord& source);
+    void AnnouncePartyGrant(const NormalLootRecord& record);
+    // True when the listed items, unsaved list grants but settling, and incoming rows pass the loot list's slots.
+    [[nodiscard]] bool LootListExceedsCapacity(const CharacterCore& character, std::uint32_t characterId, const NormalLootRecord* settling, std::size_t incoming = 0U) const;
+    // The one-copy rule for Rare and single-stack Exclusive items.
+    [[nodiscard]] bool LootExclusiveBlocked(std::uint32_t characterId, std::uint32_t itemId) const;
+    [[nodiscard]] bool ApplyLootListTransfer(MapRuntimeResult& result, MapSession& session, const MapLuaRuntimeParamDecodeResult& input);
+    std::uint64_t      partyLootSequence_ = 0U;
 
     struct LootListEntry
     {
@@ -3354,15 +3343,12 @@ private:
     [[nodiscard]] bool                          InLootListArea(const MapSession& session, const LootListArea& area) const;
     void                                        TrackLootListGrant(const NormalLootRecord& record, const MapSession& owner);
     [[nodiscard]] bool                          ClearLootList(std::uint32_t characterId);
-    [[nodiscard]] bool                          ObtainLootList(MapSession& owner);
     void                                        StartLootListAward(const std::shared_ptr<LootListEntry>& entry, const MapSession& recipient);
     void                                        AnnounceLootListAward(const LootListEntry& entry);
     void                                        AnnounceLootListLoss(const LootListEntry& entry);
     std::vector<std::shared_ptr<LootListEntry>> lootList_;
-    // Characters whose loot list a zone-in must still empty.
-    std::unordered_set<std::uint32_t> lootListClearPending_;
-    // Characters who left a content instance: their loot list is obtained, not dropped.
-    std::unordered_set<std::uint32_t>       lootListObtainPending_;
+    // Characters whose loot list a zone-in must still settle.
+    std::unordered_set<std::uint32_t>       lootListClearPending_;
     std::function<std::size_t(std::size_t)> lootListRecipientDraw_;
 
     // Sessions whose chocobo issuance lost its save reply, by character id.

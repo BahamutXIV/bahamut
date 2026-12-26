@@ -5,6 +5,7 @@
 #include <string_view>
 #include <vector>
 
+#include "actor/achievement_category.h"
 #include "actor/achievement_data.h"
 #include "common/db/fake_database.h"
 #include "harness/require.h"
@@ -19,16 +20,46 @@ using bahamut::db::testing::ScopedFakeDatabase;
 
 const std::vector<std::string> kProgressColumns  = { "progress", "progress_flags" };
 const std::vector<std::string> kLatestColumns    = { "achievement_id" };
-const std::vector<std::string> kCompletedColumns = { "packet_offset_id" };
+const std::vector<std::string> kCompletedColumns = { "packet_offset_id", "title_collected" };
 
 Row MakeAchievementProgressRow(std::int64_t progress, std::int64_t progressFlags)
 {
     return Row{ progress, progressFlags };
 }
 
+Row MakeCompletedRow(std::uint32_t packetOffset, bool titleCollected = false)
+{
+    return Row{ static_cast<std::int64_t>(packetOffset), std::int64_t{ titleCollected ? 1 : 0 } };
+}
+
 Row MakeSingleUInt32Row(std::uint32_t value)
 {
     return Row{ static_cast<std::int64_t>(value) };
+}
+
+TEST_CASE("Achievement ids belong to their category", "[map][achievement-query]")
+{
+    using bahamut::map::AchievementCategory;
+    CHECK(AchievementCategory(99) == 0);
+    CHECK(AchievementCategory(199) == 100);
+    CHECK(AchievementCategory(394) == 200);
+    CHECK(AchievementCategory(899) == 700);
+    CHECK(AchievementCategory(1199) == 1000);
+    CHECK(AchievementCategory(1698) == 1500);
+    CHECK(AchievementCategory(2082) == 1000);
+}
+
+TEST_CASE("A locked category offers no achievement reward", "[map][achievement-query]")
+{
+    ScopedFakeDatabase fake;
+    fake.db.enqueueSelect(kLatestColumns, { MakeSingleUInt32Row(107) });
+
+    const auto result = bahamut::map::GetUnclaimedAchievementRewards(0x100, 100);
+
+    REQUIRE(result.loaded);
+    CHECK_FALSE(result.item.has_value());
+    CHECK_FALSE(result.title.has_value());
+    CHECK(fake.db.calls.size() == 1);
 }
 
 TEST_CASE("Achievement progress query loads and maps progress", "[map][achievement-query]")
@@ -103,7 +134,7 @@ TEST_CASE("Achievement summary query loads latest and completed offsets", "[map]
 {
     ScopedFakeDatabase fake;
     fake.db.enqueueSelect(kLatestColumns, { MakeSingleUInt32Row(101), MakeSingleUInt32Row(202) });
-    fake.db.enqueueSelect(kCompletedColumns, { MakeSingleUInt32Row(0), MakeSingleUInt32Row(1023) });
+    fake.db.enqueueSelect(kCompletedColumns, { MakeCompletedRow(0), MakeCompletedRow(1023) });
 
     bahamut::map::AchievementSummaryResult result = bahamut::map::GetAchievementSummary(0x100);
 

@@ -133,6 +133,7 @@ public:
     void                                                    SetSynthesisSessionHandler(MapLuaSynthesisSessionHandler handler) override;
     void                                                    SetResourceMedicineHandler(MapLuaResourceMedicineHandler handler) override;
     void                                                    SetMateriaConversionHandler(MapLuaMateriaConversionHandler handler) override;
+    void                                                    SetMateriaMeldHandler(MapLuaMateriaMeldHandler handler) override;
     void                                                    SetArmoireHandler(MapLuaArmoireHandler handler) override;
     void                                                    SetBazaarPurchaseHandler(MapLuaBazaarPurchaseHandler handler) override;
     void                                                    SetChocoboIssuanceHandler(MapLuaChocoboIssuanceHandler handler) override;
@@ -389,6 +390,7 @@ private:
     MapLuaSynthesisSessionHandler                               synthesisSessionHandler_;
     MapLuaResourceMedicineHandler                               resourceMedicineHandler_;
     MapLuaMateriaConversionHandler                              materiaConversionHandler_;
+    MapLuaMateriaMeldHandler                                    materiaMeldHandler_;
     MapLuaArmoireHandler                                        armoireHandler_;
     MapLuaBazaarPurchaseHandler                                 bazaarPurchaseHandler_;
     MapLuaChocoboIssuanceHandler                                chocoboIssuanceHandler_;

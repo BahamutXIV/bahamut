@@ -3,7 +3,8 @@
 -----------------------------------
 
 describe('retainer market selections', function()
-    local function runSelection(mode, code, withdrawn)
+    local function runSelection(mode, code, withdrawn, dealError)
+        local messages = {}
         local calls = {}
         local replies = {}
         local steps = {}
@@ -16,7 +17,10 @@ describe('retainer market selections', function()
             end,
             dealBazaarItem = function(_self, ...)
                 calls[#calls + 1] = { ... }
-                return { applied = true }
+                return { applied = dealError == nil, error = dealError }
+            end,
+            sendGameMessage = function(_self, _speaker, _actor, message)
+                messages[#messages + 1] = message
             end,
         }
         local chunk = assert(loadfile('scripts/globals/retainer.lua'))
@@ -47,9 +51,18 @@ describe('retainer market selections', function()
         }
         setfenv(chunk, env)
         chunk()
+        env.bahamut.gameMessage = bahamut.gameMessage
+        env.bahamut.messageType = bahamut.messageType
+        env.getWorldMaster = function() return {} end
         env.bahamut.retainer.doBazaar(player, {})
-        return calls, replies, item, steps
+        return calls, replies, item, steps, messages
     end
+
+    it('reads the mint condition row for a damaged listing', function()
+        local _, replies, _, _, messages = runSelection(11, 21, nil, 'damaged')
+        assert(#replies == 1 and replies[1][2] == false)
+        assert(#messages == 1 and messages[1] == bahamut.gameMessage.M25_ITEMS_LESS_THAN_MINT_CONDITION_25115)
+    end)
 
     it('forwards sale quantity and price without converting the selected mode', function()
         for _, mode in ipairs({ 11, 12, 13 }) do
@@ -187,5 +200,48 @@ describe('retainer market selections', function()
 
     it('keeps an open trade widget through a result with no item', function()
         assert(table.concat(runTrade(1), ',') == '1,2,2,3')
+    end)
+
+    it('stores the bazaar modeling answer and passes it back', function()
+        local stored = 0
+        local writes = 0
+        local modes = {}
+        local answer
+        local player =
+        {
+            getRetainerBazaarModeling = function()
+                return stored
+            end,
+            setRetainerBazaarModeling = function(_self, mode)
+                stored = mode
+                writes = writes + 1
+            end,
+        }
+        local chunk = assert(loadfile('scripts/globals/retainer.lua'))
+        local env =
+        {
+            callClientFunction = function(_player, name, mode)
+                assert(name == 'eventTalkRetainerMannequin')
+                modes[#modes + 1] = mode
+                return answer or mode
+            end,
+        }
+        setfenv(chunk, env)
+        chunk()
+
+        local function ask(reply)
+            answer = reply
+            env.bahamut.retainer.showMannequin(player)
+        end
+
+        ask(nil) -- No while off
+        assert(writes == 0 and stored == 0)
+        ask(1)
+        assert(writes == 1 and stored == 1)
+        ask(nil) -- No while on returns 1 and writes nothing
+        assert(writes == 1 and stored == 1)
+        ask(2)
+        assert(writes == 2 and stored == 0)
+        assert(table.concat(modes, ',') == '0,0,1,1')
     end)
 end)

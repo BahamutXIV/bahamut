@@ -17,6 +17,9 @@ namespace bahamut::map
 
 class StatusEffectContainer;
 
+// The bazaar tax percent the client is told, lower in inn rooms and market wards.
+[[nodiscard]] std::uint8_t BazaarTaxPercent(bool lowBazaarTax) noexcept;
+
 struct JobAction
 {
     ClassId          jobId;
@@ -114,8 +117,8 @@ struct PlayerInitSessionFacts
     std::optional<std::uint16_t> sheetDefense;
     // Live effects behind character.statusEffects, for their end times.
     const StatusEffectContainer* statusEffects = nullptr;
-    // The character stands in an inn room zone, which lowers the shown bazaar tax.
-    bool isInn = false;
+    // The character stands in an inn room or a market ward, which lowers the shown bazaar tax.
+    bool lowBazaarTax = false;
 };
 
 [[nodiscard]] std::array<protocol::map::SetActorPropertyValue, 2> AdditionalActionProperties(
@@ -137,6 +140,6 @@ inline constexpr std::string_view kPlayerConsoleTrayTarget = "playerWork/console
     const CharacterCore&         character,
     std::uint32_t                currentUnixTimeUtc = 0,
     const StatusEffectContainer* statusEffects      = nullptr,
-    bool                         isInn              = false);
+    bool                         lowBazaarTax       = false);
 
 } // namespace bahamut::map

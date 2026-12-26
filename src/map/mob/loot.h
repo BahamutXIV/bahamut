@@ -13,6 +13,9 @@
 namespace bahamut::map
 {
 
+// Reach of a shared drop from its corpse or coffer [CALIBRATION].
+inline constexpr double kPartyLootAdmissionRange = 40.0;
+
 enum class NormalLootStatus
 {
     Unissued,

@@ -28,11 +28,13 @@ entity.onEventStarted = function(player, npc, triggerName)
     if choice == 2 then
         player:changeState(bahamut.actorState.SITTING_ONOBJ)
         player:endEvent()
+        bahamut.innDream.recordBedLogout(player)
         player:quitGame()
         return
     elseif choice == 3 then
         player:changeState(bahamut.actorState.SITTING_ONOBJ)
         player:endEvent()
+        bahamut.innDream.recordBedLogout(player)
         player:logout()
         return
     end

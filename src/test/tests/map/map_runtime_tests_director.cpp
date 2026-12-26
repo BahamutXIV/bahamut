@@ -2807,7 +2807,7 @@ TEST_CASE("Completing Gridania starter content cleans up its instance", "[map][m
         51073,
         2,
         "Gridania completion attention packet");
-    BAHAMUT_REQUIRE((result.clientSends[3].header.sourceId == ydaActorId && ReadUInt32At(result.clientSends[3].payload, 0x00) == bahamut::protocol::map::kSetEnmityIndicatorNoTarget), "Gridania completion disengage should clear the prior target's enmity gem");
+    BAHAMUT_REQUIRE((result.clientSends[3].header.sourceId == ydaActorId && ReadUInt32At(result.clientSends[3].payload, 0x00) == bahamut::protocol::map::kSetEnmityIndicatorNoTarget && ReadUInt16At(result.clientSends[3].payload, 0x04) == bahamut::protocol::map::kSetEnmityIndicatorAmountLocked), "Gridania completion disengage should clear the prior target's enmity gem");
     BAHAMUT_REQUIRE(result.clientSends[4].header.sourceId == ydaActorId, "Gridania completion disengage should reset the prior target's head tracking");
     ExpectQuestGameMessagePacket(result.clientSends[5], 25116, 110005, "Gridania completion nextPhase message");
     BAHAMUT_REQUIRE((HasOpcode(result.clientSends[6], bahamut::protocol::MapServerOpcode::RunEventFunction) && PayloadMatchesString(result.clientSends[6], 0x29, "delegateEvent") && PayloadMatchesString(result.clientSends[6], 0x54, "processEvent020_1")), "Gridania completion should send processEvent020_1 delegate event");
@@ -4341,7 +4341,7 @@ TEST_CASE("Guildleve ordered events use exact live sources and hold the terminal
     const bool          collection  = guildleveId == 10863 || guildleveId == 10864;
     const std::uint32_t zoneId      = tutorial ? 128 : collection ? 130
                                                                   : 129;
-    std::ifstream       input(tutorial ? "data/guildleves/lower_la_noscea/" + std::to_string(guildleveId) + ".yaml" : collection ? "data/guildleves/eastern_la_noscea/" + std::to_string(guildleveId) + ".yaml"
+    std::ifstream       input(tutorial ? "data/guildleves/lower_la_noscea/" + std::to_string(guildleveId) + ".yaml" : collection ? bahamut::test::CollectGuildlevePlacementPath(guildleveId)
                                                                                                                                  : "data/guildleves/western_la_noscea/" + std::to_string(guildleveId) + ".yaml");
     REQUIRE(input);
     const std::string    text((std::istreambuf_iterator<char>(input)), std::istreambuf_iterator<char>());
@@ -4390,7 +4390,11 @@ TEST_CASE("Guildleve ordered events use exact live sources and hold the terminal
     bahamut::lua::LuaHost                                     host(std::filesystem::path("scripts"));
     LuaHostMapRuntime                                         luaRuntime(host, {}, {}, items, {}, {}, {}, { entry });
     REQUIRE(luaRuntime.FindGuildleveDefinition(guildleveId));
-    sol::state_view   state(host.RawState());
+    sol::state_view state(host.RawState());
+    if (collection)
+    {
+        state["bahamut"]["guildleve"]["_byId"][guildleveId]["contentScript"] = "content/Stages";
+    }
     const sol::object sourceKey = state["bahamut"]["guildleve"]["_byId"][guildleveId]["_source"];
     REQUIRE(sourceKey.get_type() == sol::type::string);
     CHECK(sourceKey.as<std::string>() == "scripts/guildleves/regional.lua");

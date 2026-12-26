@@ -403,6 +403,25 @@ ArmResult CallEntityScope::CallRetainerBazaarArms() const
     {
         return impl_->RetainerTradeSnapshot();
     }
+    if (isPlayer && name == "getRetainerBazaarModeling")
+    {
+        // 1 on, 0 off, nil without a summoned retainer or a readable row.
+        if (!arguments.empty() || !session.currentSpawnedRetainer.has_value())
+        {
+            return LuaHandleValue();
+        }
+        const std::optional<bool> enabled = GetRetainerBazaarModeling(character->id, session.currentSpawnedRetainer->retainerId);
+        return enabled.has_value() ? LuaHandleValue(*enabled ? 1.0 : 0.0) : LuaHandleValue();
+    }
+    if (isPlayer && name == "setRetainerBazaarModeling")
+    {
+        const auto mode = arguments.size() == 1U ? AsHandleUnsigned<std::uint32_t>(arguments[0]) : std::nullopt;
+        if (!mode || *mode > 1U || !session.currentSpawnedRetainer.has_value())
+        {
+            return LuaHandleValue(false);
+        }
+        return LuaHandleValue(SetRetainerBazaarModeling(character->id, session.currentSpawnedRetainer->retainerId, *mode == 1U));
+    }
     if (isPlayer && name == "releaseRetainer")
     {
         // Releases the retainer summoned for this player; the script despawns it

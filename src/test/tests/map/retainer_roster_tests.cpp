@@ -574,6 +574,44 @@ TEST_CASE("the player handle hires and releases through the native roster", "[ma
         CHECK(fake.db.calls.empty());
     }
 
+    SECTION("bazaar modeling is read and saved for the summoned retainer only")
+    {
+        const auto invoke = [&](const char* method, std::vector<Value> arguments)
+        {
+            MapLuaDispatchContext context{ session, session.zoneId, 1, 0, {}, {}, {}, {}, std::nullopt };
+            MapLuaHandleResolver  resolver(std::move(context));
+            return resolver.CallEntityMethod(bahamut::lua::LuaEntityKey{ kCharacterId }, method, arguments);
+        };
+
+        ScopedFakeDatabase fake;
+        const auto         unsummoned = invoke("getRetainerBazaarModeling", {});
+        CHECK((!unsummoned.has_value() || unsummoned->IsNil()));
+        CHECK(fake.db.calls.empty());
+
+        RetainerMeetingRetainerState summoned;
+        summoned.retainerId            = kRetainerId;
+        session.currentSpawnedRetainer = summoned;
+
+        fake.db.enqueueSelect({ "bazaar_modeling" }, { Row{ std::int64_t{ 1 } } });
+        const auto stored = invoke("getRetainerBazaarModeling", {});
+        REQUIRE(stored.has_value());
+        CHECK(std::get<double>(stored->value) == 1.0);
+
+        fake.db.enqueueUpdate(1);
+        const auto saved = invoke("setRetainerBazaarModeling", { Value(0.0) });
+        REQUIRE(saved.has_value());
+        CHECK(std::get<bool>(saved->value));
+        REQUIRE(fake.db.calls.size() == 2);
+        CHECK(ParamAs<std::uint32_t>(fake.db.calls[1].params[0]) == 0U);
+        CHECK(ParamAs<std::uint32_t>(fake.db.calls[1].params[1]) == kRetainerId);
+        CHECK(ParamAs<std::uint32_t>(fake.db.calls[1].params[2]) == kCharacterId);
+
+        const auto rejected = invoke("setRetainerBazaarModeling", { Value(2.0) });
+        REQUIRE(rejected.has_value());
+        CHECK_FALSE(std::get<bool>(rejected->value));
+        CHECK(fake.db.calls.size() == 2);
+    }
+
     SECTION("a release removes the summoned retainer")
     {
         RetainerMeetingRetainerState summoned;

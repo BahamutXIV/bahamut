@@ -489,7 +489,7 @@ TEST_CASE("Client zone-in-complete packet round-trips through the server parser"
     BAHAMUT_REQUIRE(built->header.targetId == 0x100, "built zone-in-complete packet should target its own session id");
     BAHAMUT_REQUIRE(parsed.Succeeded(), "built zone-in-complete packet should parse");
     BAHAMUT_REQUIRE(parsed.packet->timestamp == 0x6A0565BB, "built zone-in-complete packet should round-trip the timestamp");
-    BAHAMUT_REQUIRE(parsed.packet->unknown == 0x0000010A, "built zone-in-complete packet should round-trip the unknown field");
+    BAHAMUT_REQUIRE(parsed.packet->arrivalValue == 0x0000010A, "built zone-in-complete packet should round-trip the unknown field");
 }
 
 // Golden wire vector, verbatim from a retail c2s 0x0007 sample
@@ -507,7 +507,7 @@ TEST_CASE("Client zone-in-complete packet matches the retail bytes", "[common][c
         bahamut::protocol::map::BuildZoneInCompletePacket(
             0x100,
             kRetailTimestamp,
-            bahamut::protocol::map::kZoneInCompleteRetailUnknown,
+            bahamut::protocol::map::kZoneInArrivalEndRecord,
             kRetailTimestamp);
     BAHAMUT_REQUIRE(built.has_value(), "zone-in-complete retail vector should build");
 

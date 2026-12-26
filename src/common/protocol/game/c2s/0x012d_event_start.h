@@ -12,6 +12,11 @@ namespace bahamut::protocol::map
 
 inline constexpr std::uint8_t kEventStartDiagnosticEventType = 0x7F;
 
+// Client end requests, 100 for a command and 101 for the other kinds. Neither starts an event.
+// xivl-decomp:docs/script/command-admission-records.md#end-request
+inline constexpr std::uint8_t kCommandEndRequestEventType = 100;
+inline constexpr std::uint8_t kEventEndRequestEventType   = 101;
+
 struct EventStartPacket
 {
     std::uint32_t             triggerActorId = 0;

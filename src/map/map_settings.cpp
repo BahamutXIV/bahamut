@@ -91,19 +91,9 @@ MapSettings LoadMapSettingsFromProcessSettings()
         }
         return *value;
     };
-    settings.baseSpeed    = speedSetting(kBaseSpeedKey, 50.0);
-    settings.mountSpeed   = speedSetting(kMountSpeedKey, 90.0);
-    const auto lootWindow = bahamut::settings::settingsMap.find(mainKey(kPartyLootResponseSecondsKey));
-    if (lootWindow != bahamut::settings::settingsMap.end())
-    {
-        const auto* seconds = std::get_if<double>(&lootWindow->second);
-        if (!seconds || !std::isfinite(*seconds) || std::floor(*seconds) != *seconds || *seconds < 1.0 || *seconds > 4294967295.0)
-        {
-            throw std::runtime_error("main.PARTY_LOOT_RESPONSE_SECONDS must be a positive uint32 integer");
-        }
-        settings.partyLootResponseSeconds = static_cast<std::uint32_t>(*seconds);
-    }
-    const auto phase = bahamut::settings::settingsMap.find(mainKey(kGuildleveResetUtcOffsetMinutesKey));
+    settings.baseSpeed  = speedSetting(kBaseSpeedKey, 50.0);
+    settings.mountSpeed = speedSetting(kMountSpeedKey, 90.0);
+    const auto phase    = bahamut::settings::settingsMap.find(mainKey(kGuildleveResetUtcOffsetMinutesKey));
     if (phase != bahamut::settings::settingsMap.end())
     {
         const double* minutes = std::get_if<double>(&phase->second);

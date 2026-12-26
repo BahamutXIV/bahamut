@@ -128,7 +128,7 @@ struct MapSession : public BattleEntity
     PlayerSpeedProfile       speedProfile;
     float                    speedMultiplier          = 1.0F;
     std::uint32_t            zoneInCompleteTimestamp  = 0;
-    std::int32_t             zoneInCompleteUnknown    = 0;
+    std::int32_t             zoneInArrivalValue       = 0;
     std::size_t              instanceClearCount       = 0;
     std::size_t              instanceUpdateCount      = 0;
     bool                     lastInstanceUpdateForced = false;
@@ -172,6 +172,13 @@ struct MapSession : public BattleEntity
     std::uint32_t             pushAdmissionOwner = 0;
     std::string               pushAdmissionName;
     std::vector<std::uint8_t> currentEventLuaParams;
+    // The event the client last asked the server to end.
+    std::uint32_t endRequestOwner = 0;
+    std::uint8_t  endRequestType  = 0;
+    std::string   endRequestName;
+    // The kick the client last refused, until the runtime handles it.
+    std::optional<std::uint8_t> refusedKickKind;
+    std::string                 refusedKickName;
     // Packets that must precede the event's next client function request.
     std::vector<protocol::SubPacket> leadingEventSends;
     // Maps recorded director ids to destination-zone ids.
@@ -196,7 +203,7 @@ struct MapSession : public BattleEntity
     std::optional<MapTradeTransactionState> activeTradeTransaction;
     std::uint32_t                           lastEventUpdateTriggerActor = 0;
     std::uint32_t                           lastEventUpdateServerCodes  = 0;
-    std::uint32_t                           lastEventUpdateUnknown1     = 0;
+    std::uint32_t                           lastEventUpdateKind         = 0;
     std::uint32_t                           lastEventUpdateUnknown2     = 0;
     std::uint8_t                            lastEventUpdateType         = 0;
     std::vector<std::uint8_t>               lastEventUpdateLuaParams;
@@ -204,8 +211,10 @@ struct MapSession : public BattleEntity
     // params would otherwise serve a prior event's client result.
     std::uint32_t lastEventUpdateEventOwner = 0;
     std::string   lastEventUpdateEventName;
-    std::uint32_t nextDirectorId          = 0;
-    std::uint32_t loginDirectorActorId    = 0;
+    std::uint32_t nextDirectorId       = 0;
+    std::uint32_t loginDirectorActorId = 0;
+    // The bed-logout scene chosen for this login; 0 sends the default notice.
+    std::uint8_t  loginDreamCode          = 0;
     std::uint64_t nextContentGroupId      = kFirstContentGroupId;
     std::uint64_t currentContentGroupId   = 0;
     std::uint32_t lastSeamlessBoundaryId  = 0;
@@ -604,6 +613,7 @@ struct MapSession : public BattleEntity
         std::uint32_t owner = 0;
         std::uint8_t  type  = 0;
         std::string   name;
+        std::uint8_t  teardownSelector = 0;
     };
 
     std::optional<PendingLuaFailureClose> pendingLuaFailureClose;

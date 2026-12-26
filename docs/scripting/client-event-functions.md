@@ -76,12 +76,19 @@ The active callers are
 
 ```text
 eventTalkRetainerMenu(mode, hasPossessions)     Current calls pass 1 or (false, false).
-eventTalkRetainerMannequin(mode)                Current calls pass 0.
+eventTalkRetainerMannequin(mode)                1 while bazaar modeling is on, else 0.
 eventTalkRetainerItemTrade(operationCode)       The shared helper uses 1, 2, and 3.
 eventTalkRetainerItemList(operationCode)        The shared helper uses 1, 2, and 3.
 eventReturnResult(resultCode, saved)            True when the change was saved.
 eventTalkSelectBazaarStreet(wardChoiceLimit)    The furniture caller passes 20.
 ```
+
+The mannequin method asks to disable bazaar modeling in mode `1` and returns
+`2` on Yes. In mode `0` it asks to enable and returns `1` on Yes. Any other
+answer returns the mode unchanged. The choice is stored per retainer. It does
+not change how the retainer looks.
+Source: `xivl-decomp:docs/script/retainer-menus-hire-and-transfer-gates.md`,
+"Modeling toggle".
 
 The open step returns `0` when the client could not open its widget, and the
 trade helper then skips its selection loop.
@@ -222,7 +229,8 @@ the entrance menu. The server offers twenty named districts per city and
 uses its existing single ward zone for each city. Mercantile-house choices
 `1519`, `2534`, and `3533` show the menu again because their destination is
 unbound. Source:
-`xivl-decomp:docs/actor/retainer-ward-districts.md`.
+`xivl-decomp:docs/actor/retainer-ward-districts.md`. A nil, `0` or `-3` reply
+from `eventPushChoiceAreaOrQuest` closes the menu.
 
 The caller resolves the city from the player's market ward zone when it stands
 in one, then from the actor class, so the ward exit classes shared by all three

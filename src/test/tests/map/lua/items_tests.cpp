@@ -18,7 +18,7 @@ using bahamut::db::testing::Row;
 using bahamut::db::testing::ScopedFakeDatabase;
 
 const std::vector<std::string> kColumns = {
-    "item_id", "name", "category", "max_stack", "sell_price", "is_rare", "is_exclusive", "damage_power", "damage_interval", "main_skill", "weapon_id", "equipment_id", "variant_id", "color_id", "off_hand_weapon_id", "off_hand_equipment_id", "off_hand_variant_id", "equip_point", "durability", "equipment_level", "armor_defense", "param_bonus_type5", "param_bonus_value5", "param_bonus_type6", "param_bonus_value6", "param_bonus_type7", "param_bonus_value7", "param_bonus_type8", "param_bonus_value8", "param_bonus_type9", "param_bonus_value9", "param_bonus_type10", "param_bonus_value10", "level_type", "compatibility", "equip_tribe", "repair_skill", "repair_item", "repair_item_quantity", "repair_level", "repair_license", "equipment_item_id", "kind", "materialize_table", "materia_row_id", "ammo_virtual_damage_power"
+    "item_id", "name", "category", "max_stack", "sell_price", "is_rare", "is_exclusive", "damage_power", "damage_interval", "main_skill", "weapon_id", "equipment_id", "variant_id", "color_id", "off_hand_weapon_id", "off_hand_equipment_id", "off_hand_variant_id", "equip_point", "durability", "equipment_level", "armor_defense", "param_bonus_type5", "param_bonus_value5", "param_bonus_type6", "param_bonus_value6", "param_bonus_type7", "param_bonus_value7", "param_bonus_type8", "param_bonus_value8", "param_bonus_type9", "param_bonus_value9", "param_bonus_type10", "param_bonus_value10", "level_type", "compatibility", "equip_tribe", "repair_skill", "repair_item", "repair_item_quantity", "repair_level", "repair_license", "equipment_item_id", "kind", "materialize_table", "materia_row_id", "ammo_virtual_damage_power", "param_bonus_type1", "param_bonus_value1", "param_bonus_type2", "param_bonus_value2"
 };
 
 Row MakeItemRow(
@@ -81,7 +81,11 @@ Row MakeItemRow(
         static_cast<std::int64_t>(0),
         static_cast<std::int64_t>(0),
         static_cast<std::int64_t>(0),
-        static_cast<std::int64_t>(ammoPower)
+        static_cast<std::int64_t>(ammoPower),
+        Cell{},
+        Cell{},
+        Cell{},
+        Cell{}
     };
 }
 
@@ -135,6 +139,25 @@ TEST_CASE("Items query loads bow ammo damage and zero for other rows", "[map][it
     BAHAMUT_REQUIRE((result.Succeeded() && result.entries.size() == 3), "ammo fixture rows should load");
     BAHAMUT_REQUIRE((result.entries[0].weaponDamagePower == 46U && result.entries[0].ammoVirtualDamagePower == 23U), "a bow should carry its sheet ammo damage");
     BAHAMUT_REQUIRE((result.entries[1].ammoVirtualDamagePower == 0U && result.entries[2].ammoVirtualDamagePower == 0U), "a weapon without ammo and a nonweapon should load no ammo damage");
+}
+
+TEST_CASE("Items query loads the conditional equipment pairs", "[map][items]")
+{
+    ScopedFakeDatabase fake;
+    Row                shield = MakeItemRow(4100805, "Storm Sergeant's Hoplon", "Normal/ShieldItem", 1, 1, 1, 1, 10);
+    shield[46]                = static_cast<std::int64_t>(16010);
+    shield[47]                = static_cast<std::int64_t>(1);
+    shield[48]                = static_cast<std::int64_t>(15001);
+    shield[49]                = static_cast<std::int64_t>(100);
+    fake.db.enqueueSelect(
+        kColumns,
+        { std::move(shield), MakeItemRow(4100806, "Plain Shield", "Normal/ShieldItem", 1, 1, 0, 0, 10) });
+
+    bahamut::map::ItemsResult result = bahamut::map::QueryItems{}.GetItems();
+    BAHAMUT_REQUIRE((fake.db.calls.size() == 1 && fake.db.calls[0].query.find("equipment.param_bonus_type1") != std::string::npos), "item query should select the condition pair");
+    BAHAMUT_REQUIRE((result.Succeeded() && result.entries.size() == 2), "conditional fixture rows should load");
+    BAHAMUT_REQUIRE((result.entries[0].conditionId == 16010 && result.entries[0].conditionValue == 1 && result.entries[0].conditionalParameterId == 15001 && result.entries[0].conditionalParameterValue == 100), "both conditional pairs should load");
+    BAHAMUT_REQUIRE((result.entries[1].conditionId == -1 && result.entries[1].conditionValue == 0 && result.entries[1].conditionalParameterId == -1 && result.entries[1].conditionalParameterValue == 0), "NULL conditional cells should read as no condition");
 }
 
 // The off-hand graphic columns live on item_graphics and are NULL for an item

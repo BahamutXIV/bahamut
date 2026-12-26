@@ -4,8 +4,10 @@
 #include <array>
 #include <cstdint>
 #include <filesystem>
+#include <map>
 #include <memory>
 #include <optional>
+#include <set>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -636,4 +638,125 @@ TEST_CASE("Truth filters cache buckets and depletion separately from one actor l
     CHECK_FALSE(bucket.IsRevealed(1, 100, 2));
     bucket.ClearReveal();
     CHECK(bucket.Select(1, 100, "mining", 1, false, policy, pair).size() == 2);
+}
+
+TEST_CASE("Appended gathering points keep earlier actor ids", "[map][gathering][gathering-actor-spawn]")
+{
+    const auto catalogs = bahamut::map::LoadActivityCatalogs();
+    INFO(catalogs.message);
+    REQUIRE(catalogs.Succeeded());
+    const auto& full = *catalogs.gathering;
+
+    std::vector<bahamut::map::gathering::GatheringPoint> earlier;
+    std::vector<bahamut::map::ZoneDefinition>            zones;
+    for (const auto& point : full.Points())
+    {
+        if (point.id <= 2961)
+        {
+            earlier.push_back(point);
+        }
+        if (std::none_of(zones.begin(), zones.end(), [&](const auto& zone)
+                         {
+                             return zone.id == point.zoneId;
+                         }))
+        {
+            bahamut::map::ZoneDefinition zone;
+            zone.id        = point.zoneId;
+            zone.zoneName  = "zone" + std::to_string(point.zoneId);
+            zone.placeName = zone.zoneName;
+            zone.classPath = "/Area/Zone/ZoneMaster";
+            zones.push_back(std::move(zone));
+        }
+    }
+    const bahamut::map::GatheringCatalog before(std::move(earlier), full.Pools(), full.Entries());
+    const bahamut::map::ZoneRegistry     registry = *bahamut::map::BuildZoneRegistry(zones).registry;
+
+    std::vector<bahamut::map::MapBattleNpcAppearanceEntry> appearances;
+    for (const std::uint32_t classId : kGatheringActorClassIds)
+    {
+        bahamut::map::MapBattleNpcAppearanceEntry appearance;
+        appearance.actorClassId = classId;
+        appearances.push_back(appearance);
+    }
+    const auto build = [&](const bahamut::map::GatheringCatalog& catalog)
+    {
+        return bahamut::map::BuildGatheringActorSpawn(
+            catalog, *catalogs.fishing, registry, bahamut::map::ScriptActorLookup{}, MakeActorClassCatalog(), appearances);
+    };
+    const auto oldSpawn = build(before);
+    const auto newSpawn = build(full);
+    REQUIRE(oldSpawn.Succeeded());
+    REQUIRE(newSpawn.Succeeded());
+    REQUIRE(newSpawn.bindings.size() == oldSpawn.bindings.size() + 380);
+
+    std::map<std::uint32_t, std::uint32_t> actorByPoint;
+    std::set<std::uint32_t>                actorIds;
+    std::map<std::uint32_t, std::size_t>   perZone;
+    for (const auto& binding : newSpawn.bindings)
+    {
+        CHECK(actorIds.insert(binding.actorId).second);
+        actorByPoint.emplace(binding.pointId, binding.actorId);
+        ++perZone[binding.zoneId];
+    }
+    for (const auto& binding : oldSpawn.bindings)
+    {
+        CHECK(actorByPoint[binding.pointId] == binding.actorId);
+    }
+    CHECK(perZone[150] == 429);
+    CHECK(perZone[152] == 714);
+}
+
+TEST_CASE("Treespeak harvesting selection stays within its group limit and spacing", "[map][gathering][gathering-actor-spawn]")
+{
+    using namespace bahamut::map::gathering;
+    const auto catalogs = bahamut::map::LoadActivityCatalogs();
+    INFO(catalogs.message);
+    REQUIRE(catalogs.Succeeded());
+    const NodeSelectionPolicy          policy = *catalogs.gathering->Policy();
+    std::vector<const GatheringPoint*> candidates;
+    std::size_t                        ordinary = 0;
+    for (const auto& point : catalogs.gathering->Points())
+    {
+        if (point.placeId == 2028 && point.gatheringType == "harvesting")
+        {
+            candidates.push_back(&point);
+            ordinary += !point.requiresTruth;
+        }
+    }
+    REQUIRE(ordinary == 69);
+
+    NormalNodeSelector selector(9173, []
+                                {
+                                    return 1200U;
+                                });
+    const auto         selected = selector.Select(1, 152, policy, candidates);
+    REQUIRE_FALSE(selected.empty());
+    CHECK(selected.size() <= policy.normalGroupLimit);
+    const auto isSelected = [&](const GatheringPoint* point)
+    {
+        return std::binary_search(selected.begin(), selected.end(), point->id);
+    };
+    for (const auto* point : candidates)
+    {
+        if (point->requiresTruth)
+        {
+            CHECK_FALSE(isSelected(point));
+            continue;
+        }
+        std::size_t neighbours = 0;
+        for (const auto* other : candidates)
+        {
+            neighbours += other != point && isSelected(other) &&
+                          point->DistanceSquared(other->posX, other->posZ) < policy.normalSpacing * policy.normalSpacing;
+        }
+        CAPTURE(point->id);
+        if (isSelected(point))
+        {
+            CHECK(neighbours == 0);
+        }
+        else
+        {
+            CHECK((neighbours > 0 || selected.size() == policy.normalGroupLimit));
+        }
+    }
 }

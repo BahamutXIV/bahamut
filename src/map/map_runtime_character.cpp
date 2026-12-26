@@ -1,11 +1,14 @@
 #include "map_runtime.h"
 
+#include "actor/achievement_category.h"
 #include "actor/achievement_data.h"
 #include "db/database.h"
 #include "grand_company.h"
 #include "hash/murmur2.h"
 #include "inventory/armoire.h"
+#include "inventory/item_operations.h"
 #include "inventory/item_persistence.h"
+#include "lua/map_lua_item_data.h"
 #include "map_runtime_internal.h"
 #include "map_settings.h"
 #include "player_title_selection.h"
@@ -24,6 +27,7 @@
 #include "utils/charutils.h"
 
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <optional>
 #include <span>
@@ -298,6 +302,189 @@ bool MapRuntime::UpdateAchievements(
         return false;
     }
     return PublishEarnedAchievements(session, saved, *summary.summary, sends);
+}
+
+std::optional<bool> MapRuntime::UnlockAchievementCategory(
+    MapSession&                       session,
+    std::uint32_t                     categoryId,
+    std::vector<protocol::SubPacket>& sends)
+{
+    if (!achievementLookupEnabled_ || !session.character || session.isClientless ||
+        std::find(kAchievementCategoryIds.begin(), kAchievementCategoryIds.end(), categoryId) == kAchievementCategoryIds.end() ||
+        (categoryId == kGrandCompanyAchievementCategoryId && session.character->gcCurrent == 0))
+    {
+        return std::nullopt;
+    }
+    const auto saved = SaveAchievementCategoryUnlock(session.character->id, categoryId);
+    if (!saved.save.Succeeded())
+    {
+        ShowErrorFmt("achievement category unlock failed for character {}", session.character->id);
+        return std::nullopt;
+    }
+    const bool unlocked = !saved.earnedIds.empty();
+    if (unlocked)
+    {
+        session.character->achievementPoints = saved.points;
+        const auto summary                   = GetAchievementSummary(session.character->id);
+        if (!summary.Succeeded() || !PublishEarnedAchievements(session, saved, *summary.summary, sends))
+        {
+            ShowErrorFmt("achievement category publication failed for character {}", session.character->id);
+        }
+    }
+
+    if (categoryId == kItemAchievementCategoryId)
+    {
+        // Talking while wearing a full set completes it.
+        // xivl-client-data:manifests/tables.json xtx_achievement.csv rows 501-503.
+        struct WornSet
+        {
+            std::uint32_t                achievementId;
+            std::array<std::uint32_t, 4> itemIds;
+        };
+
+        constexpr std::array<WornSet, 3>       sets{ {
+            { 501, { 8011709, 8031719, 8081209, 8090807 } },
+            { 502, { 8012201, 8030716, 8080817, 8091001 } },
+            { 503, { 8011903, 8030817, 8051016, 8090507 } },
+        } };
+        const auto&                            worn = session.character->activeEquipment.entries;
+        std::vector<AchievementProgressChange> changes;
+        for (const auto& set : sets)
+        {
+            if (std::all_of(set.itemIds.begin(), set.itemIds.end(), [&](const auto itemId)
+                            {
+                                return std::any_of(worn.begin(), worn.end(), [itemId](const auto& entry)
+                                                   {
+                                                       return entry.itemId == itemId;
+                                                   });
+                            }))
+            {
+                changes.push_back({ set.achievementId, 1, 0, 1, false });
+            }
+        }
+        if (!UpdateAchievements(session, changes, sends))
+        {
+            ShowErrorFmt("achievement set update failed for character {}", session.character->id);
+        }
+    }
+    return unlocked;
+}
+
+lua::LuaHandleValue MapRuntime::ClaimAchievementReward(
+    MapSession&                       session,
+    std::uint32_t                     categoryId,
+    std::vector<protocol::SubPacket>& sends)
+{
+    if (!achievementLookupEnabled_ || !luaRuntime_ || !session.character || session.isClientless)
+    {
+        return {};
+    }
+    const auto pending = GetUnclaimedAchievementRewards(session.character->id, categoryId);
+
+    const auto claimTitle = [&]() -> lua::LuaHandleValue
+    {
+        const auto reward      = *pending.title;
+        const auto characterId = session.character->id;
+        const auto saved       = RunCharacterTransaction(
+            characterId,
+            [&]() -> CharacterSaveResult
+            {
+                auto claimed = bahamut::map::MakeSaveResult(
+                    db::PreparedStmt(std::string(kClaimAchievementTitleSql), characterId, reward.achievementId),
+                    "achievement title claim failed");
+                if (claimed.Succeeded() && claimed.rowsAffected != 1)
+                {
+                    return { CharacterRepositoryError::InvalidRow, { db::DbError::QueryFailed, "achievement title already claimed" }, 0 };
+                }
+                return claimed;
+            });
+        if (saved.outcome != InventorySaveResult::Saved)
+        {
+            return {};
+        }
+        // The client adds a title from a parent id without a popup or log line.
+        auto earned = AchievementEarned(session.sessionId, session.ActorId(), reward.parentAchievementId);
+        for (auto& packet : earned.clientSends)
+        {
+            packet.header.targetId = session.sessionId;
+            sends.push_back(std::move(packet));
+        }
+        return lua::LuaHandleValue::Table({ { "achievementId", static_cast<double>(reward.achievementId) },
+                                            { "titleId", static_cast<double>(reward.titleId) } });
+    };
+
+    // One talk pays one reward, the lowest achievement id first.
+    if (pending.title && (!pending.item || pending.title->achievementId < pending.item->achievementId))
+    {
+        return claimTitle();
+    }
+    if (!pending.item || !QuestOutcomeAdmissible(session, *session.character))
+    {
+        return {};
+    }
+    const auto reward  = *pending.item;
+    const auto catalog = luaRuntime_->FindItemData(reward.itemId);
+    if (!catalog)
+    {
+        ShowErrorFmt("achievement {} reward item {} is not in the catalog", reward.achievementId, reward.itemId);
+        return {};
+    }
+
+    InventoryOperation operation;
+    operation.packageId   = kCharacterItemPackageNormal;
+    operation.itemId      = reward.itemId;
+    operation.quantity    = 1;
+    operation.quality     = 1;
+    operation.maxStack    = catalog->maxStack;
+    operation.isRare      = catalog->isRare;
+    operation.isExclusive = catalog->isExclusive;
+    if (catalog->durability != 0)
+    {
+        CharacterItemModifiers modifiers;
+        modifiers.durability = catalog->durability;
+        operation.modifiers  = modifiers;
+    }
+    CharacterCore            copy        = *session.character;
+    InventoryOperationResult transaction = ApplyInventoryOperations(copy, copy.id, std::span{ &operation, 1 });
+    if (!transaction.Succeeded() || !QuestOutcomeAdmissible(session, copy))
+    {
+        // A refused item does not block a pending title.
+        return pending.title ? claimTitle() : lua::LuaHandleValue(false);
+    }
+
+    const CharacterTransactionResult saved = RunCharacterTransaction(
+        copy.id,
+        [&]() -> CharacterSaveResult
+        {
+            auto claimed = bahamut::map::MakeSaveResult(
+                db::PreparedStmt(std::string(kClaimAchievementRewardSql), copy.id, reward.achievementId),
+                "achievement reward claim failed");
+            if (!claimed.Succeeded())
+            {
+                return claimed;
+            }
+            if (claimed.rowsAffected != 1)
+            {
+                return { CharacterRepositoryError::InvalidRow, { db::DbError::QueryFailed, "achievement reward already claimed" }, 0 };
+            }
+            return WriteItemChangesInCurrentTransaction(copy.id, transaction.stateChanges);
+        });
+    if (saved.outcome != InventorySaveResult::Saved)
+    {
+        if (saved.outcome == InventorySaveResult::Unknown)
+        {
+            RequireInventoryReload(session, copy);
+        }
+        return {};
+    }
+    ApplyAirshipInventory(*session.character, copy, 0);
+    for (auto& packet : transaction.clientSends)
+    {
+        packet.header.targetId = session.sessionId;
+        sends.push_back(std::move(packet));
+    }
+    return lua::LuaHandleValue::Table({ { "achievementId", static_cast<double>(reward.achievementId) },
+                                        { "itemId", static_cast<double>(reward.itemId) } });
 }
 
 bool MapRuntime::PublishEarnedAchievements(

@@ -7,6 +7,16 @@ target_actor_classes_by_aim:
   - []
   - []
   - []
+target_battle_npc_ids_by_aim:
+  - [61662000, 61662001, 61662002, 61662003, 61662004, 61662005, 61662006, 61662007, 61662008, 61662009]
+  - []
+  - []
+  - []
+# Waves follow the retail objective text, a calibration.
+stages:
+  - [61662003, 61662004, 61662005, 61662006, 61662007, 61662008, 61662009]
+  - [61662000, 61662001, 61662002]
+stage_markers: [0, 1]
 markers:
   - index: 0
     zone_id: 172

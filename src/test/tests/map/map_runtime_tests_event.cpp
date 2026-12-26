@@ -1,3 +1,4 @@
+#include "data/enums/command.h"
 #include "harness/require.h"
 #include "harness/starter_actions.h"
 #include "map/map_runtime_movement.h"
@@ -1393,6 +1394,42 @@ TEST_CASE("A fresh event releases the craft time park", "[map][map-runtime-event
     }
 }
 
+TEST_CASE("A stray talk order under a notice wait is removed", "[map][map-runtime-event]")
+{
+    PrimedMapRuntime<FakeMapLuaRuntime> primed(MakeCharacter());
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+
+    bahamut::map::MapSession* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session != nullptr);
+    const std::uint32_t noticeOwner = bahamut::map::MakeNpcActorId(23001, 7);
+    const std::uint32_t talkOwner   = bahamut::map::MakeNpcActorId(23001, 8);
+
+    bahamut::map::MapEventCoroutineWait noticeWait;
+    noticeWait.coroutineId        = 0xD34;
+    noticeWait.actorId            = 0x100;
+    noticeWait.eventOwner         = noticeOwner;
+    noticeWait.eventType          = 5;
+    noticeWait.eventName          = "noticeEvent";
+    noticeWait.waitKind           = bahamut::map::MapCoroutineWaitKind::Event;
+    noticeWait.expectedEventStart = bahamut::map::MapEventCoroutineWait::EventStart{ noticeOwner, 5, "noticeEvent" };
+    session->eventCoroutineWait   = noticeWait;
+
+    const auto order = BuildEventStartPacket(0x100, 0x100, talkOwner, 0x410, 0x510, 51, "talkDefault", { 0x0F });
+    REQUIRE(order.has_value());
+    const auto result = ProcessClientPacket(runtime, *order);
+
+    REQUIRE(result.Succeeded());
+    REQUIRE(result.clientSends.size() == 1);
+    CHECK(HasOpcode(result.clientSends[0], bahamut::protocol::MapServerOpcode::EndEvent));
+    CHECK(result.clientSends[0].payload[4] == 3);
+    CHECK(result.clientSends[0].payload[8] == 51);
+    session = runtime.Sessions().GetSession(0x100);
+    REQUIRE((session != nullptr && session->eventCoroutineWait.has_value()));
+    CHECK(session->eventCoroutineWait->coroutineId == 0xD34);
+    CHECK(session->currentEventOwner == 0);
+    CHECK(luaRuntime.eventHookCalls.empty());
+}
+
 TEST_CASE("A queued emote is admitted before its hook", "[map][map-runtime-event]")
 {
     PrimedMapRuntime<FakeMapLuaRuntime> primed(MakeCharacter());
@@ -2720,4 +2757,264 @@ TEST_CASE("Lua params decode the materia setup tail", "[map][map-runtime-event]"
     REQUIRE(shortened.arguments[3].type == MapLuaRuntimeActionArgumentType::Nil);
     REQUIRE(shortened.arguments[4].type == MapLuaRuntimeActionArgumentType::ActorId);
     REQUIRE(shortened.arguments[4].actorId == 0x10203040U);
+}
+
+namespace
+{
+
+constexpr std::uint32_t kEndRequestCommandActor = bahamut::map::kStaticActorIdBase | 21001U;
+
+std::size_t CountEndEvents(const bahamut::map::MapRuntimeResult& result)
+{
+    return static_cast<std::size_t>(std::count_if(result.clientSends.begin(), result.clientSends.end(), [](const auto& packet)
+                                                  {
+                                                      return HasOpcode(packet, bahamut::protocol::MapServerOpcode::EndEvent);
+                                                  }));
+}
+
+bahamut::map::MapRuntimeResult StartClientEvent(
+    bahamut::map::SeededMapRuntime& runtime,
+    std::uint32_t                   owner,
+    std::uint8_t                    type,
+    const std::string&              name)
+{
+    const auto packet = BuildEventStartPacket(0x100, 0x100, owner, 0x410, 0x510, type, name, { 0x0F });
+    REQUIRE(packet.has_value());
+    return ProcessClientPacket(runtime, *packet);
+}
+
+} // namespace
+
+TEST_CASE("An end request for an ended talk starts nothing", "[map][map-runtime-event]")
+{
+    PrimedMapRuntime<FakeMapLuaRuntime> primed(MakeCharacter());
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+    bahamut::map::MapLuaRuntimeAction endEvent;
+    endEvent.kind                  = bahamut::map::MapLuaRuntimeActionKind::EndEvent;
+    luaRuntime.eventRuntimeActions = { endEvent };
+    const std::uint32_t owner      = bahamut::map::MakeNpcActorId(23001, 5);
+
+    REQUIRE(CountEndEvents(StartClientEvent(runtime, owner, 1, "talkDefault")) == 1);
+    const auto ended = StartClientEvent(runtime, owner, 101, "talkDefault");
+
+    REQUIRE(ended.Succeeded());
+    CHECK(ended.clientSends.empty());
+    CHECK(luaRuntime.eventHookCalls.size() == 1);
+    CHECK(runtime.Sessions().GetSession(0x100)->currentEventName.empty());
+}
+
+TEST_CASE("An end request ends only the open event it names", "[map][map-runtime-event]")
+{
+    PrimedMapRuntime<FakeMapLuaRuntime> primed(MakeCharacter());
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+    const std::uint32_t owner                                   = bahamut::map::MakeNpcActorId(23001, 5);
+
+    REQUIRE(StartClientEvent(runtime, owner, 1, "talkDefault").Succeeded());
+    CHECK(StartClientEvent(runtime, owner, 101, "noticeEvent").clientSends.empty());
+    CHECK(StartClientEvent(runtime, owner + 1, 101, "talkDefault").clientSends.empty());
+    CHECK(runtime.Sessions().GetSession(0x100)->currentEventName == "talkDefault");
+
+    const auto ended = StartClientEvent(runtime, owner, 101, "talkDefault");
+
+    REQUIRE(ended.Succeeded());
+    REQUIRE(ended.clientSends.size() == 1);
+    CHECK(HasOpcode(ended.clientSends[0], bahamut::protocol::MapServerOpcode::EndEvent));
+    CHECK(ended.clientSends[0].payload[4] == 1);
+    CHECK(ended.clientSends[0].payload[8] == 1);
+    CHECK(PayloadMatchesString(ended.clientSends[0], 9, "talkDefault"));
+    CHECK(runtime.Sessions().GetSession(0x100)->currentEventName.empty());
+    CHECK(luaRuntime.eventHookCalls.size() == 1);
+}
+
+TEST_CASE("An end request leaves a parked script alone", "[map][map-runtime-event]")
+{
+    PrimedMapRuntime<FakeMapLuaRuntime> primed(MakeCharacter());
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+    luaRuntime.eventCoroutineId                                 = 0xE01;
+    luaRuntime.eventCoroutineActorId                            = 0x100;
+    const std::uint32_t owner                                   = bahamut::map::MakeNpcActorId(23001, 5);
+    REQUIRE(StartClientEvent(runtime, owner, 1, "talkDefault").Succeeded());
+
+    const auto talk    = StartClientEvent(runtime, owner, 101, "talkDefault");
+    const auto command = StartClientEvent(runtime, kEndRequestCommandActor, 100, "commandContent");
+
+    CHECK(talk.clientSends.empty());
+    CHECK(command.clientSends.empty());
+    CHECK(luaRuntime.eventHookCalls.size() == 1);
+    CHECK(luaRuntime.releasedCoroutines.empty());
+    const auto* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session->eventCoroutineWait.has_value());
+    CHECK(session->eventCoroutineWait->coroutineId == 0xE01);
+    CHECK(session->currentEventName == "talkDefault");
+    CHECK(session->currentEventType == 1);
+}
+
+TEST_CASE("An end request during a save closes the event afterwards", "[map][map-runtime-event]")
+{
+    PrimedMapRuntime<FakeMapLuaRuntime> primed(MakeCharacter());
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+    const std::uint32_t owner                                   = bahamut::map::MakeNpcActorId(23001, 5);
+    REQUIRE(StartClientEvent(runtime, owner, 1, "talkDefault").Succeeded());
+    auto* session          = runtime.Sessions().GetSession(0x100);
+    session->foodUseSaving = true;
+
+    const auto held = StartClientEvent(runtime, owner, 101, "talkDefault");
+
+    REQUIRE(held.Succeeded());
+    CHECK(held.clientSends.empty());
+    REQUIRE(session->pendingLuaFailureClose.has_value());
+    session->foodUseSaving = false;
+    runtime.TickEventCoroutines(1000);
+    const auto queued = runtime.DrainPendingSessionSends(0x100);
+    CHECK(std::count_if(queued.begin(), queued.end(), [](const auto& packet)
+                        {
+                            return HasOpcode(packet, bahamut::protocol::MapServerOpcode::EndEvent) && packet.payload[4] == 1 &&
+                                   packet.payload[8] == 1;
+                        }) == 1);
+    CHECK(session->currentEventName.empty());
+}
+
+TEST_CASE("A command end request stops a script on a timed wait", "[map][map-runtime-event]")
+{
+    PrimedMapRuntime<FakeMapLuaRuntime> primed(MakeCharacter());
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+    luaRuntime.eventCoroutineId                                 = 0xE03;
+    luaRuntime.eventCoroutineActorId                            = 0x100;
+    luaRuntime.eventCoroutineWaitKind                           = bahamut::map::MapCoroutineWaitKind::Time;
+    luaRuntime.eventCoroutineWaitSeconds                        = 5.0;
+    REQUIRE(StartClientEvent(runtime, kEndRequestCommandActor, 0, "commandContent").Succeeded());
+    auto* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session->backgroundCoroutineWait.has_value());
+
+    const auto talk = StartClientEvent(runtime, kEndRequestCommandActor, 101, "commandContent");
+    CHECK(talk.clientSends.empty());
+    REQUIRE(session->backgroundCoroutineWait.has_value());
+
+    const auto ended = StartClientEvent(runtime, kEndRequestCommandActor, 100, "commandContent");
+
+    REQUIRE(ended.Succeeded());
+    REQUIRE(CountEndEvents(ended) == 1);
+    const auto end = std::find_if(ended.clientSends.begin(), ended.clientSends.end(), [](const auto& packet)
+                                  {
+                                      return HasOpcode(packet, bahamut::protocol::MapServerOpcode::EndEvent);
+                                  });
+    CHECK(end->payload[4] == 1);
+    CHECK(end->payload[8] == 0);
+    CHECK(PayloadMatchesString(*end, 9, "commandContent"));
+    CHECK(session->currentEventName.empty());
+    CHECK_FALSE(session->backgroundCoroutineWait.has_value());
+    CHECK(luaRuntime.releasedCoroutines == std::vector<std::uint64_t>{ 0xE03 });
+    runtime.TickEventCoroutines(1000);
+    runtime.TickEventCoroutines(100000);
+    CHECK(luaRuntime.eventResumeCalls.empty());
+    CHECK(StartClientEvent(runtime, kEndRequestCommandActor, 100, "commandContent").clientSends.empty());
+
+    REQUIRE(StartClientEvent(runtime, kEndRequestCommandActor, 0, "commandContent").Succeeded());
+    CHECK(luaRuntime.eventHookCalls.size() == 2);
+}
+
+TEST_CASE("A command end request keeps a script that cleans up after its wait", "[map][map-runtime-event]")
+{
+    PrimedMapRuntime<FakeMapLuaRuntime> primed(MakeCharacter());
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+    luaRuntime.eventCoroutineId                                 = 0xE05;
+    luaRuntime.eventCoroutineActorId                            = 0x100;
+    luaRuntime.eventCoroutineWaitKind                           = bahamut::map::MapCoroutineWaitKind::Time;
+    luaRuntime.eventCoroutineWaitSeconds                        = 0.1;
+    const std::uint32_t owner                                   = bahamut::map::kStaticActorIdBase | static_cast<std::uint32_t>(bahamut::Command::TradeExecute);
+    REQUIRE(StartClientEvent(runtime, owner, 0, "commandContent").Succeeded());
+    auto* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session->backgroundCoroutineWait.has_value());
+
+    const auto held = StartClientEvent(runtime, owner, 100, "commandContent");
+
+    REQUIRE(held.Succeeded());
+    CHECK(held.clientSends.empty());
+    CHECK(luaRuntime.releasedCoroutines.empty());
+    REQUIRE(session->backgroundCoroutineWait.has_value());
+    CHECK(session->backgroundCoroutineWait->coroutineId == 0xE05);
+    CHECK(session->currentEventName == "commandContent");
+}
+
+TEST_CASE("A command end request leaves a pending client reply alone", "[map][map-runtime-event]")
+{
+    PrimedMapRuntime<FakeMapLuaRuntime> primed(MakeCharacter());
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+    luaRuntime.eventCoroutineId                                 = 0xE04;
+    luaRuntime.eventCoroutineActorId                            = 0x100;
+    REQUIRE(StartClientEvent(runtime, kEndRequestCommandActor, 0, "commandContent").Succeeded());
+    auto* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session->eventCoroutineWait.has_value());
+
+    const auto held = StartClientEvent(runtime, kEndRequestCommandActor, 100, "commandContent");
+
+    REQUIRE(held.Succeeded());
+    CHECK(held.clientSends.empty());
+    CHECK(luaRuntime.releasedCoroutines.empty());
+    REQUIRE(session->eventCoroutineWait.has_value());
+    CHECK(session->eventCoroutineWait->coroutineId == 0xE04);
+    CHECK(session->currentEventName == "commandContent");
+}
+
+TEST_CASE("A staged command is admitted without running", "[map][map-runtime-event]")
+{
+    PrimedMapRuntime<FakeMapLuaRuntime> primed(MakeCharacter());
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+
+    const auto staged = StartClientEvent(runtime, kEndRequestCommandActor, 50, "commandDefault");
+
+    REQUIRE(staged.Succeeded());
+    REQUIRE(staged.clientSends.size() == 1);
+    CHECK(HasOpcode(staged.clientSends[0], bahamut::protocol::MapServerOpcode::EndEvent));
+    CHECK(staged.clientSends[0].payload[4] == 2);
+    CHECK(staged.clientSends[0].payload[8] == 50);
+    CHECK(PayloadMatchesString(staged.clientSends[0], 9, "commandDefault"));
+    CHECK(luaRuntime.eventHookCalls.empty());
+    CHECK(runtime.Sessions().GetSession(0x100)->currentEventName.empty());
+
+    REQUIRE(StartClientEvent(runtime, kEndRequestCommandActor, 0, "commandDefault").Succeeded());
+    CHECK(luaRuntime.eventHookCalls.size() == 1);
+}
+
+TEST_CASE("A staged command under a parked script", "[map][map-runtime-event]")
+{
+    PrimedMapRuntime<FakeMapLuaRuntime> primed(MakeCharacter());
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+    luaRuntime.eventCoroutineId                                 = 0xE02;
+    luaRuntime.eventCoroutineActorId                            = 0x100;
+    const std::uint32_t owner                                   = bahamut::map::MakeNpcActorId(23001, 5);
+    REQUIRE(StartClientEvent(runtime, owner, 1, "talkDefault").Succeeded());
+    auto* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session->eventCoroutineWait.has_value());
+
+    std::uint8_t selector = 3;
+    SECTION("is removed when the script did not kick it")
+    {
+    }
+    SECTION("is admitted when the script kicked it")
+    {
+        selector                                        = 2;
+        session->eventCoroutineWait->expectedEventStart = bahamut::map::MapEventCoroutineWait::EventStart{
+            kEndRequestCommandActor, 0, "commandJudgeMode"
+        };
+    }
+
+    const auto staged = StartClientEvent(runtime, kEndRequestCommandActor, 50, "commandJudgeMode");
+
+    REQUIRE(staged.clientSends.size() == 1);
+    CHECK(staged.clientSends[0].payload[4] == selector);
+    CHECK(luaRuntime.eventHookCalls.size() == 1);
+    REQUIRE(session->eventCoroutineWait.has_value());
+    CHECK(session->eventCoroutineWait->coroutineId == 0xE02);
+    CHECK(session->currentEventName == "talkDefault");
+
+    if (selector == 2)
+    {
+        bahamut::map::MapLuaRuntimeStatus complete;
+        complete.executed = true;
+        luaRuntime.eventResumeStatuses.push_back(complete);
+        REQUIRE(StartClientEvent(runtime, kEndRequestCommandActor, 0, "commandJudgeMode").Succeeded());
+        REQUIRE(luaRuntime.eventResumeCalls.size() == 1);
+        CHECK(luaRuntime.eventResumeCalls[0].coroutineId == 0xE02);
+    }
 }

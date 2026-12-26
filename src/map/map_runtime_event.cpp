@@ -7,6 +7,7 @@
 #include "map_runtime_inventory.h"
 #include "map_runtime_movement.h"
 #include "protocol/game/c2s/0x0003_chat.h"
+#include "protocol/game/c2s/0x012d_event_start.h"
 #include "protocol/game/s2c/0x012f_kick_event.h"
 #include "protocol/game/s2c/0x0130_run_event_function.h"
 #include "protocol/game/s2c/0x0131_end_event.h"
@@ -286,7 +287,7 @@ namespace runtime_detail
     state.triggerActorId   = session.lastEventUpdateTriggerActor;
     state.ownerActorId     = session.currentEventOwner;
     state.serverCodes      = session.lastEventUpdateServerCodes;
-    state.unknown1         = session.lastEventUpdateUnknown1;
+    state.unknown1         = session.lastEventUpdateKind;
     state.unknown2         = session.lastEventUpdateUnknown2;
     state.eventType        = session.lastEventUpdateType;
     state.eventName        = session.currentEventName;
@@ -305,10 +306,10 @@ namespace
            session.resourceMedicineSaving || (session.tonicMedicineSaving || session.friendlyProtectMedicineSaving || session.cleanseMedicineSaving);
 }
 
-void deferLuaFailureClose(MapSession& session, const std::uint32_t owner, const std::uint8_t type, const std::string& name)
+void deferLuaFailureClose(MapSession& session, const std::uint32_t owner, const std::uint8_t type, const std::string& name, const std::uint8_t teardownSelector = 0)
 {
     // The refused close would leave the client stuck in the event.
-    session.pendingLuaFailureClose = MapSession::PendingLuaFailureClose{ owner, type, name };
+    session.pendingLuaFailureClose = MapSession::PendingLuaFailureClose{ owner, type, name, teardownSelector };
 }
 
 struct LuaEventFailureContext
@@ -722,12 +723,13 @@ private:
 class MateriaConversionScope
 {
 public:
-    MateriaConversionScope(IMapLuaRuntime* runtime, MapLuaMateriaConversionHandler handler)
+    MateriaConversionScope(IMapLuaRuntime* runtime, MapLuaMateriaConversionHandler handler, MapLuaMateriaMeldHandler meldHandler)
     : runtime_(runtime)
     {
         if (runtime_ != nullptr)
         {
             runtime_->SetMateriaConversionHandler(std::move(handler));
+            runtime_->SetMateriaMeldHandler(std::move(meldHandler));
         }
     }
 
@@ -736,6 +738,7 @@ public:
         if (runtime_ != nullptr)
         {
             runtime_->SetMateriaConversionHandler({});
+            runtime_->SetMateriaMeldHandler({});
         }
     }
 
@@ -1285,11 +1288,19 @@ bool MapRuntime::ApplyKickRefusal(MapRuntimeResult& result, std::uint32_t sessio
         return false;
     }
 
-    // The refusal names no owner, so it matches the one parked command kick.
-    const auto& parked = session->eventCoroutineWait;
-    if (!parked.has_value() || !parked->expectedEventStart.has_value() || parked->expectedEventStart->eventType != 0U)
+    const auto        kind = std::exchange(session->refusedKickKind, std::nullopt);
+    const std::string name = std::exchange(session->refusedKickName, {});
+    if (!kind.has_value())
     {
         return true;
+    }
+
+    // The refusal's owner is not established, so the parked kick matches by kind and name.
+    const auto& parked = session->eventCoroutineWait;
+    if (!parked.has_value() || !parked->expectedEventStart.has_value() ||
+        parked->expectedEventStart->eventType != *kind || parked->expectedEventStart->eventName != name)
+    {
+        return ArmRefusedGuildleveNotice(result, *session, *kind, name);
     }
 
     const bool ownsCurrentEvent = HasCurrentEvent(*session) && session->currentEventOwner == parked->eventOwner &&
@@ -1304,6 +1315,153 @@ bool MapRuntime::ApplyKickRefusal(MapRuntimeResult& result, std::uint32_t sessio
     return true;
 }
 
+// The Guildleve area notice parks nothing, but its Director's event is what watches for the run's
+// result, so a refused one starts the watcher without a client event.
+bool MapRuntime::ArmRefusedGuildleveNotice(
+    MapRuntimeResult& result,
+    MapSession&       session,
+    std::uint8_t      kind,
+    std::string_view  eventName)
+{
+    constexpr std::uint8_t kNoticeKickKind = 5;
+    if (kind != kNoticeKickKind || eventName != "noticeEvent" || luaRuntime_ == nullptr)
+    {
+        return true;
+    }
+    const std::uint32_t        zoneId = ActiveCharacterZoneId(session);
+    const MapContentAreaState* area   = FindOwnedGuildleveContentArea(session, zoneId);
+    if (area == nullptr)
+    {
+        return true;
+    }
+    // One waiter per slot, so a parked watcher is never started twice.
+    if (session.backgroundCoroutineWait.has_value())
+    {
+        ShowWarningFmt("refused guildleve notice left the background waiter parked: sessionId={}", session.sessionId);
+        return true;
+    }
+
+    std::string_view      zoneName;
+    const ZoneDefinition* zone = zoneRegistry_.GetZone(zoneId);
+    if (zone != nullptr)
+    {
+        zoneName = zone->zoneName;
+    }
+
+    MapLuaRuntimeStatus status =
+        luaRuntime_->CallDirectorHook(session, zoneId, zoneName, area->directorActorId, "onNoticeRefused");
+    // The apply releases a Director hook's coroutine, so it is withheld and parked here.
+    const MapLuaRuntimeStatus watch = status;
+    status.eventCoroutineId         = 0;
+    if (!ApplyLuaRuntimeStatus(result, session, status))
+    {
+        if (watch.eventCoroutineId != 0)
+        {
+            luaRuntime_->ReleaseCoroutine(watch.eventCoroutineId);
+        }
+        return false;
+    }
+    MergePendingClientSends(result, session);
+    if (watch.eventCoroutineId != 0)
+    {
+        StoreLuaEventCoroutineWait(session, watch);
+        auto& park = session.backgroundCoroutineWait;
+        if (park.has_value() && park->coroutineId == watch.eventCoroutineId)
+        {
+            // Ending whatever event is open now must not end the watcher.
+            park->eventOwner = 0;
+            park->eventType  = 0;
+            park->eventName.clear();
+        }
+    }
+    return true;
+}
+
+// INFERRED: a cancel native keeps the client's record until the server ends it, with teardown
+// selector 1. A command request also stops a script parked on a time or signal wait, except trade
+// and gathering scripts, which clean up after their waits. A script awaiting the client still ends
+// its own event. An unmatched request gets no EndEvent because the client matches one by name only.
+// xivl-decomp:docs/script/command-admission-records.md#end-request
+// xivl-decomp:docs/event/npcsay-window-chain.md#endevent-and-the-client-reply
+bool MapRuntime::ApplyEventEndRequest(MapRuntimeResult& result, std::uint32_t sessionId)
+{
+    constexpr std::uint8_t kEndRequestTeardownSelector = 1;
+
+    MapSession* session = sessions_.GetSession(sessionId);
+    if (session == nullptr)
+    {
+        result.error = MapRuntimeError::MissingSession;
+        return false;
+    }
+
+    const std::uint32_t owner  = ResolveDirectorActorId(*session, session->endRequestOwner);
+    const std::string&  name   = session->endRequestName;
+    const bool          open   = HasCurrentEvent(*session) && session->currentEventName == name &&
+                                 ResolveDirectorActorId(*session, session->currentEventOwner) == owner;
+    const auto          parked = [&](const std::optional<MapEventCoroutineWait>& wait)
+    {
+        return wait.has_value() && wait->eventName == name && ResolveDirectorActorId(*session, wait->eventOwner) == owner;
+    };
+    // A foreground park awaits a client reply or a kicked EventStart. The others wait server side.
+    const bool awaitingClient = parked(session->eventCoroutineWait);
+    const bool serverWait     = parked(session->backgroundCoroutineWait) || parked(session->timedCoroutineWait);
+    DebugEventsFmt(
+        "trace-events action=END_REQUEST type={} owner={} event={} open={} awaitingClient={} serverWait={} sessionId={}",
+        session->endRequestType,
+        owner,
+        name,
+        open,
+        awaitingClient,
+        serverWait,
+        sessionId);
+    if (!open)
+    {
+        return true;
+    }
+    if (awaitingClient && session->eventCoroutineWait->expectedEventStart.has_value())
+    {
+        ShowInfoFmt("end request left a script parked on a kicked event: owner={} event={} sessionId={}", owner, name, sessionId);
+    }
+    // The trade script closes the offer only after its poll wait.
+    const bool tradeScript = owner == (kStaticActorIdBase | static_cast<std::uint32_t>(bahamut::Command::TradeExecute));
+    // A gathering script closes its gathering session only after its waits.
+    const bool gatheringScript = IsDolReadyOwner(owner, static_cast<std::uint16_t>(owner));
+    if (awaitingClient ||
+        (serverWait && (tradeScript || gatheringScript || session->endRequestType != protocol::map::kCommandEndRequestEventType)))
+    {
+        return true;
+    }
+    // Timed goes first, or clearing Background would promote it.
+    if (parked(session->timedCoroutineWait))
+    {
+        ClearLuaEventCoroutineWait(*session, MapCoroutineWaitSlot::Timed, "end-request");
+    }
+    if (parked(session->backgroundCoroutineWait))
+    {
+        ClearLuaEventCoroutineWait(*session, MapCoroutineWaitSlot::Background, "end-request");
+    }
+    if (eventEndBlockedBySave(*session))
+    {
+        deferLuaFailureClose(*session, session->currentEventOwner, session->currentEventType, session->currentEventName, kEndRequestTeardownSelector);
+        return true;
+    }
+
+    EventRuntimeResult ended = EndCurrentEvent(sessionId, kEndRequestTeardownSelector);
+    if (!ended.Succeeded())
+    {
+        result.error                    = MapRuntimeError::CharacterSaveFailed;
+        result.characterRepositoryError = ended.characterRepositoryError;
+        return false;
+    }
+    result.clientSends.insert(
+        result.clientSends.end(),
+        std::make_move_iterator(ended.clientSends.begin()),
+        std::make_move_iterator(ended.clientSends.end()));
+    MergePendingClientSends(result, *session);
+    DeliverPendingLuaSignals(*session, result);
+    return true;
+}
+
 bool MapRuntime::ApplyLuaEventStarted(
     MapRuntimeResult& result,
     std::uint32_t     sessionId,
@@ -1315,23 +1473,18 @@ bool MapRuntime::ApplyLuaEventStarted(
                                                           session->currentEventOwner == (kStaticActorIdBase | static_cast<std::uint32_t>(bahamut::Command::ItemTransfer)) ||
                                                           session->currentEventOwner == (kStaticActorIdBase | static_cast<std::uint32_t>(bahamut::Command::ItemWaste))))
     {
-        const auto input       = DecodeLuaParams(session->currentEventLuaParams);
-        const bool partyWindow = HasPartyLootView(session->ActorId());
-        if (partyWindow && input.Succeeded() && !input.arguments.empty() &&
-            input.arguments[0].type == MapLuaRuntimeActionArgumentType::ItemRef &&
-            (input.arguments[0].itemRefPackageId == 5U || input.arguments[0].itemRefPackageId == 4U))
+        const auto input = DecodeLuaParams(session->currentEventLuaParams);
+        if (session->currentEventOwner != (kStaticActorIdBase | static_cast<std::uint32_t>(bahamut::Command::ItemTransfer)) &&
+            input.Succeeded() && !input.arguments.empty() && input.arguments[0].type == MapLuaRuntimeActionArgumentType::ItemRef &&
+            (input.arguments[0].itemRefPackageId == kCharacterItemPackageLoot || input.arguments[0].itemRefPackageId == 5U))
         {
-            const auto& itemRef = input.arguments[0];
-            const auto* listed  = FindCharacterItemPackage(*session->character, kCharacterItemPackageLoot);
-            if (itemRef.itemRefSlot >= PartyLootListedCount(*session))
-            {
-                return ApplyPartyLootCommand(result, *session, input);
-            }
-            // A row at a listed slot belongs to the loot list commands; a stale or missing echo
-            // must not act on whichever item now sits there.
+            // Loot list rows shift, so a stale reply must not act on whichever item now sits there.
             // xivl-client-structs:manifests/player_command_wire_contract.json (finalizer)
-            if (input.arguments.size() == 10U && input.arguments[9].type == MapLuaRuntimeActionArgumentType::Type9 &&
-                (!listed || input.arguments[9].type9Item1 != listed->items[itemRef.itemRefSlot].serverItemId))
+            const auto* listed = FindCharacterItemPackage(*session->character, kCharacterItemPackageLoot);
+            const auto  slot   = input.arguments[0].itemRefSlot;
+            if (!listed || slot >= listed->items.size() ||
+                (input.arguments.size() == 10U && input.arguments[9].type == MapLuaRuntimeActionArgumentType::Type9 &&
+                 input.arguments[9].type9Item1 != listed->items[slot].serverItemId))
             {
                 const auto ended = EndCurrentEvent(sessionId);
                 result.clientSends.insert(result.clientSends.end(), ended.clientSends.begin(), ended.clientSends.end());
@@ -1616,7 +1769,7 @@ bool MapRuntime::ApplyLuaEventStarted(
         BazaarPurchaseScope bazaarPurchaseScope(
             luaRuntime_, Inventory().MakeBazaarPurchaseHandlerForSession(*session, batchOwner));
         MateriaConversionScope materiaConversionScope(
-            luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, batchOwner));
+            luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, batchOwner), Inventory().MakeMateriaMeldHandlerForSession(*session, batchOwner));
         ResourceMedicineScope       medicineScope(luaRuntime_, Inventory().MakeResourceMedicineHandlerForSession(*session, batchOwner));
         ChocoboIssuanceScope        chocoboIssuanceScope(luaRuntime_, MakeChocoboIssuanceHandlerForSession(result, *session, batchOwner));
         AirshipScope                airshipScope(luaRuntime_, Movement().MakeAirshipHandlerForSession(result, *session, batchOwner));
@@ -1925,10 +2078,10 @@ bool MapRuntime::ApplyLuaEventUpdate(
     }
     if (session->airshipScene && session->airshipScene->phase != AirshipSceneReceipt::Phase::Waiting)
     {
-        // Only the void return of the scene call (unknown1 0, one nil param) after both results lands.
+        // Only the void return of the scene call (kind 0, one nil param) after both results lands.
         // Any other update keeps the scene event open until the phase deadline.
         auto& receipt = *session->airshipScene;
-        if (receipt.phase == AirshipSceneReceipt::Phase::Playing && receipt.sceneIndex == 2 && session->lastEventUpdateUnknown1 == 0 &&
+        if (receipt.phase == AirshipSceneReceipt::Phase::Playing && receipt.sceneIndex == 2 && session->lastEventUpdateKind == 0 &&
             session->currentEventOwner == receipt.attendantActorId && session->currentEventName == receipt.eventName &&
             session->currentEventType == receipt.eventType)
         {
@@ -2014,7 +2167,7 @@ bool MapRuntime::ApplyLuaEventUpdate(
         {
             ArmoireScope           armoireScope(luaRuntime_, Inventory().MakeArmoireHandlerForSession(result, *session, session->currentEventOwner));
             MateriaConversionScope materiaConversionScope(
-                luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, session->currentEventOwner));
+                luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, session->currentEventOwner), Inventory().MakeMateriaMeldHandlerForSession(*session, session->currentEventOwner));
             ResourceMedicineScope       medicineScope(luaRuntime_, Inventory().MakeResourceMedicineHandlerForSession(*session, session->currentEventOwner));
             ChocoboIssuanceScope        chocoboIssuanceScope(luaRuntime_, MakeChocoboIssuanceHandlerForSession(result, *session, session->currentEventOwner));
             AirshipScope                airshipScope(luaRuntime_, Movement().MakeAirshipHandlerForSession(result, *session, session->currentEventOwner));
@@ -2146,6 +2299,18 @@ bool MapRuntime::ApplyLuaEventUpdate(
         return true;
     }
 
+    // The script still resumes, since no kind-1 handling is established.
+    if (session->lastEventUpdateKind != 0)
+    {
+        ShowWarningFmt(
+            "event update resumes with a nonzero kind: kind={} owner={} event={} coroutineId={} sessionId={}",
+            session->lastEventUpdateKind,
+            wait.eventOwner,
+            wait.eventName,
+            wait.coroutineId,
+            sessionId);
+    }
+
     MapLuaRuntimeParamDecodeResult decoded;
     if (!session->lastEventUpdateLuaParams.empty())
     {
@@ -2222,7 +2387,7 @@ bool MapRuntime::ApplyLuaEventUpdate(
             luaRuntime_, std::move(retainerBazaar));
         ArmoireScope           armoireScope(luaRuntime_, Inventory().MakeArmoireHandlerForSession(result, *session, wait.eventOwner));
         MateriaConversionScope materiaConversionScope(
-            luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, wait.eventOwner));
+            luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, wait.eventOwner), Inventory().MakeMateriaMeldHandlerForSession(*session, wait.eventOwner));
         ResourceMedicineScope       medicineScope(luaRuntime_, Inventory().MakeResourceMedicineHandlerForSession(*session, wait.eventOwner));
         ChocoboIssuanceScope        chocoboIssuanceScope(luaRuntime_, MakeChocoboIssuanceHandlerForSession(result, *session, wait.eventOwner));
         AirshipScope                airshipScope(luaRuntime_, Movement().MakeAirshipHandlerForSession(result, *session, wait.eventOwner));
@@ -2504,7 +2669,7 @@ MapRuntimeResult MapRuntime::ResumeLuaSignal(
     CraftSessionSnapshot craftDispatch(*session, wait.eventOwner, activeCraftCoroutineId_, wait.coroutineId);
     {
         MateriaConversionScope materiaConversionScope(
-            luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, wait.eventOwner));
+            luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, wait.eventOwner), Inventory().MakeMateriaMeldHandlerForSession(*session, wait.eventOwner));
         ResourceMedicineScope       medicineScope(luaRuntime_, Inventory().MakeResourceMedicineHandlerForSession(*session, wait.eventOwner));
         ChocoboIssuanceScope        chocoboIssuanceScope(luaRuntime_, MakeChocoboIssuanceHandlerForSession(result, *session, wait.eventOwner));
         AirshipScope                airshipScope(luaRuntime_, Movement().MakeAirshipHandlerForSession(result, *session, wait.eventOwner));
@@ -2711,7 +2876,7 @@ MapRuntimeResult MapRuntime::ResumeLuaTime(
     CraftSessionSnapshot craftDispatch(*session, wait.eventOwner, activeCraftCoroutineId_, wait.coroutineId);
     {
         MateriaConversionScope materiaConversionScope(
-            luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, wait.eventOwner));
+            luaRuntime_, Inventory().MakeMateriaConversionHandlerForSession(*session, wait.eventOwner), Inventory().MakeMateriaMeldHandlerForSession(*session, wait.eventOwner));
         ResourceMedicineScope       medicineScope(luaRuntime_, Inventory().MakeResourceMedicineHandlerForSession(*session, wait.eventOwner));
         ChocoboIssuanceScope        chocoboIssuanceScope(luaRuntime_, MakeChocoboIssuanceHandlerForSession(result, *session, wait.eventOwner));
         AirshipScope                airshipScope(luaRuntime_, Movement().MakeAirshipHandlerForSession(result, *session, wait.eventOwner));
@@ -2872,7 +3037,7 @@ void MapRuntime::TickEventCoroutines(const std::uint64_t nowMillis)
             if (HasCurrentEvent(*session) && session->currentEventOwner == pending.owner &&
                 session->currentEventType == pending.type && session->currentEventName == pending.name)
             {
-                EventRuntimeResult ended = EndCurrentEvent(sessionId);
+                EventRuntimeResult ended = EndCurrentEvent(sessionId, pending.teardownSelector);
                 if (ended.Succeeded())
                 {
                     MirrorPeerVisibleSends(sessionId, ended.clientSends);

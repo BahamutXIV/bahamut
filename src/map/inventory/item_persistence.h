@@ -75,6 +75,9 @@ inline constexpr std::string_view kUpdateCharacterInventorySlotSql =
     "SET slot = ? "
     "WHERE item_instance_id = ?";
 
+inline constexpr std::string_view kUpdateItemFirstMateriaSql =
+    "UPDATE item_instance_modifiers SET materia1 = ? WHERE item_instance_id = ? AND materia1 = 0";
+
 inline constexpr std::string_view kUpdateItemDurabilitySql =
     "UPDATE item_instance_modifiers "
     "SET durability = ?, spiritbind = ? "

@@ -809,11 +809,11 @@ bool MapRuntimeMovement::HandleFerryEventUpdate(MapRuntimeResult& result, MapSes
     {
         return false;
     }
-    // Only the void return of the scene call (unknown1 0, one nil param) ends it. The departure also
+    // Only the void return of the scene call (kind 0, one nil param) ends it. The departure also
     // needs its play and result notices first. The arrival fade has none. Any other update keeps
     // the event open until the deadline.
     const bool armed = voyage.phase == FerryPhase::Departing ? receipt.sceneIndex == 1 : voyage.phase == FerryPhase::Arriving;
-    if (receipt.phase == TransportSceneReceipt::Phase::Playing && armed && session.lastEventUpdateUnknown1 == 0 && SceneEventIsOpen(session, receipt))
+    if (receipt.phase == TransportSceneReceipt::Phase::Playing && armed && session.lastEventUpdateKind == 0 && SceneEventIsOpen(session, receipt))
     {
         const auto reply = DecodeLuaParams(session.lastEventUpdateLuaParams);
         if (reply.Succeeded() && reply.arguments.size() == 1 && reply.arguments.front().type == MapLuaRuntimeActionArgumentType::Nil)

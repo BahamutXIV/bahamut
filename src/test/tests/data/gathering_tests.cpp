@@ -96,7 +96,7 @@ public:
 
 TEST_CASE("Gathering catalog decodes every production row", "[map][data][gathering]")
 {
-    constexpr std::size_t kPublicPointCount = 2941;
+    constexpr std::size_t kPublicPointCount = 3321;
     const std::string     text              = bahamut::map::data::ReadFile("data/gathering.yaml");
     const auto            records           = Dataset::Decode(text);
     REQUIRE(records.points.size() == kPublicPointCount + 20);
@@ -107,8 +107,13 @@ TEST_CASE("Gathering catalog decodes every production row", "[map][data][gatheri
     const auto& policy = records.policy;
     CHECK(std::make_tuple(policy.normalGroupLimit, policy.normalSpacing, policy.normalReuseDistinctMinimum, policy.excludeJustDepleted, policy.truthCandidateLimit, policy.truthMinerSpacing, policy.truthSelectionBucketSeconds, policy.truthRevealLeaseSeconds) ==
           std::make_tuple(48U, 20.0, 2U, true, 48U, 20.0, 600U, 600U));
-    for (std::size_t index = 0; index < kPublicPointCount; ++index)
+    for (std::size_t index = 0; index < records.points.size(); ++index)
     {
+        // Points 2942-2961 are the private block checked below.
+        if (index >= 2941 && index < 2961)
+        {
+            continue;
+        }
         const auto& row      = root["points"][index];
         const auto& expected = records.points[index];
         CAPTURE(index, expected.id);
@@ -218,7 +223,7 @@ TEST_CASE("Gathering catalog keeps spear points in the fishing pool namespace", 
     REQUIRE(acquired.Succeeded());
     const auto& catalog = *acquired.gathering;
     REQUIRE(catalog.Policy().has_value());
-    CHECK(catalog.Points().size() == 2961);
+    CHECK(catalog.Points().size() == 3341);
     CHECK(acquired.fishing->Areas().size() == 60);
 
     // The private points overlap land pool ids and stay out of the usable set.
@@ -242,6 +247,10 @@ TEST_CASE("Gathering catalog keeps spear points in the fishing pool namespace", 
     CHECK(catalog.RejectedPointCount(*acquired.fishing) == 20);
     CHECK(privatePointIds.size() == 20);
     CHECK(rejectedPointIds == privatePointIds);
+    CHECK(std::count_if(usablePoints.begin(), usablePoints.end(), [](const auto* point)
+                        {
+                            return point->id >= 2962 && point->id <= 3341;
+                        }) == 380);
     std::size_t spearPoints = 0;
     for (const auto& point : catalog.Points())
     {
@@ -257,7 +266,7 @@ TEST_CASE("Gathering catalog keeps spear points in the fishing pool namespace", 
         CHECK(land->gatheringType != "spearfishing");
         CHECK(spear->gatheringType == "spearfishing");
     }
-    CHECK(spearPoints == 148);
+    CHECK(spearPoints == 157);
 }
 
 TEST_CASE("Gathering catalog rejects invalid authoring", "[map][data][gathering]")
@@ -363,7 +372,7 @@ TEST_CASE("Gathering catalog keeps optional columns", "[map][data][gathering]")
 TEST_CASE("Gathering catalog loader prefixes the path", "[map][data][gathering]")
 {
     const auto records = bahamut::map::data::LoadGatheringCatalog();
-    CHECK(records.points.size() == 2961);
+    CHECK(records.points.size() == 3341);
     CHECK_THROWS_WITH(bahamut::map::data::LoadGatheringCatalog("data/missing-gathering.yaml"), Catch::Matchers::StartsWith("data/missing-gathering.yaml: "));
 
     const TempCatalog broken(Replace(Document(), "grade: 1,", "grade: 0,"));

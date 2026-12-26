@@ -44,7 +44,7 @@ ArmResult ResolveEntityScope::ResolveGeneratedDirector() const
             fields.emplace("completionTime", 0.0);
         }
         for (std::string_view name : {
-                 "startDirector", "addMember", "startContentGroup", "updateCaravan", "completeCaravan" })
+                 "startDirector", "addMember", "startContentGroup", "updateCaravan", "completeCaravan", "setCaravanStep" })
         {
             method(name);
         }
@@ -109,7 +109,7 @@ ArmResult ResolveEntityScope::ResolveRegisteredDirector() const
             method("syncGuildleveInteraction");
         }
         for (std::string_view name : {
-                 "startDirector", "addMember", "startContentGroup", "getContentGroup", "getPlayerMembers", "getZone", "updateCaravan", "completeCaravan" })
+                 "startDirector", "addMember", "startContentGroup", "getContentGroup", "getPlayerMembers", "getZone", "updateCaravan", "completeCaravan", "setCaravanStep" })
         {
             method(name);
         }
@@ -170,7 +170,8 @@ ArmResult CallEntityScope::CallGeneratedDirectorArms() const
                                       name == "addMember" ||
                                       name == "startContentGroup" ||
                                       name == "updateCaravan" ||
-                                      name == "completeCaravan";
+                                      name == "completeCaravan" ||
+                                      name == "setCaravanStep";
         const bool isGuildleveMethod =
             impl_->generatedGuildleves.count(
                 static_cast<std::uint32_t>(key.actorId)) != 0 &&
@@ -318,6 +319,7 @@ inline constexpr std::string_view kEndDirectorFunction            = "endDirector
     {
         functions.push_back(record("updateCaravan"));
         functions.push_back(record("completeCaravan"));
+        functions.push_back(record("setCaravanStep"));
         return functions;
     }
 
@@ -459,6 +461,19 @@ namespace
 [[nodiscard]] std::optional<MapLuaRuntimeAction> MakeGuildleveRuntimeAction(
     const lua::LuaCallbackTableRecordedCall& call)
 {
+    if (call.name == "setCaravanStep")
+    {
+        MapLuaRuntimeAction action;
+        action.kind        = MapLuaRuntimeActionKind::DirectorSetCaravanStep;
+        const auto actorId = ReadActorIdOrNumberArgument(call.arguments, 0);
+        const auto step    = ReadUnsignedNumberArgument<std::uint8_t>(call.arguments, 1);
+        if (call.arguments.size() == 2 && actorId && step)
+        {
+            action.actorId     = *actorId;
+            action.caravanStep = *step;
+        }
+        return action;
+    }
     if (call.name == "updateCaravan" || call.name == "completeCaravan")
     {
         MapLuaRuntimeAction action;
@@ -479,18 +494,16 @@ namespace
             }
             return action;
         }
-        const auto initialize = ReadBooleanArgument(call.arguments, 1);
-        const auto finish     = ReadUnsignedNumberArgument<std::uint32_t>(call.arguments, 2);
-        const auto progress   = ReadUnsignedNumberArgument<std::uint8_t>(call.arguments, 3);
-        const auto movement   = ReadUnsignedNumberArgument<std::uint8_t>(call.arguments, 4);
-        const auto hp         = ReadUnsignedNumberArgument<std::uint8_t>(call.arguments, 5);
-        const auto x          = ReadNumberArgument(call.arguments, 6);
-        const auto y          = ReadNumberArgument(call.arguments, 7);
-        const auto z          = ReadNumberArgument(call.arguments, 8);
-        if (call.arguments.size() == 9 && actorId && initialize && finish && progress && movement && hp && x && y && z)
+        const auto finish   = ReadUnsignedNumberArgument<std::uint32_t>(call.arguments, 1);
+        const auto progress = ReadUnsignedNumberArgument<std::uint8_t>(call.arguments, 2);
+        const auto movement = ReadUnsignedNumberArgument<std::uint8_t>(call.arguments, 3);
+        const auto hp       = ReadUnsignedNumberArgument<std::uint8_t>(call.arguments, 4);
+        const auto x        = ReadNumberArgument(call.arguments, 5);
+        const auto y        = ReadNumberArgument(call.arguments, 6);
+        const auto z        = ReadNumberArgument(call.arguments, 7);
+        if (call.arguments.size() == 8 && actorId && finish && progress && movement && hp && x && y && z)
         {
             action.actorId             = *actorId;
-            action.caravanInitialize   = *initialize;
             action.caravanFinishTime   = *finish;
             action.caravanProgress     = *progress;
             action.caravanStatus       = *movement;

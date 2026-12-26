@@ -3,6 +3,7 @@
 -----------------------------------
 
 dofile('scripts/enum/action.lua')
+dofile('scripts/enum/equipment.lua')
 dofile('scripts/enum/modifier.lua')
 dofile('scripts/enum/status_effect.lua')
 dofile('scripts/enum/trait.lua')
@@ -108,16 +109,19 @@ describe('attack delay and recast', function()
     end)
 
     it('Collusion gear and the Thundara combo retain their recast values', function()
-        local params = { recastTimeMs = 90000 }
-        local caster =
-        {
-            hasItemEquippedInSlot = function(item, slot)
-                assert(item == 8032701 and slot == 13)
-                return true
-            end,
-        }
-        bahamut.jobUtils.warrior.applyCollusionGearBonus(caster, params)
-        assert(params.recastTimeMs == 80000)
+        -- Fighter's Gauntlets shorten the recast and the Gallant Surcoat does not.
+        for _, row in ipairs({ { 8071403, 13, 80000 }, { 8032701, 10, 90000 } }) do
+            local params = { recastTimeMs = 90000 }
+            local caster =
+            {
+                hasItemEquippedInSlot = function(item, slot)
+                    return item == row[1] and slot == row[2]
+                end,
+            }
+            bahamut.jobUtils.warrior.applyCollusionGearBonus(caster, params)
+            assert(params.recastTimeMs == row[3])
+        end
+
         local spell = { id = 27314, recastTimeMs = 30000, basePotency = 500 }
         bahamut.classUtils.thaumaturge.applyThunderCombo(spell)
         assert(spell.recastTimeMs == 15000)

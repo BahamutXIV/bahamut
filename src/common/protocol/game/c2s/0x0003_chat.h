@@ -18,6 +18,7 @@ inline constexpr std::uint32_t kMessageTypeSay         = 1;
 inline constexpr std::uint32_t kMessageTypeShout       = 2;
 inline constexpr std::uint32_t kMessageTypeTell        = 3;
 inline constexpr std::uint32_t kMessageTypeParty       = 4;
+inline constexpr std::uint32_t kMessageTypeCustomEmote = 25;
 inline constexpr std::uint32_t kMessageTypeGeneralInfo = 29;
 inline constexpr std::uint32_t kMessageTypeSystem      = 32;
 inline constexpr std::uint32_t kMessageTypeSystemError = 33;

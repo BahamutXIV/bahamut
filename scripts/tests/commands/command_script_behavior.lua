@@ -2711,6 +2711,7 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                 local entity, env = loadCommand('scripts/actor_templates/populace/PopulaceGuildlevePublisher.lua')
                 env.math = math
                 env.getWorldMaster = function() return 'world' end
+                env.getGuildleveData = function() return { favorCount = 10 } end
                 local log = {}
                 local player =
                 {

@@ -10121,6 +10121,20 @@ enum class SynthesisCommitFault
     Disconnect
 };
 
+// A rank 1 crafter is below the rank 3 test recipes, so Hasty Hand can miss. Its
+// roll is replaced after being drawn, which leaves every other draw in place.
+static void ForceHastyHandSuccess(bahamut::lua::LuaHost& host)
+{
+    sol::state_view lua(host.RawState());
+    lua.script(R"lua(
+        local synthesis = bahamut.crafting.synthesis
+        local applyCraftAbility = synthesis.applyCraftAbility
+        synthesis.applyCraftAbility = function(state, commandId, usedAbilities, hastyRoll)
+            return applyCraftAbility(state, commandId, usedAbilities, hastyRoll and 1)
+        end
+    )lua");
+}
+
 static void CraftCommandCompletesRecipeThroughInventoryBatch(
     std::uint8_t         materialQuality,
     bool                 staleSelection         = false,
@@ -10196,6 +10210,7 @@ static void CraftCommandCompletesRecipeThroughInventoryBatch(
     bahamut::tests::harness::ScopedCharacterInterfaceDatabase characterInterface(*fixtureSession.character);
     bahamut::map::ZoneRegistry                                zoneRegistry = MakeZoneRegistry();
     bahamut::lua::LuaHost                                     host(ProjectScriptsRoot());
+    ForceHastyHandSuccess(host);
 
     const std::array<bahamut::map::StaticActorEntry, 2> staticActorEntries = { { { commandActorId, "CraftCommand", bahamut::map::StaticActorKind::Command },
                                                                                  { bahamut::map::kStaticActorIdBase | 320004U, "CraftJudge", bahamut::map::StaticActorKind::Judge } } };
@@ -11303,7 +11318,7 @@ void RunCraftCapacityScenario(const CraftCapacityScenario& scenario)
     const bahamut::map::MapLuaRecipeEntry recipe            = *recipeRow;
     const std::array<std::uint32_t, 8>    expectedMaterials = { kCopperItemId, kCopperItemId, kTinItemId, 0, 0, 0, 0, 0 };
     REQUIRE(recipe.job == "B");
-    REQUIRE(recipe.level == 1U);
+    REQUIRE(recipe.level == 3U);
     REQUIRE(recipe.resultItemId == kResultItemId);
     REQUIRE(recipe.resultQuantity == 1U);
     REQUIRE(recipe.materials == expectedMaterials);
@@ -13400,7 +13415,7 @@ TEST_CASE("local Guildleve durability exhaustion closes the issued receipt after
 }
 
 // Drives real local Guildleve crafts to a successful result through CraftCommand. Hasty Hand (29502)
-// finishes progress at once for a level-matched recipe, so the final quality is the starting quality,
+// is forced to succeed and finishes progress at once, so the final quality is the starting quality,
 // and one HQ unit of recipe 17's only material starts at 500. The appraisal multiplier then fixes
 // each stored increment: floor(floor(500 / 5) * multiplier). With processReload the multiplier
 // reaches the active settings through the process settings map and the reload refresh. With
@@ -13561,9 +13576,10 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
 
     ZoneRegistry          zones = MakeZoneRegistry();
     bahamut::lua::LuaHost host(ProjectScriptsRoot());
-    const std::array      staticActorEntries = { StaticActorEntry{ kCraftOwner, "CraftCommand", StaticActorKind::Command },
-                                                 StaticActorEntry{ kStaticActorIdBase | 320004U, "CraftJudge", StaticActorKind::Judge } };
-    const auto            staticActors       = BuildStaticActors(staticActorEntries);
+    ForceHastyHandSuccess(host);
+    const std::array staticActorEntries = { StaticActorEntry{ kCraftOwner, "CraftCommand", StaticActorKind::Command },
+                                            StaticActorEntry{ kStaticActorIdBase | 320004U, "CraftJudge", StaticActorKind::Judge } };
+    const auto       staticActors       = BuildStaticActors(staticActorEntries);
     REQUIRE(staticActors.Succeeded());
     auto items = staticData->items;
     if (gearWear)
@@ -13599,7 +13615,7 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
         REQUIRE(loaded->character->localGuildleves.front().attempt.has_value());
         REQUIRE(loaded->character->localGuildleves.front().attempt->state == storedState);
         REQUIRE(loaded->character->localGuildleves.front().attempt->attemptsRemaining == variant.numberOfAttempts - stored);
-        // Hasty Hand is certain at or above the recipe level and the hotbar must hold it for the class.
+        // The hotbar must hold Hasty Hand for the class.
         loaded->character->parameters.mainSkillLevel = 1;
         static_cast<void>(loaded->character->classLevels.SetLevelForClassId(bahamut::ClassId::Crp, 1));
         loaded->character->hotbar.classId = bahamut::ClassId::Crp;

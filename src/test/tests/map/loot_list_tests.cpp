@@ -277,7 +277,7 @@ CharacterCore MakeZoner(std::size_t freeSlots, const std::vector<CharacterInvent
 std::vector<bahamut::protocol::SubPacket> CompleteZoneInAndDrain(TestApplication& app)
 {
     static_cast<void>(app.Runtime().ProcessDrainPendingSends(kSessionId));
-    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U, 0xFFFFFFFFU);
+    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U);
     REQUIRE(packet.has_value());
     const auto processed = fixtures::ProcessClientSubPacket(app.Runtime(), *packet);
     REQUIRE(processed.Succeeded());
@@ -968,7 +968,7 @@ TEST_CASE("Zone-in with a lost save reply moves each item once", "[map][loot][in
 
     bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(MakeLootHolder(kInterfaceSessionId, "Loot Interface Anchor", 0U, kSecondCofferItem));
     ArmLostRemovalSaveReply(dbInterface, applied);
-    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U, 0xFFFFFFFFU);
+    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U);
     REQUIRE(packet.has_value());
     REQUIRE(fixtures::ProcessClientSubPacket(app.Runtime(), *packet).Succeeded());
     auto& runtime = app.Runtime();
@@ -1012,7 +1012,7 @@ TEST_CASE("Zone-in after a lost save reply on a release keeps the award", "[map]
     CHECK(fixture.InventoryStatusFor(kSessionId) == AirshipInventoryStatus::Current);
 
     // The client's zone-in settles the list before the next tick; only that route is under test.
-    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U, 0xFFFFFFFFU);
+    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U);
     REQUIRE(packet.has_value());
     static_cast<void>(fixtures::ProcessClientSubPacket(runtime, *packet));
     CHECK(LiveLoot(fixture.app, kSessionId).empty());

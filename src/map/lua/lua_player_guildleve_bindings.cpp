@@ -36,6 +36,12 @@ namespace
     return item != 0 && item != kGilItemId && quantity > 0 ? std::pair{ item, quantity } : std::pair{ 0U, 0U };
 }
 
+[[nodiscard]] bool isGuildleveHistory(const CharacterRegionalGuildleve& row)
+{
+    using State = CharacterRegionalGuildleve::AttemptState;
+    return row.state == State::Failed || (row.state == State::Completed && row.rewardClaimed);
+}
+
 } // namespace
 
 ArmResult CallEntityScope::CallGuildleveRewardArm() const
@@ -467,9 +473,7 @@ ArmResult CallEntityScope::CallGuildleveJournalArms() const
         std::vector<std::uint16_t> heldIds;
         for (const auto& row : character->regionalGuildleves)
         {
-            using State        = CharacterRegionalGuildleve::AttemptState;
-            const bool history = row.state == State::Failed || (row.state == State::Completed && row.rewardClaimed);
-            (history ? historyIds : heldIds).push_back(row.guildleveId);
+            (isGuildleveHistory(row) ? historyIds : heldIds).push_back(row.guildleveId);
         }
         const auto  selected = SelectGuildleveHistoryBonus(historyIds, heldIds, candidateIds, definitions, offerLevel, highest);
         const auto  found    = selected ? std::find_if(definitions.begin(), definitions.end(), [&](const auto& row)
@@ -848,6 +852,27 @@ ArmResult CallEntityScope::CallGuildleveJournalArms() const
                                  { "rewardQuantity1", static_cast<double>(row->rewardGil) },
                                  { "rewardItem2", static_cast<double>(item) },
                                  { "rewardQuantity2", static_cast<double>(quantity) } });
+    }
+    if (isPlayer && name == "getGuildleveHistoryIds")
+    {
+        if (!arguments.empty())
+        {
+            return LuaHandleValue();
+        }
+        std::map<std::uint16_t, std::uint16_t> bySlot;
+        for (const auto& row : character->regionalGuildleves)
+        {
+            if (row.slot < 8 && row.guildleveId != 0 && isGuildleveHistory(row))
+            {
+                bySlot.emplace(row.slot, row.guildleveId);
+            }
+        }
+        std::map<std::int64_t, LuaHandleValue> ids;
+        for (const auto& entry : bySlot)
+        {
+            ids.emplace(static_cast<std::int64_t>(ids.size() + 1), static_cast<double>(entry.second));
+        }
+        return LuaHandleValue::Table({}, std::move(ids));
     }
     if (name == "getGuildleveDirector")
     {

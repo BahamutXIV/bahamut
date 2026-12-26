@@ -160,7 +160,7 @@ bahamut::map::MapSession& Session(TestApplication& app)
 
 void CompleteZoneIn(TestApplication& app)
 {
-    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U, 0U);
+    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U);
     REQUIRE(packet.has_value());
     const auto result = fixtures::ProcessClientSubPacket(app.Runtime(), *packet);
     INFO(bahamut::map::ToString(result.error));
@@ -1869,7 +1869,7 @@ TEST_CASE("production Garthrite unknown readback blocks actual operation prepara
     app.RegisterCharacter(std::move(peerCore));
     TestPlayer peer(app, 0x101U);
     REQUIRE(peer.Login().succeeded);
-    const auto peerComplete = BuildZoneInCompletePacket(0x101U, 0U, 0U);
+    const auto peerComplete = BuildZoneInCompletePacket(0x101U, 0U);
     REQUIRE(peerComplete);
     REQUIRE(fixtures::ProcessClientSubPacket(app.Runtime(), *peerComplete).Succeeded());
     const auto* peerSession = app.Runtime().Sessions().GetSession(0x101U);

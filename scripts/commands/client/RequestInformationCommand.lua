@@ -6,6 +6,16 @@
 local commandObject = {}
 
 function commandObject.onEventStarted(player, command, triggerName, dataName, journalIndex)
+    if dataName == 'glHist' then
+        -- The client drops the first value and reads eight leve ids, 0 for an empty button.
+        -- xivl-client-scripts:docs/guildleve-history-window-contract.md, Reply route
+        local ids = player:getGuildleveHistoryIds()
+        player:sendUserData('requestedData', 'glHist', 0, ids[1] or 0, ids[2] or 0, ids[3] or 0, ids[4] or 0,
+            ids[5] or 0, ids[6] or 0, ids[7] or 0, ids[8] or 0)
+        player:endEvent()
+        return
+    end
+
     local detail
     local validIndex = type(journalIndex) == 'number' and
         journalIndex >= 1 and journalIndex <= 8 and journalIndex % 1 == 0

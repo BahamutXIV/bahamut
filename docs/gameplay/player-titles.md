@@ -1,20 +1,21 @@
 # Player titles
 
-Achievement completion makes admitted titles available. It does not select a
-title. Selection accepts an available title ID or zero to clear it, using the
+A title is available once the player collects it at an achievement NPC, as
+[achievements](achievements.md#rewards) describes. Completion alone does not
+make it available, and collection does not select it. Selection accepts an available title ID or zero to clear it, using the
 authenticated character's saved achievements. Script and GM selection use
 the same transaction owner.
 
-Some listed achievements hold their title on an unlisted parent row. A saved
-completion of the listed row makes that title available, and the completed
-list sent to the client also sets the parent row's bit. No parent completion
-is saved and no points are added. The client reads the completed list when its
-actor initializes, so such a title enters its title list at the next
-zone-in. The parent joins are established by
+A listed achievement holds its title on an unlisted parent row. Collecting the
+title makes it available, and the server sends `0x019E` with the
+parent id, which adds the title without a popup or log line. The completed list
+sent to the client sets the parent row's bit only for a collected title. No
+parent completion is saved and no points are added. The parent joins are established by
 `xivl-decomp:docs/script/player-achievement-titles.md`, "`_hasAchievementTitle`
 argument boundary", and
 `xivl-decomp:docs/script/achievement-reward-parents-and-list-steps.md`, "Reward
-parents". When retail set the parent bit is not established.
+parents". That retail sent `0x019E` with the parent id at collection is
+INFERRED.
 
 The server saves `chara.current_title` before changing live state or sending
 the actor-addressed `0x019D`. The requester and visible peers that already know

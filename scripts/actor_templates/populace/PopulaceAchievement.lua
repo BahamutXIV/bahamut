@@ -47,7 +47,9 @@ local function talk(player, category)
     if unlocked == false then
         local reward = player:claimAchievementReward(category)
         if reward then
-            callClientFunction(player, 'eventReward', reward.achievementId, true, reward.itemId, false)
+            local isTitle = reward.titleId ~= nil
+            callClientFunction(player, 'eventReward', reward.achievementId, not isTitle,
+                isTitle and reward.titleId or reward.itemId, false)
             return
         end
 

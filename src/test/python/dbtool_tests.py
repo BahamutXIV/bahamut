@@ -3875,6 +3875,87 @@ class RecipeRankMigrationTests(unittest.TestCase):
         self.assertFalse(module.needs_to_run(cursor))
 
 
+class AchievementTitleClaimMigrationTests(unittest.TestCase):
+    PATH = REPO_ROOT / "tools" / "migrations" / "033_achievement_title_claims.py"
+
+    class _Cursor:
+        """Runs the migration's statements on sqlite, translating its DDL."""
+
+        def __init__(self) -> None:
+            self.db = sqlite3.connect(":memory:", isolation_level=None)
+            self.db.create_function("UNIX_TIMESTAMP", 0, lambda: 1700000000)
+            self.db.execute(
+                "CREATE TABLE chara_achievements (achievement_id INTEGER, "
+                "completed_at INTEGER, reward_claimed_at INTEGER)"
+            )
+            self.db.executemany(
+                "INSERT INTO chara_achievements VALUES (?, ?, ?)",
+                [(106, 5, None), (197, 6, 7), (200, None, None)],
+            )
+            self.fail_on = ""
+            self.result = None
+
+        def execute(self, query: str, params=()) -> None:
+            if self.fail_on and self.fail_on in query:
+                raise RuntimeError("stopped")
+            if "information_schema.columns" in query:
+                self.result = self.db.execute(
+                    "SELECT 1 FROM pragma_table_info('chara_achievements') WHERE name = ?",
+                    params,
+                )
+                return
+            added = re.search(r"ADD COLUMN `(\w+)`", query)
+            renamed = re.search(r"CHANGE `(\w+)` `(\w+)`", query)
+            if added:
+                query = f"ALTER TABLE chara_achievements ADD COLUMN {added[1]} INTEGER"
+            elif renamed:
+                query = (
+                    "ALTER TABLE chara_achievements "
+                    f"RENAME COLUMN {renamed[1]} TO {renamed[2]}"
+                )
+            self.result = self.db.execute(query, params)
+
+        def fetchone(self):
+            return self.result.fetchone()
+
+        def rows(self) -> list[tuple]:
+            return self.db.execute(
+                "SELECT achievement_id, title_claimed_at FROM chara_achievements "
+                "ORDER BY achievement_id"
+            ).fetchall()
+
+    EXPECTED = [(106, 1700000000), (197, 1700000000), (200, None)]
+
+    def test_completed_rows_are_collected_once(self) -> None:
+        module = dbtool.LoadMigrationModule(self.PATH)
+        cursor = self._Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertEqual(cursor.rows(), self.EXPECTED)
+
+        cursor.db.execute("UPDATE chara_achievements SET completed_at = 9")
+        self.assertFalse(module.needs_to_run(cursor))
+        self.assertEqual(cursor.rows(), self.EXPECTED)
+
+        schema = (REPO_ROOT / "sql" / "chara_achievements.sql").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("`title_claimed_at` int(10) unsigned DEFAULT NULL", schema)
+
+    def test_a_run_stopped_before_the_rename_finishes(self) -> None:
+        module = dbtool.LoadMigrationModule(self.PATH)
+        cursor = self._Cursor()
+        cursor.fail_on = "CHANGE"
+        with self.assertRaises(RuntimeError):
+            module.migrate(cursor, None)
+        cursor.fail_on = ""
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        self.assertEqual(cursor.rows(), self.EXPECTED)
+
+
 class SqlSchemaNamingTests(unittest.TestCase):
     RETIRED_TABLES = (
         "accessory",

@@ -14,7 +14,7 @@ list until the unlock pays it. The completed list in `0x019A` always holds every
 recorded completion, and the client shows an entry as complete only when its
 category bit is also set
 (`xivl-decomp:docs/script/player-achievement-titles.md`, "Initializer category
-and master rule"). Titles follow the recorded completion in either case. That a
+and master rule"). That a
 locked completion is recorded and paid later is INFERRED from the official 1.x
 manual, which says locked achievements cannot be achieved and their progress is
 still recorded. NPC assignments follow
@@ -22,9 +22,15 @@ still recorded. NPC assignments follow
 
 ## Rewards
 
-A later talk grants one unclaimed item reward of the category's completed
-achievements and records the claim in the same transaction. A bag that cannot
-take the item leaves it claimable. Talking to Terremiaux while wearing all of
+A later talk grants one unclaimed reward of the category's completed
+achievements, an item or a [title](player-titles.md), lowest achievement id
+first, and records the claim. A bag that cannot take an item leaves it claimable
+and does not block a pending title, which is a server choice. Collecting items
+and titles from the NPC follows the official 1.x manual. A title claim adds no
+points and does not select the title. An upgraded database counts the title of
+every achievement it already records as completed as collected.
+
+Talking to Terremiaux while wearing all of
 the Templar, Buccaneer or Harlequin set completes its achievement.
 
 ## Recent list

@@ -55,6 +55,14 @@ describe('achievement NPC talk', function()
         assert(#log.calls == 1)
     end)
 
+    it('shows the collected title', function()
+        local log = talk(1500270, false, { achievementId = 106, titleId = 200 })
+        local call = log.calls[1]
+        assert(call[1] == 'eventReward' and call[2] == 106 and call[3] == false)
+        assert(call[4] == 200 and call[5] == false)
+        assert(#log.calls == 1)
+    end)
+
     it('tells a full bag and falls back to the default talk', function()
         local log = talk(1500270, false, false)
         assert(log.messages == 1 and log.calls[1][1] == 'defTalk')

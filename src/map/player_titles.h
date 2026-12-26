@@ -411,7 +411,37 @@ inline constexpr std::array<PlayerTitleAchievement, 2> kUnlinkedTitleRewards = {
     { 914, 564, false, 998, 566 },
 } };
 
-// The client admits titles from parent rows only, so a saved listed completion also
+// The row of a listed achievement whose title a parent row holds, or null.
+[[nodiscard]] constexpr const PlayerTitleAchievement* TitleParentForListed(std::uint32_t achievementId)
+{
+    const auto* entry = FindPlayerTitleAchievement(achievementId);
+    if (entry != nullptr && entry->predicateParentId != 0)
+    {
+        return entry;
+    }
+    for (const auto& reward : kUnlinkedTitleRewards)
+    {
+        if (reward.achievementId == achievementId)
+        {
+            return &reward;
+        }
+    }
+    return nullptr;
+}
+
+[[nodiscard]] constexpr bool IsTitleParentOffset(std::uint32_t completionOrdinal)
+{
+    for (const auto& entry : kPlayerTitleAchievements)
+    {
+        if (entry.completionOrdinal == completionOrdinal)
+        {
+            return entry.predicateParentId == 0;
+        }
+    }
+    return false;
+}
+
+// The client admits titles from parent rows only, so a collected listed completion also
 // sets its parent's bit in the completed list. No parent achievement is awarded.
 inline void AppendTitleParentOffsets(std::vector<std::uint32_t>& completedOffsets)
 {
@@ -434,7 +464,7 @@ inline void AppendTitleParentOffsets(std::vector<std::uint32_t>& completedOffset
     }
 }
 
-// Input IDs must represent saved completions. A listed row offers its parent's title.
+// Input IDs must represent collected completions. A listed row offers its parent's title.
 [[nodiscard]] inline std::vector<PlayerTitle> AvailablePlayerTitles(std::span<const std::uint32_t> completedAchievementIds)
 {
     std::vector<PlayerTitle> titles;

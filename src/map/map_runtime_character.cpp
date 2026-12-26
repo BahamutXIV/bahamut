@@ -375,17 +375,54 @@ lua::LuaHandleValue MapRuntime::ClaimAchievementReward(
     std::uint32_t                     categoryId,
     std::vector<protocol::SubPacket>& sends)
 {
-    if (!achievementLookupEnabled_ || !luaRuntime_ || !session.character || session.isClientless ||
-        !QuestOutcomeAdmissible(session, *session.character))
+    if (!achievementLookupEnabled_ || !luaRuntime_ || !session.character || session.isClientless)
     {
         return {};
     }
-    const auto pending = GetUnclaimedAchievementReward(session.character->id, categoryId);
-    if (!pending.reward)
+    const auto pending = GetUnclaimedAchievementRewards(session.character->id, categoryId);
+
+    const auto claimTitle = [&]() -> lua::LuaHandleValue
+    {
+        const auto reward      = *pending.title;
+        const auto characterId = session.character->id;
+        const auto saved       = RunCharacterTransaction(
+            characterId,
+            [&]() -> CharacterSaveResult
+            {
+                auto claimed = bahamut::map::MakeSaveResult(
+                    db::PreparedStmt(std::string(kClaimAchievementTitleSql), characterId, reward.achievementId),
+                    "achievement title claim failed");
+                if (claimed.Succeeded() && claimed.rowsAffected != 1)
+                {
+                    return { CharacterRepositoryError::InvalidRow, { db::DbError::QueryFailed, "achievement title already claimed" }, 0 };
+                }
+                return claimed;
+            });
+        if (saved.outcome != InventorySaveResult::Saved)
+        {
+            return {};
+        }
+        // The client adds a title from a parent id without a popup or log line.
+        auto earned = AchievementEarned(session.sessionId, session.ActorId(), reward.parentAchievementId);
+        for (auto& packet : earned.clientSends)
+        {
+            packet.header.targetId = session.sessionId;
+            sends.push_back(std::move(packet));
+        }
+        return lua::LuaHandleValue::Table({ { "achievementId", static_cast<double>(reward.achievementId) },
+                                            { "titleId", static_cast<double>(reward.titleId) } });
+    };
+
+    // One talk pays one reward, the lowest achievement id first.
+    if (pending.title && (!pending.item || pending.title->achievementId < pending.item->achievementId))
+    {
+        return claimTitle();
+    }
+    if (!pending.item || !QuestOutcomeAdmissible(session, *session.character))
     {
         return {};
     }
-    const auto reward  = *pending.reward;
+    const auto reward  = *pending.item;
     const auto catalog = luaRuntime_->FindItemData(reward.itemId);
     if (!catalog)
     {
@@ -411,7 +448,8 @@ lua::LuaHandleValue MapRuntime::ClaimAchievementReward(
     InventoryOperationResult transaction = ApplyInventoryOperations(copy, copy.id, std::span{ &operation, 1 });
     if (!transaction.Succeeded() || !QuestOutcomeAdmissible(session, copy))
     {
-        return lua::LuaHandleValue(false);
+        // A refused item does not block a pending title.
+        return pending.title ? claimTitle() : lua::LuaHandleValue(false);
     }
 
     const CharacterTransactionResult saved = RunCharacterTransaction(

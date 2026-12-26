@@ -150,6 +150,8 @@ quest.onEventStarted = function(player, actor, triggerName)
         return
     end
 
+    -- INFERRED from the Black Mage, Paladin, Monk and Dragoon wins. No Warrior capture settles it.
+    player:sendGameMessage(getWorldMaster(), bahamut.gameMessage.UNBOUND_FROM_DUTY, bahamut.messageType.SYSTEM)
     player:getZone():contentFinished()
     getWorldManager():changeZone(player, nil, 0, 15, dutyPost.x, dutyPost.y, dutyPost.z, dutyPost.rot,
         bahamut.zone.WESTERN_THANALAN)

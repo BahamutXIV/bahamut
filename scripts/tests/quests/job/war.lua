@@ -278,6 +278,7 @@ describe('Pride and Duty', function()
         p:assertWaitTime(3)
         p:advanceTime(3):expectSucceeded()
         assert(gameMessageCount(p, journalUpdatedText) == 1)
+        assert(gameMessageCount(p, bahamut.gameMessage.UNBOUND_FROM_DUTY) == 1)
         p:assertPhase(questId, 2)
         assert(progOf(p) == 20)
         p:assertZone(thanalan):assertPublicArea()
@@ -611,6 +612,18 @@ describe('Pride and Duty', function()
             w.starter.dead = true
             w.tick(3)
             assert(#tagged(w, 'finished') == 0 and #tagged(w, 'phase') == 0, 'a won fight does not fail')
+        end)
+
+        it('keeps a win landed just before the time limit', function()
+            local w = load()
+            w.tick(30 * 60 - 5)
+            for index = 1, 4 do
+                w.kill(index)
+            end
+
+            w.tick(20)
+            assert(#tagged(w, 'signal') >= 1, 'the win is raised past the limit')
+            assert(#tagged(w, 'finished') == 0 and #tagged(w, 'phase') == 0 and #tagged(w, 'eject') == 0)
         end)
 
         it('goes on while a helper stands, and sends the enemies at the helper', function()

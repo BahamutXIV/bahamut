@@ -129,7 +129,7 @@ function content.onUpdate(starterPlayer, area)
         return
     end
 
-    if elapsed >= dutyLimitSeconds then
+    if state.defeatedAt == nil and elapsed >= dutyLimitSeconds then
         failDuty(state, area, starterPlayer, not starterPlayer:isDead())
         return
     end

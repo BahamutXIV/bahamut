@@ -3857,6 +3857,7 @@ TEST_CASE("Pride and Duty credits only the leader when a helper lands the kills"
     REQUIRE(finished.succeeded);
     const std::vector<std::uint16_t> finishedTextIds = GameMessageTextIds(finished.clientSends);
     CHECK(std::count(finishedTextIds.begin(), finishedTextIds.end(), kJournalUpdatedText) == 1);
+    CHECK(std::count(finishedTextIds.begin(), finishedTextIds.end(), kUnboundFromDutyText) == 1);
     CHECK(party.Player(kLeader).GetCharVar(kAntlings.progVar) == 20);
     CHECK(party.Player(kLeader).QuestPhase(kAntlings.questId) == 2);
     party.RequirePublicAtPost(kLeader);

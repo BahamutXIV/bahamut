@@ -738,6 +738,22 @@ describe('guildleve battlecraft content', function()
             assert(run.guildleve.abandoned == 0)
         end)
 
+        it('publishes the row 4 ally HP percent only when it changes', function()
+            local run = newRun(allyData(), { 1 }, { 11, 12, 13 })
+            run.create()
+            run.update(0)
+            assert(#run.guildleve.work == 0)
+            run.world.mobs[4].hp = 40
+            run.update(1)
+            run.update(2)
+            run.world.mobs[4].hp = 100
+            run.update(3)
+            local work = run.guildleve.work
+            assert(#work == 2)
+            assert(work[1][1] == 5 and work[1][2] == 40)
+            assert(work[2][1] == 5 and work[2][2] == 100)
+        end)
+
         it('fails when the ally falls before the first update', function()
             local run = newRun(allyData(), { 1 }, { 11, 12, 13 })
             run.create()

@@ -181,6 +181,7 @@ Placement WithoutDirectorBlocks(Placement placement)
     placement.points.reset();
     placement.supply.reset();
     placement.survive.reset();
+    placement.clearCreditAim.reset();
     placement.heldBack = false;
     return placement;
 }
@@ -1266,7 +1267,9 @@ void CheckGuildleveBattleSourceJoins(bool itemRoster)
         const auto& routed = *definition->catalog.placement;
         // A pure item hunt takes the Director whose rows are labelled by item.
         const bool hunt = routed.objectiveMode == ObjectiveMode::KillForItems;
-        CHECK(definition->directorPath == (routed.survive                            ? "Guildleve/PrivateGLBattleSurviveNormal"
+        CHECK(definition->directorPath == (routed.allies                             ? "Guildleve/PrivateGLBattleSweepEscort"
+                                           : routed.clearCreditAim                   ? "Guildleve/PrivateGLBattleSweepEpicInTime"
+                                           : routed.survive                          ? "Guildleve/PrivateGLBattleSurviveNormal"
                                            : routed.supply && routed.supply->command ? "Guildleve/PrivateGLBattleDetectNormal"
                                            : routed.supply                           ? "Guildleve/PrivateGLBattleHuntNormal"
                                            : definition->catalog.objective == 10081  ? "Guildleve/PrivateGLBattleRoundNormal"
@@ -2721,6 +2724,23 @@ TEST_CASE("Guildleve point aims advance only through the content script", "[map]
     const auto finished = EvaluateRoster(placement, targets, Aims{ 2, 2, 0, 0 }, members);
     CHECK(finished.valid);
     CHECK(finished.complete);
+}
+
+TEST_CASE("Guildleve clear-credited aim counts when the last enemy falls", "[map][guildleve][guildleves]")
+{
+    Placement placement;
+    placement.stages                  = std::vector<std::vector<std::uint32_t>>{ { 1 }, { 2 } };
+    placement.targetBattleNpcIdsByAim = AimGroups{ std::vector<std::uint32_t>{ 1 }, std::vector<std::uint32_t>{ 2 }, std::vector<std::uint32_t>{}, std::vector<std::uint32_t>{} };
+    placement.clearCreditAim          = std::uint8_t{ 3 };
+    const Aims targets{ 1, 1, 0, 1 };
+    const auto early = EvaluateRoster(placement, targets, Aims{}, std::vector<RosterMember>{ { 0, true }, { 1, false } });
+    CHECK(early.valid);
+    CHECK((early.progress == Aims{ 1, 0, 0, 0 }));
+    CHECK_FALSE(early.complete);
+    const auto last = EvaluateRoster(placement, targets, Aims{ 1, 0, 0, 0 }, std::vector<RosterMember>{ { 0, true }, { 1, true } });
+    CHECK(last.valid);
+    CHECK(last.complete);
+    CHECK((last.progress == targets));
 }
 
 TEST_CASE("Guildleve repeat waves are fresh aim rows that count again", "[map][guildleve][database][guildleves]")

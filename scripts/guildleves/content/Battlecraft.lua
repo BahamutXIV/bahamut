@@ -579,10 +579,23 @@ end
 
 -- An ally fights the nearest live enemy, fails the leve when it falls before the aims are
 -- done if required, and credits its aim once every other aim member has fallen while all of
--- its allies stand. The credit repeats until the aims read complete. True when the leve failed.
+-- its allies stand. The credit repeats until the aims read complete. The row 4 ally also feeds
+-- the HP bar. True when the leve failed.
 local function tickAllies(state, area, guildleve, now)
     for index, rule in ipairs(state.data.allies) do
         local ally = findAlly(area, state.allyActors[index])
+        if rule.aim == 4 and state.allySeen[index] and not guildleve.aimsComplete then
+            local percent = 0
+            if ally ~= nil then
+                percent = math.min(100, math.max(0, math.ceil(ally.hp * 100 / math.max(1, ally.hpMax))))
+            end
+
+            if percent ~= (state.allyHp or 100) then
+                state.allyHp = percent
+                guildleve:updateWork(5, percent, 0)
+            end
+        end
+
         if ally ~= nil then
             state.allySeen[index] = true
             if not ally:isEngaged() then

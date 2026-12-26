@@ -129,7 +129,7 @@ bahamut::map::CharacterCore MakeCharacterWithItemPackage(
 }
 
 const std::vector<std::string> kHydratedCharacterCoreColumns = {
-    "id", "name", "position_x", "position_y", "position_z", "rotation", "actor_state", "current_zone_id", "destination_zone_id", "destination_spawn_type", "current_private_area", "current_private_area_type", "guardian", "birth_day", "birth_month", "initial_town", "tribe", "gc_current", "gc_limsa_rank", "gc_gridania_rank", "gc_uldah_rank", "current_title", "current_job", "rest_bonus", "rest_bonus_checkpoint", "achievement_points", "play_time", "homepoint", "homepoint_inn", "hp", "mp", "main_skill", "gm_level", "anima", "anima_recovery_time", "content_return_zone_id", "content_return_x", "content_return_y", "content_return_z", "content_return_rotation", "gm_badge", "head_hidden", "main_hand_hidden"
+    "id", "name", "position_x", "position_y", "position_z", "rotation", "actor_state", "current_zone_id", "destination_zone_id", "destination_spawn_type", "current_private_area", "current_private_area_type", "guardian", "birth_day", "birth_month", "initial_town", "tribe", "gc_current", "gc_limsa_rank", "gc_gridania_rank", "gc_uldah_rank", "current_title", "current_job", "rest_bonus", "rest_bonus_checkpoint", "achievement_points", "play_time", "homepoint", "homepoint_inn", "hp", "mp", "main_skill", "gm_level", "anima", "anima_recovery_time", "content_return_zone_id", "content_return_x", "content_return_y", "content_return_z", "content_return_rotation", "gm_badge", "head_hidden", "main_hand_hidden", "action_queue_enabled"
 };
 
 const std::vector<std::string> kHydratedClassLevelColumns = {
@@ -189,7 +189,8 @@ bahamut::db::testing::Row MakeHydratedCharacterRow()
         bahamut::db::testing::Cell{},
         static_cast<std::int64_t>(0),
         static_cast<std::int64_t>(0),
-        static_cast<std::int64_t>(0)
+        static_cast<std::int64_t>(0),
+        static_cast<std::int64_t>(1)
     };
 }
 

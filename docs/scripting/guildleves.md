@@ -109,7 +109,15 @@ the loader rejects an unknown field, a bad count or a mode that cannot use it.
   fight the nearest enemy. `fail_on_death` fails the leve when one falls
   before every aim is done. An aim made only of allies is credited by Lua once
   every other aim member has fallen while all of its allies stand. The block
-  cannot combine with `aim_includes_earlier`.
+  cannot combine with `aim_includes_earlier`. Allied leves use the
+  `PrivateGLBattleSweepEscort` Director, whose fourth row is an HP bar for the
+  ally in aim 4. The bar holds 0 to 100 and follows the ally both ways. The
+  class choice is inferred from the rows era video shows.
+- `clear_credit_aim` (kill_all, 0 to 3) names an item aim with no roster of its
+  own. The clear credits it once every other aim is complete. Such a leve uses
+  the `PrivateGLBattleSweepEpicInTime` Director and shows the item row only,
+  though the hidden kill aims still count. The class and the credit moment are
+  inferred.
 - `reveal` (kill_all, kill_and_collect) pairs decoys with the real members they
   stand in for. Revealed ids do not spawn at the start, decoys do, and only
   `real_pairs` pairs count toward the catalog aim.

@@ -64,6 +64,7 @@ local function buildParams(command)
         aoeConeAngle = num(command.aoeConeAngle, 0),
         aoeRotateAngle = num(command.aoeRotateAngle, 0),
         aoeTarget = num(command.aoeTarget, 0),
+        aoeTargetDistance = num(command.aoeTargetDistance, 0),
         aoeType = num(command.aoeType, 0),
         bonusCritRate = nil,
         critRateBonus = nil,

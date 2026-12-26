@@ -3902,6 +3902,14 @@ bool MapRuntime::PreflightLuaRuntimeActions(
                 case MapLuaRuntimeActionKind::StatusEffectAdd:
                 case MapLuaRuntimeActionKind::StatusEffectRemove:
                     break;
+                case MapLuaRuntimeActionKind::PlayerSetHp:
+                    // HP costs are the caster's own.
+                    if (status.hook != MapLuaHookKind::BattleCommand || player == nullptr || actorId != status.characterId)
+                    {
+                        SetLuaActionFailure(result, status, "failed to preflight HP cost");
+                        return false;
+                    }
+                    break;
                 case MapLuaRuntimeActionKind::BattleCommandSetRecast:
                 {
                     const MapSession* source = sessions_.GetSession(status.sessionId);
@@ -4285,6 +4293,7 @@ bool MapRuntime::ApplyLuaRuntimeActions(
             case MapLuaRuntimeActionKind::PlayerEquipAbility:
             case MapLuaRuntimeActionKind::PlayerAddExp:
             case MapLuaRuntimeActionKind::PlayerClaimCaravanReward:
+            case MapLuaRuntimeActionKind::DirectorFailCaravan:
             case MapLuaRuntimeActionKind::PlayerReleaseCofferLoot:
             case MapLuaRuntimeActionKind::WorldManagerSetPlayerLevel:
             case MapLuaRuntimeActionKind::PlayerSimulateBattleNpcKill:
@@ -4937,6 +4946,12 @@ bool MapRuntime::ApplyLuaRuntimeAction(
                 status,
                 Quit(status.sessionId, status.characterId),
                 "QuitGame");
+        case MapLuaRuntimeActionKind::PlayerSetLoginDream:
+            if (MapSession* session = sessions_.GetSession(status.sessionId))
+            {
+                session->loginDreamCode = action.loginDreamCode;
+            }
+            return true;
         case MapLuaRuntimeActionKind::PlayerSetMountState:
             return AppendLuaActionResult(
                 result,
@@ -5025,6 +5040,7 @@ bool MapRuntime::ApplyLuaRuntimeAction(
         case MapLuaRuntimeActionKind::DirectorUpdateCaravan:
         case MapLuaRuntimeActionKind::DirectorCompleteCaravan:
         case MapLuaRuntimeActionKind::DirectorSetCaravanStep:
+        case MapLuaRuntimeActionKind::DirectorFailCaravan:
         case MapLuaRuntimeActionKind::PlayerClaimCaravanReward:
             return ApplyLuaCaravan(result, status, action);
         case MapLuaRuntimeActionKind::PlayerReleaseCofferLoot:
@@ -5153,6 +5169,8 @@ bool MapRuntime::ApplyLuaRuntimeAction(
             return ApplyLuaPlayerSendAppearance(result, status, action);
         case MapLuaRuntimeActionKind::PlayerSetGearHidden:
             return ApplyLuaPlayerSetGearHidden(result, status, action);
+        case MapLuaRuntimeActionKind::PlayerSetActionQueueEnabled:
+            return ApplyLuaPlayerSetActionQueueEnabled(result, status, action);
         case MapLuaRuntimeActionKind::AddDirector:
             return ApplyLuaDirectorAdd(result, status, action);
         case MapLuaRuntimeActionKind::SetLoginDirector:

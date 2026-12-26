@@ -962,6 +962,25 @@ void KillConnection(std::uint64_t id)
     admin->Prepare(sql)->ExecuteUpdate(sql);
 }
 
+// KILL CONNECTION can return before the server frees the killed session's lock.
+bool WaitForMapWriterLockRelease(std::uint64_t id)
+{
+    auto       admin    = bahamut::db::LibMariaDbConnection::Connect();
+    const auto sql      = "SELECT IFNULL(IS_USED_LOCK(SHA2(CONCAT('bahamut:map:', DATABASE(), ':', '127.0.0.1:1989'), 256)), 0) = " +
+                          std::to_string(id) + " AS held";
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(10);
+    while (std::chrono::steady_clock::now() < deadline)
+    {
+        auto result = admin->Prepare(sql)->ExecuteQuery(sql);
+        if (result->Next() && result->Get<std::uint32_t>("held") == 0)
+        {
+            return true;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    }
+    return false;
+}
+
 class WriterTestSchema
 {
 public:
@@ -1021,6 +1040,7 @@ TEST_CASE("MariaDB Map writers exclude duplicates and recover without takeover",
     CHECK(denied.message.find("database connection " + std::to_string(original)) != std::string::npos);
     REQUIRE(independent.AcquireMapWriter("127.0.0.1:1990").Succeeded());
     KillConnection(original);
+    REQUIRE(WaitForMapWriterLockRelease(original));
     const auto recovered = ConnectionId(owner);
     CHECK(recovered != original);
     CHECK(owner.MapWriterOwned());

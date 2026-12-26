@@ -163,6 +163,25 @@ map still retains. The confirmation also answers the source request.
 A position update inside a zone-line box starts a zone change in the same map
 service and lands the player at the row's destination point.
 
+## Logout
+
+The Logout command asks whether to exit the game, return to the character
+screen or stay. A player who is not engaged leaves at once. The server ends the
+event and then sends the matching packet. Any other answer ends the event and
+stays in game.
+
+An engaged player, meaning auto-attack is on with a target, first sits out the
+client's countdown through `delegateCommand` and `eventCountDown`. Only a
+completed countdown performs the chosen exit. A cancel, or a widget that fails,
+keeps the player in the game. The duration belongs to the client widget. Both
+the engaged test and the use of the countdown are CALIBRATION. The method and
+its results are described by
+`xivl-client-scripts:docs/logout-command-contract.md#methods`.
+
+Damage and a knockout during the count do not cancel it. A zone change ends the
+event without a logout. A disconnect during the countdown follows the normal
+session end.
+
 ## Disconnects
 
 World removes the departing character's online presence and social authority

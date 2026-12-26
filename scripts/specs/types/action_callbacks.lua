@@ -13,6 +13,7 @@
 ---@field accuracyModifier? number
 ---@field aoeRange? number
 ---@field aoeTarget? integer
+---@field aoeTargetDistance? number
 ---@field aoeType? integer
 ---@field bonusCritRate? number
 ---@field castTimeMs? integer
@@ -28,6 +29,7 @@
 ---@field rangeHeight? number
 ---@field recastTimeMs? integer
 ---@field statusChance? number
+---@field rampageHeld? boolean
 ---@field statusDuration? integer
 ---@field statusId? integer
 ---@field statusMagnitude? integer

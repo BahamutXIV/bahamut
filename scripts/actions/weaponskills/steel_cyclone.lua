@@ -16,7 +16,7 @@ function weaponskillObject.onCombo(caster, target, params)
 end
 
 function weaponskillObject.onUseWeaponSkill(caster, target, params, action, actionContainer)
-    bahamut.jobUtils.warrior.applySteelCycloneStun(caster, target, params)
+    bahamut.jobUtils.warrior.applySteelCycloneStun(params)
 
     action.amount = params.basePotency
 

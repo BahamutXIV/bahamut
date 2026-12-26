@@ -211,8 +211,10 @@ struct MapSession : public BattleEntity
     // params would otherwise serve a prior event's client result.
     std::uint32_t lastEventUpdateEventOwner = 0;
     std::string   lastEventUpdateEventName;
-    std::uint32_t nextDirectorId          = 0;
-    std::uint32_t loginDirectorActorId    = 0;
+    std::uint32_t nextDirectorId       = 0;
+    std::uint32_t loginDirectorActorId = 0;
+    // The bed-logout scene chosen for this login; 0 sends the default notice.
+    std::uint8_t  loginDreamCode          = 0;
     std::uint64_t nextContentGroupId      = kFirstContentGroupId;
     std::uint64_t currentContentGroupId   = 0;
     std::uint32_t lastSeamlessBoundaryId  = 0;

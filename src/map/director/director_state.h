@@ -70,6 +70,8 @@ struct MapDirectorState
         std::optional<std::uint8_t> detectNumber{};
         // Row 5 of the Hunt Director.
         std::optional<std::uint8_t> searchNumber{};
+        // Row 4 of the SweepEscort Director: the escorted ally's HP percent.
+        std::optional<std::uint8_t> npcHp{};
 
         // Row 5 of the Round Director.
         struct RoundCount

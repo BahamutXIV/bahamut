@@ -77,3 +77,13 @@ The following rules are CALIBRATION.
 
 Equipped items and items offered for trade or bazaar are refused. Expeditionary
 turn-ins take nothing.
+
+## Achievement officers
+
+Storm Private Rhof, Serpent Private Larke and Flame Private Nonoku Noku each
+serve one company. A player in another company, or in none, hears
+`eventNoGC`. A member unlocks the category or claims a reward, and hears
+`defTalk` when there is nothing to do. This company check is INFERRED. The
+client methods are described by
+`xivl-client-scripts:docs/populace-achievement-talk-contract.md`.
+[Achievements](achievements.md) describes category unlocks and rewards.

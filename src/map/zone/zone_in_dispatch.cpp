@@ -63,6 +63,7 @@ ZoneInDispatchIntent makeIntent(
     intent.speedProfile    = plan.speedProfile;
     intent.speedMultiplier = plan.speedMultiplier;
     intent.netStatus       = plan.netStatus;
+    intent.loginDreamCode  = plan.loginDreamCode;
 
     if (plan.areaKind == ZoneAreaKind::PrivateArea)
     {
@@ -305,6 +306,7 @@ void failPacketPlan(ZoneInDispatchPacketPlan& packetPlan, ZoneInDispatchError er
     context.speedProfile            = intent.speedProfile;
     context.speedMultiplier         = intent.speedMultiplier;
     context.netStatus               = intent.netStatus;
+    context.loginDreamCode          = intent.loginDreamCode;
     PlayerSpawnPlan playerSpawnPlan = BuildInitialSelfPlayerSpawnPlan(*character, context);
     if (!playerSpawnPlan.Succeeded())
     {

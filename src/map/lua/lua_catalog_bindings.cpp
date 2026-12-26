@@ -35,18 +35,20 @@ inline constexpr std::string_view kRecipeToMatIdTableFunction   = "recipeToMatId
     for (const MapLuaItemEntry& entry : entries)
     {
         lua::LuaCallbackItemEntry lookupEntry;
-        lookupEntry.itemId         = entry.itemId;
-        lookupEntry.name           = entry.name;
-        lookupEntry.category       = entry.category;
-        lookupEntry.maxStack       = entry.maxStack;
-        lookupEntry.sellPrice      = entry.sellPrice;
-        lookupEntry.isRare         = entry.isRare;
-        lookupEntry.isExclusive    = entry.isExclusive;
-        lookupEntry.mainSkill      = entry.mainSkill;
-        lookupEntry.durability     = entry.durability;
-        lookupEntry.equipmentLevel = entry.equipmentLevel;
-        lookupEntry.isRepairable   = entry.isRepairable;
-        lookupEntry.npcRepairPrice = entry.isRepairable ? NpcRepairPrice(entry.equipmentLevel) : 0U;
+        lookupEntry.itemId             = entry.itemId;
+        lookupEntry.name               = entry.name;
+        lookupEntry.category           = entry.category;
+        lookupEntry.maxStack           = entry.maxStack;
+        lookupEntry.sellPrice          = entry.sellPrice;
+        lookupEntry.isRare             = entry.isRare;
+        lookupEntry.isExclusive        = entry.isExclusive;
+        lookupEntry.mainSkill          = entry.mainSkill;
+        lookupEntry.durability         = entry.durability;
+        lookupEntry.equipmentLevel     = entry.equipmentLevel;
+        lookupEntry.isRepairable       = entry.isRepairable;
+        lookupEntry.npcRepairPrice     = entry.isRepairable ? NpcRepairPrice(entry.equipmentLevel) : 0U;
+        lookupEntry.repairItem         = entry.repairItem;
+        lookupEntry.repairItemQuantity = entry.repairItemQuantity;
         lookupEntries.push_back(std::move(lookupEntry));
     }
 

@@ -57,6 +57,7 @@ struct PlayerSpawnContext
     std::uint32_t             loginDirectorActorId = 0;
     bool                      isFirstSelfSpawn     = true;
     bool                      isInn                = false;
+    std::uint8_t              loginDreamCode       = 0;
     // Set by a seamless resync, which drops the 0x0197 packet from the plan.
     bool omitsRentalMountPacket = false;
     // True drives the client warp cascade through the zoning-player property.

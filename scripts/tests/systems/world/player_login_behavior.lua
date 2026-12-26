@@ -30,6 +30,7 @@ describe('starter login behavior', function()
             bahamut.test.msq.loadFixtureScript(path)
         end
 
+        dofile('scripts/globals/inn_dream.lua')
         dofile('scripts/globals/tutorial.lua')
         local playerObject = dofile('scripts/globals/player.lua')
         capturedOnBeginLogin = playerObject.onBeginLogin
@@ -158,6 +159,8 @@ describe('starter login behavior', function()
             getPlaytime = function(self, _cached) return cfg.playTime end,
             getCharVar = function(_self, name)
                 if string.match(name, '^Quest%[%d+%]Prog$') then return cfg.prog or 0 end
+
+                if name == 'InnBedLogoutAt' then return 0 end
 
                 assert(name == 'StarterArcherArrows', 'starter marker must use its exact key')
                 return cfg.starterArrowsGranted and 1 or 0

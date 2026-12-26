@@ -20,12 +20,8 @@ stages:
   - [64114000, 64114001, 64114002, 64114003, 64114004]
   - [64114005]
 stage_markers: [1, 2]
-points:
-  - x: 1597.984
-    y: 44.627
-    z: -654.624
-    trigger: examine
-    credit: 3
+# The last enemy yields the tome. The credit moment is inferred.
+clear_credit_aim: 3
 markers:
   - index: 0
     zone_id: 130

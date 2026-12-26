@@ -23,6 +23,9 @@ struct NormalLootTransaction;
 inline constexpr std::uint64_t kContentGroupIdBase  = 0x3000000000000000ULL;
 inline constexpr std::uint64_t kFirstContentGroupId = kContentGroupIdBase | 1ULL;
 
+// xivl-client-scripts:docs/director-duty-presentation.md, Caravan escort steps.
+inline constexpr std::uint8_t kCaravanStepSuccess = 80;
+
 // Content group ids mix the owning session below the type nibble so two
 // sessions can never allocate the same id: 0x3 nibble | session << 16 | ordinal.
 [[nodiscard]] inline constexpr std::uint64_t MakeSessionContentGroupId(
@@ -237,7 +240,9 @@ struct MapContentAreaState
     // A raid run's retry timer if it is abandoned: held from its start to its outcome.
     std::optional<RaidLockout> abandonLockout;
 
+    // Members already credited with this run's success or failure.
     std::vector<std::uint32_t> caravanCompletedActorIds;
+    bool                       caravanFailed     = false;
     std::uint32_t              caravanFinishTime = 0;
     std::uint8_t               caravanProgress   = 0;
     std::uint8_t               caravanStep       = 0;

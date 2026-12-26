@@ -129,6 +129,9 @@ DIRECTED_BLOCKS = (
     "supply",
     "survive",
 )
+# An escorted ally and a clear-credited item each need their own row layout.
+ESCORT_ROUTE = ("PrivateGLBattleSweepEscort", "Battlecraft")
+EPIC_ITEM_ROUTE = ("PrivateGLBattleSweepEpicInTime", "Battlecraft")
 # A defense or a content command runs under its own client Director class.
 DEFENSE_ROUTE = ("PrivateGLBattleSurviveNormal", "Battlecraft")
 DETECT_ROUTE = ("PrivateGLBattleDetectNormal", "Battlecraft")
@@ -805,6 +808,10 @@ class GuildleveEnumTests(unittest.TestCase):
                 and catalog[guildleve_id][8] == SUMMON_OBJECTIVE
             ):
                 expected = SUMMON_ROUTE
+            if "allies" in placement:
+                expected = ESCORT_ROUTE
+            if "clear_credit_aim" in placement:
+                expected = EPIC_ITEM_ROUTE
             if "survive" in placement:
                 expected = DEFENSE_ROUTE
             elif "command" in placement.get("supply", {}):

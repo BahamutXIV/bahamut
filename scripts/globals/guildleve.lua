@@ -511,7 +511,8 @@ function bahamut.guildleve.selectAtCamp(player)
     local item2, quantity2 = data.rewardItem1 or 0, data.rewardQuantity1 or 0
     local completed = player.hasClaimedGuildleve ~= nil and player:hasClaimedGuildleve(glId) == true
     local unknown, begin = callClientFunction(player, 'eventGLSelectDetail', glId,
-        0xa, GIL_ITEM_ID, data.levequestGil or 0, item2, quantity2, (factionSlots(data, player)), true, completed)
+        (factionSlots(data, player)), GIL_ITEM_ID, data.levequestGil or 0, item2, quantity2, data.favorCount or 0, true,
+        completed)
     if not begin then
         goto SELECT_LOOP
     end

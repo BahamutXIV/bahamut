@@ -260,7 +260,8 @@ A player's Ability, Magic and Weaponskill results sit at least 1000 ms apart
 window starts when a resolution sends its result or finalizes a guarded command.
 One that cancels or refuses first starts none. A press inside the window waits
 in the pending slot like a press during execution, and the next tick after the
-window drains it. Per-command recasts and cast times still apply. Item and
+window drains it. [Priority input](#priority-input) covers that slot.
+Per-command recasts and cast times still apply. Item and
 Range keep their own animate time and the 1250 ms recast gate. The catalog
 `animation_duration` column is not read.
 
@@ -284,6 +285,40 @@ saved recast round up to whole seconds. Learned Swift Bloodbath (27202)
 shortens Bloodbath's catalog recast from 60 to 45 s. Swift Necrogenesis
 (27322) shortens Necrogenesis from 90 to 60 s. Fists of Wind multiplies a
 weaponskill's script-adjusted recast by 0.8, rounded down to milliseconds.
+
+## Priority input
+
+`/actionqueue` sends command 12016 with one operand
+(xivl-client-scripts:docs/text-command-clause-census.md#display-and-queue-operands).
+The client manual describes it as a toggle for priority input that reports the
+state when no word is given
+(xivl-captures:studies/lodestone-manual/derived/tables/text-commands.csv row `/actionqueue`).
+
+| Operand | Word | Result | Reply text |
+|---|---|---|---|
+| 2 | `on` | Saves on | 25338 |
+| 1 | `off` | Saves off | 25339 |
+| 0 | none | Reports the state | 25340 when on, 25341 when off |
+
+The operands and texts are STATIC client facts. Every server rule below is
+CALIBRATION, including the default of on and the saved setting.
+
+With the setting on, one Ability, Magic or Weaponskill press waits while
+another command executes or the 1000 ms result window runs. A later press
+replaces it. It keeps the target it was pressed on. When the wait ends it goes
+through normal admission once, so a refusal for recast, range, facing or cost
+arrives then. A dead or missing target refuses it with 32511.
+
+Death, a zone or content change, a class, job or level change, disengaging, a
+control effect that stops the command and an interrupted cast drop the waiting
+press without a message. Turning the setting off does the same.
+
+With the setting off, an Ability, Magic or Weaponskill press during either
+wait is refused with 32535. Item and Range presses never wait. A recast never
+holds a press.
+
+The 500 ms wait for a moving caster to stop ignores the setting. See
+[spell interruption](#spell-interruption).
 
 ## Player auto-attack admission
 
@@ -572,7 +607,8 @@ still resolves and removes a held Combo status.
 Some stuns depend on the target or the chain. Shoulder Tackle stuns only when
 a mob target holds no enmity toward a player caster. A player's Heavy Thrust
 stuns only a mob whose top enmity target is that player, and a monster's Heavy
-Thrust always rolls. Rain of Death stuns only as a combo.
+Thrust always rolls. Rain of Death stuns only as a combo. Steel Cyclone stuns
+only while Rampage is held, and only a mob whose top enmity target is the user.
 
 HP absorb emits a drain heal row. MP and TP absorb have no established
 message packet contract. Mob status writes emit a `0x0179` snapshot on the
@@ -599,7 +635,9 @@ Curaga rows 29046 and 29047, use an area radius of 20. Fire (27310), Flare
 are ruled values: the client command sheet declares an effect range of 8 for
 Curaga, Protect, Swiftsong, Fire and the archer Wide Volley, 5 for the mob
 Protect rows and 0 for Flare
-(`xivl-client-data:derived/command_battle_params.csv`).
+(`xivl-client-data:derived/command_battle_params.csv`). Flare damage falls off
+with distance from the center of its area
+([spell damage](combat-damage.md#spell-damage-and-healing)).
 
 Ballad of Magi, Paeon of War, Minuet of Rigor and Battle Voice use an area
 radius of 8, the range the client command sheet declares for the self-centred
@@ -673,6 +711,9 @@ III. Stage III only refreshes. Counts start at zero when a stage is gained, and
 an area weaponskill counts once. Using the ability while any stage is held ends
 it. Power Surge and Life Surge exclude each other, and Dread Spike consumes a
 held surge.
+
+Keen Flurry (27265) costs 10 percent of current HP, rounded down, when used.
+Blood for Blood (27264) costs the same when the weaponskill spends it.
 
 Quelling Strike (27221) puts
 Quelling Strike (223104) on the caster for 30 s, carrying 300 as its magnitude,
@@ -820,6 +861,13 @@ Other mob skills use `actions/mobskills/default`, which applies the current
 mob physical damage calculation. Supported shared spells run their spell
 callback with native actor-context validation. Unscripted mob spells
 retain native scaled damage or healing.
+
+A mob skill row of action type 4 that resolves through the default script
+deals no damage and applies only the status its row names. Thirty skills of
+this type have a client sheet row with no damage class and are marked by the
+era wiki as dealing no damage. The selection takes both, since some skills
+without a damage class are marked as damaging. Under the default script, a
+skill among the thirty whose row names no status has no effect.
 
 Hoofkick 23079 and Head Butt 23091 knock a target back 10 units, Head Butt
 23167 3 units, and Vulcan Burst 10 units, on hits that are not blocked or

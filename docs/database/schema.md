@@ -31,6 +31,7 @@ primary key owns that one-to-one relationship.
 
 `chara.head_hidden` and `chara.main_hand_hidden` hold the player's `/display`
 choices. `chara_appearance` keeps the worn graphics whatever these columns say.
+`chara.action_queue_enabled` holds the `/actionqueue` choice and defaults to on.
 
 The `chara.content_return_zone_id`, `content_return_x`, `content_return_y`,
 `content_return_z` and `content_return_rotation` columns hold the public

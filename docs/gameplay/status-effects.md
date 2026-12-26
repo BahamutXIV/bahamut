@@ -379,7 +379,9 @@ lands from a swing or weaponskill heals the smaller of half the damage dealt
 after damage reactions and 20 percent of max HP, doubled at the enhanced tier
 and capped by the missing HP. A critical spell does not heal. One stack fades
 every 5 s tick unless the holder has Enduring March. Steel Cyclone spends the
-stacks and deals 1.5 times potency.
+stacks and deals 1.5 times potency. While Rampage is held, at any stack count,
+it also has a CALIBRATION base chance of 75 percent to stun each mob whose top
+enmity target is the user.
 
 ## Mob Berserk
 

@@ -70,6 +70,11 @@ describe('Craft command start-widget state isolation', function()
         setfenv(synthesisChunk, env)
         synthesisChunk()
 
+        local repairChunk, repairErr = loadfile('scripts/globals/crafting/self_repair.lua')
+        assert(repairChunk, 'failed to load self_repair.lua: ' .. tostring(repairErr))
+        setfenv(repairChunk, env)
+        repairChunk()
+
         local chunk, err = loadfile('scripts/commands/client/CraftCommand.lua')
         assert(chunk, 'failed to load CraftCommand.lua: ' .. tostring(err))
         setfenv(chunk, env)
@@ -1875,7 +1880,7 @@ describe('Craft command start-widget state isolation', function()
         local env = makeEnv(rec)
         env.getItemData = function(itemId)
             assert(itemId == 8031120, 'self-repair should use the selected catalog id')
-            return { isRepairable = true, durability = 1000 }
+            return { isRepairable = true, durability = 1000, repairItem = 10001006, repairItemQuantity = 2 }
         end
         env.getStaticActor = function()
             error('self-repair must not enter the synthesis widget path')
@@ -1890,6 +1895,9 @@ describe('Craft command start-widget state isolation', function()
                     getItemAtSlot = function(_package, slot)
                         rec.lookedUpSlot = slot
                         return { itemId = 8031120, durability = 500 }
+                    end,
+                    getItemCount = function(_package, itemId, quality)
+                        return itemId == 10001006 and quality == 1 and 2 or 0
                     end,
                     repairItemAtSlot = function(_package, slot)
                         rec.repairedSlot = slot

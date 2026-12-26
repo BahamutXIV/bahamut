@@ -804,7 +804,8 @@ void Validate(const Placement& p, const MapLuaGuildleveEntry& c, const Validatio
         for (std::size_t slot = 0; slot < 4; ++slot)
         {
             const bool display = slot == 3 && aims[slot] == 0 && (p.points || p.supply);
-            strayItem          = strayItem || (items[slot] != 0 && !IsPointAim(p, slot) && !display);
+            const bool cleared = p.clearCreditAim == slot;
+            strayItem          = strayItem || (items[slot] != 0 && !IsPointAim(p, slot) && !cleared && !display);
         }
         if (strayItem || (c.objective != 10011 && !optedIn))
         {
@@ -975,11 +976,19 @@ void Validate(const Placement& p, const MapLuaGuildleveEntry& c, const Validatio
         {
             bad("points.credit", "a point aim requires an active catalog aim and no classes or projections");
         }
-        if (Roster(mode) && mode != ObjectiveMode::KillForItems && aims[aim] > 0 && !mobs[aim] && !pointAim)
+        // A clear-credited aim is an item the fight yields, so it has no roster of its own either.
+        const bool clearAim = p.clearCreditAim == aim;
+        if (clearAim && (aims[aim] <= 0 || items[aim] == 0 || pointAim || !classes[aim].empty() ||
+                         (p.targetBattleNpcIdsByAim && !(*p.targetBattleNpcIdsByAim)[aim].empty())))
+        {
+            bad("clear_credit_aim", "requires an active item aim without classes or projections");
+        }
+        const bool unfought = pointAim || clearAim;
+        if (Roster(mode) && mode != ObjectiveMode::KillForItems && aims[aim] > 0 && !mobs[aim] && !unfought)
         {
             bad("catalog.mob", "roster display target/catalog aim mismatch");
         }
-        if (Roster(mode) && !pointAim && (classes[aim].empty() != (aims[aim] == 0)))
+        if (Roster(mode) && !unfought && (classes[aim].empty() != (aims[aim] == 0)))
         {
             bad("target_actor_classes_by_aim[" + std::to_string(aim) + "]", "catalog aim mismatch");
         }
@@ -996,7 +1005,7 @@ void Validate(const Placement& p, const MapLuaGuildleveEntry& c, const Validatio
         {
             const auto& ids  = (*p.targetBattleNpcIdsByAim)[aim];
             const auto* drop = dropFor(aim);
-            if (!pointAim && (drop ? (ids.empty() || ids.size() * drop->maximum < static_cast<std::size_t>(aims[aim]))
+            if (!unfought && (drop ? (ids.empty() || ids.size() * drop->maximum < static_cast<std::size_t>(aims[aim]))
                                    : expectedAims[aim] != static_cast<std::size_t>(aims[aim])))
             {
                 bad("target_battle_npc_ids_by_aim[" + std::to_string(aim) + "]", "count does not match catalog aim");
@@ -1347,7 +1356,7 @@ void Validate(const Placement& p, const MapLuaGuildleveEntry& c, const Validatio
 Placement Decode(std::string_view text)
 {
     const Node document = yaml::Read(text);
-    yaml::Fields(document, { "guildleve_id", "content_area_name", "objective_mode", "encounter_level", "camp_override", "held_back", "target_actor_classes", "target_actor_classes_by_aim", "kill_objective_codes", "target_battle_npc_ids_by_aim", "gathering_sources", "interaction_sources", "mixed_item_drops", "aim_includes_earlier", "stages", "stage_markers", "runner", "runners", "reveal", "drops", "adds", "allies", "faction", "markers", "points", "supply", "survive" });
+    yaml::Fields(document, { "guildleve_id", "content_area_name", "objective_mode", "encounter_level", "camp_override", "held_back", "target_actor_classes", "target_actor_classes_by_aim", "kill_objective_codes", "target_battle_npc_ids_by_aim", "gathering_sources", "interaction_sources", "mixed_item_drops", "aim_includes_earlier", "stages", "stage_markers", "runner", "runners", "reveal", "drops", "adds", "allies", "faction", "markers", "points", "supply", "survive", "clear_credit_aim" });
     Placement p;
     p.guildleveId = uInt<std::uint32_t>(document, "guildleve_id", true);
     try
@@ -1553,6 +1562,14 @@ Placement Decode(std::string_view text)
         {
             p.adds = Adds(requiredNode(document, "adds"));
         }
+        if (document["clear_credit_aim"])
+        {
+            p.clearCreditAim = uInt<std::uint8_t>(document, "clear_credit_aim");
+            if (*p.clearCreditAim > 3)
+            {
+                bad("clear_credit_aim", "requires an aim 0 to 3");
+            }
+        }
         if (document["allies"])
         {
             p.allies = Allies(requiredNode(document, "allies"));
@@ -1614,6 +1631,10 @@ Placement Decode(std::string_view text)
         if (p.runner && p.runners)
         {
             bad("runners", "cannot combine with runner");
+        }
+        if (p.clearCreditAim && (!clearRoster || p.aimIncludesEarlier))
+        {
+            bad("clear_credit_aim", "only valid for a roster clear without aim_includes_earlier");
         }
         // Lua credits an ally aim by its own size, which a cumulative count would exceed.
         if (p.allies && p.aimIncludesEarlier)
@@ -2031,7 +2052,7 @@ RosterEvaluation EvaluateRoster(
     for (std::size_t aim = 0; aim < 4; ++aim)
     {
         // The content script credits an ally or point aim. No hostile member stands for it.
-        if (IsAllyAim(placement, aim) || IsPointAim(placement, aim))
+        if (IsAllyAim(placement, aim) || IsPointAim(placement, aim) || placement.clearCreditAim == aim)
         {
             result.progress[aim] = journalCurrent[aim];
             continue;
@@ -2039,6 +2060,19 @@ RosterEvaluation EvaluateRoster(
         if ((!DefersRoster(placement) && rosterCounts[aim] != direct[aim]) || result.progress[aim] < journalCurrent[aim])
         {
             return {};
+        }
+    }
+    if (placement.clearCreditAim)
+    {
+        const std::size_t credit  = *placement.clearCreditAim;
+        bool              cleared = true;
+        for (std::size_t aim = 0; aim < 4; ++aim)
+        {
+            cleared = cleared && (aim == credit || result.progress[aim] == targets[aim]);
+        }
+        if (cleared)
+        {
+            result.progress[credit] = targets[credit];
         }
     }
     result.valid    = true;

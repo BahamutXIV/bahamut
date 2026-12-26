@@ -34,6 +34,7 @@ function bahamut.jobUtils.warrior.applySteelCycloneRampage(caster, params)
     end
 
     rampage.setExtra(0)
+    params.rampageHeld = true
     params.basePotency = params.basePotency * 1.5
 end
 
@@ -41,9 +42,10 @@ function bahamut.jobUtils.warrior.applySteelCycloneCombo(params)
     params.bonusCritRate = 200
 end
 
-function bahamut.jobUtils.warrior.applySteelCycloneStun(caster, target, params)
-    if target.target == caster then
-        params.statusId = bahamut.statusEffect.STUN
+-- CALIBRATION: the chance. The client text names no number.
+function bahamut.jobUtils.warrior.applySteelCycloneStun(params)
+    if params.rampageHeld and params.targetIsAttackingSource then
+        params.statusChance = 0.75
     end
 end
 

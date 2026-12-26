@@ -24,7 +24,13 @@ function bahamut.jobUtils.blackMage.castFreeze(caster, target, params, action, a
 end
 
 function bahamut.jobUtils.blackMage.castFlare(caster, target, params, action, actionContainer)
-    action.amount = params.basePotency
+    -- CALIBRATION: linear falloff to half damage at the edge of the area.
+    local factor = 1
+    if params.aoeRange > 0 then
+        factor = 1 - 0.5 * math.min(1, params.aoeTargetDistance / params.aoeRange)
+    end
+
+    action.amount = params.basePotency * factor
     params.statusMagnitude = 20
 
     action.doAction(caster, target, params, actionContainer)

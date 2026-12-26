@@ -82,6 +82,7 @@ struct ZoneInDispatchIntent
     PlayerSpeedProfile         speedProfile;
     float                      speedMultiplier = 1.0F;
     std::uint32_t              netStatus       = 0;
+    std::uint8_t               loginDreamCode  = 0;
 };
 
 enum class ZoneInDispatchRuntimeActionKind

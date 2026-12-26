@@ -108,17 +108,6 @@ local function safeGetItemData(itemId)
     return getItemData(itemId)
 end
 
-local function resolveRepairItem(player, itemRef)
-    local item = stackAt(player, itemRef)
-    local itemData = item ~= nil and safeGetItemData(item.itemId) or nil
-    if item == nil or itemData == nil or itemData.isRepairable ~= true or
-        (item.durability or 0) >= (itemData.durability or 0) then
-        return nil
-    end
-
-    return item
-end
-
 -- Only the first materia slot melds, and it always succeeds.
 local function meldFirstMateria(player, commandactor, equipmentRef, materiaRef)
     local offer = player:checkMateriaMeld(equipmentRef, materiaRef)
@@ -1185,14 +1174,17 @@ function commandObject.onEventStarted(
 
     if commandActorId ~= nil and commandActorId % 0x10000 == SELF_REPAIR_COMMAND_ID then
         -- Self-repair: validate the client-supplied slot, then restore it
-        -- server-side. resolveRepairItem rejects unknown, full-durability,
-        -- and non-repairable targets; the package call re-validates in C++.
+        -- server-side. The package call re-validates in C++.
         -- The reference must name the caller; a peer actor is refused.
-        if type(arg2) == 'table' and arg2.actorId == player.actorId and
-            resolveRepairItem(player, arg2) ~= nil then
-            local repairPackage = player:getItemPackage(arg2.itemPackage)
-            if repairPackage ~= nil then
-                repairPackage:repairItemAtSlot(arg2.slot)
+        if type(arg2) == 'table' and arg2.actorId == player.actorId then
+            local item = stackAt(player, arg2)
+            if item ~= nil then
+                local refusal = bahamut.crafting.selfRepairRefusal(player, item, safeGetItemData(item.itemId))
+                if refusal ~= nil then
+                    player:sendGameMessage(getWorldMaster(), refusal, bahamut.messageType.SYSTEM)
+                else
+                    player:getItemPackage(arg2.itemPackage):repairItemAtSlot(arg2.slot)
+                end
             end
         end
 

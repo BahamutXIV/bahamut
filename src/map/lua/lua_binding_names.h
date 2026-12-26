@@ -131,6 +131,7 @@ inline constexpr std::string_view kQuitGameFunction                   = "quitGam
 inline constexpr std::string_view kDisengageFunction                  = "disengage";
 inline constexpr std::string_view kSetAwayFunction                    = "setAway";
 inline constexpr std::string_view kSetGearHiddenFunction              = "setGearHidden";
+inline constexpr std::string_view kSetActionQueueEnabledFunction      = "setActionQueueEnabled";
 inline constexpr std::string_view kEngageFunction                     = "engage";
 inline constexpr std::string_view kSetMountStateFunction              = "setMountState";
 inline constexpr std::string_view kChangeSpeedFunction                = "changeSpeed";
@@ -171,6 +172,7 @@ inline constexpr std::string_view kSetNpcLinkshellStateFunction  = "setNpcLinksh
 inline constexpr std::string_view kSimulateBattleNpcKillFunction = "simulateBattleNpcKill";
 inline constexpr std::string_view kSetBattleModeFunction         = "setBattleMode";
 inline constexpr std::string_view kAddDirectorFunction           = "addDirector";
+inline constexpr std::string_view kSetLoginDreamFunction         = "setLoginDream";
 inline constexpr std::string_view kSetLoginDirectorFunction      = "setLoginDirector";
 
 } // namespace bahamut::map

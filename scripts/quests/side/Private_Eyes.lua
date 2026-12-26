@@ -50,26 +50,19 @@ local function nameTheInn(player)
     player:sendGameMessage(getWorldMaster(), bahamut.gameMessage.LOG_OUT_WITH_ITEM, bahamut.messageType.SYSTEM, bahamut.item.WANTED_GAUWYN_THE_GANNET, 1070)
 end
 
-local function acceptFromOtopaPottopa(player, npc)
-    local questActor = getStaticActor('Etc5l1')
+-- The talk is a briefing: the quest itself starts in the inn's night scene.
+local function briefFromOtopaPottopa(player)
     local hadPoster = player:getItemPackage(bahamut.inventoryLocation.KEYITEMS):hasItem(bahamut.item.WANTED_GAUWYN_THE_GANNET)
     local startEvent = hadPoster and 'processEventOTOPAPOTTOPAStart_2' or 'processEventOTOPAPOTTOPAStart'
     return quest:sequence(
-        quest:event(startEvent):actor(questActor):expect(1),
-        quest:lambda(function(acceptingPlayer)
-            if acceptingPlayer:addQuest(bahamut.quest.side.PRIVATE_EYES) == false then
-                return true
-            end
-
-            -- The poster is a key item rather than a declared reward.
-            bahamut.questItems.giveNotice(acceptingPlayer, bahamut.item.WANTED_GAUWYN_THE_GANNET)
-            npc:setQuestGraphic(acceptingPlayer, bahamut.questGraphic.NONE)
-            nameTheInn(acceptingPlayer)
+        quest:event(startEvent):actor(getStaticActor('Etc5l1')),
+        quest:lambda(function(briefedPlayer)
+            bahamut.questItems.giveNotice(briefedPlayer, bahamut.item.WANTED_GAUWYN_THE_GANNET)
+            nameTheInn(briefedPlayer)
             return true
         end))
 end
 
--- The bed carries the offer marker without a talk of its own.
 local function holdTheBedMarker()
     return quest:noAction()
 end
@@ -149,7 +142,7 @@ quest.offers =
             ['Otopa_Pottopa'] =
             {
                 onSpawnGraphic = bahamut.questGraphic.AVAILABLE,
-                onTrigger = acceptFromOtopaPottopa,
+                onTrigger = briefFromOtopaPottopa,
             },
         },
     },

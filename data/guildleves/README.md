@@ -29,6 +29,9 @@ placement. Each is checked against the placement's
 objective mode, aim projections and catalog aims; a placement without them is
 a plain roster. Lua indices published from them are 1-based.
 
+An optional `clear_credit_aim` (0 to 3) names an item aim without a roster.
+The clear credits it once every other aim is complete.
+
 An optional `held_back: true` keeps a placed Guildleve out of every publisher
 offer and refuses its accept and start, for a leve whose enemy has no usable
 actor class. Every placement whose aims use the placeholder leve dodo class

@@ -302,20 +302,13 @@ outside 1 to 29.
 
 ## Logout command
 
-`scripts/commands/client/LogoutCommand.lua` reaches the static actor
-`LogoutCommand` through `delegateCommand`. The client contract is
-`xivl-client-scripts:docs/logout-command-contract.md`.
-
 ```text
 eventConfirm()                                  Returns 1 to exit, 2 for the character screen.
 eventCountDown()                                Returns true, 1 on completion, true, 2 on cancel,
                                                 or false when the widget fails.
 ```
 
-Any other `eventConfirm` answer ends the event and stays in game. An engaged
-player who confirms gets `eventCountDown` next and leaves only on `true, 1`.
-Running the countdown for an engaged player is CALIBRATION. A knockout during
-the count does not cancel it. A zone change ends the event without a logout.
+The server behavior is described in [Logout](../server/session-flow.md#logout).
 
 ## Rowena exchange
 

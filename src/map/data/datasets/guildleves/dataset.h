@@ -368,6 +368,8 @@ struct Placement
     std::optional<std::vector<PointRule>>                  points{};
     std::optional<SupplyRules>                             supply{};
     std::optional<SurviveRules>                            survive{};
+    // An item aim the clear credits once every other aim is complete.
+    std::optional<std::uint8_t> clearCreditAim{};
     // True keeps the leve out of every offer and refuses its start; claims of earlier attempts still resolve.
     bool heldBack                           = false;
     bool operator==(const Placement&) const = default;

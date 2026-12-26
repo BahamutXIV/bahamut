@@ -61,6 +61,7 @@ struct ZoneInPlan
     // overrides it.
     std::uint32_t zoneChangeState      = kTransferZoneChangeState;
     std::uint32_t loginDirectorActorId = 0;
+    std::uint8_t  loginDreamCode       = 0;
     // A login director created for another zone cannot be projected here, so the
     // plan drops it and records it for the runtime to name in one warning.
     std::uint32_t      droppedLoginDirectorActorId = 0;

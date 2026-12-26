@@ -30,6 +30,8 @@
 ---@field equipmentLevel integer Equipment level.
 ---@field isRepairable boolean Whether the catalog row passes repair metadata checks.
 ---@field npcRepairPrice integer NPC repair price in gil, 0 when the row is not repairable.
+---@field repairItem integer Repair material item identifier, 0 when the row has none.
+---@field repairItemQuantity integer Repair material count.
 
 -- Source: src/common/lua/lua_host.cpp PushGuildleveEntry
 ---@class BahamutGuildleveRecord

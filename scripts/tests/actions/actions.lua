@@ -2739,6 +2739,43 @@ describe('action globals', function()
         end
     end)
 
+    it('rolls the Rampage stun of Steel Cyclone at 75 percent', function()
+        -- the hit roll, the status roll, the expected stun count
+        for index, row in ipairs({ { 0.01, 0.74, 1 }, { 0.01, 0.76, 0 }, { 0.9999, 0.01, 0 } }) do
+            local actions, env = loadActions({ row[1], 0.5, 0.99, row[2] })
+            local leaf = loadCommand(env, 'scripts/actions/weaponskills/steel_cyclone.lua')
+            local rampage = { setExtra = function() end }
+            local source = makeSource(
+                {
+                    statusEffects =
+                    {
+                        getStatusEffect = function(id)
+                            return id == env.bahamut.statusEffect.RAMPAGE2 and rampage or nil
+                        end,
+                    },
+                })
+            local target, calls = makeTarget()
+            actions.run(leaf, source, target, makeCommand(
+                {
+                    commandId = 27192,
+                    sourceAccuracy = 1000,
+                    sourceLevel = 50,
+                    targetLevel = 50,
+                    isCombo = 0,
+                    targetIsAttackingSource = 1,
+                    statusId = 223015,
+                    statusDuration = 10,
+                }))
+
+            local count = 0
+            for _, call in ipairs(calls) do
+                if call[1] == 'addstatus' and call[2] == 223015 then count = count + 1 end
+            end
+
+            assert(count == row[3], 'row ' .. index)
+        end
+    end)
+
     it('MRD Path positional chance and Heavy immunity preserve damage', function()
         for _, row in ipairs({ { 1, 0 }, { 4, 0 }, { 4, 1 } }) do
             local actions, env = loadActions({ 0.1, 0.9, 0.4, 0.1 })

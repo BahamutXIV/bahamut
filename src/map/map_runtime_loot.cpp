@@ -739,6 +739,8 @@ bool MapRuntime::RetryNormalLootRecord(const std::shared_ptr<NormalLootRecord>& 
         ApplyAirshipInventory(*session->character, *saved.character, transaction.reservedItemIdFloor);
         // These packets are recipient-only; DamageMob/TickMob output broadcasts.
         AppendPendingSessionSends(session->sessionId, std::move(sends));
+        // Only a mob drop has a loot table. Coffer and fixed grants keep their own line.
+        const bool soloDrop = record->loot && !record->partyAward && !record->refusePartial;
         for (const auto& change : transaction.changes)
         {
             const auto before = change.expectedQuantity.value_or(0);
@@ -759,8 +761,7 @@ bool MapRuntime::RetryNormalLootRecord(const std::shared_ptr<NormalLootRecord>& 
                     AppendPendingSessionSends(session->sessionId, std::move(message.clientSends));
                 }
             }
-            // Solo mob drops, unlike party awards and fixed coffer grants.
-            else if (record->lootListAward || (!record->partyAward && !record->refusePartial && crafting::IsCrystalIngredient(change.item.itemId)))
+            else if (record->lootListAward || (soloDrop && crafting::IsCrystalIngredient(change.item.itemId)))
             {
                 // 25047 "You obtain <qty> <item>.": quantity, item and quality.
                 constexpr std::uint16_t kObtainLootItem = 25047;
@@ -770,7 +771,7 @@ bool MapRuntime::RetryNormalLootRecord(const std::shared_ptr<NormalLootRecord>& 
                     AppendPendingSessionSends(session->sessionId, std::move(message.clientSends));
                 }
             }
-            else if (!record->partyAward && !record->refusePartial)
+            else if (soloDrop)
             {
                 // xivl-captures:derived/payload_samples.json, 0x015A 33927: item, quality, quantity.
                 constexpr std::uint16_t kObtainDropItem = 33927;

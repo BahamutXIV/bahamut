@@ -3126,6 +3126,9 @@ TEST_CASE("CompanyShop recovers a lookup-projected officer before admitting the 
     REQUIRE(IsSealDebitThenItem(run.Mutations(), 1, 1000, kGcRankedItem, 1));
 }
 
+// Defined with the map runtime test helpers.
+void PrimeSecondSession(std::vector<bahamut::test::TestChar>& characterFixtures, bahamut::map::MapRuntime& runtime, std::uint32_t sessionId);
+
 TEST_CASE("the market entrance script opens the item search until the next zone change", "[map][search][item-search][map-lua-runtime-shop-bridge]")
 {
     using namespace bahamut::map;
@@ -3152,7 +3155,12 @@ TEST_CASE("the market entrance script opens the item search until the next zone 
     SeededMapRuntime runtime(zoneRegistry, luaRuntime);
     runtime.SetMobSpawnPoints(ProductionMobSpawnPoints());
     static_cast<void>(runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ kBuyer, true }));
-    static_cast<void>(runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ kSeller, true }));
+    bahamut::test::PlayerSpec spec;
+    spec.sessionId = kSeller;
+    spec.name      = "Entrance Seller";
+    std::vector<bahamut::test::TestChar> fixtures;
+    fixtures.push_back(bahamut::test::TestChar::Create(bahamut::test::MakeTestCharacter(spec)));
+    PrimeSecondSession(fixtures, runtime, kSeller);
 
     MapSession* seller = runtime.Sessions().GetSession(kSeller);
     REQUIRE(seller);

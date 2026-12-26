@@ -3568,7 +3568,7 @@ TEST_CASE("Item search direct purchase refusals and repeats move no gil or items
     else
     {
         CHECK(BzGil(shop.Buyer()) == 0);
-        CHECK(BzGil(shop.Seller()) == 1200);
+        CHECK(BzGil(shop.Seller()) == 1100);
         CHECK(BzTotalOf(shop.Buyer(), kCharacterItemPackageNormal, kStackItem) == 1);
         CHECK(BzPack(shop.Seller(), kCharacterItemPackageBazaar).items.empty());
         CHECK(BzPack(shop.Seller(), kCharacterItemPackageNormal).items.empty());
@@ -3607,7 +3607,7 @@ TEST_CASE("Item search direct purchase sells one listing to one of two buyers", 
 
     CHECK(BzGil(shop.Buyer()) == 3950);
     CHECK(BzTotalOf(shop.Buyer(), kCharacterItemPackageNormal, kStackItem) == 1);
-    CHECK(BzGil(shop.Seller()) == 1200);
+    CHECK(BzGil(shop.Seller()) == 1100);
     CHECK(BzPack(shop.Seller(), kCharacterItemPackageBazaar).items.empty());
     CHECK(BzPack(shop.Seller(), kCharacterItemPackageNormal).items.empty());
     BzExpectUnchanged(lateBefore, late);

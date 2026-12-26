@@ -210,6 +210,9 @@ values:
   prideAndDutyWillTakeYouFromTheMountain.GORGE: 11220001
   prideAndDutyWillTakeYouFromTheMountain.DUTY_ENTRY: 11220002
   prideAndDutyWillTakeYouFromTheMountain.GORGE_REPORT: 11220003
+  paladinsPledge.JENLYNS: 11224001
+  paladinsPledge.DUTY_ENTRY: 11224002
+  paladinsPledge.JENLYNS_REPORT: 11224003
   sleepCousinOfDeath.NOMOMO: 11042001
   sleepCousinOfDeath.NOGELOIX: 11042003
   sleepCousinOfDeath.SLYHHIA: 11042004

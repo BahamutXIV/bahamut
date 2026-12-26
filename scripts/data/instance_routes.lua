@@ -71,6 +71,7 @@ bahamut.instance.lookup =
     SimpleContentCnj30601 = 'North_Shroud/The_Call_of_Nature',
     SimpleContentCnj30602 = 'Central_Shroud/The_Call_of_Nature_Dreadwolves',
     SimpleContentWar0j101 = 'Western_Thanalan/Pride_and_Duty',
+    SimpleContentPld0j101 = 'Western_Thanalan/Paladins_Pledge',
 }
 
 bahamut.instance.gmTutorialQuestVar = 'gm_instance_tutorial_quest'
@@ -307,6 +308,11 @@ bahamut.instance.outcomes =
     SimpleContentWar0j101 =
     {
         winSignal = 'war0j1AntlingsDefeated',
+        canFail = true,
+    },
+    SimpleContentPld0j101 =
+    {
+        winSignal = 'pld0j1WanderersDefeated',
         canFail = true,
     },
 }

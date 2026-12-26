@@ -229,6 +229,31 @@ describe('Quest:meetsLevelRequirement eligibility matrix', function()
             'quest 111201 should need Marauder 30 and Gladiator 15')
     end)
 
+    it('the Paladin unlock needs an active Gladiator 30 with Conjurer 15', function()
+        local quest = Quest:new(bahamut.quest.job.paladin.PALADINS_PLEDGE)
+        local function gladiator(active, gladiatorLevel, conjurerLevel)
+            local levels =
+            {
+                [bahamut.classId.GLA] = gladiatorLevel,
+                [bahamut.classId.CNJ] = conjurerLevel,
+            }
+            return makePlayer(
+                {
+                    getClass = function() return active end,
+                    getClassLevel = function(_, classId) return levels[classId or active] or 0 end,
+                })
+        end
+
+        assert(quest:meetsLevelRequirement(gladiator(bahamut.classId.GLA, 30, 15)) == true,
+            'an active Gladiator 30 with Conjurer 15 should pass')
+        assert(quest:meetsLevelRequirement(gladiator(bahamut.classId.GLA, 29, 15)) == false,
+            'Gladiator 29 should fail')
+        assert(quest:meetsLevelRequirement(gladiator(bahamut.classId.GLA, 30, 14)) == false,
+            'Conjurer 14 should fail')
+        assert(quest:meetsLevelRequirement(gladiator(bahamut.classId.CNJ, 30, 50)) == false,
+            'a Conjurer must switch to Gladiator first')
+    end)
+
     it('type class asserts: the trailing-class threshold is unknown', function()
         withLevelReq(999106,
             {

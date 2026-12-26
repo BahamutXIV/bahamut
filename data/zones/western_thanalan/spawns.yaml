@@ -1137,3 +1137,19 @@ spawns:
     custom_display_name: null
     quest_gate:
       quest_id: 111201
+  # Pld0j1 duty entry, at the quest's battle marker 11224002. CALIBRATION: the position and height.
+  - id: 3445
+    actor_class_id: 1090008
+    unique_id: 'Pld0j1_Battle_Entry'
+    zone_id: 172
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1800.800
+    position_y: 72.259
+    position_z: 0.820
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111281

@@ -68,10 +68,12 @@ local function loadCommand()
     load('scripts/enum/quest_icon.lua')
     load('scripts/enum/quest_graphic.lua')
     load('scripts/enum/journal_marker.lua')
+    load('scripts/enum/inventory_location.lua')
     load('scripts/globals/interaction/quest.lua')
     load('scripts/globals/interaction/quest_scene.lua')
     -- Route dispatch is not under test.
     env.Quest.progressEvent = function() return {} end
+    env.bahamut.questPriority = bahamut.questPriority
     load('scripts/globals/gm_commands.lua')
     for _, path in ipairs(questFiles) do
         load('scripts/quests/job/' .. path)

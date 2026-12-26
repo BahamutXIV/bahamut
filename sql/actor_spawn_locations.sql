@@ -2432,3 +2432,4 @@ INSERT INTO `actor_spawn_locations` VALUES (3440, 1000054, 'Com0l5_Syhrdaeg', 14
 INSERT INTO `actor_spawn_locations` VALUES (3441, 1600114, 'Papawazu', 129, '', 0, -1805.000, 60.800, -930.000, 2.300, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3442, 1600126, 'Hawu_Bajihri', 171, '', 0, 1350.000, 256.150, -230.000, 1.600, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3443, 1090008, 'War0j1_Battle_Entry', 172, '', 0, -1090.640, 56.660, 43.220, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3445, 1090008, 'Pld0j1_Battle_Entry', 172, '', 0, -1800.800, 72.259, 0.820, 0.000, 0, 0, NULL);

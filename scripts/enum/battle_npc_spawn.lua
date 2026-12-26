@@ -459,6 +459,10 @@ bahamut.battleNpcSpawn =
         ANTLING_WORKER_2             = 172916,
         ANTLING_WORKER_3             = 172917,
         ANTLING_WORKER_4             = 172918,
+        WANDERING_MAGE_1             = 172922,
+        WANDERING_WISP_1             = 172923,
+        WANDERING_SOLDIER_1          = 172924,
+        WANDERING_BOGY_1             = 172925,
     },
 
     ULDAH_184 =

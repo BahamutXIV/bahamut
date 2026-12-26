@@ -2235,6 +2235,91 @@ class DbToolTests(unittest.TestCase):
             sql = (REPO_ROOT / "sql" / f"{table}.sql").read_text(encoding="utf-8")
             self.assertIn(fragment, sql, table)
 
+    def test_paladin_unlock_migration_applies_once_to_an_old_database(self) -> None:
+        import sqlite3
+
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "038_paladin_unlock_quest_rows.py"
+        )
+        database = sqlite3.connect(":memory:")
+        self.addCleanup(database.close)
+        database.executescript(
+            "CREATE TABLE actor_spawn_locations (id INTEGER PRIMARY KEY, "
+            "actor_class_id, unique_id, zone_id, private_area_name, "
+            "private_area_level, position_x, position_y, position_z, rotation, "
+            "actor_state, animation_id, custom_display_name);"
+            "CREATE TABLE actor_spawn_quest_gates (spawn_location_id PRIMARY KEY, "
+            "quest_id);"
+            "CREATE TABLE zone_private_areas (id INTEGER PRIMARY KEY, "
+            "parent_zone_id, class_path, private_area_name, private_area_type, "
+            "day_music, night_music, battle_music);"
+            "CREATE TABLE mob_skill_lists (skill_list_id, skill_id, "
+            "PRIMARY KEY (skill_list_id, skill_id));"
+        )
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.cursor = database.cursor()
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if "information_schema" in query:
+                    self.row = (1,)
+                    return
+                self.cursor.execute(query, params)
+                self.row = self.cursor.fetchone()
+
+            def fetchone(self):
+                return self.row
+
+        def rows() -> list:
+            return [
+                database.execute(f"SELECT * FROM {table} ORDER BY 1, 2").fetchall()
+                for table in module.TABLES
+            ]
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        applied = rows()
+        module.migrate(cursor, None)
+        self.assertEqual(rows(), applied)
+
+        self.assertEqual(
+            database.execute(
+                "SELECT unique_id, position_x, position_y, position_z, rotation "
+                "FROM actor_spawn_locations"
+            ).fetchall(),
+            [(module.ENTRY_UNIQUE_ID, *module.ENTRY_POSITION)],
+        )
+        self.assertEqual(
+            database.execute("SELECT quest_id FROM actor_spawn_quest_gates").fetchall(),
+            [(111281,)],
+        )
+        self.assertEqual(
+            database.execute("SELECT COUNT(*) FROM zone_private_areas").fetchone(),
+            (1,),
+        )
+        self.assertEqual(
+            database.execute(
+                "SELECT skill_list_id, skill_id FROM mob_skill_lists ORDER BY 1, 2"
+            ).fetchall(),
+            [(97, 23232), (98, 23258), (98, 23260)],
+        )
+
+        # The migrated values are the fresh seed's.
+        seeds = {
+            "actor_spawn_locations": "1090008, 'Pld0j1_Battle_Entry', 172, '', 0, "
+            "-1800.800, 72.259, 0.820, 0.000",
+            "zone_private_areas": "'SimpleContentPld0j101', 1, 68, 68, 25",
+            "mob_skill_lists": "(98, 23260)",
+        }
+        for table, fragment in seeds.items():
+            sql = (REPO_ROOT / "sql" / f"{table}.sql").read_text(encoding="utf-8")
+            self.assertIn(fragment, sql, table)
+
     def test_discover_migration_files_missing_dir_returns_empty(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             files = dbtool.DiscoverMigrationFiles(Path(temp_dir) / "nope")

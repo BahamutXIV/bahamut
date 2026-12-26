@@ -950,7 +950,7 @@ TEST_CASE("Passive recovery and TP decay reach visible peers", "[map][map-runtim
     PrimeSecondSession(characters, runtime, 0x200);
     for (const std::uint32_t sessionId : { 0x100U, 0x200U })
     {
-        const auto arrived = BuildZoneInCompletePacket(sessionId, 1, 0);
+        const auto arrived = BuildZoneInCompletePacket(sessionId, 1);
         REQUIRE(arrived.has_value());
         REQUIRE(ProcessClientPacket(runtime, *arrived).Succeeded());
     }

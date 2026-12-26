@@ -2409,7 +2409,7 @@ TEST_CASE("Bazaar tax follows the inn flag at each arrival and peer spawn", "[ma
     // Confirms the arrival and returns every send the viewer got for it.
     const auto confirm = [&](std::uint32_t sessionId)
     {
-        auto result  = process(BuildZoneInCompletePacket(sessionId, 1, 0));
+        auto result  = process(BuildZoneInCompletePacket(sessionId, 1));
         auto pending = runtime.ProcessDrainPendingSends(sessionId);
         return MergeRuntimeResults(std::move(result), std::move(pending));
     };

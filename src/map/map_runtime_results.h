@@ -394,7 +394,8 @@ enum class MapCastBattleCommandError
     CasterMoving,
     TimingConditionNotMet,
     RaiseCommandLocked,
-    ControlStatusPrevented
+    ControlStatusPrevented,
+    MissingThrowingWeapon
 };
 
 [[nodiscard]] inline constexpr std::string_view ToString(MapCastBattleCommandError error) noexcept
@@ -445,6 +446,8 @@ enum class MapCastBattleCommandError
             return "CasterMoving";
         case MapCastBattleCommandError::TimingConditionNotMet:
             return "TimingConditionNotMet";
+        case MapCastBattleCommandError::MissingThrowingWeapon:
+            return "MissingThrowingWeapon";
     }
     return "Unknown";
 }

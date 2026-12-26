@@ -1,5 +1,6 @@
 // GENERATED from sql/actions.sql and scripts/actions. Do not edit.
-const std::array<Ability, 217> kDefinitions = { {
+const std::array<Ability, 218> kDefinitions = { {
+    { 22113U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::Ability, .scriptName = "actions/abilities/throw", .throwingWeapon = true } },
     { 22114U, 200, 1, BattleCommandSpec{ .commandType = BattleCommandType::Ability, .scriptName = "actions/abilities/stone_throw" } },
     { 22310U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::Ability, .scriptName = "actions/abilities/arrow_stock" } },
     { 23012U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::Ability, .scriptName = "" } },

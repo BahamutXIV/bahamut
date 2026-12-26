@@ -74,6 +74,7 @@
 ---@field partyEnmity? boolean
 ---@field comboHalvesCast? boolean
 ---@field manualShot? boolean
+---@field throwingWeapon? boolean
 ---@field selfEnmityCut? integer
 ---@field activationEnmity? integer
 ---@field aoeOverride? table

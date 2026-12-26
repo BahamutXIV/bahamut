@@ -303,28 +303,33 @@ struct PlayerAutoAttackWeaponData
     bool isDisabled = false;
 };
 
+inline constexpr std::uint16_t kMainHandEquipSlot = 0U;
+inline constexpr std::uint16_t kThrowingEquipSlot = 4U;
+
+// Empty when the slot holds no owned item with catalog data.
 template <typename ItemLookup>
-[[nodiscard]] PlayerAutoAttackWeaponData lookupPlayerAutoAttackWeapon(
-    const MapSession& session,
-    const ItemLookup& findItem)
+[[nodiscard]] std::optional<PlayerAutoAttackWeaponData> lookupPlayerWeapon(
+    const MapSession&   session,
+    const ItemLookup&   findItem,
+    const std::uint16_t equipSlot)
 {
     if (!session.character.has_value())
     {
-        return {};
+        return std::nullopt;
     }
 
-    const CharacterEquipmentEntry* mainHand = nullptr;
+    const CharacterEquipmentEntry* equipped = nullptr;
     for (const CharacterEquipmentEntry& entry : session.character->activeEquipment.entries)
     {
-        if (entry.equipSlot == 0U)
+        if (entry.equipSlot == equipSlot)
         {
-            mainHand = &entry;
+            equipped = &entry;
             break;
         }
     }
-    if (mainHand == nullptr || mainHand->serverItemId == 0U)
+    if (equipped == nullptr || equipped->serverItemId == 0U)
     {
-        return {};
+        return std::nullopt;
     }
 
     const CharacterInventoryItem* ownedItem = nullptr;
@@ -338,9 +343,9 @@ template <typename ItemLookup>
         const auto found = std::find_if(
             itemPackage.items.begin(),
             itemPackage.items.end(),
-            [mainHand](const CharacterInventoryItem& item)
+            [equipped](const CharacterInventoryItem& item)
             {
-                return item.serverItemId == mainHand->serverItemId;
+                return item.serverItemId == equipped->serverItemId;
             });
         if (found != itemPackage.items.end())
         {
@@ -348,15 +353,15 @@ template <typename ItemLookup>
         }
         break;
     }
-    if (ownedItem == nullptr)
+    if (ownedItem == nullptr || (equipSlot != kMainHandEquipSlot && ownedItem->quantity == 0U))
     {
-        return {};
+        return std::nullopt;
     }
 
     const std::optional<MapLuaItemEntry> item = findItem(ownedItem->itemId);
     if (!item.has_value())
     {
-        return {};
+        return std::nullopt;
     }
 
     PlayerAutoAttackWeaponData result;
@@ -398,10 +403,35 @@ template <typename ItemLookup>
     {
         return {};
     }
-    return lookupPlayerAutoAttackWeapon(session, [luaRuntime](const std::uint32_t itemId)
-                                        {
-                                            return luaRuntime->FindItemData(itemId);
-                                        });
+    return lookupPlayerWeapon(
+               session,
+               [luaRuntime](const std::uint32_t itemId)
+               {
+                   return luaRuntime->FindItemData(itemId);
+               },
+               kMainHandEquipSlot)
+        .value_or(PlayerAutoAttackWeaponData{});
+}
+
+[[nodiscard]] std::optional<PlayerAutoAttackWeaponData> playerThrowingWeapon(
+    const MapSession& session, const IMapLuaRuntime* luaRuntime)
+{
+    if (luaRuntime == nullptr)
+    {
+        return std::nullopt;
+    }
+    return lookupPlayerWeapon(
+        session,
+        [luaRuntime](const std::uint32_t itemId)
+        {
+            std::optional<MapLuaItemEntry> item = luaRuntime->FindItemData(itemId);
+            if (item && (item->weaponDamagePower == 0U || !IsItemCompatibleWithEquipmentSlot(kThrowingEquipSlot, *item)))
+            {
+                item.reset();
+            }
+            return item;
+        },
+        kThrowingEquipSlot);
 }
 
 [[nodiscard]] std::optional<ManualShotEquipment> prepareManualShotEquipment(
@@ -529,14 +559,18 @@ std::uint64_t PlayerWeaponAttackDelay(const MapSession& session, const IMapLuaRu
 
 std::uint64_t PlayerWeaponAttackDelay(const MapSession& session, std::span<const MapLuaItemEntry> items)
 {
-    return lookupPlayerAutoAttackWeapon(session, [items](const std::uint32_t itemId) -> std::optional<MapLuaItemEntry>
-                                        {
-                                            const auto item = std::find_if(items.begin(), items.end(), [itemId](const MapLuaItemEntry& entry)
-                                                                           {
-                                                                               return entry.itemId == itemId;
-                                                                           });
-                                            return item == items.end() ? std::nullopt : std::optional<MapLuaItemEntry>(*item);
-                                        })
+    return lookupPlayerWeapon(
+               session,
+               [items](const std::uint32_t itemId) -> std::optional<MapLuaItemEntry>
+               {
+                   const auto item = std::find_if(items.begin(), items.end(), [itemId](const MapLuaItemEntry& entry)
+                                                  {
+                                                      return entry.itemId == itemId;
+                                                  });
+                   return item == items.end() ? std::nullopt : std::optional<MapLuaItemEntry>(*item);
+               },
+               kMainHandEquipSlot)
+        .value_or(PlayerAutoAttackWeaponData{})
         .delayMs;
 }
 
@@ -1681,7 +1715,14 @@ MapBattleCommandTickResult MapRuntime::ResolveWeaponSkillOrAbility(
             sessions_, mobs_, prevRequest.sourceActorId, prevRequest.targetActorId, aoe.spec, aoe.friendly, &prevRequest, aoe.partyOnly);
         const std::uint16_t dispatchSourceLevel =
             static_cast<std::uint16_t>(std::max<std::uint32_t>(casterLevel, 1U));
-        const auto          casterWeapon        = playerAutoAttackWeapon(*casterSession, luaRuntime_);
+        // A thrown command never takes anything from the main hand.
+        const auto thrownWeapon = spec->throwingWeapon ? playerThrowingWeapon(*casterSession, luaRuntime_) : std::nullopt;
+        if (spec->throwingWeapon && !thrownWeapon)
+        {
+            casterSession->activeBattleCommand.Cancel(CurrentMillisecondsUtc());
+            return tickResult;
+        }
+        const auto          casterWeapon        = thrownWeapon ? *thrownWeapon : playerAutoAttackWeapon(*casterSession, luaRuntime_);
         const std::uint32_t casterWeaponDelayMs = static_cast<std::uint32_t>(casterWeapon.delayMs);
         // One HP snapshot for the whole cast, taken before any target is
         // healed, so a pooled heal sees the same pre-cast HP on every dispatch.
@@ -3658,6 +3699,9 @@ namespace
             return 32708U;
         case MapCastBattleCommandError::ControlStatusPrevented:
             return 32553U;
+        // "You do not have the proper item equipped."
+        case MapCastBattleCommandError::MissingThrowingWeapon:
+            return 32554U;
         // Hotbars may hold unavailable commands. Text 32535 reports the refusal.
         case MapCastBattleCommandError::CommandNotAvailable:
         case MapCastBattleCommandError::InvalidCommandId:
@@ -3755,6 +3799,12 @@ MapCastBattleCommandResult MapRuntime::AdmitBattleCommand(
     if (spec->manualShot && !manualShotEquipment.has_value())
     {
         result.error = MapCastBattleCommandError::CommandNotAvailable;
+        return result;
+    }
+
+    if (spec->throwingWeapon && !playerThrowingWeapon(*session, luaRuntime_).has_value())
+    {
+        result.error = MapCastBattleCommandError::MissingThrowingWeapon;
         return result;
     }
 

@@ -4,6 +4,7 @@
 #include "battle/battle_command_target_policy.h"
 #include "battle/body_radius.h"
 #include "battle/combat_status.h"
+#include "common/class_id.h"
 #include "common/db/fake_database.h"
 #include "crafting/crafting_facility.h"
 #include "data/enums/action.h"
@@ -11695,6 +11696,26 @@ TEST_CASE("Stone Throw is a held command of every Disciple of the Hand and Land"
     const auto result = f.app.runtime.TickBattleCommandsAt(f.player->sessionId, 10000U);
     REQUIRE(result.Succeeded());
     CHECK(mob.hp < mob.hpMax);
+}
+
+TEST_CASE("Throw is a held command of every class", "[map][lua][action-runtime]")
+{
+    constexpr auto           kThrow  = static_cast<std::uint16_t>(bahamut::kThrowCommandId);
+    const auto               classId = GENERATE(bahamut::ClassId::Gla, bahamut::ClassId::Pug, bahamut::ClassId::Mrd, bahamut::ClassId::Lnc, bahamut::ClassId::Arc, bahamut::ClassId::Cnj, bahamut::ClassId::Thm, bahamut::ClassId::Crp, bahamut::ClassId::Min, bahamut::ClassId::Fsh);
+    const bool               withJob = GENERATE(false, true);
+    DefensiveReactionFixture f(kThrow);
+    auto&                    character  = *f.player->character;
+    character.parameters.mainSkill      = classId;
+    character.parameters.mainSkillLevel = 1U;
+    REQUIRE(character.classLevels.SetLevelForClassId(classId, 1U));
+    character.currentJob     = withJob ? bahamut::ClassId::War : bahamut::kNoClassId;
+    character.hotbar.classId = classId;
+    character.acquiredCommands.clear();
+
+    CHECK(f.app.runtime.Commands().availabilityIndex.IsAvailable(classId, 1U, kThrow));
+    CHECK_FALSE(bahamut::map::IsAdditionalAction(character, f.app.runtime.Commands(), kThrow));
+    CHECK(bahamut::map::IsActionAcquired(character, f.app.runtime.Commands(), kThrow));
+    CHECK(bahamut::map::IsActionSourceCompatible(character, f.app.runtime.Commands(), kThrow));
 }
 
 TEST_CASE("defensive command admission enforces cross-class restrictions", "[map][lua][defensive-reactions][action-runtime]")

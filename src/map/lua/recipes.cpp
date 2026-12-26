@@ -42,17 +42,21 @@ namespace
 }
 
 // Catalog rows 1..5384 store a ten-rank band (1..6) in `level`; only the
-// quest recipes 5385..5389 keep a literal rank (20, 21, 36). A band converts
-// to the first rank it covers, so band 2 is rank 11.
+// quest recipes 5385..5389 keep a literal rank (20, 21, 36). A band uses
+// `recipe_rank` when it is one of the band's ten ranks, else the first of
+// them, so band 2 without a rank is 11.
 constexpr std::uint8_t kLastStoredRankBand = 6;
 
-[[nodiscard]] std::uint8_t effectiveRecipeRank(std::uint8_t storedLevel)
+[[nodiscard]] std::uint8_t effectiveRecipeRank(std::uint8_t storedLevel, std::optional<std::int64_t> exactRank)
 {
     if (storedLevel < 1 || storedLevel > kLastStoredRankBand)
     {
         return storedLevel;
     }
-    return static_cast<std::uint8_t>((storedLevel - 1U) * 10U + 1U);
+    const std::int64_t first = (storedLevel - 1) * 10 + 1;
+    const std::int64_t last  = storedLevel * 10;
+    const bool         exact = exactRank.has_value() && *exactRank >= first && *exactRank <= last;
+    return static_cast<std::uint8_t>(exact ? *exactRank : first);
 }
 
 [[nodiscard]] std::optional<MapLuaRecipeEntry> makeRecipeEntry(const db::ResultSet& rset)
@@ -100,9 +104,15 @@ constexpr std::uint8_t kLastStoredRankBand = 6;
     }
     if (HasColumn(rset, "level") && !rset.IsNull("level"))
     {
-        const std::int64_t level = rset.Get<std::int64_t>("level");
-        entry.level              = effectiveRecipeRank(static_cast<std::uint8_t>(
-            std::clamp<std::int64_t>(level, 0, std::numeric_limits<std::uint8_t>::max())));
+        const std::int64_t          level = rset.Get<std::int64_t>("level");
+        std::optional<std::int64_t> exactRank;
+        if (HasColumn(rset, "recipe_rank") && !rset.IsNull("recipe_rank"))
+        {
+            exactRank = rset.Get<std::int64_t>("recipe_rank");
+        }
+        entry.level = effectiveRecipeRank(
+            static_cast<std::uint8_t>(std::clamp<std::int64_t>(level, 0, std::numeric_limits<std::uint8_t>::max())),
+            exactRank);
     }
 
     return entry;

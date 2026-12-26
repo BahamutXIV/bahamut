@@ -235,7 +235,7 @@ TEST_CASE("Player registry preserves event state on add", "[map][player-registry
     session.currentEventLuaParams             = { 0x02, 0x44, 0x0F };
     session.lastEventUpdateTriggerActor       = 0x210;
     session.lastEventUpdateServerCodes        = 0x410;
-    session.lastEventUpdateUnknown1           = 0x510;
+    session.lastEventUpdateKind               = 0x510;
     session.lastEventUpdateUnknown2           = 0x610;
     session.lastEventUpdateType               = 3;
     session.lastEventUpdateLuaParams          = { 0x04, 0x10, 0x0F };
@@ -272,7 +272,7 @@ TEST_CASE("Player registry updates event state", "[map][player-registry]")
     session.currentEventLuaParams       = { 0x02, 0x44, 0x0F };
     session.lastEventUpdateTriggerActor = 0x210;
     session.lastEventUpdateServerCodes  = 0x410;
-    session.lastEventUpdateUnknown1     = 0x510;
+    session.lastEventUpdateKind         = 0x510;
     session.lastEventUpdateUnknown2     = 0x610;
     session.lastEventUpdateType         = 3;
     session.lastEventUpdateLuaParams    = { 0x04, 0x10, 0x0F };

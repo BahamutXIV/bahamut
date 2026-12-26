@@ -133,6 +133,14 @@ The client controls quantity. The script rejects values that are not numeric,
 are fractional or non-positive, or overflow the total price before inventory or
 currency changes.
 
+The Black Marketeer holds a gil unit price and a seal price for each row
+(`xivl-client-scripts:docs/npc-shop-transaction-contract.md`). The price values
+come from an era wiki table
+(`xivl-captures:studies/gamerescape-tables/derived/npcs.csv`). Every row is a
+rare item, so both shops sell one item for each selection.
+Buying a key item the character already holds is refused before any payment. The
+unique item message used for it is not established by retail evidence.
+
 Grand-company seal stock loads from `scripts/data/gc_seal_shop_items.lua`.
 Generate it from `data/gc_seal_shop_items.csv` with
 `python -m tools.codegen.build_gc_seal_shop_items`. The Lua shop helper validates
@@ -213,9 +221,16 @@ withdrawn or sold.
 
 The listing window shows a surcharge percent from
 `charaWork.eventSave.bazaarTax`. Every arrival and peer spawn sends 5 for a
-character in an inn room and 10 for one elsewhere, the split read from
+character in an inn room or a market ward and 10 for one elsewhere. The inn room
+split is read from
 `xivl-captures:studies/property-stream-hash-catalog/derived/property-records.csv`.
-The value is display only. Settlement charges the listed total and deducts nothing.
+The ward value is CALIBRATION.
+A sale debits the buyer the listed total and credits the seller that total less
+the same percent, rounded down, taken from the zone the seller stands in. The
+seller as payer rests on one 2012 player post
+(https://forum.square-enix.com/ffxiv/threads/51072, post 2). The client halves
+the displayed percent for an item of its market street, but market areas are
+sent without a street, so no sale here is halved.
 
 A purchase quotes and settles from live state. The native handler reprices the
 listing and refuses a quote that no longer matches (`stale_quote`) before any

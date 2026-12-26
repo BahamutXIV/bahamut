@@ -179,6 +179,10 @@ owner's client when the run starts, ahead of the notice kick that names it, and
 to each member as it joins. Its removal reaches the owner when the area
 finishes and each member when it leaves the run.
 
+The Director's event watches for the run's result. A client that refuses the
+notice kick opens no event, so the server calls the Director's `onNoticeRefused`
+hook, which starts the same watcher without one.
+
 The notice kick carries false as its first Boolean. A true flag stages a client
 Notice target and the client refuses commands while it is set. The Director's
 event runs no client function and stays open for the whole run, so nothing

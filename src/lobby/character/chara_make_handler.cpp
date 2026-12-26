@@ -168,6 +168,11 @@ bool LobbyCharaMakeCharacterResult::Succeeded() const
     return error == LobbyCharaMakeQueryError::None && dbStatus.Succeeded();
 }
 
+bool LobbyReservedCharacterResult::Succeeded() const
+{
+    return error == LobbyCharaMakeQueryError::None && dbStatus.Succeeded();
+}
+
 bool LobbyCharacterReserveResult::Succeeded() const
 {
     return error == LobbyCharaMakeQueryError::None && dbStatus.Succeeded() && characterId != 0;
@@ -229,6 +234,40 @@ LobbyCharaMakeCharacterResult GetCharacterWorld(std::uint32_t characterId)
     }
 
     return { LobbyCharaMakeQueryError::None, {}, *character };
+}
+
+LobbyReservedCharacterResult GetReservedCharacter(
+    std::uint32_t userId,
+    std::uint32_t characterId)
+{
+    LobbyReservedCharacterResult result;
+
+    std::unique_ptr<db::ResultSet> rset = db::PreparedStmt(std::string(kGetReservedCharacterByIdSql), characterId, userId);
+    if (rset == nullptr)
+    {
+        result.error    = LobbyCharaMakeQueryError::QueryFailed;
+        result.dbStatus = { db::DbError::QueryFailed, "reserved character lookup failed" };
+        return result;
+    }
+
+    if (!rset->Next())
+    {
+        result.error = LobbyCharaMakeQueryError::NotFound;
+        return result;
+    }
+
+    if (rset->IsNull("id") || rset->IsNull("slot") || rset->IsNull("server_id") || rset->IsNull("name"))
+    {
+        result.error    = LobbyCharaMakeQueryError::InvalidRow;
+        result.dbStatus = { db::DbError::QueryFailed, "reserved character lookup returned an invalid row" };
+        return result;
+    }
+
+    result.characterId = rset->Get<std::uint32_t>("id");
+    result.slot        = static_cast<std::uint8_t>(rset->Get<std::uint16_t>("slot"));
+    result.worldId     = rset->Get<std::uint32_t>("server_id");
+    result.name        = rset->Get<std::string>("name");
+    return result;
 }
 
 LobbyCharacterReserveResult ReserveCharacter(
@@ -566,7 +605,7 @@ LobbyCharaMakeResult MakeCharacter(
                 throw db::TransactionAbort{};
             }
 
-            // The core update's (account_id, id) WHERE is the sole existence-and-ownership
+            // The core update's (account_id, id, state) WHERE is the sole existence-and-ownership
             // gate on this make. If it changes no row the reservation is gone (deleted or
             // already finalized), so the dependent inserts below would write orphaned
             // appearance/class/hotbar rows against a character that no longer exists for

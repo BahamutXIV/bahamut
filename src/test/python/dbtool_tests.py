@@ -2360,6 +2360,48 @@ class DbToolTests(unittest.TestCase):
         )
         self.assertIn("`clear_seconds` int unsigned NOT NULL DEFAULT 0", sql)
 
+    def test_zone_ward_flag_migration_marks_the_seeded_wards_once(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "029_zone_ward_flag.py"
+        )
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.statements: list[tuple[str, tuple]] = []
+                self.added = False
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if query.startswith(("ALTER TABLE", "UPDATE")):
+                    self.statements.append((query, params))
+                    self.added = True
+                elif "information_schema.columns" in query:
+                    self.row = (1,) if self.added else None
+                else:
+                    self.row = (1,)
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertIn("AFTER `is_inn`", cursor.statements[0][0])
+        self.assertFalse(module.needs_to_run(cursor))
+
+        sql = (REPO_ROOT / "sql" / "zones.sql").read_text(encoding="utf-8")
+        columns = re.findall(r"^  `(\w+)`", sql, flags=re.MULTILINE)
+        ward_column = columns.index("is_ward")
+        seeded = set()
+        for row in re.findall(
+            r"^INSERT INTO zones VALUES \((.*)\);$", sql, re.MULTILINE
+        ):
+            values = re.findall(r"'(?:[^']|'')*'|[^,\s]+", row)
+            if values[ward_column] == "1":
+                seeded.add(int(values[0]))
+        self.assertEqual(seeded, set(cursor.statements[1][1]))
+
     def test_gear_visibility_migration_adds_missing_columns_once(self) -> None:
         module = dbtool.LoadMigrationModule(
             REPO_ROOT / "tools" / "migrations" / "017_chara_gear_visibility.py"
@@ -2991,6 +3033,56 @@ class DbToolTests(unittest.TestCase):
         database.execute("UPDATE actions SET cast_time = 1234 WHERE id = 28636")
         database.execute("UPDATE actions SET tp_cost = 500 WHERE id = 23311")
         database.execute("INSERT INTO actions VALUES (23002, 3000, 0)")
+        cursor.execute("SELECT * FROM actions ORDER BY id")
+        custom = cursor.fetchall()
+        self.assertFalse(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        cursor.execute("SELECT * FROM actions ORDER BY id")
+        self.assertEqual(cursor.fetchall(), custom)
+
+    def test_monster_area_migration_matches_the_seeds(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "024_monster_area_circles.py"
+        )
+        seeded = {}
+        for line in (REPO_ROOT / "sql" / "actions.sql").read_text().splitlines():
+            prefix = "INSERT INTO `actions` VALUES ("
+            if line.startswith(prefix):
+                row = line[len(prefix) : line.rindex(")")].split(", ")
+                seeded[int(row[0])] = (row[17], float(row[18]), int(row[22]))
+        self.assertEqual(len(dict(module.AREAS)), 20)
+        for action_id, radius in module.AREAS:
+            self.assertEqual(seeded[action_id], ("@AOE_TYPE_CIRCLE", radius, 0))
+
+        database = sqlite3.connect(":memory:")
+        database.execute(
+            "CREATE TABLE actions "
+            "(id INTEGER, aoe_type INTEGER, aoe_range REAL, aoe_target INTEGER)"
+        )
+        for action_id, _ in module.AREAS:
+            target = 0 if action_id == 28634 else 1
+            database.execute(
+                "INSERT INTO actions VALUES (?, 0, 0, ?)", (action_id, target)
+            )
+        cursor = database.cursor()
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        cursor.execute("SELECT * FROM actions ORDER BY id")
+        self.assertEqual(
+            cursor.fetchall(),
+            sorted((action_id, 1, radius, 0) for action_id, radius in module.AREAS),
+        )
+
+        database.execute(
+            "UPDATE actions SET aoe_type = 2, aoe_range = 0, aoe_target = 1 "
+            "WHERE id = 28636"
+        )
+        database.execute(
+            "UPDATE actions SET aoe_type = 0, aoe_range = 3, aoe_target = 1 "
+            "WHERE id = 23087"
+        )
+        database.execute("INSERT INTO actions VALUES (23313, 0, 0, 1)")
         cursor.execute("SELECT * FROM actions ORDER BY id")
         custom = cursor.fetchall()
         self.assertFalse(module.needs_to_run(cursor))
@@ -3637,6 +3729,87 @@ class AchievementUnlockMigrationTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("`reward_claimed_at` int(10) unsigned DEFAULT NULL", schema)
+
+
+class RecipeRankMigrationTests(unittest.TestCase):
+    MIGRATION = REPO_ROOT / "tools" / "migrations" / "030_recipe_exact_ranks.py"
+
+    class _Cursor:
+        """SQLite cursor that answers the MariaDB metadata and DDL statements."""
+
+        def __init__(self, database: sqlite3.Connection) -> None:
+            self.cursor = database.cursor()
+
+        def execute(self, query: str, params=()) -> None:
+            if "information_schema.tables" in query:
+                query = "SELECT 1 FROM sqlite_master WHERE name = ?"
+            elif "information_schema.columns" in query:
+                query = "SELECT 1 FROM pragma_table_info(?) WHERE name = ?"
+            elif query.startswith("ALTER TABLE"):
+                query = "ALTER TABLE `recipe` ADD COLUMN `recipe_rank` INTEGER"
+            self.cursor.execute(query, params)
+
+        def fetchone(self):
+            return self.cursor.fetchone()
+
+    def SeedRows(self) -> list[list[str]]:
+        return _seed_rows(REPO_ROOT / "sql" / "recipe.sql", "recipe")
+
+    def MigrationRanks(self, module) -> dict[int, int]:
+        ranks: dict[int, int] = {}
+        for rank, ids in module.RANK_RECIPE_IDS.items():
+            for recipe_id in map(int, ids.split()):
+                self.assertNotIn(recipe_id, ranks)
+                ranks[recipe_id] = rank
+        return ranks
+
+    def test_recipe_rank_seed_matches_the_migration(self) -> None:
+        module = dbtool.LoadMigrationModule(self.MIGRATION)
+        rows = self.SeedRows()
+        self.assertEqual(len(rows), 5389)
+        seeded = {int(row[0]): int(row[-1]) for row in rows if row[-1] != "NULL"}
+        self.assertEqual(len(seeded), 3257)
+        for row in rows:
+            recipe_id, band = int(row[0]), int(row[4])
+            if recipe_id >= 5385:
+                self.assertEqual(row[-1], "NULL", recipe_id)
+            elif recipe_id in seeded:
+                self.assertIn(
+                    seeded[recipe_id], range(band * 10 - 9, band * 10 + 1), recipe_id
+                )
+        self.assertEqual(self.MigrationRanks(module), seeded)
+
+    def test_recipe_rank_migration_fills_once(self) -> None:
+        module = dbtool.LoadMigrationModule(self.MIGRATION)
+        ranks = self.MigrationRanks(module)
+        database = sqlite3.connect(":memory:", isolation_level=None)
+        database.execute("CREATE TABLE recipe (id INTEGER, level INTEGER)")
+        database.executemany(
+            "INSERT INTO recipe VALUES (?, ?)",
+            [(int(row[0]), int(row[4])) for row in self.SeedRows()],
+        )
+        database.execute("UPDATE recipe SET level = 6 WHERE id = 122")
+        cursor = self._Cursor(database)
+
+        def filled() -> dict[int, int]:
+            return dict(
+                database.execute(
+                    "SELECT id, recipe_rank FROM recipe WHERE recipe_rank IS NOT NULL"
+                )
+            )
+
+        expected = {key: value for key, value in ranks.items() if key != 122}
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertEqual(filled(), expected)
+        self.assertFalse(module.needs_to_run(cursor))
+
+        database.execute("UPDATE recipe SET recipe_rank = NULL")
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertEqual(filled(), expected)
+        self.assertFalse(module.needs_to_run(cursor))
 
 
 class SqlSchemaNamingTests(unittest.TestCase):

@@ -2003,7 +2003,7 @@ TEST_CASE("Bazaar purchase preparation freezes the priced source without issuing
     MapLuaItemEntry gil;
     gil.itemId = 1000001;
     MapLuaBazaarPurchaseRequest request{ seller.id, 0x71, kCharacterItemPackageBazaar, 0, 2, 40, listing.itemId };
-    const auto                  pending = PrepareBazaarPurchase(buyer, seller, request, stock, gil);
+    const auto                  pending = PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0);
     REQUIRE(pending.pending);
     CHECK(pending.listing.serverItemId == listing.serverItemId);
     CHECK_FALSE(pending.listing.modifiers);
@@ -2020,10 +2020,10 @@ TEST_CASE("Bazaar purchase preparation freezes the priced source without issuing
     seller.itemPackages[1].items.front().modifiers->durability = 12345;
     seller.itemPackages[1].items.front().modifiers->param1     = 101;
     seller.itemPackages[1].items.front().modifiers->spiritbind = 4321;
-    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil).error == "held_modified_partial");
+    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0).error == "held_modified_partial");
     request.quantity    = 5;
     request.quotedTotal = 100;
-    const auto whole    = PrepareBazaarPurchase(buyer, seller, request, stock, gil);
+    const auto whole    = PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0);
     REQUIRE(whole.pending);
     CHECK(whole.buyerCopy.itemPackages[0].items.front().serverItemId == listing.serverItemId);
     CHECK(whole.buyerCopy.itemPackages[0].items.front().modifiers->durability == 12345);
@@ -2039,20 +2039,20 @@ TEST_CASE("Bazaar purchase preparation freezes the priced source without issuing
     seller.itemPackages[1].items.front().modifiers.reset();
     request.quantity    = 2;
     request.quotedTotal = 41;
-    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil).error == "stale_quote");
+    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0).error == "stale_quote");
     request.quotedTotal                                      = 40;
     seller.itemPackages[1].items.front().dealing->bazaarMode = 14;
-    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil).error == "held_mode");
+    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0).error == "held_mode");
     // [CL] Mode 13 prices the whole count: attached2 is the total and a partial
     // take is refused.
     seller.itemPackages[1].items.front().dealing->bazaarMode       = 13;
     seller.itemPackages[1].items.front().dealing->dealingAttached2 = 90;
-    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil).error == "invalid_listing");
+    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0).error == "invalid_listing");
     request.quantity    = 5;
     request.quotedTotal = 100;
-    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil).error == "stale_quote");
+    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0).error == "stale_quote");
     request.quotedTotal = 90;
-    const auto lot      = PrepareBazaarPurchase(buyer, seller, request, stock, gil);
+    const auto lot      = PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0);
     REQUIRE(lot.pending);
     CHECK(lot.buyerCopy.itemPackages[1].items.front().quantity == 910);
     CHECK(lot.sellerCopy.itemPackages[2].items.front().quantity == 290);
@@ -2066,16 +2066,28 @@ TEST_CASE("Bazaar purchase preparation freezes the priced source without issuing
     request.quantity                                               = 1;
     request.quotedTotal                                            = 20;
     stock.maxStack                                                 = 1;
-    const auto single                                              = PrepareBazaarPurchase(buyer, seller, request, stock, gil);
+    const auto single                                              = PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0);
     REQUIRE(single.pending);
     CHECK(single.buyerCopy.itemPackages[0].items.front().serverItemId == listing.serverItemId);
     CHECK_FALSE(single.buyerCopy.itemPackages[0].items.front().dealing);
     CHECK(single.sellerCopy.itemPackages[1].items.empty());
-    buyer.itemPackages[1].items.front().quantity = 19;
-    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil).error == "insufficient_gil");
+    // The buyer pays the listed total; the seller receives it less the tax, rounded down.
+    seller.itemPackages[1].items.front().dealing->dealingAttached2 = 509;
+    request.quotedTotal                                            = 509;
+    for (const auto& [taxPercent, proceeds] : { std::pair{ 10, 459U }, std::pair{ 5, 484U } })
+    {
+        const auto taxed = PrepareBazaarPurchase(buyer, seller, request, stock, gil, static_cast<std::uint8_t>(taxPercent));
+        REQUIRE(taxed.pending);
+        CHECK(taxed.buyerCopy.itemPackages[1].items.front().quantity == 1000 - 509);
+        CHECK(taxed.sellerCopy.itemPackages[2].items.front().quantity == 200 + proceeds);
+    }
+    seller.itemPackages[1].items.front().dealing->dealingAttached2 = 20;
+    request.quotedTotal                                            = 20;
+    buyer.itemPackages[1].items.front().quantity                   = 19;
+    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0).error == "insufficient_gil");
     buyer.itemPackages[1].items.front().quantity  = 1000;
     seller.itemPackages[2].items.front().quantity = std::numeric_limits<std::uint32_t>::max();
-    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil).error == "seller_balance_full");
+    CHECK(PrepareBazaarPurchase(buyer, seller, request, stock, gil, 0).error == "seller_balance_full");
 }
 
 namespace

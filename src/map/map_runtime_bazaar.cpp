@@ -29,7 +29,7 @@ namespace bahamut::map
 using runtime_detail::BazaarSignFlags;
 
 MapLuaBazaarPurchasePreparation PrepareBazaarPurchase(
-    const CharacterCore& buyer, const CharacterCore& seller, const MapLuaBazaarPurchaseRequest& request, const MapLuaItemEntry& itemCatalog, const MapLuaItemEntry& gilCatalog)
+    const CharacterCore& buyer, const CharacterCore& seller, const MapLuaBazaarPurchaseRequest& request, const MapLuaItemEntry& itemCatalog, const MapLuaItemEntry& gilCatalog, const std::uint8_t taxPercent)
 {
     MapLuaBazaarPurchasePreparation result;
     result.request    = request;
@@ -119,7 +119,10 @@ MapLuaBazaarPurchasePreparation PrepareBazaarPurchase(
         return refuse("insufficient_gil");
     }
     const auto gilCap = gilCatalog.maxStack == 0 ? std::numeric_limits<std::uint32_t>::max() : gilCatalog.maxStack;
-    if (total > gilCap || *sellerGil > gilCap - total)
+    // The buyer pays the listed total and the seller is paid it less the displayed tax.
+    // The seller as payer rests on one 2012 player post: forum.square-enix.com/ffxiv/threads/51072.
+    const std::uint64_t proceeds = total - total * taxPercent / 100U;
+    if (proceeds > gilCap || *sellerGil > gilCap - proceeds)
     {
         return refuse("seller_balance_full");
     }
@@ -150,6 +153,7 @@ MapLuaBazaarPurchasePreparation PrepareBazaarPurchase(
         buyerChanges.push_back(debit);
         debit.kind     = InventoryOperationKind::AddItem;
         debit.maxStack = gilCatalog.maxStack;
+        debit.quantity = static_cast<std::uint32_t>(proceeds);
         sellerChanges.push_back(debit);
     }
     InventoryOperation removal;
@@ -464,9 +468,10 @@ MapLuaBazaarPurchaseHandler MapRuntimeInventory::MakeBazaarPurchaseHandlerForSes
             refused.error = "stale_listing";
             return refused;
         }
-        auto pending    = PrepareBazaarPurchase(*buyer->character, *seller->character, identity, *item, *gil);
-        *befores        = std::pair{ *buyer->character, *seller->character };
-        *sellerIdentity = { seller->sessionId, seller->registrationGeneration, seller->worldRegistrationGeneration };
+        const auto* zone    = runtime_.zoneRegistry_.GetZone(seller->zoneId);
+        auto        pending = PrepareBazaarPurchase(*buyer->character, *seller->character, identity, *item, *gil, BazaarTaxPercent(zone && (zone->isInn || zone->isWard)));
+        *befores            = std::pair{ *buyer->character, *seller->character };
+        *sellerIdentity     = { seller->sessionId, seller->registrationGeneration, seller->worldRegistrationGeneration };
         if (pending.pending && ((buyer->synthesisTransaction && !buyer->synthesisTransaction->transaction.PreservesClaims(pending.buyerCopy)) ||
                                 (seller->synthesisTransaction && !seller->synthesisTransaction->transaction.PreservesClaims(pending.sellerCopy))))
         {

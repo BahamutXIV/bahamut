@@ -3686,6 +3686,9 @@ TEST_CASE("Retainer search star follows the listing on the summoned retainer", "
         }
         const auto packet = bahamut::protocol::MakeGameMessageSubPacket(0x01D7, shop.sellerId, payload);
         REQUIRE(packet);
+        auto* requester = shop.runtime.Sessions().GetSession(shop.sellerId);
+        REQUIRE(requester);
+        requester->localVars["itemSearchZone"] = requester->zoneId;
         return stars(ProcessClientPacket(shop.runtime, *packet).clientSends);
     };
     using Flags = std::vector<std::uint32_t>;

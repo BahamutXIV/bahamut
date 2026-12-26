@@ -51,6 +51,7 @@ using runtime_detail::kTradeCanceledByPlayerTextId;
 using runtime_detail::kTradeCanceledTextId;
 using runtime_detail::kTradeCannotReceiveTextId;
 using runtime_detail::kTradeCompleteTextId;
+using runtime_detail::kTradeDamagedItemTextId;
 using runtime_detail::kTradeTargetTooFarTextId;
 using runtime_detail::ToEventRuntimeError;
 using runtime_detail::TradeCurrencyAdditionsFit;
@@ -503,8 +504,8 @@ void AppendTradeOfferAddOperations(
             continue;
         }
 
-        // The offer is a snapshot. A repair while the trade was open changed the
-        // giver's live modifiers, which removal already matched by identity.
+        // The offer is a snapshot. The giver's live modifiers can change while the
+        // trade is open, and removal already matched the item by identity.
         std::optional<CharacterItemModifiers> modifiers = offering->item.modifiers;
         const CharacterItemPackage*           itemPackage =
             FindCharacterItemPackage(giver, offering->sourcePackageId);
@@ -725,12 +726,12 @@ EventRuntimeResult MapRuntimeInventory::AcceptTrade(std::uint32_t sessionId, boo
 }
 
 EventRuntimeError CheckTradeItem(
-    const MapSession&                         session,
-    std::uint16_t                             tradeSlot,
-    std::uint16_t                             sourcePackageId,
-    std::uint16_t                             sourceSlot,
-    std::uint32_t                             tradeQuantity,
-    const std::function<bool(std::uint32_t)>& isExclusive)
+    const MapSession&                                                   session,
+    std::uint16_t                                                       tradeSlot,
+    std::uint16_t                                                       sourcePackageId,
+    std::uint16_t                                                       sourceSlot,
+    std::uint32_t                                                       tradeQuantity,
+    const std::function<std::optional<MapLuaItemEntry>(std::uint32_t)>& findItem)
 {
     if (!AirshipInventoryReady(session))
     {
@@ -779,7 +780,8 @@ EventRuntimeError CheckTradeItem(
         {
             return entry.serverItemId == sourceItem.serverItemId;
         });
-    if (equipped || isExclusive(sourceItem.itemId))
+    const std::optional<MapLuaItemEntry> catalog = findItem(sourceItem.itemId);
+    if (equipped || (catalog.has_value() && catalog->isExclusive))
     {
         return EventRuntimeError::InvalidArgument;
     }
@@ -792,6 +794,10 @@ EventRuntimeError CheckTradeItem(
         {
             return EventRuntimeError::InvalidArgument;
         }
+    }
+    if (catalog.has_value() && IsDamagedGear(sourceItem, catalog->durability))
+    {
+        return EventRuntimeError::DamagedItem;
     }
     return EventRuntimeError::None;
 }
@@ -819,11 +825,16 @@ EventRuntimeResult MapRuntimeInventory::AddTradeItem(
         tradeQuantity,
         [this](std::uint32_t itemId)
         {
-            const auto catalog = runtime_.luaRuntime_ != nullptr ? runtime_.luaRuntime_->FindItemData(itemId) : std::nullopt;
-            return catalog.has_value() && catalog->isExclusive;
+            return runtime_.luaRuntime_ != nullptr ? runtime_.luaRuntime_->FindItemData(itemId) : std::nullopt;
         });
     if (refusal == EventRuntimeError::MissingTradeTransaction)
     {
+        return result;
+    }
+    if (refusal == EventRuntimeError::DamagedItem)
+    {
+        // Only the offerer is told. That the server sends this row is INFERRED.
+        static_cast<void>(AppendTradeText(result, kTradeDamagedItemTextId));
         return result;
     }
     if (refusal != EventRuntimeError::None)
@@ -1138,7 +1149,7 @@ EventRuntimeResult MapRuntimeInventory::CloseTrade(std::uint32_t sessionId, std:
         return failCompletion();
     }
 
-    const auto validateTradeCatalog = [this, &result](const MapTradeTransactionState& candidate)
+    const auto validateTradeCatalog = [this, &result](const MapTradeTransactionState& candidate, const CharacterCore& giver)
     {
         if (runtime_.luaRuntime_ == nullptr)
         {
@@ -1157,10 +1168,18 @@ EventRuntimeResult MapRuntimeInventory::CloseTrade(std::uint32_t sessionId, std:
                 result.error = EventRuntimeError::InvalidArgument;
                 return false;
             }
+            // Condition is read from the live item, which can wear after the offer.
+            const CharacterItemPackage* source = FindCharacterItemPackage(giver, offering->sourcePackageId);
+            if (catalog.has_value() && source != nullptr && offering->sourceSlot < source->items.size() &&
+                IsDamagedGear(source->items[offering->sourceSlot], catalog->durability))
+            {
+                result.error = EventRuntimeError::DamagedItem;
+                return false;
+            }
         }
         return true;
     };
-    if (!validateTradeCatalog(trade) || !validateTradeCatalog(otherTrade))
+    if (!validateTradeCatalog(trade, *session->character) || !validateTradeCatalog(otherTrade, *otherSession->character))
     {
         return failCompletion();
     }

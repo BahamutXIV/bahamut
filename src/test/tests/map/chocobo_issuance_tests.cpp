@@ -141,7 +141,7 @@ void Login(TestApplication& app, CharacterCore character)
     const auto login = player.Login();
     INFO(login.errorName);
     REQUIRE(login.succeeded);
-    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U, 0U);
+    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U);
     REQUIRE(packet.has_value());
     REQUIRE(fixtures::ProcessClientSubPacket(app.Runtime(), *packet).Succeeded());
     REQUIRE_FALSE(Session(app).eventCoroutineWait.has_value());

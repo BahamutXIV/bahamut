@@ -132,6 +132,8 @@ DIRECTED_BLOCKS = (
 # A defense or a content command runs under its own client Director class.
 DEFENSE_ROUTE = ("PrivateGLBattleSurviveNormal", "Battlecraft")
 DETECT_ROUTE = ("PrivateGLBattleDetectNormal", "Battlecraft")
+# A supply without a command is a carried item counted on the fifth row.
+HUNT_ROUTE = ("PrivateGLBattleHuntNormal", "Battlecraft")
 # A round counts on its own fifth row.
 ROUND_OBJECTIVE = 10081
 ROUND_ROUTE = ("PrivateGLBattleRoundNormal", "Battlecraft")
@@ -807,6 +809,8 @@ class GuildleveEnumTests(unittest.TestCase):
                 expected = DEFENSE_ROUTE
             elif "command" in placement.get("supply", {}):
                 expected = DETECT_ROUTE
+            elif "supply" in placement:
+                expected = HUNT_ROUTE
             elif catalog[guildleve_id][8] == ROUND_OBJECTIVE:
                 expected = ROUND_ROUTE
             if any(block in placement for block in DIRECTED_BLOCKS):

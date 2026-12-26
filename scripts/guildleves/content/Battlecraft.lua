@@ -793,9 +793,26 @@ local function showPoint(state, area, index, guildleve)
     end
 end
 
+-- A supply without a command is a carried item, which the Hunt row counts.
+local function syncSearch(state, guildleve)
+    if state.charges ~= state.searchSent or (state.supplyResync and not state.away) then
+        guildleve:updateWork(4, state.charges, 0)
+        state.searchSent = state.charges
+    end
+
+    if not state.away then
+        state.supplyResync = false
+    end
+end
+
 local function syncSupply(state, guildleve)
     local supply = state.data.supply
-    if supply == nil or supply.command == nil then
+    if supply == nil then
+        return
+    end
+
+    if supply.command == nil then
+        syncSearch(state, guildleve)
         return
     end
 

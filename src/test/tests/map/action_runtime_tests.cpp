@@ -2829,7 +2829,7 @@ TEST_CASE("real Elusive Jump cuts enmity and takes the client's next report as t
     // Both zone-ins rerun the visibility diff, so the peer holds the jumper spawned.
     for (const std::uint32_t sessionId : { seed.sessionId, peerId })
     {
-        const auto zoneIn = BuildZoneInCompletePacket(sessionId, 2U, 0);
+        const auto zoneIn = BuildZoneInCompletePacket(sessionId, 2U);
         REQUIRE(zoneIn);
         REQUIRE(luaFixtures::ProcessClientSubPacket(runtime, *zoneIn).Succeeded());
     }
@@ -7690,7 +7690,7 @@ TEST_CASE("Truth EventStart publishes one complete actor before its hint and kee
         CHECK(player->streamedTruthGatheringActorIds.empty());
         CHECK(player->normalGatheringNodes.Cached(player->ActorId(), seed.zoneId) == normal);
         CHECK(*normal == normalBefore);
-        const auto ack = BuildZoneInCompletePacket(seed.sessionId, 1, 0);
+        const auto ack = BuildZoneInCompletePacket(seed.sessionId, 1);
         REQUIRE(ack);
         auto arrived = luaFixtures::ProcessClientSubPacket(runtime, *ack);
         REQUIRE(arrived.Succeeded());

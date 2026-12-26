@@ -250,6 +250,36 @@ templates:
       recast_ms: 0
       cast_type: 0
       despawn_on_condition_loss: true
+  third_order_patriarch_zu_ga_106665:
+    id: 137008
+    pool: third_order_patriarch_zu_ga_106665
+    script: ''
+    # Level and key drop: xivl-captures:studies/gamerescape-tables/derived/mobs.csv
+    # and studies/elemen-bestiary/derived/mob-drops.csv. Chance is CALIBRATION.
+    loot:
+      drops:
+        - {item: GOLD_UGHAMARO_COFFER_KEY, quantity: 1, chance: 3}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 300
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
 spawns:
   137128:
     template: ughamaro_overman_39346
@@ -1321,3 +1351,15 @@ spawns:
     slot_key: ''
     link_group: ''
     roams: true
+  # CALIBRATION position outside the Gold U'Ghamaro coffer room. The sourced
+  # map cell is 7,5 in xivl-captures:studies/elemen-bestiary/derived/nm-spawns.csv.
+  137235:
+    template: third_order_patriarch_zu_ga_106665
+    at: [134.000, -11.640, -2928.000, 1.571]
+    level:
+    - 59
+    - 59
+    unique_id: Ughamaro_Zu_Ga
+    slot_key: ''
+    link_group: ''
+    roams: false

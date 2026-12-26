@@ -597,15 +597,15 @@ bool RecalculatePlayerParameters(
     parameters.defense           = addBonus(0, equipment.defense + traits.defense);
     parameters.attack            = addBonus(physicalBase, equipment.attack + traits.attack);
     parameters.criticalHitRating = addBonus(0, equipment.criticalHitRating);
-    // Only traits feed these; food layers on top of the attack power afterwards.
+    // Only traits feed the physical crit bonus. Food layers on top of the attack power afterwards.
     parameters.physicalCritRatingBonus = addBonus(0, traits.criticalHitRating);
-    parameters.criticalHitEvasion      = addBonus(0, traits.criticalHitEvasion);
-    parameters.criticalHitAttackPower  = addBonus(0, traits.criticalHitAttackPower);
-    parameters.criticalHitResilience   = addBonus(0, traits.criticalHitResilience);
-    parameters.magicCritPotency        = addBonus(0, traits.magicCritPotency);
-    parameters.parry                   = addBonus(0, traits.parry);
-    parameters.blockRate               = addBonus(0, traits.blockRate);
-    parameters.storeTp                 = addBonus(0, traits.storeTp);
+    parameters.criticalHitEvasion      = addBonus(0, equipment.criticalHitEvasion + traits.criticalHitEvasion);
+    parameters.criticalHitAttackPower  = addBonus(0, equipment.criticalHitAttackPower + traits.criticalHitAttackPower);
+    parameters.criticalHitResilience   = addBonus(0, equipment.criticalHitResilience + traits.criticalHitResilience);
+    parameters.magicCritPotency        = addBonus(0, equipment.magicCritPotency + traits.magicCritPotency);
+    parameters.parry                   = addBonus(0, equipment.parry + traits.parry);
+    parameters.blockRate               = addBonus(0, equipment.blockRate + traits.blockRate);
+    parameters.storeTp                 = addBonus(0, equipment.storeTp + traits.storeTp);
     parameters.magicAccuracy =
         addBonus(calculateMagicRatingBase(level, parameters.mind), equipment.magicAccuracy + traits.magicAccuracy);
     parameters.magicEvasion =
@@ -618,9 +618,9 @@ bool RecalculatePlayerParameters(
     parameters.healingMagicPotency =
         addBonus(calculateMagicRatingBase(level, parameters.mind), equipment.healingMagicPotency + traits.healingMagicPotency);
     parameters.enhancementMagicPotency =
-        addBonus(calculateMagicRatingBase(level, parameters.vitality), traits.enhancementMagicPotency);
+        addBonus(calculateMagicRatingBase(level, parameters.vitality), equipment.enhancementMagicPotency + traits.enhancementMagicPotency);
     parameters.enfeeblingMagicPotency =
-        addBonus(calculateMagicRatingBase(level, parameters.piety), traits.enfeeblingMagicPotency);
+        addBonus(calculateMagicRatingBase(level, parameters.piety), equipment.enfeeblingMagicPotency + traits.enfeeblingMagicPotency);
 
     parameters.craftsmanship      = addBonus(0, equipment.craftsmanship);
     parameters.magicCraftsmanship = addBonus(0, equipment.magicCraftsmanship);

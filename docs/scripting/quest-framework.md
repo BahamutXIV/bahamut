@@ -317,7 +317,7 @@ waiter parked inside the same event. A signal raised while a client event is
 open is held and delivered once that event ends. A client EventStart resumes
 the foreground waiter only when its owner is the parked event's owner or an
 actor the step that parked it kicked. Any other EventStart, except a command
-actor's, is ended without its hook and the waiter stays parked, so
+actor's, is dropped or ended without its hook and the waiter stays parked, so
 `kickEventContinue` must kick the actor whose EventStart continues the
 coroutine.
 

@@ -250,7 +250,7 @@ describe('equipment parameter projection', function()
                     },
                 }, 10, 3),
         }
-        assert(#totals == 29)
+        assert(#totals == 38)
         for index = 1, 6 do
             assert(totals[17 + index] == index, 'resistance ' .. index)
             assert(totals[23 + index] == 10 + index, 'crafting or gathering ' .. index)
@@ -280,5 +280,112 @@ describe('equipment parameter projection', function()
             'attack, magic accuracy, and magic evasion should total')
         assert(totals[15] == 8 and totals[16] == 9 and totals[17] == 10,
             'crit rating and both magic potencies should total')
+    end)
+
+    local function gear(overrides)
+        local item =
+        {
+            fullEffect = true,
+            level = 10,
+            mainSkill = 0,
+            defense = 0,
+            ids = {},
+            values = {},
+        }
+        for key, value in pairs(overrides or {}) do
+            item[key] = value
+        end
+
+        return item
+    end
+
+    local function conditional(conditionId, conditionValue, parameterId, parameterValue, overrides)
+        local item = gear(overrides)
+        item.conditionId = conditionId
+        item.conditionValue = conditionValue
+        item.conditionalParameterId = parameterId or -1
+        item.conditionalParameterValue = parameterValue or 0
+        return item
+    end
+
+    local function totalsFor(items, sanctionActive)
+        return { projection.calculateWornBonuses(items, 10, 3, sanctionActive) }
+    end
+
+    local function assertAllZero(totals)
+        for index, total in ipairs(totals) do
+            assert(total == 0, 'slot ' .. index)
+        end
+    end
+
+    local function stormSet(companions, last)
+        local items = { conditional(16007, 5, 15018, 30) }
+        for _ = 1, companions do
+            items[#items + 1] = conditional(16007, 0)
+        end
+
+        items[#items + 1] = last
+        return items
+    end
+
+    it('fills the critical, support magic, defensive and Store TP slots', function()
+        local totals = totalsFor(
+            {
+                gear(
+                    {
+                        ids = { 15021, 15022, 15023, 15026, 15027, 15038, 15040, 15041, 15041, 15051 },
+                        values = { 1, 2, 3, 4, 5, 6, 7, 2, 10, 9 },
+                    }),
+            })
+        local expected = { 1, 2, 3, 4, 5, 6, 7, 12, 9 }
+        for index = 1, 29 do
+            assert(totals[index] == 0, 'slot ' .. index)
+        end
+
+        for index = 1, 9 do
+            assert(totals[29 + index] == expected[index], 'slot ' .. (29 + index))
+        end
+    end)
+
+    it('grants a set bonus only when enough company pieces are worn', function()
+        assert(totalsFor(stormSet(3, conditional(16007, 0)))[12] == 30)
+        assert(totalsFor(stormSet(3))[12] == 0)
+    end)
+
+    it('does not mix companies in one set count', function()
+        assert(totalsFor(stormSet(3, conditional(16008, 0)))[12] == 0)
+    end)
+
+    it('neither counts nor pays a piece whose own bonuses do not apply', function()
+        for _, overrides in ipairs({ { level = 11 }, { fullEffect = false }, { mainSkill = 22 } }) do
+            assert(totalsFor(stormSet(3, conditional(16007, 0, nil, nil, overrides)))[12] == 0)
+
+            local items = stormSet(4)
+            items[#items + 1] = conditional(16007, 2, 15018, 7, overrides)
+            assert(totalsFor(items)[12] == 30)
+        end
+    end)
+
+    it('pays every met piece and never a threshold of zero', function()
+        assert(totalsFor({ conditional(16009, 2, 15018, 30), conditional(16009, 2, 15018, 30) })[12] == 60)
+        assertAllZero(totalsFor({ conditional(16009, 0, 15018, 30), conditional(16009, 0) }))
+    end)
+
+    it('pays Sanction gear only while Sanction is active', function()
+        local items = { conditional(16010, 1, 15041, 20) }
+        assert(totalsFor(items, true)[37] == 20)
+        assert(totalsFor(items, false)[37] == 0)
+        assert(totalsFor(items)[37] == 0)
+        assert(totalsFor(stormSet(4), true)[12] == 30)
+        assert(totalsFor(stormSet(3), true)[12] == 0)
+    end)
+
+    it('ignores conditional stats without a slot and unknown conditions', function()
+        assertAllZero(totalsFor(
+            {
+                conditional(16010, 1, 15052, -15),
+                conditional(16010, 1, 15036, 35),
+                conditional(16004, 1, 15018, 30),
+            }, true))
     end)
 end)

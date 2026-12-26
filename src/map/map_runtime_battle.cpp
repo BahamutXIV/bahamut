@@ -70,11 +70,27 @@ using runtime_detail::AppendNpcChantClear;
 using runtime_detail::AppendWeaponStateFlushCompanions;
 using runtime_detail::CastChantId;
 using runtime_detail::GetCombatModifier;
+using runtime_detail::kEnmityIndicatorPendingResend;
 using runtime_detail::kWeaponStateFlushAnimX01;
 using runtime_detail::SpellCastChantId;
 
 namespace
 {
+
+// The viewer's icon was cleared while the mob may still hold them, so the next mob tick sends it again.
+void ResendEnmityIndicator(MobRegistry& mobs, std::uint32_t mobActorId, std::uint32_t characterId)
+{
+    MobState* mob = mobs.Find(mobActorId);
+    if (mob == nullptr)
+    {
+        return;
+    }
+    const auto cached = mob->enmityIndicators.find(characterId);
+    if (cached != mob->enmityIndicators.end())
+    {
+        cached->second.second = kEnmityIndicatorPendingResend;
+    }
+}
 
 [[nodiscard]] std::optional<std::uint16_t> resolveCommandRefusalTextId(
     MapCastBattleCommandError error) noexcept;
@@ -4789,7 +4805,7 @@ EventRuntimeResult MapRuntime::DisengagePlayer(std::uint32_t sessionId)
             protocol::map::BuildSetEnmityIndicatorPacket(
                 priorTarget,
                 protocol::map::kSetEnmityIndicatorNoTarget,
-                0);
+                protocol::map::kSetEnmityIndicatorAmountLocked);
         std::optional<protocol::SubPacket> resetHead =
             protocol::map::BuildResetHeadPacket(priorTarget);
         if (!enmityClear.has_value() || !resetHead.has_value())
@@ -4800,6 +4816,7 @@ EventRuntimeResult MapRuntime::DisengagePlayer(std::uint32_t sessionId)
 
         result.clientSends.push_back(std::move(*enmityClear));
         result.clientSends.push_back(std::move(*resetHead));
+        ResendEnmityIndicator(mobs_, priorTarget, character.id);
     }
 
     return result;
@@ -4883,7 +4900,7 @@ EventRuntimeResult MapRuntime::SetPlayerBattleMode(
                 protocol::map::BuildSetEnmityIndicatorPacket(
                     priorTarget,
                     protocol::map::kSetEnmityIndicatorNoTarget,
-                    0);
+                    protocol::map::kSetEnmityIndicatorAmountLocked);
             std::optional<protocol::SubPacket> resetHead =
                 protocol::map::BuildResetHeadPacket(priorTarget);
             if (!enmityClear.has_value() || !resetHead.has_value())
@@ -4894,6 +4911,7 @@ EventRuntimeResult MapRuntime::SetPlayerBattleMode(
 
             result.clientSends.push_back(std::move(*enmityClear));
             result.clientSends.push_back(std::move(*resetHead));
+            ResendEnmityIndicator(mobs_, priorTarget, character.id);
         }
 
         return result;

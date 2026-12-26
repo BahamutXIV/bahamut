@@ -133,6 +133,14 @@ The client controls quantity. The script rejects values that are not numeric,
 are fractional or non-positive, or overflow the total price before inventory or
 currency changes.
 
+The Black Marketeer holds a gil unit price and a seal price for each row
+(`xivl-client-scripts:docs/npc-shop-transaction-contract.md`). The price values
+come from an era wiki table
+(`xivl-captures:studies/gamerescape-tables/derived/npcs.csv`). Every row is a
+rare item, so both shops sell one item for each selection.
+Buying a key item the character already holds is refused before any payment. The
+unique item message used for it is not established by retail evidence.
+
 Grand-company seal stock loads from `scripts/data/gc_seal_shop_items.lua`.
 Generate it from `data/gc_seal_shop_items.csv` with
 `python -m tools.codegen.build_gc_seal_shop_items`. The Lua shop helper validates

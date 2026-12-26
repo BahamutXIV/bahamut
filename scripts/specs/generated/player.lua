@@ -469,6 +469,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setLoginDirector fun(director: BahamutDirector|integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field setLoginDream fun(code: integer)
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setMP fun(value: integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field setMaxHP fun(value: integer)

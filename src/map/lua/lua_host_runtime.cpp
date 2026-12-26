@@ -2868,6 +2868,10 @@ void applyRecordedRuntimeActions(
         {
             action = MakePlayerDoEmoteAction(call);
         }
+        else if (call.name == kSetLoginDreamFunction)
+        {
+            action = MakePlayerSetLoginDreamAction(call);
+        }
         else if (call.name == kSetMountStateFunction)
         {
             action = MakePlayerSetMountStateAction(call);

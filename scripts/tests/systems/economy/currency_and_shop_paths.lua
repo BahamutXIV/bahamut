@@ -875,7 +875,11 @@ describe('currency and shop production paths', function()
             local entity = loadScript(
                 'scripts/actor_templates/object/ObjectBed.lua',
                 {
-                    bahamut = { actorState = bahamut.actorState },
+                    bahamut =
+                    {
+                        actorState = bahamut.actorState,
+                        innDream = { recordBedLogout = function() end },
+                    },
                     callClientFunction = function() return choice end,
                 })
             local player =

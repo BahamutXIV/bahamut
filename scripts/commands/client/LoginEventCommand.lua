@@ -4,12 +4,26 @@
 
 local commandObject = {}
 
+-- The client names the scene it played; the quest is added only if it is still offered.
+local function accept(player, questId)
+    local quest = questId and Quest.getByQuestId(questId)
+    if quest ~= nil and quest.canAcceptQuest(player) then
+        player:addQuest(questId)
+    end
+end
+
 function commandObject.onEventStarted(player, actor, triggerName, dreamCode, innCode, narg1, narg2, bedActor)
     if dreamCode == 1 then
-        player:addQuest('Etc5g1')
+        local townQuests =
+        {
+            bahamut.quest.side.PRIVATE_EYES,
+            bahamut.quest.side.IN_PLAIN_SIGHT,
+            bahamut.quest.side.THE_USUAL_SUSPECT,
+        }
+        accept(player, townQuests[innCode])
         commandObject.warpOutOfInn(player, innCode)
     elseif dreamCode == 2 then
-        player:addQuest('Etc5l3')
+        accept(player, bahamut.quest.side.PROPHECY_INSPECTION)
         commandObject.warpOutOfInn(player, innCode)
     elseif dreamCode == 20 then
         commandObject.warpOutOfInn(player, innCode, true)

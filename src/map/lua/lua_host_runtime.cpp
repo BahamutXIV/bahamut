@@ -13,6 +13,7 @@
 #include "actor/quest_state.h"
 #include "actor/script/script_actor_lookup.h"
 #include "actor/static_actors.h"
+#include "actor/system_actor_spawn.h"
 #include "battle/combat_status.h"
 #include "data/datasets/guildleves/dataset.h"
 #include "data/enums/materia_conversion.h"
@@ -44,6 +45,7 @@
 #include "lua_world_bindings.h"
 #include "lua_zone_bindings.h"
 #include "parameter_data.h"
+#include "protocol/game/c2s/0x0003_chat.h"
 #include "protocol/game/s2c/packet_defaults.h"
 #include "transports/airship.h"
 #include "transports/ferry.h"
@@ -1533,13 +1535,13 @@ void installExpectedStatsBinding(lua::LuaHost& host)
     action.textOwnerActorId = kWorldMasterActorId;
     action.textId           = kObtainKeyItemText;
     action.log              = static_cast<std::uint8_t>(protocol::map::kMessageTypeSystem);
-    action.arguments.resize(3);
-    action.arguments[0].type        = MapLuaRuntimeActionArgumentType::Number;
-    action.arguments[0].numberValue = static_cast<double>(*itemId);
-    action.arguments[1].type        = MapLuaRuntimeActionArgumentType::Number;
-    action.arguments[1].numberValue = 1.0;
-    action.arguments[2].type        = MapLuaRuntimeActionArgumentType::KeyItem;
-    action.arguments[2].numberValue = static_cast<double>(*itemId);
+    action.luaParams.resize(3);
+    action.luaParams[0].type        = MapLuaRuntimeActionArgumentType::Number;
+    action.luaParams[0].numberValue = static_cast<double>(*itemId);
+    action.luaParams[1].type        = MapLuaRuntimeActionArgumentType::Number;
+    action.luaParams[1].numberValue = 1.0;
+    action.luaParams[2].type        = MapLuaRuntimeActionArgumentType::KeyItem;
+    action.luaParams[2].numberValue = static_cast<double>(*itemId);
     return action;
 }
 

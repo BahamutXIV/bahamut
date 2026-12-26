@@ -673,6 +673,9 @@ an area weaponskill counts once. Using the ability while any stage is held ends
 it. Power Surge and Life Surge exclude each other, and Dread Spike consumes a
 held surge.
 
+Keen Flurry (27265) costs 10 percent of current HP, rounded down, when used.
+Blood for Blood (27264) costs the same when the weaponskill spends it.
+
 Quelling Strike (27221) puts
 Quelling Strike (223104) on the caster for 30 s, carrying 300 as its magnitude,
 or 450 with Enhanced Quelling Strike. A player holder's next auto-attack or

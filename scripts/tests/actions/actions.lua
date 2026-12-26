@@ -1440,6 +1440,110 @@ describe('action globals', function()
         assert(#removed == 0, 'Keen Flurry should stay held')
     end)
 
+    local function useKeenFlurryLeaf(hp)
+        local actions, env = loadActions({})
+        local leaf = loadCommand(env, 'scripts/actions/abilities/keen_flurry.lua')
+        local events = {}
+        local source = makeSource(
+            {
+                getHP = function() return hp end,
+                delHP = function(amount) events[#events + 1] = { 'delhp', amount } end,
+                statusEffects =
+                {
+                    getStatusEffect = function() return nil end,
+                    addStatusEffect = function(statusId) events[#events + 1] = { 'status', statusId } end,
+                },
+            })
+
+        actions.run(leaf, source, source, makeCommand(
+            {
+                commandType = 2,
+                commandId = 27265,
+                targetActorId = 0x100,
+                statusId = 223091,
+                statusDuration = 30,
+                statusChance = 1,
+            }))
+
+        return events
+    end
+
+    it('Keen Flurry costs a tenth of current HP on use, before its status', function()
+        local events = useKeenFlurryLeaf(1005)
+        assert(#events == 2, 'one HP cost and one status, got ' .. #events)
+        assert(events[1][1] == 'delhp' and events[1][2] == 100, 'the cost should be floor(10 % of current HP)')
+        assert(events[2][1] == 'status' and events[2][2] == 223091)
+    end)
+
+    it('Keen Flurry costs nothing below 10 HP', function()
+        local events = useKeenFlurryLeaf(9)
+        assert(#events == 1 and events[1][1] == 'status', '9 HP should pay nothing and keep the status')
+
+        events = useKeenFlurryLeaf(10)
+        assert(events[1][1] == 'delhp' and events[1][2] == 1, '10 HP should pay 1')
+    end)
+
+    it('the weaponskill that spends Keen Flurry costs no HP', function()
+        local actions, env = loadActions({})
+        local paid = 0
+        local source, _, removed = holdingSource(env.bahamut.statusEffect.KEEN_FLURRY, heldEffect(0),
+            {
+                getHP = function() return 1000 end,
+                delHP = function() paid = paid + 1 end,
+            })
+
+        actions.run(paramsProbe({}), source, makeTarget(), makeCommand({ recastTimeMs = 10000 }))
+
+        assert(#removed == 1, 'Keen Flurry should be spent')
+        assert(paid == 0, 'the HP was paid on use')
+    end)
+
+    it('Keen Flurry and Blood for Blood each cost HP once', function()
+        local actions, env = loadActions({ 0.10, 0.50, 99.0 })
+        local flurryLeaf = loadCommand(env, 'scripts/actions/abilities/keen_flurry.lua')
+        local bloodLeaf = loadCommand(env, 'scripts/actions/abilities/blood_for_blood.lua')
+        local whirlwind = loadCommand(env, 'scripts/actions/weaponskills/whirlwind.lua')
+        local held, paid = {}, {}
+        local hp = 1000
+        local source = makeSource(
+            {
+                getHP = function() return hp end,
+                delHP = function(amount)
+                    hp = hp - amount
+                    paid[#paid + 1] = amount
+                end,
+                statusEffects =
+                {
+                    getStatusEffect = function(statusId) return held[statusId] end,
+                    addStatusEffect = function(statusId) held[statusId] = heldEffect(0) end,
+                    removeStatusEffect = function(effect)
+                        for statusId, value in pairs(held) do
+                            if value == effect then
+                                held[statusId] = nil
+                            end
+                        end
+                    end,
+                },
+            })
+
+        for _, row in ipairs({ { flurryLeaf, 27265, 223091 }, { bloodLeaf, 27264, 223219 } }) do
+            actions.run(row[1], source, source, makeCommand(
+                {
+                    commandType = 2,
+                    commandId = row[2],
+                    targetActorId = 0x100,
+                    statusId = row[3],
+                    statusDuration = 30,
+                    statusChance = 1,
+                }))
+        end
+
+        actions.run(whirlwind, source, makeTarget(), makeCommand({ recastTimeMs = 10000 }))
+
+        assert(#paid == 2 and paid[1] == 100 and paid[2] == 90, 'each ability should charge once')
+        assert(next(held) == nil, 'the weaponskill should spend both')
+    end)
+
     -- Whirlwind at potency 100 and zero defense deals 100 without Blood for Blood.
     local function bloodForBloodSwing(tier, aoeTargetIndex)
         -- hit roll, variance, crit roll (no crit at rating 0).

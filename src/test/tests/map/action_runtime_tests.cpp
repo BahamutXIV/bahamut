@@ -240,6 +240,50 @@ TEST_CASE("native leaves preserve TP grants and HP sacrifices", "[map][lua][clas
     }
 }
 
+TEST_CASE("real Keen Flurry costs HP as an own or additional action", "[map][lua][class-actions][action-runtime]")
+{
+    using namespace bahamut::map;
+    constexpr std::uint16_t kKeenFlurry = 27265U;
+    // Another main class makes it an additional action, which stages its effects.
+    const bool crossClass = GENERATE(false, true);
+    CAPTURE(crossClass);
+    RealLuaActionRuntime application;
+    auto& [seed, dbInterface, zones, host, lua, runtime] = application;
+    REQUIRE(runtime.ProcessSessionBegin({ seed.sessionId, true }).Succeeded());
+    auto* session                       = runtime.Sessions().GetSession(seed.sessionId);
+    auto& character                     = *session->character;
+    character.parameters.mainSkill      = crossClass ? bahamut::ClassId::Gla : bahamut::ClassId::Lnc;
+    character.parameters.mainSkillLevel = 50;
+    character.classLevels.gla = character.classLevels.lnc = 50;
+    character.currentJob                                  = bahamut::kNoClassId;
+    character.parameters.hp = character.parameters.hpMax = 1000;
+    character.actorState                                 = bahamut::protocol::map::kSetActorStateActive;
+    character.acquiredCommands                           = { kKeenFlurry };
+    character.hotbar.classId                             = character.parameters.mainSkill;
+    character.hotbar.entries                             = { { 0, kKeenFlurry, 0 } };
+    runtime.Commands()                                   = LoadCommandAcquisition();
+    for (const auto& row : LoadAbilitiesList())
+    {
+        REQUIRE(runtime.BattleCommands().Register(row.id, row.battle));
+    }
+    const auto login = PlanLoginZoneIn(*session, zones);
+    REQUIRE(login.Succeeded());
+    REQUIRE(runtime.Players().AddOrMovePlayer(*session, login).Succeeded());
+    CHECK(IsAdditionalAction(character, runtime.Commands(), kKeenFlurry) == crossClass);
+
+    REQUIRE(runtime.ProcessCommandRequest(session->sessionId, kKeenFlurry, character.id, 1000).Succeeded());
+    const auto result = runtime.TickBattleCommandsAt(session->sessionId, 10000);
+    REQUIRE(result.Succeeded());
+    CHECK(character.parameters.hp == 900);
+    CHECK(session->statusEffects.Get(ToEffectId(23091)) != nullptr);
+    CHECK(session->battleCommandReadyAt.contains(kKeenFlurry));
+    CHECK(std::any_of(result.clientSends.begin(), result.clientSends.end(), [](const auto& packet)
+                      {
+                          return HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorProperty) &&
+                                 FindProperty(packet, "charaWork.parameterSave.hp[0]").has_value();
+                      }));
+}
+
 TEST_CASE("guarded additional commands refuse missing real Lua handlers", "[map][lua][class-actions][action-runtime]")
 {
     using namespace bahamut::map;

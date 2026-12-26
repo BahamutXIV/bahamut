@@ -3902,6 +3902,14 @@ bool MapRuntime::PreflightLuaRuntimeActions(
                 case MapLuaRuntimeActionKind::StatusEffectAdd:
                 case MapLuaRuntimeActionKind::StatusEffectRemove:
                     break;
+                case MapLuaRuntimeActionKind::PlayerSetHp:
+                    // HP costs are the caster's own.
+                    if (status.hook != MapLuaHookKind::BattleCommand || player == nullptr || actorId != status.characterId)
+                    {
+                        SetLuaActionFailure(result, status, "failed to preflight HP cost");
+                        return false;
+                    }
+                    break;
                 case MapLuaRuntimeActionKind::BattleCommandSetRecast:
                 {
                     const MapSession* source = sessions_.GetSession(status.sessionId);

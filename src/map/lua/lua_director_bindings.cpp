@@ -44,7 +44,7 @@ ArmResult ResolveEntityScope::ResolveGeneratedDirector() const
             fields.emplace("completionTime", 0.0);
         }
         for (std::string_view name : {
-                 "startDirector", "addMember", "startContentGroup", "updateCaravan", "completeCaravan", "setCaravanStep" })
+                 "startDirector", "addMember", "startContentGroup", "updateCaravan", "completeCaravan", "setCaravanStep", "failCaravan" })
         {
             method(name);
         }
@@ -109,7 +109,7 @@ ArmResult ResolveEntityScope::ResolveRegisteredDirector() const
             method("syncGuildleveInteraction");
         }
         for (std::string_view name : {
-                 "startDirector", "addMember", "startContentGroup", "getContentGroup", "getPlayerMembers", "getZone", "updateCaravan", "completeCaravan", "setCaravanStep" })
+                 "startDirector", "addMember", "startContentGroup", "getContentGroup", "getPlayerMembers", "getZone", "updateCaravan", "completeCaravan", "setCaravanStep", "failCaravan" })
         {
             method(name);
         }
@@ -171,7 +171,8 @@ ArmResult CallEntityScope::CallGeneratedDirectorArms() const
                                       name == "startContentGroup" ||
                                       name == "updateCaravan" ||
                                       name == "completeCaravan" ||
-                                      name == "setCaravanStep";
+                                      name == "setCaravanStep" ||
+                                      name == "failCaravan";
         const bool isGuildleveMethod =
             impl_->generatedGuildleves.count(
                 static_cast<std::uint32_t>(key.actorId)) != 0 &&
@@ -320,6 +321,7 @@ inline constexpr std::string_view kEndDirectorFunction            = "endDirector
         functions.push_back(record("updateCaravan"));
         functions.push_back(record("completeCaravan"));
         functions.push_back(record("setCaravanStep"));
+        functions.push_back(record("failCaravan"));
         return functions;
     }
 
@@ -474,6 +476,19 @@ namespace
         }
         return action;
     }
+    if (call.name == "failCaravan")
+    {
+        MapLuaRuntimeAction action;
+        action.kind        = MapLuaRuntimeActionKind::DirectorFailCaravan;
+        const auto actorId = ReadActorIdOrNumberArgument(call.arguments, 0);
+        const auto greens  = ReadUnsignedNumberArgument<std::uint32_t>(call.arguments, 1);
+        if (call.arguments.size() == 2 && actorId && greens)
+        {
+            action.actorId       = *actorId;
+            action.caravanGreens = *greens;
+        }
+        return action;
+    }
     if (call.name == "updateCaravan" || call.name == "completeCaravan")
     {
         MapLuaRuntimeAction action;
@@ -485,8 +500,10 @@ namespace
             const auto cargo   = ReadUnsignedNumberArgument<std::uint32_t>(call.arguments, 1);
             const auto company = ReadUnsignedNumberArgument<std::uint32_t>(call.arguments, 2);
             const auto offset  = ReadUnsignedNumberArgument<std::uint32_t>(call.arguments, 3);
-            if (call.arguments.size() == 4 && actorId && cargo && company && offset)
+            const auto seals   = ReadUnsignedNumberArgument<std::uint32_t>(call.arguments, 4);
+            if (call.arguments.size() == 5 && actorId && cargo && company && offset && seals)
             {
+                action.caravanSeals      = *seals;
                 action.actorId           = *actorId;
                 action.caravanCargo      = *cargo;
                 action.caravanCompany    = *company;

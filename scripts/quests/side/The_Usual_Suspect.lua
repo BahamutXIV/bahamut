@@ -42,21 +42,15 @@ quest.onAbandonQuest = function(player)
     end
 end
 
-local function acceptFromOtopaPottopa(player, npc)
-    -- A player who kept the notice from an earlier investigation opens on the
-    -- shorter variant of the briefing.
-    local hadNotice = player:getItemPackage(bahamut.inventoryLocation.KEYITEMS):hasItem(bahamut.item.WANTED_GAUWYN_THE_GANNET)
-    local startEvent = hadNotice and 'processEventOTOPAPOTTOPAStart_2' or 'processEventOTOPAPOTTOPAStart'
+-- The talk is a briefing: the quest itself starts in the inn's night scene.
+local function briefFromOtopaPottopa(player)
+    local hadPoster = player:getItemPackage(bahamut.inventoryLocation.KEYITEMS):hasItem(bahamut.item.WANTED_GAUWYN_THE_GANNET)
+    local startEvent = hadPoster and 'processEventOTOPAPOTTOPAStart_2' or 'processEventOTOPAPOTTOPAStart'
     return quest:sequence(
-        quest:event(startEvent):actor(getStaticActor('Etc5u1')):expect(1),
-        quest:lambda(function(acceptingPlayer)
-            if acceptingPlayer:addQuest(bahamut.quest.side.THE_USUAL_SUSPECT) == false then
-                return true
-            end
-
-            bahamut.questItems.giveNotice(acceptingPlayer, bahamut.item.WANTED_GAUWYN_THE_GANNET)
-            acceptingPlayer:sendGameMessage(getWorldMaster(), bahamut.gameMessage.LOG_OUT_WITH_ITEM, bahamut.messageType.SYSTEM, bahamut.item.WANTED_GAUWYN_THE_GANNET, 3071)
-            npc:setQuestGraphic(acceptingPlayer, bahamut.questGraphic.NONE)
+        quest:event(startEvent):actor(getStaticActor('Etc5u1')),
+        quest:lambda(function(briefedPlayer)
+            bahamut.questItems.giveNotice(briefedPlayer, bahamut.item.WANTED_GAUWYN_THE_GANNET)
+            briefedPlayer:sendGameMessage(getWorldMaster(), bahamut.gameMessage.LOG_OUT_WITH_ITEM, bahamut.messageType.SYSTEM, bahamut.item.WANTED_GAUWYN_THE_GANNET, 3071)
             return true
         end))
 end
@@ -104,7 +98,7 @@ quest.offers =
             ['Otopa_Pottopa'] =
             {
                 onSpawnGraphic = bahamut.questGraphic.AVAILABLE,
-                onTrigger = acceptFromOtopaPottopa,
+                onTrigger = briefFromOtopaPottopa,
             },
         },
     },

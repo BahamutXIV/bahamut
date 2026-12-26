@@ -2547,9 +2547,15 @@ void applyRecordedRuntimeActions(
         else if (call.name == "claimCaravanReward")
         {
             MapLuaRuntimeAction claim;
-            claim.kind    = MapLuaRuntimeActionKind::PlayerClaimCaravanReward;
-            claim.actorId = call.arguments.empty() ? status.characterId : 0;
-            action        = std::move(claim);
+            claim.kind = MapLuaRuntimeActionKind::PlayerClaimCaravanReward;
+            // The optional flag limits the payment to failure greens.
+            const auto greensOnly = ReadBooleanArgument(call.arguments, 0);
+            if (call.arguments.empty() || (call.arguments.size() == 1 && greensOnly))
+            {
+                claim.actorId           = status.characterId;
+                claim.caravanGreensOnly = greensOnly.value_or(false);
+            }
+            action = std::move(claim);
         }
         else if (call.name == kSetFavoredAetheryteFunction)
         {
@@ -2730,6 +2736,10 @@ void applyRecordedRuntimeActions(
         else if (call.name == kSetGearHiddenFunction)
         {
             action = MakePlayerSetGearHiddenAction(call);
+        }
+        else if (call.name == kSetActionQueueEnabledFunction)
+        {
+            action = MakePlayerSetActionQueueEnabledAction(call);
         }
         else if (call.name == kDisengageFunction)
         {

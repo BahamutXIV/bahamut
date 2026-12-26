@@ -5032,7 +5032,7 @@ TEST_CASE("production Guildleve publisher binds original position and Boolean pa
         CHECK(detail[3].numberValue == (state == 0 ? 0 : 8684)); // A Failed row is quoted again; a claim pays the held quote.
         CHECK(detail[4].numberValue == 10013004);
         CHECK(detail[5].numberValue == 1);
-        CHECK(detail[6].numberValue == 0);
+        CHECK(detail[6].numberValue == 10); // The sheet evaluation value.
         CHECK(detail[7].type == MapLuaRuntimeActionArgumentType::Boolean);
         CHECK_FALSE(detail[7].boolValue);
         CHECK(detail[8].type == MapLuaRuntimeActionArgumentType::Nil); // A value would quote a history bonus.

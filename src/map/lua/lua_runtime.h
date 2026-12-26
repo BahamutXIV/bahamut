@@ -756,6 +756,7 @@ enum class MapLuaRuntimeActionKind
     PlayerGraphicChange,
     PlayerSendAppearance,
     PlayerSetGearHidden,
+    PlayerSetActionQueueEnabled,
     AddDirector,
     SetLoginDirector,
     DirectorStartDirector,
@@ -768,6 +769,7 @@ enum class MapLuaRuntimeActionKind
     DirectorUpdateCaravan,
     DirectorCompleteCaravan,
     DirectorSetCaravanStep,
+    DirectorFailCaravan,
     PlayerClaimCaravanReward,
     PlayerReleaseCofferLoot,
     DirectorUpdateGuildleveAim,
@@ -990,6 +992,7 @@ struct MapLuaRuntimeAction
     bool                         away              = false;
     std::uint16_t                gearSlot          = 0;
     bool                         gearHidden        = false;
+    bool                         actionQueueOn     = false;
     std::uint32_t                caravanCargo      = 0;
     std::uint32_t                caravanCompany    = 0;
     std::uint32_t                caravanNameOffset = 0;
@@ -998,6 +1001,9 @@ struct MapLuaRuntimeAction
     std::uint8_t                 caravanStatus     = 0;
     std::uint8_t                 caravanHpStatus   = 0;
     std::uint8_t                 caravanStep       = 0;
+    std::uint32_t                caravanSeals      = 0;
+    std::uint32_t                caravanGreens     = 0;
+    bool                         caravanGreensOnly = false;
     std::string                  eventConditionName;
     std::string                  eventFunctionName;
     std::string                  eventName;
@@ -1175,7 +1181,7 @@ struct MapLuaRuntimeAction
     CharacterPosition                    guildleveMarkerPosition;
     bool                                 guildleveSucceeded = false;
     // updateWork values: the command variation and sub, the detect count, the defense seconds and stop
-    // flag, or the round points passed and total.
+    // flag, the round points passed and total, or the escorted ally's HP percent.
     std::array<std::uint32_t, 2>              guildleveWork{};
     std::optional<CharacterRegionalGuildleve> savedGuildleve;
     std::vector<std::uint8_t>                 clearedGuildleveSlots;

@@ -73,6 +73,7 @@ describe('regional Guildleve publisher faction route', function()
         local env = setmetatable(
             {
                 getWorldMaster = function() return 'world' end,
+                getGuildleveData = function() return { favorCount = 10 } end,
                 callClientFunction = function(owner, functionName, ...)
                     assert(owner == player)
                     step = step + 1
@@ -123,6 +124,7 @@ describe('regional Guildleve publisher faction route', function()
         assert(accepted[2] == 62 and accepted[3] == 1 and accepted[4] == 1004)
         local detail = entries(log, 'client', 'eventTalkDetail')[1]
         assert(detail[11] == nil, 'a non-nil A9 makes the publisher quote a history bonus')
+        assert(detail[4] == 1 and detail[9] == 10, 'slot 2 is the faction and slot 7 the evaluation value')
     end)
 
     it('keeps the original positions when the level filter leaves holes', function()

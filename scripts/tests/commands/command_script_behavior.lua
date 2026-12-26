@@ -1498,6 +1498,57 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                 end
             end)
         end)
+
+        describe('ReserveInputOperationCommand', function()
+            it('ends the event first, then saves and answers by operand', function()
+                local cases =
+                {
+                    { operand = 2, set = true,    text = 25338 },
+                    { operand = 1, set = false,   text = 25339 },
+                    { operand = 0, state = true,  text = 25340 },
+                    { operand = 0, state = false, text = 25341 },
+                    { operand = 3 },
+                    {},
+                }
+                for _, case in ipairs(cases) do
+                    local calls = {}
+                    local player =
+                    {
+                        isActionQueueEnabled = function()
+                            assert(case.operand == 0, 'only a query should read the setting')
+                            return case.state
+                        end,
+                        setActionQueueEnabled = function(_self, enabled)
+                            table.insert(calls, { 'setActionQueueEnabled', enabled })
+                        end,
+                        sendGameMessage = function(_self, sender, textId, messageType)
+                            table.insert(calls, { 'sendGameMessage', sender, textId, messageType })
+                        end,
+                        endEvent = function() table.insert(calls, { 'endEvent' }) end,
+                    }
+                    local command, env = loadCommand('scripts/commands/client/ReserveInputOperationCommand.lua')
+                    env.getWorldMaster = function() return 'worldMaster' end
+
+                    command.onEventStarted(player, nil, 'commandForced', case.operand)
+
+                    if case.text == nil then
+                        assertOnlyEndEvent(calls, 'ignored priority input operand')
+                    else
+                        assert(calls[1][1] == 'endEvent', 'the event should end before the save')
+                        if case.set ~= nil then
+                            assert(calls[2][1] == 'setActionQueueEnabled' and calls[2][2] == case.set,
+                                'on and off should save the choice')
+                        end
+
+                        assert(#calls == (case.set ~= nil and 3 or 2), 'one reply should follow')
+                        local reply = calls[#calls]
+                        assert(reply[1] == 'sendGameMessage' and reply[2] == 'worldMaster' and
+                            reply[3] == case.text and reply[4] == bahamut.messageType.SYSTEM,
+                            'the reply should match the operand and state')
+                    end
+                end
+            end)
+        end)
     end)
 
     describe('aetheryte teleport command', function()
@@ -1964,6 +2015,38 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
             end
         end)
 
+        it('sends the faction and the evaluation value in the camp detail window', function()
+            for _, path in ipairs(
+                {
+                    'scripts/actor_templates/object/aetheryte/AetheryteParent.lua',
+                    'scripts/actor_templates/object/aetheryte/AetheryteChild.lua',
+                }) do
+                local entity, env = loadCommand(path)
+                env.bahamut.guildleve.getById = function()
+                    return { directorClassPath = '/Director/Guildleve/PrivateGLBattleOrbNormal', contentScript = 'content/Battlecraft' }
+                end
+                env.getGuildleveData = function()
+                    return { guildleveId = 12487, factionId = 2, favorCount = 10 }
+                end
+                env.getWorldMaster = function() return 'world' end
+                local seen
+                env.callClientFunction = function(_, method, ...)
+                    if method == 'eventGLSelect' then
+                        if seen then return 0, 0 end
+
+                        return 0, 12487
+                    end
+
+                    if method == 'eventGLSelectDetail' then
+                        seen = { ... }
+                        return true, false
+                    end
+                end
+                entity.doLevequestInit({ sendGameMessage = function() end }, {})
+                assert(seen ~= nil and seen[2] == 2 and seen[7] == 10, path .. ' should send faction 2 and evaluation 10')
+            end
+        end)
+
         it('preserves camp backtracking and rejects false confirmation', function()
             for _, path in ipairs(
                 {
@@ -1985,8 +2068,8 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                     if method == 'eventGLSelectDetail' then
                         detail = detail + 1
                         local args = { ... }
-                        assert(args[2] == 0xa and args[3] == 0xf4241 and args[4] == 611)
-                        assert(args[5] == 3020001 and args[6] == 5 and args[7] == 0 and args[9] == false)
+                        assert(args[2] == 0 and args[3] == 0xf4241 and args[4] == 611)
+                        assert(args[5] == 3020001 and args[6] == 5 and args[7] == 10 and args[9] == false)
                         return true, true
                     end
 
@@ -2683,6 +2766,7 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                 local entity, env = loadCommand('scripts/actor_templates/populace/PopulaceGuildlevePublisher.lua')
                 env.math = math
                 env.getWorldMaster = function() return 'world' end
+                env.getGuildleveData = function() return { favorCount = 10 } end
                 local log = {}
                 local player =
                 {

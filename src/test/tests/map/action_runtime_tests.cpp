@@ -991,6 +991,133 @@ TEST_CASE("self-centred hostile areas Blizzara, Holy and Flare hit enemies aroun
     }
 }
 
+namespace
+{
+
+struct AreaDamageMob
+{
+    double x      = 0.0;
+    double radius = 0.0;
+};
+
+// Casts one caster-centered spell from the origin and returns the HP each mob lost.
+// castingMoves relocates mobs (by index) and the caster after the request.
+std::vector<std::uint32_t> AreaSpellDamage(
+    const std::uint16_t                                commandId,
+    const std::uint8_t                                 classId,
+    const std::uint8_t                                 job,
+    const std::vector<AreaDamageMob>&                  mobs,
+    const std::vector<std::pair<std::size_t, double>>& castingMoves  = {},
+    const double                                       casterMovesTo = 0.0)
+{
+    using namespace bahamut::map;
+    RealLuaActionRuntime application;
+    auto& [seed, dbInterface, zones, host, lua, runtime] = application;
+    REQUIRE(runtime.ProcessSessionBegin({ seed.sessionId, true }).Succeeded());
+    auto* player = runtime.Sessions().GetSession(seed.sessionId);
+    REQUIRE(player != nullptr);
+    PrepareSpellCaster(runtime, *player);
+    auto& character                     = *player->character;
+    character.parameters.mainSkill      = bahamut::ClassIdFromValue(classId);
+    character.parameters.mainSkillLevel = 50U;
+    REQUIRE(character.classLevels.SetLevelForClassId(bahamut::ClassIdFromValue(classId), 50U));
+    character.currentJob            = bahamut::ClassIdFromValue(job);
+    character.acquiredCommands      = { commandId };
+    character.hotbar.classId        = bahamut::ClassIdFromValue(classId);
+    character.hotbar.entries        = { { 0U, commandId, 0U } };
+    player->attackMagicPotencyBonus = 0U;
+    player->magicAccuracy           = 1000U;
+    player->magicEvasion            = 0U;
+    player->actorModifiers.clear();
+    const auto plan = PlanLoginZoneIn(*player, zones);
+    REQUIRE(plan.Succeeded());
+    REQUIRE(runtime.Players().AddOrMovePlayer(*player, plan).Succeeded());
+
+    constexpr std::uint32_t kFirstMobId = 0x40001001U;
+    constexpr std::uint32_t kMobHp      = 50000U;
+    for (std::size_t index = 0; index < mobs.size(); ++index)
+    {
+        auto& mob          = runtime.Mobs().GetOrCreate(kFirstMobId + static_cast<std::uint32_t>(index));
+        mob.zoneId         = player->zoneId;
+        mob.hp             = kMobHp;
+        mob.hpMax          = kMobHp;
+        mob.level          = 50U;
+        mob.magicEvasion   = 0U;
+        mob.bodyRadius     = mobs[index].radius;
+        mob.position       = { mobs[index].x, 0.0, 0.0, 0.0 };
+        mob.homePosition   = mob.position;
+        mob.isHostile      = true;
+        mob.noExperience   = true;
+        mob.currentAIState = MobAIState::Engaged;
+    }
+    sol::state_view state(host.RawState());
+    state.script("math.random = function() return 0.5 end");
+
+    const auto started = runtime.ProcessCommandRequest(player->sessionId, commandId, player->ActorId(), 1000U);
+    INFO(ToString(started.error));
+    REQUIRE(started.Succeeded());
+    for (const auto& [index, x] : castingMoves)
+    {
+        runtime.Mobs().GetOrCreate(kFirstMobId + static_cast<std::uint32_t>(index)).position.x = x;
+    }
+    character.position.x = casterMovesTo;
+    REQUIRE(runtime.TickBattleCommandsAt(player->sessionId, 20000U).Succeeded());
+
+    std::vector<std::uint32_t> damage;
+    for (std::size_t index = 0; index < mobs.size(); ++index)
+    {
+        const auto* mob = runtime.Mobs().Get(kFirstMobId + static_cast<std::uint32_t>(index));
+        REQUIRE(mob != nullptr);
+        damage.push_back(kMobHp - mob->hp);
+    }
+    return damage;
+}
+
+} // namespace
+
+TEST_CASE("Flare damage falls to half at the edge of its area", "[map][lua][spells][aoe][action-runtime]")
+{
+    const auto flare = [](const std::vector<AreaDamageMob>&                  mobs,
+                          const std::vector<std::pair<std::size_t, double>>& castingMoves  = {},
+                          const double                                       casterMovesTo = 0.0)
+    {
+        return AreaSpellDamage(27318U, 22U, 26U, mobs, castingMoves, casterMovesTo);
+    };
+    const auto dealtAbout = [](const std::uint32_t dealt, const double expected)
+    {
+        return std::abs(static_cast<double>(dealt) - expected) <= 2.0;
+    };
+
+    SECTION("by the distance to the body surface")
+    {
+        const auto damage = flare({ { 0.0 }, { 5.0 }, { 2.5 }, { 5.01 }, { 2.0, 3.0 }, { 5.5, 3.0 } });
+        REQUIRE(damage[0] > 0U);
+        const double full = static_cast<double>(damage[0]);
+        CHECK(dealtAbout(damage[1], full * 0.5));
+        CHECK(dealtAbout(damage[2], full * 0.75));
+        CHECK(damage[3] == 0U);
+        CHECK(dealtAbout(damage[4], full));
+        CHECK(dealtAbout(damage[5], full * 0.75));
+    }
+
+    SECTION("measured at resolution from the queued center")
+    {
+        const auto damage = flare({ { 0.0 }, { 4.0 } }, { { 1U, 1.0 } }, 3.0);
+        REQUIRE(damage[0] > 0U);
+        CHECK(dealtAbout(damage[1], static_cast<double>(damage[0]) * 0.9));
+    }
+}
+
+TEST_CASE("Blizzara and Holy deal the same damage across their areas", "[map][lua][spells][aoe][action-runtime]")
+{
+    const auto blizzara = AreaSpellDamage(27309U, 22U, 26U, { { 1.0 }, { 4.0 } });
+    CHECK(blizzara[0] > 0U);
+    CHECK(blizzara[0] == blizzara[1]);
+    const auto holy = AreaSpellDamage(27359U, 23U, 27U, { { 1.0 }, { 4.0 } });
+    CHECK(holy[0] > 0U);
+    CHECK(holy[0] == holy[1]);
+}
+
 TEST_CASE("self-centred area weaponskills need no target and never hit the caster", "[map][lua][aoe][action-runtime]")
 {
     using namespace bahamut::map;
@@ -13106,6 +13233,126 @@ TEST_CASE("real Steel Cyclone spends the Rampage stacks without modifier writes"
     CHECK(runtime.Mobs().Get(kFirstId)->hp < 100000U);
     CHECK(runtime.Mobs().Get(kSecondId)->hp < 100000U);
     CHECK(RetainedHostCoroutines(host) == 0U);
+}
+
+namespace
+{
+
+enum class SteelCycloneEnmity
+{
+    OnUser,
+    OnAnother,
+    UserBelowTop,
+    None,
+};
+
+// Runs one real Steel Cyclone against two mobs and reports which were stunned.
+std::array<std::uint64_t, 2> RunSteelCycloneStun(const bool rampageHeld, const std::uint64_t stacks, const std::array<SteelCycloneEnmity, 2>& enmity)
+{
+    using namespace bahamut::map;
+    constexpr std::uint32_t kSteelCyclone = 27192U;
+    constexpr std::uint32_t kRampage2     = 223208U;
+    constexpr std::uint32_t kFirstId      = 0x40001001U;
+    constexpr std::uint32_t kSecondId     = 0x40001002U;
+    RealLuaActionRuntime    application;
+    auto& [seed, dbInterface, zones, host, lua, runtime] = application;
+    REQUIRE(runtime.ProcessSessionBegin({ seed.sessionId, true }).Succeeded());
+    auto* player = runtime.Sessions().GetSession(seed.sessionId);
+    REQUIRE(player != nullptr);
+    REQUIRE(player->character.has_value());
+    auto& character                     = *player->character;
+    character.parameters.mainSkill      = bahamut::ClassId::Mrd;
+    character.parameters.mainSkillLevel = 50U;
+    REQUIRE(character.classLevels.SetLevelForClassId(bahamut::ClassId::Mrd, 50U));
+    character.currentJob    = bahamut::ClassId::War;
+    character.parameters.hp = character.parameters.hpMax = 1000U;
+    character.parameters.tp                              = 3000U;
+    character.actorState                                 = bahamut::protocol::map::kSetActorStateActive;
+    // Facing +x toward both mobs.
+    character.position         = { 0.0, 0.0, 0.0, std::numbers::pi / 2.0 };
+    character.acquiredCommands = { kSteelCyclone };
+    character.hotbar.classId   = bahamut::ClassId::Mrd;
+    character.hotbar.entries   = { { 0U, kSteelCyclone, 0U } };
+    player->statusEffects.RemoveAll();
+    character.statusEffects.clear();
+    runtime.Commands() = LoadCommandAcquisition();
+    for (const auto& skill : LoadWeaponSkillsList())
+    {
+        REQUIRE(runtime.BattleCommands().Register(skill.id, skill.battle));
+    }
+    const auto login = PlanLoginZoneIn(*player, zones);
+    REQUIRE(login.Succeeded());
+    REQUIRE(runtime.Players().AddOrMovePlayer(*player, login).Succeeded());
+    player->accuracy          = 1000U;
+    player->criticalHitRating = 0U;
+    player->actorModifiers.clear();
+    if (rampageHeld)
+    {
+        REQUIRE(runtime.AddActorStatusEffect(player->sessionId, player->ActorId(), kRampage2, 1U, 0U, 60U, 0U).Succeeded());
+        const auto* rampage = player->statusEffects.Get(ToEffectId(kRampage2 - kCharacterStatusEffectIdBase));
+        REQUIRE(rampage != nullptr);
+        if (stacks > 0U)
+        {
+            REQUIRE(runtime.UpdateActorStatusEffect(player->sessionId, player->ActorId(), kRampage2, MapLuaStatusUpdateField::Extra, stacks, rampage->instanceGeneration, true).Succeeded());
+        }
+    }
+    constexpr std::uint32_t kOtherActor = 0x20000999U;
+    const std::array        mobIds{ kFirstId, kSecondId };
+    const std::array        positions{ CharacterPosition{ 2.0, 0.0, 0.0, 0.0 }, CharacterPosition{ 3.0, 0.0, 2.0, 0.0 } };
+    for (std::size_t index = 0U; index < mobIds.size(); ++index)
+    {
+        auto& mob  = runtime.Mobs().GetOrCreate(mobIds[index]);
+        mob.zoneId = player->zoneId;
+        mob.hp = mob.hpMax     = 100000U;
+        mob.level              = 50U;
+        mob.evasion            = 0U;
+        mob.criticalHitEvasion = 0U;
+        mob.position           = positions[index];
+        mob.homePosition       = positions[index];
+        mob.isHostile          = true;
+        mob.noExperience       = true;
+        mob.currentAIState     = MobAIState::Engaged;
+        if (enmity[index] == SteelCycloneEnmity::OnUser)
+        {
+            mob.enmity.AddEnmity(player->ActorId(), 100.0);
+        }
+        else if (enmity[index] == SteelCycloneEnmity::OnAnother)
+        {
+            mob.enmity.AddEnmity(kOtherActor, 100000.0);
+        }
+        else if (enmity[index] == SteelCycloneEnmity::UserBelowTop)
+        {
+            mob.enmity.AddEnmity(player->ActorId(), 1.0);
+            mob.enmity.AddEnmity(kOtherActor, 100000.0);
+        }
+    }
+    sol::state_view state(host.RawState());
+    state.script("math.random = function() return 0.5 end");
+    const auto started = runtime.ProcessCommandRequest(player->sessionId, kSteelCyclone, kFirstId, 20000U);
+    INFO(ToString(started.error));
+    REQUIRE(started.Succeeded());
+    REQUIRE(runtime.TickBattleCommandsAt(player->sessionId, 22000U).Succeeded());
+    std::array<std::uint64_t, 2> stunMs{};
+    for (std::size_t index = 0U; index < mobIds.size(); ++index)
+    {
+        const auto mob = runtime.Mobs().Get(mobIds[index]);
+        REQUIRE(mob);
+        CHECK(mob->hp < 100000U);
+        const auto* stun = mob->statusEffects.Get(ToEffectId(23015U));
+        stunMs[index]    = stun != nullptr ? stun->durationMs : 0U;
+    }
+    return stunMs;
+}
+
+} // namespace
+
+TEST_CASE("Steel Cyclone stuns only during Rampage and only mobs on the user", "[map][lua][combat-completion][action-runtime]")
+{
+    using enum SteelCycloneEnmity;
+    CHECK(RunSteelCycloneStun(true, 3U, { OnUser, OnAnother }) == std::array<std::uint64_t, 2>{ 3000U, 0U });
+    CHECK(RunSteelCycloneStun(true, 0U, { OnUser, UserBelowTop }) == std::array<std::uint64_t, 2>{ 3000U, 0U });
+    CHECK(RunSteelCycloneStun(false, 0U, { OnUser, OnUser }) == std::array<std::uint64_t, 2>{ 0U, 0U });
+    CHECK(RunSteelCycloneStun(true, 3U, { None, None }) == std::array<std::uint64_t, 2>{ 0U, 0U });
 }
 
 namespace

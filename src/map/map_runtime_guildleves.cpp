@@ -208,6 +208,12 @@ constexpr std::string_view kGuildleveWorkInfoTarget = "work/info";
     return protocol::map::MakeSetActorPropertyByte(hash::MurmurHash2("work.searchNumber"), number);
 }
 
+// xivl-client-scripts:docs/guildleve-objective-rows-by-director.md, Escort row 4.
+[[nodiscard]] protocol::map::SetActorPropertyValue NpcHpValue(std::uint8_t percent)
+{
+    return protocol::map::MakeSetActorPropertyByte(hash::MurmurHash2("work.npcHP"), percent);
+}
+
 [[nodiscard]] std::array<protocol::map::SetActorPropertyValue, 2> RoundCountValues(const MapDirectorState::Guildleve::RoundCount& count)
 {
     return { protocol::map::MakeSetActorPropertyByte(hash::MurmurHash2("work.roundNumber"), count.passed),
@@ -234,6 +240,10 @@ BuildGuildleveWorkInfoValues(const MapDirectorState::Guildleve& guildleve)
     {
         values.push_back(SearchNumberValue(*guildleve.searchNumber));
     }
+    if (guildleve.npcHp)
+    {
+        values.push_back(NpcHpValue(*guildleve.npcHp));
+    }
     if (guildleve.roundCount)
     {
         const auto round = RoundCountValues(*guildleve.roundCount);
@@ -259,6 +269,16 @@ BuildGuildleveWorkInfoValues(const MapDirectorState::Guildleve& guildleve)
     const std::array<std::uint32_t, 4> mobs{ catalog.mob1, catalog.mob2, catalog.mob3, catalog.mob4 };
     const bool                         itemRow = items[slot] != 0 && (definition.directorPath == "Guildleve/PrivateGLBattleGatherNormal" ||
                                                                       definition.directorPath == "Guildleve/PrivateGLBattleOrbNormal");
+    // Both classes are inferred from the rows era video shows.
+    // SweepEpicInTime row 4 is the item. SweepEscort row 4 is the ally's HP bar.
+    if (definition.directorPath == "Guildleve/PrivateGLBattleSweepEpicInTime")
+    {
+        return slot == 3;
+    }
+    if (slot == 3 && definition.directorPath == "Guildleve/PrivateGLBattleSweepEscort")
+    {
+        return true;
+    }
     switch (placement.objectiveMode)
     {
         case Mode::KillAll:
@@ -926,7 +946,7 @@ bool MapRuntime::SyncGuildleveParticipants(MapSession& owner, MapContentAreaStat
             }
         }
         const bool infoChanged    = held->guildleveCacheDirty || previous.aimNum != next.aimNum || previous.aimNumNow != next.aimNumNow || previous.uiState != next.uiState;
-        const bool rowFiveChanged = held->guildleveCacheDirty || previous.detectNumber != next.detectNumber || previous.searchNumber != next.searchNumber || previous.roundCount != next.roundCount || previous.defenseClock != next.defenseClock;
+        const bool rowFiveChanged = held->guildleveCacheDirty || previous.detectNumber != next.detectNumber || previous.searchNumber != next.searchNumber || previous.npcHp != next.npcHp || previous.roundCount != next.roundCount || previous.defenseClock != next.defenseClock;
         const bool markersChanged = held->guildleveCacheDirty || !std::equal(previous.markers.begin(), previous.markers.end(), next.markers.begin(), [](const auto& left, const auto& right)
                                                                              {
                                                                                  return left.x == right.x && left.y == right.y && left.z == right.z;
@@ -3613,6 +3633,10 @@ bool MapRuntime::ApplyLuaGuildleveStart(
             started.uiState[slot] = journal.aimTargets[slot] != 0 && ShowsGuildleveRow(*definition, slot);
         }
     }
+    if (definition && definition->directorPath == "Guildleve/PrivateGLBattleSweepEscort")
+    {
+        started.npcHp = std::uint8_t{ 100 };
+    }
     started.SetAimNumNow(journal.aimCurrent);
     started.phase    = MapDirectorState::Guildleve::Phase::Started;
     *entry           = journal;
@@ -3667,7 +3691,8 @@ bool MapRuntime::ApplyLuaGuildleveSync(
             return false;
         }
     }
-    return true;
+    const auto work = BuildGuildleveWorkInfoValues(*director->guildleve);
+    return work.empty() || AppendLuaActionResult(result, status, SetActorPropertyValues(status.sessionId, director->actorId, kGuildleveWorkInfoTarget, work), "DirectorSyncGuildleve");
 }
 
 bool MapRuntime::ApplyLuaGuildleveUpdateAim(
@@ -3766,7 +3791,7 @@ bool MapRuntime::ApplyLuaGuildleveUpdateWork(
     const auto [first, second] = action.guildleveWork;
     // Withdrawing the content command stays allowed once the leve has ended, so its cleanup can run.
     const bool withdraw = action.guildleveIndex == 0 && first == 0;
-    if (director == nullptr || action.guildleveIndex > 4 ||
+    if (director == nullptr || action.guildleveIndex > 5 ||
         (!withdraw && (director->guildleve->phase != MapDirectorState::Guildleve::Phase::Started || director->guildleve->pendingTerminalJournal)))
     {
         return FailLuaAction(result, status, "DirectorUpdateGuildleveWork");
@@ -3786,6 +3811,17 @@ bool MapRuntime::ApplyLuaGuildleveUpdateWork(
         target                            = kGuildleveWorkInfoTarget;
         director->guildleve->detectNumber = static_cast<std::uint8_t>(std::min<std::uint32_t>(first, 255));
         values.push_back(DetectNumberValue(*director->guildleve->detectNumber));
+    }
+    else if (action.guildleveIndex == 5)
+    {
+        // Only a Director that shows the ally row holds the value.
+        if (!director->guildleve->npcHp)
+        {
+            return true;
+        }
+        target                     = kGuildleveWorkInfoTarget;
+        director->guildleve->npcHp = static_cast<std::uint8_t>(std::min<std::uint32_t>(first, 100));
+        values.push_back(NpcHpValue(*director->guildleve->npcHp));
     }
     else if (action.guildleveIndex == 4)
     {

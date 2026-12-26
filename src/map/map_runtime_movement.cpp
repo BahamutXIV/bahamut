@@ -212,6 +212,19 @@ void ReleaseRunningContentAreaExit(MapSession& session)
 
         contentArea.ownerLeft = true;
 
+        // This leave warps before the area finishes, so its zone-in must not spawn the Director again.
+        if (contentArea.caravanStep == kCaravanStepSuccess)
+        {
+            for (MapDirectorState& director : session.directors)
+            {
+                if (director.actorId == contentArea.directorActorId)
+                {
+                    director.isStarted = false;
+                    director.isOwned   = false;
+                }
+            }
+        }
+
         const MapContentGroupState* group =
             contentArea.directorActorId != 0
                 ? FindContentGroupByDirector(session, contentArea.directorActorId)
@@ -1621,8 +1634,9 @@ bool MapRuntimeMovement::ChangePlayerZone(
     std::vector<std::pair<std::uint32_t, std::vector<MapContentParticipant>>> leftAreas;
     for (const MapContentAreaState& contentArea : session->contentAreas)
     {
+        // Each member of a successful caravan leaves by its own choice.
         if (!contentArea.isFinished && !contentArea.participants.empty() &&
-            IsCharacterInContentArea(*session, contentArea))
+            contentArea.caravanStep != kCaravanStepSuccess && IsCharacterInContentArea(*session, contentArea))
         {
             leftAreas.emplace_back(contentArea.contentAreaId, contentArea.participants);
         }

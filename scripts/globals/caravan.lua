@@ -11,6 +11,9 @@ local caravan = bahamut.caravan
 caravan.areaName = 'SimpleContentCaravan'
 caravan.directorPath = 'CaravanGuard/CaravanGuardDirector'
 
+-- Last start of each route, by manager class. A restart clears it.
+caravan.startedAt = caravan.startedAt or {}
+
 -- The owner stands in the caravan's private area while the run lasts.
 Caravan = Caravan or Content:extend({ scope = 'privateArea' })
 
@@ -33,10 +36,22 @@ function caravan.routeForZone(zoneId)
     end
 end
 
+function caravan.sealsFor(route, cargo)
+    assert(cargo >= 0 and cargo <= 9, 'caravan cargo out of range')
+    local tier = cargo == 9 and 4 or math.floor(cargo / 3) + 1
+    return route.reward.seals[tier]
+end
+
+local function onCooldown(player, classId, route)
+    local interval = route.reward.startInterval
+    local startedAt = caravan.startedAt[classId]
+    return interval ~= nil and startedAt ~= nil and player:getServerTime() - startedAt < interval
+end
+
 function caravan.start(player, npc)
     local route = caravan.routes[npc.actorClassId]
     if not route or player:getZoneId() ~= route.zone or player:getContentGroupId() ~= 0 or
-        player:getPrivateArea() ~= nil or player:isDead() then
+        player:getPrivateArea() ~= nil or player:isDead() or onCooldown(player, npc.actorClassId, route) then
         return false
     end
 

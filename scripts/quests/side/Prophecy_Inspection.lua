@@ -84,26 +84,11 @@ quest.onAbandonQuest = function(player)
     end
 end
 
--- The unsealed memorandum is already in the key items bag: the Mysteries of
--- the Red Moon turn-in granted it, and that quest gates this offer.
-local function newCityAccept(offerEvent)
-    return function(player, npc)
-        return quest:sequence(
-            quest:event(offerEvent):actor(getStaticActor('Etc5l3')):expect(1),
-            quest:lambda(function(acceptingPlayer)
-                if acceptingPlayer:addQuest(bahamut.quest.side.PROPHECY_INSPECTION) == false then
-                    return true
-                end
-
-                for _, name in ipairs(cityContacts) do
-                    local contact = getWorldManager():getActorInWorldByUniqueId(name)
-                    if contact ~= nil then
-                        contact:setQuestGraphic(acceptingPlayer, bahamut.questGraphic.NONE)
-                    end
-                end
-
-                return true
-            end))
+-- The city contacts only talk: the quest starts in the inn's night scene,
+-- while the unsealed memorandum is in the key items bag.
+local function newCityTalk(offerEvent)
+    return function()
+        return quest:event(offerEvent):actor(getStaticActor('Etc5l3'))
     end
 end
 
@@ -217,7 +202,7 @@ quest.offers =
             ['Kopuru_Fupuru'] =
             {
                 onSpawnGraphic = bahamut.questGraphic.AVAILABLE,
-                onTrigger = newCityAccept('processEventKOPURUStart'),
+                onTrigger = newCityTalk('processEventKOPURUStart'),
             },
         },
     },
@@ -232,7 +217,7 @@ quest.offers =
             ['Vkorolon'] =
             {
                 onSpawnGraphic = bahamut.questGraphic.AVAILABLE,
-                onTrigger = newCityAccept('processEventKOROLONStart'),
+                onTrigger = newCityTalk('processEventKOROLONStart'),
             },
         },
 
@@ -241,12 +226,12 @@ quest.offers =
             ['Mytesyn'] =
             {
                 onSpawnGraphic = bahamut.questGraphic.AVAILABLE,
-                onTrigger = newCityAccept('processEventMYTESYNStart'),
+                onTrigger = newCityTalk('processEventMYTESYNStart'),
             },
         },
 
-        -- The inn beds mark where the retail quest reached the player: a
-        -- login cutscene after resting. The beds carry the map marker only.
+        -- The beds mark where the quest reaches the player: the night scene
+        -- after resting. They carry the map marker only.
         [bahamut.zone.INN_ROOM] =
         {
             ['Inn_Limsa_Bed'] =

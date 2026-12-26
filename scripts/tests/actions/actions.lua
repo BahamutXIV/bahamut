@@ -401,6 +401,39 @@ describe('action globals', function()
         assert(rows[4][1] == 1490 and rows[4][2] == 1, 'the varied pool applies the critical and both stance reductions')
     end)
 
+    it('Flare falls off to half magnitude at the edge of its area', function()
+        for _, row in ipairs(
+            {
+                { nil, 5, 2000 }, { 0, 5, 2000 }, { 2.5, 5, 1500 }, { 5, 5, 1000 },
+                { 9,   5, 1000 }, { 3, 0, 2000 },
+            }) do
+            local actions, env = loadActions({})
+            local leaf = loadCommand(env, 'scripts/actions/spells/flare.lua')
+            local amount, statusMagnitude
+            local onSpellCast = leaf.onSpellCast
+            leaf.onSpellCast = function(caster, target, params, _, container)
+                local action =
+                {
+                    doAction = function() end,
+                    tryStatus = function() statusMagnitude = params.statusMagnitude end,
+                }
+                onSpellCast(caster, target, params, action, container)
+                amount = action.amount
+            end
+            actions.run(leaf, makeSource(), makeTarget(),
+                makeCommand(
+                    {
+                        commandType = 3,
+                        commandId = 27318,
+                        basePotency = 2000,
+                        aoeRange = row[2],
+                        aoeTargetDistance = row[1],
+                    }))
+            assert(amount == row[3], 'distance ' .. tostring(row[1]) .. ' gave ' .. tostring(amount))
+            assert(statusMagnitude == 20, 'the damage-over-time part stays flat')
+        end
+    end)
+
     it('Thundara combo multiplies magnitude by 3.5 and halves recast', function()
         local _, env = loadActions({})
         local leaf = loadCommand(env, 'scripts/actions/spells/thundara.lua')
@@ -2736,6 +2769,43 @@ describe('action globals', function()
 
             local durations = conditionalRun(leaf[1], leaf[2], overrides)
             assert(#durations == (row[4] and 1 or 0) and durations[1] == row[4], 'row ' .. index)
+        end
+    end)
+
+    it('rolls the Rampage stun of Steel Cyclone at 75 percent', function()
+        -- the hit roll, the status roll, the expected stun count
+        for index, row in ipairs({ { 0.01, 0.74, 1 }, { 0.01, 0.76, 0 }, { 0.9999, 0.01, 0 } }) do
+            local actions, env = loadActions({ row[1], 0.5, 0.99, row[2] })
+            local leaf = loadCommand(env, 'scripts/actions/weaponskills/steel_cyclone.lua')
+            local rampage = { setExtra = function() end }
+            local source = makeSource(
+                {
+                    statusEffects =
+                    {
+                        getStatusEffect = function(id)
+                            return id == env.bahamut.statusEffect.RAMPAGE2 and rampage or nil
+                        end,
+                    },
+                })
+            local target, calls = makeTarget()
+            actions.run(leaf, source, target, makeCommand(
+                {
+                    commandId = 27192,
+                    sourceAccuracy = 1000,
+                    sourceLevel = 50,
+                    targetLevel = 50,
+                    isCombo = 0,
+                    targetIsAttackingSource = 1,
+                    statusId = 223015,
+                    statusDuration = 10,
+                }))
+
+            local count = 0
+            for _, call in ipairs(calls) do
+                if call[1] == 'addstatus' and call[2] == 223015 then count = count + 1 end
+            end
+
+            assert(count == row[3], 'row ' .. index)
         end
     end)
 

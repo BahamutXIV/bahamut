@@ -213,7 +213,7 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
             std::map<std::string, LuaHandleValue>  dynamicFields = descriptor->fields;
             std::map<std::int64_t, LuaHandleValue> dynamicIndexedFields =
                 descriptor->indexedFields;
-            for (const auto name : { "useFood", "setRepairRequest", "dealBazaarRepairItem", "undealBazaarRepairItem", "repairBazaarItem", "repairRequestedEquipment", "prepareBazaarPurchase", "completeBazaarPurchase", "isBazaarPurchaseReady", "dealBazaarItem", "undealBazaarItem", "isBazaarInspectTarget", "isMateriaConversionReady", "convertItemToMateria", "checkMateriaMeld", "meldMateria", "useResourceMedicine", "useProtectMedicine", "useAttributeMedicine", "useTonicMedicine", "useHarmfulMedicine", "useCleanseMedicine", "joinLeaderGuildleve", "linkLeaderGuildleve", "getPendingGuildleveRewards", "getGuildleveReward", "claimGuildleveReward", "openGuildleveBonusChest", "getLocalGuildleveDeliveries", "claimLocalGuildleveReward", "abandonLocalGuildleve", "getPartyEntrants", "getGmLevel", "ownsContentArea", "unlockAchievementCategory", "claimAchievementReward" })
+            for (const auto name : { "useFood", "setRepairRequest", "dealBazaarRepairItem", "undealBazaarRepairItem", "repairBazaarItem", "repairRequestedEquipment", "prepareBazaarPurchase", "completeBazaarPurchase", "isBazaarPurchaseReady", "dealBazaarItem", "undealBazaarItem", "isBazaarInspectTarget", "isMateriaConversionReady", "convertItemToMateria", "checkMateriaMeld", "meldMateria", "useResourceMedicine", "useProtectMedicine", "useAttributeMedicine", "useTonicMedicine", "useHarmfulMedicine", "useCleanseMedicine", "joinLeaderGuildleve", "linkLeaderGuildleve", "getPendingGuildleveRewards", "getGuildleveReward", "claimGuildleveReward", "openGuildleveBonusChest", "getLocalGuildleveDeliveries", "claimLocalGuildleveReward", "abandonLocalGuildleve", "getPartyEntrants", "getGmLevel", "isActionQueueEnabled", "ownsContentArea", "unlockAchievementCategory", "claimAchievementReward" })
             {
                 dynamicFields[name] = LuaHandleValue::Method(name);
             }
@@ -386,7 +386,7 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
         fields.emplace("contentRoster", contentRoster);
         fields.emplace("enmityContainer", selfEnmityContainer());
         for (std::string_view name : {
-                 "useResourceMedicine", "useProtectMedicine", "useAttributeMedicine", "useTonicMedicine", "useHarmfulMedicine", "useCleanseMedicine", "useFood", "openWorldCoffer", "getCursorTarget", "getPlaytime", "getServerTime", "getInitialTown", "getGmLevel", "ownsContentArea", "getSpecialEventWork", "getSNpcSkin", "getSNpcPersonality", "getSNpcCoordinate", "getSNpcNickname", "getSNpcActorClassId", "getZoneId", "getContentGroupId", "isReadyForPositionChange", "getHP", "getMaxHP", "getAnima", "getClassLevel", "getBonusPointAllocation", "getID", "getName", "isAlive", "isDead", "getState", "getMountState", "getPos", "isEngaged", "getPrivateArea", "getEventType", "getEventName", "getEventResult", "hasQuest", "hasCompletedQuest", "getNpcLsQuestForIndex", "getSolePendingNpcLsQuest", "getCharVar", "getLocalVar", "isDiscipleOfWar", "isDiscipleOfMagic", "isDiscipleOfHand", "isDiscipleOfLand", "getPartyEntrants", "setHomePoint", "setHomePointInn", "setFavoredAetheryte", "setGrandCompany", "inductGrandCompanyRecruit", "getHomePoint", "getHomePointInn", "getGuildleveDirector", "getFactionCredits", "getGuildleveAllowance", "hasClaimedGuildleve", "joinLeaderGuildleve", "linkLeaderGuildleve", "getPendingGuildleveRewards", "getGuildleveReward", "claimGuildleveReward", "openGuildleveBonusChest", "getLocalGuildleveDeliveries", "claimLocalGuildleveReward", "abandonLocalGuildleve", "visitGuildlevePublisher", "visitLocalGuildlevePublisher", "acceptLocalGuildlevePublisherOffer", "getLocalGuildleveAttempt", "getLocalGuildleveCraftResults", "getRegionalGuildleveJournalDetail", "getGuildleveHistoryIds", "acceptGuildlevePublisherOffer", "returnRegionalGuildleve", "breakRegionalGuildleve", "retryRegionalGuildleve", "retryLocalGuildleve", "getLocalGuildleveJournalDetail", "getGuildleveHistoryBonus", "acceptGuildleveHistoryBonus", "hasAetheryteNodeUnlocked", "unlockAetheryteNode", "hasCommand", "learnCommand", "addQuest", "completeQuest", "abandonQuest", "removeCompletedQuest", "setHP", "setMaxHP", "pushActionResult", "sendMessage", "sendGameMessage", "sendGameMessageCustomSender", "sendGameMessageLocalizedDisplayName", "sendUserData", "addDirector", "setLoginDirector", "setLoginDream", "getDirector", "getActorInInstance", "runEventFunction", "kickEvent", "kickCommandEvent", "changeMusic", "resetMusic", "blockInformationRequests", "playAnimation", "setNpcLinkshellState", "simulateBattleNpcKill", "reloadGlobal", "reloadScript", "setCalamityMode", "logout", "quitGame", "disengage", "engage", "changeState", "setBattleMode", "addExp", "setCharVar", "incrementCharVar", "setCharVarExpiration", "clearVarsWithPrefix", "setLocalVar", "graphicChange", "sendAppearance", "setMP", "setMaxMP", "setTP", "setClassJob", "changeJob", "setBonusPointAllocation", "resetBonusPointAllocation", "addStatusEffect", "removeStatusEffect", "raise", "resetRecasts", "setMod", "setMountState", "changeSpeed", "setMovementSpeed", "startChocoboRental", "setChocoboAppearance", "getChocoboAppearance", "setSNpc", "setSNpcNickname", "grantNpcLinkshell", "examinePlayer", "changeEquipment", "equipAbility", "doEmote", "endEvent", "setEventStatus", "spawnRetainer", "despawnRetainer", "getTradeOfferings", "isTrading", "isTradeAccepted", "getTradePartner", "acceptTrade", "addTradeItem", "removeTradeItem", "clearTradeItems", "closeTradeTransaction", "getZone", "getQuest", "getItemPackage", "getEquipment", "hasTrait", "getMod", "addMod", "subtractMod", "getLevel", "getClass", "getJob", "getMP", "addMP", "addHP", "addTP", "getHPP", "delHP", "hasItemEquippedInSlot", "returnHome", "unlockAchievementCategory", "claimAchievementReward" })
+                 "useResourceMedicine", "useProtectMedicine", "useAttributeMedicine", "useTonicMedicine", "useHarmfulMedicine", "useCleanseMedicine", "useFood", "openWorldCoffer", "getCursorTarget", "getPlaytime", "getServerTime", "getInitialTown", "getGmLevel", "isActionQueueEnabled", "ownsContentArea", "getSpecialEventWork", "getSNpcSkin", "getSNpcPersonality", "getSNpcCoordinate", "getSNpcNickname", "getSNpcActorClassId", "getZoneId", "getContentGroupId", "isReadyForPositionChange", "getHP", "getMaxHP", "getAnima", "getClassLevel", "getBonusPointAllocation", "getID", "getName", "isAlive", "isDead", "getState", "getMountState", "getPos", "isEngaged", "getPrivateArea", "getEventType", "getEventName", "getEventResult", "hasQuest", "hasCompletedQuest", "getNpcLsQuestForIndex", "getSolePendingNpcLsQuest", "getCharVar", "getLocalVar", "isDiscipleOfWar", "isDiscipleOfMagic", "isDiscipleOfHand", "isDiscipleOfLand", "getPartyEntrants", "setHomePoint", "setHomePointInn", "setFavoredAetheryte", "setGrandCompany", "inductGrandCompanyRecruit", "getHomePoint", "getHomePointInn", "getGuildleveDirector", "getFactionCredits", "getGuildleveAllowance", "hasClaimedGuildleve", "joinLeaderGuildleve", "linkLeaderGuildleve", "getPendingGuildleveRewards", "getGuildleveReward", "claimGuildleveReward", "openGuildleveBonusChest", "getLocalGuildleveDeliveries", "claimLocalGuildleveReward", "abandonLocalGuildleve", "visitGuildlevePublisher", "visitLocalGuildlevePublisher", "acceptLocalGuildlevePublisherOffer", "getLocalGuildleveAttempt", "getLocalGuildleveCraftResults", "getRegionalGuildleveJournalDetail", "getGuildleveHistoryIds", "acceptGuildlevePublisherOffer", "returnRegionalGuildleve", "breakRegionalGuildleve", "retryRegionalGuildleve", "retryLocalGuildleve", "getLocalGuildleveJournalDetail", "getGuildleveHistoryBonus", "acceptGuildleveHistoryBonus", "hasAetheryteNodeUnlocked", "unlockAetheryteNode", "hasCommand", "learnCommand", "addQuest", "completeQuest", "abandonQuest", "removeCompletedQuest", "setHP", "setMaxHP", "pushActionResult", "sendMessage", "sendGameMessage", "sendGameMessageCustomSender", "sendGameMessageLocalizedDisplayName", "sendUserData", "addDirector", "setLoginDirector", "setLoginDream", "getDirector", "getActorInInstance", "runEventFunction", "kickEvent", "kickCommandEvent", "changeMusic", "resetMusic", "blockInformationRequests", "playAnimation", "setNpcLinkshellState", "simulateBattleNpcKill", "reloadGlobal", "reloadScript", "setCalamityMode", "logout", "quitGame", "disengage", "engage", "changeState", "setBattleMode", "addExp", "setCharVar", "incrementCharVar", "setCharVarExpiration", "clearVarsWithPrefix", "setLocalVar", "graphicChange", "sendAppearance", "setMP", "setMaxMP", "setTP", "setClassJob", "changeJob", "setBonusPointAllocation", "resetBonusPointAllocation", "addStatusEffect", "removeStatusEffect", "raise", "resetRecasts", "setMod", "setMountState", "changeSpeed", "setMovementSpeed", "startChocoboRental", "setChocoboAppearance", "getChocoboAppearance", "setSNpc", "setSNpcNickname", "grantNpcLinkshell", "examinePlayer", "changeEquipment", "equipAbility", "doEmote", "endEvent", "setEventStatus", "spawnRetainer", "despawnRetainer", "getTradeOfferings", "isTrading", "isTradeAccepted", "getTradePartner", "acceptTrade", "addTradeItem", "removeTradeItem", "clearTradeItems", "closeTradeTransaction", "getZone", "getQuest", "getItemPackage", "getEquipment", "hasTrait", "getMod", "addMod", "subtractMod", "getLevel", "getClass", "getJob", "getMP", "addMP", "addHP", "addTP", "getHPP", "delHP", "hasItemEquippedInSlot", "returnHome", "unlockAchievementCategory", "claimAchievementReward" })
         {
             method(name);
         }
@@ -428,6 +428,9 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
         fields.emplace("pendingCaravanCompany", static_cast<double>(session.pendingCaravanResult ? session.pendingCaravanResult->company : 0));
         fields.emplace("pendingCaravanOffset", static_cast<double>(session.pendingCaravanResult ? session.pendingCaravanResult->nameOffset : 0));
         fields.emplace("pendingCaravanKills", static_cast<double>(session.pendingCaravanResult ? session.pendingCaravanResult->killCount : 0));
+        fields.emplace("pendingCaravanSeals", static_cast<double>(session.pendingCaravanResult ? session.pendingCaravanResult->seals : 0));
+        fields.emplace("pendingCaravanGreens", static_cast<double>(session.pendingCaravanResult ? session.pendingCaravanResult->greens : 0));
+        fields.emplace("pendingCaravanRunCargo", static_cast<double>(session.pendingCaravanResult ? session.pendingCaravanResult->runCargo : 0));
         method("hireRetainer");
         method("canHireRetainer");
         method("releaseRetainer");
@@ -1051,6 +1054,10 @@ ArmResult CallEntityScope::CallPlayerStateArms() const
     {
         // The level the GM dispatch gates a command on.
         return static_cast<double>(character->gmLevel);
+    }
+    if (name == "isActionQueueEnabled")
+    {
+        return LuaHandleValue(character->actionQueueEnabled);
     }
     if (name == "ownsContentArea")
     {
@@ -2601,6 +2608,21 @@ ArmResult CallEntityScope::CallPlayerCleanupArms() const
     return action;
 }
 
+[[nodiscard]] std::optional<MapLuaRuntimeAction> MakePlayerSetActionQueueEnabledAction(
+    const lua::LuaCallbackTableRecordedCall& call)
+{
+    const std::optional<bool> enabled = ReadBooleanArgument(call.arguments, 0);
+    if (!enabled.has_value())
+    {
+        return std::nullopt;
+    }
+
+    MapLuaRuntimeAction action;
+    action.kind          = MapLuaRuntimeActionKind::PlayerSetActionQueueEnabled;
+    action.actionQueueOn = *enabled;
+    return action;
+}
+
 [[nodiscard]] std::optional<MapLuaRuntimeAction> MakePlayerSetModAction(
     const lua::LuaCallbackTableRecordedCall& call,
     std::uint32_t                            characterId)
@@ -4057,6 +4079,9 @@ lua::LuaCallbackArgument BuildMapLuaPlayerDescriptor(
         lua::LuaCallbackTableField::Number("pendingCaravanCompany", session.pendingCaravanResult ? session.pendingCaravanResult->company : 0),
         lua::LuaCallbackTableField::Number("pendingCaravanOffset", session.pendingCaravanResult ? session.pendingCaravanResult->nameOffset : 0),
         lua::LuaCallbackTableField::Number("pendingCaravanKills", session.pendingCaravanResult ? session.pendingCaravanResult->killCount : 0),
+        lua::LuaCallbackTableField::Number("pendingCaravanSeals", session.pendingCaravanResult ? session.pendingCaravanResult->seals : 0),
+        lua::LuaCallbackTableField::Number("pendingCaravanGreens", session.pendingCaravanResult ? session.pendingCaravanResult->greens : 0),
+        lua::LuaCallbackTableField::Number("pendingCaravanRunCargo", session.pendingCaravanResult ? session.pendingCaravanResult->runCargo : 0),
         lua::LuaCallbackTableField::Number("gcRankLimsa", gcRankLimsa),
         lua::LuaCallbackTableField::Number("gcRankGridania", gcRankGridania),
         lua::LuaCallbackTableField::Number("gcRankUldah", gcRankUldah),
@@ -4531,6 +4556,8 @@ lua::LuaCallbackArgument BuildMapLuaPlayerDescriptor(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kSetAwayFunction)));
     functions.push_back(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kSetGearHiddenFunction)));
+    functions.push_back(
+        lua::LuaCallbackTableFunction::RecordCall(std::string(kSetActionQueueEnabledFunction)));
     functions.push_back(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kEngageFunction)));
     functions.push_back(

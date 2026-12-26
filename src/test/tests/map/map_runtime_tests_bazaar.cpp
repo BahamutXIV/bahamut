@@ -3387,8 +3387,15 @@ struct BzSearchRow
     bool          setSale         = false;
 };
 
-std::vector<bahamut::protocol::SubPacket> BzSearchBuy(Shop& shop, std::uint32_t session, const BzSearchRow& row, std::uint32_t quantity)
+std::vector<bahamut::protocol::SubPacket> BzSearchBuy(Shop& shop, std::uint32_t session, const BzSearchRow& row, std::uint32_t quantity, bool opened = true)
 {
+    auto* requester = shop.runtime.Sessions().GetSession(session);
+    REQUIRE(requester);
+    requester->localVars.erase("itemSearchZone");
+    if (opened)
+    {
+        requester->localVars["itemSearchZone"] = requester->zoneId;
+    }
     std::vector<std::uint8_t> payload(0x40, 0);
     const auto                write = [&](std::size_t offset, std::uint64_t value, std::size_t width)
     {
@@ -3445,6 +3452,8 @@ TEST_CASE("Item search direct purchase charges the buyer a fee and closes the se
     CHECK(BzGil(shop.Buyer()) == 10000);
     CHECK(BzGil(shop.Seller()) == 200);
     CHECK(BzTotalOf(shop.Seller(), kCharacterItemPackageBazaar, kStackItem) == 5);
+
+    BzExpectSearchRefusal(BzSearchBuy(shop, shop.buyerId, row, 2, false), 25111);
 
     const auto sends = BzSearchBuy(shop, shop.buyerId, row, 2);
     REQUIRE(sends.size() > 1U);

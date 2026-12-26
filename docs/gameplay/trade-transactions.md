@@ -257,6 +257,11 @@ the widget, and the market ward search vendors call `eventSearchItemAsk`, which
 opens it when the player accepts
 (`xivl-client-scripts:docs/market-search-bazaar-client-contracts.md`).
 
+The map serves a search only after one of those two scripts opened it, while the
+player is alive and still in that zone. A zone change closes it. Any other
+request is answered as a search with no listings, a purchase is refused and
+`0x01D7` is ignored. This gate is server policy.
+
 A search covers the player Bazaar listings of sellers standing in the public
 market wards of the searcher's current city. The city is derived from the region
 of the searcher's zone, and a request naming another city is answered with no

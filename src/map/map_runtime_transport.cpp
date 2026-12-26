@@ -2123,6 +2123,8 @@ bool MapRuntime::ApplyZoneInIntent(
     session->activeFishingDepth   = 5;
     session->activeFishingBait.reset();
     session->knownPlayerActorIds.clear();
+    // A script opens the item search again in the new zone.
+    session->localVars.erase("itemSearchZone");
     // The client's fresh actor starts with no sign.
     session->targetSign = 0;
     // Visibility waits for the client to confirm this arrival. The flag flips

@@ -63,6 +63,7 @@ struct Market
 {
     PrimedMapRuntime<FakeMapLuaRuntime> primed{ MakeCharacter(), { 23001, 133, 134 } };
     MapSession*                         session = nullptr;
+    bool                                opened  = true;
 
     explicit Market(std::vector<CharacterInventoryItem> listings)
     {
@@ -85,6 +86,11 @@ struct Market
         if (!text.empty())
         {
             std::copy(text.begin(), text.end(), payload.begin() + 0x18);
+        }
+        session->localVars.erase("itemSearchZone");
+        if (opened)
+        {
+            session->localVars["itemSearchZone"] = session->zoneId;
         }
         const auto packet = bahamut::protocol::MakeGameMessageSubPacket(opcode, 0x100, payload);
         REQUIRE(packet);
@@ -235,6 +241,22 @@ TEST_CASE("item search price reply stops at the client cache size", "[map][searc
     const auto packets = market.Request(0x01D9, 16, { { 0, 202 }, { 4, kSwordKind }, { 8, kSwordItem } });
     REQUIRE(Opcodes(packets) == std::vector<std::uint16_t>{ 0x01DA, 0x01DB, 0x01DB, 0x01DB, 0x01DC });
     CHECK(ReadUInt32At(packets[1].payload, 0x0C) + ReadUInt32At(packets[2].payload, 0x0C) + ReadUInt32At(packets[3].payload, 0x0C) == 20U);
+}
+
+TEST_CASE("item search serves only a living requester who opened it in this zone", "[map][search][item-search]")
+{
+    Market market({ Listed(1, kSwordItem, 1, 900, 11) });
+    REQUIRE(ListedItems(market.List(kSwordKind)).size() == 1U);
+
+    market.opened = false;
+    CHECK(ListedItems(market.List(kSwordKind)).empty());
+    CHECK(ListedItems(market.Request(0x01DF, 280, { { 0, 202 } }, "gladius")).empty());
+    CHECK(Opcodes(market.Request(0x01D9, 16, { { 0, 202 }, { 4, kSwordKind }, { 8, kSwordItem } })) ==
+          std::vector<std::uint16_t>{ 0x01DA, 0x01DC });
+
+    market.opened                            = true;
+    market.session->character->parameters.hp = 0U;
+    CHECK(ListedItems(market.List(kSwordKind)).empty());
 }
 
 TEST_CASE("item search history ends without rows", "[map][search][item-search]")

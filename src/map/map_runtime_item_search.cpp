@@ -47,6 +47,14 @@ struct MarketSeller
     std::uint32_t     districtIndex = 0;
 };
 
+// True while the requester stands, alive, in the zone where a server script opened the search.
+bool SearchOpen(const MapSession& requester)
+{
+    const auto opened = requester.localVars.find("itemSearchZone");
+    return requester.character && requester.playerState != PlayerLifeState::KO && requester.character->parameters.hp != 0U &&
+           opened != requester.localVars.end() && opened->second == requester.zoneId;
+}
+
 // The city selector of the requester's region, or 0.
 // xivl-decomp:docs/net/item-search-market-districts.md#city-selector
 std::uint32_t HomeCity(const ZoneRegistry& zones, const MapSession& requester)
@@ -69,7 +77,7 @@ std::vector<MarketSeller> MarketSellers(const MapSessionContainer& sessions, con
                                          : city == 205 ? 180U
                                                        : 0U;
     std::vector<MarketSeller> sellers;
-    if (wardZone == 0 || city != HomeCity(zones, requester))
+    if (!SearchOpen(requester) || wardZone == 0 || city != HomeCity(zones, requester))
     {
         return sellers;
     }
@@ -385,7 +393,7 @@ std::optional<MapRuntimeResult> MapRuntime::ProcessItemSearchRequest(const proto
             return run();
         }
         // No reply is known. The catalog read above can invalidate the session.
-        if (auto* live = sessions_.GetSession(packet.header.sourceId))
+        if (auto* live = sessions_.GetSession(packet.header.sourceId); live && SearchOpen(*live))
         {
             live->retainerSearchItemId = request->itemId;
             if (auto star = RetainerSearchStar(*live))

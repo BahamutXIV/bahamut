@@ -107,6 +107,9 @@ entity.onEventStarted = function(player, npc, triggerName)
         gcHQPlaceName = 0 -- If in GC Office, hide office menu option
     end
 
+    -- The map answers item search requests only in the zone that opened the search.
+    player:setLocalVar('itemSearchZone', currZone)
+
     local choice = callClientFunction(player, 'eventPushChoiceAreaOrQuest', exitPlaceName, wardPlaceName, gcHQPlaceName, questAreaName, showItemSearchCounter, bahamut.item.BADERONS_RECOMMENDATION)
 
     while true do

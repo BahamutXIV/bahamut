@@ -528,6 +528,11 @@ columns select Fire, Ice, Wind, Earth, Lightning or Water through the spell's
 and player defenders are neutral. Fists stances also apply the matching
 affinity to player auto-attacks against mobs.
 Stone also scales its magnitude by 1.1.
+Flare (27318) scales its magnitude by
+`1 - 0.5 * min(1, distance / aoe_range)`, a CALIBRATION. `distance` is measured
+horizontally from the area center to the target's body surface when the cast
+resolves, so a body covering the center takes full damage and the edge of the
+area takes half. The damage-over-time magnitude does not scale.
 The bands come from geared Lv50 casters whose gear is unknown, so
 the specs use assumed gear above the naked INT 249. A Lv50 THM with INT 300
 and 130 gear potency (blended ratio 1.339) lands Fire at 287-317 against the

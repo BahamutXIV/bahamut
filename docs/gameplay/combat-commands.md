@@ -599,7 +599,9 @@ Curaga rows 29046 and 29047, use an area radius of 20. Fire (27310), Flare
 are ruled values: the client command sheet declares an effect range of 8 for
 Curaga, Protect, Swiftsong, Fire and the archer Wide Volley, 5 for the mob
 Protect rows and 0 for Flare
-(`xivl-client-data:derived/command_battle_params.csv`).
+(`xivl-client-data:derived/command_battle_params.csv`). Flare damage falls off
+with distance from the center of its area
+([spell damage](combat-damage.md#spell-damage-and-healing)).
 
 Ballad of Magi, Paeon of War, Minuet of Rigor and Battle Voice use an area
 radius of 8, the range the client command sheet declares for the self-centred

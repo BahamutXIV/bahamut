@@ -257,7 +257,10 @@ struct BattleCommandDispatchStats
     std::vector<std::uint32_t> aoeTargetHp;
     std::vector<std::uint32_t> aoeTargetMaxHp;
     // 1-based position of this dispatch's target in those lists; 0 when unset.
-    std::uint16_t aoeTargetIndex        = 0;
+    std::uint16_t aoeTargetIndex = 0;
+    // XZ yalms from the area center to the target's body surface; 0 when the body
+    // covers the center or the command has no area.
+    double        aoeTargetDistance     = 0.0;
     std::uint16_t sourceWeaponFrequency = 1;
     // Fire, Ice, Wind, Earth, Lightning, Water (actionProperty 5 through 10).
     std::array<double, 6> targetElementalAffinity{ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0 };

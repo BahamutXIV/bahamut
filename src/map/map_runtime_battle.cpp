@@ -733,6 +733,25 @@ struct LiveMpRule
                                                         : LookAtRotation(caster.x, caster.z, target.x, target.z);
 }
 
+// The queue-time snapshot, else the live position of the caster or the primary
+// target. Selection and distance falloff share it.
+[[nodiscard]] std::optional<CharacterPosition> resolveAoeOrigin(
+    const MapSessionContainer&  sessions,
+    const MobRegistry&          mobs,
+    const std::uint32_t         casterActorId,
+    const std::uint32_t         primaryTargetId,
+    const BattleCommandSpec&    spec,
+    const BattleCommandRequest* request)
+{
+    if (request != nullptr && request->hasAoeOrigin)
+    {
+        return CharacterPosition{ request->aoeOriginX, request->aoeOriginY, request->aoeOriginZ, request->aoeOriginFacing };
+    }
+    const std::uint32_t      centerId = spec.aoeTarget == 1U ? casterActorId : primaryTargetId;
+    const CharacterPosition* center   = findActorPosition(sessions, mobs, centerId);
+    return center != nullptr ? std::optional<CharacterPosition>{ *center } : std::nullopt;
+}
+
 // The primary target occupies one of the eight area slots. A cone holds it only
 // when the sector covers it, so a cone may return no targets.
 std::vector<std::uint32_t> collectAoeTargets(
@@ -766,26 +785,8 @@ std::vector<std::uint32_t> collectAoeTargets(
     // moved while the command cast. Fall back to live positions when the
     // request carries no snapshot (tests, mob skills).
     const bool        hasSnapshot = request != nullptr && request->hasAoeOrigin;
-    CharacterPosition snapshot{};
-    if (hasSnapshot)
-    {
-        snapshot.x        = request->aoeOriginX;
-        snapshot.y        = request->aoeOriginY;
-        snapshot.z        = request->aoeOriginZ;
-        snapshot.rotation = request->aoeOriginFacing;
-    }
-    else
-    {
-        const std::uint32_t centerId = spec.aoeTarget == 1U ? casterActorId : primaryTargetId;
-        if (const auto* mob = mobs.Get(centerId))
-        {
-            snapshot = mob->position;
-        }
-        else if (const auto* player = sessions.FindSessionByCharacterId(centerId); player && player->character)
-        {
-            snapshot = player->character->position;
-        }
-    }
+    CharacterPosition snapshot    = resolveAoeOrigin(sessions, mobs, casterActorId, primaryTargetId, spec, request)
+                                        .value_or(CharacterPosition{});
     if (cone)
     {
         // The apex is the caster; a queue snapshot already holds the facing.
@@ -1723,7 +1724,9 @@ MapBattleCommandTickResult MapRuntime::ResolveWeaponSkillOrAbility(
                 }
             }
         }
-        bool blindsideOffered = false;
+        bool       blindsideOffered = false;
+        const auto aoeOrigin        = resolveAoeOrigin(
+            sessions_, mobs_, prevRequest.sourceActorId, prevRequest.targetActorId, aoe.spec, &prevRequest);
         // Every callback is validated before any native effect replays, so a
         // late failure cannot leave earlier targets half applied.
         std::vector<MapLuaRuntimeStatus> stagedStatuses;
@@ -1823,6 +1826,12 @@ MapBattleCommandTickResult MapRuntime::ResolveWeaponSkillOrAbility(
             dispatchStats.aoeTargetMaxHp = aoeTargetMaxHp;
             dispatchStats.aoeTargetIndex = static_cast<std::uint16_t>(
                 std::find(aoeTargets.begin(), aoeTargets.end(), targetActorId) - aoeTargets.begin() + 1);
+            if (const CharacterPosition* targetPos = findActorPosition(sessions_, mobs_, targetActorId);
+                aoe.spec.aoeType != 0U && aoeOrigin.has_value() && targetPos != nullptr)
+            {
+                dispatchStats.aoeTargetDistance = std::max(
+                    0.0, battle::HorizontalDistance(*aoeOrigin, *targetPos) - ActorBodyRadius(targetActorId));
+            }
             dispatchStats.isCombo = comboNow;
             if (blindsideStatusId && !blindsideOffered)
             {

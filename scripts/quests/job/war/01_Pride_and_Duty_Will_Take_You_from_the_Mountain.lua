@@ -31,8 +31,9 @@ quest.canAcceptQuest = function(player)
     return quest:isUntaken(player) and quest:meetsLevelRequirement(player)
 end
 
-quest.canCompleteQuest = function(player)
-    return quest:getProg(player) == 20
+-- The duty sends the objectives line itself. True here would send it again after the journal line.
+quest.canCompleteQuest = function()
+    return false
 end
 
 local contentName = 'SimpleContentWar0j101'

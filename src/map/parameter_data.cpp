@@ -187,20 +187,20 @@ struct ClampedBitWindow
     window.to   = std::min<std::uint16_t>(to, static_cast<std::uint16_t>(domainBits - 1));
     window.from = std::min<std::uint16_t>(from, window.to);
 
-    const std::size_t maxBits =
-        protocol::map::MaxSetActorPropertyBitfieldPayload(targetName) * 8;
-    std::size_t bits = static_cast<std::size_t>(window.to - window.from) + 1;
-    if (maxBits != 0 && bits > maxBits)
+    const std::size_t maxBytes  = protocol::map::MaxSetActorPropertyBitfieldPayload(targetName);
+    const std::size_t firstByte = window.from / 8U;
+    window.sliceBytes           = window.to / 8U - firstByte + 1U;
+    if (maxBytes != 0 && window.sliceBytes > maxBytes)
     {
-        bits      = maxBits;
-        window.to = static_cast<std::uint16_t>(window.from + bits - 1);
+        window.sliceBytes = maxBytes;
+        window.to         = static_cast<std::uint16_t>((firstByte + maxBytes) * 8U - 1U);
     }
 
-    window.sliceBytes = (bits + 7) / 8;
     return window;
 }
 
-// Window bits pack LSB-first within each byte.
+// Slice byte 0 is array byte from / 8, so every bit keeps its position within its byte.
+// xivl-decomp:docs/net/sync-writer-classes.md, ArrayPartial
 template <typename BitPredicate>
 [[nodiscard]] std::vector<std::uint8_t> packBits(
     const ClampedBitWindow& window,
@@ -214,7 +214,7 @@ template <typename BitPredicate>
             continue;
         }
 
-        const std::size_t offset = bit - window.from;
+        const std::size_t offset = bit - (window.from & ~7U);
         slice[offset / 8] |= static_cast<std::uint8_t>(1U << (offset % 8));
     }
 

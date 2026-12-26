@@ -3119,6 +3119,13 @@ bool sameOwnedStatus(const CharacterCore& left, const CharacterCore& right, cons
            x.tick == y.tick && x.tier == y.tier && x.extra == y.extra;
 }
 
+// A Sanction change moves the maxima without healing: current HP and MP only clamp.
+void keepCurrentResources(CharacterParameters& projected, const CharacterParameters& current)
+{
+    projected.hp = std::min(current.hp, projected.hpMax);
+    projected.mp = std::min(current.mp, projected.mpMax);
+}
+
 std::string itemRecastVarName(const std::uint32_t itemId)
 {
     return "itemRecast" + std::to_string(itemId);
@@ -3177,6 +3184,12 @@ bool MapRuntimeInventory::ReloadFoodUse(MapRuntimeResult& result, std::uint32_t 
     if (!runtime_.RecalculateCharacterStats(*copy.character))
     {
         return false;
+    }
+    constexpr auto kSanction = static_cast<std::uint32_t>(bahamut::StatusEffect::Sanction);
+    if (FindCharacterStatusEffectIndex(*session->character, kSanction).has_value() !=
+        FindCharacterStatusEffectIndex(*copy.character, kSanction).has_value())
+    {
+        keepCurrentResources(copy.character->parameters, session->character->parameters);
     }
     if (TonicRecipientProjectionHeld(*session, copy.character->parameters))
     {
@@ -3318,6 +3331,10 @@ bool MapRuntimeInventory::ApplyLuaPlayerUseFood(MapRuntimeResult& result, const 
         !runtime_.RecalculateCharacterStats(*copy.character))
     {
         return fail("food status/stat preparation failed");
+    }
+    if (timed)
+    {
+        keepCurrentResources(copy.character->parameters, before.parameters);
     }
     if (TonicRecipientProjectionHeld(*session, copy.character->parameters))
     {

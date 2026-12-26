@@ -2353,6 +2353,19 @@
     },
     {
       "owner": "BahamutPlayer",
+      "name": "getGuildleveHistoryIds",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [],
+      "returns": [
+        {
+          "type": "integer[]"
+        }
+      ],
+      "notes": "Up to eight Regional Levequest ids of the Failed and claimed Completed journal entries, in slot order."
+    },
+    {
+      "owner": "BahamutPlayer",
       "name": "getGuildleveDirector",
       "kind": "function",
       "source": "src/map/lua/lua_player_bindings.cpp",
@@ -2894,7 +2907,6 @@
       "kind": "function",
       "source": "src/map/lua/lua_director_bindings.cpp",
       "parameters": [
-        { "name": "initialize", "type": "boolean", "optional": false },
         { "name": "finishTime", "type": "integer", "optional": false },
         { "name": "progress", "type": "integer", "optional": false },
         { "name": "movement", "type": "integer", "optional": false },
@@ -2917,6 +2929,17 @@
       ],
       "returns": [],
       "notes": "Stores one pending protected-cargo claim per eligible admitted player."
+    },
+    {
+      "owner": "BahamutDirector",
+      "name": "setCaravanStep",
+      "kind": "function",
+      "source": "src/map/lua/lua_director_bindings.cpp",
+      "parameters": [
+        { "name": "step", "type": "integer", "optional": false }
+      ],
+      "returns": [],
+      "notes": "Sends the caravan step to every loaded player: 40 commence, 70 escort, 80 success, 90 failure. A step at or below the current one, or after an outcome, sends nothing."
     },
     {
       "owner": "BahamutPlayer",
@@ -10284,6 +10307,52 @@
         },
         {
           "type": "string|nil"
+        }
+      ]
+    },
+    {
+      "owner": "BahamutPlayer",
+      "name": "checkMateriaMeld",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        {
+          "name": "equipment",
+          "type": "table",
+          "optional": false
+        },
+        {
+          "name": "materia",
+          "type": "table",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "type": "{ ok: boolean, error: string, equipmentItemId: integer|nil, materiaItemId: integer|nil, polishMax: boolean|nil }"
+        }
+      ]
+    },
+    {
+      "owner": "BahamutPlayer",
+      "name": "meldMateria",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        {
+          "name": "equipment",
+          "type": "table",
+          "optional": false
+        },
+        {
+          "name": "materia",
+          "type": "table",
+          "optional": false
+        }
+      ],
+      "returns": [
+        {
+          "type": "{ ok: boolean, error: string, equipmentItemId: integer|nil, materiaItemId: integer|nil, polishMax: boolean|nil }"
         }
       ]
     },

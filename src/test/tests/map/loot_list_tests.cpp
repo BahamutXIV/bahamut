@@ -83,7 +83,7 @@ TEST_CASE("zone-in empties the loot list and reports each lost item", "[map][loo
     REQUIRE((session && session->character));
     REQUIRE(LootCount(*session->character) == 1U);
 
-    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U, 0U);
+    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U);
     REQUIRE(packet.has_value());
     REQUIRE(fixtures::ProcessClientSubPacket(app.Runtime(), *packet).Succeeded());
 
@@ -688,7 +688,7 @@ TEST_CASE("Leaving content with a lost save reply still obtains the item once", 
 
     bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(MakeLootHolder(kInterfaceSessionId, "Loot Interface Anchor", 0U, kSecondCofferItem));
     ArmLostRemovalSaveReply(dbInterface, true);
-    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U, 0U);
+    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U);
     REQUIRE(packet.has_value());
     REQUIRE(fixtures::ProcessClientSubPacket(app.Runtime(), *packet).Succeeded());
     auto& runtime = app.Runtime();
@@ -734,7 +734,7 @@ TEST_CASE("Zone-in after a lost save reply on a release keeps the award", "[map]
     CHECK(fixture.InventoryStatusFor(kSessionId) == AirshipInventoryStatus::Current);
 
     // The client's zone-in clears the list before the next tick; only that route is under test.
-    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U, 0U);
+    const auto packet = BuildZoneInCompletePacket(kSessionId, 0U);
     REQUIRE(packet.has_value());
     static_cast<void>(fixtures::ProcessClientSubPacket(runtime, *packet));
     CHECK(LiveLoot(fixture.app, kSessionId).empty());

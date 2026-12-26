@@ -51,7 +51,8 @@ Sanction lasts 3 hours of real time, so logging out does not pause it, and it
 is lost on KO
 (`xivl-captures:docs/sanction-published-rules.md`, documented intent).
 Bestowing it again restarts the 3 hours. The grant itself is CALIBRATION.
-Equipment bonuses and the Sanction scroll have no effect.
+The officer and the Sanction scroll grant the same status, which turns on the
+bonuses of [Sanction gear](equipment-parameter-projection.md#combat-stats-and-conditional-bonuses).
 
 ## Supply officers
 

@@ -28,8 +28,11 @@ recovered retail server formula.
 
 The production catalog loads item level, dedicated armor Defense, the quality
 pair at equipment columns 77/78 (`param_bonus_type/value4`) and the six worn
-append pairs at columns 79-90 (`param_bonus_type/value5..10`). Condition and
-special pairs do not contribute. Supported client parameter IDs live in
+append pairs at columns 79-90 (`param_bonus_type/value5..10`). The condition
+pair at columns 71/72 and its stat at columns 73/74
+(`param_bonus_type/value1..2`) follow the [set and Sanction
+rules](#combat-stats-and-conditional-bonuses). Special pairs at columns 75/76
+do not contribute. Supported client parameter IDs live in
 [`bahamut.equipmentParameter`](../../scripts/enum/equipment.lua).
 
 Only owned, identity-matched active equipment contributes, once per item
@@ -95,8 +98,8 @@ unchanged.
 
 Lua owns the overridable contribution policy. C++ owns catalog access,
 instance validation, runtime calculation, persistence boundaries, and wire
-updates. Item growth, condition-dependent effects, and other parameter families
-remain outside this subset.
+updates. Item growth, conditions other than the set and Sanction rules, and
+other parameter families remain outside this subset.
 
 ## Crafting, gathering and resistance
 
@@ -116,6 +119,43 @@ captured Earth Resistance difference support it, but no retail formula is
 recovered. Resistances take the Brink of Death layer after gear. The six
 crafting and gathering values use `generalParameter[29]` to
 `generalParameter[34]`, and food percentages use them as their base.
+
+## Combat stats and conditional bonuses
+
+These parameter ids add one for one to the existing rating, together with the
+trait value. Adding the printed value this way is CALIBRATION.
+
+| Id | Stat |
+|---:|---|
+| 15021 | Critical Hit Evasion |
+| 15022 | Critical Hit Attack Power |
+| 15023 | Critical Hit Resilience |
+| 15026 | Enhancement Magic Potency |
+| 15027 | Enfeebling Magic Potency |
+| 15038 | Magic Critical Hit Potency |
+| 15040 | Parry |
+| 15041 | Block Rate |
+| 15051 | Store TP |
+
+Columns 71/72 name a condition and a piece threshold, and columns 73/74 name the
+stat that condition grants. A piece counts and pays only when its own bonus
+rows apply.
+
+- Ids 16007, 16008 and 16009 are the Storm, Serpent and Flame gear sets. Pieces
+  of one company count together, pieces with a threshold of 0 included
+  (INFERRED). Every piece whose positive threshold is met grants its own stat.
+  No company membership is required.
+- Id 16010 is Sanction gear. It grants its stat while the character holds the
+  Sanction status.
+
+Granting these stats under these conditions is CALIBRATION. Gaining Sanction
+raises maximum HP and MP without restoring either, and losing it clamps the
+current values.
+
+A conditional stat without a supported id grants nothing. These include Refresh
+(15050), Regen (15049), Enmity (15052), Magic Critical Hit Rating (15036),
+the second Evasion id (15037), Block (15042), the elemental
+potencies (15043-15048) and the status resistances (15076-15083).
 
 ## Applied arithmetic
 

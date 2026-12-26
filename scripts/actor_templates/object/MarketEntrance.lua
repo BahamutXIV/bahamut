@@ -141,7 +141,7 @@ entity.onEventStarted = function(player, npc, triggerName)
             end
 
             break
-        elseif choice == 0 or choice == -3 then -- Menu Closed
+        elseif choice == nil or choice == 0 or choice == -3 then -- Menu Closed
             break
         end
 

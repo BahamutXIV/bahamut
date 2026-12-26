@@ -85,6 +85,12 @@ local function itemMainSkillMatches(item, mainSkill)
     return item.mainSkill == 0 or item.mainSkill == mainSkill or item.mainSkill == 10
 end
 
+-- Condition ids, not stats: the client's set and Sanction gear labels.
+local stormGear = 16007
+local serpentGear = 16008
+local flameGear = 16009
+local sanctionGear = 16010
+
 function bahamut.equipmentParameters.combine(itemId, mainQuality, sourceIds, sourceValues)
     local parameterIds = {}
     local parameterValues = {}
@@ -148,9 +154,9 @@ function bahamut.equipmentParameters.getParameterValue(parameterIds, parameterVa
     return 0
 end
 
-function bahamut.equipmentParameters.calculateWornBonuses(items, level, mainSkill)
+function bahamut.equipmentParameters.calculateWornBonuses(items, level, mainSkill, sanctionActive)
     local totals = {}
-    for index = 1, 29 do
+    for index = 1, 38 do
         totals[index] = 0
     end
 
@@ -185,18 +191,57 @@ function bahamut.equipmentParameters.calculateWornBonuses(items, level, mainSkil
         [bahamut.equipmentParameter.GATHERING] = 27,
         [bahamut.equipmentParameter.OUTPUT] = 28,
         [bahamut.equipmentParameter.PERCEPTION] = 29,
+        [bahamut.equipmentParameter.CRITICAL_HIT_EVASION] = 30,
+        [bahamut.equipmentParameter.CRITICAL_HIT_ATTACK_POWER] = 31,
+        [bahamut.equipmentParameter.CRITICAL_HIT_RESILIENCE] = 32,
+        [bahamut.equipmentParameter.ENHANCEMENT_MAGIC_POTENCY] = 33,
+        [bahamut.equipmentParameter.ENFEEBLING_MAGIC_POTENCY] = 34,
+        [bahamut.equipmentParameter.MAGIC_CRITICAL_HIT_POTENCY] = 35,
+        [bahamut.equipmentParameter.PARRY] = 36,
+        [bahamut.equipmentParameter.BLOCK_RATE] = 37,
+        [bahamut.equipmentParameter.STORE_TP] = 38,
     }
+    local function isWearable(item)
+        return item.fullEffect and item.level >= 0 and itemMainSkillMatches(item, mainSkill)
+    end
+
+    local function grantsBonuses(item)
+        return isWearable(item) and item.level <= level
+    end
+
+    local pieces = { [stormGear] = 0, [serpentGear] = 0, [flameGear] = 0 }
     for _, item in ipairs(items) do
-        if item.fullEffect and item.level >= 0 and itemMainSkillMatches(item, mainSkill) then
+        if pieces[item.conditionId] and grantsBonuses(item) then
+            pieces[item.conditionId] = pieces[item.conditionId] + 1
+        end
+    end
+
+    local function conditionMet(item)
+        local count = pieces[item.conditionId]
+        if count then
+            return item.conditionValue > 0 and count >= item.conditionValue
+        end
+
+        return item.conditionId == sanctionGear and sanctionActive == true
+    end
+
+    for _, item in ipairs(items) do
+        if isWearable(item) then
             -- Defense arrives already degraded for level and compatibility.
             totals[11] = totals[11] + item.defense
-            if item.level <= level then
-                for index = 1, #item.ids do
-                    local slot = slots[item.ids[index]]
-                    if slot then
-                        totals[slot] = totals[slot] + item.values[index]
-                    end
+        end
+
+        if grantsBonuses(item) then
+            for index = 1, #item.ids do
+                local slot = slots[item.ids[index]]
+                if slot then
+                    totals[slot] = totals[slot] + item.values[index]
                 end
+            end
+
+            local slot = slots[item.conditionalParameterId]
+            if slot and conditionMet(item) then
+                totals[slot] = totals[slot] + item.conditionalParameterValue
             end
         end
     end

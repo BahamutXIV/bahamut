@@ -23,6 +23,8 @@ struct ZoneDefinition
     bool          canStealth     = false;
     bool          isInstanceRaid = false;
     bool          loadNavMesh    = false;
+    // A market ward, which lowers the shown bazaar tax as an inn room does.
+    bool isWard = false;
 };
 
 } // namespace bahamut::map

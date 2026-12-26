@@ -4,6 +4,17 @@ content_area_name: SimpleContentGL10825
 # Catalog display target 3204001 (Plague Rat) uses actor class 2204001
 # (LemmingStandard), the class of that name, as a calibration.
 target_actor_classes: [2204001]
+target_battle_npc_ids_by_aim:
+  - [60825000, 60825001, 60825002, 60825003, 60825004, 60825005]
+  - []
+  - []
+  - []
+# Waves follow the retail objective text, a calibration.
+stages:
+  - [60825000, 60825001]
+  - [60825002, 60825003]
+  - [60825004, 60825005]
+stage_markers: [0, 1, 2]
 markers:
   # Bahamut-authored encounter centers near Camp Bearded Rock.
   - index: 0

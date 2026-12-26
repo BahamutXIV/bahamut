@@ -374,6 +374,27 @@ struct MapLuaMateriaConversionResult
 
 using MapLuaMateriaConversionHandler = std::function<MapLuaMateriaConversionResult(const MapLuaMateriaConversionRequest&)>;
 
+struct MapLuaMateriaMeldRequest
+{
+    std::uint32_t actorId            = 0;
+    std::uint16_t equipmentPackageId = 0;
+    std::uint16_t equipmentSlot      = 0;
+    std::uint16_t materiaPackageId   = 0;
+    std::uint16_t materiaSlot        = 0;
+    bool          commit             = false;
+};
+
+struct MapLuaMateriaMeldResult
+{
+    bool          ok              = false;
+    std::uint32_t equipmentItemId = 0;
+    std::uint32_t materiaItemId   = 0;
+    bool          polishMax       = false;
+    std::string   error;
+};
+
+using MapLuaMateriaMeldHandler = std::function<MapLuaMateriaMeldResult(const MapLuaMateriaMeldRequest&)>;
+
 enum class MapLuaArmoireOperation
 {
     Open,
@@ -746,6 +767,7 @@ enum class MapLuaRuntimeActionKind
     DirectorSyncGuildleve,
     DirectorUpdateCaravan,
     DirectorCompleteCaravan,
+    DirectorSetCaravanStep,
     PlayerClaimCaravanReward,
     PlayerReleaseCofferLoot,
     DirectorUpdateGuildleveAim,
@@ -968,7 +990,6 @@ struct MapLuaRuntimeAction
     bool                         away              = false;
     std::uint16_t                gearSlot          = 0;
     bool                         gearHidden        = false;
-    bool                         caravanInitialize = false;
     std::uint32_t                caravanCargo      = 0;
     std::uint32_t                caravanCompany    = 0;
     std::uint32_t                caravanNameOffset = 0;
@@ -976,6 +997,7 @@ struct MapLuaRuntimeAction
     std::uint8_t                 caravanProgress   = 0;
     std::uint8_t                 caravanStatus     = 0;
     std::uint8_t                 caravanHpStatus   = 0;
+    std::uint8_t                 caravanStep       = 0;
     std::string                  eventConditionName;
     std::string                  eventFunctionName;
     std::string                  eventName;
@@ -1389,6 +1411,7 @@ public:
     virtual void SetSynthesisSessionHandler(MapLuaSynthesisSessionHandler handler);
     virtual void SetResourceMedicineHandler(MapLuaResourceMedicineHandler handler);
     virtual void SetMateriaConversionHandler(MapLuaMateriaConversionHandler handler);
+    virtual void SetMateriaMeldHandler(MapLuaMateriaMeldHandler handler);
     virtual void SetArmoireHandler(MapLuaArmoireHandler handler);
     virtual void SetBazaarPurchaseHandler(MapLuaBazaarPurchaseHandler handler);
     virtual void SetAirshipHandler(MapLuaAirshipHandler handler);

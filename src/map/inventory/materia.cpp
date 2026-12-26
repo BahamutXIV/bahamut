@@ -199,4 +199,46 @@ MateriaConversionRepositoryResult ReadMateriaConversionOutcomeFenced(MateriaConv
     return result;
 }
 
+CharacterTransactionResult SaveMateriaMeldInventory(
+    std::uint32_t                 characterId,
+    std::uint64_t                 equipmentServerItemId,
+    const CharacterItemModifiers& melded,
+    std::span<const ItemChange>   changes)
+{
+    return RunCharacterTransaction(characterId, [&]() -> CharacterSaveResult
+                                   {
+                                       const auto updated = db::PreparedStmt(std::string(kUpdateItemFirstMateriaSql), melded.materia[0], equipmentServerItemId);
+                                       if (updated == nullptr)
+                                       {
+                                           return materiaConversionRowsChanged();
+                                       }
+                                       if (updated->RowsAffected() == 0)
+                                       {
+                                           // A row that already holds materia fails this insert on its primary key.
+                                           const auto inserted = db::PreparedStmt(
+                                               std::string(kInsertItemModifiersSql),
+                                               equipmentServerItemId,
+                                               melded.durability,
+                                               melded.mainQuality,
+                                               melded.subQuality[0],
+                                               melded.subQuality[1],
+                                               melded.subQuality[2],
+                                               melded.param1,
+                                               melded.param2,
+                                               melded.param3,
+                                               melded.spiritbind,
+                                               melded.materia[0],
+                                               melded.materia[1],
+                                               melded.materia[2],
+                                               melded.materia[3],
+                                               melded.materia[4]);
+                                           if (inserted == nullptr || inserted->RowsAffected() != 1)
+                                           {
+                                               return materiaConversionRowsChanged();
+                                           }
+                                       }
+                                       return WriteItemChangesInCurrentTransaction(characterId, changes);
+                                   });
+}
+
 } // namespace bahamut::map

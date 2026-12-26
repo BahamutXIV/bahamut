@@ -2621,6 +2621,24 @@ TEST_CASE("Map runtime routes authenticated local chat", "[map][map-runtime-sess
                                                  runtime.DrainPendingSessionSends(kFar).size() == 1 &&
                                                  runtime.DrainPendingSessionSends(kSender).empty();
 
+    std::optional<bahamut::protocol::SubPacket> emote = BuildPlayerChatPacket(
+        kSender, bahamut::protocol::map::kMessageTypeCustomEmote, "waves.");
+    BAHAMUT_REQUIRE(emote.has_value(), "custom emote packet should build");
+    bahamut::map::MapRuntimeResult            emoteResult = ProcessClientPacket(runtime, *emote);
+    std::vector<bahamut::protocol::SubPacket> nearEmote =
+        runtime.DrainPendingSessionSends(kNear);
+    const bool emoteRouted =
+        nearEmote.size() == 1 &&
+        HasOpcode(nearEmote[0], bahamut::protocol::MapServerOpcode::SendMessage) &&
+        nearEmote[0].header.sourceId == kSender &&
+        ReadUInt32At(nearEmote[0].payload, bahamut::protocol::map::kSendMessageTypeOffset) ==
+            bahamut::protocol::map::kMessageTypeCustomEmote &&
+        PayloadMatchesString(nearEmote[0], 0, "Aldric") &&
+        PayloadMatchesString(
+            nearEmote[0], bahamut::protocol::map::kSendMessageTextOffset, "waves.");
+    const bool emoteIsolated = runtime.DrainPendingSessionSends(kFar).empty() &&
+                               runtime.DrainPendingSessionSends(kSender).empty();
+
     std::optional<bahamut::protocol::SubPacket> command = BuildPlayerChatPacket(
         kSender, bahamut::protocol::map::kMessageTypeSay, "!missing");
     BAHAMUT_REQUIRE(command.has_value(), "GM command packet should build");
@@ -2634,6 +2652,8 @@ TEST_CASE("Map runtime routes authenticated local chat", "[map][map-runtime-sess
     BAHAMUT_REQUIRE(sayRouted, "say should use the authenticated sender and preserve UTF-8");
     BAHAMUT_REQUIRE(sayIsolated, "say should use authoritative AoI and avoid duplicate echo");
     BAHAMUT_REQUIRE((shoutResult.Succeeded() && shoutRouted), "shout should reach every other loaded session in the zone once");
+    BAHAMUT_REQUIRE((emoteResult.Succeeded() && emoteRouted), "custom emote should reach a nearby session with its type and text");
+    BAHAMUT_REQUIRE(emoteIsolated, "custom emote should use the say radius and avoid duplicate echo");
     BAHAMUT_REQUIRE(commandConsumed, "GM-prefixed chat should be consumed without broadcast");
 }
 
@@ -3467,7 +3487,7 @@ TEST_CASE("Production retainer bell composes presentation before its menu once",
     bahamut::map::SeededMapRuntime  runtime(zones, lua);
     runtime.SetRetainerRuntime(lookup.lookup);
     PrimeLoggedInRuntime(runtime);
-    const auto initialAck = BuildZoneInCompletePacket(0x100, 1, 0);
+    const auto initialAck = BuildZoneInCompletePacket(0x100, 1);
     REQUIRE(initialAck.has_value());
     REQUIRE(ProcessClientPacket(runtime, *initialAck).Succeeded());
     const auto start = BuildEventStartPacket(0x100, bell, bell, 0x410, 0x510, 3, "talkDefault", { 0x0F });
@@ -3504,7 +3524,7 @@ TEST_CASE("Production retainer bell composes presentation before its menu once",
     REQUIRE(session->currentSpawnedRetainer.has_value());
     const auto retainer = session->currentSpawnedRetainer->actorId;
     CHECK(session->sentRetainerSpawn);
-    const auto ack = BuildZoneInCompletePacket(0x100, 1, 0);
+    const auto ack = BuildZoneInCompletePacket(0x100, 1);
     REQUIRE(ack.has_value());
     const auto acknowledged = ProcessClientPacket(runtime, *ack);
     REQUIRE(acknowledged.Succeeded());

@@ -14,6 +14,7 @@ describe('chocobo caravan lifecycle', function()
     local nextActorId
     local nextRunId = 0
     local completionCalls
+    local steps
     local finished
     local publicWarps
 
@@ -34,6 +35,7 @@ describe('chocobo caravan lifecycle', function()
         enemies = {}
         nextActorId = 0x1000
         completionCalls = 0
+        steps = {}
         finished = 0
         publicWarps = 0
         local private = { name = bahamut.caravan.areaName }
@@ -60,10 +62,14 @@ describe('chocobo caravan lifecycle', function()
             runId = nextRunId,
             addMember = function() end,
             startContentGroup = function() end,
-            updateCaravan = function(self, initialize, finishTime, progress, movement, hpStatus)
+            updateCaravan = function(self, finishTime, progress, movement, hpStatus)
                 self.progress = progress
                 self.movement = movement
                 self.hpStatus = hpStatus
+            end,
+            setCaravanStep = function(_, step)
+                assert(finished == 0, 'a step must precede the area close')
+                steps[#steps + 1] = step
             end,
             completeCaravan = function(self, cargo, company, offset)
                 completionCalls = completionCalls + 1
@@ -127,6 +133,10 @@ describe('chocobo caravan lifecycle', function()
         content.onUpdate(player, area, director)
     end
 
+    local function sentSteps()
+        return table.concat(steps, ',')
+    end
+
     local function succeed()
         tick(8)
         enemies = {}
@@ -162,6 +172,7 @@ describe('chocobo caravan lifecycle', function()
         assert(completionCalls == 1 and finished == 1 and publicWarps == 1)
         tick(27)
         assert(completionCalls == 1 and finished == 1)
+        assert(sentSteps() == '40,70,80')
         assert(player.pendingCaravanCargo == 9)
     end)
 
@@ -235,8 +246,10 @@ describe('chocobo caravan lifecycle', function()
     end)
 
     it('fails when the caravan is destroyed before arrival', function()
+        tick(1)
         escort.hp = 0
         tick(24)
+        assert(sentSteps() == '40,70,90')
         assert(finished == 1 and completionCalls == 0)
         assert(player.pendingCaravanCargo == 0)
         assert(content:runOf(area) == nil)
@@ -245,15 +258,17 @@ describe('chocobo caravan lifecycle', function()
     it('times out even before the client arrives', function()
         area.warpComplete = false
         tick(299)
-        assert(finished == 0)
+        assert(finished == 0 and sentSteps() == '')
         tick(300)
         assert(finished == 1 and completionCalls == 0)
         assert(player.pendingCaravanCargo == 0)
     end)
 
     it('abandons without a reward and ignores repeated aborts', function()
+        tick(1)
         content.onAbort(player, area, director)
         content.onAbort(player, area, director)
+        assert(sentSteps() == '40,70')
         assert(finished == 1 and completionCalls == 0)
         assert(player.pendingCaravanCargo == 0)
     end)
@@ -272,9 +287,19 @@ describe('chocobo caravan lifecycle', function()
     end)
 
     it('fails on owner KO', function()
+        tick(0)
         player.dead = true
         tick(1)
         assert(finished == 1 and completionCalls == 0)
+        assert(sentSteps() == '40,70,90')
+    end)
+
+    it('sends no closing step when the owner has left the area', function()
+        tick(0)
+        player.getPrivateArea = function() return nil end
+        tick(1)
+        assert(finished == 1 and publicWarps == 0)
+        assert(sentSteps() == '40,70')
     end)
 
     it('keeps another run when a different area is destroyed', function()

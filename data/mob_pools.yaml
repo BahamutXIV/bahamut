@@ -8212,6 +8212,28 @@ pools:
     is_notorious: true
     detection_type: 1
     detection_range: 15
+  third_order_patriarch_zu_ga_106665:
+    id: 106665
+    actor_class_id: 2106665
+    mob_race_id: 1066
+    current_job: 22
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 0
+    client_class_path: /Chara/Npc/Monster/Gnole/GnoleThaumaturgePublicFortNM01
+    # HP, MP, attack and detection are CALIBRATION.
+    hp_override: 18540
+    mp_override: 928
+    attack_override: 40
+    is_hostile: true
+    is_notorious: true
+    detection_type: 1
+    detection_range: 15
   amalj_aa_grunt_32708:
     id: 132708
     actor_class_id: 2106537
@@ -15339,6 +15361,22 @@ pools:
     is_notorious: false
     detection_type: 4
     detection_range: 15
+  guildleve_calibration_2280103:
+    id: 20280103
+    actor_class_id: 2280103
+    current_job: 2
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 0
+    is_hostile: true
+    is_notorious: false
+    detection_type: 4
+    detection_range: 15
   guildleve_calibration_2280105:
     id: 20280105
     actor_class_id: 2280105
@@ -22080,4 +22118,38 @@ pools:
     is_hostile: true
     is_notorious: false
     detection_type: 1
+    detection_range: 15
+  guildleve_calibration_2202709:
+    id: 32124946
+    actor_class_id: 2202709
+    current_job: 2
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 0
+    client_class_path: /Chara/Npc/Monster/Flower/FlowerPoisonousStandard
+    is_hostile: true
+    is_notorious: false
+    detection_type: 4
+    detection_range: 15
+  guildleve_calibration_2203908:
+    id: 32124947
+    actor_class_id: 2203908
+    current_job: 2
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 0
+    client_class_path: /Chara/Npc/Monster/Bug/BugStandard
+    is_hostile: true
+    is_notorious: false
+    detection_type: 4
     detection_range: 15

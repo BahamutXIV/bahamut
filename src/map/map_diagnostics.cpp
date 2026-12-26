@@ -127,6 +127,8 @@ namespace bahamut::map
             return "LoginReady";
         case MapSessionAction::ZoneInComplete:
             return "ZoneInComplete";
+        case MapSessionAction::ZoneInStageReported:
+            return "ZoneInStageReported";
         case MapSessionAction::PositionUpdated:
             return "PositionUpdated";
         case MapSessionAction::PositionRejected:
@@ -147,6 +149,10 @@ namespace bahamut::map
             return "EventUpdated";
         case MapSessionAction::PushAdmissionRequested:
             return "PushAdmissionRequested";
+        case MapSessionAction::EventEndRequested:
+            return "EventEndRequested";
+        case MapSessionAction::CommandAdmissionRequested:
+            return "CommandAdmissionRequested";
         case MapSessionAction::EventKickRefused:
             return "EventKickRefused";
         case MapSessionAction::ActorWorkUpdated:

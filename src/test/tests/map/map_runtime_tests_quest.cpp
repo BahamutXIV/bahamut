@@ -1285,7 +1285,7 @@ TEST_CASE("Job change updates visible peer", "[map][map-runtime-quest]")
     for (const std::uint32_t id : std::array<std::uint32_t, 3>{ 0x300, 0x400, 0x500 })
     {
         PrimeSecondSession(dbInterface.db, runtime, id);
-        const auto arrived = BuildZoneInCompletePacket(id, 1, 0);
+        const auto arrived = BuildZoneInCompletePacket(id, 1);
         REQUIRE(arrived.has_value());
         REQUIRE(ProcessClientPacket(runtime, *arrived).Succeeded());
     }
@@ -3815,7 +3815,7 @@ TEST_CASE("Login runtime complete quest drains registered ENPC overlay", "[map][
     luaRuntime.runtimeActionHook = bahamut::map::MapLuaHookKind::OnZoneIn;
     luaRuntime.runtimeActions    = { completeQuest };
 
-    std::optional<bahamut::protocol::SubPacket> ack = BuildZoneInCompletePacket(0x100, 1, 0);
+    std::optional<bahamut::protocol::SubPacket> ack = BuildZoneInCompletePacket(0x100, 1);
     BAHAMUT_REQUIRE(ack.has_value(), "completeQuest enpc-drain ack packet should build");
     std::optional<std::vector<std::uint8_t>> ackBytes = MakeStream({ *ack });
     BAHAMUT_REQUIRE(ackBytes.has_value(), "completeQuest enpc-drain ack stream should build");

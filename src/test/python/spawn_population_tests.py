@@ -1348,6 +1348,7 @@ class DirectPopulationTests(unittest.TestCase):
             "central_shroud": (150396,),
             "west_shroud": (153394, 153395, 153396),
             "coerthas_eastern_lowlands": (145326, 145327),
+            "ughamaro_mines": (137235,),
         }
         for zone_name, spawn_ids in placed.items():
             zone = self.data["zones"][zone_name]
@@ -2046,6 +2047,7 @@ class ActorClassSeedTests(unittest.TestCase):
         1500431,
         1500432,
         1600107,
+        1600114,
         1600126,
     )
 
@@ -2072,8 +2074,8 @@ class ActorClassSeedTests(unittest.TestCase):
 
     def test_populace_classes_carry_both_talk_and_notice_conditions(self):
         ids = self.POPULACE_TALK_NOTICE_IDS
-        self.assertEqual(len(ids), 180)
-        self.assertEqual(len(set(ids)), 180)
+        self.assertEqual(len(ids), 181)
+        self.assertEqual(len(set(ids)), 181)
         actor_classes = {row[0]: row for row in _seed_rows("actor_class")}
         for actor_id in ids:
             with self.subTest(actor_id=actor_id):
@@ -2104,6 +2106,41 @@ class ActorClassSeedTests(unittest.TestCase):
                     ],
                 )
                 self.assertEqual(tuple(push_commands[actor_id]), (10011, 0, 10))
+
+
+class PlacedMerchantAndKeyHolderTests(unittest.TestCase):
+    """Field merchants are placed with a shop, and coffer keys have a dropper."""
+
+    def test_field_merchants_have_one_spawn_and_a_shop(self):
+        shop = (
+            ROOT / "scripts/actor_templates/populace/shop/PopulaceShopSalesman.lua"
+        ).read_text()
+        spawned = [row[1] for row in _seed_rows("actor_spawn_locations")]
+        for actor_id, name, pack in (
+            (1600114, "PAPAWAZU", 1005),
+            (1600126, "HAWU_BAJIHRI", 3008),
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(spawned.count(actor_id), 1)
+                self.assertIn(
+                    f"[bahamut.enpcClass.{name}] = {{ 281, -8, 0, {pack} }}", shop
+                )
+
+    def test_ughamaro_coffer_keys_drop_from_a_spawned_monster(self):
+        zone = load_yaml(ROOT / "data/zones/ughamaro_mines/mobs.yaml")
+        items = load_yaml(ROOT / "data/enums/item.yaml")["values"]
+        dropped = {
+            items[drop["item"]]
+            for spawn in zone["spawns"].values()
+            for drop in zone["templates"][spawn["template"]]["loot"]["drops"]
+        }
+        keys = {
+            coffer["key_item"]
+            for coffer in load_yaml(ROOT / "data/open_world_coffers.yaml")["coffers"]
+            if coffer["zone"] == 137 and coffer.get("key_item")
+        }
+        self.assertEqual(len(keys), 5)
+        self.assertLessEqual(keys, dropped)
 
 
 class GuildleveEnemyActorClassTests(unittest.TestCase):
@@ -2138,13 +2175,16 @@ class GuildleveEnemyActorClassTests(unittest.TestCase):
         for number, module in (
             ("008", "008_guildleve_enemy_actor_class_flags"),
             ("009", "009_guildleve_exact_name_actor_classes"),
+            ("021", "021_guildleve_highwayman_actor_class"),
         ):
             path = ROOT / f"tools/migrations/{module}.py"
             spec = importlib.util.spec_from_file_location(f"migration_{number}", path)
             migration = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(migration)
             paths = getattr(migration, "CLASS_PATHS", None) or {
-                class_id: migration.CLASS_PATH for class_id in migration.CLASS_IDS
+                class_id: migration.CLASS_PATH
+                for class_id in getattr(migration, "CLASS_IDS", None)
+                or (migration.CLASS_ID,)
             }
             for class_id, class_path in paths.items():
                 with self.subTest(migration=number, class_id=class_id):
@@ -2161,6 +2201,7 @@ class GuildleveEnemyActorClassTests(unittest.TestCase):
             2210701: "arges",
             2210702: "brontes",
             2280101: "amateur footpad",
+            2280103: "amateur highwayman",
             2280105: "amateur raider",
             2280147: "toadsquatter femomo",
             9111237: "leve dodo",

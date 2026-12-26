@@ -317,7 +317,7 @@ TEST_CASE("failed Lua batch forwards terminal trade cancel for another session",
         rows.push_back(bahamut::test::TestChar::Create(std::move(character)));
         REQUIRE(runtime.ProcessSessionBegin({ id, true }).Succeeded());
         const auto login = BuildLanguageCodePacket(id, 1);
-        const auto ack   = BuildZoneInCompletePacket(id, 1, 0);
+        const auto ack   = BuildZoneInCompletePacket(id, 1);
         REQUIRE(login.has_value());
         REQUIRE(ack.has_value());
         REQUIRE(ProcessClientPacket(runtime, *login).Succeeded());
@@ -398,6 +398,7 @@ TEST_CASE("trade tray answers a refused selection with cantset and keeps polling
         Own,
         PeerReference,
         SynthesisClaim,
+        Damaged,
     };
 
     const auto carries = [](const std::vector<bahamut::protocol::SubPacket>& sends, std::string_view text)
@@ -417,8 +418,13 @@ TEST_CASE("trade tray answers a refused selection with cantset and keeps polling
 
     for (const auto& selection : selections)
     {
-        for (const auto source : { Source::Own, Source::PeerReference, Source::SynthesisClaim })
+        for (const auto source : { Source::Own, Source::PeerReference, Source::SynthesisClaim, Source::Damaged })
         {
+            // Gil has no condition.
+            if (source == Source::Damaged && selection.operation != 3)
+            {
+                continue;
+            }
             INFO("operation " << selection.operation << " source " << static_cast<int>(source));
             auto owner     = MakeCharacterWithTwoNormalItems();
             owner.playTime = 1;
@@ -430,9 +436,21 @@ TEST_CASE("trade tray answers a refused selection with cantset and keeps polling
                     package.items.push_back({ 7001, 1000001, 100, 1 });
                 }
             }
-            auto other                       = owner;
-            other.id                         = peerId;
-            other.name                       = "ItemRefTradePeer";
+            auto other = owner;
+            other.id   = peerId;
+            other.name = "ItemRefTradePeer";
+            std::vector<bahamut::map::MapLuaItemEntry> catalog;
+            if (source == Source::Damaged)
+            {
+                for (auto& package : owner.itemPackages)
+                {
+                    if (package.packageId == bahamut::map::kCharacterItemPackageNormal)
+                    {
+                        package.items[0].modifiers = bahamut::map::CharacterItemModifiers{ .durability = 50 };
+                    }
+                }
+                catalog.push_back({ .itemId = 6001, .durability = 100 });
+            }
             auto                    ownerRow = bahamut::test::TestChar::Create(owner);
             auto                    otherRow = bahamut::test::TestChar::Create(other);
             auto                    zones    = MakeZoneRegistry();
@@ -441,7 +459,7 @@ TEST_CASE("trade tray answers a refused selection with cantset and keeps polling
                 std::vector<bahamut::map::StaticActorEntry>{ { command, "TradeExecuteCommand", bahamut::map::StaticActorKind::Command } });
             REQUIRE(actors.Succeeded());
             bahamut::lua::LuaHost           host(lua_fixture::ProjectScriptsRoot());
-            bahamut::map::LuaHostMapRuntime lua(host, bahamut::map::BuildMapLuaStaticActorEntries(actors.actors), {});
+            bahamut::map::LuaHostMapRuntime lua(host, bahamut::map::BuildMapLuaStaticActorEntries(actors.actors), {}, catalog);
             bahamut::map::SeededMapRuntime  runtime(zones, lua);
             REQUIRE(EstablishPeerVisibilityPair(runtime, 0x100, peerId));
             REQUIRE(runtime.Inventory().StartTradeTransaction(0x8000000000000042ULL, 0x100, peerId).Succeeded());
@@ -499,6 +517,7 @@ TEST_CASE("trade tray answers a refused selection with cantset and keeps polling
             CHECK(answered.Succeeded());
             CHECK(carries(answered.clientSends, "processTradeCommandReply"));
             CHECK(carries(answered.clientSends, "cantset") == (source != Source::Own));
+            CHECK(bahamut::test::CountGameMessages(answered.clientSends, 25199) == (source == Source::Damaged ? 1U : 0U));
 
             const auto trade = runtime.Inventory().GetTradeTransaction(0x100);
             REQUIRE(trade.has_value());

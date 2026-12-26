@@ -179,6 +179,10 @@ owner's client when the run starts, ahead of the notice kick that names it, and
 to each member as it joins. Its removal reaches the owner when the area
 finishes and each member when it leaves the run.
 
+The Director's event watches for the run's result. A client that refuses the
+notice kick opens no event, so the server calls the Director's `onNoticeRefused`
+hook, which starts the same watcher without one.
+
 The notice kick carries false as its first Boolean. A true flag stages a client
 Notice target and the client refuses commands while it is set. The Director's
 event runs no client function and stays open for the whole run, so nothing
@@ -213,6 +217,8 @@ classes of the same names. The class paths and property flags of these classes
 are CALIBRATION: each takes the path of a sibling class of its family and the
 guildleve enemy flags, and the migration `009_guildleve_exact_name_actor_classes`
 carries them into an existing database.
+The amateur highwayman (leve 10863) takes the same CALIBRATION through
+`021_guildleve_highwayman_actor_class`.
 A leve with an aim that has no usable class of that name is held back whole by
 `held_back: true` in its placement. The publisher never offers a held back
 leve, the GM `accept` and `start` verbs and the camp refuse it, and the native
@@ -374,6 +380,15 @@ leves of catalog objective 10081 send `roundNumber` and `roundNumberMax`, the
 locations reached and their total. The Director class and the counted values are
 inferences from the row layout, and no retail capture covers the row.
 
+`PrivateGLBattleHuntNormal` adds a fifth row that shows the item of label index
+4 and `searchNumber`
+(`xivl-client-scripts:docs/guildleve-objective-rows-by-director.md`, Row 5).
+Guildleves 10929 and 11729 have a supply without a content command, whose
+charge opens the search points, and their catalog rows carry that item. They
+run on this Director and send the held charges, starting at 0. The Director
+class (`xivl-client-data:docs/guildleve-objective-columns.md`, Inferred layout
+fit) and the counted value are inferences, and no retail capture covers the row.
+
 ## Active-run menu
 
 Choosing a star level at the camp creates the Director at that level. Each
@@ -530,6 +545,16 @@ The positional client contract is
 `xivl-client-scripts:docs/guildleve-journal-lifecycle.md`, "Type-1 detail payload",
 and `xivl-client-scripts:docs/quest-event-client-contracts.md:958-968`.
 
+The Journal's history button sends `commandRequest('glHist')` alone. The 0x0133
+reply is `requestedData, glHist, 0, id1, ..., id8`. The client drops the value
+after the tag and fills its eight buttons from the ids, with 0 for an empty one
+(`xivl-client-scripts:docs/guildleve-history-window-contract.md`, Reply route).
+`player:getGuildleveHistoryIds()` lists the Failed and claimed Completed
+entries in journal slot order, the same entries the publisher's history bonus
+counts. Listing those entries in that order is an inference, since the client
+fixes neither. Local leve ids are left out of the reply. The client can draw
+ids above 120000, but no evidence shows whether retail history held them.
+
 `startGuildleve`, objective progress, `endGuildleve`, and `abandonGuildleve`
 resolve the exact character, slot, Guildleve identity, and attempt under a
 database lock before projecting the change. Progress cannot decrease or exceed
@@ -565,15 +590,19 @@ same source owner. Its three non-item stages preserve zero catalog aims.
 Only the complete ordered prefix can save the terminal result.
 
 
-Guildleve 10863 uses the calibrated `collect` placement through
-the same owned Populace caller and ordered stage prefix. Each of its three
-stages adds one isolated Bent Silver Ingot instance in the journal transaction.
-Replayed stages read that saved prefix and inventory snapshot. The stage
-receipt retains the exact item instance and quantity through terminal save.
-Reward claim, failure and interrupted-attempt admission consume only those
-outputs. A lost reply holds inventory operations until native reload applies
-the saved snapshot. Lua creates the sources and signals the saved
-result. It does not grant stage items.
+The `collect` mode runs through the same owned Populace caller and ordered
+stage prefix, and each stage adds one isolated item instance in the journal
+transaction. Replayed stages read that saved prefix and inventory snapshot. The
+stage receipt retains the exact item instance and quantity through terminal
+save. Reward claim, failure and interrupted-attempt admission consume only
+those outputs. A lost reply holds inventory operations until native reload
+applies the saved snapshot. Lua creates the sources and signals the saved
+result. It does not grant stage items. No shipped placement uses this mode, and
+its tests run on fixture placements.
+
+Guildleves 10863, 10864 and 11643 use `kill_for_items` with the enemy parties
+of the objective text. The drop chance, the positions and the beetle class are
+CALIBRATION.
 
 ## Regional publisher menu
 
@@ -875,7 +904,7 @@ slots, targets, circles and Horizon camp route.
 
 The Drybone Battlecraft set has 15 explicit definitions in Eastern Thanalan.
 Guildleves 11641, 11642 and 11644-11655 use owned roster clear. Guildleve
-11643 uses four ordered Floatstone collection sources. All rows retain their
+11643 uses exact roster item acquisition. All rows retain their
 four aim slots, targets, circles and Drybone camp route.
 
 Fourteen Camp Tranquil Battlecraft definitions use their authored South Shroud

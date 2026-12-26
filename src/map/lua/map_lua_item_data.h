@@ -70,12 +70,19 @@ struct MapLuaItemEntry
     // Equipment columns 77/78, worn only at high quality.
     std::int32_t hqParameterId    = -1;
     std::int32_t hqParameterValue = 0;
+    // Equipment columns 71-74: a set or Sanction condition and the stat it grants.
+    std::int32_t conditionId               = -1;
+    std::int32_t conditionValue            = 0;
+    std::int32_t conditionalParameterId    = -1;
+    std::int32_t conditionalParameterValue = 0;
     // Only the six worn append pairs; condition, special and HQ pairs are separate.
     std::array<std::int32_t, 6> wornParameterIds{ -1, -1, -1, -1, -1, -1 };
     std::array<std::int32_t, 6> wornParameterValues{};
     std::int32_t                kind             = 0;
     std::int32_t                materializeTable = 0;
     std::int32_t                materiaRowId     = 0;
+    // Equipment column 138, the meld permission.
+    bool materiaBindPermission = false;
     // weapon.ammo_virtual_damage_power: the ammunition damage a bow adds to a
     // weaponskill. Zero for every other item.
     std::uint16_t ammoVirtualDamagePower = 0;

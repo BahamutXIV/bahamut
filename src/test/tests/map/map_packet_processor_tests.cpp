@@ -339,10 +339,10 @@ std::optional<bahamut::protocol::SubPacket> BuildLanguageCodePacket(
 std::optional<bahamut::protocol::SubPacket> BuildZoneInCompletePacket(
     std::uint32_t sessionId,
     std::uint32_t timestamp,
-    std::uint32_t unknown)
+    std::uint32_t arrivalValue = 0xFFFFFFFFU)
 {
     bahamut::protocol::ByteWriter payload(8);
-    if (!payload.WriteUInt32(timestamp) || !payload.WriteUInt32(unknown))
+    if (!payload.WriteUInt32(timestamp) || !payload.WriteUInt32(arrivalValue))
     {
         return std::nullopt;
     }
@@ -1195,7 +1195,7 @@ TEST_CASE("Map packet processor marks the session for a forwarded zone-in comple
     bahamut::map::ZoneRegistry                  zoneRegistry     = MakeZoneRegistry();
     bahamut::ipc::SessionBegin                  begin{ 0x100, true };
     std::optional<bahamut::protocol::SubPacket> zoneInComplete =
-        BuildZoneInCompletePacket(0x100, 0x11223344, 0xFFFFFFFE);
+        BuildZoneInCompletePacket(0x100, 0x11223344);
 
     BAHAMUT_REQUIRE(zoneInComplete.has_value(), "map processor zone-in complete packets should build");
 
@@ -1232,9 +1232,9 @@ TEST_CASE("Map packet processor stays silent on a repeated zone-in complete afte
     bahamut::ipc::SessionBegin                  begin{ 0x100, true };
     std::optional<bahamut::protocol::SubPacket> login = BuildLanguageCodePacket(0x100, 1);
     std::optional<bahamut::protocol::SubPacket> firstZoneInComplete =
-        BuildZoneInCompletePacket(0x100, 0x11223344, 0xFFFFFFFE);
+        BuildZoneInCompletePacket(0x100, 0x11223344);
     std::optional<bahamut::protocol::SubPacket> secondZoneInComplete =
-        BuildZoneInCompletePacket(0x100, 0x55667788, 0x0000010A);
+        BuildZoneInCompletePacket(0x100, 0x55667788, 0x0000010AU);
 
     BAHAMUT_REQUIRE((login.has_value() && firstZoneInComplete.has_value() && secondZoneInComplete.has_value()), "map processor repeated zone-in complete packets should build");
 
@@ -1255,12 +1255,12 @@ TEST_CASE("Map packet processor stays silent on a repeated zone-in complete afte
 
     BAHAMUT_REQUIRE(result.events[0].action == bahamut::map::MapSessionAction::LoginReady, "map processor repeated zone-in complete setup should reach login ready");
     BAHAMUT_REQUIRE(result.events[1].action == bahamut::map::MapSessionAction::ZoneInComplete, "map processor first repeated zone-in complete should report zone-in-complete");
-    BAHAMUT_REQUIRE(result.events[2].action == bahamut::map::MapSessionAction::ZoneInComplete, "map processor second repeated zone-in complete should report zone-in-complete");
+    BAHAMUT_REQUIRE(result.events[2].action == bahamut::map::MapSessionAction::ZoneInStageReported, "map processor later stage report should not complete the arrival again");
     BAHAMUT_REQUIRE(result.backendSends.empty(), "map processor repeated zone-in complete should not send backend packets");
     BAHAMUT_REQUIRE(result.clientSends.empty(), "map processor repeated zone-in complete should not send client packets");
     BAHAMUT_REQUIRE((session != nullptr && session->loginReady), "map processor repeated zone-in complete should preserve login-ready state");
     BAHAMUT_REQUIRE((session != nullptr && session->zoneInComplete), "map processor repeated zone-in complete should keep completion state");
-    BAHAMUT_REQUIRE((session != nullptr && session->zoneInCompleteTimestamp == 0x55667788), "map processor repeated zone-in complete should keep latest timestamp");
+    BAHAMUT_REQUIRE((session != nullptr && session->zoneInCompleteTimestamp == 0x11223344), "map processor stage report should not replace the arrival timestamp");
 }
 
 TEST_CASE("Map packet processor marks the session for a forwarded position update", "[map][map-packet-processor]")
@@ -2076,7 +2076,7 @@ TEST_CASE("Map packet processor post-zone smoke boundary matches the no-response
     bahamut::map::ZoneRegistry                  zoneRegistry     = MakeZoneRegistry();
     bahamut::ipc::SessionBegin                  begin{ 0x100, true };
     std::optional<bahamut::protocol::SubPacket> zoneInComplete =
-        BuildZoneInCompletePacket(0x100, 0x6A0565BB, 0x0000010A);
+        BuildZoneInCompletePacket(0x100, 0x6A0565BB);
     std::optional<bahamut::protocol::SubPacket> blacklistRequest =
         BuildBlacklistRequestPacket(0x100);
     std::optional<bahamut::protocol::SubPacket> ping1 =

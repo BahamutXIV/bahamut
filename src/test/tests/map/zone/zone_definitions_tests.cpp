@@ -18,7 +18,7 @@ using bahamut::db::testing::Row;
 using bahamut::db::testing::ScopedFakeDatabase;
 
 const std::vector<std::string> kColumns = {
-    "id", "zone_name", "place_name", "region_id", "class_path", "day_music", "night_music", "battle_music", "is_isolated", "is_inn", "can_ride_chocobo", "can_stealth", "is_instance_raid", "load_nav_mesh"
+    "id", "zone_name", "place_name", "region_id", "class_path", "day_music", "night_music", "battle_music", "is_isolated", "is_inn", "can_ride_chocobo", "can_stealth", "is_instance_raid", "load_nav_mesh", "is_ward"
 };
 
 bahamut::ZoneEndpoint MakeBindEndpoint()
@@ -47,6 +47,7 @@ Row MakeZoneDefinitionRow(
         static_cast<std::int64_t>(1),
         static_cast<std::int64_t>(0),
         static_cast<std::int64_t>(1),
+        static_cast<std::int64_t>(0),
         static_cast<std::int64_t>(0)
     };
 }

@@ -89,6 +89,16 @@ struct PlayerEquipmentBonuses
     std::int32_t gathering           = 0;
     std::int32_t output              = 0;
     std::int32_t perception          = 0;
+
+    std::int32_t criticalHitEvasion      = 0;
+    std::int32_t criticalHitAttackPower  = 0;
+    std::int32_t criticalHitResilience   = 0;
+    std::int32_t enhancementMagicPotency = 0;
+    std::int32_t enfeeblingMagicPotency  = 0;
+    std::int32_t magicCritPotency        = 0;
+    std::int32_t parry                   = 0;
+    std::int32_t blockRate               = 0;
+    std::int32_t storeTp                 = 0;
 };
 
 // Flat values of the passive stat traits the active base class holds.

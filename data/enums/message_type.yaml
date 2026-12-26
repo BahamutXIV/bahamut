@@ -18,6 +18,7 @@ values:
   SHOUT: Shout
   TELL: Tell
   PARTY: Party
+  CUSTOM_EMOTE: CustomEmote
   GENERAL_INFO: GeneralInfo
   SYSTEM: System
   SYSTEM_ERROR: SystemError
@@ -34,7 +35,6 @@ lua_only:
   SAY_SPAM: 22
   SHOUT_SPAM: 23
   TELL_SPAM: 24
-  CUSTOM_EMOTE: 25
   EMOTE_SPAM: 26
   STANDARD_EMOTE: 27
   URGENT_MESSAGE: 28

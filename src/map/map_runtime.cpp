@@ -782,6 +782,10 @@ MapRuntimeResult MapRuntime::ProcessClientSubPacket(const protocol::SubPacket& s
                                       (command == gathering::kCommandMine || command == gathering::kCommandLog ||
                                        command == gathering::kCommandQuarry || command == gathering::kCommandHarvest);
             const auto start        = protocol::map::ParseEventStartPacket(subPacket);
+            // An end request is not a second start, so it is never refused as one.
+            const bool startsEvent = start.Succeeded() &&
+                                     start.packet->eventType != protocol::map::kCommandEndRequestEventType &&
+                                     start.packet->eventType != protocol::map::kEventEndRequestEventType;
             // One open gathering minigame owns the client event channel. Refuse before any state changes so
             // the minigame keeps its wait and session; the refused event never becomes current.
             const auto refuseWhileParked = [&](std::string_view reason, bool announce)
@@ -797,8 +801,12 @@ MapRuntimeResult MapRuntime::ProcessClientSubPacket(const protocol::SubPacket& s
                         plan.clientSends.push_back(std::move(*refusal));
                     }
                 }
+                // A staged start stays pending until selector 3 removes it.
+                // xivl-decomp:docs/event/server-order-talk-admission.md#endevent-selector
+                const bool         staged   = start.packet->eventType >= 50U && start.packet->eventType <= 55U;
+                const std::uint8_t selector = staged ? std::uint8_t{ 3 } : std::uint8_t{ 0 };
                 if (auto end = protocol::map::BuildEndEventPacket(
-                        session->ActorId(), start.packet->ownerActorId, start.packet->eventName, start.packet->eventType))
+                        session->ActorId(), start.packet->ownerActorId, start.packet->eventName, start.packet->eventType, 0, selector))
                 {
                     plan.clientSends.push_back(std::move(*end));
                 }
@@ -806,14 +814,14 @@ MapRuntimeResult MapRuntime::ProcessClientSubPacket(const protocol::SubPacket& s
                 return RunPacketResult(WrapSessionPlan(session->sessionId, std::move(plan)), session->sessionId);
             };
             // Synthesis also parks a commandJudgeMode; only a gathering minigame refuses a second one.
-            if (!IsCraftCommandOwner(static_cast<std::uint32_t>(owner)) && start.Succeeded() &&
+            if (!IsCraftCommandOwner(static_cast<std::uint32_t>(owner)) && startsEvent &&
                 start.packet->eventName == "commandJudgeMode" &&
                 IsCommandStaticActorOwner(start.packet->ownerActorId) &&
                 !session->eventCoroutineWait->expectedEventStart.has_value())
             {
                 return refuseWhileParked("minigameOpen", true);
             }
-            if (landMinigame && start.Succeeded() && IsPlaceDrivenOwner(start.packet->ownerActorId) &&
+            if (landMinigame && startsEvent && IsPlaceDrivenOwner(start.packet->ownerActorId) &&
                 start.packet->eventName == "commandRequest" && start.packet->triggerActorId == session->ActorId())
             {
                 const auto request      = DecodeLuaParams(start.packet->encodedLuaParams);
@@ -3481,6 +3489,11 @@ bool MapRuntime::ApplyLuaIntent(
         return ApplyPushAdmission(result, event.sessionId);
     }
 
+    if (intent == MapRuntimeIntent::OnEventEndRequested)
+    {
+        return ApplyEventEndRequest(result, event.sessionId);
+    }
+
     return true;
 }
 
@@ -5024,6 +5037,7 @@ bool MapRuntime::ApplyLuaRuntimeAction(
                 *encodedLuaParams);
         case MapLuaRuntimeActionKind::DirectorUpdateCaravan:
         case MapLuaRuntimeActionKind::DirectorCompleteCaravan:
+        case MapLuaRuntimeActionKind::DirectorSetCaravanStep:
         case MapLuaRuntimeActionKind::PlayerClaimCaravanReward:
             return ApplyLuaCaravan(result, status, action);
         case MapLuaRuntimeActionKind::PlayerReleaseCofferLoot:

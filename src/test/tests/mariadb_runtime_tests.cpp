@@ -679,7 +679,7 @@ TEST_CASE("Database ambient mob projection retains class paths and init params",
 
     const bahamut::map::AmbientMobRow* chigoe = findRow(128232);
     const bahamut::map::AmbientMobRow* sprite = findRow(128255);
-    BAHAMUT_REQUIRE(result.rows.size() == 7169U, "database ambient query should return the selected source population");
+    BAHAMUT_REQUIRE(result.rows.size() == 7170U, "database ambient query should return the selected source population");
     BAHAMUT_REQUIRE((chigoe != nullptr && sprite != nullptr), "database ambient query should return the selected Lower La Noscea rows");
 
     constexpr std::string_view kChigoeStandard =

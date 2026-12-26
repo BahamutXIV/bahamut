@@ -102,7 +102,7 @@ void EnqueueCharsetProbe(FakeDatabase& db)
 
 const std::vector<std::string> kServerZoneColumns     = { "id", "server_ip", "server_port" };
 const std::vector<std::string> kZoneDefinitionColumns = {
-    "id", "zone_name", "place_name", "region_id", "class_path", "day_music", "night_music", "battle_music", "is_isolated", "is_inn", "can_ride_chocobo", "can_stealth", "is_instance_raid", "load_nav_mesh"
+    "id", "zone_name", "place_name", "region_id", "class_path", "day_music", "night_music", "battle_music", "is_isolated", "is_inn", "can_ride_chocobo", "can_stealth", "is_instance_raid", "load_nav_mesh", "is_ward"
 };
 const std::vector<std::string> kZonePrivateAreaColumns = {
     "id", "parent_zone_id", "class_path", "private_area_name", "private_area_type", "day_music", "night_music", "battle_music"
@@ -384,7 +384,7 @@ Row MakeZoneDefinitionRow(
     std::string   classPath)
 {
     return Row{
-        static_cast<std::int64_t>(id), std::move(zoneName), std::string(), static_cast<std::int64_t>(regionId), std::move(classPath), static_cast<std::int64_t>(60), static_cast<std::int64_t>(61), static_cast<std::int64_t>(21), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(1), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0)
+        static_cast<std::int64_t>(id), std::move(zoneName), std::string(), static_cast<std::int64_t>(regionId), std::move(classPath), static_cast<std::int64_t>(60), static_cast<std::int64_t>(61), static_cast<std::int64_t>(21), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(1), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0), static_cast<std::int64_t>(0)
     };
 }
 
@@ -942,7 +942,7 @@ TEST_CASE("Selected mob rows load with level bounds", "[map][map-engine-db-init]
 {
     const bahamut::map::data::Population population = bahamut::map::data::LoadMobPopulation(bahamut::test::ProductionMapStaticData()->items);
     const auto                           loaded     = bahamut::map::QueryAmbientMobs{ population }.GetAmbientMobRows();
-    BAHAMUT_REQUIRE((loaded.Succeeded() && loaded.rows.size() == 7169U), "the selected ambient mob set should load without row loss");
+    BAHAMUT_REQUIRE((loaded.Succeeded() && loaded.rows.size() == 7170U), "the selected ambient mob set should load without row loss");
     const auto spawns = bahamut::map::BuildAmbientMobSpawns(
         loaded.rows, {}, bahamut::test::ProductionZoneRegistry());
     BAHAMUT_REQUIRE(spawns.size() == loaded.rows.size(), "every selected ambient row should project to a runtime spawn");

@@ -114,16 +114,17 @@ namespace
     }
 
     MapLuaItemEntry entry;
-    entry.itemId           = rset.Get<std::uint32_t>("item_id");
-    entry.name             = rset.Get<std::string>("name");
-    entry.category         = rset.Get<std::string>("category");
-    entry.maxStack         = rset.Get<std::uint32_t>("max_stack");
-    entry.sellPrice        = *sellPrice;
-    entry.rarity           = readOptionalInt32(rset, "rarity");
-    entry.mainSkill        = *mainSkill;
-    entry.kind             = *kind;
-    entry.materializeTable = readOptionalInt32(rset, "materialize_table");
-    entry.materiaRowId     = readOptionalInt32(rset, "materia_row_id");
+    entry.itemId                = rset.Get<std::uint32_t>("item_id");
+    entry.name                  = rset.Get<std::string>("name");
+    entry.category              = rset.Get<std::string>("category");
+    entry.maxStack              = rset.Get<std::uint32_t>("max_stack");
+    entry.sellPrice             = *sellPrice;
+    entry.rarity                = readOptionalInt32(rset, "rarity");
+    entry.mainSkill             = *mainSkill;
+    entry.kind                  = *kind;
+    entry.materializeTable      = readOptionalInt32(rset, "materialize_table");
+    entry.materiaRowId          = readOptionalInt32(rset, "materia_row_id");
+    entry.materiaBindPermission = readOptionalInt32(rset, "materia_bind_permission") != 0;
     if (rset.ColumnCount() > 7U)
     {
         if (std::optional<std::uint16_t> damagePower = readUInt16(rset, "damage_power"))
@@ -216,6 +217,13 @@ namespace
     entry.isUseable             = readOptionalInt32(rset, "is_usable") != 0;
     entry.effectDurationSeconds = static_cast<std::uint32_t>(std::max(0, readRoundedInt32(rset, "effect_duration")));
     entry.recastSeconds         = static_cast<std::uint32_t>(std::max(0, readRoundedInt32(rset, "recast_time")));
+    if (HasColumn(rset, "param_bonus_type1"))
+    {
+        entry.conditionId               = readInt32(rset, "param_bonus_type1").value_or(-1);
+        entry.conditionValue            = readInt32(rset, "param_bonus_value1").value_or(0);
+        entry.conditionalParameterId    = readInt32(rset, "param_bonus_type2").value_or(-1);
+        entry.conditionalParameterValue = readInt32(rset, "param_bonus_value2").value_or(0);
+    }
     if (HasColumn(rset, "param_bonus_type4"))
     {
         entry.hqParameterId    = readInt32(rset, "param_bonus_type4").value_or(-1);

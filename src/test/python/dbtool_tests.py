@@ -3179,6 +3179,69 @@ class DbToolTests(unittest.TestCase):
             dict(database.execute("SELECT * FROM actions")), {27232: 0, 27273: 0.75}
         )
 
+    def test_throw_command_migration_inserts_the_seed_row_once(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "035_throw_command.py"
+        )
+
+        class _Cursor:
+            def __init__(self, rows: dict[int, dict]) -> None:
+                self.rows = rows
+                self.row = None
+                self.inserts = 0
+
+            def execute(self, query: str, params=()) -> None:
+                if "information_schema" in query:
+                    self.row = (1,)
+                elif query.startswith("INSERT"):
+                    columns = re.findall(r"`(\w+)`", query.split("VALUES")[0])[1:]
+                    row = dict(zip(columns, params, strict=True))
+                    self.rows[row["id"]] = row
+                    self.inserts += 1
+                else:
+                    self.row = (1,) if params[0] in self.rows else None
+
+            def fetchone(self):
+                return self.row
+
+        sql = (REPO_ROOT / "sql" / "actions.sql").read_text(encoding="utf-8")
+        columns = re.findall(
+            r"^\s*`(\w+)`",
+            sql.split("CREATE TABLE IF NOT EXISTS `actions` (")[1].split(") ENGINE=")[
+                0
+            ],
+            re.M,
+        )
+        variables = dict(re.findall(r"^SET (@\w+) = ([^;]+);", sql, re.M))
+        line = next(
+            line
+            for line in sql.splitlines()
+            if line.startswith("INSERT INTO `actions` VALUES (22113,")
+        )
+        values = line.split("VALUES (", 1)[1].rsplit(");", 1)[0].split(", ")
+        seed = {
+            column: variables.get(value, value).strip("'")
+            for column, value in zip(columns, values, strict=True)
+        }
+
+        cursor = _Cursor({})
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        inserted = cursor.rows[22113]
+        self.assertEqual(list(inserted), columns)
+        self.assertEqual({k: str(v) for k, v in inserted.items()}, seed)
+        self.assertFalse(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertEqual(cursor.inserts, 1)
+
+        existing = {"id": 22113, "name": "operator_row"}
+        cursor = _Cursor({22113: dict(existing)})
+        self.assertFalse(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertEqual(cursor.rows[22113], existing)
+        self.assertEqual(cursor.inserts, 0)
+
     def test_load_migration_module_requires_all_four_functions(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / "001_partial.py"

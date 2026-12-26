@@ -1084,6 +1084,24 @@ describe('action globals', function()
         assert(shot == 207, 'a Lv50 Light Shot should deal the 207 auto-attack swing, got ' .. tostring(shot))
     end)
 
+    it('Throw swings the dispatched throwing weapon and pushes one row', function()
+        local function throw(damagePower)
+            return swing('scripts/actions/abilities/throw.lua',
+                { commandId = 22113, sourceWeaponDamagePower = damagePower, sourceWeaponDelayMs = 4000 })
+        end
+
+        local weak, strong = throw(5), throw(61)
+        assert(weak > 0 and strong > weak,
+            'Throw should scale with the thrown weapon, got ' .. tostring(weak) .. ' and ' .. tostring(strong))
+
+        local actions, env = loadActions({ 0.99 })
+        local module = loadCommand(env, 'scripts/actions/abilities/throw.lua')
+        local source, calls = makeSource()
+        actions.run(module, source, makeTarget(), weaponCommand(8, 50,
+            { commandId = 22113, sourceWeaponDamagePower = 61, sourceWeaponDelayMs = 4000 }))
+        assert(#calls == 1 and calls[1][3] == 0, 'a missed Throw should push one 0 row')
+    end)
+
     it('Shoulder Tackle hits like a weaponskill at the reference potency', function()
         local hated = { enmityContainer = { addBaseEnmity = function() end } }
         local tackle = swing('scripts/actions/abilities/shoulder_tackle.lua',

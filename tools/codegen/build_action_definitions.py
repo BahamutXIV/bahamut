@@ -73,6 +73,7 @@ LEAF_METADATA = {
     "partyEnmity": {"true": "true"},
     "comboHalvesCast": {"true": "true"},
     "manualShot": {"true": "true"},
+    "throwingWeapon": {"true": "true"},
     "selfEnmityCut": {},
     "activationEnmity": {},
 }

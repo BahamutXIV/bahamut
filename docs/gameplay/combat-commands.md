@@ -433,6 +433,7 @@ members and names no action id.
 | `partyEnmity` | `true` | `addBaseEnmity` aimed at a player holder adds the amount (scaled by the caster's enmity medicine) to the caster on each living hostile mob whose list already holds that holder. Rampart. |
 | `comboHalvesCast` | `true` | A combo follow-up casts in half the time. Fira and Firaga. |
 | `manualShot` | `true` | The command needs the equipped bow and its arrows at cast and again at result. Light Shot and Heavy Shot. |
+| `throwingWeapon` | `true` | The command needs the equipped throwing weapon at cast and again at result, takes its damage power and delay, and does not use it up. Throw. |
 | `selfEnmityCut` | integer 1 to 65535 | The command removes this much of the caster's enmity from every living mob in scope that tracks the caster; an entry stops at zero. Chameleon and Elusive Jump. |
 | `activationEnmity` | integer 1 to 65535 | The command adds this much flat enmity, split evenly across the mobs engaged with the caster. Hallowed Ground. |
 | `hostileMobAtFoe` | `true` | Spells only. A hostile mob casts the leaf at its foe; players and allied mobs keep the row's target. Absorb ATK and Blizzara. |
@@ -718,6 +719,21 @@ amount. A miss pushes 0.
 Every Disciple of the Hand and Land holds it from level 1, as a command of
 their own class rather than an additional action, and character creation
 places it on the action bar after the class's other starting commands.
+
+Throw (22113) is held by every class from level 1, as a command of their own
+class rather than an additional action. Character creation does not place it on
+the action bar. It needs a weapon with damage power in the throwing slot
+(equipment slot 4). Without one the request is refused with text 32554,
+"You do not have the proper item equipped.", and no recast starts.
+If the weapon is gone when the command resolves, it is cancelled with no result
+row and no recast. Range is 8 yalms, the recast is 5 s and the command needs a
+drawn weapon and a hostile target in front.
+
+The damage is a CALIBRATION: the auto-attack formula at potency 100 with the
+thrown weapon's damage power and delay, including its high-quality and
+condition scaling. The main hand contributes no weapon damage. That the
+throwing weapon is not used up is also a CALIBRATION. The animation is Stone
+Throw's, as a placeholder.
 
 Sleepga (27317) resolves like Sleep on each target in its radius-8 circle: a
 magic resist roll, then Sleep (228001) for 60 s at the row's 0.9 chance.

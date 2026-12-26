@@ -95,6 +95,10 @@ public:
         {
             return false;
         }
+        if (commandId == kThrowCommandId && classId != kNoClassId)
+        {
+            return true;
+        }
         // Its actions row names no single class.
         if (commandId == kStoneThrowCommandId && IsDiscipleOfHandOrLand(classId))
         {

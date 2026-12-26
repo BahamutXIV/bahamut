@@ -5,12 +5,15 @@
 #include "actor/player_init.h"
 #include "battle/battle_command_request.h"
 #include "battle/body_radius.h"
+#include "battle/combat_status.h"
 #include "battle/spell_interruption.h"
+#include "common/class_id.h"
 #include "data/enums/command.h"
 #include "data/enums/status_effect.h"
 #include "harness/require.h"
 #include "harness/starter_actions.h"
 #include "harness/test_game_messages.h"
+#include "inventory/equipment_effect.h"
 #include "inventory/item_persistence.h"
 #include "lua/items.h"
 #include "map/map_runtime_movement.h"
@@ -10001,4 +10004,258 @@ TEST_CASE("Physical result rows carry the hit direction as text param", "[map][m
     heal.hitDirection = 4U;
     bahamut::map::PopulateHealFields(heal, true);
     CHECK(heal.param == 0U);
+}
+
+namespace
+{
+
+constexpr auto          kThrowId  = static_cast<std::uint16_t>(bahamut::kThrowCommandId);
+constexpr std::uint32_t kStoneId  = 3910001U;
+constexpr std::uint32_t kMainBow  = 4070001U;
+constexpr std::uint64_t kStoneRow = 9103U;
+
+// The strong bow stays in the main hand and a 5-damage stone goes in the throwing slot.
+void SetUpThrow(bahamut::map::MapRuntime& runtime, ManualShotTestRuntime& lua, std::uint32_t quantity = 1U, std::uint8_t quality = 1U)
+{
+    using namespace bahamut::map;
+    SetUpManualShot(runtime, 27259U);
+
+    MapLuaItemEntry stone;
+    stone.itemId            = kStoneId;
+    stone.equipPoint        = 5;
+    stone.isEquipment       = true;
+    stone.maxStack          = 99;
+    stone.weaponDamagePower = 5;
+    stone.damageIntervalMs  = 4000;
+    lua.metadata.itemDataEntries.push_back(stone);
+
+    MapSession* session = runtime.Sessions().GetSession(0x100);
+    for (CharacterItemPackage& package : session->character->itemPackages)
+    {
+        if (package.packageId == kCharacterItemPackageNormal)
+        {
+            package.items.push_back({ kStoneRow, kStoneId, quantity, quality, std::nullopt, std::nullopt });
+        }
+    }
+    session->character->activeEquipment.entries = { { 0, 9100, kMainBow, 0 }, { 4, kStoneRow, kStoneId, 3 } };
+
+    BattleCommandSpec spec;
+    spec.commandType   = BattleCommandType::Ability;
+    spec.scriptName    = "throw-fixture";
+    spec.range         = 8;
+    spec.rangeHeight   = 10;
+    spec.recastSeconds = 5;
+    REQUIRE(runtime.BattleCommands().Register(kThrowId, spec));
+    runtime.Commands().Register(kThrowId, { 5U });
+}
+
+bahamut::map::CharacterEquipmentEntry* ThrowingLink(bahamut::map::MapSession& session)
+{
+    for (auto& entry : session.character->activeEquipment.entries)
+    {
+        if (entry.equipSlot == 4U)
+        {
+            return &entry;
+        }
+    }
+    return nullptr;
+}
+
+} // namespace
+
+TEST_CASE("Throw is refused without a throwing weapon", "[map][battle][throw][map-runtime-battle-command]")
+{
+    using namespace bahamut::map;
+    for (const int missing : { 0, 1, 2, 3 })
+    {
+        CAPTURE(missing);
+        PrimedMapRuntime<ManualShotTestRuntime> primed(MakeManualShotCharacter());
+        auto& [character, zones, lua, runtime] = primed;
+        SetUpThrow(runtime, lua);
+        MapSession* session = runtime.Sessions().GetSession(0x100);
+        switch (missing)
+        {
+            case 0:
+                session->character->activeEquipment.entries.pop_back();
+                break;
+            case 1:
+                ThrowingLink(*session)->serverItemId = 9999;
+                break;
+            case 2:
+                session->character->itemPackages[0].items.back().quantity = 0;
+                break;
+            default:
+                // Arrows are not a throwing weapon.
+                ThrowingLink(*session)->serverItemId = 9101;
+                break;
+        }
+        CHECK(runtime.CastBattleCommand(0x100, kThrowId, 0x200, 1000).error == MapCastBattleCommandError::MissingThrowingWeapon);
+
+        session->currentTarget = 0x200;
+        const auto event       = BuildEventStartPacket(0x100, 0x100, kStaticActorIdBase | kThrowId, 0, 0, 0, "commandDefault", { 0x0F });
+        REQUIRE(event.has_value());
+        const MapRuntimeResult result = ProcessClientPacket(runtime, *event);
+        REQUIRE(result.Succeeded());
+        CHECK(std::any_of(result.clientSends.begin(), result.clientSends.end(), [](const auto& packet)
+                          {
+                              return HasOpcode(packet, bahamut::protocol::MapServerOpcode::CommandResultX01) &&
+                                     ReadUInt16At(packet.payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == 32554U;
+                          }));
+        CHECK(session->battleCommandReadyAt.empty());
+        CHECK(lua.calls == 0U);
+    }
+}
+
+TEST_CASE("Throw admission checks stance, target, range and recast", "[map][battle][throw][map-runtime-battle-command]")
+{
+    using namespace bahamut::map;
+    PrimedMapRuntime<ManualShotTestRuntime> primed(MakeManualShotCharacter());
+    auto& [character, zones, lua, runtime] = primed;
+    SetUpThrow(runtime, lua);
+    MapSession* session = runtime.Sessions().GetSession(0x100);
+    MobState&   target  = runtime.Mobs().GetOrCreate(0x200);
+
+    session->character->actorState = bahamut::protocol::map::kSetActorStatePassive;
+    CHECK(runtime.CastBattleCommand(0x100, kThrowId, 0x200, 1000).error == MapCastBattleCommandError::NotActive);
+    session->character->actorState = bahamut::protocol::map::kSetActorStateActive;
+
+    CHECK(runtime.CastBattleCommand(0x100, kThrowId, 0x100, 1000).error == MapCastBattleCommandError::MissingTarget);
+    CHECK(runtime.CastBattleCommand(0x100, kThrowId, 0, 1000).error == MapCastBattleCommandError::MissingTarget);
+
+    // Range 8 is measured surface to surface, straight ahead.
+    const double edge = 8.0 + battle::BodyRadius(*session) + battle::BodyRadius(target);
+    target.position   = session->character->position;
+    target.position.z += edge + 0.01;
+    CHECK(runtime.CastBattleCommand(0x100, kThrowId, 0x200, 1000).error == MapCastBattleCommandError::TargetTooFar);
+    target.position.z -= 0.02;
+    REQUIRE(runtime.CastBattleCommand(0x100, kThrowId, 0x200, 1000).Succeeded());
+
+    REQUIRE(runtime.TickBattleCommandsAt(0x100, 4000).Succeeded());
+    const auto ready = session->battleCommandReadyAt.at(kThrowId);
+    session->activeBattleCommand.Cancel(ready - 1U);
+    CHECK(runtime.CastBattleCommand(0x100, kThrowId, 0x200, ready - 1U).error == MapCastBattleCommandError::RecastNotReady);
+}
+
+TEST_CASE("Throw dispatches the thrown weapon and never the main hand", "[map][battle][throw][map-runtime-battle-command]")
+{
+    using namespace bahamut::map;
+    for (const bool mainHand : { true, false })
+    {
+        for (const std::uint8_t quality : { std::uint8_t{ 1 }, std::uint8_t{ 2 } })
+        {
+            CAPTURE(mainHand, quality);
+            PrimedMapRuntime<ManualShotTestRuntime> primed(MakeManualShotCharacter());
+            auto& [character, zones, lua, runtime] = primed;
+            SetUpThrow(runtime, lua, 1U, quality);
+            MapSession* session = runtime.Sessions().GetSession(0x100);
+            if (!mainHand)
+            {
+                session->character->activeEquipment.entries.erase(session->character->activeEquipment.entries.begin());
+            }
+            REQUIRE(runtime.CastBattleCommand(0x100, kThrowId, 0x200, 1000).Succeeded());
+            REQUIRE(runtime.TickBattleCommandsAt(0x100, 4000).Succeeded());
+            REQUIRE(lua.dispatched.size() == 1U);
+            CHECK(lua.dispatched[0].sourceWeaponDamagePower == HighQualityValue(5, quality, kHighQualityWeaponDamagePercent));
+            CHECK(lua.dispatched[0].sourceWeaponDelayMs == 4000U);
+            CHECK(lua.dispatched[0].sourceWeaponAmmoDamagePower == 0U);
+        }
+    }
+}
+
+TEST_CASE("Throw does not use up the throwing weapon", "[map][battle][throw][map-runtime-battle-command]")
+{
+    using namespace bahamut::map;
+    for (const bool miss : { false, true })
+    {
+        for (const std::uint32_t quantity : { 1U, 5U })
+        {
+            CAPTURE(miss, quantity);
+            bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(MakeManualShotCharacter());
+            auto                                                      zones = MakeZoneRegistry();
+            ManualShotTestRuntime                                     lua;
+            SeededMapRuntime                                          runtime(zones, lua);
+            PrimeLoggedInRuntime(runtime);
+            SetUpThrow(runtime, lua, quantity);
+            lua.miss            = miss;
+            MapSession* session = runtime.Sessions().GetSession(0x100);
+            const auto  saves   = SavedItemChangeCalls(dbInterface.db).size();
+            REQUIRE(runtime.CastBattleCommand(0x100, kThrowId, 0x200, 1000).Succeeded());
+            REQUIRE(runtime.TickBattleCommandsAt(0x100, 4000).Succeeded());
+            CHECK(lua.calls == 1U);
+            CHECK(session->character->itemPackages[0].items.back().quantity == quantity);
+            REQUIRE(ThrowingLink(*session) != nullptr);
+            CHECK(ThrowingLink(*session)->serverItemId == kStoneRow);
+            CHECK(SavedItemChangeCalls(dbInterface.db).size() == saves);
+            CHECK(dbInterface.db.callsMatching(kDeleteCharacterInventoryItemSql).empty());
+            CHECK(dbInterface.db.callsMatching(kUnlinkCharacterInventoryEquipmentSql).empty());
+            CHECK(dbInterface.db.callsMatching(kUpdateServerItemQuantitySql).empty());
+        }
+    }
+}
+
+TEST_CASE("Throw is cancelled when the weapon is gone at resolution", "[map][battle][throw][map-runtime-battle-command]")
+{
+    using namespace bahamut::map;
+    for (const int removal : { 0, 1, 2 })
+    {
+        CAPTURE(removal);
+        PrimedMapRuntime<ManualShotTestRuntime> primed(MakeManualShotCharacter());
+        auto& [character, zones, lua, runtime] = primed;
+        SetUpThrow(runtime, lua);
+        MapSession* session = runtime.Sessions().GetSession(0x100);
+        REQUIRE(runtime.CastBattleCommand(0x100, kThrowId, 0x200, 1000).Succeeded());
+        if (removal == 0)
+        {
+            session->character->activeEquipment.entries.pop_back();
+        }
+        else if (removal == 1)
+        {
+            ThrowingLink(*session)->serverItemId = 9999;
+        }
+        else
+        {
+            session->character->itemPackages[0].items.pop_back();
+        }
+        const MapBattleCommandTickResult result = runtime.TickBattleCommandsAt(0x100, 4000);
+        CHECK_FALSE(result.finalized);
+        CHECK(lua.calls == 0U);
+        CHECK(runtime.Mobs().Get(0x200)->hp == 1000);
+        CHECK(session->battleCommandReadyAt.empty());
+        CHECK(session->activeBattleCommand.CurrentState() == BattleCommandState::Idle);
+    }
+}
+
+TEST_CASE("A held throwing weapon leaves swings and weaponskills on the main hand", "[map][battle][throw][map-runtime-battle-command]")
+{
+    using namespace bahamut::map;
+    constexpr std::uint16_t kWeaponSkillId = 27190U;
+    for (const bool autoAttack : { false, true })
+    {
+        CAPTURE(autoAttack);
+        PrimedMapRuntime<ManualShotTestRuntime> primed(MakeManualShotCharacter());
+        auto& [character, zones, lua, runtime] = primed;
+        SetUpThrow(runtime, lua);
+        MapSession* session = runtime.Sessions().GetSession(0x100);
+        CHECK(PlayerWeaponAttackDelay(*session, &lua) == 3000U);
+        if (autoAttack)
+        {
+            session->isAutoAttackEnabled = true;
+            session->attackTarget        = 0x200U;
+            REQUIRE(runtime.TickBattleCommandsAt(0x100, 10000).Succeeded());
+        }
+        else
+        {
+            BattleCommandSpec spec;
+            spec.commandType = BattleCommandType::WeaponSkill;
+            spec.scriptName  = "throw-regression-fixture";
+            spec.range       = 20;
+            spec.rangeHeight = 10;
+            REQUIRE(runtime.BattleCommands().Register(kWeaponSkillId, spec));
+            runtime.Commands().Register(kWeaponSkillId, { 0U });
+            REQUIRE(runtime.CastBattleCommand(0x100, kWeaponSkillId, 0x200, 1000).Succeeded());
+            REQUIRE(runtime.TickBattleCommandsAt(0x100, 4000).Succeeded());
+        }
+        REQUIRE(lua.dispatched.size() == 1U);
+        CHECK(lua.dispatched[0].sourceWeaponDamagePower == 46U);
+    }
 }

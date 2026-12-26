@@ -18137,7 +18137,7 @@ TEST_CASE("real BazaarTrade decodes its source quote and then asks for purchase"
     lua.SetBazaarPurchaseHandler([&](const auto& request)
                                  {
                                      ++calls;
-                                     observed = PrepareBazaarPurchase(*buyer.character, seller, request, stock, gil);
+                                     observed = PrepareBazaarPurchase(*buyer.character, seller, request, stock, gil, 0);
                                      return *observed;
                                  });
     const auto status = lua.CallEventStartedHook(buyer, buyer.zoneId, "Lower_La_Noscea");

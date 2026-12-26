@@ -260,7 +260,7 @@ bool MapRuntime::AppendPeerPlayerSpawn(
 
     const ZoneDefinition* peerZone = zoneRegistry_.GetZone(peerSession.character->currentZoneId);
     const PlayerInitPlan  initPlan = BuildPeerPlayerInitPlan(
-        *peerSession.character, CurrentSecondsUtc(), &peerSession.statusEffects, peerZone != nullptr && peerZone->isInn);
+        *peerSession.character, CurrentSecondsUtc(), &peerSession.statusEffects, peerZone != nullptr && (peerZone->isInn || peerZone->isWard));
     if (!initPlan.Succeeded())
     {
         return false;

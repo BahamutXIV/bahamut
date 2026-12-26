@@ -1393,6 +1393,42 @@ TEST_CASE("A fresh event releases the craft time park", "[map][map-runtime-event
     }
 }
 
+TEST_CASE("A stray talk order under a notice wait is removed", "[map][map-runtime-event]")
+{
+    PrimedMapRuntime<FakeMapLuaRuntime> primed(MakeCharacter());
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+
+    bahamut::map::MapSession* session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session != nullptr);
+    const std::uint32_t noticeOwner = bahamut::map::MakeNpcActorId(23001, 7);
+    const std::uint32_t talkOwner   = bahamut::map::MakeNpcActorId(23001, 8);
+
+    bahamut::map::MapEventCoroutineWait noticeWait;
+    noticeWait.coroutineId        = 0xD34;
+    noticeWait.actorId            = 0x100;
+    noticeWait.eventOwner         = noticeOwner;
+    noticeWait.eventType          = 5;
+    noticeWait.eventName          = "noticeEvent";
+    noticeWait.waitKind           = bahamut::map::MapCoroutineWaitKind::Event;
+    noticeWait.expectedEventStart = bahamut::map::MapEventCoroutineWait::EventStart{ noticeOwner, 5, "noticeEvent" };
+    session->eventCoroutineWait   = noticeWait;
+
+    const auto order = BuildEventStartPacket(0x100, 0x100, talkOwner, 0x410, 0x510, 51, "talkDefault", { 0x0F });
+    REQUIRE(order.has_value());
+    const auto result = ProcessClientPacket(runtime, *order);
+
+    REQUIRE(result.Succeeded());
+    REQUIRE(result.clientSends.size() == 1);
+    CHECK(HasOpcode(result.clientSends[0], bahamut::protocol::MapServerOpcode::EndEvent));
+    CHECK(result.clientSends[0].payload[4] == 3);
+    CHECK(result.clientSends[0].payload[8] == 51);
+    session = runtime.Sessions().GetSession(0x100);
+    REQUIRE((session != nullptr && session->eventCoroutineWait.has_value()));
+    CHECK(session->eventCoroutineWait->coroutineId == 0xD34);
+    CHECK(session->currentEventOwner == 0);
+    CHECK(luaRuntime.eventHookCalls.empty());
+}
+
 TEST_CASE("A queued emote is admitted before its hook", "[map][map-runtime-event]")
 {
     PrimedMapRuntime<FakeMapLuaRuntime> primed(MakeCharacter());

@@ -797,9 +797,9 @@ TEST_CASE("A rare item in the buyer's own Bazaar refuses a second copy", "[map][
     auto&      item    = catalog.front();
     const auto request = BzTradeRequest(seller.id, 0, 20, 1, kStackItem);
 
-    CHECK(PrepareBazaarPurchase(buyer, seller, request, item, catalog.back()).pending);
+    CHECK(PrepareBazaarPurchase(buyer, seller, request, item, catalog.back(), 0).pending);
     item.isRare = true;
-    CHECK(PrepareBazaarPurchase(buyer, seller, request, item, catalog.back()).error == "buyer_inventory_full");
+    CHECK(PrepareBazaarPurchase(buyer, seller, request, item, catalog.back(), 0).error == "buyer_inventory_full");
 }
 
 TEST_CASE("Another player's Bazaar package can be requested and nothing else", "[map][bazaar][database][map-runtime-bazaar]")

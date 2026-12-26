@@ -67,6 +67,7 @@ add_library(bahamut_map_core STATIC
     map_runtime_groups.cpp
     map_runtime_guildleves.cpp
     map_runtime_inventory.cpp
+    map_runtime_item_search.cpp
     map_runtime_item_use.cpp
     map_runtime_loot.cpp
     map_runtime_loot_list.cpp

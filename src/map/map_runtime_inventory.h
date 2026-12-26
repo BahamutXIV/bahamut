@@ -39,7 +39,7 @@ struct MapPacketProcessorEvent;
 struct MapSession;
 
 [[nodiscard]] MapLuaBazaarPurchasePreparation PrepareBazaarPurchase(
-    const CharacterCore& buyer, const CharacterCore& seller, const MapLuaBazaarPurchaseRequest& request, const MapLuaItemEntry& itemCatalog, const MapLuaItemEntry& gilCatalog, std::uint8_t taxPercent);
+    const CharacterCore& buyer, const CharacterCore& seller, const MapLuaBazaarPurchaseRequest& request, const MapLuaItemEntry& itemCatalog, const MapLuaItemEntry& gilCatalog, std::uint8_t taxPercent, std::uint32_t buyerFee = 0);
 
 // None when the caller's open trade can offer the item. The Lua binding and
 // AddTradeItem share it so a reply matches what the runtime applies.

@@ -2429,3 +2429,5 @@ INSERT INTO `actor_spawn_locations` VALUES (3437, 1000111, 'Com0l5_Tattooed_Pira
 INSERT INTO `actor_spawn_locations` VALUES (3438, 1001740, 'Com0l5_Hot_Headed_Pirate', 140, 'PrivateAreaMasterPast', 1, -324.000, 0.000, -316.000, 2.356, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3439, 1000053, 'Com0l5_Slaiboli', 140, 'PrivateAreaMasterPast', 1, -324.700, 0.000, -308.300, 3.142, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3440, 1000054, 'Com0l5_Syhrdaeg', 140, 'PrivateAreaMasterPast', 1, -316.600, 0.000, -307.800, 3.142, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3441, 1600114, 'Papawazu', 129, '', 0, -1805.000, 60.800, -930.000, 2.300, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3442, 1600126, 'Hawu_Bajihri', 171, '', 0, 1350.000, 256.150, -230.000, 1.600, 0, 0, NULL);

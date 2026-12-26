@@ -14,6 +14,7 @@
 #include "command/action_owner.h"
 #include "common/db/fake_database.h"
 #include "crafting/recipe_support.h"
+#include "data/enums/command.h"
 #include "data/enums/status_effect.h"
 #include "data/loader.h"
 #include "fixtures/mob_part_rules.h"
@@ -6596,7 +6597,7 @@ TEST_CASE("Ambient private instances isolate actors and packet audience", "[map]
             .battleNpcId = kBnpcId }
     };
     first->zoneInComplete    = false;
-    const auto managerPacket = BuildZoneInCompletePacket(first->sessionId, 1U, 0U);
+    const auto managerPacket = BuildZoneInCompletePacket(first->sessionId, 1U);
     const auto managerBytes =
         managerPacket.has_value() ? MakeStream({ *managerPacket }) : std::nullopt;
     const auto managerResult = managerBytes.has_value()
@@ -11640,6 +11641,7 @@ TEST_CASE("a kill clears the corpse's enmity icon", "[map][mob][claim][map-runti
         if (HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetEnmityIndicator) &&
             ReadUInt32At(packet.payload, 0x00) == bahamut::protocol::map::kSetEnmityIndicatorNoTarget)
         {
+            CHECK(ReadUInt16At(packet.payload, 0x04) == bahamut::protocol::map::kSetEnmityIndicatorAmountLocked);
             clear = static_cast<std::ptrdiff_t>(index);
         }
         if (HasOpcode(packet, bahamut::protocol::MapServerOpcode::ResetHead))
@@ -12835,12 +12837,54 @@ TEST_CASE("Mob retarget resends locked amounts and combat exit clears the icon",
                  });
     REQUIRE(indicators.size() == 1U);
     CHECK(ReadUInt32At(indicators.front().payload, 0U) == bahamut::protocol::map::kSetEnmityIndicatorNoTarget);
-    CHECK(ReadUInt16At(indicators.front().payload, 4U) == 0U);
+    CHECK(ReadUInt16At(indicators.front().payload, 4U) == bahamut::protocol::map::kSetEnmityIndicatorAmountLocked);
     const auto repeated = fixture.runtime.TickMobAt(kClaimMobId, 1003U);
     CHECK(std::none_of(repeated.clientSends.begin(), repeated.clientSends.end(), [](const auto& packet)
                        {
                            return HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetEnmityIndicator);
                        }));
+}
+
+TEST_CASE("Sheathing clears the enmity word and the next mob tick restores it", "[map][mob][claim][map-runtime-mob]")
+{
+    using namespace bahamut::map;
+    ClaimFixture fixture;
+    // The clear is sent only for a battle NPC id, and the fixture zone is too large for one.
+    const std::uint32_t mobId = MakeNpcActorId(166U, 90U);
+    auto&               mob   = fixture.runtime.Mobs().GetOrCreate(mobId);
+    mob.actorId               = mobId;
+    mob.zoneId                = fixture.Mob().zoneId;
+    mob.hp = mob.hpMax = 1000U;
+    mob.position = mob.homePosition = fixture.holder->character->position;
+    mob.currentAIState              = MobAIState::Engaged;
+    mob.noAutoAttack                = true;
+    mob.enmity.AddEnmity(fixture.holder->ActorId(), 600.0);
+    fixture.holder->streamedActorIds.push_back(mobId);
+    REQUIRE(fixture.runtime.TickMobAt(mobId, 1000U).Succeeded());
+    REQUIRE(mob.enmityIndicators.contains(fixture.holder->ActorId()));
+    fixture.holder->currentTarget = mobId;
+
+    const auto indicatorsOf = [mobId](const auto& packets)
+    {
+        std::vector<bahamut::protocol::SubPacket> found;
+        std::copy_if(packets.begin(), packets.end(), std::back_inserter(found), [mobId](const auto& packet)
+                     {
+                         return packet.header.sourceId == mobId && HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetEnmityIndicator);
+                     });
+        return found;
+    };
+    const auto sheathed = fixture.runtime.SetPlayerBattleMode(kClaimHolderSession, static_cast<std::uint16_t>(bahamut::Command::PassiveMode));
+    REQUIRE(sheathed.Succeeded());
+    const auto cleared = indicatorsOf(sheathed.clientSends);
+    REQUIRE(cleared.size() == 1U);
+    CHECK(ReadUInt32At(cleared.front().payload, 0U) == bahamut::protocol::map::kSetEnmityIndicatorNoTarget);
+    CHECK(ReadUInt16At(cleared.front().payload, 4U) == bahamut::protocol::map::kSetEnmityIndicatorAmountLocked);
+
+    const auto next = fixture.runtime.TickMobAt(mobId, 1001U);
+    REQUIRE(next.Succeeded());
+    const auto restored = indicatorsOf(next.clientSends);
+    REQUIRE(restored.size() == 1U);
+    CHECK(ReadUInt32At(restored.front().payload, 0U) == fixture.holder->ActorId());
 }
 
 TEST_CASE("Mob spells pin forty percent checks and independent cast recast readiness", "[map][mob][spell][map-runtime-mob]")

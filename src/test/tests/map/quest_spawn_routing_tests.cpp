@@ -360,7 +360,7 @@ TEST_CASE("Sundered Skies arms the production Yda push through its overlay entry
     collect(std::move(loginResult));
 
     bahamut::protocol::ByteWriter zoneInPayload(8);
-    REQUIRE((zoneInPayload.WriteUInt32(1) && zoneInPayload.WriteUInt32(0)));
+    REQUIRE((zoneInPayload.WriteUInt32(1) && zoneInPayload.WriteUInt32(0xFFFFFFFFU)));
     const auto zoneInComplete = bahamut::protocol::MakeGameMessageSubPacket(
         static_cast<std::uint16_t>(bahamut::protocol::MapClientOpcode::ZoneInComplete),
         player.sessionId,
@@ -482,7 +482,7 @@ TEST_CASE("Their Finest Hour arms each production push trigger at its Prog", "[m
         collect(bahamut::test::map_lua_runtime::ProcessClientSubPacket(runtime, *login));
 
         bahamut::protocol::ByteWriter zoneInPayload(8);
-        REQUIRE((zoneInPayload.WriteUInt32(1) && zoneInPayload.WriteUInt32(0)));
+        REQUIRE((zoneInPayload.WriteUInt32(1) && zoneInPayload.WriteUInt32(0xFFFFFFFFU)));
         const auto zoneInComplete = bahamut::protocol::MakeGameMessageSubPacket(
             static_cast<std::uint16_t>(bahamut::protocol::MapClientOpcode::ZoneInComplete),
             player.sessionId,
@@ -585,7 +585,7 @@ TEST_CASE("An Officer and a Wise Man arms its production field trigger at Prog 1
         collect(bahamut::test::map_lua_runtime::ProcessClientSubPacket(runtime, *login));
 
         bahamut::protocol::ByteWriter zoneInPayload(8);
-        REQUIRE((zoneInPayload.WriteUInt32(1) && zoneInPayload.WriteUInt32(0)));
+        REQUIRE((zoneInPayload.WriteUInt32(1) && zoneInPayload.WriteUInt32(0xFFFFFFFFU)));
         const auto zoneInComplete = bahamut::protocol::MakeGameMessageSubPacket(
             static_cast<std::uint16_t>(bahamut::protocol::MapClientOpcode::ZoneInComplete),
             player.sessionId,
@@ -1123,7 +1123,7 @@ void LoginAetherytePlayer(
     REQUIRE(login.succeeded);
     REQUIRE(AetheryteSession(app).loginReady);
     bahamut::protocol::ByteWriter payload(8U);
-    REQUIRE((payload.WriteUInt32(1U) && payload.WriteUInt32(0U)));
+    REQUIRE((payload.WriteUInt32(1U) && payload.WriteUInt32(0xFFFFFFFFU)));
     const auto packet = bahamut::protocol::MakeGameMessageSubPacket(
         static_cast<std::uint16_t>(bahamut::protocol::MapClientOpcode::ZoneInComplete),
         kAetheryteSessionId,

@@ -677,3 +677,18 @@ spawns:
     custom_display_name: null
     quest_gate:
       quest_id: 111804
+  # CALIBRATION position beside the Mythril Pit T-8 NPCs, inside sourced map
+  # cell 40,28. xivl-captures:studies/elemen-shop-inventory/derived/shop-sales.csv.
+  - id: 3442
+    actor_class_id: 1600126
+    unique_id: 'Hawu_Bajihri'
+    zone_id: 171
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1350.000
+    position_y: 256.150
+    position_z: -230.000
+    rotation: 1.600
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

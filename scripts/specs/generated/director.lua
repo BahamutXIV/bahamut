@@ -35,6 +35,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field selectedDifficulty integer
 -- Registration: src/map/lua/lua_director_bindings.cpp
+---@field setCaravanStep fun(step: integer) # Sends the caravan step to every loaded player: 40 commence, 70 escort, 80 success, 90 failure. A step at or below the current one, or after an outcome, sends nothing.
+-- Registration: src/map/lua/lua_director_bindings.cpp
 ---@field startContentGroup fun()
 -- Registration: src/map/lua/lua_director_bindings.cpp
 ---@field startDirector fun(immediate?: boolean, argument?: any) # Additional director arguments are forwarded dynamically by the runtime.
@@ -45,7 +47,7 @@
 -- Registration: src/map/lua/lua_director_bindings.cpp
 ---@field updateAimNumNow fun(index: integer, value: integer)
 -- Registration: src/map/lua/lua_director_bindings.cpp
----@field updateCaravan fun(initialize: boolean, finishTime: integer, progress: integer, movement: integer, hpStatus: integer, x: number, y: number, z: number)
+---@field updateCaravan fun(finishTime: integer, progress: integer, movement: integer, hpStatus: integer, x: number, y: number, z: number)
 -- Registration: src/map/lua/lua_director_bindings.cpp
 ---@field updateMarkers fun(index: integer, x: number, y: number, z: number)
 -- Registration: src/map/lua/lua_director_bindings.cpp

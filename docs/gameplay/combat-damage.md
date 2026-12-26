@@ -572,7 +572,8 @@ variance and each of two equally hurt members receives 1046-1110 before
 criticals, matching the observed 1046-1110. Heal critical rate is
 `clamp(7.5 + 0.16 * magic crit rating + raw crit rate, 1, 30)` percent.
 Critical heal size is `clamp(1.21 + 0.002 * magic crit potency, 1.15, 1.75)`.
-Target level and defenses do not enter either curve. Cure, Cura
+The magic crit potency is the character's own value from gear and traits plus
+any modifier (INFERRED). Target level and defenses do not enter either curve. Cure, Cura
 and Holy Succor roll per heal. Curaga derives separate variance and critical
 rolls from the cast's source actor, command ID and queue time, so each dispatch
 shares the same varied pool and critical result flag. Cleric Stance scales

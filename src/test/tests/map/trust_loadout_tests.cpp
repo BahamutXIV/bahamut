@@ -485,7 +485,7 @@ TEST_CASE("The zone-in complete hook fires once per arrival", "[map][trust][trus
     CHECK(world.HookCalls(MapLuaHookKind::OnZoneInComplete, kPeerId) == 1U);
 
     // The client answering the same arrival again re-runs nothing.
-    const auto ack = BuildZoneInCompletePacket(kLeaderId, 2, 0);
+    const auto ack = BuildZoneInCompletePacket(kLeaderId, 2);
     REQUIRE(ack.has_value());
     const auto bytes = MakeStream({ *ack });
     REQUIRE(bytes.has_value());

@@ -76,6 +76,11 @@ function bahamut.retainer.doBazaar(player, retainer)
             local key = 'r:' .. tostring(item.itemPackage) .. ':' .. tostring(item.slot)
             local result = player:dealBazaarItem(item, mode, quantity, price, view[key])
             applied = type(result) == 'table' and result.applied == true
+            -- INFERRED: the server answers a damaged listing with this row.
+            if type(result) == 'table' and result.error == 'damaged' then
+                player:sendGameMessage(player, getWorldMaster(),
+                    bahamut.gameMessage.M25_ITEMS_LESS_THAN_MINT_CONDITION_25115, bahamut.messageType.SYSTEM)
+            end
         end
 
         callClientFunction(player, 'eventReturnResult', code, applied)

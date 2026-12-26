@@ -3181,7 +3181,7 @@ class DbToolTests(unittest.TestCase):
 
     def test_throw_command_migration_inserts_the_seed_row_once(self) -> None:
         module = dbtool.LoadMigrationModule(
-            REPO_ROOT / "tools" / "migrations" / "032_throw_command.py"
+            REPO_ROOT / "tools" / "migrations" / "035_throw_command.py"
         )
 
         class _Cursor:

@@ -68,8 +68,12 @@ quest.contentAreas =
 -- CALIBRATION: the entry and win return, at battle marker 11224002.
 local dutyPost = { x = -1800.8, y = 72.259, z = 0.82, rot = 0 }
 
+-- CALIBRATION: video shows 7 to 9 s from the last defeat to the objectives line.
+local objectiveDelaySeconds = 8
 -- CALIBRATION: the wait between the objectives line and the scene.
 local sceneDelaySeconds = 4
+-- One from each of the four enemies.
+local ashesCount = 4
 
 local journalByProg = { [0] = 0, [10] = 1, [20] = 2, [30] = 3 }
 quest.journalByProg = journalByProg
@@ -120,6 +124,12 @@ local function inDuty(player)
     return area ~= nil and area.name == contentName
 end
 
+-- Captured order: the toast, then its log line. Sent from the event, so only the starter gets them.
+local function toastLine(player, messageId, ...)
+    player:sendUserData('attention', getWorldMaster(), '', messageId, ...)
+    player:sendGameMessage(getWorldMaster(), messageId, bahamut.messageType.SYSTEM, ...)
+end
+
 -- Owner ruling: only the player who started the fight is credited.
 quest.onEventStarted = function(player, actor, triggerName)
     local activeQuest = player:getQuest(quest.questId)
@@ -148,6 +158,15 @@ quest.onEventStarted = function(player, actor, triggerName)
     if not stillWinning() then
         return
     end
+
+    -- Retail shows the ashes and the quest keeps none.
+    toastLine(player, bahamut.gameMessage.OBTAIN_ITEM, bahamut.item.ASHES_OF_THE_FALLEN, ashesCount)
+    wait(objectiveDelaySeconds)
+    if not stillWinning() then
+        return
+    end
+
+    toastLine(player, bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE, quest.questId)
 
     wait(sceneDelaySeconds)
     if not stillWinning() then

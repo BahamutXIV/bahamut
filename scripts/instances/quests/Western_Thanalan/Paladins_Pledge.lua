@@ -21,11 +21,9 @@ local dutyLimitSeconds = dutyLimitMinutes * 60
 local retryPhase = 1
 -- CALIBRATION: how long after the bind line the timer line follows.
 local timerLineDelaySeconds = 5
--- CALIBRATION: video shows 7 to 9 s from the last defeat to the objectives line.
-local objectiveDelaySeconds = 8
 -- CALIBRATION: a win the quest has not closed by now fails, so a lost waiter cannot hold the party.
--- The scene is paced by the player, so this is far longer than the waits.
-local winDeadlineSeconds = 600
+-- It never cuts off the player-paced scene, which keeps the noticeEvent open.
+local winDeadlineSeconds = 60
 -- The centre is battle marker 11224002. CALIBRATION: the radius and the leash delay.
 local boundary = { x = -1800.8, z = 0.82 }
 local boundaryRadius = 45
@@ -85,11 +83,6 @@ end
 local function announce(area, starterPlayer, messageId, ...)
     toast(starterPlayer, messageId, ...)
     content:sendLine(area, messageId, ...)
-end
-
-local function toastLine(player, messageId, ...)
-    toast(player, messageId, ...)
-    player:sendGameMessage(getWorldMaster(), messageId, bahamut.messageType.SYSTEM, ...)
 end
 
 local function sendEntryLines(state, area, starterPlayer, elapsed)
@@ -163,7 +156,8 @@ end
 
 -- The run is won from the last defeat on. The quest's event takes it from the signal.
 local function settle(state, area, starterPlayer, elapsed)
-    if state.winSignalledAt ~= nil and elapsed - state.winSignalledAt >= winDeadlineSeconds then
+    if state.winSignalledAt ~= nil and elapsed - state.winSignalledAt >= winDeadlineSeconds and
+        starterPlayer:getEventName() ~= 'noticeEvent' then
         failDuty(state, area, starterPlayer, not starterPlayer:isDead())
         return
     end
@@ -171,14 +165,6 @@ local function settle(state, area, starterPlayer, elapsed)
     -- A starter down at the win is raised for the scene.
     if starterPlayer:isDead() then
         starterPlayer:raise()
-    end
-
-    if elapsed - state.defeatedAt < objectiveDelaySeconds then
-        return
-    end
-
-    if state.winSignalledAt == nil then
-        toastLine(starterPlayer, bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE, questId)
     end
 
     content:raiseWithResend(state, 'winSignalledAt', bahamut.instance.outcomes[contentName].winSignal, elapsed)
@@ -210,8 +196,6 @@ function content.onUpdate(starterPlayer, area)
         end
 
         state.defeatedAt = elapsed
-        -- Retail shows the ashes and the quest keeps none.
-        toastLine(starterPlayer, bahamut.gameMessage.OBTAIN_ITEM, bahamut.item.ASHES_OF_THE_FALLEN, #spawnIds)
     end
 
     settle(state, area, starterPlayer, elapsed)

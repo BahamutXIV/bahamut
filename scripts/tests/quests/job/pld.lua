@@ -177,6 +177,10 @@ describe('Paladin\'s Pledge', function()
 
     -- From the signal to the scene, held open.
     local function playWinScene(p, directorId)
+        -- The ashes line, then the objectives line, from the starter's own event.
+        p:assertWaitTime(8)
+        p:advanceTime(8):expectSucceeded()
+        assert(gameMessageCount(p, bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE) == 1, 'one objectives line')
         p:assertWaitTime(4)
         p:advanceTime(4):expectSucceeded()
         p:trigger(directorId, 'noticeEvent', 5):expectSucceeded():expectDelegatedEvent('processEvent010')
@@ -186,8 +190,6 @@ describe('Paladin\'s Pledge', function()
     local function assertWon(p)
         assert(gameMessageCount(p, bahamut.gameMessage.UNBOUND_FROM_DUTY) == 1, 'the win must unbind once')
         assert(gameMessageCount(p, journalUpdatedText) == 1)
-        assert(gameMessageCount(p, bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE) == 0,
-            'the duty tick already sent the objectives line')
         assert(gameMessageCount(p, publicItemText) == 0, 'the scene shows the crystal')
         assert(gameMessageCount(p, bahamut.gameMessage.OBTAIN_KEY_ITEM) == 0)
         p:assertPhase(questId, 2)
@@ -411,14 +413,7 @@ describe('Paladin\'s Pledge', function()
             p:damageMob(enemyId(member), 60000)
         end
 
-        for _ = 1, 8 do
-            p:tickContentUpdate():drain()
-            p:assertWaitSignal(winSignal)
-        end
-
         p:tickContentUpdate():drain()
-        assert(gameMessageCount(p, bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE) == 1,
-            'one objectives line with the signal')
         playWinScene(p, directorId)
         p:advanceEvent():expectSucceeded():expectEnd()
         assertWon(p)
@@ -666,6 +661,7 @@ describe('Paladin\'s Pledge', function()
             starter.sendGameMessage = function(self, _, textId)
                 rec.ops[#rec.ops + 1] = { tag = 'log', id = textId, actor = self.actorId }
             end
+            starter.getEventName = function(self) return self.eventName end
             starter.getPrivateArea = function(self) return self.privateArea end
             starter.getCharVar = function(self) return self.prog end
             starter.getPos = function(self) return { [0] = self.x, [1] = 72.259, [2] = self.z } end
@@ -822,60 +818,54 @@ describe('Paladin\'s Pledge', function()
 
                 w.tick(20)
                 assert(#tagged(w, 'signal') == 0, 'three deaths do not win')
-                assert(#withId(w, 'notice', bahamut.gameMessage.OBTAIN_ITEM) == 0)
                 w.kill(order[4])
-                w.tick()
-                local ashes = withId(w, 'notice', bahamut.gameMessage.OBTAIN_ITEM)
-                assert(#ashes == 1 and ashes[1].actor == starterId and ashes[1].args[1] == 11000559 and
-                    ashes[1].args[2] == 4)
-                w.tick(7)
-                assert(#tagged(w, 'signal') == 0, 'the win waits for the objectives line')
                 w.tick()
                 local signals = tagged(w, 'signal')
                 assert(#signals == 1 and signals[1].name == winSignal)
-                local complete = withId(w, 'notice', bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE)
-                assert(#complete == 1 and complete[1].actor == starterId and complete[1].args[1] == questId)
-                w.tick(20)
-                assert(#withId(w, 'notice', bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE) == 1)
-                assert(#withId(w, 'notice', bahamut.gameMessage.OBTAIN_ITEM) == 1)
             end
         end)
 
-        it('sends each toast ahead of its log line', function()
+        it('sends the entry toast ahead of its log line and leaves the win lines to the quest', function()
             local w = load()
+            w.addHelper()
             w.tick()
             w.killAll()
             w.tick(9)
-            for _, id in ipairs(
-                {
-                    bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP,
-                    bahamut.gameMessage.OBTAIN_ITEM,
-                    bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE,
-                }) do
-                local tags = {}
-                for _, op in ipairs(w.rec.ops) do
-                    if op.id == id then
-                        tags[#tags + 1] = op.tag
-                    end
+            local tags = {}
+            for _, op in ipairs(w.rec.ops) do
+                if op.id == bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP then
+                    tags[#tags + 1] = op.tag
                 end
 
-                assert(#tags == 2 and tags[1] == 'notice' and (tags[2] == 'log' or tags[2] == 'msg'),
-                    'row ' .. id .. ' must toast, then log')
+                assert(op.id ~= bahamut.gameMessage.OBTAIN_ITEM and
+                    op.id ~= bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE, 'the tick would reach helpers')
             end
+
+            assert(tags[1] == 'notice' and tags[2] == 'msg')
         end)
 
-        it('fails a won run that the quest never closes', function()
+        it('fails a won run whose waiter is lost', function()
             local w = load()
             w.tick()
             w.killAll()
-            w.tick(9)
+            w.tick()
             assert(#tagged(w, 'signal') == 1)
-            w.tick(599)
-            assert(#tagged(w, 'finished') == 0, 'the scene keeps its time')
+            w.tick(59)
+            assert(#tagged(w, 'finished') == 0)
             w.tick()
             assert(#tagged(w, 'finished') == 1 and #tagged(w, 'eject') == 1)
             local phases = tagged(w, 'phase')
             assert(#phases == 1 and phases[1].phase == 1)
+        end)
+
+        it('keeps a scene that is open past the deadline', function()
+            local w = load()
+            w.tick()
+            w.killAll()
+            w.tick()
+            w.starter.eventName = 'noticeEvent'
+            w.tick(600)
+            assertStillWon(w)
         end)
 
         it('does not time out after the last defeat', function()

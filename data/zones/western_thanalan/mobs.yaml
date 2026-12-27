@@ -9615,7 +9615,7 @@ spawns:
     member: 118
 
   # One each of the four Pld0j1 enemies around the duty entry, facing it. CALIBRATION: every position
-  # and which western post is the soldier's. Levels are read from video.
+  # and which western post is the soldier's. Levels are read from video, the wisp's from the wiki.
   172922:
     template: pld0j1_wandering_mage
     at: [-1791.000, 72.250, -8.980, -0.785]

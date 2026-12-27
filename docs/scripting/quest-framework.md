@@ -171,7 +171,8 @@ sections.
 
 A matching section hides the offers on the same actor, marker included. An actor
 that passes `allowChoices` to `applySpawnGraphic` lists offers beside held
-quests, so there a section with no marker leaves the offer marker in place.
+quests, so there a section with no marker leaves the offer marker in place. A turn-in section on
+such an actor must declare `onSpawnGraphic`, or an offer marker covers it.
 
 The offer and section marker declared by `onSpawnGraphic` reaches the client
 only through an actor script's `onSpawn`, which calls

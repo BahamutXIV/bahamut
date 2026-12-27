@@ -3962,6 +3962,7 @@ TEST_CASE("Paladin's Pledge raises a fallen leader and credits no helper", "[map
 {
     constexpr std::uint32_t kCrystal         = 11000558;
     constexpr std::uint16_t kUnboundFromDuty = 50012;
+    constexpr std::uint16_t kObtainItem      = 25246;
 
     TrialParty party({ { kLeader }, { kSecond } }, kWanderers);
     party.SyncParty({ kLeader, kSecond });
@@ -3990,10 +3991,18 @@ TEST_CASE("Paladin's Pledge raises a fallen leader and credits no helper", "[map
         return amount;
     };
     std::vector<std::uint16_t> leaderTexts;
-    const auto                 record = [&leaderTexts](const std::vector<bahamut::test::ClientSendView>& sends)
+    std::vector<std::uint16_t> helperTexts;
+    // A step's sends can address either member, and the helper also has a pending queue.
+    const auto record = [&party, &leaderTexts, &helperTexts](const std::vector<bahamut::test::ClientSendView>& sends)
     {
-        const std::vector<std::uint16_t> textIds = GameMessageTextIds(sends);
-        leaderTexts.insert(leaderTexts.end(), textIds.begin(), textIds.end());
+        for (const auto& send : sends)
+        {
+            const std::vector<std::uint16_t> textIds = GameMessageTextIds({ send });
+            auto&                            texts   = send.targetId == kSecond ? helperTexts : leaderTexts;
+            texts.insert(texts.end(), textIds.begin(), textIds.end());
+        }
+        const std::vector<std::uint16_t> pending = GameMessageTextIds(party.Player(kSecond).DrainPendingSessionSends().clientSends);
+        helperTexts.insert(helperTexts.end(), pending.begin(), pending.end());
     };
     const auto dead = [&party]()
     {
@@ -4020,6 +4029,12 @@ TEST_CASE("Paladin's Pledge raises a fallen leader and credits no helper", "[map
     }
     record(party.Player(kLeader).DrainPendingSessionSends().clientSends);
     REQUIRE(party.Player(kLeader).CoroutineWaitSignal().empty());
+    REQUIRE(party.Player(kLeader).CoroutineWaitTime() == 8.0);
+
+    const auto completed = party.Player(kLeader).AdvanceEventTime(8.0);
+    INFO(completed.errorName);
+    REQUIRE(completed.succeeded);
+    record(completed.clientSends);
     REQUIRE(party.Player(kLeader).CoroutineWaitTime() == 4.0);
 
     const auto kicked = party.Player(kLeader).AdvanceEventTime(4.0);
@@ -4042,7 +4057,13 @@ TEST_CASE("Paladin's Pledge raises a fallen leader and credits no helper", "[map
     const std::vector<std::uint16_t> finishedTexts = GameMessageTextIds(finished.clientSends);
     CHECK(std::count(finishedTexts.begin(), finishedTexts.end(), kJournalUpdatedText) == 1);
     CHECK(std::count(finishedTexts.begin(), finishedTexts.end(), kUnboundFromDuty) == 1);
-    CHECK(std::count(leaderTexts.begin(), leaderTexts.end(), kObjectivesCompleteText) == 1);
+    CHECK_FALSE(helperTexts.empty());
+    for (const std::uint16_t textId : { kObtainItem, kObjectivesCompleteText })
+    {
+        CAPTURE(textId);
+        CHECK(std::count(leaderTexts.begin(), leaderTexts.end(), textId) == 1);
+        CHECK(std::count(helperTexts.begin(), helperTexts.end(), textId) == 0);
+    }
     CHECK(party.Player(kLeader).GetCharVar(kWanderers.progVar) == 20);
     CHECK(party.Player(kLeader).QuestPhase(kWanderers.questId) == 2);
     CHECK(crystals(kLeader) == 1);

@@ -693,7 +693,7 @@ describe('Culture Shock walkthrough', function()
         p:assertQuestEnpc(questId, bahamut.enpcClass.GAGARUNA, bahamut.questIcon.MAP)
     end)
 
-    -- Both quests claim Gagaruna at the active tier, so the canvass waits for the Pugilist step.
+    -- Both quests claim Gagaruna, so he asks which to talk about and neither plays unprompted.
     it('leaves Gagaruna to a held Here There Be Pirates', function()
         local pirates = bahamut.quest.class.pugilist.HERE_THERE_BE_PIRATES
         local p = newWalk(bahamut.zone.ULDAH, 30, { { id = questId, phase = 0 }, { id = pirates, phase = 90 } })

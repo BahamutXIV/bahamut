@@ -92,6 +92,12 @@ bahamut.journalMarker =
         URIANGER = 11160002, -- Urianger near Quarrymill
     },
 
+    brotherFromAnotherMother =
+    {
+        DUTY_ENTRY = 11221002, -- the duty entry in Eastern Thanalan
+        ERIK = 11221001, -- Erik in Ul'dah
+    },
+
     burningMan =
     {
         AUBREY = 11170404, -- CALIBRATION: campaign objective binding

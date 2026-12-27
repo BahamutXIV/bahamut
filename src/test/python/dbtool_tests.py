@@ -2303,6 +2303,69 @@ class DbToolTests(unittest.TestCase):
             database.execute("SELECT base_potency FROM actions").fetchone()[0], 120
         )
 
+    def test_monk_unlock_migration_applies_once_to_an_old_database(self) -> None:
+        import sqlite3
+
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "040_monk_unlock_quest_rows.py"
+        )
+        database = sqlite3.connect(":memory:")
+        self.addCleanup(database.close)
+        database.executescript(
+            "CREATE TABLE actor_spawn_locations (id INTEGER PRIMARY KEY, "
+            "actor_class_id, unique_id, zone_id, private_area_name, "
+            "private_area_level, position_x, position_y, position_z, rotation, "
+            "actor_state, animation_id, custom_display_name);"
+            "CREATE TABLE actor_spawn_quest_gates (spawn_location_id PRIMARY KEY, "
+            "quest_id);"
+            "CREATE TABLE zone_private_areas (id INTEGER PRIMARY KEY, "
+            "parent_zone_id, class_path, private_area_name, private_area_type, "
+            "day_music, night_music, battle_music);"
+            "CREATE TABLE mob_skill_lists (skill_list_id, skill_id, "
+            "PRIMARY KEY (skill_list_id, skill_id));"
+            "CREATE TABLE mob_spell_lists (spell_list_id, spell_id, "
+            "PRIMARY KEY (spell_list_id, spell_id));"
+        )
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.cursor = database.cursor()
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if "information_schema" in query:
+                    self.row = (1,)
+                    return
+                self.cursor.execute(query, params)
+                self.row = self.cursor.fetchone()
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+
+        def count(table: str) -> int:
+            return database.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+
+        self.assertEqual(
+            [
+                count(table)
+                for table in (
+                    "actor_spawn_locations",
+                    "actor_spawn_quest_gates",
+                    "zone_private_areas",
+                    "mob_skill_lists",
+                    "mob_spell_lists",
+                )
+            ],
+            [1, 1, 1, 2, 1],
+        )
+
     def test_discover_migration_files_missing_dir_returns_empty(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             files = dbtool.DiscoverMigrationFiles(Path(temp_dir) / "nope")

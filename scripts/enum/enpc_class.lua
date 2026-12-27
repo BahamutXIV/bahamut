@@ -764,4 +764,5 @@ bahamut.enpcClass =
     KAZAGG_CHAH                         = 1060036,
     DOZOL_MELOC                         = 1060037,
     DA_ZA                               = 1060038,
+    ERIK                                = 1060033,
 }

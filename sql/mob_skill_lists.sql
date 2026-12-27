@@ -72,6 +72,10 @@ INSERT INTO `mob_skill_lists` VALUES (96, 23063); -- shockbreath
 INSERT INTO `mob_skill_lists` VALUES (96, 23064); -- brundleflight
 INSERT INTO `mob_skill_lists` VALUES (96, 23066); -- thunderstrike
 
+-- Skill list 99: mnk0j1_runagate_imp. 23117 and 23118 are left out, CALIBRATION.
+INSERT INTO `mob_skill_lists` VALUES (99, 23116); -- impish_incantations
+INSERT INTO `mob_skill_lists` VALUES (99, 23119); -- stardust
+
 -- Skill list 5001
 INSERT INTO `mob_skill_lists` VALUES (5001, 23094); -- level_5_petrify
 INSERT INTO `mob_skill_lists` VALUES (5001, 23095); -- aural_vacuum

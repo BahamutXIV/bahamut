@@ -3485,7 +3485,8 @@ quests:
     level: 15
     kind: job_monk
     level_req: 30
-    eligibility: {type: class, class_id: 2, secondary_class_id: 8, raw_text: 'Pugilist, Level 30 & Lancer'}
+    # xivl-captures:studies/lodestone-manual/derived/tables/jobs.csv
+    eligibility: {type: class, class_id: 2, secondary_class_id: 8, secondary_level: 15, raw_text: 'Pugilist, Level 30 & Lancer'}
   '111222':
     id: 111222
     actor_name: Mnk0j2

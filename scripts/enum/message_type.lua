@@ -32,5 +32,8 @@ bahamut.messageType =
     EMOTE_SPAM     = 26,
     STANDARD_EMOTE = 27,
     URGENT_MESSAGE = 28,
+    NPC_DIALOGUE   = 35,
     NPC_LINKSHELL  = 39,
+    SYNTHESIS      = 70,
+    GATHERING      = 72,
 }

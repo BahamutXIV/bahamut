@@ -2,6 +2,8 @@
 -- Spec: Self Repair Refusals
 -----------------------------------
 
+require('scripts/enum/inventory_location')
+
 describe('Self repair refusals', function()
     local material = 10001006
 

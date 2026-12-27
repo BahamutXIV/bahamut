@@ -523,6 +523,7 @@ bahamut.gameMessage =
     M40_THERE_NOTHING_LEFT_GATHER_VICINITY                    = 40342, -- "There is nothing left to gather in this vicinity."
     M40_SENSE_NOTHING_INTEREST_VICINITY                       = 40343, -- "You sense nothing of interest in this vicinity."
     GATHERING_ATTEMPTS_REMAINING                              = 40344, -- "You can make <n> more gathering attempts."
+    GATHERING_VICINITY_ATTEMPTS_REMAINING                     = 40345, -- "This vicinity will likely yield <n> more gathering attempts."
     M40_HAVE_ITEM_PARLEY                                      = 40403, -- "You do not have an item to parley with."
     M40_PARLEY_HAS_ENDED                                      = 40404, -- "Your parley has ended."
     M40_PARLEY_HAS_SUCCEEDED                                  = 40405, -- "Your parley has succeeded."

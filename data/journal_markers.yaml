@@ -199,6 +199,8 @@ markers:
 - {id: 11220001, quest_actor_name: War0j1, name: GORGE, note: Curious Gorge in Western Thanalan}
 - {id: 11220002, quest_actor_name: War0j1, name: DUTY_ENTRY, note: the duty entry in Western Thanalan}
 - {id: 11220003, quest_actor_name: War0j1, name: GORGE_REPORT, note: the report back to Curious Gorge}
+- {id: 11223001, quest_actor_name: Blm0j1, name: YAYAKE, note: the report to Yayake}
+- {id: 11223002, quest_actor_name: Blm0j1, name: DUTY_ENTRY, note: the duty entry in Western Thanalan}
 - {id: 11042001, quest_actor_name: Alc200, name: NOMOMO, note: Nomomo and the Mummified Mole in Central Thanalan}
 - {id: 11042003, quest_actor_name: Alc200, name: NOGELOIX, note: Nogeloix inspects the Potent Medication}
 - {id: 11042004, quest_actor_name: Alc200, name: SLYHHIA, note: S'lyhhia takes the medicine}

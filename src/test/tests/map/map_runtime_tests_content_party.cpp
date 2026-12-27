@@ -46,7 +46,7 @@ using bahamut::tests::harness::BuildEventUpdatePacket;
 // Party admission into the Grand Company familiar trials (Breaking the Seals,
 // Career Opportunities, The Price of Integrity): the leader enters with up to
 // two party members, who share the leader's instance. The Warrior unlock duty
-// (Pride and Duty) admits three.
+// (Pride and Duty) and the Black Mage one (Hearing Voices) admit three.
 
 namespace
 {
@@ -168,6 +168,25 @@ const TrialProfile kAntlings{
     nullptr,
     nullptr,
     { -1089.020, 56.660, 41.010, 0.000 },
+};
+
+const TrialProfile kGnats{
+    "Gnats",
+    111261,
+    kWesternThanalan,
+    kCentralThanalan,
+    "SimpleContentBlm0j101",
+    "Quest/SimpleQuestBattle/QuestDirectorBlm0j101",
+    "blm0j1GnatsDefeated",
+    "Quest[111261]Prog",
+    "Blm0j1_Battle_Entry",
+    "pushDefault",
+    2,
+    nullptr,
+    nullptr,
+    { -828.540, 120.150, -59.150, -2.356 },
+    0,
+    0,
 };
 
 struct Recruit
@@ -648,7 +667,7 @@ public:
         CHECK(leader.character->currentPrivateArea == std::optional<std::string>(profile_.area));
         CHECK(leader.currentContentGroupId != 0);
         CHECK(Player(kLeader).CoroutineWaitSignal() == profile_.winSignal);
-        CHECK(Player(kLeader).GetCharVar(profile_.progVar) == 10);
+        CHECK(Player(kLeader).GetCharVar(profile_.progVar) == profile_.progress);
     }
 
     [[nodiscard]] bool OwnerGroupLists(std::uint32_t actorId)
@@ -732,7 +751,7 @@ public:
         CHECK_FALSE(leader.character->currentPrivateArea.has_value());
         CHECK(leader.character->currentContentInstanceId == 0);
         CHECK(leader.currentEventOwner == 0);
-        CHECK(Player(kLeader).GetCharVar(profile_.progVar) == 10);
+        CHECK(Player(kLeader).GetCharVar(profile_.progVar) == profile_.progress);
         for (const auto& player : players_)
         {
             const bahamut::map::MapSession& session = Session(player->SessionId());
@@ -3866,4 +3885,91 @@ TEST_CASE("Pride and Duty credits only the leader when a helper lands the kills"
     CHECK_FALSE(party.Session(kSecond).contentParticipation.has_value());
     CHECK(party.Player(kSecond).GetCharVar(kAntlings.progVar) == 10);
     CHECK(party.Player(kSecond).QuestPhase(kAntlings.questId) == 1);
+}
+
+TEST_CASE("Hearing Voices admits a party of four to three guano gnats", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ { kLeader }, { kSecond }, { kThird, false }, { kFourth, false } }, kGnats);
+    party.SyncParty({ kLeader, kSecond, kThird, kFourth });
+    party.EnterParty({ kSecond, kThird, kFourth });
+
+    CHECK(party.LeaderArea().maxPartySize == 4);
+    CHECK(party.LeaderArea().participants.size() == 3);
+
+    const std::array<std::pair<double, double>, 3> posts{ {
+        { -843.04, -74.15 },
+        { -846.04, -74.15 },
+        { -844.54, -76.75 },
+    } };
+    const std::vector<std::uint32_t>               mobIds = BattleNpcIds(party);
+    REQUIRE(mobIds.size() == posts.size());
+    for (const auto& [x, z] : posts)
+    {
+        INFO("post " << x << ", " << z);
+        CHECK(std::count_if(
+                  mobIds.begin(),
+                  mobIds.end(),
+                  [&party, x = x, z = z](std::uint32_t actorId)
+                  {
+                      const bahamut::map::MobState* mob = party.Runtime().Mobs().Get(actorId);
+                      return mob != nullptr && mob->hpMax == 4050 && mob->level == 34 &&
+                             mob->spellListId == 96 && mob->skillListId == 96 &&
+                             std::abs(mob->homePosition.x - x) < 0.01 && std::abs(mob->homePosition.z - z) < 0.01;
+                  }) == 1);
+    }
+    party.RequireOwnerRunIntact();
+}
+
+TEST_CASE("Hearing Voices refuses a party of five", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ { kLeader }, { kSecond }, { kThird }, { kFourth }, { kFifth } }, kGnats);
+    party.SyncParty({ kLeader, kSecond, kThird, kFourth, kFifth });
+    const std::uint32_t nextContentAreaId = party.Session(kLeader).nextContentAreaId;
+    const auto          talk              = party.Enter();
+    INFO(talk.errorName);
+    REQUIRE(talk.succeeded);
+    party.RequireRefused(talk, nextContentAreaId, "too large");
+}
+
+TEST_CASE("Hearing Voices credits only the leader when a helper lands the kills", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ { kLeader }, { kSecond } }, kGnats);
+    party.SyncParty({ kLeader, kSecond });
+    party.EnterParty({ kSecond });
+
+    const std::uint32_t helperDirector = party.Player(kSecond).FindDirector(kGnats.director);
+    REQUIRE(helperDirector != 0);
+    const auto helperNotice = party.Player(kSecond).StartEvent(helperDirector, "noticeEvent", 5);
+    INFO(helperNotice.errorName);
+    REQUIRE(helperNotice.succeeded);
+    REQUIRE(party.Player(kSecond).UpdateEvent(helperDirector, 5).succeeded);
+    CHECK(party.Player(kSecond).CoroutineWaitSignal().empty());
+
+    const std::vector<std::uint32_t> mobIds = BattleNpcIds(party);
+    REQUIRE(mobIds.size() == 3);
+    party.Runtime().TickContentUpdate(party.Now());
+    for (const std::uint32_t mobId : mobIds)
+    {
+        REQUIRE(party.Runtime().DamageMob(mobId, kSecond, 100000).Succeeded());
+    }
+    party.AwaitWin();
+
+    REQUIRE(party.Player(kLeader).CoroutineWaitTime() == 5.0);
+    REQUIRE(party.Player(kLeader).AdvanceEventTime(5.0).succeeded);
+    const std::uint32_t director = party.Player(kLeader).FindDirector(kGnats.director);
+    REQUIRE(director != 0);
+    const auto scene = party.Player(kLeader).StartEvent(director, "noticeEvent", 5);
+    INFO(scene.errorName);
+    REQUIRE(scene.succeeded);
+    REQUIRE(HasDelegatedEvent(scene.clientSends, "processEvent010"));
+    const auto finished = party.Player(kLeader).UpdateEvent(director, 5);
+    INFO(finished.errorName);
+    REQUIRE(finished.succeeded);
+
+    CHECK(party.Player(kLeader).GetCharVar(kGnats.progVar) == 10);
+    CHECK(party.Player(kLeader).QuestPhase(kGnats.questId) == 1);
+    party.RequirePublicAtPost(kLeader);
+    party.RequirePublicAtPost(kSecond);
+    CHECK(party.Player(kSecond).GetCharVar(kGnats.progVar) == 0);
+    CHECK(party.Player(kSecond).QuestPhase(kGnats.questId) == 0);
 }

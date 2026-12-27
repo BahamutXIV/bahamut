@@ -305,7 +305,7 @@ class IncomingSqlOwnerIntegrationTests(unittest.TestCase):
             for spawn_id, quest_id in _seed_rows("actor_spawn_quest_gates")
         ]
         # The ten below are the Com0g6 echo and Com0l6/Com0u6 landing gates.
-        self.assertEqual(len(gates), 127)
+        self.assertEqual(len(gates), 128)
         declared = [
             (3243, 111406),
             (3244, 111806),
@@ -1541,6 +1541,7 @@ class DirectPopulationTests(unittest.TestCase):
                 "kobold_pickman": 3,
                 "gc04_speculator": 4,
                 "spitfire_3101": 6035,
+                "blm0j1_guano_gnat": 96,
                 **wired_spell_lists,
             },
         )

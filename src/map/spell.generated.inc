@@ -168,7 +168,7 @@ const std::array<Spell, 178> kDefinitions = { {
     { 29023U, 0, 6, BattleCommandSpec{ .commandType = BattleCommandType::Magic, .scriptName = "" }, true, false },
     { 29024U, 0, 42, BattleCommandSpec{ .commandType = BattleCommandType::Magic, .scriptName = "" }, true, false },
     { 29025U, 0, 64, BattleCommandSpec{ .commandType = BattleCommandType::Magic, .scriptName = "" }, true, false },
-    { 29027U, 0, 8, BattleCommandSpec{ .commandType = BattleCommandType::Magic, .scriptName = "" }, true, false },
+    { 29027U, 0, 8, BattleCommandSpec{ .commandType = BattleCommandType::Magic, .scriptName = "actions/spells/shock_spikes", .targetPolicy = BattleCommandTargetPolicy::Self }, true, false },
     { 29028U, 0, 42, BattleCommandSpec{ .commandType = BattleCommandType::Magic, .scriptName = "" }, true, false },
     { 29029U, 0, 64, BattleCommandSpec{ .commandType = BattleCommandType::Magic, .scriptName = "" }, true, false },
     { 29031U, 0, 28, BattleCommandSpec{ .commandType = BattleCommandType::Magic, .scriptName = "" }, true, false },
@@ -179,7 +179,7 @@ const std::array<Spell, 178> kDefinitions = { {
     { 29047U, 23, 30, BattleCommandSpec{ .commandType = BattleCommandType::Magic, .scriptName = "" }, false, false },
     { 29772U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::Magic, .scriptName = "" }, true, false },
 } };
-const std::array<HostileMobSpellRoute, 19> kHostileMobRoutes = { {
+const std::array<HostileMobSpellRoute, 20> kHostileMobRoutes = { {
     { 27309U, "actions/spells/blizzara" },
     { 28593U, "actions/spells/scourge_ii" },
     { 28622U, "actions/spells/shadowsear" },
@@ -198,5 +198,6 @@ const std::array<HostileMobSpellRoute, 19> kHostileMobRoutes = { {
     { 28953U, "actions/spells/thunder_ii" },
     { 28963U, "actions/spells/burn_ii" },
     { 28967U, "actions/spells/frost_ii" },
+    { 28978U, "actions/spells/shock" },
     { 28979U, "actions/spells/shock_ii" },
 } };

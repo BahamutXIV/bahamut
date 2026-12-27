@@ -459,6 +459,9 @@ bahamut.battleNpcSpawn =
         ANTLING_WORKER_2             = 172916,
         ANTLING_WORKER_3             = 172917,
         ANTLING_WORKER_4             = 172918,
+        GUANO_GNAT_1                 = 172919,
+        GUANO_GNAT_2                 = 172920,
+        GUANO_GNAT_3                 = 172921,
     },
 
     ULDAH_184 =

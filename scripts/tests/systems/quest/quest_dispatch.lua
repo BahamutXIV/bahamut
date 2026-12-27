@@ -436,6 +436,30 @@ describe('zone-scoped quest dispatch', function()
         assert(markedNpc._graphic == 0x2,
             'a section without onSpawnGraphic must leave a set marker alone')
 
+        -- In a menu NPC an outranking offer keeps its marker past an unmarked section.
+        local reminderQuest = makeQuest(999047)
+        bahamut.questDispatch.registerSection(
+            reminderQuest, { priority = bahamut.questPriority.DEFAULT },
+            133, 'MenuNpc', { onTrigger = function() end })
+        bahamut.questDispatch.registerOffer(
+            makeQuest(999048, function() return true end), { priority = bahamut.questPriority.OFFER },
+            133, 'MenuNpc', { onSpawnGraphic = 0x2 })
+        local holder = makePlayer({ quests = { [999047] = makeOwnedQuest(0) } })
+        local menuNpc = makeNpc()
+        assert(bahamut.questDispatch.applySpawnGraphic(holder, menuNpc, 'MenuNpc', false, true))
+        assert(menuNpc._graphic == 0x2)
+        local plainNpc = makeNpc()
+        assert(bahamut.questDispatch.applySpawnGraphic(holder, plainNpc, 'MenuNpc', false))
+        assert(plainNpc._graphic == nil, 'without a menu the section hides the offer')
+
+        local stepQuest = makeQuest(999049)
+        bahamut.questDispatch.registerSection(
+            stepQuest, { priority = bahamut.questPriority.ACTIVE }, 133, 'MenuNpc', { onTrigger = function() end })
+        local stepNpc = makeNpc()
+        assert(bahamut.questDispatch.applySpawnGraphic(
+            makePlayer({ quests = { [999049] = makeOwnedQuest(0) } }), stepNpc, 'MenuNpc', false, true))
+        assert(stepNpc._graphic == nil, 'a step above the offer tier keeps its own marker')
+
         local decorativeQuest = makeQuest(999024)
         bahamut.questDispatch.registerSection(
             decorativeQuest, { priority = bahamut.questPriority.DEFAULT }, 133, 'Decorative', { onSpawnGraphic = 0x1 })

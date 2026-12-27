@@ -747,16 +747,23 @@ function bahamut.questDispatch.applySpawnGraphic(
     local zoneId = concreteZone(player)
     local section = allowChoices and matchingEntries(bahamut.questDispatch._sections, player, zoneId, npcName, true)[1]
         or (not allowChoices and findMatchingSection(player, zoneId, npcName))
+    local offer
     if section then
         local graphic = resolveSpawnGraphic(section.entry, player)
         if graphic ~= nil or clearUnmatched ~= false then
             npc:setQuestGraphic(player, graphic or bahamut.questGraphic.NONE)
+            return true
         end
 
-        return true
+        -- A menu still lists an offer that outranks this unmarked section, so its marker shows.
+        offer = allowChoices and matchingEntries(bahamut.questDispatch._offers, player, zoneId, npcName, false)[1]
+        if not offer or offer.entry.priority <= section.entry.priority then
+            return true
+        end
     end
 
-    local offer = allowChoices and matchingEntries(bahamut.questDispatch._offers, player, zoneId, npcName, false)[1]
+    offer = offer
+        or (allowChoices and matchingEntries(bahamut.questDispatch._offers, player, zoneId, npcName, false)[1])
         or (not allowChoices and findMatchingOffer(player, zoneId, npcName))
     if offer then
         local graphic = resolveSpawnGraphic(offer.entry, player)

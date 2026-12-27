@@ -857,7 +857,7 @@ describe('Paladin\'s Pledge', function()
             assertStillWon(w)
         end)
 
-        it('does not fail a won run for a knockout or the leash', function()
+        it('does not fail a won run for the leash', function()
             local w = load()
             w.tick()
             w.killAll()
@@ -865,6 +865,28 @@ describe('Paladin\'s Pledge', function()
             w.starter.z = 500
             w.tick(20)
             assert(#withId(w, 'msg', bahamut.gameMessage.LEAVING_INSTANCE) == 0)
+            assertStillWon(w)
+        end)
+
+        it('takes a lone knockout on the last defeat tick as a win', function()
+            local w = load()
+            w.tick()
+            w.starter.dead = true
+            w.killAll()
+            w.tick()
+            assert(not w.starter.dead, 'the starter is raised for the scene')
+            w.tick(20)
+            assertStillWon(w)
+        end)
+
+        it('does not fail a won run for a later knockout', function()
+            local w = load()
+            w.tick()
+            w.killAll()
+            w.tick()
+            w.starter.dead = true
+            w.tick(20)
+            assert(not w.starter.dead)
             assertStillWon(w)
         end)
 

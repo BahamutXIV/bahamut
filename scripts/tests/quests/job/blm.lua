@@ -81,6 +81,9 @@ describe('Hearing Voices', function()
                 zoneId = zoneId,
                 mainSkill = bahamut.classId.THM,
                 level = opts.thaumaturge or 30,
+                x = opts.at and opts.at.x,
+                y = opts.at and opts.at.y,
+                z = opts.at and opts.at.z,
                 quests = quests,
                 completed = opts.completed or {},
                 gmLevel = 4,
@@ -282,6 +285,19 @@ describe('Hearing Voices', function()
     it('lists the reminder beside an open offer', function()
         local p = start(uldah, 0, { completed = { cityQuest, bigPayback } })
         talkTo(p, uldah, 'Yayake'):expectEventFn('switchEvent')
+    end)
+
+    -- The spawn hook marks Yayake last, so the offer must not replace the held turn-in.
+    it('keeps Revelry\'s turn-in marker on Yayake beside the offer', function()
+        local p = start(uldah, nil,
+            {
+                completed = { cityQuest, bigPayback },
+                quests = { { id = revelry, phase = 30 } },
+                at = { x = -292.890, y = 206.460, z = 219.880 },
+            })
+        p.player:seedCharVar('Quest[' .. revelry .. ']Prog', 30)
+        p.last = p.player:completeZoneIn()
+        p:expectSucceeded():expectQuestGraphic(actorIn(p, uldah, 'Yayake'), bahamut.questGraphic.COMPLETE)
     end)
 
     -- Revelry in Rivalry held at a Yayake step, beside the Black Mage offer or reminder.

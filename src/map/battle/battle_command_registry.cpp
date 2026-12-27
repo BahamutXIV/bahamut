@@ -81,6 +81,7 @@ bool BattleCommandRegistry::Register(std::uint32_t commandId, BattleCommandSpec 
         spec.partyEnmity     = spec.partyEnmity || declared->partyEnmity;
         spec.comboHalvesCast = spec.comboHalvesCast || declared->comboHalvesCast;
         spec.manualShot      = spec.manualShot || declared->manualShot;
+        spec.throwingWeapon  = spec.throwingWeapon || declared->throwingWeapon;
         if (spec.selfEnmityCut == 0U)
         {
             spec.selfEnmityCut = declared->selfEnmityCut;

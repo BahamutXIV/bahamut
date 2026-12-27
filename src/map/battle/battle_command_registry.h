@@ -117,6 +117,8 @@ struct BattleCommandSpec
     bool comboHalvesCast = false;
     // The shot needs the equipped bow and its arrows, checked at cast and again at result.
     bool manualShot = false;
+    // The command prices and paces from the equipped throwing weapon and keeps it.
+    bool throwingWeapon = false;
     // Nonzero: the command removes this much of the caster's enmity from every
     // mob tracking the caster.
     std::uint16_t selfEnmityCut = 0;
@@ -138,6 +140,7 @@ inline void ApplyGeneratedSpec(BattleCommandSpec& target, const BattleCommandSpe
     target.partyEnmity              = generated.partyEnmity;
     target.comboHalvesCast          = generated.comboHalvesCast;
     target.manualShot               = generated.manualShot;
+    target.throwingWeapon           = generated.throwingWeapon;
     target.selfEnmityCut            = generated.selfEnmityCut;
     target.activationEnmity         = generated.activationEnmity;
 }

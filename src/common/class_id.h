@@ -34,4 +34,7 @@ template <std::unsigned_integral T = std::uint32_t>
 // Stone Throw, the attack every Disciple of the Hand and Land holds from level 1 (client text xtx/_text_ui 9053).
 inline constexpr std::uint32_t kStoneThrowCommandId = 22114;
 
+// Throw, held by every class from level 1.
+inline constexpr std::uint32_t kThrowCommandId = 22113;
+
 } // namespace bahamut

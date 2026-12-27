@@ -5096,14 +5096,26 @@ TEST_CASE("production Guildleve publisher binds original position and Boolean pa
                             }) == (state == 3 ? 1 : 0));
         database.onSelect(std::string(kReadPublisherRegionalSql), columns, { Row{ 3, 12487, 0, state == 3 ? 2 : 1, 0, 0, 0, 0, 0 } });
         database.onSelect(read, { "allowance", "last_boundary_utc" }, { Row{ state == 3 ? 7 : 8, boundary->lastBoundaryUtc } });
-        REQUIRE(HasCall(Reply(player), "eventTalkCard"));
-        REQUIRE(HasCall(Reply(player, { 7 }), "eventTalkDetail"));
-        REQUIRE(HasCall(confirm(), "eventHistoryleveExist"));
+        const auto shelf = Call(Reply(player), "eventTalkCard");
+        REQUIRE(shelf.size() == 8);
+        if (state == 3)
+        {
+            // A paid accept takes the card off the shelf, so picking it shows no detail.
+            CHECK(shelf[6].numberValue == 0);
+            const auto next = Reply(player, { 7 });
+            CHECK_FALSE(HasCall(next, "eventTalkDetail"));
+            REQUIRE(HasCall(next, "eventTalkCard"));
+        }
+        else
+        {
+            REQUIRE(HasCall(Reply(player, { 7 }), "eventTalkDetail"));
+            REQUIRE(HasCall(confirm(), "eventHistoryleveExist"));
+            REQUIRE(HasCall(Reply(player), "eventTalkCard"));
+        }
         CHECK(std::count_if(database.calls.begin(), database.calls.end(), [&](const auto& call)
                             {
                                 return call.query == debit;
                             }) == (state == 3 ? 1 : 0));
-        REQUIRE(HasCall(Reply(player), "eventTalkCard"));
         REQUIRE(HasCall(Reply(player, { -1 }), "eventTalkPack"));
         REQUIRE(HasCall(Reply(player), "eventTalkType"));
         CheckClosed(app, Reply(player, { 0 }));

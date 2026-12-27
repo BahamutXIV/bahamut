@@ -1644,6 +1644,7 @@ describe('side quest declared rewards', function()
             flags = true,
             message = 'varargs',
             packets = true,
+            attention = true,
             checks =
             {
                 {
@@ -1667,8 +1668,10 @@ describe('side quest declared rewards', function()
                             'the Pfarahr beat should send the player back to Vkorolon')
                         assert(#f.rec.rewards == 0,
                             'the delivery beat must not pay the turn-in reward')
-                        assert(#f.rec.messages == 1 and f.rec.messages[1][4] == 25225 and
-                            f.rec.messages[1][5] == f.quest.questId,
+                        -- xivl-captures:derived/payload_samples.json, 0x0167 war_quest_update2.pcapng
+                        local line = f.rec.messages[1]
+                        assert(#f.rec.messages == 1 and line[1] == 4 and line[3] == 25225 and
+                            line[4] == 32 and line[5] == 110828,
                             'the delivery beat should announce the journal update')
                         assert(#f.rec.packets == 1 and f.rec.packets[1] == 'attention',
                             'the delivery beat should send the attention packet')
@@ -1840,6 +1843,15 @@ describe('side quest declared rewards', function()
 
             return 1
         end
+        if row.attention then
+            -- Only the real attentionMessage; events.lua also defines client-call verbs.
+            local scratch = setmetatable({}, { __index = env })
+            local chunk = assert(loadfile('scripts/globals/events.lua'))
+            setfenv(chunk, scratch)
+            chunk()
+            env.attentionMessage = rawget(scratch, 'attentionMessage')
+        end
+
         if row.mode == 'food' then
             env.attentionMessage = function(_player, textId, ...)
                 rec.calls[#rec.calls + 1] = 'attentionMessage:' .. tostring(textId)

@@ -1468,7 +1468,7 @@ bahamut.quest._levelReqById =
     [110868] = { level = 50, eligibility = { type = 'discipline', discipline = 'war_or_magic' } },
     [110869] = { level = 45, eligibility = { type = 'discipline', discipline = 'war_or_magic' } },
     [110870] = { level = 45, eligibility = { type = 'discipline', discipline = 'war_or_magic' } },
-    [111201] = { level = 30, eligibility = { type = 'class', classId = 4, secondaryClassId = 3 } },
+    [111201] = { level = 30, eligibility = { type = 'class', classId = 4, secondaryClassId = 3, secondaryLevel = 15 } },
     [111202] = { level = 35, eligibility = { type = 'class', classId = 4, secondaryClassId = 3 } },
     [111203] = { level = 40, eligibility = { type = 'class', classId = 4, secondaryClassId = 3 } },
     [111204] = { level = 45, eligibility = { type = 'class', classId = 4, secondaryClassId = 3 } },

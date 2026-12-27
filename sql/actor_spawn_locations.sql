@@ -1645,7 +1645,7 @@ INSERT INTO `actor_spawn_locations` VALUES (2479, 1001728, 'Swynbroes', 170, '',
 INSERT INTO `actor_spawn_locations` VALUES (2480, 1001729, 'Kokosamu', 170, '', 0, 255.596, 248.700, -1030.060, -0.610, 0, 1016, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (2481, 1001894, 'Flame_Private_Greaves', 170, '', 0, 24.018, 280.657, -1665.140, 1.204, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (2482, 1001925, 'Flame_Private_Hanskalsyn', 170, '', 0, 22.183, 280.662, -1668.360, 0.354, 0, 0, NULL);
-INSERT INTO `actor_spawn_locations` VALUES (2483, 1060028, 'Curious_Gorge', 172, '', 0, -1115.450, 53.260, 285.721, -1.726, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (2483, 1060028, 'Curious_Gorge', 172, '', 0, -1116.040, 53.180, 285.490, -1.460, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (2484, 1060032, 'Widargelt', 171, '', 0, 1213.700, 251.528, 106.977, -0.128, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (2485, 1001834, 'Flame_Commander_Ashdale', 171, '', 0, 1410.220, 256.000, 187.058, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (2486, 1000842, 'Man0u1_Flhaminn_Teach', 209, 'PrivateAreaMasterPast', 5, -96.303, 195.500, 314.276, 1.800, 0, 0, NULL);
@@ -2431,3 +2431,4 @@ INSERT INTO `actor_spawn_locations` VALUES (3439, 1000053, 'Com0l5_Slaiboli', 14
 INSERT INTO `actor_spawn_locations` VALUES (3440, 1000054, 'Com0l5_Syhrdaeg', 140, 'PrivateAreaMasterPast', 1, -316.600, 0.000, -307.800, 3.142, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3441, 1600114, 'Papawazu', 129, '', 0, -1805.000, 60.800, -930.000, 2.300, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3442, 1600126, 'Hawu_Bajihri', 171, '', 0, 1350.000, 256.150, -230.000, 1.600, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3443, 1090008, 'War0j1_Battle_Entry', 172, '', 0, -1090.640, 56.660, 43.220, 0.000, 0, 0, NULL);

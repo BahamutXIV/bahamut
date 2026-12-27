@@ -68,6 +68,7 @@ inline constexpr std::string_view kGetStaticActorFunction       = "getStaticActo
 inline constexpr std::string_view kGetStaticActorByIdFunction   = "getStaticActorById";
 inline constexpr std::string_view kSendMessageFunction          = "sendMessage";
 inline constexpr std::string_view kSendGameMessageFunction      = "sendGameMessage";
+inline constexpr std::string_view kSendKeyItemObtainedFunction  = "sendKeyItemObtained";
 inline constexpr std::string_view kBroadcastGameMessageFunction = "broadcastGameMessage";
 inline constexpr std::string_view kSendGameMessageCustomSenderFunction =
     "sendGameMessageCustomSender";

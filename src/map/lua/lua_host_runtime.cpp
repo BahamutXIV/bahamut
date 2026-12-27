@@ -13,6 +13,7 @@
 #include "actor/quest_state.h"
 #include "actor/script/script_actor_lookup.h"
 #include "actor/static_actors.h"
+#include "actor/system_actor_spawn.h"
 #include "battle/combat_status.h"
 #include "data/datasets/guildleves/dataset.h"
 #include "data/enums/materia_conversion.h"
@@ -44,6 +45,7 @@
 #include "lua_world_bindings.h"
 #include "lua_zone_bindings.h"
 #include "parameter_data.h"
+#include "protocol/game/c2s/0x0003_chat.h"
 #include "protocol/game/s2c/packet_defaults.h"
 #include "transports/airship.h"
 #include "transports/ferry.h"
@@ -1414,6 +1416,8 @@ void installExpectedStatsBinding(lua::LuaHost& host)
                       static_cast<double>(argument.seekUnknown2)) },
                 {});
         }
+        case MapLuaRuntimeActionArgumentType::KeyItem:
+            return lua::LuaCallbackArgument::Number(argument.numberValue);
         case MapLuaRuntimeActionArgumentType::Type9:
             return lua::LuaCallbackArgument::Table(
                 { lua::LuaCallbackTableField::Number(
@@ -1510,6 +1514,34 @@ void installExpectedStatsBinding(lua::LuaHost& host)
     action.textId           = *textId;
     action.log              = *log;
     AppendRuntimeActionParameters(action, call.arguments, parameterOffset);
+    return action;
+}
+
+// xivl-captures:war_quest_update3.pcapng: "You obtain a key item" reads id, quantity, item.
+[[nodiscard]] std::optional<MapLuaRuntimeAction> makeKeyItemObtainedAction(
+    const lua::LuaCallbackTableRecordedCall& call)
+{
+    const std::optional<std::uint32_t> itemId =
+        ReadUnsignedNumberArgument<std::uint32_t>(call.arguments, 0);
+    if (call.arguments.size() != 1 || !itemId.has_value() || *itemId == 0)
+    {
+        return std::nullopt;
+    }
+
+    constexpr std::uint16_t kObtainKeyItemText = 25249;
+    MapLuaRuntimeAction     action;
+    action.kind             = MapLuaRuntimeActionKind::SendGameMessage;
+    action.actorId          = 0;
+    action.textOwnerActorId = kWorldMasterActorId;
+    action.textId           = kObtainKeyItemText;
+    action.log              = static_cast<std::uint8_t>(protocol::map::kMessageTypeSystem);
+    action.luaParams.resize(3);
+    action.luaParams[0].type        = MapLuaRuntimeActionArgumentType::Number;
+    action.luaParams[0].numberValue = static_cast<double>(*itemId);
+    action.luaParams[1].type        = MapLuaRuntimeActionArgumentType::Number;
+    action.luaParams[1].numberValue = 1.0;
+    action.luaParams[2].type        = MapLuaRuntimeActionArgumentType::KeyItem;
+    action.luaParams[2].numberValue = static_cast<double>(*itemId);
     return action;
 }
 
@@ -1971,6 +2003,10 @@ void applyRecordedRuntimeActions(
         else if (call.name == kSendGameMessageFunction)
         {
             action = makeSendGameMessageAction(call);
+        }
+        else if (call.name == kSendKeyItemObtainedFunction)
+        {
+            action = makeKeyItemObtainedAction(call);
         }
         else if (call.name == kBroadcastGameMessageFunction)
         {

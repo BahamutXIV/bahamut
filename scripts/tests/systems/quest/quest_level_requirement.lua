@@ -184,6 +184,51 @@ describe('Quest:meetsLevelRequirement eligibility matrix', function()
             'All Bark and No Bite should require Gladiator')
     end)
 
+    it('type class with a trailing-class level needs both classes and the first one active', function()
+        withLevelReq(999109,
+            {
+                level = 30,
+                eligibility =
+                {
+                    type = 'class',
+                    classId = bahamut.classId.MRD,
+                    secondaryClassId = bahamut.classId.GLA,
+                    secondaryLevel = 15,
+                },
+            },
+            function()
+                local quest = Quest:new(999109)
+                local function marauder(active, marauderLevel, gladiatorLevel)
+                    local levels =
+                    {
+                        [bahamut.classId.MRD] = marauderLevel,
+                        [bahamut.classId.GLA] = gladiatorLevel,
+                    }
+                    return makePlayer(
+                        {
+                            getClass = function() return active end,
+                            getClassLevel = function(_, classId) return levels[classId or active] or 0 end,
+                        })
+                end
+
+                assert(quest:meetsLevelRequirement(marauder(bahamut.classId.MRD, 30, 15)) == true,
+                    'an active Marauder 30 with Gladiator 15 should pass')
+                assert(quest:meetsLevelRequirement(marauder(bahamut.classId.MRD, 29, 15)) == false,
+                    'Marauder 29 should fail')
+                assert(quest:meetsLevelRequirement(marauder(bahamut.classId.MRD, 30, 14)) == false,
+                    'Gladiator 14 should fail')
+                assert(quest:meetsLevelRequirement(marauder(bahamut.classId.GLA, 30, 50)) == false,
+                    'a Gladiator must switch to Marauder first')
+            end)
+    end)
+
+    it('the Warrior unlock promotes its Gladiator level', function()
+        local row = bahamut.quest._levelReqById[bahamut.quest.job.warrior.PRIDE_AND_DUTY_WILL_TAKE_YOU_FROM_THE_MOUNTAIN]
+        assert(row.level == 30 and row.eligibility.classId == bahamut.classId.MRD and
+            row.eligibility.secondaryClassId == bahamut.classId.GLA and row.eligibility.secondaryLevel == 15,
+            'quest 111201 should need Marauder 30 and Gladiator 15')
+    end)
+
     it('type class asserts: the trailing-class threshold is unknown', function()
         withLevelReq(999106,
             {

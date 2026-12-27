@@ -61,7 +61,17 @@ local function loadCommand()
     load('scripts/enum/action.lua')
     load('scripts/enum/class_name.lua')
     load('scripts/enum/quest.lua')
+    -- A full quest file names these enums and helpers as it loads.
+    load('scripts/enum/zone.lua')
+    load('scripts/enum/item.lua')
+    load('scripts/enum/enpc_class.lua')
+    load('scripts/enum/quest_icon.lua')
+    load('scripts/enum/quest_graphic.lua')
+    load('scripts/enum/journal_marker.lua')
     load('scripts/globals/interaction/quest.lua')
+    load('scripts/globals/interaction/quest_scene.lua')
+    -- Route dispatch is not under test.
+    env.Quest.progressEvent = function() return {} end
     load('scripts/globals/gm_commands.lua')
     for _, path in ipairs(questFiles) do
         load('scripts/quests/job/' .. path)
@@ -141,7 +151,7 @@ describe('GM addactions', function()
             local expectedCount = 0
             for _, quest in pairs(env.bahamut.quest._byQuestId) do
                 for _, reward in pairs(quest.rewards) do
-                    for _, commandId in ipairs(reward.commands) do
+                    for _, commandId in ipairs(reward.commands or {}) do
                         assert(known[commandId], 'missing quest action ' .. commandId)
                         expectedCount = expectedCount + 1
                     end

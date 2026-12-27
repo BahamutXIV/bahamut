@@ -455,6 +455,10 @@ bahamut.battleNpcSpawn =
         MAELSTROM_BRUTE_1            = 172912,
         MAELSTROM_ARCHER_1           = 172913,
         CHARLEDORE_THE_STEADFAST     = 172914,
+        ANTLING_WORKER_1             = 172915,
+        ANTLING_WORKER_2             = 172916,
+        ANTLING_WORKER_3             = 172917,
+        ANTLING_WORKER_4             = 172918,
     },
 
     ULDAH_184 =

@@ -5029,6 +5029,21 @@
     },
     {
       "owner": "BahamutPlayer",
+      "name": "sendKeyItemObtained",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        {
+          "name": "itemId",
+          "type": "integer",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "notes": "Sends the line that job and class rewards print for a key item, with the item by value."
+    },
+    {
+      "owner": "BahamutPlayer",
       "name": "sendGameMessageCustomSender",
       "kind": "function",
       "source": "src/map/lua/lua_player_bindings.cpp",

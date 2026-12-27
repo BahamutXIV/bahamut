@@ -141,7 +141,14 @@ function Quest:meetsLevelRequirement(player)
     end
 
     if eligibility.type == 'class' then
-        -- The trailing-class threshold is unknown, so named-class rows fail closed.
+        -- The row promotes the trailing class threshold, so both classes can be gated.
+        if eligibility.secondaryLevel ~= nil then
+            return player:getClass() == eligibility.classId and
+                player:getClassLevel() >= req.level and
+                player:getClassLevel(eligibility.secondaryClassId) >= eligibility.secondaryLevel
+        end
+
+        -- An unknown trailing-class threshold fails closed.
         -- xivl-client-data:docs/quest-gating-findings.md
         assert(false, string.format(
             'Quest:meetsLevelRequirement cannot gate quest %s: the named-class eligibility '

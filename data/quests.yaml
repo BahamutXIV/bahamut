@@ -3430,7 +3430,8 @@ quests:
     level: 15
     kind: job_warrior
     level_req: 30
-    eligibility: {type: class, class_id: 4, secondary_class_id: 3, raw_text: 'Marauder, level 30 & Gladiator'}
+    # xivl-captures:studies/lodestone-manual/derived/tables/jobs.csv
+    eligibility: {type: class, class_id: 4, secondary_class_id: 3, secondary_level: 15, raw_text: 'Marauder, level 30 & Gladiator'}
   '111202':
     id: 111202
     actor_name: War0j2

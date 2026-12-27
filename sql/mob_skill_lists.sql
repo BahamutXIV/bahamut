@@ -62,6 +62,11 @@ INSERT INTO `mob_skill_lists` VALUES (93, 23001); -- attack
 -- Skill list 94
 INSERT INTO `mob_skill_lists` VALUES (94, 23151); -- aetherial_wave
 
+-- Skill list 95: war0j1_antling_worker. The actions are captured, the grouping is CALIBRATION.
+INSERT INTO `mob_skill_lists` VALUES (95, 23003); -- attack
+INSERT INTO `mob_skill_lists` VALUES (95, 23005); -- attack
+INSERT INTO `mob_skill_lists` VALUES (95, 23226); -- trap_jaws
+
 -- Skill list 5001
 INSERT INTO `mob_skill_lists` VALUES (5001, 23094); -- level_5_petrify
 INSERT INTO `mob_skill_lists` VALUES (5001, 23095); -- aural_vacuum

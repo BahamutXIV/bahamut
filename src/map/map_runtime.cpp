@@ -81,6 +81,7 @@ using protocol::game::support::AppendLuaActor;
 using protocol::game::support::AppendLuaBoolean;
 using protocol::game::support::AppendLuaEnd;
 using protocol::game::support::AppendLuaInt32;
+using protocol::game::support::AppendLuaItem;
 using protocol::game::support::AppendLuaItemRef;
 using protocol::game::support::AppendLuaNil;
 using protocol::game::support::AppendLuaString;
@@ -271,6 +272,9 @@ namespace runtime_detail
                 break;
             case MapLuaRuntimeActionArgumentType::ActorId:
                 AppendLuaActor(bytes, argument.actorId);
+                break;
+            case MapLuaRuntimeActionArgumentType::KeyItem:
+                AppendLuaItem(bytes, static_cast<std::uint32_t>(argument.numberValue), 1, 1);
                 break;
             case MapLuaRuntimeActionArgumentType::ItemRef:
                 AppendLuaItemRef(bytes, argument.actorId, argument.itemRefUnknown, argument.itemRefSlot, argument.itemRefPackageId);

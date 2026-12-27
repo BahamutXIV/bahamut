@@ -196,6 +196,9 @@ markers:
 - {id: 11160002, quest_actor_name: Com0g1, name: URIANGER, note: Urianger near Quarrymill}
 - {id: 11170001, quest_actor_name: Com0u1, name: TAYLOR, note: Taylor at the ferry docks}
 - {id: 11170002, quest_actor_name: Com0u1, name: URIANGER, note: Urianger near the ferry docks}
+- {id: 11220001, quest_actor_name: War0j1, name: GORGE, note: Curious Gorge in Western Thanalan}
+- {id: 11220002, quest_actor_name: War0j1, name: DUTY_ENTRY, note: the duty entry in Western Thanalan}
+- {id: 11220003, quest_actor_name: War0j1, name: GORGE_REPORT, note: the report back to Curious Gorge}
 - {id: 11042001, quest_actor_name: Alc200, name: NOMOMO, note: Nomomo and the Mummified Mole in Central Thanalan}
 - {id: 11042003, quest_actor_name: Alc200, name: NOGELOIX, note: Nogeloix inspects the Potent Medication}
 - {id: 11042004, quest_actor_name: Alc200, name: SLYHHIA, note: S'lyhhia takes the medicine}

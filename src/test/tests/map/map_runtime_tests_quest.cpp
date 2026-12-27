@@ -1,4 +1,5 @@
 #include "actor/achievement_data.h"
+#include "common/class_id.h"
 #include "harness/require.h"
 #include "harness/starter_actions.h"
 #include "harness/test_game_messages.h"
@@ -1889,6 +1890,46 @@ TEST_CASE("Login runtime Lua player equip ability persists and projects", "[map]
     BAHAMUT_REQUIRE(result.clientSends.size() == 4, "PlayerEquipAbility should send command and detail updates, a message, and an ack");
     BAHAMUT_REQUIRE((command.has_value() && ReadUInt32At(result.clientSends[0].payload, command->valueOffset) == (bahamut::map::kCharacterHotbarCommandPrefix | kCommandId)), "PlayerEquipAbility should send the packed command");
     BAHAMUT_REQUIRE(!category.has_value(), "PlayerEquipAbility should leave the command category unchanged");
+}
+
+TEST_CASE("Login runtime Lua player equip places Throw without a learned grant", "[map][map-runtime-quest]")
+{
+    bahamut::map::CharacterCore character = MakeCharacter();
+    character.hotbar.classId              = character.parameters.mainSkill;
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase characterInterface(std::move(character));
+    bahamut::map::ZoneRegistry                                zoneRegistry = MakeZoneRegistry();
+    FakeMapLuaRuntime                                         luaRuntime;
+    luaRuntime.runtimeActionHook = bahamut::map::MapLuaHookKind::OnLogin;
+
+    constexpr std::uint32_t           kCommandId = bahamut::kThrowCommandId;
+    bahamut::map::MapLuaRuntimeAction equip;
+    equip.kind                = bahamut::map::MapLuaRuntimeActionKind::PlayerEquipAbility;
+    equip.abilityCommandId    = kCommandId;
+    equip.abilityWidgetSlot   = 0;
+    luaRuntime.runtimeActions = { equip };
+
+    bahamut::map::SeededMapRuntime runtime(zoneRegistry, luaRuntime);
+
+    bahamut::map::BattleCommandSpec spec;
+    spec.commandType   = bahamut::map::BattleCommandType::Ability;
+    spec.recastSeconds = 5;
+    RegisterAvailableCommand(runtime, kCommandId, spec);
+    // The actions row names no class.
+    runtime.Commands().availabilityIndex.Add(bahamut::kNoClassId, 1, kCommandId, 3);
+
+    std::optional<bahamut::protocol::SubPacket> login = BuildLanguageCodePacket(0x100, 1);
+    std::optional<std::vector<std::uint8_t>>    bytes =
+        login.has_value() ? MakeStream({ *login }) : std::nullopt;
+    BAHAMUT_REQUIRE(bytes.has_value(), "Throw placement setup stream should build");
+
+    bahamut::map::MapRuntimeResult result = RunControlThenClientStream(
+        runtime,
+        runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ 0x100, true }),
+        *bytes);
+    const std::vector<EquippedCommandCall> saves = EquippedCommandCalls(characterInterface.db);
+
+    BAHAMUT_REQUIRE(result.Succeeded(), "Throw placement should succeed");
+    BAHAMUT_REQUIRE((saves.size() == 1 && saves[0].classId == 22 && saves[0].commandId == kCommandId), "Throw should persist on the active class hotbar");
 }
 
 TEST_CASE("Login runtime Lua player ability equip succeeds after an in-session class change", "[map][map-runtime-quest]")

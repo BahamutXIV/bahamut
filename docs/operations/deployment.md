@@ -93,6 +93,13 @@ be running with zero restarts.
 A deploy that fails after stopping the services starts the previous service
 containers again before it exits.
 
+The previous containers cannot always run on the refreshed database. The map
+server refuses to start on an `actions` row that its build does not know, and
+`restart: unless-stopped` then restarts it in a loop. This happens when a
+release adds an action and the deploy fails after `dbtool refresh` wrote the
+row. Recover by deploying the new tag again, or run `deploy.sh` with the old
+tag, which reseeds `actions` without the row.
+
 See [database/maintenance.md](../database/maintenance.md) for restoring a
 dump.
 

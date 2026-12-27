@@ -191,7 +191,8 @@ bool IsActionAcquired(
     {
         return false;
     }
-    if (commandId == kStoneThrowCommandId && IsDiscipleOfHandOrLand(character.parameters.mainSkill))
+    if (commandId == kThrowCommandId ||
+        (commandId == kStoneThrowCommandId && IsDiscipleOfHandOrLand(character.parameters.mainSkill)))
     {
         return true;
     }

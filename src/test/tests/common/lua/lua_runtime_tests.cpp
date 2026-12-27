@@ -1921,7 +1921,9 @@ TEST_CASE("global item lookups preserve per-install row ownership", "[common][lu
         { 100, "First Item", "Items", 99, 5 },
         { 200, "Second Item", "Items", 10, 7 }
     };
-    const auto install = [&]()
+    entries[0].repairSkill = 29;
+    entries[0].repairLevel = 20;
+    const auto install     = [&]()
     {
         REQUIRE(host.SetGlobalCallbackFunction(
                         bahamut::lua::LuaCallbackTableFunction::ItemLookupById("getItemData", entries))
@@ -1931,6 +1933,7 @@ TEST_CASE("global item lookups preserve per-install row ownership", "[common][lu
     REQUIRE(state.safe_script(R"lua(
         heldLookup = getItemData
         heldRow = getItemData(100)
+        assert(heldRow.repairSkill == 29 and heldRow.repairLevel == 20)
         heldRow.maxStack = 3
         heldRow.name = 'Renamed Item'
         assert(getItemData('100') == nil)

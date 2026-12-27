@@ -3374,6 +3374,40 @@ class DbToolTests(unittest.TestCase):
             dict(database.execute("SELECT * FROM actions")), {27232: 0, 27273: 0.75}
         )
 
+    def test_sticky_web_migration_matches_the_seed(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "043_sticky_web_slow.py"
+        )
+        seeded = {
+            int(row[0]): row
+            for row in _seed_rows(REPO_ROOT / "sql" / "actions.sql", "actions")
+        }
+        self.assertEqual(
+            [seeded[23294][column] for column in (27, 28, 29)], ["223003", "30", "0.5"]
+        )
+
+        database = sqlite3.connect(":memory:")
+        database.execute(
+            "CREATE TABLE actions (id INTEGER, status_id INTEGER, "
+            "status_duration INTEGER, status_chance REAL)"
+        )
+        database.execute(
+            "INSERT INTO actions VALUES (23294, 0, 0, 0), (23295, 0, 0, 0)"
+        )
+        cursor = database.cursor()
+
+        self.assertTrue(module.needs_to_run(cursor))
+        for _ in range(2):
+            module.migrate(cursor, None)
+            self.assertFalse(module.needs_to_run(cursor))
+            cursor.execute("SELECT * FROM actions ORDER BY id")
+            self.assertEqual(
+                cursor.fetchall(), [(23294, 223003, 30, 0.5), (23295, 0, 0, 0)]
+            )
+
+        database.execute("UPDATE actions SET status_id = 223001 WHERE id = 23294")
+        self.assertFalse(module.needs_to_run(cursor))
+
     def test_non_damaging_monster_skill_migration_matches_the_seeds(self) -> None:
         module = dbtool.LoadMigrationModule(
             REPO_ROOT / "tools" / "migrations" / "034_non_damaging_monster_skills.py"

@@ -353,6 +353,8 @@ MapSessionPlan MapSessionContainer::ApplyEventStart(const protocol::SubPacket& s
         ++found->second.resourceMedicineEventGeneration;
     }
     found->second.pendingLuaFailureClose.reset();
+    // A new event has no reply yet, even when it repeats an earlier owner and name.
+    found->second.lastEventUpdateKind      = 0;
     found->second.currentEventTriggerActor = parsed.packet->triggerActorId;
     found->second.currentEventOwner        = parsed.packet->ownerActorId;
     found->second.currentEventServerCodes  = parsed.packet->serverCodes;

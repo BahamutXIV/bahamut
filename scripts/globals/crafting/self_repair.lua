@@ -7,11 +7,22 @@ bahamut = bahamut or {}
 bahamut.crafting = bahamut.crafting or {}
 
 -- Returns the refusal row, or nil when the item may go to repairItemAtSlot.
--- That call still refuses a wrong class or a low level without text.
 -- xivl-client-scripts:docs/item-repair-eligibility-contract.md
 function bahamut.crafting.selfRepairRefusal(player, item, itemData)
     if itemData == nil or itemData.isRepairable ~= true then
         return bahamut.gameMessage.M40_ITEM_CANNOT_REPAIRED
+    end
+
+    local repairSkill = itemData.repairSkill or 0
+    if repairSkill > 0 then
+        -- The stock client disables the button for a wrong class. Row by its text.
+        if player:getClass() ~= repairSkill then
+            return bahamut.gameMessage.M40_HAVE_CLASS_REQUIRED_REPAIR_ITEM
+        end
+
+        if player:getClassLevel(repairSkill) < itemData.repairLevel then
+            return bahamut.gameMessage.M40_MEET_REQUIRED_CONDITIONS
+        end
     end
 
     if (item.durability or 0) >= itemData.durability then

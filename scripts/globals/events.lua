@@ -21,6 +21,21 @@ function callClientFunction(player, functionName, ...)
     return coroutine.yield('_WAIT_EVENT', player)
 end
 
+bahamut.sceneCancelled = bahamut.sceneCancelled or {}
+
+local function sceneResults(player, ...)
+    if player:isSceneCancelled() then
+        return bahamut.sceneCancelled
+    end
+
+    return ...
+end
+
+-- callClientFunction, but a cancelled or refused call returns bahamut.sceneCancelled.
+function callClientScene(player, functionName, ...)
+    return sceneResults(player, callClientFunction(player, functionName, ...))
+end
+
 function dismissNowLoadingVeil(player, questActor)
     return callClientFunction(player, 'delegateEvent', player, questActor, 'questBaseRewardSeting')
 end

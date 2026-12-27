@@ -93,10 +93,12 @@ refusal sends one `worldMaster` row and changes nothing:
 | Refusal | Row |
 | --- | --- |
 | The item data does not mark the item repairable | 40213, INFERRED |
+| The active class is not the item's repair class | 40223, INFERRED |
+| The class level is below the item's repair level | 40212, CALIBRATION |
 | The item is at full condition | 40214, INFERRED |
 | The bag holds too little normal quality repair material | 40241 |
 
-A wrong class or a level that is too low is refused without text. The rows
+The stock client disables the command for a wrong class. The rows
 follow `xivl-client-scripts:docs/item-repair-eligibility-contract.md`, canRepair
 and Self repair from the bag.
 

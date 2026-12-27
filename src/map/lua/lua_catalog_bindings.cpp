@@ -49,6 +49,8 @@ inline constexpr std::string_view kRecipeToMatIdTableFunction   = "recipeToMatId
         lookupEntry.npcRepairPrice     = entry.isRepairable ? NpcRepairPrice(entry.equipmentLevel) : 0U;
         lookupEntry.repairItem         = entry.repairItem;
         lookupEntry.repairItemQuantity = entry.repairItemQuantity;
+        lookupEntry.repairSkill        = entry.repairSkill;
+        lookupEntry.repairLevel        = entry.repairLevel;
         lookupEntries.push_back(std::move(lookupEntry));
     }
 

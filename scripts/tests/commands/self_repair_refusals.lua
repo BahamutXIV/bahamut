@@ -7,7 +7,7 @@ require('scripts/enum/inventory_location')
 describe('Self repair refusals', function()
     local material = 10001006
 
-    local function run(path, itemData, durability, materialCount)
+    local function run(path, itemData, durability, materialCount, classId, level)
         local env = setmetatable({}, { __index = _G })
         env.bahamut = setmetatable({ crafting = {} }, { __index = bahamut })
         env.getItemData = function() return itemData end
@@ -34,6 +34,10 @@ describe('Self repair refusals', function()
         {
             actorId = 0x100,
             getItemPackage = function() return package end,
+            getClass = function() return classId or 29 end,
+            getClassLevel = function(_self, asked)
+                return asked == 29 and (level or 50) or 0
+            end,
             sendGameMessage = function(_self, ...)
                 for _, value in ipairs({ ... }) do
                     if type(value) == 'number' and value > 40000 then rec.rows[#rec.rows + 1] = value end
@@ -48,7 +52,15 @@ describe('Self repair refusals', function()
         return rec
     end
 
-    local repairable = { isRepairable = true, durability = 1000, repairItem = material, repairItemQuantity = 2 }
+    local repairable =
+    {
+        isRepairable = true,
+        durability = 1000,
+        repairItem = material,
+        repairItemQuantity = 2,
+        repairSkill = 29,
+        repairLevel = 20,
+    }
 
     -- Command 22013 resolves to CraftCommand. RepairCommand shares the refusal rows.
     for _, name in ipairs({ 'CraftCommand', 'RepairCommand' }) do
@@ -67,6 +79,18 @@ describe('Self repair refusals', function()
                 assert(rec.raw == 0 and rec.repaired == 0 and rec.ended == 1,
                     'a refusal sends no raw text, repairs nothing and ends the event once')
             end
+        end)
+
+        it(name .. ' refuses a wrong class or a low level and repairs nothing', function()
+            for _, case in ipairs({ { 30, 50, 40223 }, { 29, 19, 40212 } }) do
+                local rec = run(path, repairable, 500, 2, case[1], case[2])
+                assert(#rec.rows == 1 and rec.rows[1] == case[3],
+                    'expected row ' .. case[3] .. ', got ' .. tostring(rec.rows[1]))
+                assert(rec.raw == 0 and rec.repaired == 0 and rec.ended == 1)
+            end
+
+            local rec = run(path, repairable, 500, 2, 29, 20)
+            assert(#rec.rows == 0 and rec.repaired == 1, 'the exact repair level qualifies')
         end)
 
         it(name .. ' repairs a damaged item with its materials', function()

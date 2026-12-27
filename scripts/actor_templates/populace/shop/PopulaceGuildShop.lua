@@ -60,7 +60,11 @@ entity.onEventStarted = function(player, npc)
     while true do
         local choice = callClientFunction(player, 'selectMode', nil, npcId, true, shopCurrency, 100)
 
-        if choice == 3 then     -- Undo Point Allotment
+        if choice == 101 then
+            -- INFERRED binding of 101. Ten zeros make the client say there is nothing to refund.
+            -- xivl-client-scripts:docs/npc-shop-transaction-contract.md
+            callClientFunction(player, 'cashbackTalkCommand', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+        elseif choice == 3 then -- Undo Point Allotment
             player:resetBonusPointAllocation()
         elseif choice == 4 then -- Leave menu selected
             player:endEvent()

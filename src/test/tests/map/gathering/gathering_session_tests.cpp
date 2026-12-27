@@ -98,6 +98,8 @@ MissRun RunMisses(
 namespace
 {
 
+constexpr std::uint32_t kQuarryOffhandItemId = 7019900;
+
 struct LandBeginRuntime final : bahamut::map::IMapLuaRuntime
 {
     std::shared_ptr<const bahamut::map::GatheringCatalog>         catalog;
@@ -124,6 +126,12 @@ struct LandBeginRuntime final : bahamut::map::IMapLuaRuntime
         bahamut::map::MapLuaItemEntry item;
         item.itemId   = itemId;
         item.maxStack = 99;
+        if (itemId == kQuarryOffhandItemId)
+        {
+            item.category  = "Normal/ToolItem";
+            item.mainSkill = static_cast<std::int32_t>(bahamut::ClassIdValue(bahamut::map::gathering::kClassMiner));
+            item.kind      = 6104;
+        }
         return item;
     }
 };
@@ -949,4 +957,93 @@ TEST_CASE("Gathering catalog accessors expose stable sorted lookup and pool slic
     CHECK(catalog.UsablePoints().size() == 1);
     REQUIRE(catalog.EntriesForPool(pool.id).size() == 1);
     CHECK(catalog.EntriesForPool(pool.id).front().itemId == entry.itemId);
+}
+
+TEST_CASE("A secondary point spends one attempt per command", "[map][gathering][gathering-session]")
+{
+    using namespace bahamut::map::gathering;
+    const auto now     = SessionClock::time_point{} + std::chrono::seconds(300);
+    auto       session = LandGatheringSession::Begin(93, 12, QuarryPoint(), QuarryPool(), 501, {}, now);
+    REQUIRE(session);
+    const LandStepResult first = session->Advance(session->CurrentToken(), 501, {}, now);
+    CHECK(first.terminal);
+    CHECK_FALSE(first.depleted);
+    CHECK_FALSE(first.depletionToken);
+    CHECK_FALSE(first.nextToken);
+    CHECK(first.attemptsRemaining == 5);
+
+    auto last = LandGatheringSession::Begin(94, 12, QuarryPoint(), QuarryPool(), 501, {}, now, 1);
+    REQUIRE(last);
+    const LandStepResult spent = last->Advance(last->CurrentToken(), 501, {}, now);
+    CHECK(spent.terminal);
+    CHECK(spent.depleted);
+    CHECK(spent.attemptsRemaining == 0);
+}
+
+TEST_CASE("A secondary point keeps its count across commands", "[map][gathering][gathering-session]")
+{
+    using namespace bahamut::map;
+    LandBeginFixture fixture(true);
+    auto&            character = *fixture.session.character;
+    character.activeEquipment.entries.push_back({ 1, 78, kQuarryOffhandItemId, 0 });
+    CharacterInventoryItem offhand;
+    offhand.serverItemId = 78;
+    offhand.itemId       = kQuarryOffhandItemId;
+    offhand.quantity     = 1;
+    CharacterItemPackage normal;
+    normal.packageId = kCharacterItemPackageNormal;
+    normal.items     = { offhand };
+    character.itemPackages.push_back(normal);
+
+    double      roll = 0.99;
+    std::string saveError;
+    const auto  handler = [&]
+    {
+        return MakeDolMethodHandler(
+            &fixture.runtime, fixture.session, kStaticActorIdBase | fixture.commandId, [&](std::span<const InventoryOperation>, DolExperience, std::uint32_t, gathering::StepToken)
+            {
+                return saveError;
+            },
+            {},
+            {},
+            {},
+            {},
+            [&]
+            {
+                return roll;
+            });
+    };
+    const auto swing = [&]
+    {
+        fixture.session.pendingLandGatheringSource                = MapSession::PendingGatheringSource{ 501, fixture.commandId };
+        const auto                                      begun     = fixture.Begin({ 22006.0, 501.0 });
+        const auto                                      sessionId = std::get<double>(begun.AsTable()->fields.at("sessionId").value);
+        const auto                                      token     = std::get<double>(begun.AsTable()->fields.at("stepToken").value);
+        const std::vector<bahamut::lua::LuaHandleValue> arguments{ sessionId, 22006.0, 50.0, token };
+        const auto                                      result = handler()(12, "advanceLandGatheringSession", arguments);
+        REQUIRE(result);
+        REQUIRE(result->AsTable());
+        return *result;
+    };
+    const auto remaining = [](const bahamut::lua::LuaHandleValue& result)
+    {
+        return std::get<double>(result.AsTable()->fields.at("attemptsRemaining").value);
+    };
+
+    CHECK(remaining(swing()) == 5);
+    // A yield that fails to save costs nothing.
+    roll      = 0.0;
+    saveError = "persistenceFailed";
+    CHECK(std::get<std::string>(swing().AsTable()->fields.at("error").value) == "persistenceFailed");
+    roll = 0.99;
+    for (int expected = 4; expected >= 0; --expected)
+    {
+        CAPTURE(expected);
+        CHECK(fixture.session.depletedGatheringPoints.empty());
+        const auto result = swing();
+        CHECK(remaining(result) == expected);
+        CHECK(std::get<bool>(result.AsTable()->fields.at("depleted").value) == (expected == 0));
+    }
+    CHECK(fixture.session.depletedGatheringPoints.size() == 1U);
+    CHECK(fixture.session.secondaryGatheringAttempts.empty());
 }

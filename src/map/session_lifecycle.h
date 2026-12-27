@@ -305,6 +305,14 @@ struct MapSession : public BattleEntity
         std::uint32_t pointId = 0;
     };
 
+    // A Quarry or Harvest point partly worked by this player.
+    struct SecondaryGatheringAttempts
+    {
+        std::uint32_t zoneId    = 0;
+        std::uint32_t pointId   = 0;
+        int           remaining = 0;
+    };
+
     // Applied depletion blocks admission immediately; final output waits for completion.
     struct PendingGatheringNodeCompletion
     {
@@ -319,11 +327,12 @@ struct MapSession : public BattleEntity
     std::vector<PendingGatheringNodeCompletion> pendingGatheringNodeCompletions;
 
     // Normal zone selections survive class changes and connected-session zoning.
-    gathering::NormalNodeSelector       normalGatheringNodes;
-    gathering::TruthNodeSelector        truthGatheringNodes;
-    bool                                pendingTruthRevealOutput = false;
-    std::vector<DepletedGatheringPoint> depletedGatheringPoints;
-    std::vector<std::uint32_t>          streamedTruthGatheringActorIds;
+    gathering::NormalNodeSelector           normalGatheringNodes;
+    gathering::TruthNodeSelector            truthGatheringNodes;
+    bool                                    pendingTruthRevealOutput = false;
+    std::vector<DepletedGatheringPoint>     depletedGatheringPoints;
+    std::vector<SecondaryGatheringAttempts> secondaryGatheringAttempts;
+    std::vector<std::uint32_t>              streamedTruthGatheringActorIds;
     // Peer player actors this client has spawned; cleared with streamedActorIds.
     std::vector<std::uint32_t> knownPlayerActorIds;
     // Set when a state change can flip an offer's eligibility; consumed once at

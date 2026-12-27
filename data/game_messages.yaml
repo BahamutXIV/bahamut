@@ -515,6 +515,7 @@ messages:
 - {id: 40342, en: There is nothing left to gather in this vicinity.}
 - {id: 40343, en: You sense nothing of interest in this vicinity.}
 - {id: 40344, en: You can make <n> more gathering attempts.}
+- {id: 40345, en: This vicinity will likely yield <n> more gathering attempts.}
 - {id: 40403, en: You do not have an item to parley with.}
 - {id: 40404, en: Your parley has ended.}
 - {id: 40405, en: Your parley has succeeded.}

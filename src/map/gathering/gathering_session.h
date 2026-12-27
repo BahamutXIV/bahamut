@@ -15,6 +15,9 @@ namespace bahamut::map::gathering
 
 inline constexpr std::chrono::seconds kGatheringSessionTtl{ 120 };
 
+// Swings a fresh Quarry or Harvest point holds. Each command spends one, hit or miss.
+inline constexpr int kSecondaryGatheringAttempts = 6;
+
 struct LandAttemptOutcome
 {
     bool          success    = false;
@@ -61,7 +64,8 @@ public:
         const LandGatheringPool&  pool,
         std::uint32_t             sourceActorId,
         const LandGatheringStats& stats,
-        SessionClock::time_point  now = SessionClock::now())
+        SessionClock::time_point  now               = SessionClock::now(),
+        int                       secondaryAttempts = kSecondaryGatheringAttempts)
     {
         if (sessionId == 0 || characterId == 0 || sourceActorId == 0 ||
             point.id == 0 || point.itemPoolId != pool.id ||
@@ -75,10 +79,12 @@ public:
             return std::nullopt;
         }
 
-        // Secondary commands spend the whole bar in one strike. Cost and attempts are fixed at begin.
-        const int startHp    = LandStartingBar(stats);
-        const int strikeCost = IsSecondaryCommand(point.commandId) ? startHp : LandStrikeCost(stats, point.grade);
-        const int attempts   = (startHp + strikeCost - 1) / strikeCost;
+        // A secondary command is one full-bar strike against the point's remaining attempts.
+        const int  startHp    = LandStartingBar(stats);
+        const bool secondary  = IsSecondaryCommand(point.commandId);
+        const int  strikeCost = secondary ? startHp : LandStrikeCost(stats, point.grade);
+        const int  attempts   = secondary ? std::clamp(secondaryAttempts, 1, kSecondaryGatheringAttempts)
+                                          : (startHp + strikeCost - 1) / strikeCost;
 
         return LandGatheringSession(
             sessionId, characterId, point, pool.id, sourceActorId, attempts, startHp, strikeCost, now + kGatheringSessionTtl);
@@ -172,13 +178,18 @@ public:
         }
 
         --attemptsRemaining_;
-        nodeHp_ = std::max(0, nodeHp_ - std::max(strikeCost_, outcome.nodeDamage));
-        if (attemptsRemaining_ <= 0 || nodeHp_ <= 0)
+        nodeHp_              = std::max(0, nodeHp_ - std::max(strikeCost_, outcome.nodeDamage));
+        const bool secondary = IsSecondaryCommand(point_.commandId);
+        const bool spent     = attemptsRemaining_ <= 0 || (!secondary && nodeHp_ <= 0);
+        if (spent || secondary)
         {
             tokenState_.Finish();
-            result.terminal       = true;
-            result.depleted       = true;
-            result.depletionToken = token;
+            result.terminal = true;
+            result.depleted = spent;
+            if (spent)
+            {
+                result.depletionToken = token;
+            }
         }
         else
         {

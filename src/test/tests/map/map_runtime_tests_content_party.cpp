@@ -1007,10 +1007,10 @@ TEST_CASE("A content script reads a helper's live position and HP", "[map][conte
                 .valid());
 
     const bahamut::map::CharacterPosition start = party.Session(kSecond).character->position;
-    const float                           moved = start.x + 4.0F;
+    const float                           moved = static_cast<float>(start.x) + 4.0F;
     bahamut::protocol::ByteWriter         payload(0x1A);
-    REQUIRE((payload.WriteUInt64(1) && payload.WriteFloat32(moved) && payload.WriteFloat32(start.y) &&
-             payload.WriteFloat32(start.z) && payload.WriteFloat32(start.rotation) && payload.WriteUInt16(2)));
+    REQUIRE((payload.WriteUInt64(1) && payload.WriteFloat32(moved) && payload.WriteFloat32(static_cast<float>(start.y)) &&
+             payload.WriteFloat32(static_cast<float>(start.z)) && payload.WriteFloat32(static_cast<float>(start.rotation)) && payload.WriteUInt16(2)));
     const auto request = bahamut::protocol::MakeGameMessageSubPacket(
         static_cast<std::uint16_t>(bahamut::protocol::MapClientOpcode::PositionUpdate), kSecond, payload.Bytes());
     REQUIRE(request.has_value());

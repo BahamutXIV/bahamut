@@ -347,8 +347,13 @@ Some EventStart types start no event and run no hook:
   The parked wait for that kind and event name is released without resuming the
   script, so the rest of the script does not run.
 
-An EventUpdate carries a kind word. A nonzero kind, which is inferred to mean a
-cancelled or refused client function, is logged and the script still resumes.
+An EventUpdate carries a kind word. A nonzero kind is logged and the script
+still resumes. Kind 1 is inferred to mean a cancelled or refused client
+function (`xivl-decomp:docs/event/event-update-producers.md`, Kind word). The
+server does not end the event for it. `player:isSceneCancelled()` reports it,
+and `callClientScene` calls a client function and returns
+`bahamut.sceneCancelled` in that case. `callClientFunction` returns what the
+reply carried, which is nothing for a cancel.
 
 Finishing or failing a content area clears both slots and pending signals
 while its owner stands in that instance. A late finish or failure of an area

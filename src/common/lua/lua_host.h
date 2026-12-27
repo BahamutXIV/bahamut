@@ -176,6 +176,8 @@ struct LuaCallbackItemEntry
     std::uint32_t npcRepairPrice     = 0;
     std::uint32_t repairItem         = 0;
     std::uint32_t repairItemQuantity = 0;
+    std::int32_t  repairSkill        = 0;
+    std::int32_t  repairLevel        = 0;
 };
 
 struct LuaCallbackGuildleveGatherSource

@@ -197,4 +197,29 @@ describe('guild shop purchase', function()
             { getActorClassId = function() return bahamut.enpcClass.MORUITH end })
         assert(resets == 1 and menus == 2, 'choice 3 must reset once and show the menu again')
     end)
+
+    it('says there is nothing to refund for selector 101 and reopens the menu', function()
+        local calls = {}
+        local env = setmetatable(
+            { bahamut = { item = bahamut.item, enpcClass = bahamut.enpcClass } }, { __index = _G })
+        local choices = { 101, 4 }
+        env.callClientFunction = function(_player, name, ...)
+            calls[#calls + 1] = { name = name, args = { ... }, count = select('#', ...) }
+            if name == 'selectMode' then return table.remove(choices, 1) end
+        end
+        local chunk = assert(loadfile('scripts/actor_templates/populace/shop/PopulaceGuildShop.lua'))
+        setfenv(chunk, env)
+        local entity = chunk()
+        -- Any currency or item access would fail on this player.
+        local player = { endEvent = function() end }
+        entity.onEventStarted(player,
+            { getActorClassId = function() return bahamut.enpcClass.SRAEMHA end })
+
+        local names = {}
+        for index, call in ipairs(calls) do names[index] = call.name end
+
+        assert(table.concat(names, ',') == 'welcomeTalk,selectMode,cashbackTalkCommand,selectMode')
+        assert(calls[3].count == 10)
+        for index = 1, 10 do assert(calls[3].args[index] == 0) end
+    end)
 end)

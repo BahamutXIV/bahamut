@@ -2299,7 +2299,7 @@ bool MapRuntime::ApplyLuaEventUpdate(
         return true;
     }
 
-    // The script still resumes, since no kind-1 handling is established.
+    // The script still resumes and reads a cancel through player:isSceneCancelled().
     if (session->lastEventUpdateKind != 0)
     {
         ShowWarningFmt(

@@ -2513,25 +2513,39 @@ TEST_CASE("Seals for the Whorl offers Start again after a failed settlement and 
     }
 }
 
-TEST_CASE("Pride and Duty grants the soul and Vengeance once and then settles", "[map][lua][quest][job][database][quest-spawn-routing]")
+namespace
+{
+
+// One job unlock turn-in: the quest giver, the classes it gates on and the rewards it pays once.
+struct JobTurnIn
+{
+    std::uint32_t    questId;
+    std::uint32_t    soulId;
+    std::uint32_t    command;
+    bahamut::ClassId mainSkill;
+    bahamut::ClassId subSkill;
+    std::uint32_t bahamut::map::CharacterClassExperience::* experience;
+    const char*                                             secondScene;
+    std::uint16_t                                           jobId;
+};
+
+void RequireJobTurnInSettlesOnce(const JobTurnIn& job, const bahamut::map::ScriptActorSpawnDefinition& giver)
 {
     using namespace bahamut::test::map_lua_runtime;
-    constexpr std::uint32_t questId = 111201U;
-    constexpr std::uint32_t soulId  = 2000203U;
     constexpr std::uint32_t hymnId  = 3020410U;
-    constexpr std::uint32_t command = 27186U;
-    const auto              gorge   = FindProductionActor({ "Gorge", 172U, "Curious_Gorge", 1060028U });
+    const std::uint32_t     questId = job.questId;
+    const std::uint32_t     soulId  = job.soulId;
 
     bahamut::test::PlayerSpec spec;
-    spec.zoneId         = gorge.zoneId;
-    spec.position       = gorge.position;
-    spec.mainSkill      = static_cast<std::uint8_t>(bahamut::ClassId::Mrd);
+    spec.zoneId         = giver.zoneId;
+    spec.position       = giver.position;
+    spec.mainSkill      = static_cast<std::uint8_t>(job.mainSkill);
     spec.mainSkillLevel = 30U;
     spec.gmLevel        = 3U;
     spec.quests         = { { questId, 2U } };
     auto seeded         = bahamut::test::MakeTestCharacter(spec);
     seeded.vars.push_back({ bahamut::map::BuildQuestProgVarName(questId), 20, 0U });
-    REQUIRE(seeded.classLevels.SetLevelForClassId(bahamut::ClassId::Gla, 15U));
+    REQUIRE(seeded.classLevels.SetLevelForClassId(job.subSkill, 15U));
     bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
     app.RegisterCharacter(std::move(seeded));
     bahamut::test::TestPlayer player(app, spec.sessionId);
@@ -2569,7 +2583,7 @@ TEST_CASE("Pride and Duty grants the soul and Vengeance once and then settles", 
     };
     const auto learned = [&](const bahamut::map::CharacterCore& core)
     {
-        return std::count(core.acquiredCommands.begin(), core.acquiredCommands.end(), command);
+        return std::count(core.acquiredCommands.begin(), core.acquiredCommands.end(), job.command);
     };
     const auto completedCount = [&](const bahamut::map::CharacterCore& core)
     {
@@ -2577,13 +2591,13 @@ TEST_CASE("Pride and Duty grants the soul and Vengeance once and then settles", 
     };
     const auto talk = [&]()
     {
-        const auto packet = BuildEventStartPacket(spec.sessionId, gorge.actorId, gorge.actorId, 0U, 0U, 1U, "talkDefault", { 0x0F });
+        const auto packet = BuildEventStartPacket(spec.sessionId, giver.actorId, giver.actorId, 0U, 0U, 1U, "talkDefault", { 0x0F });
         REQUIRE(packet.has_value());
         return ProcessClientSubPacket(app.Runtime(), *packet);
     };
     const auto reply = [&]()
     {
-        const auto packet = BuildEventUpdatePacket(spec.sessionId, gorge.actorId, 0U, 0U, 0U, 1U, { 0x0F });
+        const auto packet = BuildEventUpdatePacket(spec.sessionId, giver.actorId, 0U, 0U, 0U, 1U, { 0x0F });
         REQUIRE(packet.has_value());
         return ProcessClientSubPacket(app.Runtime(), *packet);
     };
@@ -2591,19 +2605,19 @@ TEST_CASE("Pride and Duty grants the soul and Vengeance once and then settles", 
     const auto turnIn = [&]()
     {
         REQUIRE(ContainsRunEventFunction(talk(), "processEventClear"));
-        REQUIRE(ContainsRunEventFunction(reply(), "processEventJob"));
+        REQUIRE(ContainsRunEventFunction(reply(), job.secondScene));
         REQUIRE(ContainsRunEventFunction(reply(), "sqrwa"));
         return reply();
     };
 
-    const auto initialExp    = character().classExperience.mrd;
+    const auto initialExp    = character().classExperience.*job.experience;
     const auto checkPaidOnce = [&]()
     {
         CHECK_FALSE(player.HasQuest(questId));
         for (const auto& core : { character(), saved() })
         {
             CHECK(completedCount(core) == 1);
-            CHECK(core.classExperience.mrd == initialExp + 2661U);
+            CHECK(core.classExperience.*job.experience == initialExp + 2661U);
             CHECK(held(core, bahamut::map::kCharacterItemPackageKeyItems, soulId) == 1U);
             CHECK(held(core, bahamut::map::kCharacterItemPackageNormal, hymnId) == 1U);
             CHECK(learned(core) == 1);
@@ -2641,16 +2655,16 @@ TEST_CASE("Pride and Duty grants the soul and Vengeance once and then settles", 
 
         constexpr std::uint32_t changeJobCommandActorId = 0xA0F02EF1U;
         REQUIRE(player.StartEvent(spec.sessionId, "commandContent", 0, changeJobCommandActorId, { 0x00, 0, 0, 0, 1, 0x0F }).succeeded);
-        CHECK(bahamut::ClassIdValue(character().currentJob) == 17U);
+        CHECK(bahamut::ClassIdValue(character().currentJob) == job.jobId);
     }
-    SECTION("a failed Vengeance save settles nothing, and a later talk pays once")
+    SECTION("a failed action save settles nothing, and a later talk pays once")
     {
         faults.FailOnce(bahamut::map::kSaveCharacterCommandSql);
         (void)turnIn();
         CHECK(player.HasQuest(questId));
         CHECK(player.GetCharVar(bahamut::map::BuildQuestProgVarName(questId)) == 20);
         CHECK(completedCount(saved()) == 0);
-        CHECK(saved().classExperience.mrd == initialExp);
+        CHECK(saved().classExperience.*job.experience == initialExp);
         CHECK(held(saved(), bahamut::map::kCharacterItemPackageNormal, hymnId) == 0U);
         CHECK(learned(saved()) == 0);
         CHECK(held(saved(), bahamut::map::kCharacterItemPackageKeyItems, soulId) == 1U);
@@ -2658,4 +2672,36 @@ TEST_CASE("Pride and Duty grants the soul and Vengeance once and then settles", 
         CHECK(turnIn().Succeeded());
         checkPaidOnce();
     }
+}
+
+} // namespace
+
+TEST_CASE("Pride and Duty grants the soul and Vengeance once and then settles", "[map][lua][quest][job][database][quest-spawn-routing]")
+{
+    const JobTurnIn warrior{
+        111201U,
+        2000203U,
+        27186U,
+        bahamut::ClassId::Mrd,
+        bahamut::ClassId::Gla,
+        &bahamut::map::CharacterClassExperience::mrd,
+        "processEventJob",
+        17U,
+    };
+    RequireJobTurnInSettlesOnce(warrior, FindProductionActor({ "Gorge", 172U, "Curious_Gorge", 1060028U }));
+}
+
+TEST_CASE("Eye of the Dragon grants the soul and Jump once and then settles", "[map][lua][quest][job][database][quest-spawn-routing]")
+{
+    const JobTurnIn dragoon{
+        111321U,
+        2000204U,
+        27266U,
+        bahamut::ClassId::Lnc,
+        bahamut::ClassId::Pug,
+        &bahamut::map::CharacterClassExperience::lnc,
+        "processEventKokuti",
+        19U,
+    };
+    RequireJobTurnInSettlesOnce(dragoon, FindProductionActor({ "Alberic", 143U, "Alberic", 1002001U }));
 }

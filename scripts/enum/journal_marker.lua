@@ -177,6 +177,13 @@ bahamut.journalMarker =
         GUINCUM = 11150302, -- Guincum in Maelstrom Command (xivl-client-data:docs/quest-marker-rows.md row 11150302); CALIBRATION: phase binding
     },
 
+    eyeOfTheDragon =
+    {
+        ALBERIC = 11226001, -- Alberic in the Coerthas Central Highlands
+        ALBERIC_REPORT = 11226003, -- the report back to Alberic
+        DUTY_ENTRY = 11226002, -- the duty entry in the East Shroud
+    },
+
     fadeToWhite =
     {
         MARKET_ENTRANCE = 11001305, -- Outside the ward: the market entrance to the Waking Sands

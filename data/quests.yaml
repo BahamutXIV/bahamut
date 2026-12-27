@@ -3755,7 +3755,8 @@ quests:
     level: 15
     kind: job_dragoon
     level_req: 30
-    eligibility: {type: class, class_id: 8, secondary_class_id: 2, raw_text: 'Lancer, Level 30 & Pugilist'}
+    # xivl-captures:studies/lodestone-manual/derived/tables/jobs.csv
+    eligibility: {type: class, class_id: 8, secondary_class_id: 2, secondary_level: 15, raw_text: 'Lancer, Level 30 & Pugilist'}
   '111322':
     id: 111322
     actor_name: Drg0j2

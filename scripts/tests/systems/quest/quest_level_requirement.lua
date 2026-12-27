@@ -229,6 +229,39 @@ describe('Quest:meetsLevelRequirement eligibility matrix', function()
             'quest 111201 should need Marauder 30 and Gladiator 15')
     end)
 
+    it('the Dragoon unlock needs an active Lancer 30 and Pugilist 15', function()
+        local questId = bahamut.quest.job.dragoon.EYE_OF_THE_DRAGON
+        local previous = bahamut.quest._byQuestId[questId]
+        local quest = Quest:new(questId)
+        local function lancer(active, lancerLevel, pugilistLevel)
+            local levels =
+            {
+                [bahamut.classId.LNC] = lancerLevel,
+                [bahamut.classId.PUG] = pugilistLevel,
+            }
+            return makePlayer(
+                {
+                    getClass = function() return active end,
+                    getClassLevel = function(_, classId) return levels[classId or active] or 0 end,
+                })
+        end
+
+        local ok, err = pcall(function()
+            assert(quest:meetsLevelRequirement(lancer(bahamut.classId.LNC, 30, 15)) == true,
+                'an active Lancer 30 with Pugilist 15 should pass')
+            assert(quest:meetsLevelRequirement(lancer(bahamut.classId.LNC, 29, 15)) == false,
+                'Lancer 29 should fail')
+            assert(quest:meetsLevelRequirement(lancer(bahamut.classId.LNC, 30, 14)) == false,
+                'Pugilist 14 should fail')
+            assert(quest:meetsLevelRequirement(lancer(bahamut.classId.PUG, 30, 50)) == false,
+                'a Pugilist must switch to Lancer first')
+        end)
+        bahamut.quest._byQuestId[questId] = previous
+        if not ok then
+            error(err, 0)
+        end
+    end)
+
     it('type class asserts: the trailing-class threshold is unknown', function()
         withLevelReq(999106,
             {

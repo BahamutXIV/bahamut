@@ -210,6 +210,9 @@ values:
   prideAndDutyWillTakeYouFromTheMountain.GORGE: 11220001
   prideAndDutyWillTakeYouFromTheMountain.DUTY_ENTRY: 11220002
   prideAndDutyWillTakeYouFromTheMountain.GORGE_REPORT: 11220003
+  eyeOfTheDragon.ALBERIC: 11226001
+  eyeOfTheDragon.DUTY_ENTRY: 11226002
+  eyeOfTheDragon.ALBERIC_REPORT: 11226003
   sleepCousinOfDeath.NOMOMO: 11042001
   sleepCousinOfDeath.NOGELOIX: 11042003
   sleepCousinOfDeath.SLYHHIA: 11042004

@@ -338,6 +338,10 @@ bahamut.battleNpcSpawn =
         DIREMITE_1                   = 151910,
         DIREMITE_2                   = 151911,
         DIREMITE_3                   = 151912,
+        IRONSHELL_1                  = 151913,
+        CRABFISHER_1                 = 151914,
+        CRABFISHER_2                 = 151915,
+        CRABFISHER_3                 = 151916,
     },
 
     NORTH_SHROUD =

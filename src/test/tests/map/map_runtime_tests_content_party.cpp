@@ -45,14 +45,15 @@ using bahamut::tests::harness::BuildEventUpdatePacket;
 
 // Party admission into the Grand Company familiar trials (Breaking the Seals,
 // Career Opportunities, The Price of Integrity): the leader enters with up to
-// two party members, who share the leader's instance. The Warrior unlock duty
-// (Pride and Duty) admits three.
+// two party members, who share the leader's instance. The Warrior and Dragoon
+// unlock duties (Pride and Duty, Eye of the Dragon) admit three.
 
 namespace
 {
 
 constexpr std::uint32_t kLowerLaNoscea     = 128;
 constexpr std::uint32_t kEasternLaNoscea   = 130;
+constexpr std::uint32_t kEastShroud        = 151;
 constexpr std::uint32_t kSouthShroud       = 154;
 constexpr std::uint32_t kCentralShroud     = 155;
 constexpr std::uint32_t kCentralThanalan   = 170;
@@ -168,6 +169,23 @@ const TrialProfile kAntlings{
     nullptr,
     nullptr,
     { -1089.020, 56.660, 41.010, 0.000 },
+};
+
+const TrialProfile kCrabs{
+    "Crabs",
+    111321,
+    kEastShroud,
+    kCentralShroud,
+    "SimpleContentDrg0j101",
+    "Quest/SimpleQuestBattle/QuestDirectorDrg0j101",
+    "drg0j1EnemiesDefeated",
+    "Quest[111321]Prog",
+    "Drg0j1_Battle_Entry",
+    "pushDefault",
+    2,
+    nullptr,
+    nullptr,
+    { 1483.930, 15.500, -895.230, -1.830 },
 };
 
 struct Recruit
@@ -3724,6 +3742,74 @@ namespace
 }
 
 } // namespace
+
+TEST_CASE("Eye of the Dragon admits a party of four to an ironshell and three crabfishers", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ { kLeader }, { kSecond }, { kThird, false }, { kFourth, false } }, kCrabs);
+    party.SyncParty({ kLeader, kSecond, kThird, kFourth });
+    party.EnterParty({ kSecond, kThird, kFourth });
+
+    CHECK(party.LeaderArea().maxPartySize == 4);
+    CHECK(party.LeaderArea().participants.size() == 3);
+
+    struct Post
+    {
+        double        x;
+        double        z;
+        std::uint32_t hp;
+    };
+
+    const std::array<Post, 4>        posts{ {
+        { 1458.0, -902.0, 4920 },
+        { 1462.0, -897.0, 2655 },
+        { 1465.0, -898.0, 2655 },
+        { 1464.0, -903.0, 2655 },
+    } };
+    const std::vector<std::uint32_t> mobIds = BattleNpcIds(party);
+    REQUIRE(mobIds.size() == posts.size());
+    for (const Post& post : posts)
+    {
+        INFO("post " << post.x << ", " << post.z);
+        CHECK(std::count_if(
+                  mobIds.begin(),
+                  mobIds.end(),
+                  [&party, &post](std::uint32_t actorId)
+                  {
+                      const bahamut::map::MobState* mob = party.Runtime().Mobs().Get(actorId);
+                      return mob != nullptr && mob->hpMax == post.hp &&
+                             std::abs(mob->homePosition.x - post.x) < 0.01 && std::abs(mob->homePosition.z - post.z) < 0.01;
+                  }) == 1);
+    }
+    party.RequireOwnerRunIntact();
+}
+
+TEST_CASE("Eye of the Dragon refuses a party of five and an unready member", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    std::vector<Recruit>       recruits{ { kLeader }, { kSecond }, { kThird } };
+    std::vector<std::uint32_t> members{ kLeader, kSecond, kThird };
+    std::string                refusal;
+    SECTION("five members")
+    {
+        recruits.push_back({ kFourth });
+        recruits.push_back({ kFifth });
+        members.push_back(kFourth);
+        members.push_back(kFifth);
+        refusal = "too large";
+    }
+    SECTION("a member in another zone")
+    {
+        recruits[2].zoneId = kCrabs.otherZoneId;
+        refusal            = "not ready";
+    }
+
+    TrialParty party(recruits, kCrabs);
+    party.SyncParty(members);
+    const std::uint32_t nextContentAreaId = party.Session(kLeader).nextContentAreaId;
+    const auto          talk              = party.Enter();
+    INFO(talk.errorName);
+    REQUIRE(talk.succeeded);
+    party.RequireRefused(talk, nextContentAreaId, refusal);
+}
 
 TEST_CASE("Pride and Duty admits a party of four to four antling workers", "[map][content][lua][database][party][map-runtime-content-party]")
 {

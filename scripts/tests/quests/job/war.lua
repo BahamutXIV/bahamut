@@ -145,6 +145,24 @@ describe('Pride and Duty', function()
         return p
     end
 
+    local function winDuty(p)
+        local directorId = p:findDirector(directorPath)
+        p:trigger(directorId, 'noticeEvent', 5):expectSucceeded():expectDelegatedEvent('questBaseRewardSeting')
+        p.last = p.player:updateEvent(directorId, 5)
+        p:driveSignal(winSignal)
+        p:trigger(directorId, 'noticeEvent', 5):expectSucceeded()
+        p:advanceTime(7):expectSucceeded()
+        p:advanceTime(3):expectSucceeded()
+    end
+
+    -- Native settlement reads the saved Prog, which a seeded variable never writes.
+    local function wonDuty()
+        local p = enterDuty()
+        winDuty(p)
+        assert(progOf(p) == 20)
+        return p
+    end
+
     local function playTurnIn(p)
         talkTo(p, thanalan, 'Curious_Gorge'):expectDelegatedEvent('processEventClear')
         p:advanceEvent():expectSucceeded():expectDelegatedEvent('processEventJob')
@@ -203,13 +221,13 @@ describe('Pride and Duty', function()
         p:advanceEvent(0):expectSucceeded():expectEnd():assertNoQuest(questId)
     end)
 
-    it('does not offer below Marauder 30 or Gladiator 15', function()
-        for _, levels in ipairs({ { marauder = 29 }, { gladiator = 14 } }) do
+    for name, levels in pairs({ ['Marauder 30'] = { marauder = 29 }, ['Gladiator 15'] = { gladiator = 14 } }) do
+        it('does not offer below ' .. name, function()
             local p = start(limsa, nil, levels)
             talkTo(p, limsa, 'Neale'):expectNoDelegatedEvent('processEventStart')
             p:assertNoQuest(questId)
-        end
-    end)
+        end)
+    end
 
     for _, prog in ipairs({ 0, 10, 20 }) do
         it('repeats Neale\'s reminder at Prog ' .. prog, function()
@@ -287,7 +305,7 @@ describe('Pride and Duty', function()
     end)
 
     it('pays each reward once and completes', function()
-        local p = start(thanalan, 20)
+        local p = wonDuty()
         playTurnIn(p)
         assert(gameMessageCount(p, questCompleteText) == 1, 'completion must send one complete line')
         assertPaidOnce(p)
@@ -295,9 +313,9 @@ describe('Pride and Duty', function()
         talkTo(p, thanalan, 'Curious_Gorge'):expectNoDelegatedEvent('processEventClear')
     end)
 
-    it('repeats harmlessly after a turn-in cut off between the grants', function()
-        for _, learned in ipairs({ false, true }) do
-            local p = start(thanalan, 20)
+    for name, learned in pairs({ ['the soul'] = false, ['the soul and the action'] = true }) do
+        it('repeats harmlessly after a turn-in cut off after ' .. name, function()
+            local p = wonDuty()
             chat(p, '!addkeyitem ' .. soul)
             if learned then
                 chat(p, '!addactions war')
@@ -307,8 +325,8 @@ describe('Pride and Duty', function()
             p:assertNoQuest(questId)
             assert(p.player:itemCount(bahamut.inventoryLocation.KEYITEMS, soul) == 1)
             assert(p.player:itemCount(bahamut.inventoryLocation.NORMAL, hymn) == 1)
-        end
-    end)
+        end)
+    end
 
     it('changes nothing with a full bag', function()
         local p = start(thanalan, 20)

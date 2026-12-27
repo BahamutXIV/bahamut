@@ -4099,6 +4099,8 @@ TEST_CASE("A Song of Bards and Bowmen refuses a party of five", "[map][content][
 
 TEST_CASE("A Song of Bards and Bowmen credits only the leader and sends each line once", "[map][content][lua][database][party][map-runtime-content-party]")
 {
+    const bool leaderDown = GENERATE(false, true);
+    CAPTURE(leaderDown);
     TrialParty party({ { kLeader }, { kSecond } }, kShirrers);
     party.SyncParty({ kLeader, kSecond });
     party.EnterParty({ kSecond });
@@ -4106,11 +4108,16 @@ TEST_CASE("A Song of Bards and Bowmen credits only the leader and sends each lin
     const std::vector<std::uint32_t> mobIds = BattleNpcIds(party);
     REQUIRE(mobIds.size() == 4);
     party.Runtime().TickContentUpdate(party.Now());
+    if (leaderDown)
+    {
+        REQUIRE(party.Player(kLeader).KnockOut().succeeded);
+    }
     for (const std::uint32_t mobId : mobIds)
     {
         REQUIRE(party.Runtime().DamageMob(mobId, kSecond, 100000).Succeeded());
     }
     party.AwaitWin();
+    CHECK_FALSE(party.Session(kLeader).IsKO());
 
     const std::uint32_t director = party.Player(kLeader).FindDirector(kShirrers.director);
     REQUIRE(director != 0);
@@ -4142,6 +4149,7 @@ TEST_CASE("A Song of Bards and Bowmen credits only the leader and sends each lin
     CHECK_FALSE(leader.character->currentPrivateArea.has_value());
     CHECK(std::abs(leader.character->position.x - 1540.310) < 0.01);
     CHECK(std::abs(leader.character->position.z - 1006.760) < 0.01);
+    CHECK_FALSE(party.Session(kLeader).IsKO());
     party.RequirePublicAtPost(kSecond);
     CHECK(party.Player(kSecond).GetCharVar(kShirrers.progVar) == 20);
     CHECK(party.Player(kSecond).QuestPhase(kShirrers.questId) == 2);

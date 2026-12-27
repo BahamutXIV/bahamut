@@ -42,9 +42,9 @@ local spawnIds =
 -- CALIBRATION: the sibling duties' bind, objective and timer lines.
 local entryLines =
 {
-    { bahamut.gameMessage.BOUND_BY_DUTY },
     { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.QIQIRN_SHIRRER, #spawnIds },
-    { bahamut.gameMessage.TIME_REMAINING,         dutyLimitMinutes },
+    { bahamut.gameMessage.BOUND_BY_DUTY },
+    { bahamut.gameMessage.TIME_REMAINING,         dutyLimitMinutes,                   at = 5 },
 }
 
 local function failDuty(state, area, player, eject)
@@ -169,6 +169,11 @@ function content.onUpdate(starterPlayer, area)
     end
 
     if elapsed - state.defeatedAt >= settleDelaySeconds then
+        -- CALIBRATION: a starter down at the win is raised for the scene.
+        if starterPlayer:isDead() then
+            starterPlayer:raise()
+        end
+
         content:raiseWithResend(state, 'winSignalledAt', bahamut.instance.outcomes.SimpleContentBrd0j101.winSignal, elapsed)
     end
 end

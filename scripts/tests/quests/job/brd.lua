@@ -595,6 +595,10 @@ describe('A Song of Bards and Bowmen', function()
 
             local starter = { actorId = starterId, dead = false, privateArea = nil, prog = 20, x = 1540.31, z = 1018.76, event = '' }
             starter.isDead = function(self) return self.dead end
+            starter.raise = function(self)
+                rec.ops[#rec.ops + 1] = { tag = 'raise' }
+                self.dead = false
+            end
             starter.getPrivateArea = function(self) return self.privateArea end
             starter.getCharVar = function(self) return self.prog end
             starter.getEventName = function(self) return self.event end
@@ -700,10 +704,10 @@ describe('A Song of Bards and Bowmen', function()
             assert(#w.rec.members == 6 and w.rec.members[1] == w.starter and w.rec.members[2] == w.director)
             assert(#tagged(w, 'group') == 1)
 
-            w.tick(2)
+            w.tick(10)
             assert(lines(w, bahamut.gameMessage.BOUND_BY_DUTY) == 1)
             assert(lines(w, bahamut.gameMessage.TIME_REMAINING) == 1)
-            local objective = tagged(w, 'msg')[2]
+            local objective = tagged(w, 'msg')[1]
             assert(objective.id == bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP and
                 objective.param == bahamut.displayName.QIQIRN_SHIRRER and objective.count == 4)
         end)
@@ -825,6 +829,20 @@ describe('A Song of Bards and Bowmen', function()
             w.starter.dead = true
             w.tick(2)
             assertFailed(w, false)
+        end)
+
+        it('raises a starter down when a helper lands the last kill', function()
+            local w = load()
+            w.addHelper()
+            w.tick()
+            w.starter.dead = true
+            for index = 1, 4 do
+                w.kill(index)
+            end
+
+            w.tick(10)
+            assert(#tagged(w, 'raise') == 1 and not w.starter.dead)
+            assert(#tagged(w, 'signal') >= 1 and #tagged(w, 'finished') == 0)
         end)
 
         it('ejects outside the entry circle when the clock runs out', function()

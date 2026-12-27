@@ -285,9 +285,19 @@ describe('Pride and Duty', function()
         p:assertWaitSignal(winSignal)
 
         p:driveSignal(winSignal)
-        p:trigger(directorId, 'noticeEvent', 5):expectSucceeded():expectEnd()
+        p:trigger(directorId, 'noticeEvent', 5):expectSucceeded()
         p:assertWaitTime(7)
         p:advanceTime(7):expectSucceeded()
+        local toast, logLine
+        for index, packet in ipairs(p.last.clientSends) do
+            if packet.opcode == 0x0133 then
+                toast = toast or index
+            elseif messageOpcodes[packet.opcode] then
+                logLine = logLine or index
+            end
+        end
+
+        assert(toast and logLine and toast < logLine, 'the toast precedes its log line')
         assert(gameMessageCount(p, bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE) == 1)
         assert(gameMessageCount(p, journalUpdatedText) == 0)
         p:assertPhase(questId, 1)
@@ -300,6 +310,7 @@ describe('Pride and Duty', function()
         assert(gameMessageCount(p, bahamut.gameMessage.UNBOUND_FROM_DUTY) == 1)
         p:assertPhase(questId, 2)
         assert(progOf(p) == 20)
+        p:expectEnd()
         p:assertZone(thanalan):assertPublicArea()
         p:assertQuestEnpc(questId, bahamut.enpcClass.OBJECTIVE_TRIGGER, -1, 'War0j1_Battle_Entry')
     end)
@@ -643,6 +654,36 @@ describe('Pride and Duty', function()
             w.tick(20)
             assert(#tagged(w, 'signal') >= 1, 'the win is raised past the limit')
             assert(#tagged(w, 'finished') == 0 and #tagged(w, 'phase') == 0 and #tagged(w, 'eject') == 0)
+        end)
+
+        it('counts a last kill over a knockout and the limit in the same tick', function()
+            local w = load()
+            w.tick(30 * 60 - 1)
+            for index = 1, 4 do
+                w.kill(index)
+            end
+
+            w.starter.dead = true
+            w.tick(10)
+            assert(#tagged(w, 'signal') >= 1)
+            assert(#tagged(w, 'finished') == 0 and #tagged(w, 'phase') == 0)
+        end)
+
+        it('fails a win that the quest never closes', function()
+            local w = load()
+            w.tick()
+            for index = 1, 4 do
+                w.kill(index)
+            end
+
+            w.tick(6)
+            assert(#tagged(w, 'signal') == 1)
+            w.tick(59)
+            assert(#tagged(w, 'finished') == 0)
+            w.tick(2)
+            local phases = tagged(w, 'phase')
+            assert(#phases == 1 and phases[1].phase == 1, 'the duty step is restored for a retry')
+            assert(#tagged(w, 'finished') == 1 and #tagged(w, 'eject') == 1)
         end)
 
         it('goes on while a helper stands, and sends the enemies at the helper', function()

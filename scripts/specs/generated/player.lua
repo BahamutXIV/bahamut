@@ -437,6 +437,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field sendGameMessageLocalizedDisplayName fun(textOwner: BahamutActor|integer, textId: integer, log: integer, senderDisplayNameId: integer, argument?: any) # Additional message arguments are forwarded dynamically by the runtime.
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field sendKeyItemObtained fun(itemId: integer) # Sends the line that job and class rewards print for a key item, with the item by value.
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field sendMessage fun(messageType: integer, sender: string, message: string)
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field sendUserData fun(argument?: any) # Packet arguments are forwarded dynamically by the runtime.

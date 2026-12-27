@@ -78,8 +78,8 @@ function content.onCreate(starterPlayer, contentArea, director)
     director:startContentGroup()
 end
 
--- A line in every log and, as video shows, an on-screen notice. The area's
--- player handles cannot show one, so it goes through the starter's.
+-- A line in every participant's log and, as video shows, an on-screen notice.
+-- The notice targets one session, so only the starter gets it.
 local function announce(area, starterPlayer, messageId, ...)
     starterPlayer:sendUserData('attention', getWorldMaster(), '', messageId, ...)
     content:sendLine(area, messageId, ...)

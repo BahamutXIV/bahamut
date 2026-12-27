@@ -747,31 +747,26 @@ function bahamut.questDispatch.applySpawnGraphic(
     local zoneId = concreteZone(player)
     local section = allowChoices and matchingEntries(bahamut.questDispatch._sections, player, zoneId, npcName, true)[1]
         or (not allowChoices and findMatchingSection(player, zoneId, npcName))
+    local graphic
     if section then
-        local graphic = resolveSpawnGraphic(section.entry, player)
-        if graphic ~= nil or clearUnmatched ~= false then
-            npc:setQuestGraphic(player, graphic or bahamut.questGraphic.NONE)
+        graphic = resolveSpawnGraphic(section.entry, player)
+    end
+
+    -- A topic menu lists offers beside a held quest, so an unmarked section leaves their marker.
+    local offer
+    if not section or (allowChoices and graphic == nil) then
+        offer = allowChoices and matchingEntries(bahamut.questDispatch._offers, player, zoneId, npcName, false)[1]
+            or (not allowChoices and findMatchingOffer(player, zoneId, npcName))
+        if offer then
+            graphic = resolveSpawnGraphic(offer.entry, player)
         end
-
-        return true
     end
 
-    local offer = allowChoices and matchingEntries(bahamut.questDispatch._offers, player, zoneId, npcName, false)[1]
-        or (not allowChoices and findMatchingOffer(player, zoneId, npcName))
-    if offer then
-        local graphic = resolveSpawnGraphic(offer.entry, player)
-        if graphic ~= nil or clearUnmatched ~= false then
-            npc:setQuestGraphic(player, graphic or bahamut.questGraphic.NONE)
-        end
-
-        return true
+    if graphic ~= nil or clearUnmatched ~= false then
+        npc:setQuestGraphic(player, graphic or bahamut.questGraphic.NONE)
     end
 
-    if clearUnmatched ~= false then
-        npc:setQuestGraphic(player, bahamut.questGraphic.NONE)
-    end
-
-    return false
+    return section and true or offer and true or false
 end
 
 local function clearEntitySource(registry, sourcePath)

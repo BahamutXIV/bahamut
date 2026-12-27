@@ -310,6 +310,37 @@ describe('Paladin\'s Pledge', function()
         assert(progOf(p) == 0)
     end)
 
+    it('keeps a gladiator offer\'s marker on Lulutsu while its reminder is held', function()
+        -- Stands on her spawn row, so the login zone-in spawns her.
+        local app = bahamut.test.newApplication()
+        local player = app:newPlayer(
+            {
+                zoneId = uldah,
+                x = -193.460,
+                y = 195.050,
+                z = 183.650,
+                mainSkill = bahamut.classId.GLA,
+                level = 30,
+                quests = { { id = questId, phase = 0 } },
+                completed = { bahamut.quest.mainScenario.CALAMITY_COMETH },
+            })
+        assert(player:login().succeeded)
+        local result = player:completeZoneIn()
+        assert(result.succeeded, result.errorName)
+
+        -- The quest's own unmarked row clears her first, then the spawn hook marks her.
+        local lulutsu = app:scriptActorId(uldah, 'Lulutsu')
+        local icon
+        for index = 1, #result.clientSends do
+            local packet = result.clientSends[index]
+            if packet.opcode == 0x00E3 and packet.sourceId == lulutsu then
+                icon = packet.payload[1]
+            end
+        end
+
+        assert(icon == bahamut.questGraphic.AVAILABLE, 'the offer marker is missing, got ' .. tostring(icon))
+    end)
+
     for _, prog in ipairs({ 0, 10, 20 }) do
         it('repeats Lulutsu\'s reminder at Prog ' .. prog, function()
             local p = start(uldah, prog)

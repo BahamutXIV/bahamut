@@ -445,6 +445,26 @@ describe('zone-scoped quest dispatch', function()
         assert(not bahamut.questDispatch.tryRouteEvent(player, npc, 'Decorative'))
     end)
 
+    it('lets an offer mark a choice NPC whose held section sets no marker', function()
+        bahamut.questDispatch.registerSection(
+            makeQuest(999058), { priority = bahamut.questPriority.FALLBACK },
+            133, 'ChoiceNpc', { onTrigger = function() end })
+        bahamut.questDispatch.registerOffer(
+            makeQuest(999059, function() return true end),
+            { priority = bahamut.questPriority.OFFER }, 133, 'ChoiceNpc', { onSpawnGraphic = 0x2 })
+        local quests = { [999058] = makeOwnedQuest(0) }
+
+        local single = makeNpc()
+        assert(bahamut.questDispatch.applySpawnGraphic(
+            makePlayer({ quests = quests }), single, 'ChoiceNpc', false))
+        assert(single._graphic == nil, 'a single route talk cannot reach the offer')
+
+        local choices = makeNpc()
+        assert(bahamut.questDispatch.applySpawnGraphic(
+            makePlayer({ quests = quests }), choices, 'ChoiceNpc', false, true))
+        assert(choices._graphic == 0x2)
+    end)
+
     it('routes an event-name keyed completion handler through the finish entry point', function()
         local calls = 0
         local seenName

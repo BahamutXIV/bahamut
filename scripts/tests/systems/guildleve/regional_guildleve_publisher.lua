@@ -4,6 +4,7 @@
 
 dofile('scripts/enum/message_type.lua')
 dofile('scripts/enum/game_message.lua')
+dofile('scripts/enum/display_name.lua')
 
 describe('regional Guildleve publisher faction route', function()
     local function offer(id, level)
@@ -63,6 +64,9 @@ describe('regional Guildleve publisher faction route', function()
                 return { allowance = 7, charged = true }
             end,
         }
+        player.sendGameMessageLocalizedDisplayName = function(_self, _owner, row, channel, speaker)
+            log[#log + 1] = { 'say', row, channel, speaker }
+        end
         for name, value in pairs(playerFields or {}) do player[name] = value end
 
         local step = 0
@@ -81,7 +85,7 @@ describe('regional Guildleve publisher faction route', function()
                 end,
             }, { __index = _G })
         setfenv(chunk, env)
-        chunk().onEventStarted(player, nil)
+        chunk().onEventStarted(player, { getActorClassId = function() return 1000457 end })
         assert(step == #replies, 'the client script was not fully consumed')
         return log
     end
@@ -305,6 +309,46 @@ describe('regional Guildleve publisher faction route', function()
             assert(#entries(log, 'message', 'The guildleve could not be returned.') == 1)
             assert(returned.visits == 1, 'a refused return keeps the visit')
         end)
+    end)
+
+    it('speaks the clerk rows once and empties accepted slots across a two-card pack', function()
+        local log = run(
+            {
+                { 'eventTalkType',      1 },
+                { 'eventTalkPack',      204 },
+                { 'eventTalkCard',      1 },
+                { 'eventTalkDetail',    true },
+                { 'eventTalkAfterOffer' },
+                { 'eventTalkCard',      2 },
+                { 'eventTalkDetail',    true },
+                { 'eventTalkAfterOffer' },
+                { 'eventTalkCard',      nil },
+                { 'eventTalkPack',      nil },
+                { 'eventTalkType',      8 },
+            },
+            {
+                visitGuildlevePublisher = function()
+                    local visit = factionVisit()
+                    visit.firstPack, visit.lastPack = 204, 204
+                    visit.packs = { [204] = { [1] = offer(1001, 20), [2] = offer(1002, 20) } }
+                    return visit
+                end,
+            })
+        local said = {}
+        for _, entry in ipairs(entries(log, 'say')) do
+            assert(entry[3] == 35 and entry[4] == 1200123, 'the clerk speaks with its own display name')
+            said[#said + 1] = entry[2]
+        end
+
+        assert(table.concat(said, ',') == '13,14,21,20', 'unexpected rows ' .. table.concat(said, ','))
+        local cards = entries(log, 'client', 'eventTalkCard')
+        assert(cards[2][3] == 0 and cards[2][4] == 1002, 'the accepted slot reads 0')
+        for position = 3, 10 do
+            assert(cards[3][position] == 0, 'an emptied pack sends eight zeros')
+        end
+
+        local menus = entries(log, 'client', 'eventTalkType')
+        assert(menus[1][4] == true and menus[2][4] == false, 'only the first menu greets')
     end)
 
     it('handles every special result from 44 to 52 without ending the event', function()

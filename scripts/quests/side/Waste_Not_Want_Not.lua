@@ -79,9 +79,7 @@ local advanceToCompletion = quest:transition(
 -- up on Vkorolon while the player is still standing at Pfarahr.
 local function deliverToPfarahr(player, npc)
     if advanceToReportBack(player) == 'applied' then
-        local worldMaster = getWorldMaster()
-        player:sendGameMessage(player, worldMaster, bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE, quest.questId)
-        player:sendUserData('attention', worldMaster, '', bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE, quest.questId)
+        attentionMessage(player, bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE, quest.questId)
         npc:setQuestGraphic(player, bahamut.questGraphic.NONE)
         local vkorolon = getWorldManager():getActorInWorldByUniqueId('Vkorolon')
         if vkorolon ~= nil then

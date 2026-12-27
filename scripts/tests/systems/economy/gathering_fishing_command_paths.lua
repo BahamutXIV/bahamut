@@ -5,6 +5,7 @@
 dofile('scripts/enum/message_type.lua')
 dofile('scripts/enum/actor_state.lua')
 dofile('scripts/enum/animation.lua')
+dofile('scripts/enum/game_message.lua')
 dofile('scripts/utils/event_actor.lua')
 dofile('scripts/utils/gathering_command.lua')
 
@@ -547,6 +548,10 @@ describe('gathering and fishing command paths', function()
                 endEvent = function() records.ended = true end,
                 playAnimation = function() end,
                 sendGameMessage = function() end,
+                sendGatheredItemLines = function(_self, textId)
+                    assert(textId == 40302, 'a Logging yield should use the logging row')
+                    records.lines = (records.lines or 0) + 1
+                end,
             }
             local command = loadScript('scripts/commands/client/DummyCommand.lua', env)
 
@@ -555,6 +560,8 @@ describe('gathering and fishing command paths', function()
 
             assert(#records.tokens == 2 and records.tokens[1] == 7 and records.tokens[2] == 8,
                 'every accepted strike should consume the latest token exactly once')
+            assert(records.lines == (case.itemId ~= 0 and 2 or 1),
+                'each Logging yield should send its obtain lines')
             assert(records.aims == case.aims,
                 'only a logging strike that yields an item should ask for the aim again')
             assert(records.depleted == 1 and records.cancelled == 1 and records.ended,
@@ -615,6 +622,48 @@ describe('gathering and fishing command paths', function()
             'cancel should close the widget once and leave the source available')
     end)
 
+    for _, case in ipairs(
+        {
+            { name = 'Harvest', command = 0xA0F055F7, textId = 40303, rows = { 27 } },
+            { name = 'Quarry',  command = 0xA0F055F6, textId = nil,   rows = { 27, 25 } },
+        }) do
+        it('sends the captured obtain lines only where known for ' .. case.name, function()
+            local env = makeEnv()
+            local rows, lines = {}, {}
+            env.getStaticActor = function() return {} end
+            env.callClientFunction = function() return true end
+            local player =
+            {
+                beginLandGatheringSession = function()
+                    return { sessionId = 96, stepToken = 3, terminal = false, grade = 1 }
+                end,
+                advanceLandGatheringSession = function()
+                    return { sessionId = 96, terminal = true, itemId = 9002, quantity = 2, quality = 3 }
+                end,
+                cancelLandGatheringSession = function() return { terminal = true } end,
+                completeLandGatheringNode = function() end,
+                changeState = function() end,
+                endEvent = function() end,
+                playAnimation = function() end,
+                sendGameMessage = function(_self, _judge, row) rows[#rows + 1] = row end,
+                sendGatheredItemLines = function(_self, ...) lines[#lines + 1] = { ... } end,
+            }
+            local command = loadScript('scripts/commands/client/DummyCommand.lua', env)
+
+            command.onEventStarted(player, { actorId = case.command }, 'commandJudgeMode',
+                0, 0, 0, 0, 0x4E26, 0, nil, 15, { actorId = 0x44B00039 })
+
+            assert(table.concat(rows, ',') == table.concat(case.rows, ','), 'unexpected HarvestJudge rows')
+            if case.textId then
+                assert(#lines == 1 and lines[1][1] == case.textId and lines[1][2] == 9002 and
+                    lines[1][3] == 2 and lines[1][4] == 3,
+                    'Harvest should send its captured obtain lines once')
+            else
+                assert(#lines == 0, 'Quarry has no captured obtain line')
+            end
+        end)
+    end
+
     it('plays the retail Harvest motion instead of a Log swing', function()
         local env = makeEnv()
         local animations = {}
@@ -630,6 +679,7 @@ describe('gathering and fishing command paths', function()
             advanceLandGatheringSession = function()
                 return { sessionId = 95, terminal = true, itemId = 9002, quantity = 1 }
             end,
+            sendGatheredItemLines = function() end,
             cancelLandGatheringSession = function() return { terminal = true } end,
             completeLandGatheringNode = function() end,
             changeState = function() end,

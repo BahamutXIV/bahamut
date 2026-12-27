@@ -14,6 +14,8 @@ the result transaction. A successful craft debits those stacks and adds the
 result in one persisted inventory batch. Cancellation and failed synthesis do
 not consume ingredients. Dyeing uses the selected item identity and preserves
 its modifiers.
+The `worldMaster` row 40111 result line for synthesis and dyeing uses log type
+70, the player's synthesis type.
 
 CALIBRATION: a recipe uses its exact rank where the Gamer Escape tables give a
 single rank for the same class inside the ten-rank band of the recipe, and the
@@ -173,6 +175,16 @@ quantity, checks inventory, and persists the reward before reporting success.
 Hidden and Truth points are streamed according to the player's active Truth
 status. Exhausted nodes are depleted for that player during the session.
 An item gathered from a revealed Truth point is always high quality. A leve's private copy of one rolls quality normally.
+
+### Obtain lines
+
+A Logging or Harvest yield sends `worldMaster` row 40302 or 40303 with log type
+72 and then row 25049 with log type 32
+(`xivl-captures:derived/payload_samples.json`, samples.s2c 0x0169 and 0x0168).
+The first row takes the player, the item and one integer. Sending the item
+quality as that integer is an inference from the samples. A Ward bonus shard
+adds no line. Mining and Quarry have no captured row and keep their gauge row
+and HarvestJudge row 25.
 
 ### Mining and logging gauges
 

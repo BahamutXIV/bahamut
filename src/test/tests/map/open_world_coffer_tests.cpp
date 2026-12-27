@@ -84,7 +84,7 @@ CharacterCore CofferCharacter(bool hasKey, bool full, bool heldUnique = false)
 
 struct CofferFixture
 {
-    CofferFixture(bool hasKey = true, bool full = false, bool heldUnique = false, bool withGil = false)
+    CofferFixture(bool hasKey = true, bool full = false, bool heldUnique = false, bool withGil = false, bool crystal = false)
     : dbInterface(CofferCharacter(hasKey, full, heldUnique))
     , zones(MakeZoneRegistry())
     , runtime(zones, lua)
@@ -104,6 +104,10 @@ struct CofferFixture
         lua.itemDataEntries.push_back(gil);
         REQUIRE(LoginHarnessPlayer(runtime, 0x100));
         REQUIRE(RegisterZonePlayer(runtime, zones, 0x100, 23001));
+        MapLuaItemEntry shard;
+        shard.itemId   = 1000003;
+        shard.maxStack = 9999;
+        lua.itemDataEntries.push_back(shard);
         data::OpenWorldCoffer definition;
         definition.id             = "test";
         definition.name           = "Treasure Coffer";
@@ -111,7 +115,7 @@ struct CofferFixture
         definition.keyItemId      = 10011138;
         definition.respawnSeconds = 2;
         definition.positions      = { { { 0, 0, 0, 0 }, 1 } };
-        definition.loot           = { { 10007005, 1, 1 } };
+        definition.loot           = { { crystal ? 1000003U : 10007005U, 1, 1 } };
         if (withGil)
         {
             definition.gilMin = 50;
@@ -239,6 +243,15 @@ TEST_CASE("Open world coffer sends one obtain notice per gain", "[map][coffer][o
     fixture.runtime.TickWorld(2000);
     CHECK(CountObtainNotices(fixture.runtime.DrainPendingSessionSends(0x100)) == 0);
     CHECK(fixture.Quantity(10011138) == 1);
+}
+
+TEST_CASE("Open world coffer crystals keep the coffer obtain line", "[map][coffer][open-world-coffer]")
+{
+    CofferFixture fixture(true, false, false, false, true);
+    const auto    result = fixture.runtime.OpenWorldCoffer(0x100, fixture.actorId, 1000);
+    REQUIRE(result.error == EventRuntimeError::None);
+    CHECK(CountObtainNotices(result.clientSends) == 1);
+    CHECK_FALSE(HasCofferMessage(result, 25047));
 }
 
 TEST_CASE("Open world coffer sends one notice when a lost save reply reconciles", "[map][coffer][open-world-coffer]")

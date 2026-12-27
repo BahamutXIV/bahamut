@@ -35,6 +35,13 @@ local LAND_SESSION =
     cancel = 'cancelLandGatheringSession',
 }
 
+-- Only these two obtain texts are captured.
+local OBTAINED_TEXT =
+{
+    [COMMAND_LOG] = bahamut.gameMessage.LOGGING_ITEM_OBTAINED,
+    [COMMAND_HARVEST] = bahamut.gameMessage.HARVEST_ITEM_OBTAINED,
+}
+
 local supportedCommands =
 {
     [COMMAND_MINE] = true,
@@ -62,14 +69,20 @@ local function sendResult(player, commandActor, harvestJudge, commandId, result)
         return
     end
 
-    if result.itemId ~= nil and result.itemId ~= 0 and
-        (commandId == COMMAND_QUARRY or commandId == COMMAND_HARVEST) then
-        player:sendGameMessage(harvestJudge, 25, bahamut.messageType.SYSTEM,
-            result.itemId, result.quality or 1, result.quantity or 1)
-    elseif result.itemId ~= nil and result.itemId ~= 0 then
-        callClientFunction(player, 'delegateCommand', harvestJudge, 'textInputWidget',
-            commandActor, commandId, harvestJudge, 25,
-            result.itemId, result.quality or 1, result.quantity or 1, 0)
+    if result.itemId ~= nil and result.itemId ~= 0 then
+        if OBTAINED_TEXT[commandId] then
+            player:sendGatheredItemLines(OBTAINED_TEXT[commandId],
+                result.itemId, result.quantity or 1, result.quality or 1)
+        end
+
+        if commandId == COMMAND_QUARRY then
+            player:sendGameMessage(harvestJudge, 25, bahamut.messageType.SYSTEM,
+                result.itemId, result.quality or 1, result.quantity or 1)
+        elseif commandId ~= COMMAND_HARVEST then
+            callClientFunction(player, 'delegateCommand', harvestJudge, 'textInputWidget',
+                commandActor, commandId, harvestJudge, 25,
+                result.itemId, result.quality or 1, result.quantity or 1, 0)
+        end
     elseif result.error ~= nil and result.error ~= '' then
         player:sendMessage(bahamut.messageType.SYSTEM_ERROR, '', result.error)
     elseif result.messageId ~= nil and result.messageId > 0 and

@@ -130,7 +130,7 @@ function commandObject.onEventStarted(player, actor, triggerName, isTeleport)
                     end
 
                     -- The message reads "Anima cost: <cost> of <anima>".
-                    player:sendGameMessage(worldMaster, bahamut.gameMessage.TELEPORT_CONFIRM, bahamut.messageType.SYSTEM, 2, destinationAetheryteId, animaCost, player:getAnima())
+                    player:sendGameMessage(worldMaster, bahamut.gameMessage.TELEPORT_CONFIRM, bahamut.messageType.SYSTEM, 3, destinationAetheryteId, animaCost, player:getAnima())
                     local confirmChoice = callClientFunction(player, 'delegateCommand', actor, 'eventConfirm', false, false, 1, 138824, false)
                     if confirmChoice == 1 then
                         player:playAnimation(bahamut.animation.TELEPORT_DEPART)

@@ -3439,6 +3439,53 @@ static std::int32_t LandWidgetFeedbackRow(const std::vector<bahamut::protocol::S
     return 0;
 }
 
+// Encoded obtain lines of a yield against the capture layout,
+// xivl-captures:derived/payload_samples.json samples.s2c 0x0169 and 0x0168.
+static void CheckLandObtainLines(
+    const std::vector<bahamut::protocol::SubPacket>& sends,
+    std::uint16_t                                    commandId,
+    std::uint32_t                                    actorId,
+    std::uint32_t                                    itemId,
+    std::uint8_t                                     quality)
+{
+    const bool          logging = commandId == bahamut::map::gathering::kCommandLog;
+    const std::uint16_t textId  = logging ? 40302 : 40303;
+    if (!logging && commandId != bahamut::map::gathering::kCommandHarvest)
+    {
+        CHECK(bahamut::test::CountGameMessages(sends, 40302) == 0);
+        CHECK(bahamut::test::CountGameMessages(sends, 40303) == 0);
+        CHECK(bahamut::test::CountGameMessages(sends, 25049) == 0);
+        return;
+    }
+    const std::size_t lines = bahamut::test::CountGameMessages(sends, textId);
+    CHECK(lines > 0U);
+    CHECK(bahamut::test::CountGameMessages(sends, 25049) == lines);
+    for (const auto& packet : sends)
+    {
+        const auto view = bahamut::test::ReadGameMessage(packet);
+        if (!view || (view->textId != textId && view->textId != 25049))
+        {
+            continue;
+        }
+        const bool gathered = view->textId == textId;
+        CHECK(packet.payload[bahamut::protocol::map::kGameMessageWithoutActorLogOffset] == (gathered ? 72 : 32));
+        std::vector<std::uint8_t> expected;
+        if (gathered)
+        {
+            bahamut::protocol::game::support::AppendLuaActor(expected, actorId);
+        }
+        // The fixture yields one item per strike.
+        bahamut::protocol::game::support::AppendLuaItem(expected, itemId, 1, quality);
+        if (gathered)
+        {
+            bahamut::protocol::game::support::AppendLuaInt32(expected, quality);
+        }
+        bahamut::protocol::game::support::AppendLuaEnd(expected);
+        REQUIRE(packet.payload.size() >= view->paramsOffset + expected.size());
+        CHECK(std::equal(expected.begin(), expected.end(), packet.payload.begin() + static_cast<std::ptrdiff_t>(view->paramsOffset)));
+    }
+}
+
 static void RunLandGatheringProductionCommand(
     std::uint16_t          commandId,
     bahamut::ClassId       classId,
@@ -4293,14 +4340,20 @@ static void RunLandGatheringProductionCommand(
             const auto* inventory = FindPackage(character, bahamut::map::kCharacterItemPackageNormal);
             REQUIRE(inventory != nullptr);
             std::uint32_t rewardQuantity = 0;
+            std::uint8_t  rewardQuality  = 0;
             for (const auto& item : inventory->items)
             {
                 if (item.itemId == resultItemId)
                 {
                     rewardQuantity += item.quantity;
+                    rewardQuality = static_cast<std::uint8_t>(item.quality);
                 }
             }
             REQUIRE(rewardQuantity == (success ? 1U : 0U));
+            if (success)
+            {
+                CheckLandObtainLines(attempted.clientSends, commandId, session->ActorId(), resultItemId, rewardQuality);
+            }
             REQUIRE((character.classExperience.GetExperienceForClassId(classId).value_or(0) > initialExperience) == success);
             REQUIRE(rolls == (success ? 3U : 0U));
             if (!success)
@@ -4355,7 +4408,8 @@ static void RunLandGatheringProductionCommand(
                                                      return 0.5;
                                                  });
         // A missed logging strike keeps the aim, so the next reply is another strike.
-        bool holdingAim = false;
+        bool                                      holdingAim = false;
+        std::vector<bahamut::protocol::SubPacket> strikeSends;
         for (std::uint32_t strike = 0; strike < strikeLimit && session->currentEventOwner != 0; ++strike)
         {
             if (!holdingAim)
@@ -4405,6 +4459,7 @@ static void RunLandGatheringProductionCommand(
                 runtime.Inventory().SetGatheringDraw({});
             }
             totalRolls += rollCount;
+            strikeSends.insert(strikeSends.end(), strikeResult.clientSends.begin(), strikeResult.clientSends.end());
             BAHAMUT_REQUIRE(rollCount == (forceMisses ? 1U : 3U), "land strike should consume exactly the pinned rolls");
             BAHAMUT_REQUIRE(strikeResult.Succeeded(), "land strike should resume DummyCommand");
             if (statusProbe != nullptr && statusProbe->feedbackRows != nullptr)
@@ -4569,6 +4624,11 @@ static void RunLandGatheringProductionCommand(
                 }
                 break;
             }
+        }
+
+        if (expectReward && ward == nullptr && statusProbe == nullptr && truthProbe == nullptr)
+        {
+            CheckLandObtainLines(strikeSends, commandId, session->ActorId(), resultItemId, 1);
         }
 
         const bool receivedReward = std::any_of(
@@ -11897,6 +11957,8 @@ void RunCraftCapacityScenario(const CraftCapacityScenario& scenario)
         REQUIRE(created != terminalSends.end());
         const std::size_t paramsOffset = bahamut::test::ReadGameMessage(*created)->paramsOffset;
         REQUIRE(created->payload.size() > paramsOffset);
+        // Synthesis log type, xivl-captures:derived/payload_samples.json 0x0169 40111.
+        CHECK(created->payload[bahamut::protocol::map::kGameMessageWithoutActorLogOffset] == 70);
         const auto decoded = bahamut::map::DecodeLuaParams(std::span<const std::uint8_t>(created->payload).subspan(paramsOffset));
         REQUIRE(decoded.Succeeded());
         REQUIRE(decoded.arguments.size() >= 3U);

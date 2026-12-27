@@ -638,9 +638,6 @@ describe('Paladin\'s Pledge', function()
                     sendSignal = function(name)
                         rec.ops[#rec.ops + 1] = { tag = 'signal', name = name }
                     end,
-                    attentionMessage = function(player, textId, ...)
-                        rec.ops[#rec.ops + 1] = { tag = 'notice', id = textId, actor = player.actorId, args = { ... } }
-                    end,
                     bahamut = setmetatable(
                         {
                             ally =
@@ -665,6 +662,9 @@ describe('Paladin\'s Pledge', function()
                 if kind == 'attention' then
                     rec.ops[#rec.ops + 1] = { tag = 'notice', id = textId, actor = self.actorId, args = { ... } }
                 end
+            end
+            starter.sendGameMessage = function(self, _, textId)
+                rec.ops[#rec.ops + 1] = { tag = 'log', id = textId, actor = self.actorId }
             end
             starter.getPrivateArea = function(self) return self.privateArea end
             starter.getCharVar = function(self) return self.prog end
@@ -839,6 +839,43 @@ describe('Paladin\'s Pledge', function()
                 assert(#withId(w, 'notice', bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE) == 1)
                 assert(#withId(w, 'notice', bahamut.gameMessage.OBTAIN_ITEM) == 1)
             end
+        end)
+
+        it('sends each toast ahead of its log line', function()
+            local w = load()
+            w.tick()
+            w.killAll()
+            w.tick(9)
+            for _, id in ipairs(
+                {
+                    bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP,
+                    bahamut.gameMessage.OBTAIN_ITEM,
+                    bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE,
+                }) do
+                local tags = {}
+                for _, op in ipairs(w.rec.ops) do
+                    if op.id == id then
+                        tags[#tags + 1] = op.tag
+                    end
+                end
+
+                assert(#tags == 2 and tags[1] == 'notice' and (tags[2] == 'log' or tags[2] == 'msg'),
+                    'row ' .. id .. ' must toast, then log')
+            end
+        end)
+
+        it('fails a won run that the quest never closes', function()
+            local w = load()
+            w.tick()
+            w.killAll()
+            w.tick(9)
+            assert(#tagged(w, 'signal') == 1)
+            w.tick(599)
+            assert(#tagged(w, 'finished') == 0, 'the scene keeps its time')
+            w.tick()
+            assert(#tagged(w, 'finished') == 1 and #tagged(w, 'eject') == 1)
+            local phases = tagged(w, 'phase')
+            assert(#phases == 1 and phases[1].phase == 1)
         end)
 
         it('does not time out after the last defeat', function()

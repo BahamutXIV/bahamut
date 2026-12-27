@@ -3891,6 +3891,8 @@ TEST_CASE("Pride and Duty returns the helpers when the leader disconnects", "[ma
 
 TEST_CASE("Pride and Duty credits only the leader when a helper lands the kills", "[map][content][lua][database][party][map-runtime-content-party]")
 {
+    const bool leaderDown = GENERATE(false, true);
+    CAPTURE(leaderDown);
     TrialParty party({ { kLeader }, { kSecond } }, kAntlings);
     party.SyncParty({ kLeader, kSecond });
     party.EnterParty({ kSecond });
@@ -3908,11 +3910,16 @@ TEST_CASE("Pride and Duty credits only the leader when a helper lands the kills"
     const std::vector<std::uint32_t> mobIds = BattleNpcIds(party);
     REQUIRE(mobIds.size() == 4);
     party.Runtime().TickContentUpdate(party.Now());
+    if (leaderDown)
+    {
+        REQUIRE(party.Player(kLeader).KnockOut().succeeded);
+    }
     for (const std::uint32_t mobId : mobIds)
     {
         REQUIRE(party.Runtime().DamageMob(mobId, kSecond, 100000).Succeeded());
     }
     party.AwaitWin();
+    CHECK_FALSE(party.Session(kLeader).IsKO());
 
     const std::uint32_t director = party.Player(kLeader).FindDirector(kAntlings.director);
     REQUIRE(director != 0);
@@ -3940,6 +3947,7 @@ TEST_CASE("Pride and Duty credits only the leader when a helper lands the kills"
     CHECK(party.Player(kLeader).GetCharVar(kAntlings.progVar) == 20);
     CHECK(party.Player(kLeader).QuestPhase(kAntlings.questId) == 2);
     party.RequirePublicAtPost(kLeader);
+    CHECK_FALSE(party.Session(kLeader).IsKO());
     party.RequirePublicAtPost(kSecond);
     CHECK_FALSE(party.Session(kSecond).contentParticipation.has_value());
     CHECK(party.Player(kSecond).GetCharVar(kAntlings.progVar) == 10);
@@ -3992,6 +4000,8 @@ TEST_CASE("Hearing Voices refuses a party of five", "[map][content][lua][databas
 
 TEST_CASE("Hearing Voices credits only the leader when a helper lands the kills", "[map][content][lua][database][party][map-runtime-content-party]")
 {
+    const bool leaderDown = GENERATE(false, true);
+    CAPTURE(leaderDown);
     TrialParty party({ { kLeader }, { kSecond } }, kGnats);
     party.SyncParty({ kLeader, kSecond });
     party.EnterParty({ kSecond });
@@ -4007,11 +4017,16 @@ TEST_CASE("Hearing Voices credits only the leader when a helper lands the kills"
     const std::vector<std::uint32_t> mobIds = BattleNpcIds(party);
     REQUIRE(mobIds.size() == 3);
     party.Runtime().TickContentUpdate(party.Now());
+    if (leaderDown)
+    {
+        REQUIRE(party.Player(kLeader).KnockOut().succeeded);
+    }
     for (const std::uint32_t mobId : mobIds)
     {
         REQUIRE(party.Runtime().DamageMob(mobId, kSecond, 100000).Succeeded());
     }
     party.AwaitWin();
+    CHECK_FALSE(party.Session(kLeader).IsKO());
 
     REQUIRE(party.Player(kLeader).CoroutineWaitTime() == 5.0);
     REQUIRE(party.Player(kLeader).AdvanceEventTime(5.0).succeeded);
@@ -4028,6 +4043,7 @@ TEST_CASE("Hearing Voices credits only the leader when a helper lands the kills"
     CHECK(party.Player(kLeader).GetCharVar(kGnats.progVar) == 10);
     CHECK(party.Player(kLeader).QuestPhase(kGnats.questId) == 1);
     party.RequirePublicAtPost(kLeader);
+    CHECK_FALSE(party.Session(kLeader).IsKO());
     party.RequirePublicAtPost(kSecond);
     CHECK(party.Player(kSecond).GetCharVar(kGnats.progVar) == 0);
     CHECK(party.Player(kSecond).QuestPhase(kGnats.questId) == 0);

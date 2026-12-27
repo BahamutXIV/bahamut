@@ -571,6 +571,10 @@ describe('Hearing Voices', function()
 
             local starter = { actorId = starterId, dead = false, privateArea = nil, prog = 0, x = -828.54, z = -59.15 }
             starter.isDead = function(self) return self.dead end
+            starter.raise = function(self)
+                rec.ops[#rec.ops + 1] = { tag = 'raise' }
+                self.dead = false
+            end
             starter.eventName = ''
             starter.getEventName = function(self) return self.eventName end
             starter.getPrivateArea = function(self) return self.privateArea end
@@ -798,6 +802,17 @@ describe('Hearing Voices', function()
             local signals = tagged(w, 'signal')
             assert(#signals >= 1 and signals[1].name == winSignal)
             assert(#tagged(w, 'finished') == 0)
+        end)
+
+        it('raises a starter down when a helper lands the last kill', function()
+            local w = load()
+            w.addHelper()
+            w.tick()
+            w.starter.dead = true
+            killAll(w)
+            w.tick(10)
+            assert(#tagged(w, 'raise') == 1 and not w.starter.dead)
+            assert(#tagged(w, 'signal') >= 1 and #tagged(w, 'finished') == 0)
         end)
 
         it('ejects outside the entry circle when the clock runs out', function()

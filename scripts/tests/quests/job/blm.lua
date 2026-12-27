@@ -571,6 +571,8 @@ describe('Hearing Voices', function()
 
             local starter = { actorId = starterId, dead = false, privateArea = nil, prog = 0, x = -828.54, z = -59.15 }
             starter.isDead = function(self) return self.dead end
+            starter.eventName = ''
+            starter.getEventName = function(self) return self.eventName end
             starter.getPrivateArea = function(self) return self.privateArea end
             starter.getCharVar = function(self) return self.prog end
             starter.getPos = function(self) return { [0] = self.x, [1] = 120.15, [2] = self.z } end
@@ -744,16 +746,26 @@ describe('Hearing Voices', function()
             assert(#tagged(w, 'signal') >= 1)
         end)
 
-        it('ends a won run whose scene never finishes', function()
+        it('ends a won run whose scene never opens', function()
             local w = load()
             w.tick()
             killAll(w)
             w.tick(4)
             assert(#tagged(w, 'signal') == 1)
-            w.tick(599)
-            assert(#tagged(w, 'finished') == 0, 'the deadline leaves the scene room')
+            w.tick(59)
+            assert(#tagged(w, 'finished') == 0, 'the deadline covers the wait before the scene')
             w.tick(2)
             assert(#tagged(w, 'finished') == 1 and #tagged(w, 'eject') == 1)
+        end)
+
+        it('keeps a won run whose scene is still open past the deadline', function()
+            local w = load()
+            w.tick()
+            killAll(w)
+            w.tick(4)
+            w.starter.eventName = 'noticeEvent'
+            w.tick(900)
+            assert(#tagged(w, 'finished') == 0 and #tagged(w, 'phase') == 0 and #tagged(w, 'eject') == 0)
         end)
 
         it('goes on while a helper stands, and fails on a full wipe', function()

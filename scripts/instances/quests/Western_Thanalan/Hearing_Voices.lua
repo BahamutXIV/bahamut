@@ -21,8 +21,8 @@ local dutyLimitSeconds = dutyLimitMinutes * 60
 local retryPhase = 0
 -- CALIBRATION: the pause from the last kill to the objectives line.
 local settleDelaySeconds = 3
--- CALIBRATION: ends a won run whose scene never finishes. Video shows the scene at about 100 s.
-local winDeadlineSeconds = 600
+-- CALIBRATION: ends a won run whose scene never opens. An open scene is left to the player.
+local winDeadlineSeconds = 60
 -- CALIBRATION: centre, radius and leash delay. Video shows the exit about 5 s after the warning.
 local boundary = { x = -834.1, z = -62.9 }
 local boundaryRadius = 45
@@ -156,7 +156,8 @@ function content.onUpdate(starterPlayer, area)
                 return
             end
         end
-    elseif state.winSignalledAt ~= nil and elapsed - state.winSignalledAt >= winDeadlineSeconds then
+    elseif state.winSignalledAt ~= nil and elapsed - state.winSignalledAt >= winDeadlineSeconds and
+        starterPlayer:getEventName() ~= 'noticeEvent' then
         failDuty(state, area, starterPlayer, not starterPlayer:isDead())
         return
     end

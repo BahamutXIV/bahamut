@@ -1569,6 +1569,20 @@ local function collectTalkCandidates(player, npc, topics, npcName, defaultTopic)
     return candidates
 end
 
+-- How many quests would take this talk, so an NPC script can open its menu only
+-- when the player has a choice to make.
+function bahamut.questDispatch.countTalkQuests(player, npc, npcName)
+    local noTopic = { check = function() return false end }
+    local count = 0
+    for _, candidate in ipairs(collectTalkCandidates(player, npc, {}, npcName, noTopic)) do
+        if candidate.kind == 'quest' then
+            count = count + 1
+        end
+    end
+
+    return count
+end
+
 -- NpcBaseClass.switchEvent(q1..q4, page, pageCount, textBase) lists four
 -- actors a page under ui text 1009, naming each row by xtx/quest of the
 -- actor's static id, and answers (nav, index): nav 0 picks the 1-based row,

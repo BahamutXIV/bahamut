@@ -260,6 +260,12 @@ bahamut.journalMarker =
         THIMM = 11120104, -- SEQ_000: Thimm, until his talk flag sets
     },
 
+    hearingVoices =
+    {
+        DUTY_ENTRY = 11223002, -- the duty entry in Western Thanalan
+        YAYAKE = 11223001, -- the report to Yayake
+    },
+
     hereThereBePirates =
     {
         GAGARUNA = 11006108, -- the reward turn-in at Gagaruna

@@ -10303,14 +10303,15 @@ TEST_CASE("player casts of hostile mob list spells keep the catalog behavior", "
     CHECK(fireSpec->scriptName.empty());
     CHECK(fireSpec->basePotency == 100U);
     CHECK(runtime.BattleCommands().Lookup(kAbsorbAtk)->scriptName == "actions/spells/absorb_atk");
-    // Burn II, Frost II, Shock II and Scourge II keep the shared row for players.
-    for (const std::uint32_t mobLeafId : { 28963U, 28967U, 28979U, 28593U })
+    // Burn II, Frost II, Shock, Shock II and Scourge II keep the shared row for players.
+    for (const std::uint32_t mobLeafId : { 28963U, 28967U, 28978U, 28979U, 28593U })
     {
         CAPTURE(mobLeafId);
         const auto shared = runtime.BattleCommands().Lookup(mobLeafId);
         REQUIRE(shared.has_value());
         CHECK(shared->scriptName.empty());
-        CHECK(shared->basePotency == 100U);
+        // Shock carries its raw row potency of 50.
+        CHECK(shared->basePotency == (mobLeafId == 28978U ? 50U : 100U));
         CHECK(shared->statusId == 0U);
     }
 

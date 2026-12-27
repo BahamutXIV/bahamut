@@ -43,6 +43,17 @@ function bahamut.questItems.giveRewardKeyItem(player, itemId)
     return true
 end
 
+-- Adds a key item unless it is held, without a line. Returns whether the player
+-- holds it afterward.
+function bahamut.questItems.holdKeyItem(player, itemId)
+    if bahamut.questItems.has(player, itemId) then
+        return true
+    end
+
+    local keyItems = player:getItemPackage(bahamut.inventoryLocation.KEYITEMS)
+    return keyItems:addItem(itemId, 1, 1) == bahamut.invError.SUCCESS
+end
+
 -- Every quality of an item in the player's normal package.
 function bahamut.questItems.countOwned(player, itemId)
     return player:getItemPackage(bahamut.inventoryLocation.NORMAL):getItemCount(itemId)

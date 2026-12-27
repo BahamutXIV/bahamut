@@ -70,6 +70,8 @@ local function loadCommand()
     load('scripts/enum/journal_marker.lua')
     load('scripts/globals/interaction/quest.lua')
     load('scripts/globals/interaction/quest_scene.lua')
+    -- An offer names its tier. The dispatcher that owns the enum is not loaded.
+    env.bahamut.questPriority = bahamut.questPriority
     -- Route dispatch is not under test.
     env.Quest.progressEvent = function() return {} end
     load('scripts/globals/gm_commands.lua')
@@ -187,7 +189,7 @@ describe('GM addactions', function()
     it('reads action membership from the current loaded quest rewards', function()
         local command, env = loadCommand()
         local quest = env.Quest.getByQuestId(env.bahamut.quest.job.blackMage.HEARING_VOICES)
-        quest.rewards['completion:event'].commands = {}
+        quest.rewards['command:learned'].commands = {}
         local player, known, grants, messages = makePlayer()
         command.onTrigger(player, 'BLM')
         assert(#grants == 4 and not known[env.bahamut.action.CONVERT],

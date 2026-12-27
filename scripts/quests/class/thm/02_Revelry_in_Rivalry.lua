@@ -312,7 +312,11 @@ quest.sections =
 
         [bahamut.zone.ULDAH_209] =
         {
-            ['Yayake'] = quest:progressEvent('processEvent050'),
+            ['Yayake'] =
+            {
+                onSpawnGraphic = bahamut.questGraphic.COMPLETE,
+                onTrigger = quest:progressEvent('processEvent050'),
+            },
 
             onFinish =
             {

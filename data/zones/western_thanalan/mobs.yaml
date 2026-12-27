@@ -3955,6 +3955,32 @@ templates:
       recast_ms: 0
       cast_type: 0
       despawn_on_condition_loss: true
+  # hp is estimated from health bars on video. CALIBRATION for every party size.
+  blm0j1_guano_gnat:
+    id: 172919
+    pool: blm0j1_guano_gnat
+    script: ''
+    attributes:
+      private_area_name: SimpleContentBlm0j101
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 4050
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
 
 spawns:
   # 4 yalms ahead of the Com0u1_Urianger_Trigger post along its rotation, facing it. y is a zone
@@ -9511,3 +9537,26 @@ spawns:
     unique_id: War0j1_Antling_Worker_4
     roams: false
     member: 118
+
+  # Three guano gnats. The count and level are read from video, CALIBRATION: the positions.
+  172919:
+    template: blm0j1_guano_gnat
+    at: [-843.040, 119.560, -74.150, 0.785]
+    level: [34, 34]
+    unique_id: Blm0j1_Guano_Gnat_1
+    roams: false
+    member: 119
+  172920:
+    template: blm0j1_guano_gnat
+    at: [-846.040, 119.360, -74.150, 0.785]
+    level: [34, 34]
+    unique_id: Blm0j1_Guano_Gnat_2
+    roams: false
+    member: 120
+  172921:
+    template: blm0j1_guano_gnat
+    at: [-844.540, 119.220, -76.750, 0.785]
+    level: [34, 34]
+    unique_id: Blm0j1_Guano_Gnat_3
+    roams: false
+    member: 121

@@ -53,7 +53,7 @@ const std::array<MobSkill, 711> kDefinitions = { {
     { 23060U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::WeaponSkill, .scriptName = "" }, "brine_blast" },
     { 23061U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::WeaponSkill, .scriptName = "actions/mobskills/rage_of_the_deep", .targetPolicy = BattleCommandTargetPolicy::Self }, "rage_of_the_deep" },
     { 23062U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::WeaponSkill, .scriptName = "" }, "feeding_frenzy" },
-    { 23063U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::WeaponSkill, .scriptName = "" }, "shockbreath" },
+    { 23063U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::WeaponSkill, .scriptName = "actions/mobskills/shockbreath" }, "shockbreath" },
     { 23064U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::WeaponSkill, .scriptName = "" }, "brundleflight" },
     { 23066U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::WeaponSkill, .scriptName = "" }, "thunderstrike" },
     { 23067U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::WeaponSkill, .scriptName = "" }, "thunderwall" },

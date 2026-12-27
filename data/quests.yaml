@@ -3593,7 +3593,8 @@ quests:
     level: 15
     kind: job_black_mage
     level_req: 30
-    eligibility: {type: class, class_id: 22, secondary_class_id: 2, raw_text: 'Thaumaturge, Level 30 & Pugilist'}
+    # xivl-captures:studies/lodestone-manual/derived/tables/jobs.csv
+    eligibility: {type: class, class_id: 22, secondary_class_id: 2, secondary_level: 15, raw_text: 'Thaumaturge, Level 30 & Pugilist'}
   '111262':
     id: 111262
     actor_name: Blm0j2

@@ -289,7 +289,8 @@ describe('Pride and Duty', function()
         p:assertWaitTime(7)
         p:advanceTime(7):expectSucceeded()
         local toast, logLine
-        for index, packet in ipairs(p.last.clientSends) do
+        for index = 1, #p.last.clientSends do
+            local packet = p.last.clientSends[index]
             if packet.opcode == 0x0133 then
                 toast = toast or index
             elseif messageOpcodes[packet.opcode] then

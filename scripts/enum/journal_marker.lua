@@ -24,6 +24,14 @@ bahamut.journalMarker =
         ZSSAPA2 = 11046003, -- Z'ssapa's appraisal
     },
 
+    aSongOfBardsAndBowmen =
+    {
+        DUTY_ENTRY = 11225003, -- the duty entry in South Shroud
+        JEHANTEL = 11225001, -- Jehantel in South Shroud
+        JEHANTEL_REPORT = 11225004, -- the report back to Jehantel
+        PUKNO_POKI = 11225002, -- Pukno Poki in South Shroud
+    },
+
     aWailingWelcome =
     {
         JMOLDVA = 11018001, -- J'moldva's briefing

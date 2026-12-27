@@ -2152,6 +2152,97 @@ class DbToolTests(unittest.TestCase):
         for scene, _ in module.ROWS:
             self.assertIn(module.CONDITIONS % scene, sql)
 
+    def test_bard_unlock_migration_applies_once_to_an_old_database(self) -> None:
+        import sqlite3
+
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "042_bard_unlock_quest_rows.py"
+        )
+        database = sqlite3.connect(":memory:")
+        self.addCleanup(database.close)
+        database.executescript(
+            "CREATE TABLE actor_class (id INTEGER PRIMARY KEY, class_path, "
+            "display_name_id, property_flags, event_conditions);"
+            "CREATE TABLE actor_spawn_locations (id INTEGER PRIMARY KEY, "
+            "actor_class_id, unique_id, zone_id, private_area_name, "
+            "private_area_level, position_x, position_y, position_z, rotation, "
+            "actor_state, animation_id, custom_display_name);"
+            "CREATE TABLE actor_spawn_quest_gates (spawn_location_id PRIMARY KEY, "
+            "quest_id);"
+            "CREATE TABLE zone_private_areas (id INTEGER PRIMARY KEY, "
+            "parent_zone_id, class_path, private_area_name, private_area_type, "
+            "day_music, night_music, battle_music);"
+            "INSERT INTO actor_class VALUES (1060039, '', 1200133, 0, NULL);"
+            "INSERT INTO actor_class VALUES (1001936, '', 2480005, 0, NULL);"
+        )
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.cursor = database.cursor()
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if "information_schema" in query:
+                    self.row = (1,)
+                    return
+                self.cursor.execute(query, params)
+                self.row = self.cursor.fetchone()
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+
+        spawns = database.execute(
+            "SELECT actor_class_id, unique_id, position_x, position_y, position_z, "
+            "rotation FROM actor_spawn_locations ORDER BY id"
+        ).fetchall()
+        self.assertEqual(spawns, list(module.PLACEMENTS))
+        self.assertEqual(
+            database.execute("SELECT quest_id FROM actor_spawn_quest_gates").fetchall(),
+            [(111301,)],
+        )
+        self.assertEqual(
+            database.execute("SELECT COUNT(*) FROM zone_private_areas").fetchone(),
+            (1,),
+        )
+
+        # The migrated values are the fresh seed's.
+        classes = (REPO_ROOT / "sql" / "actor_class.sql").read_text(encoding="utf-8")
+        for definition in (
+            f"SET @POPULACE_STANDARD = '{module.CLASS_PATH}';",
+            f"SET @NPC_PROPERTY_FLAGS = {module.PROPERTY_FLAGS};",
+            f"SET @TALK_NOTICE_CONDITIONS = '{module.EVENT_CONDITIONS}';",
+        ):
+            self.assertIn(definition, classes)
+        filled = (module.CLASS_PATH, module.PROPERTY_FLAGS, module.EVENT_CONDITIONS)
+        self.assertEqual(
+            database.execute(
+                "SELECT class_path, property_flags, event_conditions FROM actor_class"
+            ).fetchall(),
+            [filled, filled],
+        )
+        for class_id in module.CLASS_IDS:
+            self.assertIn(f"({class_id}, @POPULACE_STANDARD, ", classes)
+        spawn_sql = (REPO_ROOT / "sql" / "actor_spawn_locations.sql").read_text(
+            encoding="utf-8"
+        )
+        for class_id, unique_id, x, y, z, rotation in module.PLACEMENTS:
+            self.assertIn(
+                f"{class_id}, '{unique_id}', 154, '', 0, "
+                f"{x:.3f}, {y:.3f}, {z:.3f}, {rotation:.3f}",
+                spawn_sql,
+            )
+        areas = (REPO_ROOT / "sql" / "zone_private_areas.sql").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("'SimpleContentBrd0j101', 1, 52, 52, 13", areas)
+
     def test_warrior_unlock_migration_applies_once_to_an_old_database(self) -> None:
         import sqlite3
 

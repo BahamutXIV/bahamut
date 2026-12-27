@@ -383,6 +383,10 @@ bahamut.battleNpcSpawn =
         GOLEM_TENDER_1               = 154911,
         GOLEM_TENDER_2               = 154912,
         GOLEM_TENDER_3               = 154913,
+        QIQIRN_SHIRRER_1             = 154914,
+        QIQIRN_SHIRRER_2             = 154915,
+        QIQIRN_SHIRRER_3             = 154916,
+        QIQIRN_SHIRRER_4             = 154917,
     },
 
     CENTRAL_SHROUD_166 =

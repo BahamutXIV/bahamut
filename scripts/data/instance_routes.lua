@@ -72,6 +72,7 @@ bahamut.instance.lookup =
     SimpleContentCnj30602 = 'Central_Shroud/The_Call_of_Nature_Dreadwolves',
     SimpleContentWar0j101 = 'Western_Thanalan/Pride_and_Duty',
     SimpleContentBlm0j101 = 'Western_Thanalan/Hearing_Voices',
+    SimpleContentBrd0j101 = 'South_Shroud/A_Song_of_Bards_and_Bowmen',
 }
 
 bahamut.instance.gmTutorialQuestVar = 'gm_instance_tutorial_quest'
@@ -313,6 +314,11 @@ bahamut.instance.outcomes =
     SimpleContentBlm0j101 =
     {
         winSignal = 'blm0j1GnatsDefeated',
+        canFail = true,
+    },
+    SimpleContentBrd0j101 =
+    {
+        winSignal = 'brd0j1ShirrersDefeated',
         canFail = true,
     },
 }

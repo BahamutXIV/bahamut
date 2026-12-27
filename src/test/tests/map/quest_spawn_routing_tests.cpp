@@ -2659,3 +2659,150 @@ TEST_CASE("Pride and Duty grants the soul and Vengeance once and then settles", 
         checkPaidOnce();
     }
 }
+
+TEST_CASE("A Song of Bards and Bowmen grants the soul and Ballad once and then settles", "[map][lua][quest][job][database][quest-spawn-routing]")
+{
+    using namespace bahamut::test::map_lua_runtime;
+    constexpr std::uint32_t questId = 111301U;
+    constexpr std::uint32_t soulId  = 2000205U;
+    constexpr std::uint32_t hymnId  = 3020410U;
+    constexpr std::uint32_t command = 27237U;
+    const auto              giver   = FindProductionActor({ "Jehantel", 154U, "Jehantel", 1060039U });
+
+    bahamut::test::PlayerSpec spec;
+    spec.zoneId         = giver.zoneId;
+    spec.position       = giver.position;
+    spec.mainSkill      = static_cast<std::uint8_t>(bahamut::ClassId::Arc);
+    spec.mainSkillLevel = 30U;
+    spec.gmLevel        = 3U;
+    spec.quests         = { { questId, 3U } };
+    auto seeded         = bahamut::test::MakeTestCharacter(spec);
+    seeded.vars.push_back({ bahamut::map::BuildQuestProgVarName(questId), 30, 0U });
+    REQUIRE(seeded.classLevels.SetLevelForClassId(bahamut::ClassId::Cnj, 15U));
+    bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    app.RegisterCharacter(std::move(seeded));
+    bahamut::test::TestPlayer player(app, spec.sessionId);
+    REQUIRE(player.Login().succeeded);
+    QuestSettlementFaultDatabase                faults;
+    bahamut::db::testing::ScopedDatabaseInstall install(&faults);
+
+    const auto character = [&]() -> const bahamut::map::CharacterCore&
+    {
+        auto* live = app.Runtime().Sessions().GetSession(spec.sessionId);
+        REQUIRE(live != nullptr);
+        REQUIRE(live->character.has_value());
+        return *live->character;
+    };
+    const auto saved = [&]()
+    {
+        auto loaded = bahamut::map::LoadCharacterCore(spec.sessionId);
+        REQUIRE(loaded.Succeeded());
+        return *loaded.character;
+    };
+    const auto held = [](const bahamut::map::CharacterCore& core, std::uint16_t packageId, std::uint32_t itemId)
+    {
+        std::uint32_t amount = 0U;
+        for (const auto& package : core.itemPackages)
+        {
+            if (package.packageId == packageId)
+            {
+                for (const auto& item : package.items)
+                {
+                    amount += item.itemId == itemId ? item.quantity : 0U;
+                }
+            }
+        }
+        return amount;
+    };
+    const auto learned = [&](const bahamut::map::CharacterCore& core)
+    {
+        return std::count(core.acquiredCommands.begin(), core.acquiredCommands.end(), command);
+    };
+    const auto completedCount = [&](const bahamut::map::CharacterCore& core)
+    {
+        return std::count(core.completedQuests.begin(), core.completedQuests.end(), questId);
+    };
+    const auto talk = [&]()
+    {
+        const auto packet = BuildEventStartPacket(spec.sessionId, giver.actorId, giver.actorId, 0U, 0U, 1U, "talkDefault", { 0x0F });
+        REQUIRE(packet.has_value());
+        return ProcessClientSubPacket(app.Runtime(), *packet);
+    };
+    const auto reply = [&]()
+    {
+        const auto packet = BuildEventUpdatePacket(spec.sessionId, giver.actorId, 0U, 0U, 0U, 1U, { 0x0F });
+        REQUIRE(packet.has_value());
+        return ProcessClientSubPacket(app.Runtime(), *packet);
+    };
+    // Plays the three turn-in scenes; the close of the last one grants and settles.
+    const auto turnIn = [&]()
+    {
+        REQUIRE(ContainsRunEventFunction(talk(), "processEvent015"));
+        REQUIRE(ContainsRunEventFunction(reply(), "processEventJob"));
+        REQUIRE(ContainsRunEventFunction(reply(), "sqrwa"));
+        return reply();
+    };
+
+    const auto initialExp    = character().classExperience.arc;
+    const auto checkPaidOnce = [&]()
+    {
+        CHECK_FALSE(player.HasQuest(questId));
+        for (const auto& core : { character(), saved() })
+        {
+            CHECK(completedCount(core) == 1);
+            CHECK(core.classExperience.arc == initialExp + 2661U);
+            CHECK(held(core, bahamut::map::kCharacterItemPackageKeyItems, soulId) == 1U);
+            CHECK(held(core, bahamut::map::kCharacterItemPackageNormal, hymnId) == 1U);
+            CHECK(learned(core) == 1);
+        }
+    };
+
+    SECTION("one turn-in pays once and the soul opens the job")
+    {
+        const auto paid = turnIn();
+        CHECK(paid.Succeeded());
+        checkPaidOnce();
+
+        // The Warrior capture shows 25249 carries id, quantity and the item by value.
+        std::vector<std::uint8_t> announced;
+        bahamut::protocol::game::support::AppendLuaInt32(announced, static_cast<std::int32_t>(soulId));
+        bahamut::protocol::game::support::AppendLuaInt32(announced, 1);
+        bahamut::protocol::game::support::AppendLuaItem(announced, soulId, 1, 1);
+        bahamut::protocol::game::support::AppendLuaEnd(announced);
+        const auto announcements = std::count_if(
+            paid.clientSends.begin(), paid.clientSends.end(), [&announced](const bahamut::protocol::SubPacket& packet)
+            {
+                using namespace bahamut::protocol::map;
+                const auto& payload = packet.payload;
+                return payload.size() >= kGameMessageWithoutActorLuaParamsOffset + announced.size() &&
+                       ReadUInt32At(payload, kGameMessageWithoutActorTextOwnerOffset) == bahamut::map::kWorldMasterActorId &&
+                       ReadUInt16At(payload, kGameMessageWithoutActorTextIdOffset) == 25249U &&
+                       payload[kGameMessageWithoutActorLogOffset] == kMessageTypeSystem &&
+                       std::equal(announced.begin(), announced.end(), payload.begin() + kGameMessageWithoutActorLuaParamsOffset);
+            });
+        CHECK(announcements == 1);
+
+        CHECK_FALSE(ContainsRunEventFunction(talk(), "processEvent015"));
+        (void)reply();
+        checkPaidOnce();
+
+        constexpr std::uint32_t changeJobCommandActorId = 0xA0F02EF1U;
+        REQUIRE(player.StartEvent(spec.sessionId, "commandContent", 0, changeJobCommandActorId, { 0x00, 0, 0, 0, 1, 0x0F }).succeeded);
+        CHECK(bahamut::ClassIdValue(character().currentJob) == 18U);
+    }
+    SECTION("a failed Ballad save settles nothing, and a later talk pays once")
+    {
+        faults.FailOnce(bahamut::map::kSaveCharacterCommandSql);
+        (void)turnIn();
+        CHECK(player.HasQuest(questId));
+        CHECK(player.GetCharVar(bahamut::map::BuildQuestProgVarName(questId)) == 30);
+        CHECK(completedCount(saved()) == 0);
+        CHECK(saved().classExperience.arc == initialExp);
+        CHECK(held(saved(), bahamut::map::kCharacterItemPackageNormal, hymnId) == 0U);
+        CHECK(learned(saved()) == 0);
+        CHECK(held(saved(), bahamut::map::kCharacterItemPackageKeyItems, soulId) == 0U);
+
+        CHECK(turnIn().Succeeded());
+        checkPaidOnce();
+    }
+}

@@ -286,15 +286,15 @@ describe('Hearing Voices', function()
 
     -- Revelry in Rivalry held at a Yayake step, beside the Black Mage offer or reminder.
     for _, held in ipairs(
-    {
-        { prog = 22, event = 'processEvent035' },
-        { prog = 30, event = 'processEvent050' },
-    }) do
-        for _, blm in ipairs(
         {
-            { label = 'the offer', event = 'processEventYayakeStart' },
-            { label = 'the reminder', prog = 0, event = 'processEventYayake000Follow' },
+            { prog = 22, event = 'processEvent035' },
+            { prog = 30, event = 'processEvent050' },
         }) do
+        for _, blm in ipairs(
+            {
+                { label = 'the offer',    event = 'processEventYayakeStart' },
+                { label = 'the reminder', prog = 0,                         event = 'processEventYayake000Follow' },
+            }) do
             local reached = {}
             for row = 1, 2 do
                 it('lists Revelry at Prog ' .. held.prog .. ' beside ' .. blm.label .. ', row ' .. row, function()
@@ -323,11 +323,11 @@ describe('Hearing Voices', function()
     end)
 
     for _, row in ipairs(
-    {
-        { 'Kazagg_Chah', 'Kazaggchah' },
-        { 'Dozol_Meloc', 'Dozolmeloc' },
-        { '269th_Order_Mendicant_Da_Za', 'Daza' },
-    }) do
+        {
+            { 'Kazagg_Chah',                 'Kazaggchah' },
+            { 'Dozol_Meloc',                 'Dozolmeloc' },
+            { '269th_Order_Mendicant_Da_Za', 'Daza' },
+        }) do
         for _, step in ipairs({ { 0, '000' }, { 10, '010' } }) do
             it('plays the optional talk at ' .. row[1] .. ' at Prog ' .. step[1], function()
                 local p = start(thanalan, step[1])

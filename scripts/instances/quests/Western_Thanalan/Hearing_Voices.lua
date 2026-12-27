@@ -43,7 +43,7 @@ local entryLines =
 {
     { bahamut.gameMessage.M51_DEFEAT_ENEMY_GROUP, bahamut.displayName.GUANO_GNAT_3200609, #spawnIds },
     { bahamut.gameMessage.BOUND_BY_DUTY },
-    { bahamut.gameMessage.TIME_REMAINING,         dutyLimitMinutes, at = 5 },
+    { bahamut.gameMessage.TIME_REMAINING,         dutyLimitMinutes,                       at = 5 },
 }
 
 local function failDuty(state, area, player, eject, left)

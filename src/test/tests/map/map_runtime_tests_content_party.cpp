@@ -7,6 +7,7 @@
 #include "harness/test_player.h"
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
+#include <sol/sol.hpp>
 
 #include "actor/achievement_data.h"
 #include "actor/character_state.h"
@@ -16,6 +17,7 @@
 #include "hash/murmur2.h"
 #include "inventory/item_package.h"
 #include "ipc_structs.h"
+#include "lua/lua_host.h"
 #include "map/map_runtime_movement.h"
 #include "map/map_runtime_social.h"
 #include "map_runtime.h"
@@ -992,6 +994,63 @@ TEST_CASE("Breaking the Seals spawns the familiar for the leader and a helper", 
 {
     TrialParty party({ { kLeader }, { kSecond } });
     RequireFamiliarSpawnedForPair(party);
+}
+
+// Movement and damage do not rebuild the player snapshot, so a helper's handle
+// must read the live session.
+TEST_CASE("A content script reads a helper's live position and HP", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ { kLeader }, { kSecond } });
+    auto*      host = bahamut::map::MapEngineTestAccess::LuaHost(party.App().EngineForTest());
+    REQUIRE(host != nullptr);
+    sol::state_view lua(host->RawState());
+    REQUIRE(lua.safe_script(R"(
+        local realNew = Instance.new
+        Instance.new = function(self, fields)
+            probedContent = realNew(self, fields)
+            return probedContent
+        end
+    )",
+                            sol::script_pass_on_error)
+                .valid());
+
+    party.SyncParty({ kLeader, kSecond });
+    party.EnterParty({ kSecond });
+    REQUIRE(lua.safe_script(R"(
+        local update = probedContent.onUpdate
+        probedContent.onUpdate = function(starter, area)
+            for member in area:getPlayers() do
+                if member.actorId == 0x200 then
+                    helperX, helperHp = member.positionX, member:getHP()
+                    helperPosX = member:getPos()[0]
+                end
+            end
+
+            return update(starter, area)
+        end
+    )",
+                            sol::script_pass_on_error)
+                .valid());
+
+    const bahamut::map::CharacterPosition start = party.Session(kSecond).character->position;
+    const float                           moved = static_cast<float>(start.x) + 4.0F;
+    bahamut::protocol::ByteWriter         payload(0x1A);
+    REQUIRE((payload.WriteUInt64(1) && payload.WriteFloat32(moved) && payload.WriteFloat32(static_cast<float>(start.y)) &&
+             payload.WriteFloat32(static_cast<float>(start.z)) && payload.WriteFloat32(static_cast<float>(start.rotation)) && payload.WriteUInt16(2)));
+    const auto request = bahamut::protocol::MakeGameMessageSubPacket(
+        static_cast<std::uint16_t>(bahamut::protocol::MapClientOpcode::PositionUpdate), kSecond, payload.Bytes());
+    REQUIRE(request.has_value());
+    const auto bytes = bahamut::protocol::SerializeSubPacket(*request);
+    REQUIRE(bytes.has_value());
+    REQUIRE(party.Runtime().ProcessClientPacketStream(*bytes).Succeeded());
+    REQUIRE(party.Session(kSecond).character->position.x == moved);
+    party.Session(kSecond).character->parameters.hp = 7;
+
+    party.Runtime().TickContentUpdate(party.Now());
+
+    CHECK(lua.get_or("helperX", 0.0) == static_cast<double>(moved));
+    CHECK(lua.get_or("helperPosX", 0.0) == static_cast<double>(moved));
+    CHECK(lua.get_or("helperHp", 0.0) == 7.0);
 }
 
 // A knocked-out helper stays in the area when the run ends, so the finish must

@@ -521,22 +521,24 @@ ArmResult ResolveEntityScope::ResolveWorldPlayer() const
         fields.emplace("actorName", worldPlayer->name);
         fields.emplace("actorClassId", static_cast<double>(worldPlayer->actorClassId));
         fields.emplace("className", worldPlayer->className);
-        fields.emplace("positionX", worldPlayer->positionX);
-        fields.emplace("positionY", worldPlayer->positionY);
-        fields.emplace("positionZ", worldPlayer->positionZ);
-        fields.emplace("rotation", worldPlayer->rotation);
-        fields.emplace("hp", static_cast<double>(worldPlayer->hp));
-        fields.emplace("hpMax", static_cast<double>(worldPlayer->hpMax));
-        fields.emplace("mp", static_cast<double>(worldPlayer->mp));
-        fields.emplace("mpMax", static_cast<double>(worldPlayer->mpMax));
-        fields.emplace("tp", static_cast<double>(worldPlayer->tp));
         const auto* target = impl_->context.sessions != nullptr ? impl_->context.sessions->FindSessionByCharacterId(worldPlayer->actorId) : nullptr;
-        if (target != nullptr && target->character)
+        // Movement and combat do not rebuild the snapshot, so a live session answers first.
+        const CharacterCore* live = target != nullptr && target->character ? &*target->character : nullptr;
+        fields.emplace("positionX", live != nullptr ? live->position.x : worldPlayer->positionX);
+        fields.emplace("positionY", live != nullptr ? live->position.y : worldPlayer->positionY);
+        fields.emplace("positionZ", live != nullptr ? live->position.z : worldPlayer->positionZ);
+        fields.emplace("rotation", live != nullptr ? live->position.rotation : worldPlayer->rotation);
+        fields.emplace("hp", static_cast<double>(live != nullptr ? live->parameters.hp : worldPlayer->hp));
+        fields.emplace("hpMax", static_cast<double>(live != nullptr ? live->parameters.hpMax : worldPlayer->hpMax));
+        fields.emplace("mp", static_cast<double>(live != nullptr ? live->parameters.mp : worldPlayer->mp));
+        fields.emplace("mpMax", static_cast<double>(live != nullptr ? live->parameters.mpMax : worldPlayer->mpMax));
+        fields.emplace("tp", static_cast<double>(live != nullptr ? live->parameters.tp : worldPlayer->tp));
+        if (live != nullptr)
         {
-            impl_->ProjectGrandCompany(fields, *target->character);
-            fields.emplace("skirmishTimer", static_cast<double>(target->character->timers.GetValue(CharacterTimerSlot::Skirmish)));
-            fields.emplace("mainSkill", static_cast<double>(target->character->parameters.mainSkill));
-            fields.emplace("mainSkillLevel", static_cast<double>(target->character->parameters.mainSkillLevel));
+            impl_->ProjectGrandCompany(fields, *live);
+            fields.emplace("skirmishTimer", static_cast<double>(live->timers.GetValue(CharacterTimerSlot::Skirmish)));
+            fields.emplace("mainSkill", static_cast<double>(live->parameters.mainSkill));
+            fields.emplace("mainSkillLevel", static_cast<double>(live->parameters.mainSkillLevel));
         }
         fields.emplace("statusEffects", makeEffectsReadHandle());
         addWorldPlayerMethods(method);

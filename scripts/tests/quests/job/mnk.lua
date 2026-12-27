@@ -665,6 +665,10 @@ describe('Brother from Another Mother', function()
                 positionZ = -170.937,
             }
             starter.isDead = function(self) return self.dead end
+            starter.raise = function(self)
+                self.dead = false
+                rec.ops[#rec.ops + 1] = { tag = 'raise' }
+            end
             starter.eventName = ''
             starter.getEventName = function(self) return self.eventName end
             starter.getPrivateArea = function(self) return self.privateArea end
@@ -917,6 +921,25 @@ describe('Brother from Another Mother', function()
             helper.dead = true
             w.tick()
             assertFailed(w, false)
+        end)
+
+        it('raises a starter down at the win before signalling it', function()
+            local w = load()
+            w.addHelper()
+            w.starter.dead = true
+            w.tick()
+            killAll(w)
+            w.tick(10)
+
+            local order = {}
+            for _, op in ipairs(w.rec.ops) do
+                if op.tag == 'raise' or op.tag == 'signal' then
+                    order[#order + 1] = op.tag
+                end
+            end
+
+            assert(order[1] == 'raise' and order[2] == 'signal', table.concat(order, ' '))
+            assert(#tagged(w, 'raise') == 1 and #tagged(w, 'finished') == 0)
         end)
 
         it('raises the win when a helper lands every kill', function()

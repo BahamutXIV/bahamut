@@ -179,6 +179,7 @@ describe('Hearing Voices', function()
         p:assertWaitTime(5)
         assert(gameMessageCount(p, bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE) == 1)
         p:advanceTime(5):expectSucceeded()
+        assert(gameMessageCount(p, bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE) == 0)
         p:trigger(directorId, 'noticeEvent', 5):expectSucceeded():expectDelegatedEvent('processEvent010')
         assert(progOf(p) == 0, 'Prog waits for the scene to close')
     end
@@ -369,6 +370,7 @@ describe('Hearing Voices', function()
         assert(gameMessageCount(p, keyItemText) == 0)
 
         p:advanceEvent():expectSucceeded()
+        assert(gameMessageCount(p, bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE) == 0, 'the line is sent once per win')
         assert(gameMessageCount(p, journalUpdatedText) == 1)
         assert(gameMessageCount(p, bahamut.gameMessage.UNBOUND_FROM_DUTY) == 1)
         assert(gameMessageCount(p, keyItemText) == 0, 'the scene itself announces the gem')
@@ -476,6 +478,45 @@ describe('Hearing Voices', function()
             assert(seen.hit and seen.status)
         end)
     end)
+
+    -- A helper on the same step shares the director but owns no content area.
+    for _, owns in ipairs({ false, true }) do
+        it('waits for the win only as the starter, owner: ' .. tostring(owns), function()
+            local waited = {}
+            local advanced = 0
+            local activeQuest = { updateENpcs = function() end }
+            local env = setmetatable(
+                {
+                    dismissNowLoadingVeil = function() end,
+                    waitForSignal = function(name)
+                        waited[#waited + 1] = name
+                        coroutine.yield()
+                    end,
+                }, { __index = _G })
+
+            local chunk = assert(loadfile('scripts/quests/job/blm/01_Hearing_Voices.lua'))
+            setfenv(chunk, env)
+            local loaded = chunk()
+            loaded.advanceTo = function() advanced = advanced + 1 end
+            local savedIsSameRun = bahamut.quest.isSameRun
+            bahamut.quest.isSameRun = function() return true end
+
+            local player =
+            {
+                getQuest = function() return activeQuest end,
+                endEvent = function() end,
+                ownsContentArea = function() return owns end,
+            }
+            local run = coroutine.create(loaded.onEventStarted)
+            local ok, err = coroutine.resume(run, player, {}, 'noticeEvent')
+            bahamut.quest.isSameRun = savedIsSameRun
+
+            assert(ok, err)
+            assert(#waited == (owns and 1 or 0))
+            assert(advanced == 0)
+            assert(coroutine.status(run) == (owns and 'suspended' or 'dead'))
+        end)
+    end
 
     describe('duty content script', function()
         local starterId = 0x100
@@ -693,6 +734,28 @@ describe('Hearing Voices', function()
             assert(#tagged(w, 'finished') == 0 and #tagged(w, 'phase') == 0 and #tagged(w, 'eject') == 0)
         end)
 
+        it('takes a last kill in the final second over the clock and a knockout', function()
+            local w = load()
+            w.tick(30 * 60 - 1)
+            killAll(w)
+            w.starter.dead = true
+            w.tick(5)
+            assert(#tagged(w, 'finished') == 0 and #tagged(w, 'phase') == 0)
+            assert(#tagged(w, 'signal') >= 1)
+        end)
+
+        it('ends a won run whose scene never finishes', function()
+            local w = load()
+            w.tick()
+            killAll(w)
+            w.tick(4)
+            assert(#tagged(w, 'signal') == 1)
+            w.tick(599)
+            assert(#tagged(w, 'finished') == 0, 'the deadline leaves the scene room')
+            w.tick(2)
+            assert(#tagged(w, 'finished') == 1 and #tagged(w, 'eject') == 1)
+        end)
+
         it('goes on while a helper stands, and fails on a full wipe', function()
             local w = load()
             local helper = w.addHelper()
@@ -711,6 +774,18 @@ describe('Hearing Voices', function()
             helper.dead = true
             w.tick()
             assertFailed(w, false)
+        end)
+
+        it('raises the win when a helper lands every kill', function()
+            local w = load()
+            w.addHelper()
+            w.starter.dead = true
+            w.tick()
+            killAll(w)
+            w.tick(10)
+            local signals = tagged(w, 'signal')
+            assert(#signals >= 1 and signals[1].name == winSignal)
+            assert(#tagged(w, 'finished') == 0)
         end)
 
         it('ejects outside the entry circle when the clock runs out', function()

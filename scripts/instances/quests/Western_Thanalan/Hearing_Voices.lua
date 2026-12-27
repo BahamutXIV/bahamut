@@ -21,6 +21,8 @@ local dutyLimitSeconds = dutyLimitMinutes * 60
 local retryPhase = 0
 -- CALIBRATION: the pause from the last kill to the objectives line.
 local settleDelaySeconds = 3
+-- CALIBRATION: ends a won run whose scene never finishes. Video shows the scene at about 100 s.
+local winDeadlineSeconds = 600
 -- CALIBRATION: centre, radius and leash delay. Video shows the exit about 5 s after the warning.
 local boundary = { x = -834.1, z = -62.9 }
 local boundaryRadius = 45
@@ -125,7 +127,14 @@ function content.onUpdate(starterPlayer, area)
         return
     end
 
-    -- A won fight no longer fails: the scene outlasts the clock and a knockout.
+    -- The roster is read first, so a last kill beats the clock and a knockout.
+    local alive = content:mobsById(area:getMobs())
+    local remaining = content:targetsRemain(state, starterPlayer, alive)
+    if not remaining then
+        state.defeatedAt = state.defeatedAt or elapsed
+    end
+
+    -- A won fight no longer fails that way: the scene outlasts the clock.
     if state.defeatedAt == nil then
         -- A downed starter fails only when no participant is left standing (inferred).
         if starterPlayer:isDead() and content:firstPlayer(area) == nil then
@@ -147,18 +156,19 @@ function content.onUpdate(starterPlayer, area)
                 return
             end
         end
+    elseif state.winSignalledAt ~= nil and elapsed - state.winSignalledAt >= winDeadlineSeconds then
+        failDuty(state, area, starterPlayer, not starterPlayer:isDead())
+        return
     end
 
     content:sendEntryLines(state, area, elapsed, entryLines)
     content:sendReminders(state, area, elapsed)
 
-    local alive = content:mobsById(area:getMobs())
-    if content:targetsRemain(state, starterPlayer, alive) then
+    if remaining then
         driveEnemies(state, area, alive)
         return
     end
 
-    state.defeatedAt = state.defeatedAt or elapsed
     if elapsed - state.defeatedAt >= settleDelaySeconds then
         content:raiseWithResend(state, 'winSignalledAt', bahamut.instance.outcomes.SimpleContentBlm0j101.winSignal, elapsed)
     end

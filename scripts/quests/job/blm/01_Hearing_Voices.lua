@@ -29,8 +29,8 @@ quest.canAcceptQuest = function(player)
     return quest:isUntaken(player) and quest:meetsLevelRequirement(player)
 end
 
-quest.canCompleteQuest = function(player)
-    return quest:getProg(player) == 10
+quest.canCompleteQuest = function()
+    return false
 end
 
 local contentName = 'SimpleContentBlm0j101'
@@ -107,7 +107,15 @@ local function inDuty(player)
     return area ~= nil and area.name == contentName
 end
 
--- Credit goes to the starter only.
+-- Captured order: the toast, then its log line.
+-- war_quest_update2.pcapng in xivl-captures:sources/pcap-1.23b/manifest.yaml.
+local function announceObjectives(player)
+    player:sendUserData('attention', getWorldMaster(), '', bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE, quest.questId)
+    player:sendGameMessage(getWorldMaster(), bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE,
+        bahamut.messageType.SYSTEM, quest.questId)
+end
+
+-- Owner ruling: only the starter is credited.
 quest.onEventStarted = function(player, actor, triggerName)
     local activeQuest = player:getQuest(quest.questId)
     if activeQuest == nil then
@@ -132,7 +140,7 @@ quest.onEventStarted = function(player, actor, triggerName)
         return
     end
 
-    attentionMessage(player, bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE, quest.questId)
+    announceObjectives(player)
     wait(sceneDelaySeconds)
     if not bahamut.quest.isSameRun(quest, player, activeQuest, 0) or not inDuty(player) then
         return

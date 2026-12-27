@@ -3969,7 +3969,7 @@ namespace detail
         QuestEnpcRegistryEntry entry;
         entry.actorClassId = 1099528;
         entry.uniqueId = "Com0g6_Battle_Entry";
-        entry.conditions.pushWithCircleEventConditions.push_back({ "pushDefault", 3.0F, false, false, false });
+        entry.conditions.pushWithCircleEventConditions.push_back({ "pushDefault", 3.0F, false, false, true });
         entries.push_back(std::move(entry));
     }
 
@@ -3977,7 +3977,7 @@ namespace detail
         QuestEnpcRegistryEntry entry;
         entry.actorClassId = 1099531;
         entry.uniqueId = "Com0g6_Stillglade_Entry";
-        entry.conditions.pushWithCircleEventConditions.push_back({ "pushDefault", 3.0F, false, false, false });
+        entry.conditions.pushWithCircleEventConditions.push_back({ "pushDefault", 3.0F, false, false, true });
         entries.push_back(std::move(entry));
     }
 

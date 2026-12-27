@@ -2479,11 +2479,11 @@ entries:
 - actorClassId: 1099528
   uniqueId: Com0g6_Battle_Entry
   pushWithCircleEventConditions:
-  - {conditionName: pushDefault, radius: 3, outwards: false, silent: false, isEnabled: false}
+  - {conditionName: pushDefault, radius: 3, outwards: false, silent: false}
 - actorClassId: 1099531
   uniqueId: Com0g6_Stillglade_Entry
   pushWithCircleEventConditions:
-  - {conditionName: pushDefault, radius: 3, outwards: false, silent: false, isEnabled: false}
+  - {conditionName: pushDefault, radius: 3, outwards: false, silent: false}
 - actorClassId: 1001568
   uniqueId: Com0l5_Merlwyb
   talkEventConditions:

@@ -549,11 +549,7 @@ class IncomingSqlOwnerIntegrationTests(unittest.TestCase):
             }
             if wanted - registered:
                 untalkable.append(class_id)
-        # Grand Company quest talkers whose classes still register no talk condition.
-        self.assertEqual(
-            sorted(set(untalkable)),
-            [1000020],
-        )
+        self.assertEqual(sorted(set(untalkable)), [])
 
     def test_com0u5_seed_shape(self):
         columns = SPAWN_COLUMNS

@@ -240,8 +240,96 @@ sent without a street, so no sale here is halved.
 
 A purchase quotes and settles from live state. The native handler reprices the
 listing and refuses a quote that no longer matches (`stale_quote`) before any
-write. A mode 13 purchase must take the whole count at the listed total.
+write. A mode 13 purchase must take the whole count at the listed total. A rare
+item is refused when the buyer's bag or own Bazaar already holds it. Counting the
+buyer's own Bazaar is CALIBRATION.
 Settlement runs as one atomic transfer of item and gil between buyer and seller
 and runs once per dispatch. A replayed start is a new dispatch, so it either buys
 again from the remaining listing or fails. It never repeats the first purchase's
 writes.
+
+## Item search
+
+[CL] The item search widget sends list, text, price, history and direct
+purchase requests. Its layouts are in
+`xivl-decomp:docs/net/item-search-exchange.md`. The market entrance menu offers
+the widget, and the market ward search vendors call `eventSearchItemAsk`, which
+opens it when the player accepts
+(`xivl-client-scripts:docs/market-search-bazaar-client-contracts.md`).
+
+The map serves a search only after one of those two scripts opened it, while the
+player is alive and still in that zone. A zone change closes it. Any other
+request is answered as a search with no listings, a purchase is refused and
+`0x01D7` is ignored. This gate is server policy.
+
+A search covers the player Bazaar listings of sellers standing in the public
+market wards of the searcher's current city. The city is derived from the region
+of the searcher's zone, and a request naming another city is answered with no
+listings. A seller is listed under the district they last chose at a market
+entrance, stored in the `marketDistrict` character variable. A seller with no
+district, or with the twentieth district, which the client cannot name, is left
+out. Sellers served by another map process and retainer listings are not
+searched. The city scope and these exclusions are server policy.
+
+| Request | Reply | Server policy |
+| --- | --- | --- |
+| List by district and item kind | Begin, item IDs, end | Each item once, in ID order, with a second value of 1. Districts 7 to 9 also test the item level |
+| List by text | Begin, item IDs, end | ASCII case-insensitive substring of the English item name |
+| Price | Begin, listing rows, end | Cheapest unit price first, at most 20 rows |
+| History | One packet with no rows that ends the stream | Sales are not recorded |
+
+Every request is answered to its end, including an empty result. A price row
+carries the listing price and quantity, the set-sale flag of a whole lot, the
+quality and the seller name. Row bytes `+0x00..+0x07` carry the listing's item
+instance id, which the client does not display. The remaining row bytes are
+zero.
+
+### Retainer star
+
+[CL] Confirming "Search for a retainer selling this item?" sends `0x01D7` with
+the item ID. No reply is known and none is sent. The map ignores an ID that is
+not in the item catalog. `0x018E` with 1 shows a star over a non-player
+retainer and 0 clears it
+([nameplate icons](https://github.com/XIVLegacy/xivl-decomp/blob/85a8f553aa37b95331252b0eaed620395a042492/docs/actor/player-nameplate-icons.md#other-controls-and-native-state-icons)).
+
+A retainer is an actor only while its owner has summoned it, and only the owner
+receives it. The star therefore goes to the asking player's summoned retainer
+when that retainer lists the item in its Bazaar.
+
+- INFERRED: the searched item is remembered for the session. A matching
+  retainer summoned later is starred after its spawn packets.
+- INFERRED: a new retainer search clears a star that no longer matches.
+- INFERRED: listing the item adds the star and delisting the last listing of it
+  clears it. No purchase path sells from a retainer's Bazaar.
+
+### Direct purchase
+
+[CL] The request echoes the chosen price row and adds the quantity to buy. It
+carries no fee or total
+([request layout](https://github.com/XIVLegacy/xivl-decomp/blob/85a8f553aa37b95331252b0eaed620395a042492/docs/net/item-search-exchange.md#direct-purchase-0x01de-request)).
+
+The map trusts none of it. The instance id only picks among the listings a
+search by the buyer would show at that moment. The item, price, listing
+quantity, set-sale flag and quality must still match that listing. A set sale is
+bought whole. The Bazaar purchase rules then check the gil, the bag, rare
+ownership in the bag and the buyer's own Bazaar, and that the buyer is not the
+seller, and the Bazaar purchase transaction saves and publishes both sides.
+
+- A partial purchase costs the quantity times the listing price divided by the
+  listing quantity, rounded down. Buying the whole listing costs its price.
+- [CL] The buyer also pays 5 percent of that price, rounded down and at most
+  4000 gil, which is the amount the client displays.
+- CALIBRATION: the seller is paid the price less the Bazaar tax, as in a Bazaar
+  purchase. For a 10,000 gil listing in a ward the buyer pays 10,500, the seller
+  receives 9,500 and 1,000 gil is removed. No source shows what a seller
+  received.
+- CALIBRATION: a refusal changes nothing and shows the Bazaar trade line for too
+  little gil or for a failed transaction.
+- CALIBRATION: an unconfirmed save shows no line. The inventory reload shows
+  what was saved.
+- INFERRED: every answer ends with `0x01E1`, which closes the item search forms.
+  The client waits for no reply, and closes by itself only in a private market
+  area of the listing's district
+  ([after the send](https://github.com/XIVLegacy/xivl-decomp/blob/85a8f553aa37b95331252b0eaed620395a042492/docs/net/item-search-exchange.md#after-the-send)).
+  The market wards use one area type, so that case does not arise. No capture
+  shows the reply.

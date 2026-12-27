@@ -133,26 +133,32 @@ quest.onEventStarted = function(player, actor, triggerName)
         return
     end
 
+    -- Captured: noticeEvent stays open until the teardown.
     kickEventContinue(player, actor, 'noticeEvent', 'noticeEvent')
-    player:endEvent()
 
     wait(objectiveDelaySeconds)
     if not bahamut.quest.isSameRun(quest, player, activeQuest, 10) or not inDuty(player) then
+        player:endEvent()
         return
     end
 
-    -- Captured order: the toast and its log line, then the journal line.
-    attentionMessage(player, bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE, quest.questId)
+    -- Captured order: the toast, its log line, then the journal line.
+    player:sendUserData('attention', getWorldMaster(), '', bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE,
+        quest.questId)
+    player:sendGameMessage(getWorldMaster(), bahamut.gameMessage.QUEST_OBJECTIVES_COMPLETE,
+        bahamut.messageType.SYSTEM, quest.questId)
 
     -- Prog cannot move in a slice that parks again, so the journal line waits for teardown.
     wait(teardownDelaySeconds)
     if not bahamut.quest.isSameRun(quest, player, activeQuest, 10) or not inDuty(player) or
         quest:advanceTo(player, 20, 'antlings:defeated') ~= 'applied' then
+        player:endEvent()
         return
     end
 
     -- INFERRED from the Black Mage, Paladin, Monk and Dragoon wins. No Warrior capture settles it.
     player:sendGameMessage(getWorldMaster(), bahamut.gameMessage.UNBOUND_FROM_DUTY, bahamut.messageType.SYSTEM)
+    player:endEvent()
     player:getZone():contentFinished()
     getWorldManager():changeZone(player, nil, 0, 15, dutyPost.x, dutyPost.y, dutyPost.z, dutyPost.rot,
         bahamut.zone.WESTERN_THANALAN)

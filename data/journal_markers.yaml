@@ -199,6 +199,8 @@ markers:
 - {id: 11220001, quest_actor_name: War0j1, name: GORGE, note: Curious Gorge in Western Thanalan}
 - {id: 11220002, quest_actor_name: War0j1, name: DUTY_ENTRY, note: the duty entry in Western Thanalan}
 - {id: 11220003, quest_actor_name: War0j1, name: GORGE_REPORT, note: the report back to Curious Gorge}
+- {id: 11223001, quest_actor_name: Blm0j1, name: YAYAKE, note: the report to Yayake}
+- {id: 11223002, quest_actor_name: Blm0j1, name: DUTY_ENTRY, note: the duty entry in Western Thanalan}
 - {id: 11224001, quest_actor_name: Pld0j1, name: JENLYNS, note: Jenlyns in Ul'dah}
 - {id: 11224002, quest_actor_name: Pld0j1, name: DUTY_ENTRY, note: the duty entry in Western Thanalan}
 - {id: 11224003, quest_actor_name: Pld0j1, name: JENLYNS_REPORT, note: the report back to Jenlyns}

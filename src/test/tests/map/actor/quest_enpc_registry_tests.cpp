@@ -55,7 +55,7 @@ TEST_CASE("Starter registry has Yda and Papalymo", "[map][quest-enpc-registry]")
 {
     bahamut::map::QuestEnpcRegistry registry = bahamut::map::MakeStarterQuestEnpcRegistry();
 
-    BAHAMUT_REQUIRE(registry.Size() == 497, "starter registry should hold 497 entries");
+    BAHAMUT_REQUIRE(registry.Size() == 501, "starter registry should hold 501 entries");
     BAHAMUT_REQUIRE(registry.Lookup(bahamut::map::kQuestEnpcYdaActorClassId) != nullptr, "starter registry should contain Yda by class id");
     BAHAMUT_REQUIRE(registry.Lookup(bahamut::map::kQuestEnpcPapalymoActorClassId) != nullptr, "starter registry should contain Papalymo by class id");
     BAHAMUT_REQUIRE(registry.Lookup(1000841) != nullptr, "starter registry should contain the Man0u1 Momodi entry");

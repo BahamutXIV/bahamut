@@ -104,3 +104,8 @@ INSERT INTO `mob_spell_lists` VALUES (7023, 27356); -- stonera
 INSERT INTO `mob_spell_lists` VALUES (7311, 27308); -- blizzard
 INSERT INTO `mob_spell_lists` VALUES (7311, 27310); -- fire
 INSERT INTO `mob_spell_lists` VALUES (7311, 27313); -- thunder
+
+-- Spell list 96: blm0j1_guano_gnat. The spells are read from video, the Thunder II id is CALIBRATION.
+INSERT INTO `mob_spell_lists` VALUES (96, 28953); -- thunder_ii
+INSERT INTO `mob_spell_lists` VALUES (96, 28978); -- shock
+INSERT INTO `mob_spell_lists` VALUES (96, 29027); -- shock_spikes

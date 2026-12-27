@@ -2235,6 +2235,74 @@ class DbToolTests(unittest.TestCase):
             sql = (REPO_ROOT / "sql" / f"{table}.sql").read_text(encoding="utf-8")
             self.assertIn(fragment, sql, table)
 
+    def test_black_mage_unlock_migration_applies_once_to_an_old_database(self) -> None:
+        import sqlite3
+
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "037_black_mage_unlock_quest_rows.py"
+        )
+        database = sqlite3.connect(":memory:")
+        self.addCleanup(database.close)
+        database.executescript(
+            "CREATE TABLE actions (id INTEGER PRIMARY KEY, base_potency);"
+            "CREATE TABLE actor_spawn_locations (id INTEGER PRIMARY KEY, "
+            "actor_class_id, unique_id, zone_id, private_area_name, "
+            "private_area_level, position_x, position_y, position_z, rotation, "
+            "actor_state, animation_id, custom_display_name);"
+            "CREATE TABLE actor_spawn_quest_gates (spawn_location_id PRIMARY KEY, "
+            "quest_id);"
+            "CREATE TABLE zone_private_areas (id INTEGER PRIMARY KEY, "
+            "parent_zone_id, class_path, private_area_name, private_area_type, "
+            "day_music, night_music, battle_music);"
+            "CREATE TABLE mob_skill_lists (skill_list_id, skill_id, "
+            "PRIMARY KEY (skill_list_id, skill_id));"
+            "CREATE TABLE mob_spell_lists (spell_list_id, spell_id, "
+            "PRIMARY KEY (spell_list_id, spell_id));"
+        )
+        database.execute("INSERT INTO actions VALUES (29027, 50)")
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.cursor = database.cursor()
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if "information_schema" in query:
+                    self.row = (1,)
+                    return
+                self.cursor.execute(query, params)
+                self.row = self.cursor.fetchone()
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+
+        def count(table: str) -> int:
+            return database.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+
+        self.assertEqual(
+            [
+                count(table)
+                for table in (
+                    "actor_spawn_locations",
+                    "actor_spawn_quest_gates",
+                    "zone_private_areas",
+                    "mob_skill_lists",
+                    "mob_spell_lists",
+                )
+            ],
+            [1, 1, 1, 3, 3],
+        )
+        self.assertEqual(
+            database.execute("SELECT base_potency FROM actions").fetchone()[0], 120
+        )
+
     def test_paladin_unlock_migration_applies_once_to_an_old_database(self) -> None:
         import sqlite3
 
@@ -3390,6 +3458,182 @@ class DbToolTests(unittest.TestCase):
         self.assertEqual(
             dict(database.execute("SELECT * FROM actions")), {27232: 0, 27273: 0.75}
         )
+
+    def test_sticky_web_migration_matches_the_seed(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "043_sticky_web_slow.py"
+        )
+        seeded = {
+            int(row[0]): row
+            for row in _seed_rows(REPO_ROOT / "sql" / "actions.sql", "actions")
+        }
+        self.assertEqual(
+            [seeded[23294][column] for column in (27, 28, 29)], ["223003", "30", "0.5"]
+        )
+
+        database = sqlite3.connect(":memory:")
+        database.execute(
+            "CREATE TABLE actions (id INTEGER, status_id INTEGER, "
+            "status_duration INTEGER, status_chance REAL)"
+        )
+        database.execute(
+            "INSERT INTO actions VALUES (23294, 0, 0, 0), (23295, 0, 0, 0)"
+        )
+        cursor = database.cursor()
+
+        self.assertTrue(module.needs_to_run(cursor))
+        for _ in range(2):
+            module.migrate(cursor, None)
+            self.assertFalse(module.needs_to_run(cursor))
+            cursor.execute("SELECT * FROM actions ORDER BY id")
+            self.assertEqual(
+                cursor.fetchall(), [(23294, 223003, 30, 0.5), (23295, 0, 0, 0)]
+            )
+
+        database.execute("UPDATE actions SET status_id = 223001 WHERE id = 23294")
+        self.assertFalse(module.needs_to_run(cursor))
+
+    def test_non_damaging_monster_skill_migration_matches_the_seeds(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "034_non_damaging_monster_skills.py"
+        )
+        columns = {"action_type": 3, "status_id": 27, "status_duration": 28}
+        columns.update({"status_chance": 29, "cast_time": 31})
+        seeded = {
+            int(row[0]): row
+            for row in _seed_rows(REPO_ROOT / "sql" / "actions.sql", "actions")
+        }
+        self.assertEqual(len(module.SKILL_IDS), 30)
+        self.assertEqual(len(set(module.SKILL_IDS)), 30)
+        for action_id in module.SKILL_IDS:
+            self.assertEqual(seeded[action_id][columns["action_type"]], "4", action_id)
+        for action_id, status_id in ((23023, 223004), (23094, 223004), (23259, 223007)):
+            row = seeded[action_id]
+            self.assertEqual(
+                [
+                    row[columns[column]]
+                    for column in ("status_id", "status_duration", "status_chance")
+                ],
+                [str(status_id), "30", "1"],
+            )
+        # No damage class on the client sheet, but the era wiki marks damage.
+        for action_id in (23049, 23116, 23129, 23239, 23379, 23482):
+            self.assertNotIn(action_id, module.SKILL_IDS)
+            self.assertEqual(seeded[action_id][columns["action_type"]], "2", action_id)
+        for action_id in (23083, 23085, 23095, 23144, 23394):
+            self.assertNotIn(action_id, module.SKILL_IDS)
+            self.assertEqual(seeded[action_id][columns["action_type"]], "2", action_id)
+
+        database = sqlite3.connect(":memory:")
+        database.execute(
+            "CREATE TABLE actions (id INTEGER, action_type INTEGER, "
+            "status_id INTEGER, cast_time INTEGER)"
+        )
+        for action_id in module.SKILL_IDS:
+            database.execute(
+                "INSERT INTO actions VALUES (?, ?, ?, ?)",
+                (
+                    action_id,
+                    *(
+                        int(seeded[action_id][columns[column]])
+                        for column in ("action_type", "status_id", "cast_time")
+                    ),
+                ),
+            )
+        cursor = database.cursor()
+
+        def Rows() -> list:
+            cursor.execute("SELECT * FROM actions ORDER BY id")
+            return cursor.fetchall()
+
+        target = Rows()
+        self.assertFalse(module.needs_to_run(cursor))
+        for action_id in module.SKILL_IDS:
+            database.execute(
+                "UPDATE actions SET action_type = 2 WHERE id = ?", (action_id,)
+            )
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        self.assertEqual(Rows(), target)
+        module.migrate(cursor, None)
+        self.assertEqual(Rows(), target)
+
+        database.execute("UPDATE actions SET action_type = 1 WHERE id = 23011")
+        database.execute(
+            "UPDATE actions SET action_type = 2, status_id = 223001, cast_time = 1234 "
+            "WHERE id = 23023"
+        )
+        database.execute("INSERT INTO actions VALUES (23394, 2, 0, 2000)")
+        module.migrate(cursor, None)
+        migrated = {row[0]: row[1:] for row in Rows()}
+        self.assertEqual(migrated[23011][0], 1)
+        self.assertEqual(migrated[23023], (4, 223001, 1234))
+        self.assertEqual(migrated[23394], (2, 0, 2000))
+        self.assertFalse(module.needs_to_run(cursor))
+
+    def test_throw_command_migration_inserts_the_seed_row_once(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "035_throw_command.py"
+        )
+
+        class _Cursor:
+            def __init__(self, rows: dict[int, dict]) -> None:
+                self.rows = rows
+                self.row = None
+                self.inserts = 0
+
+            def execute(self, query: str, params=()) -> None:
+                if "information_schema" in query:
+                    self.row = (1,)
+                elif query.startswith("INSERT"):
+                    columns = re.findall(r"`(\w+)`", query.split("VALUES")[0])[1:]
+                    row = dict(zip(columns, params, strict=True))
+                    self.rows[row["id"]] = row
+                    self.inserts += 1
+                else:
+                    self.row = (1,) if params[0] in self.rows else None
+
+            def fetchone(self):
+                return self.row
+
+        sql = (REPO_ROOT / "sql" / "actions.sql").read_text(encoding="utf-8")
+        columns = re.findall(
+            r"^\s*`(\w+)`",
+            sql.split("CREATE TABLE IF NOT EXISTS `actions` (")[1].split(") ENGINE=")[
+                0
+            ],
+            re.M,
+        )
+        variables = dict(re.findall(r"^SET (@\w+) = ([^;]+);", sql, re.M))
+        line = next(
+            line
+            for line in sql.splitlines()
+            if line.startswith("INSERT INTO `actions` VALUES (22113,")
+        )
+        values = line.split("VALUES (", 1)[1].rsplit(");", 1)[0].split(", ")
+        seed = {
+            column: variables.get(value, value).strip("'")
+            for column, value in zip(columns, values, strict=True)
+        }
+
+        cursor = _Cursor({})
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        inserted = cursor.rows[22113]
+        self.assertEqual(list(inserted), columns)
+        self.assertEqual({k: str(v) for k, v in inserted.items()}, seed)
+        self.assertFalse(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertEqual(cursor.inserts, 1)
+
+        existing = {"id": 22113, "name": "operator_row"}
+        cursor = _Cursor({22113: dict(existing)})
+        self.assertFalse(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertEqual(cursor.rows[22113], existing)
+        self.assertEqual(cursor.inserts, 0)
 
     def test_load_migration_module_requires_all_four_functions(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:

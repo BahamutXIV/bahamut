@@ -1566,6 +1566,10 @@ void PushItemEntry(lua_State* state, const LuaCallbackItemEntry& entry)
     lua_setfield(state, -2, "repairItem");
     lua_pushnumber(state, static_cast<lua_Number>(entry.repairItemQuantity));
     lua_setfield(state, -2, "repairItemQuantity");
+    lua_pushnumber(state, static_cast<lua_Number>(entry.repairSkill));
+    lua_setfield(state, -2, "repairSkill");
+    lua_pushnumber(state, static_cast<lua_Number>(entry.repairLevel));
+    lua_setfield(state, -2, "repairLevel");
 }
 
 void PushGuildleveEntry(lua_State* state, const LuaCallbackGuildleveEntry& entry)
@@ -2714,7 +2718,8 @@ bool SameItemCatalog(
                                  left.isExclusive == right.isExclusive && left.mainSkill == right.mainSkill &&
                                  left.durability == right.durability && left.equipmentLevel == right.equipmentLevel &&
                                  left.isRepairable == right.isRepairable && left.npcRepairPrice == right.npcRepairPrice &&
-                                 left.repairItem == right.repairItem && left.repairItemQuantity == right.repairItemQuantity;
+                                 left.repairItem == right.repairItem && left.repairItemQuantity == right.repairItemQuantity &&
+                                 left.repairSkill == right.repairSkill && left.repairLevel == right.repairLevel;
                       });
 }
 

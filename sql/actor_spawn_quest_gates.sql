@@ -133,4 +133,5 @@ INSERT INTO `actor_spawn_quest_gates` VALUES (3432, 111404);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3433, 111404);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3434, 111404);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3443, 111201);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3444, 111261);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3445, 111281);

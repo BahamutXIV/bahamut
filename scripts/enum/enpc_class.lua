@@ -761,4 +761,8 @@ bahamut.enpcClass =
     CHOCOBO_CARRIAGE_DRIVER             = 1700010,
     SOILEINE_ECHO                       = 1700030,
     VAIREMONT                           = 1000586,
+    LALAI                               = 1060035,
+    KAZAGG_CHAH                         = 1060036,
+    DOZOL_MELOC                         = 1060037,
+    DA_ZA                               = 1060038,
 }

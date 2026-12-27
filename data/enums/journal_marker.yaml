@@ -210,6 +210,8 @@ values:
   prideAndDutyWillTakeYouFromTheMountain.GORGE: 11220001
   prideAndDutyWillTakeYouFromTheMountain.DUTY_ENTRY: 11220002
   prideAndDutyWillTakeYouFromTheMountain.GORGE_REPORT: 11220003
+  hearingVoices.YAYAKE: 11223001
+  hearingVoices.DUTY_ENTRY: 11223002
   paladinsPledge.JENLYNS: 11224001
   paladinsPledge.DUTY_ENTRY: 11224002
   paladinsPledge.JENLYNS_REPORT: 11224003

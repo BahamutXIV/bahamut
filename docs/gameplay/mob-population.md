@@ -312,6 +312,11 @@ openings (Sundered Skies, Shapeless Melody and Flowers for All). The trait is
 the engine's only knowledge of the rule, so a build with no trust content is
 unaffected.
 
+A solo mob drop that enters the bag is announced with `worldMaster` row 33927
+(item, quality, quantity), and a shard or crystal with row 25047 (quantity,
+item, quality) (`xivl-captures:derived/payload_samples.json`, 0x015A). Party
+lot awards and fixed coffer grants use row 25246.
+
 A content coffer releases a fixed loot list (`player:releaseCofferLoot`, used
 by the instance raid clear coffer) into loot lists, inventory package 4. The
 1.23b client has no lot window for it. Each listed item arrives at quantity

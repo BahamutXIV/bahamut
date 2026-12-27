@@ -77,7 +77,7 @@ class CatalogEnumTests(unittest.TestCase):
         rows = command_registry.read_rows(REPO_ROOT / "sql")
         routes = command_registry.read_routes(REPO_ROOT, rows)
         ids = {int(row["id"]) for records in rows.values() for row in records}
-        self.assertEqual(len(ids), 1327)
+        self.assertEqual(len(ids), 1328)
         self.assertEqual(len(rows["gathering"]), 107)
         self.assertEqual(len(rows["synthesis"]), 52)
         self.assertEqual(len(rows["parley"]), 1)
@@ -219,10 +219,10 @@ class CatalogEnumTests(unittest.TestCase):
                 )
             )
 
-        self.assertEqual(len(rows), 2416)
+        self.assertEqual(len(rows), 2417)
         self.assertEqual(
             digest.hexdigest(),
-            "06f63590f652491c7ffb2c32a4d0707b080574c43b8e3f063c3ae1016cffe256",
+            "dce132a0f3dab58d0519cfdf3e6275a2b51a4c6798cef30340d30cd5e161d68f",
         )
         rotations = {
             3226: 2.474,

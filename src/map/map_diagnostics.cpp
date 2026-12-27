@@ -191,6 +191,8 @@ namespace bahamut::map
             return "PlayerSearchProfileUpdated";
         case MapSessionAction::PlayerSearchRequested:
             return "PlayerSearchRequested";
+        case MapSessionAction::ItemSearchRequested:
+            return "ItemSearchRequested";
         case MapSessionAction::FaqListRequested:
             return "FaqListRequested";
         case MapSessionAction::FaqBodyRequested:

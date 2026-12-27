@@ -22,6 +22,14 @@ private_areas:
     night_music: 68
     battle_music: 25
   # CALIBRATION: the duty music repeats the sibling Western Thanalan duty.
+  - id: 96
+    class_path: '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent'
+    private_area_name: 'SimpleContentBlm0j101'
+    private_area_type: 1
+    day_music: 68
+    night_music: 68
+    battle_music: 25
+  # CALIBRATION: the duty music repeats the sibling Western Thanalan duty.
   - id: 97
     class_path: '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent'
     private_area_name: 'SimpleContentPld0j101'

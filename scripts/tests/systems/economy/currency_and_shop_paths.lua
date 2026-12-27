@@ -1081,6 +1081,8 @@ describe('currency and shop production paths', function()
                 getPos = function() return { 0, 0, 0, case.zone } end,
                 sendGameMessage = function() end,
                 sendUserData = function() end,
+                setCharVar = function() end,
+                setLocalVar = function() end,
                 endEvent = function() end,
             }
             entity.onEventStarted(player, { getActorClassId = function() return case.npc end }, 'talk')

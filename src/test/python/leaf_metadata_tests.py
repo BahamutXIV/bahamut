@@ -37,7 +37,7 @@ class LeafMetadataTests(unittest.TestCase):
                         read(f"abilityObject.{field} = {literal}")
 
     def test_new_boolean_fields_accept_only_true(self) -> None:
-        for field in ("comboHalvesCast", "manualShot"):
+        for field in ("comboHalvesCast", "manualShot", "throwingWeapon"):
             with self.subTest(field=field):
                 self.assertEqual(read(f"abilityObject.{field} = true"), {field: "true"})
                 for literal in ("false", "1", '"true"'):

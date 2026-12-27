@@ -21,6 +21,8 @@ local dutyLimitSeconds = dutyLimitMinutes * 60
 local retryPhase = 1
 -- CALIBRATION: the captured gap from the last kill to the notice, rounded to the tick.
 local settleDelaySeconds = 5
+-- CALIBRATION: a win the quest has not closed by now fails, so a lost waiter cannot hold the party.
+local winDeadlineSeconds = 60
 -- The centre is the captured boundary object. CALIBRATION: the radius and the leash delay.
 local boundary = { x = -1089.93, z = 9.49 }
 local boundaryRadius = 45
@@ -122,6 +124,13 @@ function content.onUpdate(starterPlayer, area)
         return
     end
 
+    -- The roster is read first, so a last kill beats a knockout or the limit in the same tick.
+    local alive = content:mobsById(area:getMobs())
+    local targetsRemain = content:targetsRemain(state, starterPlayer, alive)
+    if not targetsRemain then
+        state.defeatedAt = state.defeatedAt or elapsed
+    end
+
     -- A downed starter fails only when no participant is left standing. INFERRED,
     -- the failing case is not captured. A won fight no longer fails on a knockout.
     if state.defeatedAt == nil and starterPlayer:isDead() and content:firstPlayer(area) == nil then
@@ -147,13 +156,16 @@ function content.onUpdate(starterPlayer, area)
     content:sendEntryLines(state, area, elapsed, entryLines)
     content:sendReminders(state, area, elapsed)
 
-    local alive = content:mobsById(area:getMobs())
-    if content:targetsRemain(state, starterPlayer, alive) then
+    if targetsRemain then
         driveEnemies(state, area, alive)
         return
     end
 
-    state.defeatedAt = state.defeatedAt or elapsed
+    if state.winSignalledAt ~= nil and elapsed - state.winSignalledAt >= winDeadlineSeconds then
+        failDuty(state, area, starterPlayer, not starterPlayer:isDead())
+        return
+    end
+
     if elapsed - state.defeatedAt >= settleDelaySeconds then
         content:raiseWithResend(state, 'winSignalledAt', bahamut.instance.outcomes.SimpleContentWar0j101.winSignal, elapsed)
     end

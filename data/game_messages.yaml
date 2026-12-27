@@ -19,6 +19,7 @@ messages:
 - {id: 25044, en: Your target is unable to trade.}
 - {id: 25045, en: You may only trade with one person at a time.}
 - {id: 25048, en: Unable to pass loot. Target is too far away or otherwise unable to receive.}
+- {id: 25049, en: You obtain <item>.}
 - {id: 25050, en: Targeting mode A activated.}
 - {id: 25051, en: Your inventory has been sorted.}
 - {id: 25061, en: You purchase <item> for <n> gil.}
@@ -491,6 +492,8 @@ messages:
 - {id: 40276, en: Only items whose condition is 100% can be stored in the armoire.}
 - {id: 40279, en: You cannot have more than one <item> in your possession at any given time.}
 - {id: 40281, en: Currently equipped items cannot be stored.}
+- {id: 40302, en: <name> brings down <item>.}
+- {id: 40303, en: <name> harvests <item>.}
 - {id: 40310, en: The deposit has been exhausted.}
 - {id: 40311, en: The outcrop has been exhausted.}
 - {id: 40312, en: The tree has been exhausted.}
@@ -512,6 +515,7 @@ messages:
 - {id: 40342, en: There is nothing left to gather in this vicinity.}
 - {id: 40343, en: You sense nothing of interest in this vicinity.}
 - {id: 40344, en: You can make <n> more gathering attempts.}
+- {id: 40345, en: This vicinity will likely yield <n> more gathering attempts.}
 - {id: 40403, en: You do not have an item to parley with.}
 - {id: 40404, en: Your parley has ended.}
 - {id: 40405, en: Your parley has succeeded.}

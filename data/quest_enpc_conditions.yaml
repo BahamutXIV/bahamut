@@ -2456,7 +2456,7 @@ entries:
   - {conditionName: pushDefault, radius: 6.0, outwards: false}
 - actorClassId: 1090008
   uniqueId: Pgl306_Silver_Bazaar_Trigger
-  altUniqueIds: [Arc200_Fence_Trigger, Lnc300_Caravan_Trigger, Lnc306_Caravan_Trigger, Cnj300_Amberscale_Trigger, Thm200_Vengeance_Trigger, Fsh306_Stairs_Trigger, Fsh300_Barrel_Trigger_A, Fsh300_Barrel_Trigger_B, Fsh300_Barrel_Trigger_C, Fsh300_Barrel_Trigger_D, Min300_Buried_Box, Min306_Sildih_View, Min306_Dig_S1A, Min306_Dig_S1B, Min306_Dig_S2A, Min306_Dig_S2B, Min306_Dig_S3A, Min306_Dig_S3B, Cul300_Alley_Trigger, Cul306_64_Trigger, Cul306_Bethel_Trigger, Cul306_Ramp_Trigger, Cul200_Finale_Trigger, Gla306_Stands_Trigger, Gla306_Silver_Bazaar_Trigger, Com0u1_Urianger_Trigger, Com0g1_Urianger_Trigger, Com0l1_Urianger_Trigger, Com0u4_Battle_Entry, Com0u4_Docks_Entry, Com0u5_Battle_Entry, Com0u5_Royal_Promenade, Com0u6_Battle_Entry, Com0g4_Battle_Entry, Com0l4_Battle_Entry, Com0l4_Glade_Entry, Com0l5_Battle_Entry, Com0g5_Ceremony, Com0g5_Battle_Entry, Arc300_Owls_Nest, Arc300_Ambush_Entry, Arc306_Keelty_Search, Arc306_Guild_Return, Exc306_First_Door, Exc306_Barrel, Exc306_Guild_Entry, Exc306_Lounge, Exc306_Deck, Exc306_Second_Door, Cnj306_Fane_Entry, Cnj306_Amberscale, Cnj306_Escort_Entry, Cnj306_Wolf_Entry, War0j1_Battle_Entry, Pld0j1_Battle_Entry]
+  altUniqueIds: [Arc200_Fence_Trigger, Lnc300_Caravan_Trigger, Lnc306_Caravan_Trigger, Cnj300_Amberscale_Trigger, Thm200_Vengeance_Trigger, Fsh306_Stairs_Trigger, Fsh300_Barrel_Trigger_A, Fsh300_Barrel_Trigger_B, Fsh300_Barrel_Trigger_C, Fsh300_Barrel_Trigger_D, Min300_Buried_Box, Min306_Sildih_View, Min306_Dig_S1A, Min306_Dig_S1B, Min306_Dig_S2A, Min306_Dig_S2B, Min306_Dig_S3A, Min306_Dig_S3B, Cul300_Alley_Trigger, Cul306_64_Trigger, Cul306_Bethel_Trigger, Cul306_Ramp_Trigger, Cul200_Finale_Trigger, Gla306_Stands_Trigger, Gla306_Silver_Bazaar_Trigger, Com0u1_Urianger_Trigger, Com0g1_Urianger_Trigger, Com0l1_Urianger_Trigger, Com0u4_Battle_Entry, Com0u4_Docks_Entry, Com0u5_Battle_Entry, Com0u5_Royal_Promenade, Com0u6_Battle_Entry, Com0g4_Battle_Entry, Com0l4_Battle_Entry, Com0l4_Glade_Entry, Com0l5_Battle_Entry, Com0g5_Ceremony, Com0g5_Battle_Entry, Arc300_Owls_Nest, Arc300_Ambush_Entry, Arc306_Keelty_Search, Arc306_Guild_Return, Exc306_First_Door, Exc306_Barrel, Exc306_Guild_Entry, Exc306_Lounge, Exc306_Deck, Exc306_Second_Door, Cnj306_Fane_Entry, Cnj306_Amberscale, Cnj306_Escort_Entry, Cnj306_Wolf_Entry, War0j1_Battle_Entry, Blm0j1_Battle_Entry, Pld0j1_Battle_Entry]
   flagGraphic: None
   pushWithCircleEventConditions:
   - {conditionName: pushDefault, radius: 6.0, outwards: false}
@@ -2663,6 +2663,26 @@ entries:
   - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
 - actorClassId: 1060028
   uniqueId: Curious_Gorge
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1060035
+  uniqueId: Lalai
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1060036
+  uniqueId: Kazagg_Chah
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1060037
+  uniqueId: Dozol_Meloc
+  flagGraphic: None
+  talkEventConditions:
+  - {unknown1: 4, unknown2: 0, conditionName: talkDefault}
+- actorClassId: 1060038
+  uniqueId: 269th_Order_Mendicant_Da_Za
   flagGraphic: None
   talkEventConditions:
   - {unknown1: 4, unknown2: 0, conditionName: talkDefault}

@@ -147,6 +147,11 @@ EventRuntimeResult MapRuntime::SpawnRetainer(
     {
         result.clientSends.push_back(std::move(packet));
     }
+    // After the spawn's 0x00CC, which opens the actor's rebuild gate.
+    if (auto star = RetainerSearchStar(*session))
+    {
+        result.clientSends.push_back(std::move(*star));
+    }
 
     return result;
 }

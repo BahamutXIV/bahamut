@@ -4,6 +4,7 @@
 #include "battle/battle_command_target_policy.h"
 #include "battle/body_radius.h"
 #include "battle/combat_status.h"
+#include "common/class_id.h"
 #include "common/db/fake_database.h"
 #include "crafting/crafting_facility.h"
 #include "data/enums/action.h"
@@ -10302,14 +10303,15 @@ TEST_CASE("player casts of hostile mob list spells keep the catalog behavior", "
     CHECK(fireSpec->scriptName.empty());
     CHECK(fireSpec->basePotency == 100U);
     CHECK(runtime.BattleCommands().Lookup(kAbsorbAtk)->scriptName == "actions/spells/absorb_atk");
-    // Burn II, Frost II, Shock II and Scourge II keep the shared row for players.
-    for (const std::uint32_t mobLeafId : { 28963U, 28967U, 28979U, 28593U })
+    // Burn II, Frost II, Shock, Shock II and Scourge II keep the shared row for players.
+    for (const std::uint32_t mobLeafId : { 28963U, 28967U, 28978U, 28979U, 28593U })
     {
         CAPTURE(mobLeafId);
         const auto shared = runtime.BattleCommands().Lookup(mobLeafId);
         REQUIRE(shared.has_value());
         CHECK(shared->scriptName.empty());
-        CHECK(shared->basePotency == 100U);
+        // Shock carries its raw row potency of 50.
+        CHECK(shared->basePotency == (mobLeafId == 28978U ? 50U : 100U));
         CHECK(shared->statusId == 0U);
     }
 
@@ -11866,6 +11868,26 @@ TEST_CASE("Stone Throw is a held command of every Disciple of the Hand and Land"
     const auto result = f.app.runtime.TickBattleCommandsAt(f.player->sessionId, 10000U);
     REQUIRE(result.Succeeded());
     CHECK(mob.hp < mob.hpMax);
+}
+
+TEST_CASE("Throw is a held command of every class", "[map][lua][action-runtime]")
+{
+    constexpr auto           kThrow  = static_cast<std::uint16_t>(bahamut::kThrowCommandId);
+    const auto               classId = GENERATE(bahamut::ClassId::Gla, bahamut::ClassId::Pug, bahamut::ClassId::Mrd, bahamut::ClassId::Lnc, bahamut::ClassId::Arc, bahamut::ClassId::Cnj, bahamut::ClassId::Thm, bahamut::ClassId::Crp, bahamut::ClassId::Min, bahamut::ClassId::Fsh);
+    const bool               withJob = GENERATE(false, true);
+    DefensiveReactionFixture f(kThrow);
+    auto&                    character  = *f.player->character;
+    character.parameters.mainSkill      = classId;
+    character.parameters.mainSkillLevel = 1U;
+    REQUIRE(character.classLevels.SetLevelForClassId(classId, 1U));
+    character.currentJob     = withJob ? bahamut::ClassId::War : bahamut::kNoClassId;
+    character.hotbar.classId = classId;
+    character.acquiredCommands.clear();
+
+    CHECK(f.app.runtime.Commands().availabilityIndex.IsAvailable(classId, 1U, kThrow));
+    CHECK_FALSE(bahamut::map::IsAdditionalAction(character, f.app.runtime.Commands(), kThrow));
+    CHECK(bahamut::map::IsActionAcquired(character, f.app.runtime.Commands(), kThrow));
+    CHECK(bahamut::map::IsActionSourceCompatible(character, f.app.runtime.Commands(), kThrow));
 }
 
 TEST_CASE("defensive command admission enforces cross-class restrictions", "[map][lua][defensive-reactions][action-runtime]")

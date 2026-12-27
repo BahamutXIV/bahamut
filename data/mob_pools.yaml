@@ -22171,6 +22171,24 @@ pools:
     is_notorious: false
     detection_type: 4
     detection_range: 15
+  # CALIBRATION: class 2200610 and every combat value, on the bile_gnat_1159 pool.
+  blm0j1_guano_gnat:
+    id: 32124949
+    actor_class_id: 2200610
+    current_job: 2
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 96
+    skill_list_id: 96
+    client_class_path: /Chara/Npc/Monster/Fly/FlyStandard
+    is_hostile: true
+    is_notorious: false
+    detection_type: 2
+    detection_range: 15
   # CALIBRATION: every combat value of the four Pld0j1 enemies.
   pld0j1_wandering_mage:
     id: 32124950

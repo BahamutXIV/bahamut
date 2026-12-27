@@ -2361,6 +2361,19 @@
     },
     {
       "owner": "BahamutPlayer",
+      "name": "isSceneCancelled",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [],
+      "returns": [
+        {
+          "type": "boolean"
+        }
+      ],
+      "notes": "Whether the last client reply of the current event cancelled or refused its call."
+    },
+    {
+      "owner": "BahamutPlayer",
       "name": "getEventType",
       "kind": "function",
       "source": "src/map/lua/lua_player_bindings.cpp",
@@ -5013,6 +5026,21 @@
         }
       ],
       "notes": "Additional message arguments are forwarded dynamically by the runtime."
+    },
+    {
+      "owner": "BahamutPlayer",
+      "name": "sendKeyItemObtained",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        {
+          "name": "itemId",
+          "type": "integer",
+          "optional": false
+        }
+      ],
+      "returns": [],
+      "notes": "Sends the line that job and class rewards print for a key item, with the item by value."
     },
     {
       "owner": "BahamutPlayer",

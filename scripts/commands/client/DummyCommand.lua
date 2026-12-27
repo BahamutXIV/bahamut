@@ -35,6 +35,15 @@ local LAND_SESSION =
     cancel = 'cancelLandGatheringSession',
 }
 
+-- CALIBRATION: only Logging and Harvest are captured. Mine and Quarry borrow their texts.
+local OBTAINED_TEXT =
+{
+    [COMMAND_MINE] = bahamut.gameMessage.LOGGING_ITEM_OBTAINED,
+    [COMMAND_QUARRY] = bahamut.gameMessage.HARVEST_ITEM_OBTAINED,
+    [COMMAND_LOG] = bahamut.gameMessage.LOGGING_ITEM_OBTAINED,
+    [COMMAND_HARVEST] = bahamut.gameMessage.HARVEST_ITEM_OBTAINED,
+}
+
 local supportedCommands =
 {
     [COMMAND_MINE] = true,
@@ -62,14 +71,15 @@ local function sendResult(player, commandActor, harvestJudge, commandId, result)
         return
     end
 
-    if result.itemId ~= nil and result.itemId ~= 0 and
-        (commandId == COMMAND_QUARRY or commandId == COMMAND_HARVEST) then
-        player:sendGameMessage(harvestJudge, 25, bahamut.messageType.SYSTEM,
-            result.itemId, result.quality or 1, result.quantity or 1)
-    elseif result.itemId ~= nil and result.itemId ~= 0 then
-        callClientFunction(player, 'delegateCommand', harvestJudge, 'textInputWidget',
-            commandActor, commandId, harvestJudge, 25,
-            result.itemId, result.quality or 1, result.quantity or 1, 0)
+    if result.itemId ~= nil and result.itemId ~= 0 then
+        player:sendGatheredItemLines(OBTAINED_TEXT[commandId],
+            result.itemId, result.quantity or 1, result.quality or 1)
+
+        if commandId == COMMAND_MINE or commandId == COMMAND_LOG then
+            callClientFunction(player, 'delegateCommand', harvestJudge, 'textInputWidget',
+                commandActor, commandId, harvestJudge, 25,
+                result.itemId, result.quality or 1, result.quantity or 1, 0)
+        end
     elseif result.error ~= nil and result.error ~= '' then
         player:sendMessage(bahamut.messageType.SYSTEM_ERROR, '', result.error)
     elseif result.messageId ~= nil and result.messageId > 0 and
@@ -177,6 +187,14 @@ function commandObject.onEventStarted(
             commandId, 50, result)
         sendResult(player, commandActor, harvestJudge, commandId, result)
         wait(1)
+        -- The zero case is not captured, so a spent point sends no count.
+        if result ~= nil and (result.completedAttempt == true or result.completedAttempt == 1) and
+            (tonumber(result.attemptsRemaining) or 0) > 0 then
+            player:sendGameMessage(getWorldMaster(),
+                bahamut.gameMessage.GATHERING_VICINITY_ATTEMPTS_REMAINING,
+                bahamut.messageType.SYSTEM, result.attemptsRemaining)
+        end
+
         finishEvent(player, commandActor, harvestJudge, commandId, sessionId, false,
             result, 'secondary-gathering-finished')
         return

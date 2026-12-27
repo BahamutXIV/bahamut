@@ -386,7 +386,7 @@ EventRuntimeResult MapRuntimeSocial::RetainerResultBody(
     }
 
     std::optional<protocol::SubPacket> packet =
-        protocol::map::BuildRetainerResultBodyPacket(actorId);
+        protocol::map::BuildRetainerResultBodyPacket(actorId, {});
     runtime_detail::AppendEventPacket(result, std::move(packet));
     return result;
 }

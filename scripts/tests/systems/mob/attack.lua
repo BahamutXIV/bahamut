@@ -116,6 +116,76 @@ describe('default mob skill callbacks', function()
         command.onMobWeaponSkill({}, {}, { actionType = 4 }, action, {})
         assert(noDamage == 1 and damage == 1 and status == 2)
     end)
+
+    it('runs a status type row through the action runner without damage', function()
+        local function run(statusId, roll)
+            local env = setmetatable(
+                { bahamut = {}, math = setmetatable({ random = function() return roll end }, { __index = math }) },
+                { __index = _G })
+            local function load(path)
+                local chunk = assert(loadfile(path))
+                setfenv(chunk, env)
+                return chunk()
+            end
+
+            local loaded = {}
+            env.require = function(name)
+                loaded[name] = loaded[name] or load('scripts/' .. name .. '.lua') or true
+                return loaded[name]
+            end
+            for _, name in ipairs({ 'class_name', 'action', 'hit', 'modifier', 'status_effect', 'trait', 'item' }) do
+                load('scripts/enum/' .. name .. '.lua')
+            end
+
+            dofile('scripts/tests/helpers/action_owners.lua').load(load)
+            load('scripts/tests/helpers/expected_stats.lua')
+            load('scripts/combat/physical_hit_rate.lua')
+
+            local rows, statuses = {}, {}
+            local source =
+            {
+                actorId = 0x40001001,
+                isPlayer = false,
+                pushActionResult = function(_self, _targetActorId, amount)
+                    rows[#rows + 1] = amount
+                end,
+            }
+            local target =
+            {
+                actorId = 0x100,
+                statusEffects =
+                {
+                    addStatusEffect = function(id)
+                        statuses[#statuses + 1] = id
+                    end,
+                },
+            }
+            env.bahamut.actions.run(load('scripts/actions/mobskills/default.lua'), source, target,
+                {
+                    commandType = env.bahamut.commandType.WEAPONSKILL,
+                    actionType = env.bahamut.actionType.STATUS,
+                    basePotency = 100,
+                    statusId = statusId,
+                    statusDuration = 30,
+                    statusChance = 1,
+                    sourceLevel = 30,
+                    targetLevel = 30,
+                })
+            return rows, statuses
+        end
+
+        for _, case in ipairs(
+            {
+                { status = 0,      roll = 0.10, added = 0 },
+                { status = 0,      roll = 0.99, added = 0 },
+                { status = 223004, roll = 0.10, added = 1 },
+                { status = 223004, roll = 0.99, added = 0 },
+            }) do
+            local rows, statuses = run(case.status, case.roll)
+            assert(#rows == 1 and rows[1] == 0)
+            assert(#statuses == case.added and statuses[1] == (case.added == 1 and case.status or nil))
+        end
+    end)
 end)
 
 describe('auto attack onMobBattleCommand damage formula', function()

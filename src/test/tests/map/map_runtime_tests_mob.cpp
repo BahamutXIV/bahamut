@@ -20,6 +20,7 @@
 #include "data/enums/status_effect.h"
 #include "data/loader.h"
 #include "fixtures/mob_part_rules.h"
+#include "harness/test_game_messages.h"
 #include "harness/test_player.h"
 #include "inventory/item_operations.h"
 #include "lua/items.h"
@@ -60,6 +61,7 @@
 #include <optional>
 #include <tuple>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 TEST_CASE("Damage taken up increases mob and player hits by fifty percent", "[map][mob][damage][map-runtime-mob]")
@@ -5978,6 +5980,55 @@ TEST_CASE("Mob caster damage row carries hit text", "[map][map-runtime-mob]")
     BAHAMUT_REQUIRE((damageRow.has_value() && (ReadUInt32At(damageRow->payload, bahamut::protocol::map::kCommandResultX01EffectIdOffset) & 0x08000600U) == 0x08000600U), "the cast row should carry the hit effect bits");
 }
 
+TEST_CASE("A landed Sticky Web rolls its Slow", "[map][mob][lua][map-runtime-mob]")
+{
+    using namespace bahamut::map;
+    bahamut::lua::LuaHost host(std::filesystem::current_path() / "scripts");
+    LuaHostMapRuntime     lua(host);
+    REQUIRE(host.StartupSucceeded());
+
+    MobState mob;
+    mob.actorId   = MakeContentNpcActorId(23001U, 21U);
+    mob.zoneId    = 23001U;
+    mob.level     = 20U;
+    mob.isHostile = true;
+    mob.hp = mob.hpMax = 500U;
+
+    BattleCommandRequest request;
+    request.sourceActorId = mob.actorId;
+    request.targetActorId = 0x100U;
+    request.commandType   = BattleCommandType::WeaponSkill;
+    request.commandId     = 23294U;
+
+    // The row in sql/actions.sql.
+    BattleCommandDispatchStats stats;
+    stats.sourceLevel = stats.targetLevel = 20U;
+    stats.sourceAccuracy                  = 2000U;
+    stats.skillBasePotency                = 100U;
+    stats.skillActionType                 = 2U;
+    stats.skillStatusId                   = 223003U;
+    stats.skillStatusDuration             = 30U;
+    stats.skillStatusChance               = 0.5F;
+
+    // Every draw returns the roll. 0.7 is above the 0.65 cap of a 0.5 chance.
+    const float roll                                   = GENERATE(0.4F, 0.7F);
+    stats.targetForcedMiss                             = GENERATE(false, true);
+    sol::state_view(host.RawState())["math"]["random"] = [roll]
+    {
+        return roll;
+    };
+
+    const MapLuaRuntimeStatus status = lua.FireMobBattleCommand(mob, 23001U, "sea0Field01", request, stats);
+    REQUIRE(status.Succeeded());
+    REQUIRE(status.executed);
+    const auto slows = std::count_if(status.runtimeActions.begin(), status.runtimeActions.end(), [](const MapLuaRuntimeAction& action)
+                                     {
+                                         return action.kind == MapLuaRuntimeActionKind::StatusEffectAdd && action.statusEffectId == 223003U &&
+                                                action.actorId == 0x100U && action.statusDuration == 30U;
+                                     });
+    CHECK(slows == (roll < 0.5F && !stats.targetForcedMiss ? 1 : 0));
+}
+
 TEST_CASE("Mob caster absorbs use resource and status runtime actions", "[map][map-runtime-mob]")
 {
     bahamut::test::TestChar characterFixture =
@@ -7007,6 +7058,49 @@ TEST_CASE("Party loot full drop vector can miss every independent roll", "[map][
     CHECK(runtime.PendingNormalLootCount() == 0U);
     runtime.RetryNormalLoot();
     CHECK(draws == expectedDraws);
+}
+
+TEST_CASE("Party loot a solo drop into the bag sends the captured obtain lines", "[map][party-loot][loot][lua][database][map-runtime-mob]")
+{
+    using namespace bahamut::map;
+    constexpr std::uint32_t kSkin    = 10007005U;
+    constexpr std::uint32_t kCrystal = 1000004U;
+    PartyLootMobFixture     fixture;
+    auto&                   runtime = fixture.app.Runtime();
+    const auto              actor   = fixture.SelectedMobs().front();
+    runtime.Mobs().GetOrCreate(actor).loot =
+        std::make_shared<const data::mobs::LootDefinition>(data::mobs::LootDefinition{ { { kSkin, 1U, 100.0 }, { kCrystal, 7U, 100.0 } } });
+    runtime.SetNormalLootDraw([]
+                              {
+                                  return 0.0;
+                              });
+    const auto characterId = fixture.character.CharacterId();
+    KillPartyLootThroughRealAutoAttack(fixture, actor);
+
+    std::vector<std::pair<std::uint16_t, std::vector<double>>> lines;
+    for (const auto& packet : runtime.DrainPendingSessionSends(characterId))
+    {
+        const auto view = bahamut::test::ReadGameMessage(packet);
+        if (!view || (view->textId != 25047U && view->textId != 25246U && view->textId != 33927U))
+        {
+            continue;
+        }
+        const auto decoded = DecodeLuaParams(std::span<const std::uint8_t>(packet.payload).subspan(view->paramsOffset));
+        REQUIRE(decoded.Succeeded());
+        std::vector<double> numbers;
+        for (const auto& argument : decoded.arguments)
+        {
+            numbers.push_back(argument.numberValue);
+        }
+        lines.emplace_back(view->textId, std::move(numbers));
+    }
+    std::sort(lines.begin(), lines.end());
+    // 25047 orders quantity, item, quality. 33927 orders item, quality, quantity.
+    const std::vector<std::pair<std::uint16_t, std::vector<double>>> expected = {
+        { 25047U, { 7.0, static_cast<double>(kCrystal), 1.0 } },
+        { 33927U, { static_cast<double>(kSkin), 1.0, 1.0 } },
+    };
+    CHECK(lines == expected);
 }
 
 TEST_CASE("Party loot a full normal bag still receives successful crystal rows", "[map][party-loot][loot][lua][database][map-runtime-mob]")
@@ -14768,6 +14862,77 @@ TEST_CASE("mob enemy list Cure and Stoneskin land nonzero amounts", "[map][mob][
     CHECK(shield->magnitude > 0U);
 }
 
+// Shock Spikes is a defence: a list caster raises it on itself, never on its foe.
+TEST_CASE("mob enemy list caster puts Shock Spikes on itself", "[map][mob][friendly-spell][map-runtime-mob]")
+{
+    bahamut::test::TestChar characterFixture =
+        bahamut::test::TestChar::Create(MakeCharacter());
+    bahamut::map::ZoneRegistry      zoneRegistry = MakeZoneRegistry();
+    bahamut::lua::LuaHost           host(std::filesystem::current_path() / "scripts");
+    bahamut::map::LuaHostMapRuntime luaRuntime(host);
+    bahamut::map::SeededMapRuntime  runtime(zoneRegistry, luaRuntime);
+    constexpr std::uint32_t         kShockSpikes       = 29027U;
+    constexpr std::uint32_t         kShockSpikesStatus = 223132U;
+    for (const bahamut::map::Spell& row : bahamut::map::LoadSpellList())
+    {
+        REQUIRE(runtime.BattleCommands().Register(row.id, row.battle));
+    }
+    bahamut::map::MobSpellListCatalog spellLists;
+    spellLists.Add(96U, kShockSpikes);
+    runtime.SetMobSpellLists(std::move(spellLists));
+
+    REQUIRE(runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ 0x100U, true }).Succeeded());
+    bahamut::map::MapSession* target = runtime.Sessions().GetSession(0x100U);
+    REQUIRE((target != nullptr && target->character.has_value()));
+    const bahamut::map::ZoneInPlan targetZonePlan =
+        bahamut::map::PlanLoginZoneIn(*target, zoneRegistry);
+    REQUIRE((targetZonePlan.Succeeded() && runtime.Players().AddOrMovePlayer(*target, targetZonePlan).Succeeded()));
+    target->character->parameters.hp    = 50000U;
+    target->character->parameters.hpMax = 50000U;
+
+    const std::uint32_t mobActorId =
+        bahamut::map::MakeContentNpcActorId(23001U, 14U);
+    bahamut::map::MobState& mob = runtime.Mobs().GetOrCreate(mobActorId);
+    mob.actorId                 = mobActorId;
+    mob.classId                 = 2200610U;
+    mob.zoneId                  = 23001U;
+    mob.hp = mob.hpMax = 4050U;
+    mob.mp = mob.mpMax     = 1000U;
+    mob.level              = 34U;
+    mob.isCaster           = true;
+    mob.spellListId        = 96U;
+    mob.noAutoAttack       = true;
+    mob.combatDecisionDraw = []
+    {
+        return 0.0;
+    };
+    mob.isHostile = true;
+    mob.position  = target->character->position;
+    mob.position.x += 3.0;
+    mob.homePosition   = mob.position;
+    mob.currentAIState = bahamut::map::MobAIState::Engaged;
+    mob.enmity.AddEnmity(target->ActorId(), 100.0);
+
+    REQUIRE(runtime.TickMobAt(mobActorId, 100U).Succeeded());
+    REQUIRE(mob.casting);
+    REQUIRE(mob.spellId == kShockSpikes);
+    REQUIRE(mob.castTarget);
+    CHECK(mob.castTarget->actorId == mobActorId);
+    const std::uint64_t resolveAt = 100U + std::max<std::uint64_t>(mob.castMs, 100U);
+    REQUIRE(runtime.TickMobAt(mobActorId, resolveAt).Succeeded());
+
+    CHECK_FALSE(mob.casting);
+    CHECK(bahamut::map::FindCombatStatus(mob.statusEffects, kShockSpikesStatus) != nullptr);
+    CHECK(target->statusEffects.Get(bahamut::map::ToEffectId(
+              kShockSpikesStatus - bahamut::map::kCharacterStatusEffectIdBase)) == nullptr);
+
+    // Ready again but still up, it is not recast.
+    mob.spellReadyAt.clear();
+    mob.nextCastMs = 0U;
+    REQUIRE(runtime.TickMobAt(mobActorId, resolveAt + 15000U).Succeeded());
+    CHECK_FALSE(mob.casting);
+}
+
 // A list Fire reaches the foes around its target and never the caster's friends.
 TEST_CASE("mob enemy list area spell hits every foe around its target", "[map][mob][spell][map-runtime-mob]")
 {
@@ -15397,13 +15562,13 @@ TEST_CASE("mob notorious Shadowsear from the catalog deals damage", "[map][mob][
 
 TEST_CASE("mob notorious damage-over-time and Scourge II spells land their status", "[map][mob][spell][map-runtime-mob]")
 {
-    // Burn II, Frost II and Shock II hit and add Burn, Frost or Shock. Scourge II deals no damage.
-    const std::uint32_t spellId  = GENERATE(28963U, 28967U, 28979U, 28593U);
+    // Burn II, Frost II, Shock and Shock II hit and add Burn, Frost or Shock. Scourge II deals no damage.
+    const std::uint32_t spellId  = GENERATE(28963U, 28967U, 28978U, 28979U, 28593U);
     const bool          damages  = spellId != 28593U;
-    const std::uint32_t statusId = spellId == 28963U   ? 223148U
-                                   : spellId == 28967U ? 223149U
-                                   : spellId == 28979U ? 223150U
-                                                       : 223134U;
+    const std::uint32_t statusId = spellId == 28963U                        ? 223148U
+                                   : spellId == 28967U                      ? 223149U
+                                   : spellId == 28978U || spellId == 28979U ? 223150U
+                                                                            : 223134U;
     CAPTURE(spellId);
     bahamut::test::TestChar characterFixture =
         bahamut::test::TestChar::Create(MakeCharacter());
@@ -15491,7 +15656,9 @@ TEST_CASE("mob notorious damage-over-time and Scourge II spells land their statu
     const auto* status = target->statusEffects.Get(
         bahamut::map::ToEffectId(statusId - bahamut::map::kCharacterStatusEffectIdBase));
     REQUIRE(status != nullptr);
-    CHECK(status->magnitude == 10U);
+    // Shock ticks for 4, the rest for 10.
+    const std::uint32_t magnitude = spellId == 28978U ? 4U : 10U;
+    CHECK(status->magnitude == magnitude);
     if (!damages)
     {
         // Magnitude: Scourge lowers magic resistance (modifier 72) by 10.
@@ -15500,10 +15667,10 @@ TEST_CASE("mob notorious damage-over-time and Scourge II spells land their statu
         return;
     }
 
-    // Magnitude: the status pulses 10 damage on its first tick.
-    CHECK(modifier(128U) == 10);
+    // Magnitude: the status pulses that damage on its first tick.
+    CHECK(modifier(128U) == static_cast<std::int32_t>(magnitude));
     REQUIRE(runtime.TickStatusEffectsAt(0x100U, status->appliedAt + 1U).Succeeded());
-    CHECK(target->character->parameters.hp == hpAfterCast - 10U);
+    CHECK(target->character->parameters.hp == hpAfterCast - magnitude);
 }
 
 TEST_CASE("mob generic spell rejects callback before completion output", "[map][mob][combat-completion][map-runtime-mob]")

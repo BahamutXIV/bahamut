@@ -142,7 +142,7 @@ end
 quest.onEventStarted = quest:eventStartedWhileValid()
 
 quest.getJournalInformation = function(player)
-    return { 0, 0, 0, 0, 0 }
+    return 0, 0, 0, 0, 0
 end
 
 -- Client events: xivl-client-scripts:lua/registry.json (Com0u5).

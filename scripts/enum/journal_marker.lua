@@ -680,6 +680,11 @@ bahamut.journalMarker =
         RADULF = 11160302, -- Radulf in Little Ala Mhigo (xivl-client-data:docs/quest-marker-rows.md row 11160302); CALIBRATION: phase binding
     },
 
+    thePenultimatePrank =
+    {
+        AURORA_ANGLERS = 11065801, -- aurora angler hunting area (xivl-client-data:docs/quest-marker-rows.md row 11065801; xivl-captures:studies/quest-journal-map-wire/derived/evidence-map.md packet 96)
+    },
+
     thePriceOfIntegrity =
     {
         URIANGER = 11150002, -- Urianger east of Wineport

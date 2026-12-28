@@ -33,6 +33,9 @@ dofile('scripts/enum/actor_id.lua')
 dofile('scripts/enum/actor_state.lua')
 dofile('scripts/enum/battle_npc_spawn.lua')
 dofile('scripts/data/instance_routes.lua')
+dofile('scripts/enum/bnpc_class.lua')
+dofile('scripts/enum/npc_linkshell.lua')
+dofile('scripts/tests/helpers/job_hunt.lua')
 
 describe('Pride and Duty', function()
     local questId = bahamut.quest.job.warrior.PRIDE_AND_DUTY_WILL_TAKE_YOU_FROM_THE_MOUNTAIN
@@ -795,3 +798,25 @@ describe('Pride and Duty', function()
         end)
     end)
 end)
+
+bahamut.test.jobHunt.describe(
+    {
+        title = 'Embracing the Beast',
+        path = 'scripts/quests/job/war/02_Embracing_the_Beast.lua',
+        questId = bahamut.quest.job.warrior.EMBRACING_THE_BEAST,
+        unlockId = bahamut.quest.job.warrior.PRIDE_AND_DUTY_WILL_TAKE_YOU_FROM_THE_MOUNTAIN,
+        classId = bahamut.classId.MRD,
+        className = 'marauder',
+        secondaryId = bahamut.classId.GLA,
+        jobId = bahamut.jobId.WAR,
+        jobName = 'warrior',
+        jobKey = 'war',
+        commandId = 27187,
+        targetId = 2100309,
+        otherId = 2105513,
+        pearlRow = 28,
+        zoneId = bahamut.zone.WESTERN_THANALAN,
+        giver = 'Curious_Gorge',
+        offerEvent = 'processEventCURIOUS_GORGEStart',
+        reminderEvent = 'processEvent000',
+    })

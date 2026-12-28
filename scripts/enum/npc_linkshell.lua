@@ -19,6 +19,8 @@ bahamut.npcLinkshell =
     ARRZANETH_OSSUARY            = 15,
     STILLGLADE_FANE              = 16,
     AMAJINA_SONS_MINERAL_CONCERN = 25,
+    CURIOUS_GORGE                = 28,
+    LALAI_THE_ABJECT             = 31,
 }
 
 ---@enum bahamut.npcLs

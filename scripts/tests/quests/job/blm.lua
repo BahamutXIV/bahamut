@@ -34,6 +34,9 @@ dofile('scripts/enum/actor_state.lua')
 dofile('scripts/enum/battle_npc_spawn.lua')
 dofile('scripts/enum/status_effect.lua')
 dofile('scripts/data/instance_routes.lua')
+dofile('scripts/enum/bnpc_class.lua')
+dofile('scripts/enum/npc_linkshell.lua')
+dofile('scripts/tests/helpers/job_hunt.lua')
 
 describe('Hearing Voices', function()
     local questId = bahamut.quest.job.blackMage.HEARING_VOICES
@@ -863,3 +866,25 @@ describe('Hearing Voices', function()
         end)
     end)
 end)
+
+bahamut.test.jobHunt.describe(
+    {
+        title = 'A Time to Kill',
+        path = 'scripts/quests/job/blm/02_A_Time_to_Kill.lua',
+        questId = bahamut.quest.job.blackMage.A_TIME_TO_KILL,
+        unlockId = bahamut.quest.job.blackMage.HEARING_VOICES,
+        classId = bahamut.classId.THM,
+        className = 'thaumaturge',
+        secondaryId = bahamut.classId.PUG,
+        jobId = bahamut.jobId.BLM,
+        jobName = 'blm',
+        jobKey = 'blm',
+        commandId = 27319,
+        targetId = 2105513,
+        otherId = 2100309,
+        pearlRow = 31,
+        zoneId = bahamut.zone.ULDAH_209,
+        giver = 'Lalai',
+        offerEvent = 'processEventLALAIStart',
+        reminderEvent = 'processEvent000_LALAI',
+    })

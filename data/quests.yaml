@@ -3440,7 +3440,8 @@ quests:
     level: 15
     kind: job_warrior
     level_req: 35
-    eligibility: {type: class, class_id: 4, secondary_class_id: 3, raw_text: 'Warrior, Level 35 & Gladiator'}
+    # xivl-captures:studies/elemen-quest-rewards-walkthroughs/derived/quest-walkthroughs.csv
+    eligibility: {type: class, class_id: 4, secondary_class_id: 3, secondary_level: 15, raw_text: 'Warrior, Level 35 & Gladiator'}
   '111203':
     id: 111203
     actor_name: War0j3
@@ -3494,7 +3495,8 @@ quests:
     level: 15
     kind: job_monk
     level_req: 35
-    eligibility: {type: class, class_id: 2, secondary_class_id: 8, raw_text: 'Monk, Level 35 & Lancer'}
+    # xivl-captures:studies/elemen-quest-rewards-walkthroughs/derived/quest-walkthroughs.csv
+    eligibility: {type: class, class_id: 2, secondary_class_id: 8, secondary_level: 15, raw_text: 'Monk, Level 35 & Lancer'}
   '111223':
     id: 111223
     actor_name: Mnk0j3
@@ -3548,7 +3550,8 @@ quests:
     level: 15
     kind: job_white_mage
     level_req: 35
-    eligibility: {type: class, class_id: 23, secondary_class_id: 3, raw_text: 'White Mage, Level 35 & Gladiator'}
+    # xivl-captures:studies/elemen-quest-rewards-walkthroughs/derived/quest-walkthroughs.csv
+    eligibility: {type: class, class_id: 23, secondary_class_id: 3, secondary_level: 15, raw_text: 'White Mage, Level 35 & Gladiator'}
   '111243':
     id: 111243
     actor_name: Whm0j3
@@ -3557,7 +3560,8 @@ quests:
     level: 15
     kind: job_white_mage
     level_req: 40
-    eligibility: {type: class, class_id: 23, secondary_class_id: 3, raw_text: 'White Mage, Level 40 & Gladiator'}
+    # xivl-captures:studies/elemen-quest-rewards-walkthroughs/derived/quest-walkthroughs.csv
+    eligibility: {type: class, class_id: 23, secondary_class_id: 3, secondary_level: 15, raw_text: 'White Mage, Level 40 & Gladiator'}
   '111244':
     id: 111244
     actor_name: Whm0j4
@@ -3603,7 +3607,8 @@ quests:
     level: 15
     kind: job_black_mage
     level_req: 35
-    eligibility: {type: class, class_id: 22, secondary_class_id: 2, raw_text: 'Black Mage, Level 35 & Pugilist'}
+    # xivl-captures:studies/elemen-quest-rewards-walkthroughs/derived/quest-walkthroughs.csv
+    eligibility: {type: class, class_id: 22, secondary_class_id: 2, secondary_level: 15, raw_text: 'Black Mage, Level 35 & Pugilist'}
   '111263':
     id: 111263
     actor_name: Blm0j3
@@ -3711,7 +3716,8 @@ quests:
     level: 15
     kind: job_bard
     level_req: 35
-    eligibility: {type: class, class_id: 7, secondary_class_id: 23, raw_text: 'Bard, Level 35 & Conjurer'}
+    # xivl-captures:studies/elemen-quest-rewards-walkthroughs/derived/quest-walkthroughs.csv
+    eligibility: {type: class, class_id: 7, secondary_class_id: 23, secondary_level: 15, raw_text: 'Bard, Level 35 & Conjurer'}
   '111303':
     id: 111303
     actor_name: Brd0j3
@@ -3720,7 +3726,8 @@ quests:
     level: 15
     kind: job_bard
     level_req: 40
-    eligibility: {type: class, class_id: 7, secondary_class_id: 23, raw_text: 'Bard, Level 40 & Conjurer'}
+    # xivl-captures:studies/elemen-quest-rewards-walkthroughs/derived/quest-walkthroughs.csv
+    eligibility: {type: class, class_id: 7, secondary_class_id: 23, secondary_level: 15, raw_text: 'Bard, Level 40 & Conjurer'}
   '111304':
     id: 111304
     actor_name: Brd0j4

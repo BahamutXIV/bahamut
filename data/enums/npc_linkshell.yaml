@@ -4,7 +4,8 @@ meta:
   source: >-
     csv/xtx_npclslist.csv row numbering (row 1 "Adventurers' Guild", row 6
     "Path of the Twelve", row 7 "Ashcrown Consortium", rows 10-16 the combat
-    guilds, row 25 "Amajina & Sons Mineral Concern"); npcLs has no client sheet
+    guilds, row 25 "Amajina & Sons Mineral Concern", rows 28 and 31 the job
+    contacts "Curious Gorge" and "Lalai the Abject"); npcLs has no client sheet
     (xtx_npclslist.csv and xtx_npcLsBfrxtx.csv are unrelated linkshell-name and
     dialogue sheets) and takes its numbers from the kNpcLinkshell constants;
     pin manifest is the source
@@ -29,6 +30,8 @@ values:
   ARRZANETH_OSSUARY: 15
   STILLGLADE_FANE: 16
   AMAJINA_SONS_MINERAL_CONCERN: 25
+  CURIOUS_GORGE: 28
+  LALAI_THE_ABJECT: 31
 
 tables:
   - lua:

@@ -314,11 +314,8 @@ describe('Man0u0 exit trigger blocked push', function()
         assert(waitKind == '_WAIT_EVENT',
             'the blocked push should park on the delegate answer')
         assert(warp == nil, 'the bounce must not fire before the delegate answers')
-        assert(#calls == 3
-            and calls[1] == 'startTutorialMode'
-            and calls[2] == 'endTutorialMode'
-            and calls[3] == 'delegateEvent',
-            'the block delegate must be preceded by startTutorialMode: ' .. table.concat(calls, ','))
+        assert(#calls == 1 and calls[1] == 'delegateEvent',
+            'the block delegate must not touch tutorial mode: ' .. table.concat(calls, ','))
 
         local ok2 = coroutine.resume(co)
         assert(ok2, 'exit trigger should resume after the delegate answer')
@@ -326,9 +323,9 @@ describe('Man0u0 exit trigger blocked push', function()
         assert(warp.x == -22.000 and warp.y == 196.000,
             'the bounce should target the strip re-entry point')
         assert(endCount == 1, 'the blocked push should end the event exactly once')
-        assert(#calls == 5
-            and calls[4] == 'bounce'
-            and calls[5] == 'endEvent',
+        assert(#calls == 3
+            and calls[2] == 'bounce'
+            and calls[3] == 'endEvent',
             'the delegate answer must bounce and endEvent after the delegated dialogue')
     end)
 end)

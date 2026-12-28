@@ -403,6 +403,22 @@ constexpr std::uint16_t kGilReceivedTextId = 25031;
 constexpr std::uint16_t kInventoryFullTextId   = 60022;
 constexpr std::uint16_t kUniqueItemLimitTextId = 40279;
 
+// Visits every connected participant of a leve area other than its owner.
+template <typename Visit>
+void ForEachConnectedHelper(
+    MapSessionContainer& sessions, const MapContentAreaState& area, const std::uint32_t ownerId, const Visit& visit)
+{
+    for (const auto& participant : area.participants)
+    {
+        const auto* member = sessions.GetSession(participant.sessionId);
+        if (member && member->character && !member->isLinkDead && participant.sessionId != ownerId &&
+            member->registrationGeneration == participant.registrationGeneration)
+        {
+            visit(participant.sessionId, member->character->id);
+        }
+    }
+}
+
 } // namespace
 
 namespace runtime_detail
@@ -505,6 +521,42 @@ void MapRuntime::TickGuildleveTrackerRefresh(const std::uint64_t nowMillis)
             }
         }
     }
+}
+
+bool MapRuntime::ApplyLuaSendGuildleveLine(
+    MapRuntimeResult&          result,
+    const MapLuaRuntimeStatus& status,
+    const MapLuaRuntimeAction& action)
+{
+    const MapSession* owner = sessions_.GetSession(status.sessionId);
+    if (owner == nullptr || !owner->character)
+    {
+        SetLuaActionFailure(result, status, "missing Guildleve line owner");
+        return false;
+    }
+    std::vector<std::uint8_t> params;
+    protocol::game::support::AppendLuaEnd(params);
+    const auto lineFor = [&](const std::uint32_t sessionId, const std::uint32_t characterId)
+    {
+        return SendGameMessage(sessionId, characterId, kWorldMasterActorId, action.textId, protocol::map::kMessageTypeSystem, params);
+    };
+    if (!AppendLuaActionResult(result, status, lineFor(status.sessionId, owner->character->id), "SendGuildleveLine"))
+    {
+        return false;
+    }
+    // CALIBRATION: like the completion notice, every connected area participant gets the line.
+    for (const auto& area : owner->contentAreas)
+    {
+        if (area.isFinished || area.guildleveDirectorActorId == 0)
+        {
+            continue;
+        }
+        ForEachConnectedHelper(sessions_, area, status.sessionId, [&](const std::uint32_t sessionId, const std::uint32_t characterId)
+                               {
+                                   AppendPendingSessionSends(sessionId, lineFor(sessionId, characterId).clientSends);
+                               });
+    }
+    return true;
 }
 
 bool MapRuntime::JoinLeaderGuildleve(MapSession& member, const bool checkOnly)
@@ -4031,16 +4083,10 @@ bool MapRuntime::SaveGuildleveTerminal(
             {
                 continue;
             }
-            for (const auto& participant : area.participants)
-            {
-                const auto* member = sessions_.GetSession(participant.sessionId);
-                if (!member || !member->character || member->isLinkDead || participant.sessionId == ownerId ||
-                    member->registrationGeneration != participant.registrationGeneration)
-                {
-                    continue;
-                }
-                AppendPendingSessionSends(participant.sessionId, noticeFor(participant.sessionId, member->character->id));
-            }
+            ForEachConnectedHelper(sessions_, area, ownerId, [&](const std::uint32_t sessionId, const std::uint32_t characterId)
+                                   {
+                                       AppendPendingSessionSends(sessionId, noticeFor(sessionId, characterId));
+                                   });
         }
         live.signal = 0xFF;
         for (const auto& [target, value] : BuildGuildleveSignalGroups(live))

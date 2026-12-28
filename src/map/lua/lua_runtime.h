@@ -772,6 +772,7 @@ enum class MapLuaRuntimeActionKind
     DirectorFailCaravan,
     PlayerClaimCaravanReward,
     PlayerReleaseCofferLoot,
+    PlayerSendGuildleveLine,
     DirectorUpdateGuildleveAim,
     DirectorUpdateGuildleveMarkers,
     DirectorUpdateGuildleveWork,

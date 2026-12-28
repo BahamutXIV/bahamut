@@ -3231,6 +3231,17 @@
       "notes": "Releases the talked content coffer's items once into loot lists: each to a random admitted member of a confirmed party, else dealt in turn among the party members in the area."
     },
     {
+      "owner": "BahamutPlayer",
+      "name": "sendGuildleveLine",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        { "name": "textId", "type": "integer", "optional": false }
+      ],
+      "returns": [],
+      "notes": "Sends a worldMaster system line without operands to the leve owner and every connected area participant."
+    },
+    {
       "owner": "BahamutDirector",
       "name": "getPlayerMembers",
       "kind": "function",

@@ -890,6 +890,12 @@ is inferred.
 | Search trap, toast and line | 50047 | Number of creatures spawned, inferred |
 | Reward point spawned, line | 50029 | None |
 
+The sheet row for 50022 prints `"<leve>" activated!`, followed by
+` (Difficulty: <stars>)` when operand 2 is nonzero.
+
+CALIBRATION: the owner and every connected area participant get line 50029 once
+per run, as they get completion line 50023.
+
 A plain kill count sends no 50043, and neither does a mixed kill and item roster.
 
 After a credited local craft whose appraisal is saved, the map sends worldMaster

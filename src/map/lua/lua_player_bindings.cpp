@@ -239,6 +239,7 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
             }
             dynamicFields["claimCaravanReward"]                 = LuaHandleValue::Method("claimCaravanReward");
             dynamicFields["releaseCofferLoot"]                  = LuaHandleValue::Method("releaseCofferLoot");
+            dynamicFields["sendGuildleveLine"]                  = LuaHandleValue::Method("sendGuildleveLine");
             dynamicFields["hireRetainer"]                       = LuaHandleValue::Method("hireRetainer");
             dynamicFields["canHireRetainer"]                    = LuaHandleValue::Method("canHireRetainer");
             dynamicFields["releaseRetainer"]                    = LuaHandleValue::Method("releaseRetainer");
@@ -423,6 +424,7 @@ ArmResult ResolveEntityScope::ResolvePlayerArms() const
         method("retrieveArmoireItem");
         method("claimCaravanReward");
         method("releaseCofferLoot");
+        method("sendGuildleveLine");
         method("getLocalVars");
         method("getPartyRoster");
         method("spawnTrust");
@@ -4586,6 +4588,7 @@ lua::LuaCallbackArgument BuildMapLuaPlayerDescriptor(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kPlayerAddExpFunction)));
     functions.push_back(lua::LuaCallbackTableFunction::RecordCall("claimCaravanReward"));
     functions.push_back(lua::LuaCallbackTableFunction::RecordCall("releaseCofferLoot"));
+    functions.push_back(lua::LuaCallbackTableFunction::RecordCall("sendGuildleveLine"));
     functions.push_back(
         lua::LuaCallbackTableFunction::RecordCall(std::string(kPlayerSetVarFunction)));
     functions.push_back(

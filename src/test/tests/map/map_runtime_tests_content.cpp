@@ -12606,8 +12606,14 @@ TEST_CASE("Guildleve party helper is paid its share once at completion", "[map][
     const auto paid = gil(*helped);
     CHECK(paid > before);
     CHECK(helped->character->regionalGuildleves.empty());
-    CHECK(bahamut::test::HasGameMessage(helper.DrainPendingSessionSends().clientSends, 25031));
-    CHECK_FALSE(bahamut::test::HasGameMessage(member.DrainPendingSessionSends().clientSends, 25031));
+    leader.TickContentUpdate();
+    const auto helperSends = helper.DrainPendingSessionSends().clientSends;
+    const auto memberSends = member.DrainPendingSessionSends().clientSends;
+    CHECK(bahamut::test::HasGameMessage(helperSends, 25031));
+    CHECK_FALSE(bahamut::test::HasGameMessage(memberSends, 25031));
+    // The reward node line reaches each participant who is not the owner once.
+    CHECK(bahamut::test::CountGameMessages(helperSends, 50029) == 1);
+    CHECK(bahamut::test::CountGameMessages(memberSends, 50029) == 1);
     const auto& participants = owner->contentAreas.front().participants;
     const auto  row          = std::find_if(participants.begin(), participants.end(), [](const auto& participant)
                                             {
@@ -12623,7 +12629,9 @@ TEST_CASE("Guildleve party helper is paid its share once at completion", "[map][
     leader.TickContentUpdate();
     leader.TickContentUpdate();
     CHECK(gil(*helped) == paid);
-    CHECK_FALSE(bahamut::test::HasGameMessage(helper.DrainPendingSessionSends().clientSends, 25031));
+    const auto laterSends = helper.DrainPendingSessionSends().clientSends;
+    CHECK_FALSE(bahamut::test::HasGameMessage(laterSends, 25031));
+    CHECK_FALSE(bahamut::test::HasGameMessage(laterSends, 50029));
 }
 
 // The in-place run is shared with the leader's party. The member joins through the camp,

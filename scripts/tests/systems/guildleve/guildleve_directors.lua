@@ -137,7 +137,7 @@ describe('guildleve directors', function()
             endEvent = function() end,
             getZone = function() return { getContentArea = function() return area end } end,
             getPos = function() return { [0] = 0, 0, 0, 0 } end,
-            sendGameMessage = function(_self, _sender, textId) order[#order + 1] = textId end,
+            sendGuildleveLine = function(_self, textId) order[#order + 1] = textId end,
         }
         local areaDirector = dofile('scripts/guildleves/GuildleveContentArea.lua')
         local run = coroutine.create(areaDirector.onEventStarted)

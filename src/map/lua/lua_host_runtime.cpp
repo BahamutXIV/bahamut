@@ -2581,6 +2581,17 @@ void applyRecordedRuntimeActions(
                 action               = std::move(release);
             }
         }
+        else if (call.name == "sendGuildleveLine")
+        {
+            const auto textId = ReadUnsignedNumberArgument<std::uint16_t>(call.arguments, 0);
+            if (call.arguments.size() == 1 && textId)
+            {
+                MapLuaRuntimeAction line;
+                line.kind   = MapLuaRuntimeActionKind::PlayerSendGuildleveLine;
+                line.textId = *textId;
+                action      = std::move(line);
+            }
+        }
         else if (call.name == "claimCaravanReward")
         {
             MapLuaRuntimeAction claim;

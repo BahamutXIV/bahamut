@@ -389,3 +389,19 @@ spawns:
     custom_display_name: null
     quest_gate:
       quest_id: 110161
+  # quest-route placement shown only to holders of quest 110262 (Cnj306).
+  - id: 3418
+    actor_class_id: 1090008
+    unique_id: 'Cnj306_Escort_Entry'
+    zone_id: 152
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1067.000
+    position_y: 20.258
+    position_z: -1765.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110262

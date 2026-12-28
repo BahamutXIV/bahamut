@@ -211,7 +211,9 @@ actor shows, never whether it streams. An actor in a shared private-area key
 reaches every character in that key. `actor_spawn_quest_gates` keeps a
 quest-owned placement from characters who do not hold the quest. Author the
 gate as the placement's `quest_gate` record in its zone's `spawns.yaml`, beside
-the placement and its optional `replay`. `python -m tools.codegen.build_zone_spawn_seeds`
+the placement and its optional `replay`. `quest_id` takes one quest id or a
+list such as `[110061, 110062]` for a placement several quests share, which is
+visible while the character holds any of them. `python -m tools.codegen.build_zone_spawn_seeds`
 writes the three spawn seeds. See
 [`docs/database/schema.md`](../database/schema.md) and
 [`docs/server/seamless-streaming.md`](../server/seamless-streaming.md).

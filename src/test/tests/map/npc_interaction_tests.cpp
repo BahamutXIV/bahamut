@@ -2648,7 +2648,7 @@ const ScriptActorSpawnDefinition* FindLocalDeliveryContact(std::uint32_t display
             for (auto& actor : actors)
             {
                 const std::string_view path = actor.classPath;
-                if (actor.privateAreaName.empty() && !actor.isPrivateArea && !actor.customDisplayName && actor.requiredQuestId == 0 &&
+                if (actor.privateAreaName.empty() && !actor.isPrivateArea && !actor.customDisplayName && actor.requiredQuestIds.empty() &&
                     actor.displayNameId != 0 && actor.displayNameId != 0xFFFFFFFFU &&
                     (path.ends_with("/PopulaceStandard") || path.ends_with("/PopulaceCampMaster") || path.ends_with("/PopulaceCampSubMaster")))
                 {

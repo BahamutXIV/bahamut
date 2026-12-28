@@ -288,7 +288,7 @@ std::vector<std::string> MakeActorSpawnColumns()
     columns.push_back("push_command");
     columns.push_back("push_command_sub");
     columns.push_back("push_command_priority");
-    columns.push_back("quest_id");
+    columns.push_back("quest_ids");
     return columns;
 }
 

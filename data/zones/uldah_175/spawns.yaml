@@ -2005,6 +2005,22 @@ spawns:
       map_obj_layout: 421
       map_obj_instance: 2829
       opening_active_target: 0
+  # quest-route placement shown only to holders of quest 110061 or 110062 (Pgl300, Pgl306).
+  - id: 3218
+    actor_class_id: 1000603
+    unique_id: 'Pgl300_Hurrey'
+    zone_id: 175
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -178.460
+    position_y: 190.000
+    position_z: 102.620
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: [110061, 110062]
   # quest-route placement shown only to holders of quest 110062 (Pgl306).
   - id: 3219
     actor_class_id: 1001013

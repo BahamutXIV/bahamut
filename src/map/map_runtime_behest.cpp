@@ -913,7 +913,7 @@ bool MapRuntime::SpawnBehestWave(BehestSite& site, const std::uint64_t nowSecond
         for (const auto& [id, definition] : ambientMobDefinitions_)
         {
             static_cast<void>(id);
-            if (definition.spawn.zoneId == site.zoneId && definition.privateAreaName.empty() && definition.spawn.requiredQuestId == 0 &&
+            if (definition.spawn.zoneId == site.zoneId && definition.privateAreaName.empty() && definition.spawn.requiredQuestIds.empty() &&
                 definition.isHostile && definition.spawn.actorClassId == classId && (!selected || definition.bnpcId < selected->bnpcId))
             {
                 selected = &definition;

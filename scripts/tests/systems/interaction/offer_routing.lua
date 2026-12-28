@@ -395,6 +395,7 @@ describe('side quest offer routing and acceptance', function()
             ['section:128:fongho'] = bahamut.quest.side.A_MISTY_PAST,
             ['section:133:mytesyn'] = bahamut.quest.side.PRIVATE_EYES,
             ['section:133:sweetnix'] = bahamut.quest.side.TRADING_TONGUEFLAPS,
+            ['section:133:sweetnix_rosycheeks'] = bahamut.quest.side.TRADING_TONGUEFLAPS,
             ['section:155:lonsygg'] = bahamut.quest.side.A_FORBIDDEN_LOVE,
             ['section:155:nicoliaux'] = bahamut.quest.side.IN_PLAIN_SIGHT,
             ['section:155:vkorolon'] = bahamut.quest.side.IN_PLAIN_SIGHT,
@@ -424,8 +425,8 @@ describe('side quest offer routing and acceptance', function()
                 key .. ' no longer preserves the phase 1 winner')
         end
 
-        assert(sortedContested == 24 and reversedContested == 24,
-            'the real tree should contain exactly 24 contested buckets, got ' .. sortedContested)
+        assert(sortedContested == 25 and reversedContested == 25,
+            'the real tree should contain exactly 25 contested buckets, got ' .. sortedContested)
         assert(#sortedTies == 0 and #reversedTies == 0,
             'real quest buckets must not contain equal-tier entries')
     end)

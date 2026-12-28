@@ -15145,8 +15145,6 @@ TEST_CASE("mob enemy list spell rechecks vertical range at completion", "[map][m
     CHECK_FALSE(fixture.caster->casting);
 }
 
-// A spell that kills its target ends the tick: the caster, which otherwise
-// closes to melee between spells, does not chase the body.
 TEST_CASE("A mob list spell knockout adds one defeats row after the damage row", "[map][mob][spell][map-runtime-mob][ko]")
 {
     GenericStoneFixture fixture;
@@ -15159,6 +15157,21 @@ TEST_CASE("A mob list spell knockout adds one defeats row after the damage row",
     CHECK(KnockoutRows(tick) == std::vector<std::array<std::uint32_t, 3>>{ { kCompletionPlayerId, 0U, 1U } });
 }
 
+TEST_CASE("A mob selected spell knockout adds one defeats row after the damage rows", "[map][mob][spell][map-runtime-mob][ko]")
+{
+    SelectedFireFixture fixture;
+    fixture.Admit();
+    fixture.player->character->parameters.hp           = 1U;
+    fixture.lua.mobBattleOutcomes[kCompletionPlayerId] = CompletedMobOutcome(7U);
+    fixture.lua.mobBattleOutcomes[kCompletionMateId]   = CompletedMobOutcome(11U);
+    const auto tick                                    = fixture.Finish();
+
+    REQUIRE(fixture.player->Hp() == 0U);
+    CHECK(KnockoutRows(tick) == std::vector<std::array<std::uint32_t, 3>>{ { kCompletionPlayerId, 0U, 2U } });
+}
+
+// A spell that kills its target ends the tick: the caster, which otherwise
+// closes to melee between spells, does not chase the body.
 TEST_CASE("mob enemy list caster stops after its spell kills the target", "[map][mob][spell][map-runtime-mob]")
 {
     GenericStoneFixture fixture;

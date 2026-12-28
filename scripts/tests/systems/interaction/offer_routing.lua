@@ -395,23 +395,24 @@ describe('side quest offer routing and acceptance', function()
             ['section:128:fongho'] = bahamut.quest.side.A_MISTY_PAST,
             ['section:133:mytesyn'] = bahamut.quest.side.PRIVATE_EYES,
             ['section:133:sweetnix'] = bahamut.quest.side.TRADING_TONGUEFLAPS,
+            ['section:133:sweetnix_rosycheeks'] = bahamut.quest.side.TRADING_TONGUEFLAPS,
             ['section:155:lonsygg'] = bahamut.quest.side.A_FORBIDDEN_LOVE,
             ['section:155:nicoliaux'] = bahamut.quest.side.IN_PLAIN_SIGHT,
             ['section:155:vkorolon'] = bahamut.quest.side.IN_PLAIN_SIGHT,
+            ['section:171:papala'] = bahamut.quest.side.RUSTPROOF,
             ['section:175:otopa_pottopa'] = bahamut.quest.side.IN_PLAIN_SIGHT,
             ['section:206:marcette'] = bahamut.quest.side.SPORES_ON_THE_BRAIN,
             ['section:206:mestonnaux'] = bahamut.quest.side.A_WELL_BALANCED_DIET,
             ['section:206:nicoliaux'] = bahamut.quest.side.IN_PLAIN_SIGHT,
-            ['section:209:papala'] = bahamut.quest.side.RUSTPROOF,
             ['section:230:ahldskyf'] = bahamut.quest.side.SNIFFING_OUT_A_PROFIT,
             ['section:230:ferdillaix'] = bahamut.quest.side.FOOD_FOR_THOUGHT,
             ['section:230:haldberk'] = bahamut.quest.side.ASSESSING_THE_DAMAGE,
             ['section:230:hasthwab'] = bahamut.quest.side.A_SLIPPERY_STONE,
             ['section:230:imania'] = bahamut.quest.side.HAVE_YOU_SEEN_MY_SON,
             ['offer:133:mytesyn'] = bahamut.quest.side.PRIVATE_EYES,
+            ['offer:171:papala'] = bahamut.quest.side.SANGUINE_STUDIES,
             ['offer:206:marcette'] = bahamut.quest.side.IN_THE_NAME_OF_SCIENCE,
             ['offer:209:kopuru_fupuru'] = bahamut.quest.side.MYSTERIES_OF_THE_RED_MOON,
-            ['offer:209:papala'] = bahamut.quest.side.SANGUINE_STUDIES,
             ['offer:230:ahldskyf'] = bahamut.quest.side.LETTING_OUT_ORIONS_BELT,
             ['offer:155:nicoliaux'] = bahamut.quest.side.THE_PENULTIMATE_PRANK,
             ['offer:155:vkorolon'] = bahamut.quest.side.IN_PLAIN_SIGHT,
@@ -424,8 +425,8 @@ describe('side quest offer routing and acceptance', function()
                 key .. ' no longer preserves the phase 1 winner')
         end
 
-        assert(sortedContested == 24 and reversedContested == 24,
-            'the real tree should contain exactly 24 contested buckets, got ' .. sortedContested)
+        assert(sortedContested == 25 and reversedContested == 25,
+            'the real tree should contain exactly 25 contested buckets, got ' .. sortedContested)
         assert(#sortedTies == 0 and #reversedTies == 0,
             'real quest buckets must not contain equal-tier entries')
     end)

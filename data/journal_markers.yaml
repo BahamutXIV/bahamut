@@ -433,6 +433,7 @@ markers:
 - {id: 11065402, quest_actor_name: Etc1g0, name: WATCHER_2, note: 'SEQ_000: second Watcher (xivl-client-data:manifests/tables.json quest_marker.csv row 11065402)'}
 - {id: 11065403, quest_actor_name: Etc1g0, name: WATCHER_3, note: 'SEQ_000: third Watcher (xivl-client-data:manifests/tables.json quest_marker.csv row 11065403)'}
 - {id: 11065404, quest_actor_name: Etc1g0, name: SANDRE, note: 'SEQ_001: Sandre at the Greatloam Growery (xivl-client-data:manifests/tables.json quest_marker.csv row 11065404)'}
+- {id: 11065801, quest_actor_name: Etc1g4, name: AURORA_ANGLERS, note: 'aurora angler hunting area (xivl-client-data:docs/quest-marker-rows.md row 11065801; xivl-captures:studies/quest-journal-map-wire/derived/evidence-map.md packet 96)'}
 - {id: 11065501, quest_actor_name: Etc1g1, name: HEARTH_1, note: 'SEQ_000: first extinguished hearth (xivl-client-data:manifests/tables.json quest_marker.csv row 11065501)'}
 - {id: 11065502, quest_actor_name: Etc1g1, name: HEARTH_2, note: 'SEQ_000: second extinguished hearth (xivl-client-data:manifests/tables.json quest_marker.csv row 11065502)'}
 - {id: 11065503, quest_actor_name: Etc1g1, name: HEARTH_3, note: 'SEQ_000: third extinguished hearth (xivl-client-data:manifests/tables.json quest_marker.csv row 11065503)'}

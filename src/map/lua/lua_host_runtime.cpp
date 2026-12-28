@@ -370,46 +370,96 @@ std::shared_ptr<const FerryCatalog> readFerryCatalog(lua::LuaHost& host)
             }
         }
     }
-    // The deck doors are optional, but a present table must be complete.
-    FerryDeckDoors    deckDoors;
-    const sol::object doorsObject = catalog["deckDoors"];
-    if (doorsObject.get_type() == sol::type::table)
-    {
-        sol::table        doors             = doorsObject.as<sol::table>();
-        const auto        openRadius        = readAirshipCoordinate(doors["openRadius"]);
-        const auto        holdRadius        = readAirshipCoordinate(doors["holdRadius"]);
-        const auto        verticalTolerance = readAirshipCoordinate(doors["verticalTolerance"]);
-        const auto        closeDelay        = readFerryCount(doors["closeDelayMillis"]);
-        const auto        scanInterval      = readFerryCount(doors["scanIntervalMillis"]);
-        const sol::object doorPlacements    = doors["placements"];
-        if (!openRadius || !holdRadius || !verticalTolerance || !closeDelay || !scanInterval ||
-            doorPlacements.get_type() != sol::type::table)
-        {
-            return {};
-        }
-        for (const auto& entry : doorPlacements.as<sol::table>())
-        {
-            if (entry.first.get_type() != sol::type::string)
-            {
-                return {};
-            }
-            deckDoors.placements.push_back(entry.first.as<std::string>());
-        }
-        deckDoors.openRadius         = *openRadius;
-        deckDoors.holdRadius         = *holdRadius;
-        deckDoors.verticalTolerance  = *verticalTolerance;
-        deckDoors.closeDelayMillis   = *closeDelay;
-        deckDoors.scanIntervalMillis = *scanInterval;
-    }
     auto result = std::make_shared<const FerryCatalog>(
         FerrySchedule{ *cycle, *depart, *cutoff, *voyage, *notice, *stall, *fade },
         FerryTextIds{ static_cast<std::uint16_t>(*casting), static_cast<std::uint16_t>(*limsa), static_cast<std::uint16_t>(*vesper) },
         *steersman,
         *deckZone,
         std::move(routes),
-        std::move(placements),
-        std::move(deckDoors));
+        std::move(placements));
     return result->Valid() ? result : std::shared_ptr<const FerryCatalog>{};
+}
+
+std::shared_ptr<const ApproachDoorCatalog> parseApproachDoorCatalog(const sol::table& catalog)
+{
+    const auto        scan        = readFerryCount(catalog["scanIntervalMillis"]);
+    const auto        settle      = readFerryCount(catalog["settleMillis"]);
+    const sol::object rulesObject = catalog["rules"];
+    const sol::object doorsObject = catalog["doors"];
+    if (!scan || !settle || rulesObject.get_type() != sol::type::table || doorsObject.get_type() != sol::type::table)
+    {
+        return {};
+    }
+    sol::table          rules  = rulesObject.as<sol::table>();
+    ApproachDoorCatalog result = { *scan, *settle, {} };
+    for (const auto& entry : doorsObject.as<sol::table>())
+    {
+        if (entry.first.get_type() != sol::type::string || entry.second.get_type() != sol::type::table)
+        {
+            return {};
+        }
+        sol::table        door     = entry.second.as<sol::table>();
+        const sol::object ruleName = door["rule"];
+        if (ruleName.get_type() != sol::type::string)
+        {
+            return {};
+        }
+        const sol::object ruleObject = rules[ruleName.as<std::string>()];
+        if (ruleObject.get_type() != sol::type::table)
+        {
+            return {};
+        }
+        sol::table rule       = ruleObject.as<sol::table>();
+        const auto openRadius = readAirshipCoordinate(rule["openRadius"]);
+        const auto holdRadius = readAirshipCoordinate(rule["holdRadius"]);
+        const auto vertical   = readAirshipCoordinate(rule["verticalTolerance"]);
+        const auto closeDelay = readFerryCount(rule["closeDelayMillis"]);
+        if (!openRadius || !holdRadius || !vertical || !closeDelay)
+        {
+            return {};
+        }
+        ApproachDoorEntry row{ entry.first.as<std::string>(), { *openRadius, *holdRadius, *vertical, *closeDelay }, std::nullopt };
+        const sol::object x = door["x"];
+        const sol::object z = door["z"];
+        if (x.get_type() != sol::type::lua_nil || z.get_type() != sol::type::lua_nil)
+        {
+            const auto centreX = readAirshipCoordinate(x);
+            const auto centreZ = readAirshipCoordinate(z);
+            if (!centreX || !centreZ)
+            {
+                return {};
+            }
+            row.centre = ApproachDoorCentre{ *centreX, *centreZ };
+        }
+        result.doors.push_back(std::move(row));
+    }
+    std::sort(result.doors.begin(), result.doors.end(), [](const ApproachDoorEntry& left, const ApproachDoorEntry& right)
+              {
+                  return left.uniqueId < right.uniqueId;
+              });
+    return result.Valid() ? std::make_shared<const ApproachDoorCatalog>(std::move(result)) : nullptr;
+}
+
+std::shared_ptr<const ApproachDoorCatalog> readApproachDoorCatalog(lua::LuaHost& host)
+{
+    // Absent or malformed authoring answers no catalog, so every door stays shut.
+    sol::state_view state(host.RawState());
+    sol::object     rootObject = state["bahamut"];
+    if (rootObject.get_type() != sol::type::table)
+    {
+        return {};
+    }
+    sol::object catalogObject = rootObject.as<sol::table>()["approachDoors"];
+    if (catalogObject.get_type() != sol::type::table)
+    {
+        return {};
+    }
+    auto result = parseApproachDoorCatalog(catalogObject.as<sol::table>());
+    if (!result)
+    {
+        ShowErrorFmt("gamedata: approach door table refused: malformed authoring");
+    }
+    return result;
 }
 
 inline constexpr std::string_view kPlayerScriptPath                = "globals/player";
@@ -3717,6 +3767,7 @@ LuaHostMapRuntime::LuaHostMapRuntime(
 , fishingCatalog_(std::move(fishingCatalog))
 , airshipCatalog_(readAirshipCatalog(host_))
 , ferryCatalog_(readFerryCatalog(host_))
+, approachDoorCatalog_(readApproachDoorCatalog(host_))
 , mobBehaviors_(loadMobBehaviors(host_))
 , gatheringPointActorBindings_(std::move(gatheringPointActorBindings))
 , worldActorEntries_(buildWorldActorEntries(staticActors_, scriptActors_))
@@ -4594,6 +4645,11 @@ std::shared_ptr<const FishingCatalog> LuaHostMapRuntime::GetFishingCatalog() con
 std::shared_ptr<const AirshipCatalog> LuaHostMapRuntime::GetAirshipCatalog() const
 {
     return airshipCatalog_;
+}
+
+std::shared_ptr<const ApproachDoorCatalog> LuaHostMapRuntime::GetApproachDoorCatalog() const
+{
+    return approachDoorCatalog_;
 }
 
 std::shared_ptr<const FerryCatalog> LuaHostMapRuntime::GetFerryCatalog() const

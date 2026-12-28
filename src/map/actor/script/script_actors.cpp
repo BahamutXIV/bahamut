@@ -284,6 +284,7 @@ ActorSpawnDefinitionsResult QueryScriptActors::GetActorSpawnDefinitions(
         definition.actorNumber                         = entry.actorNumber;
         definition.actorClassId                        = entry.spawn.actorClassId;
         definition.propertyFlags                       = extras.propertyFlags;
+        definition.spawnKind                           = extras.spawnKind;
         definition.uniqueId                            = entry.spawn.uniqueId;
         definition.zoneId                              = entry.spawn.zoneId;
         definition.zoneName                            = zone->zoneName;

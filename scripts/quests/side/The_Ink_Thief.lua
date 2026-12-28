@@ -28,10 +28,12 @@ quest.canCompleteQuest = function(player)
     return quest:getProg(player) == 1
 end
 
+-- The spawn row names her in full; town scripts also answer to the short form.
+quest.npcAliases = { Sweetnix = { 'Sweetnix', 'Sweetnix_Rosycheeks' } }
 
 quest.onAbandonQuest = function(player)
     local mytesyn = getWorldManager():getActorInWorldByUniqueId('Mytesyn')
-    local sweetnix = getWorldManager():getActorInWorldByUniqueId('Sweetnix')
+    local sweetnix = getWorldManager():getActorInWorldByUniqueId('Sweetnix_Rosycheeks')
 
     if mytesyn ~= nil and quest.canAcceptQuest(player) then
         mytesyn:setQuestGraphic(player, bahamut.questGraphic.AVAILABLE)

@@ -33,6 +33,13 @@ end
 -- objective item id sits with OBJECTIVE_AMOUNT.
 quest.OBJECTIVE_AMOUNT = 8
 
+quest.phases =
+{
+    [0] = { markers = { bahamut.journalMarker.thePenultimatePrank.AURORA_ANGLERS } },
+    [1] = {},
+    [2] = {},
+}
+
 quest.onAbandonQuest = function(player)
     local nicoliaux = getWorldManager():getActorInWorldByUniqueId('Nicoliaux')
     if nicoliaux ~= nil and quest.canAcceptQuest(player) then
@@ -57,6 +64,13 @@ quest.onKillBNpc = function(player, activeQuest, bnpcClassId)
 
         activeQuest:incrementCounter(0, 1)
     end
+end
+
+-- The total (the fifth returned value) and the marker are captured at phase 0 with no progress
+-- (xivl-captures:studies/quest-journal-map-wire/derived/evidence-map.md packets 75 and 96).
+-- INFERRED: the total is the cull amount, the count comes first, and phase 1 keeps both.
+quest.getJournalInformation = function(player, activeQuest)
+    return activeQuest:getCounter(0), 0, 0, 0, quest.OBJECTIVE_AMOUNT
 end
 
 local acceptFromNicoliaux = quest:acceptOffer('processEventNicoliauxStart', 'Etc1g4', 0, quest.OBJECTIVE_AMOUNT)

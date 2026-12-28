@@ -1015,7 +1015,6 @@ std::optional<TonicRaisePresentation> MapRuntime::PrepareTonicRaisePresentation(
             return std::nullopt;
         }
     }
-    result.recipientSends.insert(result.recipientSends.end(), result.statusSends.begin(), result.statusSends.end());
     return result;
 }
 

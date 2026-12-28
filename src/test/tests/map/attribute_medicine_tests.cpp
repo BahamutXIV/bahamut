@@ -9,6 +9,7 @@
 #include "mob/mob_state.h"
 #include "utils/charutils.h"
 #include "world/route/character_zone.h"
+#include "zone/zone_in.h"
 
 #include <algorithm>
 #include <catch2/catch_approx.hpp>
@@ -252,6 +253,64 @@ MobState& EnmityMedicineMob(AttributeFixture& fixture, std::uint32_t id, double 
 }
 
 } // namespace
+
+TEST_CASE("Potion ItemCommand shows the drinker's new HP to a nearby player", "[map][lua][medicine][inventory][database][attribute-medicine]")
+{
+    using bahamut::protocol::MapServerOpcode;
+    const bool       inParty = GENERATE(false, true);
+    AttributeFixture fixture(3020001U);
+    auto             observer = itemTest::MakeSession();
+    observer.sessionId = observer.character->id = 0x200U;
+    observer.character->name                    = "MedicineObserver";
+    observer.character->statusEffects.clear();
+    observer.character->itemPackages.clear();
+    fixture.dbInterface.db.AddCharacter(*observer.character);
+    REQUIRE(fixture.runtime.ProcessSessionBegin({ observer.sessionId, true }).Succeeded());
+    const auto actor = fixture.Player()->ActorId();
+    for (const auto id : { fixture.seed.sessionId, observer.sessionId })
+    {
+        auto* live = fixture.runtime.Sessions().GetSession(id);
+        REQUIRE(live);
+        live->zoneInComplete = true;
+        live->updatesLocked  = false;
+        if (inParty)
+        {
+            live->currentParty = MapPartyState{ 1U, actor, { actor, observer.sessionId } };
+        }
+        REQUIRE(fixture.runtime.Players().AddOrMovePlayer(*live, PlanLoginZoneIn(*live, fixture.zones)).Succeeded());
+    }
+    fixture.Player()->SetHp(1U);
+    static_cast<void>(fixture.runtime.ProcessDrainPendingSends(fixture.seed.sessionId));
+    static_cast<void>(fixture.runtime.ProcessDrainPendingSends(observer.sessionId));
+    static_cast<void>(fixture.Use());
+    REQUIRE(fixture.Player()->character->itemPackages.front().items.front().quantity == 1U);
+    const auto  seen     = fixture.runtime.ProcessDrainPendingSends(observer.sessionId).clientSends;
+    std::size_t vitals   = 0U;
+    std::size_t statuses = 0U;
+    for (const auto& packet : seen)
+    {
+        const auto opcode = packet.GameOpcode();
+        REQUIRE(opcode);
+        CHECK_FALSE((*opcode >= static_cast<std::uint16_t>(MapServerOpcode::InventorySetBegin) &&
+                     *opcode <= static_cast<std::uint16_t>(MapServerOpcode::InventoryRemoveX64)));
+        CHECK_FALSE(itemTest::HasOpcode(packet, MapServerOpcode::InventoryBeginChange));
+        CHECK_FALSE(itemTest::HasOpcode(packet, MapServerOpcode::InventoryEndChange));
+        if (packet.header.sourceId != actor)
+        {
+            continue;
+        }
+        if (itemTest::PayloadContainsString(packet, "charaWork/stateAtQuicklyForAll"))
+        {
+            ++vitals;
+        }
+        if (itemTest::HasOpcode(packet, MapServerOpcode::SetActorStatusAll))
+        {
+            ++statuses;
+        }
+    }
+    CHECK(vitals == 1U);
+    CHECK(statuses == (inParty ? 1U : 0U));
+}
 
 TEST_CASE("Enmity ItemCommand scales damage enmity until its status expires", "[map][lua][medicine][enmity][inventory][status][database][attribute-medicine]")
 {

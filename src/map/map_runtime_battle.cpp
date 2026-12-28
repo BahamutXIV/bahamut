@@ -5671,6 +5671,10 @@ void ApplyCombatStatModifiers(
     stats.sourceAccuracy = AddCombatModifier(
         stats.sourceAccuracy,
         GetCombatModifier(sessions, mobs, sourceActorId, kAccuracyModifierId));
+    // Status bonuses only: traits, food and gear are already in the base value.
+    stats.sourceMagicAccuracy = AddCombatModifier(
+        stats.sourceMagicAccuracy,
+        GetCombatModifier(sessions, mobs, sourceActorId, kMagicAccuracyModifierId));
     stats.targetEvasion = AddCombatModifier(
         stats.targetEvasion,
         GetCombatModifier(sessions, mobs, targetActorId, kEvasionModifierId));

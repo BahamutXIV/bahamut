@@ -3135,6 +3135,31 @@ class DbToolTests(unittest.TestCase):
             {223193: 8, 223194: 7, 230001: 1},
         )
 
+    def test_magic_evasion_down_flag_migration_matches_the_seeds(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "046_magic_evasion_down_esuna.py"
+        )
+        statuses = (REPO_ROOT / "sql" / "status_effects.sql").read_text(
+            encoding="utf-8"
+        )
+        row = re.search(r"VALUES \(223243, '[^']+', (\d+),", statuses)
+        self.assertEqual(int(row.group(1)), 21)
+        self.assertEqual(module.STATUS_FLAGS, ((223243, 9, 21),))
+
+        for before, after in ((9, 21), (7, 7)):
+            database = sqlite3.connect(":memory:")
+            database.execute("CREATE TABLE status_effects (id INTEGER, flags INTEGER)")
+            database.execute("INSERT INTO status_effects VALUES (223243, ?)", (before,))
+            cursor = database.cursor()
+
+            self.assertEqual(module.needs_to_run(cursor), before == 9)
+            module.migrate(cursor, None)
+            self.assertFalse(module.needs_to_run(cursor))
+            self.assertEqual(
+                database.execute("SELECT * FROM status_effects").fetchall(),
+                [(223243, after)],
+            )
+
     def test_cone_angle_migration_matches_the_seeds(self) -> None:
         module = dbtool.LoadMigrationModule(
             REPO_ROOT / "tools" / "migrations" / "015_cone_angle_pi_fractions.py"

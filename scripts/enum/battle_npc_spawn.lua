@@ -338,6 +338,10 @@ bahamut.battleNpcSpawn =
         DIREMITE_1                   = 151910,
         DIREMITE_2                   = 151911,
         DIREMITE_3                   = 151912,
+        IRONSHELL_1                  = 151913,
+        CRABFISHER_1                 = 151914,
+        CRABFISHER_2                 = 151915,
+        CRABFISHER_3                 = 151916,
     },
 
     NORTH_SHROUD =
@@ -466,6 +470,10 @@ bahamut.battleNpcSpawn =
         GUANO_GNAT_1                 = 172919,
         GUANO_GNAT_2                 = 172920,
         GUANO_GNAT_3                 = 172921,
+        WANDERING_MAGE_1             = 172922,
+        WANDERING_WISP_1             = 172923,
+        WANDERING_SOLDIER_1          = 172924,
+        WANDERING_BOGY_1             = 172925,
     },
 
     ULDAH_184 =

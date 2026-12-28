@@ -574,7 +574,9 @@ local dispatchRows =
                     if section.check(nil, prog) then
                         local npcs = section[zoneId]
                         if npcs and npcs[npcName] then
-                            return npcs[npcName], npcs
+                            -- A marked route wraps its action beside onSpawnGraphic.
+                            local route = npcs[npcName]
+                            return route.onSpawnGraphic and type(route.onTrigger) == 'table' and route.onTrigger or route, npcs
                         end
                     end
                 end

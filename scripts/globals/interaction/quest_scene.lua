@@ -131,10 +131,12 @@ function Quest:askStep(eventName, to, milestone)
 end
 
 -- An offer whose yes adds the quest and takes its quest:start step to prog 0.
-function Quest:offerStep(eventName, actorName)
+-- Any further arguments go to the event.
+function Quest:offerStep(eventName, actorName, ...)
+    local eventArgs = { ... }
     return function()
         return self:sequence(
-            self:event(eventName):actor(getStaticActor(actorName)):expect(1),
+            self:event(eventName, unpack(eventArgs)):actor(getStaticActor(actorName)):expect(1),
             self:lambda(function(acceptingPlayer)
                 acceptingPlayer:addQuest(self.questId)
                 if acceptingPlayer:getQuest(self.questId) == nil then

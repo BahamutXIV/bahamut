@@ -81,6 +81,9 @@ describe('Hearing Voices', function()
                 zoneId = zoneId,
                 mainSkill = bahamut.classId.THM,
                 level = opts.thaumaturge or 30,
+                x = opts.at and opts.at.x,
+                y = opts.at and opts.at.y,
+                z = opts.at and opts.at.z,
                 quests = quests,
                 completed = opts.completed or {},
                 gmLevel = 4,
@@ -282,6 +285,19 @@ describe('Hearing Voices', function()
     it('lists the reminder beside an open offer', function()
         local p = start(uldah, 0, { completed = { cityQuest, bigPayback } })
         talkTo(p, uldah, 'Yayake'):expectEventFn('switchEvent')
+    end)
+
+    -- The spawn hook marks Yayake last, so the offer must not replace the held turn-in.
+    it('keeps Revelry\'s turn-in marker on Yayake beside the offer', function()
+        local p = start(uldah, nil,
+            {
+                completed = { cityQuest, bigPayback },
+                quests = { { id = revelry, phase = 30 } },
+                at = { x = -292.890, y = 206.460, z = 219.880 },
+            })
+        p.player:seedCharVar('Quest[' .. revelry .. ']Prog', 30)
+        p.last = p.player:completeZoneIn()
+        p:expectSucceeded():expectQuestGraphic(actorIn(p, uldah, 'Yayake'), bahamut.questGraphic.COMPLETE)
     end)
 
     -- Revelry in Rivalry held at a Yayake step, beside the Black Mage offer or reminder.
@@ -571,6 +587,10 @@ describe('Hearing Voices', function()
 
             local starter = { actorId = starterId, dead = false, privateArea = nil, prog = 0, x = -828.54, z = -59.15 }
             starter.isDead = function(self) return self.dead end
+            starter.raise = function(self)
+                rec.ops[#rec.ops + 1] = { tag = 'raise' }
+                self.dead = false
+            end
             starter.eventName = ''
             starter.getEventName = function(self) return self.eventName end
             starter.getPrivateArea = function(self) return self.privateArea end
@@ -798,6 +818,17 @@ describe('Hearing Voices', function()
             local signals = tagged(w, 'signal')
             assert(#signals >= 1 and signals[1].name == winSignal)
             assert(#tagged(w, 'finished') == 0)
+        end)
+
+        it('raises a starter down when a helper lands the last kill', function()
+            local w = load()
+            w.addHelper()
+            w.tick()
+            w.starter.dead = true
+            killAll(w)
+            w.tick(10)
+            assert(#tagged(w, 'raise') == 1 and not w.starter.dead)
+            assert(#tagged(w, 'signal') >= 1 and #tagged(w, 'finished') == 0)
         end)
 
         it('ejects outside the entry circle when the clock runs out', function()

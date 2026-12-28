@@ -185,6 +185,13 @@ bahamut.journalMarker =
         GUINCUM = 11150302, -- Guincum in Maelstrom Command (xivl-client-data:docs/quest-marker-rows.md row 11150302); CALIBRATION: phase binding
     },
 
+    eyeOfTheDragon =
+    {
+        ALBERIC = 11226001, -- Alberic in the Coerthas Central Highlands
+        ALBERIC_REPORT = 11226003, -- the report back to Alberic
+        DUTY_ENTRY = 11226002, -- the duty entry in the East Shroud
+    },
+
     fadeToWhite =
     {
         MARKET_ENTRANCE = 11001305, -- Outside the ward: the market entrance to the Waking Sands
@@ -439,6 +446,13 @@ bahamut.journalMarker =
         SEARCH_POINT = 11001805, -- SEQ_010: the search point in the East Shroud
         TATARU = 11001801, -- SEQ_000: Tataru's offer in the Waking Sands
         TATARU_REPORT = 11001804, -- SEQ_015: the report to Tataru
+    },
+
+    paladinsPledge =
+    {
+        DUTY_ENTRY = 11224002, -- the duty entry in Western Thanalan
+        JENLYNS = 11224001, -- Jenlyns in Ul'dah
+        JENLYNS_REPORT = 11224003, -- the report back to Jenlyns
     },
 
     playingWithFire =

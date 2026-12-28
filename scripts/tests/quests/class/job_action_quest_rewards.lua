@@ -27,10 +27,10 @@ describe('job action quest rewards', function()
     end)
 
     -- Independent quest/action expectations: xivl-decomp:docs/script/job-action-grants.md.
-    -- Quests 111201, 111261 and 111301 settle natively and are covered by scripts/tests/quests/job/.
+    -- Quests 111201, 111261, 111281, 111301 and 111321 settle natively and are covered by the job
+    -- specs under scripts/tests/quests/job/.
     local rewards =
     {
-        { 111281, 27146, 'scripts/quests/job/pld/01_Paladins_Pledge.lua' },
         { 111282, 27147, 'scripts/quests/job/pld/02_Honor_Lost.lua' },
         { 111286, 27148, 'scripts/quests/job/pld/06_Keeping_the_Oath.lua' },
         { 111283, 27149, 'scripts/quests/job/pld/03_Power_Struggles.lua' },
@@ -44,7 +44,6 @@ describe('job action quest rewards', function()
         { 111221, 27108, 'scripts/quests/job/mnk/01_Brother_from_Another_Mother.lua' },
         { 111223, 27109, 'scripts/quests/job/mnk/03_The_Pursuit_of_Power.lua' },
         { 111224, 27118, 'scripts/quests/job/mnk/04_Good_Vibrations.lua' },
-        { 111321, 27266, 'scripts/quests/job/drg/01_Eye_of_the_Dragon.lua' },
         { 111323, 27267, 'scripts/quests/job/drg/03_Unfading_Scars.lua' },
         { 111326, 27268, 'scripts/quests/job/drg/06_Into_the_Dragons_Maw.lua' },
         { 111322, 27272, 'scripts/quests/job/drg/02_Lance_of_Fury.lua' },
@@ -64,7 +63,7 @@ describe('job action quest rewards', function()
         { 111262, 27319, 'scripts/quests/job/blm/02_A_Time_to_Kill.lua' },
     }
 
-    it('grants exactly the declared action once for each of the 32 quest completions', function()
+    it('grants exactly the declared action once for each of the 30 quest completions', function()
         for _, row in ipairs(rewards) do
             local questId, commandId, path = unpackRow(row)
             savedDefinitions[questId] = bahamut.quest._byQuestId[questId] or false

@@ -782,6 +782,7 @@ quest.sections =
         {
             ['Miounne'] =
             {
+                onSpawnGraphic = bahamut.questGraphic.COMPLETE,
                 onTrigger = function(player, npc, activeQuest, eventName)
                     -- Client contract: the current max level; texts 279 and 280 branch on 18
                     -- (RYb4Ege4POs 10:14 reads 279 for a rank-20 character).

@@ -13,6 +13,7 @@
 #include "settings.h"
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 #include <sol/sol.hpp>
 
 #include <algorithm>
@@ -2513,25 +2514,229 @@ TEST_CASE("Seals for the Whorl offers Start again after a failed settlement and 
     }
 }
 
-TEST_CASE("Pride and Duty grants the soul and Vengeance once and then settles", "[map][lua][quest][job][database][quest-spawn-routing]")
+namespace
+{
+
+// One job unlock turn-in: the quest giver, the classes it gates on and the rewards it pays once.
+struct JobTurnIn
+{
+    std::uint32_t    questId;
+    std::uint32_t    soulId;
+    std::uint32_t    command;
+    bahamut::ClassId mainSkill;
+    bahamut::ClassId subSkill;
+    std::uint32_t bahamut::map::CharacterClassExperience::* experience;
+    const char*                                             secondScene;
+    std::uint16_t                                           jobId;
+};
+
+void RequireJobTurnInSettlesOnce(const JobTurnIn& job, const bahamut::map::ScriptActorSpawnDefinition& giver)
 {
     using namespace bahamut::test::map_lua_runtime;
-    constexpr std::uint32_t questId = 111201U;
-    constexpr std::uint32_t soulId  = 2000203U;
     constexpr std::uint32_t hymnId  = 3020410U;
-    constexpr std::uint32_t command = 27186U;
-    const auto              gorge   = FindProductionActor({ "Gorge", 172U, "Curious_Gorge", 1060028U });
+    const std::uint32_t     questId = job.questId;
+    const std::uint32_t     soulId  = job.soulId;
 
     bahamut::test::PlayerSpec spec;
-    spec.zoneId         = gorge.zoneId;
-    spec.position       = gorge.position;
-    spec.mainSkill      = static_cast<std::uint8_t>(bahamut::ClassId::Mrd);
+    spec.zoneId         = giver.zoneId;
+    spec.position       = giver.position;
+    spec.mainSkill      = static_cast<std::uint8_t>(job.mainSkill);
     spec.mainSkillLevel = 30U;
     spec.gmLevel        = 3U;
     spec.quests         = { { questId, 2U } };
     auto seeded         = bahamut::test::MakeTestCharacter(spec);
     seeded.vars.push_back({ bahamut::map::BuildQuestProgVarName(questId), 20, 0U });
-    REQUIRE(seeded.classLevels.SetLevelForClassId(bahamut::ClassId::Gla, 15U));
+    REQUIRE(seeded.classLevels.SetLevelForClassId(job.subSkill, 15U));
+    bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    app.RegisterCharacter(std::move(seeded));
+    bahamut::test::TestPlayer player(app, spec.sessionId);
+    REQUIRE(player.Login().succeeded);
+    QuestSettlementFaultDatabase                faults;
+    bahamut::db::testing::ScopedDatabaseInstall install(&faults);
+
+    const auto character = [&]() -> const bahamut::map::CharacterCore&
+    {
+        auto* live = app.Runtime().Sessions().GetSession(spec.sessionId);
+        REQUIRE(live != nullptr);
+        REQUIRE(live->character.has_value());
+        return *live->character;
+    };
+    const auto saved = [&]()
+    {
+        auto loaded = bahamut::map::LoadCharacterCore(spec.sessionId);
+        REQUIRE(loaded.Succeeded());
+        return *loaded.character;
+    };
+    const auto held = [](const bahamut::map::CharacterCore& core, std::uint16_t packageId, std::uint32_t itemId)
+    {
+        std::uint32_t amount = 0U;
+        for (const auto& package : core.itemPackages)
+        {
+            if (package.packageId == packageId)
+            {
+                for (const auto& item : package.items)
+                {
+                    amount += item.itemId == itemId ? item.quantity : 0U;
+                }
+            }
+        }
+        return amount;
+    };
+    const auto learned = [&](const bahamut::map::CharacterCore& core)
+    {
+        return std::count(core.acquiredCommands.begin(), core.acquiredCommands.end(), job.command);
+    };
+    const auto completedCount = [&](const bahamut::map::CharacterCore& core)
+    {
+        return std::count(core.completedQuests.begin(), core.completedQuests.end(), questId);
+    };
+    const auto talk = [&]()
+    {
+        const auto packet = BuildEventStartPacket(spec.sessionId, giver.actorId, giver.actorId, 0U, 0U, 1U, "talkDefault", { 0x0F });
+        REQUIRE(packet.has_value());
+        return ProcessClientSubPacket(app.Runtime(), *packet);
+    };
+    const auto reply = [&]()
+    {
+        const auto packet = BuildEventUpdatePacket(spec.sessionId, giver.actorId, 0U, 0U, 0U, 1U, { 0x0F });
+        REQUIRE(packet.has_value());
+        return ProcessClientSubPacket(app.Runtime(), *packet);
+    };
+    // Plays the three turn-in scenes; the close of the last one grants and settles.
+    const auto turnIn = [&]()
+    {
+        REQUIRE(ContainsRunEventFunction(talk(), "processEventClear"));
+        REQUIRE(ContainsRunEventFunction(reply(), job.secondScene));
+        REQUIRE(ContainsRunEventFunction(reply(), "sqrwa"));
+        return reply();
+    };
+
+    const auto initialExp    = character().classExperience.*job.experience;
+    const auto checkPaidOnce = [&]()
+    {
+        CHECK_FALSE(player.HasQuest(questId));
+        for (const auto& core : { character(), saved() })
+        {
+            CHECK(completedCount(core) == 1);
+            CHECK(core.classExperience.*job.experience == initialExp + 2661U);
+            CHECK(held(core, bahamut::map::kCharacterItemPackageKeyItems, soulId) == 1U);
+            CHECK(held(core, bahamut::map::kCharacterItemPackageNormal, hymnId) == 1U);
+            CHECK(learned(core) == 1);
+        }
+    };
+
+    SECTION("one turn-in pays once and the soul opens the job")
+    {
+        const auto paid = turnIn();
+        CHECK(paid.Succeeded());
+        checkPaidOnce();
+
+        // xivl-captures:war_quest_update3.pcapng: 25249 carries id, quantity and the item by value.
+        std::vector<std::uint8_t> announced;
+        bahamut::protocol::game::support::AppendLuaInt32(announced, static_cast<std::int32_t>(soulId));
+        bahamut::protocol::game::support::AppendLuaInt32(announced, 1);
+        bahamut::protocol::game::support::AppendLuaItem(announced, soulId, 1, 1);
+        bahamut::protocol::game::support::AppendLuaEnd(announced);
+        const auto announcements = std::count_if(
+            paid.clientSends.begin(), paid.clientSends.end(), [&announced](const bahamut::protocol::SubPacket& packet)
+            {
+                using namespace bahamut::protocol::map;
+                const auto& payload = packet.payload;
+                return payload.size() >= kGameMessageWithoutActorLuaParamsOffset + announced.size() &&
+                       ReadUInt32At(payload, kGameMessageWithoutActorTextOwnerOffset) == bahamut::map::kWorldMasterActorId &&
+                       ReadUInt16At(payload, kGameMessageWithoutActorTextIdOffset) == 25249U &&
+                       payload[kGameMessageWithoutActorLogOffset] == kMessageTypeSystem &&
+                       std::equal(announced.begin(), announced.end(), payload.begin() + kGameMessageWithoutActorLuaParamsOffset);
+            });
+        CHECK(announcements == 1);
+
+        CHECK_FALSE(ContainsRunEventFunction(talk(), "processEventClear"));
+        (void)reply();
+        checkPaidOnce();
+
+        constexpr std::uint32_t changeJobCommandActorId = 0xA0F02EF1U;
+        REQUIRE(player.StartEvent(spec.sessionId, "commandContent", 0, changeJobCommandActorId, { 0x00, 0, 0, 0, 1, 0x0F }).succeeded);
+        CHECK(bahamut::ClassIdValue(character().currentJob) == job.jobId);
+    }
+    SECTION("a failed action save settles nothing, and a later talk pays once")
+    {
+        faults.FailOnce(bahamut::map::kSaveCharacterCommandSql);
+        (void)turnIn();
+        CHECK(player.HasQuest(questId));
+        CHECK(player.GetCharVar(bahamut::map::BuildQuestProgVarName(questId)) == 20);
+        CHECK(completedCount(saved()) == 0);
+        CHECK(saved().classExperience.*job.experience == initialExp);
+        CHECK(held(saved(), bahamut::map::kCharacterItemPackageNormal, hymnId) == 0U);
+        CHECK(learned(saved()) == 0);
+        CHECK(held(saved(), bahamut::map::kCharacterItemPackageKeyItems, soulId) == 1U);
+
+        CHECK(turnIn().Succeeded());
+        checkPaidOnce();
+    }
+}
+
+} // namespace
+
+TEST_CASE("Pride and Duty grants the soul and Vengeance once and then settles", "[map][lua][quest][job][database][quest-spawn-routing]")
+{
+    const JobTurnIn warrior{
+        111201U,
+        2000203U,
+        27186U,
+        bahamut::ClassId::Mrd,
+        bahamut::ClassId::Gla,
+        &bahamut::map::CharacterClassExperience::mrd,
+        "processEventJob",
+        17U,
+    };
+    RequireJobTurnInSettlesOnce(warrior, FindProductionActor({ "Gorge", 172U, "Curious_Gorge", 1060028U }));
+}
+
+TEST_CASE("Eye of the Dragon grants the soul and Jump once and then settles", "[map][lua][quest][job][database][quest-spawn-routing]")
+{
+    const JobTurnIn dragoon{
+        111321U,
+        2000204U,
+        27266U,
+        bahamut::ClassId::Lnc,
+        bahamut::ClassId::Pug,
+        &bahamut::map::CharacterClassExperience::lnc,
+        "processEventKokuti",
+        19U,
+    };
+    RequireJobTurnInSettlesOnce(dragoon, FindProductionActor({ "Alberic", 143U, "Alberic", 1002001U }));
+}
+
+TEST_CASE("Paladin's Pledge pays once and takes the crystal with the settlement", "[map][lua][quest][job][database][quest-spawn-routing]")
+{
+    using namespace bahamut::test::map_lua_runtime;
+    constexpr std::uint32_t questId = 111281U;
+    constexpr std::uint32_t soulId  = 2000201U;
+    constexpr std::uint32_t crystal = 11000558U;
+    constexpr std::uint32_t hymnId  = 3020410U;
+    constexpr std::uint32_t command = 27146U;
+    const auto              jenlyns = FindProductionActor({ "Jenlyns", 209U, "Jenlyns", 1060042U });
+
+    bahamut::test::PlayerSpec spec;
+    spec.zoneId         = jenlyns.zoneId;
+    spec.position       = jenlyns.position;
+    spec.mainSkill      = static_cast<std::uint8_t>(bahamut::ClassId::Gla);
+    spec.mainSkillLevel = 30U;
+    spec.gmLevel        = 3U;
+    spec.quests         = { { questId, 2U } };
+    auto seeded         = bahamut::test::MakeTestCharacter(spec);
+    seeded.vars.push_back({ bahamut::map::BuildQuestProgVarName(questId), 20, 0U });
+    REQUIRE(seeded.classLevels.SetLevelForClassId(bahamut::ClassId::Cnj, 15U));
+    // The crystal is a quest item no GM command reaches.
+    const bool heldCrystal = GENERATE(true, false);
+    CAPTURE(heldCrystal);
+    for (auto& package : seeded.itemPackages)
+    {
+        if (heldCrystal && package.packageId == bahamut::map::kCharacterItemPackageKeyItems)
+        {
+            package.items.push_back({ 0U, crystal, 1U, 1U, std::nullopt, std::nullopt });
+        }
+    }
     bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
     app.RegisterCharacter(std::move(seeded));
     bahamut::test::TestPlayer player(app, spec.sessionId);
@@ -2577,83 +2782,68 @@ TEST_CASE("Pride and Duty grants the soul and Vengeance once and then settles", 
     };
     const auto talk = [&]()
     {
-        const auto packet = BuildEventStartPacket(spec.sessionId, gorge.actorId, gorge.actorId, 0U, 0U, 1U, "talkDefault", { 0x0F });
+        const auto packet = BuildEventStartPacket(spec.sessionId, jenlyns.actorId, jenlyns.actorId, 0U, 0U, 1U, "talkDefault", { 0x0F });
         REQUIRE(packet.has_value());
         return ProcessClientSubPacket(app.Runtime(), *packet);
     };
     const auto reply = [&]()
     {
-        const auto packet = BuildEventUpdatePacket(spec.sessionId, gorge.actorId, 0U, 0U, 0U, 1U, { 0x0F });
+        const auto packet = BuildEventUpdatePacket(spec.sessionId, jenlyns.actorId, 0U, 0U, 0U, 1U, { 0x0F });
         REQUIRE(packet.has_value());
         return ProcessClientSubPacket(app.Runtime(), *packet);
     };
     // Plays the three turn-in scenes; the close of the last one grants and settles.
     const auto turnIn = [&]()
     {
-        REQUIRE(ContainsRunEventFunction(talk(), "processEventClear"));
-        REQUIRE(ContainsRunEventFunction(reply(), "processEventJob"));
+        REQUIRE(ContainsRunEventFunction(talk(), "processEvent020"));
+        REQUIRE(ContainsRunEventFunction(reply(), "processEventKokuti"));
         REQUIRE(ContainsRunEventFunction(reply(), "sqrwa"));
         return reply();
     };
 
-    const auto initialExp    = character().classExperience.mrd;
+    const auto initialExp    = character().classExperience.gla;
     const auto checkPaidOnce = [&]()
     {
         CHECK_FALSE(player.HasQuest(questId));
         for (const auto& core : { character(), saved() })
         {
             CHECK(completedCount(core) == 1);
-            CHECK(core.classExperience.mrd == initialExp + 2661U);
+            CHECK(core.classExperience.gla == initialExp + 2661U);
             CHECK(held(core, bahamut::map::kCharacterItemPackageKeyItems, soulId) == 1U);
+            CHECK(held(core, bahamut::map::kCharacterItemPackageKeyItems, crystal) == 0U);
             CHECK(held(core, bahamut::map::kCharacterItemPackageNormal, hymnId) == 1U);
             CHECK(learned(core) == 1);
         }
     };
+    REQUIRE(held(saved(), bahamut::map::kCharacterItemPackageKeyItems, crystal) == (heldCrystal ? 1U : 0U));
 
     SECTION("one turn-in pays once and the soul opens the job")
     {
-        const auto paid = turnIn();
-        CHECK(paid.Succeeded());
+        CHECK(turnIn().Succeeded());
         checkPaidOnce();
 
-        // xivl-captures:war_quest_update3.pcapng: 25249 carries id, quantity and the item by value.
-        std::vector<std::uint8_t> announced;
-        bahamut::protocol::game::support::AppendLuaInt32(announced, static_cast<std::int32_t>(soulId));
-        bahamut::protocol::game::support::AppendLuaInt32(announced, 1);
-        bahamut::protocol::game::support::AppendLuaItem(announced, soulId, 1, 1);
-        bahamut::protocol::game::support::AppendLuaEnd(announced);
-        const auto announcements = std::count_if(
-            paid.clientSends.begin(), paid.clientSends.end(), [&announced](const bahamut::protocol::SubPacket& packet)
-            {
-                using namespace bahamut::protocol::map;
-                const auto& payload = packet.payload;
-                return payload.size() >= kGameMessageWithoutActorLuaParamsOffset + announced.size() &&
-                       ReadUInt32At(payload, kGameMessageWithoutActorTextOwnerOffset) == bahamut::map::kWorldMasterActorId &&
-                       ReadUInt16At(payload, kGameMessageWithoutActorTextIdOffset) == 25249U &&
-                       payload[kGameMessageWithoutActorLogOffset] == kMessageTypeSystem &&
-                       std::equal(announced.begin(), announced.end(), payload.begin() + kGameMessageWithoutActorLuaParamsOffset);
-            });
-        CHECK(announcements == 1);
-
-        CHECK_FALSE(ContainsRunEventFunction(talk(), "processEventClear"));
+        CHECK_FALSE(ContainsRunEventFunction(talk(), "processEvent020"));
         (void)reply();
         checkPaidOnce();
 
         constexpr std::uint32_t changeJobCommandActorId = 0xA0F02EF1U;
         REQUIRE(player.StartEvent(spec.sessionId, "commandContent", 0, changeJobCommandActorId, { 0x00, 0, 0, 0, 1, 0x0F }).succeeded);
-        CHECK(bahamut::ClassIdValue(character().currentJob) == 17U);
+        CHECK(bahamut::ClassIdValue(character().currentJob) == 16U);
     }
-    SECTION("a failed Vengeance save settles nothing, and a later talk pays once")
+    SECTION("a fault at any settlement write keeps the crystal and pays nothing")
     {
-        faults.FailOnce(bahamut::map::kSaveCharacterCommandSql);
-        (void)turnIn();
-        CHECK(player.HasQuest(questId));
-        CHECK(player.GetCharVar(bahamut::map::BuildQuestProgVarName(questId)) == 20);
-        CHECK(completedCount(saved()) == 0);
-        CHECK(saved().classExperience.mrd == initialExp);
-        CHECK(held(saved(), bahamut::map::kCharacterItemPackageNormal, hymnId) == 0U);
-        CHECK(learned(saved()) == 0);
-        CHECK(held(saved(), bahamut::map::kCharacterItemPackageKeyItems, soulId) == 1U);
+        for (const std::string_view sql : { bahamut::map::kSaveCharacterClassExperienceSql, bahamut::map::kInsertServerItemSql, bahamut::map::kInsertCompletedQuestStrictSql, bahamut::map::kDeleteCharacterVarsByPrefixSql })
+        {
+            CAPTURE(sql);
+            faults.FailOnce(sql);
+            (void)turnIn();
+            CHECK(player.HasQuest(questId));
+            CHECK(player.GetCharVar(bahamut::map::BuildQuestProgVarName(questId)) == 20);
+            CHECK(completedCount(saved()) == 0);
+            CHECK(saved().classExperience.gla == initialExp);
+            CHECK(held(saved(), bahamut::map::kCharacterItemPackageKeyItems, crystal) == 1U);
+            CHECK(held(saved(), bahamut::map::kCharacterItemPackageNormal, hymnId) == 0U);
+        }
 
         CHECK(turnIn().Succeeded());
         checkPaidOnce();

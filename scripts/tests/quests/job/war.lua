@@ -496,6 +496,10 @@ describe('Pride and Duty', function()
 
             local starter = { actorId = starterId, dead = false, privateArea = nil, prog = 10, x = -1089.02, z = 41.01 }
             starter.isDead = function(self) return self.dead end
+            starter.raise = function(self)
+                rec.ops[#rec.ops + 1] = { tag = 'raise' }
+                self.dead = false
+            end
             starter.getPrivateArea = function(self) return self.privateArea end
             starter.getCharVar = function(self) return self.prog end
             starter.getPos = function(self) return { [0] = self.x, [1] = 56.66, [2] = self.z } end
@@ -713,6 +717,20 @@ describe('Pride and Duty', function()
             w.starter.dead = true
             w.tick(2)
             assertFailed(w, false)
+        end)
+
+        it('raises a starter down when a helper lands the last kill', function()
+            local w = load()
+            w.addHelper()
+            w.tick()
+            w.starter.dead = true
+            for index = 1, 4 do
+                w.kill(index)
+            end
+
+            w.tick(10)
+            assert(#tagged(w, 'raise') == 1 and not w.starter.dead)
+            assert(#tagged(w, 'signal') >= 1 and #tagged(w, 'finished') == 0)
         end)
 
         it('ejects outside the entry circle when the clock runs out', function()

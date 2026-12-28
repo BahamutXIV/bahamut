@@ -52,7 +52,8 @@ describe('side quest client dialogue', function()
 
         -- 33921 is the reward line, 33940 the Thaumaturge class line.
         local lines = { [33921] = 0, [33940] = 0 }
-        for _, packet in ipairs(p.last.clientSends) do
+        for index = 1, #p.last.clientSends do
+            local packet = p.last.clientSends[index]
             if packet.opcode == 0x0139 then
                 local textId = packet.payload[0x2F] + packet.payload[0x30] * 256
                 if lines[textId] then

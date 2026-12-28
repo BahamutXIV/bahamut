@@ -167,6 +167,11 @@ function content.onUpdate(starterPlayer, area)
     end
 
     if elapsed - state.defeatedAt >= settleDelaySeconds then
+        -- CALIBRATION: a starter down at the win is raised for the scene.
+        if starterPlayer:isDead() then
+            starterPlayer:raise()
+        end
+
         content:raiseWithResend(state, 'winSignalledAt', bahamut.instance.outcomes.SimpleContentWar0j101.winSignal, elapsed)
     end
 end

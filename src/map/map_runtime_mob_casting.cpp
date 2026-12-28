@@ -82,6 +82,14 @@ namespace
     return spec;
 }
 
+// Whether a list caster aims the spell at its own side. Only a leaf declares Self:
+// a row's own self target is not yet cast by mobs.
+[[nodiscard]] bool IsCasterSideSpell(const BattleCommandSpec& spec) noexcept
+{
+    return spec.targetPolicy == BattleCommandTargetPolicy::Self ||
+           ResolveBattleCommandTargetPolicy(spec) == BattleCommandTargetPolicy::FriendlyAlive;
+}
+
 } // namespace
 
 bool MapRuntime::TickSelectedThaumaturgeCast(
@@ -484,7 +492,7 @@ bool MapRuntime::TickCasterCast(
     if (state.casting && state.spellListId != 0U)
     {
         const auto spec = MobSpellSpec(battleCommandRegistry_, state.spellId, enemy);
-        if (spec && ResolveBattleCommandTargetPolicy(*spec) == BattleCommandTargetPolicy::FriendlyAlive)
+        if (spec && IsCasterSideSpell(*spec))
         {
             targetFilter.relation = TargetRelation::Friendly;
             if (state.castTarget)
@@ -545,9 +553,9 @@ bool MapRuntime::TickCasterCast(
             {
                 selectedTarget = find.FindSingleTarget(combatTargetActorId, targetFilter);
             }
-            else if (policy == BattleCommandTargetPolicy::FriendlyAlive && spec->statusId != 0U)
+            else if (IsCasterSideSpell(*spec) && spec->statusId != 0U)
             {
-                // A friendly spell that applies a status is support and goes on
+                // A friendly or self spell that applies a status is support and goes on
                 // the caster, unless the status is already up.
                 if (!state.statusEffects.HasActiveStatus(spec->statusId, nowMillis))
                 {
@@ -609,9 +617,7 @@ bool MapRuntime::TickCasterCast(
             const auto spec                = *MobSpellSpec(battleCommandRegistry_, commandId, enemy);
             targetActorId                  = target.actorId;
             targetSessionId                = target.kind == TargetKind::Player ? combatTargetSessionId : 0U;
-            targetFilter.relation          = ResolveBattleCommandTargetPolicy(spec) == BattleCommandTargetPolicy::FriendlyAlive
-                                                 ? TargetRelation::Friendly
-                                                 : TargetRelation::Hostile;
+            targetFilter.relation          = IsCasterSideSpell(spec) ? TargetRelation::Friendly : TargetRelation::Hostile;
             rangeGap                       = BattleCommandRangeGap(state.actorId, state.position, targetActorId, *positionOf(targetActorId));
             state.spellId                  = static_cast<std::uint16_t>(commandId);
             state.spellRange               = spec.range;

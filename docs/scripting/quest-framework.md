@@ -169,6 +169,11 @@ Use separate sections when one phase has more than one visible state. Abandon
 handling restores the offer graphic and clears graphics owned by active
 sections.
 
+A matching section hides the offers on the same actor, marker included. An actor
+that passes `allowChoices` to `applySpawnGraphic` lists offers beside held
+quests, so there a section with no marker leaves the offer marker in place. A turn-in section on
+such an actor must declare `onSpawnGraphic`, or an offer marker covers it.
+
 The offer and section marker declared by `onSpawnGraphic` reaches the client
 only through an actor script's `onSpawn`, which calls
 `bahamut.questDispatch.applySpawnGraphic`. The map runtime calls the hook when actors enter the stream in public zones

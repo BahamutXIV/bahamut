@@ -537,6 +537,8 @@ describe('Eye of the Dragon', function()
     end)
 
     describe('duty content script', function()
+        dofile('scripts/utils/utils.lua')
+
         local starterId = 0x100
         local helperId = 0x200
         local mobBase = 0x4F000001
@@ -796,6 +798,17 @@ describe('Eye of the Dragon', function()
             w.tick()
             assert(#tagged(w, 'raise') == 1, 'a starter down at the win is raised')
             assert(#tagged(w, 'finished') == 0 and #tagged(w, 'phase') == 0, 'a won fight does not fail')
+        end)
+
+        it('raises a starter down when a helper lands the last kill', function()
+            local w = load()
+            w.addHelper()
+            w.tick()
+            w.starter.dead = true
+            w.killAll()
+            w.tick(11)
+            assert(#tagged(w, 'raise') == 1 and not w.starter.dead)
+            assert(#tagged(w, 'signal') >= 1 and #tagged(w, 'finished') == 0)
         end)
 
         it('keeps a win landed at 1795 seconds past the time limit', function()

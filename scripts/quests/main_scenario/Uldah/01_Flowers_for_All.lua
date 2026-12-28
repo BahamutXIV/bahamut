@@ -190,10 +190,7 @@ local function stripDoorOnTrigger(player)
         return
     end
 
-    bahamut.widgets.startTutorial(player)
-    local action = quest:progressEvent('processTtrBlkNml001')
-    bahamut.widgets.endTutorial(player)
-    return action
+    return quest:progressEvent('processTtrBlkNml001')
 end
 
 -- Use the default spawn type for bounces. Sending 0x11 during an event

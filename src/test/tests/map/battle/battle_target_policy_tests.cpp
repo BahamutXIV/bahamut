@@ -134,6 +134,7 @@ TEST_CASE("Leaf scripts declare the action metadata the native catalog reads", "
         { 27347U, { std::nullopt, AoeRelation::Hostile, true } },
         { 27358U, { BattleCommandTargetPolicy::FriendlyAlive, AoeRelation::Hostile, true } },
         { 27100U, { BattleCommandTargetPolicy::Self } },
+        { 29027U, { BattleCommandTargetPolicy::Self } },
         { 27357U, { std::nullopt, AoeRelation::Hostile, true } },
         { 27350U, { std::nullopt, AoeRelation::Hostile, true } },
         { 27307U, { std::nullopt, AoeRelation::Hostile, true } },
@@ -216,6 +217,7 @@ TEST_CASE("Hostile mob spell leaves leave the shared spell catalog unchanged", "
         { 28953U, "actions/spells/thunder_ii" },
         { 28963U, "actions/spells/burn_ii" },
         { 28967U, "actions/spells/frost_ii" },
+        { 28978U, "actions/spells/shock" },
         { 28979U, "actions/spells/shock_ii" },
     };
     std::map<std::uint32_t, BattleCommandSpec> specs;
@@ -240,7 +242,8 @@ TEST_CASE("Hostile mob spell leaves leave the shared spell catalog unchanged", "
         REQUIRE(specs.contains(id));
         CHECK(specs.at(id).scriptName.empty());
         CHECK_FALSE(specs.at(id).targetPolicy.has_value());
-        CHECK(specs.at(id).basePotency == 100U);
+        // Shock carries its raw row potency of 50.
+        CHECK(specs.at(id).basePotency == (id == 28978U ? 50U : 100U));
         CHECK_FALSE(declared.IsRegistered(id));
         CHECK(FindHostileMobSpellScript(id) == route);
     }

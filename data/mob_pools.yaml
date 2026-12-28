@@ -22171,6 +22171,94 @@ pools:
     is_notorious: false
     detection_type: 4
     detection_range: 15
+  # CALIBRATION: class 2200610 and every combat value, on the bile_gnat_1159 pool.
+  blm0j1_guano_gnat:
+    id: 32124949
+    actor_class_id: 2200610
+    current_job: 2
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 96
+    skill_list_id: 96
+    client_class_path: /Chara/Npc/Monster/Fly/FlyStandard
+    is_hostile: true
+    is_notorious: false
+    detection_type: 2
+    detection_range: 15
+  # CALIBRATION: every combat value of the four Pld0j1 enemies.
+  pld0j1_wandering_mage:
+    id: 32124950
+    actor_class_id: 2201808
+    current_job: 22
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 2
+    skill_list_id: 0
+    client_class_path: /Chara/Npc/Monster/Livingdead/LivingdeadThaumaturgePld0j1
+    is_hostile: true
+    is_notorious: false
+    detection_type: 4
+    detection_range: 15
+  pld0j1_wandering_wisp:
+    id: 32124951
+    actor_class_id: 2209905
+    current_job: 2
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 98
+    client_class_path: /Chara/Npc/Monster/WillOTheWisp/WillOTheWispNormalStandard
+    is_hostile: true
+    is_notorious: false
+    detection_type: 4
+    detection_range: 15
+  pld0j1_wandering_soldier:
+    id: 32124952
+    actor_class_id: 2201807
+    current_job: 8
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 97
+    client_class_path: /Chara/Npc/Monster/Livingdead/LivingdeadLancerPld0j1
+    attack_override: 40
+    is_hostile: true
+    is_notorious: false
+    detection_type: 4
+    detection_range: 15
+  pld0j1_wandering_bogy:
+    id: 32124953
+    actor_class_id: 2204318
+    current_job: 2
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 0
+    client_class_path: /Chara/Npc/Monster/Petitghost/PetitghostLesserPld0j1
+    is_hostile: true
+    is_notorious: false
+    detection_type: 4
+    detection_range: 15
   # INFERRED: job-fight candidate classes with these names, with no source tying them to this
   # quest (xivl-client-data:docs/job-quest-combat-display-joins.md). CALIBRATION: every combat
   # value. Empty skill lists because no enemy skill name shows on video.

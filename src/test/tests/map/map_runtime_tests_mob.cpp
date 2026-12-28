@@ -14862,6 +14862,77 @@ TEST_CASE("mob enemy list Cure and Stoneskin land nonzero amounts", "[map][mob][
     CHECK(shield->magnitude > 0U);
 }
 
+// Shock Spikes is a defence: a list caster raises it on itself, never on its foe.
+TEST_CASE("mob enemy list caster puts Shock Spikes on itself", "[map][mob][friendly-spell][map-runtime-mob]")
+{
+    bahamut::test::TestChar characterFixture =
+        bahamut::test::TestChar::Create(MakeCharacter());
+    bahamut::map::ZoneRegistry      zoneRegistry = MakeZoneRegistry();
+    bahamut::lua::LuaHost           host(std::filesystem::current_path() / "scripts");
+    bahamut::map::LuaHostMapRuntime luaRuntime(host);
+    bahamut::map::SeededMapRuntime  runtime(zoneRegistry, luaRuntime);
+    constexpr std::uint32_t         kShockSpikes       = 29027U;
+    constexpr std::uint32_t         kShockSpikesStatus = 223132U;
+    for (const bahamut::map::Spell& row : bahamut::map::LoadSpellList())
+    {
+        REQUIRE(runtime.BattleCommands().Register(row.id, row.battle));
+    }
+    bahamut::map::MobSpellListCatalog spellLists;
+    spellLists.Add(96U, kShockSpikes);
+    runtime.SetMobSpellLists(std::move(spellLists));
+
+    REQUIRE(runtime.ProcessSessionBegin(bahamut::ipc::SessionBegin{ 0x100U, true }).Succeeded());
+    bahamut::map::MapSession* target = runtime.Sessions().GetSession(0x100U);
+    REQUIRE((target != nullptr && target->character.has_value()));
+    const bahamut::map::ZoneInPlan targetZonePlan =
+        bahamut::map::PlanLoginZoneIn(*target, zoneRegistry);
+    REQUIRE((targetZonePlan.Succeeded() && runtime.Players().AddOrMovePlayer(*target, targetZonePlan).Succeeded()));
+    target->character->parameters.hp    = 50000U;
+    target->character->parameters.hpMax = 50000U;
+
+    const std::uint32_t mobActorId =
+        bahamut::map::MakeContentNpcActorId(23001U, 14U);
+    bahamut::map::MobState& mob = runtime.Mobs().GetOrCreate(mobActorId);
+    mob.actorId                 = mobActorId;
+    mob.classId                 = 2200610U;
+    mob.zoneId                  = 23001U;
+    mob.hp = mob.hpMax = 4050U;
+    mob.mp = mob.mpMax     = 1000U;
+    mob.level              = 34U;
+    mob.isCaster           = true;
+    mob.spellListId        = 96U;
+    mob.noAutoAttack       = true;
+    mob.combatDecisionDraw = []
+    {
+        return 0.0;
+    };
+    mob.isHostile = true;
+    mob.position  = target->character->position;
+    mob.position.x += 3.0;
+    mob.homePosition   = mob.position;
+    mob.currentAIState = bahamut::map::MobAIState::Engaged;
+    mob.enmity.AddEnmity(target->ActorId(), 100.0);
+
+    REQUIRE(runtime.TickMobAt(mobActorId, 100U).Succeeded());
+    REQUIRE(mob.casting);
+    REQUIRE(mob.spellId == kShockSpikes);
+    REQUIRE(mob.castTarget);
+    CHECK(mob.castTarget->actorId == mobActorId);
+    const std::uint64_t resolveAt = 100U + std::max<std::uint64_t>(mob.castMs, 100U);
+    REQUIRE(runtime.TickMobAt(mobActorId, resolveAt).Succeeded());
+
+    CHECK_FALSE(mob.casting);
+    CHECK(bahamut::map::FindCombatStatus(mob.statusEffects, kShockSpikesStatus) != nullptr);
+    CHECK(target->statusEffects.Get(bahamut::map::ToEffectId(
+              kShockSpikesStatus - bahamut::map::kCharacterStatusEffectIdBase)) == nullptr);
+
+    // Ready again but still up, it is not recast.
+    mob.spellReadyAt.clear();
+    mob.nextCastMs = 0U;
+    REQUIRE(runtime.TickMobAt(mobActorId, resolveAt + 15000U).Succeeded());
+    CHECK_FALSE(mob.casting);
+}
+
 // A list Fire reaches the foes around its target and never the caster's friends.
 TEST_CASE("mob enemy list area spell hits every foe around its target", "[map][mob][spell][map-runtime-mob]")
 {
@@ -15491,13 +15562,13 @@ TEST_CASE("mob notorious Shadowsear from the catalog deals damage", "[map][mob][
 
 TEST_CASE("mob notorious damage-over-time and Scourge II spells land their status", "[map][mob][spell][map-runtime-mob]")
 {
-    // Burn II, Frost II and Shock II hit and add Burn, Frost or Shock. Scourge II deals no damage.
-    const std::uint32_t spellId  = GENERATE(28963U, 28967U, 28979U, 28593U);
+    // Burn II, Frost II, Shock and Shock II hit and add Burn, Frost or Shock. Scourge II deals no damage.
+    const std::uint32_t spellId  = GENERATE(28963U, 28967U, 28978U, 28979U, 28593U);
     const bool          damages  = spellId != 28593U;
-    const std::uint32_t statusId = spellId == 28963U   ? 223148U
-                                   : spellId == 28967U ? 223149U
-                                   : spellId == 28979U ? 223150U
-                                                       : 223134U;
+    const std::uint32_t statusId = spellId == 28963U                        ? 223148U
+                                   : spellId == 28967U                      ? 223149U
+                                   : spellId == 28978U || spellId == 28979U ? 223150U
+                                                                            : 223134U;
     CAPTURE(spellId);
     bahamut::test::TestChar characterFixture =
         bahamut::test::TestChar::Create(MakeCharacter());
@@ -15585,7 +15656,9 @@ TEST_CASE("mob notorious damage-over-time and Scourge II spells land their statu
     const auto* status = target->statusEffects.Get(
         bahamut::map::ToEffectId(statusId - bahamut::map::kCharacterStatusEffectIdBase));
     REQUIRE(status != nullptr);
-    CHECK(status->magnitude == 10U);
+    // Shock ticks for 4, the rest for 10.
+    const std::uint32_t magnitude = spellId == 28978U ? 4U : 10U;
+    CHECK(status->magnitude == magnitude);
     if (!damages)
     {
         // Magnitude: Scourge lowers magic resistance (modifier 72) by 10.
@@ -15594,10 +15667,10 @@ TEST_CASE("mob notorious damage-over-time and Scourge II spells land their statu
         return;
     }
 
-    // Magnitude: the status pulses 10 damage on its first tick.
-    CHECK(modifier(128U) == 10);
+    // Magnitude: the status pulses that damage on its first tick.
+    CHECK(modifier(128U) == static_cast<std::int32_t>(magnitude));
     REQUIRE(runtime.TickStatusEffectsAt(0x100U, status->appliedAt + 1U).Succeeded());
-    CHECK(target->character->parameters.hp == hpAfterCast - 10U);
+    CHECK(target->character->parameters.hp == hpAfterCast - magnitude);
 }
 
 TEST_CASE("mob generic spell rejects callback before completion output", "[map][mob][combat-completion][map-runtime-mob]")

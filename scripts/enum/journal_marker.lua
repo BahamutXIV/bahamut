@@ -267,6 +267,12 @@ bahamut.journalMarker =
         THIMM = 11120104, -- SEQ_000: Thimm, until his talk flag sets
     },
 
+    hearingVoices =
+    {
+        DUTY_ENTRY = 11223002, -- the duty entry in Western Thanalan
+        YAYAKE = 11223001, -- the report to Yayake
+    },
+
     hereThereBePirates =
     {
         GAGARUNA = 11006108, -- the reward turn-in at Gagaruna
@@ -432,6 +438,13 @@ bahamut.journalMarker =
         SEARCH_POINT = 11001805, -- SEQ_010: the search point in the East Shroud
         TATARU = 11001801, -- SEQ_000: Tataru's offer in the Waking Sands
         TATARU_REPORT = 11001804, -- SEQ_015: the report to Tataru
+    },
+
+    paladinsPledge =
+    {
+        DUTY_ENTRY = 11224002, -- the duty entry in Western Thanalan
+        JENLYNS = 11224001, -- Jenlyns in Ul'dah
+        JENLYNS_REPORT = 11224003, -- the report back to Jenlyns
     },
 
     playingWithFire =

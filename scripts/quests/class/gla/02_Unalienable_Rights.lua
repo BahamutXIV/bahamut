@@ -245,7 +245,11 @@ quest.sections =
 
         [bahamut.zone.ULDAH] =
         {
-            ['Lulutsu'] = { onTrigger = quest:sceneStep('processEvent055', 40, 'lulutsu:reported') },
+            ['Lulutsu'] =
+            {
+                onSpawnGraphic = bahamut.questGraphic.AVAILABLE,
+                onTrigger = quest:sceneStep('processEvent055', 40, 'lulutsu:reported'),
+            },
         },
     },
 

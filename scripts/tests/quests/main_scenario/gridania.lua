@@ -523,6 +523,37 @@ describe('Gridania MSQ chain walkthrough', function()
     -- onStart ends the offer scene before its transition, which is only legal
     -- under the 'coroutineComplete' cause the offer resume carries; the real
     -- offer route proves both against the engine's provenance check.
+    it('keeps Beckon\'s turn-in marker on Miounne over a side quest offer', function()
+        -- Stands on her spawn row, so the zone-in spawns her.
+        local app = bahamut.test.newApplication()
+        local player = app:newPlayer(
+            {
+                zoneId = bahamut.zone.GRIDANIA,
+                x = 55.940,
+                y = 4.000,
+                z = -1196.440,
+                mainSkill = bahamut.classId.LNC,
+                level = 15,
+                quests = { { id = bahamut.quest.mainScenario.BECKON_OF_THE_ELEMENTALS, phase = 0 } },
+            })
+        assert(player:login().succeeded)
+        player:seedCharVar(
+            string.format('Quest[%d]Prog', bahamut.quest.mainScenario.BECKON_OF_THE_ELEMENTALS), 60)
+        local result = player:completeZoneIn()
+        assert(result.succeeded, result.errorName)
+
+        local miounne = app:scriptActorId(bahamut.zone.GRIDANIA, 'Miounne')
+        local icon
+        for index = 1, #result.clientSends do
+            local packet = result.clientSends[index]
+            if packet.opcode == 0x00E3 and packet.sourceId == miounne then
+                icon = packet.payload[1]
+            end
+        end
+
+        assert(icon == bahamut.questGraphic.COMPLETE, 'got ' .. tostring(icon))
+    end)
+
     it('accepts Whispers in the Wood from the production Miounne offer', function()
         local p = bahamut.test.walkthrough.start(
             {

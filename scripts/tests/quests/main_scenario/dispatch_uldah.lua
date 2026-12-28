@@ -360,7 +360,7 @@ local dispatchRows =
                     assert(store[asciliaLesson] == true, 'the mini tutorial latches AsciliaLessonDone')
                 end)
 
-                it('bounces the strip door while a lesson is open, inside the tutorial widget', function()
+                it('bounces the strip door while a lesson is open, without a tutorial widget', function()
                     local quest = loadDispatchQuest(row, { tutorial = true })
                     local owned = mkOwnedQuest(0, {})
                     local player = mkPlayer(owned)
@@ -369,11 +369,10 @@ local dispatchRows =
 
                     assert(delegated[1] == 'processTtrBlkNml001',
                         'the blocked push plays the door dialogue, got ' .. tostring(delegated[1]))
-                    -- The widget frames the route that builds the dialogue action; dispatch
-                    -- performs that action afterwards, which is the order retail shipped.
-                    assert(calls[1] == 'tutorialPacket:9' and calls[2] == 'tutorialPacket:7' and
-                        calls[3] == 'delegateEvent:processTtrBlkNml001',
-                        'the tutorial widget wraps the blocked route, calls: ' .. table.concat(calls, ','))
+                    assert(calls[1] == 'delegateEvent:processTtrBlkNml001',
+                        'the door dialogue comes first, calls: ' .. table.concat(calls, ','))
+                    assert(not list_contains(calls, 'tutorialPacket:7') and not list_contains(calls, 'tutorialPacket:9'),
+                        'the door must not touch tutorial mode, calls: ' .. table.concat(calls, ','))
                     assert(list_contains(calls, 'movePlayerInZone:-22:196:87:nil'),
                         'the answer bounces the player back onto the strip, calls: ' .. table.concat(calls, ','))
                     assert(not list_contains(calls, 'createContentArea:man0u01:SimpleContent30079:Quest/QuestDirectorMan0u001'),

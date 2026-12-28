@@ -67,6 +67,18 @@ INSERT INTO `mob_skill_lists` VALUES (95, 23003); -- attack
 INSERT INTO `mob_skill_lists` VALUES (95, 23005); -- attack
 INSERT INTO `mob_skill_lists` VALUES (95, 23226); -- trap_jaws
 
+-- Skill list 96: blm0j1_guano_gnat. The actions are read from video, the grouping is CALIBRATION.
+INSERT INTO `mob_skill_lists` VALUES (96, 23063); -- shockbreath
+INSERT INTO `mob_skill_lists` VALUES (96, 23064); -- brundleflight
+INSERT INTO `mob_skill_lists` VALUES (96, 23066); -- thunderstrike
+
+-- Skill list 97: pld0j1_wandering_soldier. The action is read from video.
+INSERT INTO `mob_skill_lists` VALUES (97, 23232); -- cloud_of_pestilence
+
+-- Skill list 98: pld0j1_wandering_wisp. CALIBRATION: both actions.
+INSERT INTO `mob_skill_lists` VALUES (98, 23258); -- stellar_flame
+INSERT INTO `mob_skill_lists` VALUES (98, 23260); -- innernova
+
 -- Skill list 5001
 INSERT INTO `mob_skill_lists` VALUES (5001, 23094); -- level_5_petrify
 INSERT INTO `mob_skill_lists` VALUES (5001, 23095); -- aural_vacuum

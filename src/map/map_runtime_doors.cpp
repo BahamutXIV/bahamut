@@ -2,8 +2,8 @@
 #include "map_runtime_internal.h"
 #include "map_runtime_movement.h"
 
-#include "common/logging.h"
-#include "common/protocol/game/s2c/0x00d9_play_bg_animation.h"
+#include "log/log.h"
+#include "protocol/game/s2c/0x00d9_play_bg_animation.h"
 
 #include <algorithm>
 #include <cmath>

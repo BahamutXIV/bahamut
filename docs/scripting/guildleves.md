@@ -877,9 +877,10 @@ count as supplied and are not debited. Paid Retry resets the attempt budget and
 generation while preserving the variant. The next local start has full virtual
 supplies, with no inventory grant or material debit for supplied inputs.
 
-A regional battle run sends these worldMaster lines
+A regional run sends these worldMaster lines
 (`xivl-captures:derived/payload_samples.json`, `party_battle_leve.pcapng`).
-Applying one captured leve to every battle leve is inferred.
+Applying one captured battle leve to every regional leve, field leves included,
+is inferred.
 
 | Moment | Text | Operands |
 | --- | --- | --- |

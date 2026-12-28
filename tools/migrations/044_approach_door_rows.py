@@ -16,7 +16,7 @@ GROUPS = (
     ),
     (143, 201, "Natalan_Gate_", tuple(range(4001, 4010))),
     (157, 311, "Muntuy_Cellars_Door_", tuple(range(3156, 3174))),
-    # 15834 is left as it is until it has been retested live.
+    # 15834 passes one way only whatever its state, so it keeps its old row.
     (174, 405, "Zaharak_Door_", (5841, 5842, 5843, *range(15835, 15841))),
     (176, 412, "Nanawa_Mines_Door_", (2717, 2718, 2719, *range(2722, 2732))),
     (176, 412, "Nanawa_Mines_Door_Entrance_", (2720,)),

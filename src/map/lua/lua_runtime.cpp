@@ -203,6 +203,11 @@ std::shared_ptr<const FerryCatalog> IMapLuaRuntime::GetFerryCatalog() const
     return {};
 }
 
+std::shared_ptr<const ApproachDoorCatalog> IMapLuaRuntime::GetApproachDoorCatalog() const
+{
+    return {};
+}
+
 std::shared_ptr<const MobBehaviorCatalog> IMapLuaRuntime::GetMobBehaviorCatalog() const
 {
     return EmptyMobBehaviorCatalog();

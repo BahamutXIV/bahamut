@@ -63,6 +63,8 @@ add_library(bahamut_map_core STATIC
     map_runtime_event_conditions.cpp
     map_runtime_facades.cpp
     map_runtime_ferry.cpp
+    map_runtime_doors.cpp
+    approach_doors.cpp
     map_runtime_gathering.cpp
     map_runtime_groups.cpp
     map_runtime_guildleves.cpp

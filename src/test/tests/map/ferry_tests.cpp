@@ -1,6 +1,8 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
+#include "actor/script/script_actor_lookup.h"
+#include "actor/script/script_actors.h"
 #include "harness/test_application.h"
 #include "harness/test_player.h"
 #include "lua/lua_host.h"
@@ -172,6 +174,39 @@ std::string DoorAnimation(const std::vector<SubPacket>& sends, const std::uint32
         }
     }
     return {};
+}
+
+std::vector<std::string> DoorAnimations(const std::vector<SubPacket>& sends, const std::uint32_t door)
+{
+    std::vector<std::string> names;
+    for (const auto& packet : sends)
+    {
+        const auto name = DoorAnimation({ packet }, door);
+        if (!name.empty())
+        {
+            names.push_back(name);
+        }
+    }
+    return names;
+}
+
+// Just inside the open radius of the first Nosceatothan deck door, and well outside its hold radius.
+const CharacterPosition kDoorStep{ 10.0, 11.75, -130.0, 0.0 };
+const CharacterPosition kDownDeck{ -20.0, 11.75, -100.0, 0.0 };
+
+void LoadDeckDoors(TestApplication& app)
+{
+    app.Runtime().SetForcedInstanceActorSpawn(bahamut::test::ProductionActorSpawnDefinitions(kDeckZone));
+}
+
+ScriptActorLookup ProductionLookup(TestApplication& app)
+{
+    QueryScriptActors  query;
+    ScriptActorsResult actors = query.GetScriptActors();
+    REQUIRE(actors.Succeeded());
+    ScriptActorLookupBuildResult built = BuildScriptActorLookup(actors.spawns, app.Runtime().Zones());
+    REQUIRE(built.Succeeded());
+    return std::move(built.lookup);
 }
 
 std::uint32_t SteersmanActor(const Leg& leg)
@@ -379,12 +414,22 @@ TEST_CASE("Ferry projects the authored catalog", "[map][lua][ferry]")
     CHECK(catalog->SteersmanActorClassId() == kSteersmanClass);
     CHECK(catalog->DeckZoneId() == kDeckZone);
     REQUIRE(catalog->Routes().size() == 2);
-    CHECK(catalog->IsDeckDoor("Ferry_Door1_Nosceatothan"));
-    CHECK(catalog->IsDeckDoor("Ferry_Door2_Thantonoscea"));
-    CHECK_FALSE(catalog->IsDeckDoor("Ferry_Man_Noceatothan"));
-    CHECK(catalog->DeckDoors().openRadius == 7);
-    CHECK(catalog->DeckDoors().holdRadius == 10);
-    CHECK(catalog->DeckDoors().closeDelayMillis == 2500);
+    const auto doors = lua.GetApproachDoorCatalog();
+    REQUIRE(doors != nullptr);
+    CHECK(doors->scanIntervalMillis == 250);
+    CHECK(doors->settleMillis == 1000);
+    for (const std::string_view id : { "Ferry_Door1_Nosceatothan", "Ferry_Door2_Thantonoscea" })
+    {
+        const auto door = std::find_if(doors->doors.begin(), doors->doors.end(), [id](const ApproachDoorEntry& entry)
+                                       {
+                                           return entry.uniqueId == id;
+                                       });
+        REQUIRE(door != doors->doors.end());
+        CHECK(door->rule.openRadius == 7);
+        CHECK(door->rule.holdRadius == 10);
+        CHECK(door->rule.verticalTolerance == 8);
+        CHECK(door->rule.closeDelayMillis == 2500);
+    }
 
     for (const Leg* leg : { &kGert, &kSylviel })
     {
@@ -735,47 +780,94 @@ TEST_CASE("Ferry deck exit works in the arrival window and without a voyage", "[
 TEST_CASE("Ferry deck doors open for a near passenger and close after the delay", "[map][ferry]")
 {
     TestApplication app;
-    const auto      passenger = Join(app, 0x201, kGert);
+    LoadDeckDoors(app);
+    const auto passenger = Join(app, 0x201, kGert);
     Sail(app, passenger);
     auto&      session  = SessionOf(app, passenger.id);
     auto&      movement = app.Runtime().Movement();
     const auto door     = bahamut::test::ProductionScriptActorId(kDeckZone, "Ferry_Door1_Nosceatothan");
-    TestPlayer player(app, passenger.id);
-    player.SeedStreamedActor(door);
+    TestPlayer(app, passenger.id).SeedStreamedActor(door);
+    const auto told = [&](const std::int64_t at)
+    {
+        movement.TickApproachDoors(at);
+        return DoorAnimations(Drain(app, passenger.id), door);
+    };
 
     // The arrival spot is inside the hold radius and outside the open radius.
-    movement.TickFerryDoors(1000);
-    CHECK(DoorAnimation(Drain(app, passenger.id), door).empty());
-
-    session.character->position = CharacterPosition{ 10.0, 11.75, -130.0, 0.0 };
-    // The scan repeats every 250 ms.
-    movement.TickFerryDoors(1100);
-    CHECK(DoorAnimation(Drain(app, passenger.id), door).empty());
-    movement.TickFerryDoors(1250);
-    CHECK(DoorAnimation(Drain(app, passenger.id), door) == "open");
-    movement.TickFerryDoors(1500);
-    CHECK(DoorAnimation(Drain(app, passenger.id), door).empty());
+    CHECK(told(1000).empty());
+    CHECK(told(3000).empty());
+    // A passenger who has had the door a while hears of it on the first scan inside the radius.
+    session.character->position = kDoorStep;
+    CHECK(told(3100).empty());
+    CHECK(told(3250) == std::vector<std::string>{ "open" });
+    CHECK(told(3500).empty());
 
     // Inside the hold radius the door stays open however long the passenger stays.
     session.character->position = kGert.deck;
-    movement.TickFerryDoors(2000);
-    movement.TickFerryDoors(9000);
-    CHECK(DoorAnimation(Drain(app, passenger.id), door).empty());
+    CHECK(told(4000).empty());
+    CHECK(told(9000).empty());
 
     // Beyond it the door closes once the delay has run.
-    session.character->position = CharacterPosition{ -20.0, 11.75, -100.0, 0.0 };
-    movement.TickFerryDoors(10000);
-    movement.TickFerryDoors(12000);
-    CHECK(DoorAnimation(Drain(app, passenger.id), door).empty());
-    movement.TickFerryDoors(12500);
-    CHECK(DoorAnimation(Drain(app, passenger.id), door) == "clos");
+    session.character->position = kDownDeck;
+    CHECK(told(10000).empty());
+    CHECK(told(12250).empty());
+    CHECK(told(12500) == std::vector<std::string>{ "clos" });
+    CHECK(told(12750).empty());
+}
+
+TEST_CASE("A ferry deck door is not opened in the first second a client has it", "[map][ferry]")
+{
+    TestApplication app;
+    LoadDeckDoors(app);
+    const auto passenger = Join(app, 0x201, kGert);
+    Sail(app, passenger);
+    auto&      session  = SessionOf(app, passenger.id);
+    auto&      movement = app.Runtime().Movement();
+    const auto door     = bahamut::test::ProductionScriptActorId(kDeckZone, "Ferry_Door1_Nosceatothan");
+    TestPlayer(app, passenger.id).SeedStreamedActor(door);
+    const auto told = [&](const std::int64_t at)
+    {
+        movement.TickApproachDoors(at);
+        return DoorAnimations(Drain(app, passenger.id), door);
+    };
+
+    session.character->position = kDoorStep;
+    CHECK(told(1000).empty());
+    CHECK(told(1750).empty());
+    CHECK(told(2000) == std::vector<std::string>{ "open" });
+    CHECK(told(2250).empty());
+
+    // A fresh spawn between two scans is a closed door again, and waits its second too.
+    const auto step = [&](const CharacterPosition& to)
+    {
+        const auto packet = BuildPositionUpdatePacket(
+            passenger.id, static_cast<float>(to.x), static_cast<float>(to.y), static_cast<float>(to.z), 0.0F, 0);
+        REQUIRE(packet);
+        REQUIRE(ProcessClientPacket(app.Runtime(), *packet).Succeeded());
+    };
+    step({ 90.0, 11.75, -130.0, 0.0 });
+    REQUIRE(std::find(session.streamedActorIds.begin(), session.streamedActorIds.end(), door) == session.streamedActorIds.end());
+    step(kDoorStep);
+    REQUIRE(std::find(session.streamedActorIds.begin(), session.streamedActorIds.end(), door) != session.streamedActorIds.end());
+    static_cast<void>(Drain(app, passenger.id));
+    CHECK(told(2500).empty());
+    CHECK(told(3500) == std::vector<std::string>{ "open" });
+
+    // A backward clock step starts the second again and does not mute the door.
+    std::erase(session.streamedActorIds, door);
+    CHECK(told(3750).empty());
+    TestPlayer(app, passenger.id).SeedStreamedActor(door);
+    CHECK(told(9000).empty());
+    CHECK(told(5000).empty());
+    CHECK(told(6000) == std::vector<std::string>{ "open" });
 }
 
 TEST_CASE("Ferry deck doors open for every viewer and again for one that respawns them", "[map][ferry]")
 {
     TestApplication app;
-    const auto      closeBy = Join(app, 0x201, kGert);
-    const auto      distant = Join(app, 0x202, kSylviel);
+    LoadDeckDoors(app);
+    const auto closeBy = Join(app, 0x201, kGert);
+    const auto distant = Join(app, 0x202, kSylviel);
     Sail(app, closeBy);
     Sail(app, distant);
     auto&      movement = app.Runtime().Movement();
@@ -783,23 +875,64 @@ TEST_CASE("Ferry deck doors open for every viewer and again for one that respawn
     TestPlayer(app, closeBy.id).SeedStreamedActor(door);
     TestPlayer(app, distant.id).SeedStreamedActor(door);
 
-    // A door opens for everyone who sees it, however distant they stand.
-    SessionOf(app, closeBy.id).character->position = CharacterPosition{ 10.0, 11.75, -130.0, 0.0 };
-    movement.TickFerryDoors(1000);
+    // A door opens for everyone who has it, outside its radius too.
+    SessionOf(app, closeBy.id).character->position = kDoorStep;
+    SessionOf(app, distant.id).character->position = kDownDeck;
+    movement.TickApproachDoors(1000);
+    movement.TickApproachDoors(2000);
     CHECK(DoorAnimation(Drain(app, closeBy.id), door) == "open");
     CHECK(DoorAnimation(Drain(app, distant.id), door) == "open");
 
     // A client that lost the actor sees it closed, so the open state is sent again once it returns.
     std::erase(SessionOf(app, distant.id).streamedActorIds, door);
-    movement.TickFerryDoors(1500);
+    movement.TickApproachDoors(2500);
     CHECK(DoorAnimation(Drain(app, distant.id), door).empty());
     TestPlayer(app, distant.id).SeedStreamedActor(door);
-    movement.TickFerryDoors(2000);
+    movement.TickApproachDoors(3000);
+    CHECK(DoorAnimation(Drain(app, distant.id), door).empty());
+    movement.TickApproachDoors(4000);
     CHECK(DoorAnimation(Drain(app, distant.id), door) == "open");
     CHECK(DoorAnimation(Drain(app, closeBy.id), door).empty());
+
+    // A client about to drop the door is left alone.
+    std::erase(SessionOf(app, distant.id).streamedActorIds, door);
+    movement.TickApproachDoors(4250);
+    TestPlayer(app, distant.id).SeedStreamedActor(door);
+    SessionOf(app, distant.id).character->position = CharacterPosition{ 80.0, 11.75, -130.0, 0.0 };
+    movement.TickApproachDoors(4500);
+    movement.TickApproachDoors(6000);
+    CHECK(DoorAnimation(Drain(app, distant.id), door).empty());
 }
 
-TEST_CASE("Ferry deck door stays open for a viewer who arrives before its close delay ends", "[map][ferry]")
+TEST_CASE("A link-dead viewer of a ferry deck door is told it closed on return", "[map][ferry]")
+{
+    TestApplication app;
+    LoadDeckDoors(app);
+    const auto passenger = Join(app, 0x201, kGert);
+    Sail(app, passenger);
+    auto&      session  = SessionOf(app, passenger.id);
+    auto&      movement = app.Runtime().Movement();
+    const auto door     = bahamut::test::ProductionScriptActorId(kDeckZone, "Ferry_Door1_Nosceatothan");
+    TestPlayer(app, passenger.id).SeedStreamedActor(door);
+
+    session.character->position = kDoorStep;
+    movement.TickApproachDoors(1000);
+    movement.TickApproachDoors(2000);
+    CHECK(DoorAnimation(Drain(app, passenger.id), door) == "open");
+
+    // With nobody left to open it, the door still counts down and shuts.
+    session.isLinkDead = true;
+    movement.TickApproachDoors(2250);
+    movement.TickApproachDoors(4750);
+    CHECK(DoorAnimation(Drain(app, passenger.id), door).empty());
+
+    session.isLinkDead          = false;
+    session.character->position = kDownDeck;
+    movement.TickApproachDoors(5000);
+    CHECK(DoorAnimation(Drain(app, passenger.id), door) == "clos");
+}
+
+TEST_CASE("Ferry deck doors ignore another floor, private areas and unfinished zone-ins", "[map][ferry]")
 {
     TestApplication app;
     const auto      passenger = Join(app, 0x201, kGert);
@@ -808,22 +941,76 @@ TEST_CASE("Ferry deck door stays open for a viewer who arrives before its close 
     auto&      movement = app.Runtime().Movement();
     const auto door     = bahamut::test::ProductionScriptActorId(kDeckZone, "Ferry_Door1_Nosceatothan");
     TestPlayer(app, passenger.id).SeedStreamedActor(door);
+    const auto told = [&](const std::int64_t at)
+    {
+        movement.TickApproachDoors(at);
+        return DoorAnimations(Drain(app, passenger.id), door);
+    };
 
-    session.character->position = CharacterPosition{ 10.0, 11.75, -130.0, 0.0 };
-    movement.TickFerryDoors(1000);
-    CHECK(DoorAnimation(Drain(app, passenger.id), door) == "open");
+    session.character->position = kDoorStep;
+    // Nothing is resolved until the zone's spawns are loaded, and loading them later is enough.
+    CHECK(told(500).empty());
+    LoadDeckDoors(app);
 
-    // With the deck empty the door still counts down its delay.
-    session.isLinkDead = true;
-    movement.TickFerryDoors(1250);
-    session.isLinkDead          = false;
-    session.character->position = CharacterPosition{ -20.0, 11.75, -100.0, 0.0 };
-    movement.TickFerryDoors(1500);
-    CHECK(DoorAnimation(Drain(app, passenger.id), door) == "open");
-    movement.TickFerryDoors(3500);
-    CHECK(DoorAnimation(Drain(app, passenger.id), door).empty());
-    movement.TickFerryDoors(3750);
-    CHECK(DoorAnimation(Drain(app, passenger.id), door) == "clos");
+    session.character->position.y += 9.0;
+    CHECK(told(1000).empty());
+    CHECK(told(2000).empty());
+
+    session.character->position           = kDoorStep;
+    session.character->currentPrivateArea = "ContentArea";
+    CHECK(told(3000).empty());
+    CHECK(told(4000).empty());
+    session.character->currentPrivateArea.reset();
+
+    session.zoneInComplete = false;
+    CHECK(told(5000).empty());
+    CHECK(told(6000).empty());
+    session.zoneInComplete = true;
+
+    // The client has had the door all along, so it is told on its first eligible scan.
+    CHECK(told(7000) == std::vector<std::string>{ "open" });
+    CHECK(told(8000).empty());
+}
+
+TEST_CASE("The approach door table is refused whole", "[map][ferry]")
+{
+    TestApplication app;
+    const auto      actors = bahamut::test::ProductionActorSpawnDefinitions(kDeckZone);
+    const auto      lookup = ProductionLookup(app);
+
+    const ApproachDoorRule rule{ 7, 10, 8, 2500 };
+    const auto             table = [&](std::vector<ApproachDoorEntry> doors)
+    {
+        return ApproachDoorCatalog{ 250, 1000, std::move(doors) };
+    };
+    const ApproachDoorEntry good{ "Ferry_Door1_Nosceatothan", rule, std::nullopt };
+
+    CHECK(ResolveApproachDoors(table({ good }), lookup, actors).doors.size() == 1);
+    CHECK_FALSE(table({ good, good }).Valid());
+    CHECK_FALSE(table({ { good.uniqueId, { 7, 6, 8, 2500 }, std::nullopt } }).Valid());
+    CHECK_FALSE(table({ { good.uniqueId, { 0, 10, 8, 2500 }, std::nullopt } }).Valid());
+    CHECK_FALSE(table({ { good.uniqueId, { 7, 10, 0, 2500 }, std::nullopt } }).Valid());
+    CHECK_FALSE(table({ { good.uniqueId, { 7, 10, 8, 0 }, std::nullopt } }).Valid());
+    CHECK_FALSE(ApproachDoorCatalog{ 0, 1000, { good } }.Valid());
+    CHECK_FALSE(ApproachDoorCatalog{ 250, 0, { good } }.Valid());
+
+    const auto privateRow = std::find_if(lookup.Entries().begin(), lookup.Entries().end(), [](const ScriptActorLookupEntry& entry)
+                                         {
+                                             return !entry.spawn.privateAreaName.empty() && !entry.spawn.uniqueId.empty();
+                                         });
+    REQUIRE(privateRow != lookup.Entries().end());
+    for (const std::string& bad : { std::string("No_Such_Door"), std::string("Ferry_Man_Noceatothan"), privateRow->spawn.uniqueId })
+    {
+        const auto resolved = ResolveApproachDoors(table({ good, { bad, rule, std::nullopt } }), lookup, actors);
+        CHECK(resolved.doors.empty());
+        CHECK(resolved.rejection == bad);
+    }
+
+    // A door of a zone with no spawns here is left out and the rest still work.
+    const auto partial = ResolveApproachDoors(table({ good, { "Muntuy_Cellars_Door_3161", rule, std::nullopt } }), lookup, actors);
+    CHECK(partial.rejection.empty());
+    CHECK(partial.doors.size() == 1);
+    CHECK(partial.skippedZones == std::vector<std::uint32_t>{ 157 });
 }
 
 TEST_CASE("Ferry retries a busy passenger until the event ends", "[map][ferry]")

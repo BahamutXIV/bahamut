@@ -371,11 +371,17 @@ in for a viewer who arrives mid-cycle: an offset, zero included, sends the
 client's scheduler call with the clip name and offset instead of the plain
 animation, and `plainFirst` sends the plain animation before it. No offset sends
 the plain animation alone. Ship ports send the call alone. Route-land objects
-send both. The deck doors listed under `deckDoors` in `scripts/data/ferry.lua`
-need no script: native code plays `open` when any
-passenger on the deck comes within the open radius and `clos` once none remains
-within the hold radius for the close delay. Every viewer sees the same state, and
-a viewer who spawns the door while it is open is sent `open`.
+send both.
+
+## Approach doors
+
+The doors listed under `doors` in `scripts/data/approach_doors.lua` need no
+script. Native code plays `open` when a player who has the door comes within its
+open radius and `clos` once none remains within its hold radius for the close
+delay. Everyone who has the door sees the same state, and a viewer who spawns it
+while it is open is sent `open`. The server waits `settleMillis` after a viewer
+first has the door before sending either. A row must name a public six-value
+map-object door, or the whole table is refused.
 
 ## Coordinate travel
 

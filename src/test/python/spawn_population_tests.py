@@ -363,6 +363,39 @@ class IncomingSqlOwnerIntegrationTests(unittest.TestCase):
                 self.assertEqual(by_name[scene]["unknown2"], 0, class_id)
                 self.assertIn("noticeEvent", by_name, class_id)
 
+    def test_aetheryte_parent_and_mining_point_push_circles(self):
+        classes = {row[0]: row for row in _seed_rows("actor_class")}
+        # Class ids, pushCommand notice, circle radius, circle height.
+        expected = (
+            (range(1280061, 1280067), (4, 0), 10.0, None),
+            (range(1200052, 1200058), (6, 0), 3.0, 30.0),
+            (range(1280067, 1280068), (4, 0), 3.0, 10.0),
+        )
+        for class_ids, notice, radius, height in expected:
+            for class_id in class_ids:
+                conditions = json.loads(classes[class_id][4])
+                notices = {
+                    entry["conditionName"]: (entry["unknown1"], entry["unknown2"])
+                    for entry in conditions["noticeEventConditions"]
+                }
+                self.assertEqual(notices.get("pushCommand"), notice, class_id)
+                circles = {
+                    entry["conditionName"]: (
+                        float(entry["radius"]),
+                        float(entry["height"]) if "height" in entry else None,
+                        entry["outwards"],
+                    )
+                    for entry in conditions.get("pushWithCircleEventConditions", [])
+                }
+                self.assertEqual(
+                    circles,
+                    {
+                        "pushCommandIn": (radius, height, "false"),
+                        "pushCommandOut": (radius, height, "true"),
+                    },
+                    class_id,
+                )
+
     def test_invisible_push_trigger_class_starts_disabled(self):
         classes = {row[0]: row for row in _seed_rows("actor_class")}
         trigger = classes[1090008]

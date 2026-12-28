@@ -1654,6 +1654,48 @@ class DirectPopulationTests(unittest.TestCase):
         self.assertEqual(template["pool"], "path_companion")
         self.assertEqual(template["script"], "path_companion")
 
+    def test_ambient_family_pools_carry_a_race_id(self):
+        # Client class folders whose race carries an HP multiplier.
+        families = frozenset(
+            "Bat Dodo Firefly Flower Funguar Goblin Lemming Lizardman Mole Ogre "
+            "Spider Wolf".split()
+        )
+        # Its actor class is unsettled.
+        unsettled = {"sultans_trumpet_1287"}
+        class_paths = {row[0]: row[1] for row in _seed_rows("actor_class")}
+        checked = 0
+        missing = set()
+        for zone in self.data["zones"].values():
+            for spawn in zone.get("spawns", {}).values():
+                template = zone["templates"][spawn["template"]]
+                attributes = template.get("attributes", {})
+                name = template["pool"]
+                pool = self.data["profiles"][name]
+                hp_override = max(
+                    pool.get("hp_override", 0),
+                    spawn.get("hp_override", 0),
+                    attributes.get("hp", 0),
+                )
+                if (
+                    not attributes.get("is_ambient")
+                    or pool.get("is_notorious")
+                    or hp_override > 1
+                ):
+                    continue
+                path = class_paths[pool["actor_class_id"]] or pool.get(
+                    "client_class_path", ""
+                )
+                folders = path.split("/")
+                if "Monster" not in folders:
+                    continue
+                if folders[folders.index("Monster") + 1] not in families:
+                    continue
+                checked += 1
+                if not pool.get("mob_race_id"):
+                    missing.add(name)
+        self.assertGreater(checked, 0)
+        self.assertEqual(sorted(missing - unsettled), [])
+
 
 class ZoneSpawnSeedTests(unittest.TestCase):
     """The per-zone spawns.yaml files and the seeds generated from them."""

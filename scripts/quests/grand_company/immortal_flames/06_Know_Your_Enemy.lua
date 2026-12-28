@@ -144,7 +144,7 @@ end
 quest.onEventStarted = quest:eventStartedWhileValid()
 
 quest.getJournalInformation = function(player)
-    return { 0, 0, 0, 0, 0 }
+    return 0, 0, 0, 0, 0
 end
 
 local function warpToPublicLanding(player)

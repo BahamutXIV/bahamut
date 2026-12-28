@@ -107,5 +107,5 @@
 ---@field onNotice fun(player: BahamutPlayer, activeQuest: BahamutQuestState, target: BahamutActor)
 ---@field onNpcLS fun(player: BahamutPlayer, activeQuest: BahamutQuestState, from: integer, msgStep: integer)
 ---@field onJournalRequest fun(player: BahamutPlayer, activeQuest: BahamutQuestState)
----@field getJournalInformation fun(player: BahamutPlayer, activeQuest: BahamutQuestState): table
----@field getJournalMarkers fun(player: BahamutPlayer, activeQuest: BahamutQuestState): table
+---@field getJournalInformation fun(player: BahamutPlayer, activeQuest: BahamutQuestState): ...integer
+---@field getJournalMarkers fun(player: BahamutPlayer, activeQuest: BahamutQuestState): ...integer

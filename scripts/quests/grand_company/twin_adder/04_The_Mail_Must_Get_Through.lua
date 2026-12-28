@@ -101,6 +101,13 @@ quest.phases =
 
 quest.onEventStarted = quest:eventStartedAtProg(10)
 
+-- Quest item rows: xivl-client-data:docs/grand-company-dialogue-variants.md
+-- (Journal item parameter branches). INFERRED: each value is 1 while the item is held.
+quest.getJournalInformation = function(player)
+    return bahamut.questItems.has(player, bahamut.item.IMPERIAL_LETTER) and 1 or 0,
+        bahamut.questItems.has(player, bahamut.item.MAGITEK_DESIGNS) and 1 or 0
+end
+
 -- Event names and accept answer: xivl-client-scripts:lua/registry.json (Com0g4),
 -- xivl-client-scripts:docs/job-grand-company-event-contracts.md (Com0g4 Start).
 local function fulkeStartOnTrigger(player, npc, activeQuest)

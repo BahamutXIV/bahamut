@@ -462,7 +462,7 @@ TEST_CASE("Natalan gate seed has a six-value door tail", "[map][script-actors]")
         0x04, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC9, 0x00, 0x00, 0x00, 0x0F, 0xA8
     };
     const auto expectedInit = bahamut::map::BuildScriptActorInitParams(
-        "/chara/npc/mapobj/DoorServer", 5900015, expectedTail);
+        "/chara/npc/mapobj/DoorStandard", 5900004, expectedTail);
     REQUIRE(gate->encodedInitParams == expectedInit);
 }
 
@@ -501,12 +501,12 @@ TEST_CASE("Actor spawn definitions build a door server", "[map][script-actors]")
     BAHAMUT_REQUIRE(door.encodedInitParams == expectedInitParams, "door server init params should encode the seven-value door tail");
 }
 
-TEST_CASE("Actor spawn definitions build a Mun Tuy door server", "[map][script-actors]")
+TEST_CASE("Actor spawn definitions build a Mun Tuy door", "[map][script-actors]")
 {
     ScopedFakeDatabase            fake;
     std::array<std::uint32_t, 39> appearance = {};
-    fake.db.enqueueSelect(kActorSpawnColumns, { MakeActorSpawnRow(MakeScriptActorRow(2919, 5900016, "Muntuy_Cellars_Door_3160", 157, "", 0, -968.302, -24.0, -2194.46, 0.0, 0, 0, Cell{}, "/Chara/Npc/MapObj/DoorServer"), 1, 0xFFFFFFFFU, Cell{}, appearance,
-                                                                  /*spawnKind=*/3,
+    fake.db.enqueueSelect(kActorSpawnColumns, { MakeActorSpawnRow(MakeScriptActorRow(2919, 5900004, "Muntuy_Cellars_Door_3160", 157, "", 0, -968.302, -24.0, -2194.46, 0.0, 0, 0, Cell{}, "/Chara/Npc/MapObj/DoorStandard"), 1, 0xFFFFFFFFU, Cell{}, appearance,
+                                                                  /*spawnKind=*/1,
                                                                   /*mapObjLayout=*/311,
                                                                   /*mapObjInstance=*/3160,
                                                                   /*openingActiveTarget=*/0) });
@@ -526,14 +526,14 @@ TEST_CASE("Actor spawn definitions build a Mun Tuy door server", "[map][script-a
     const bahamut::map::ScriptActorSpawnDefinition& door = result.definitions[0];
     const std::vector<std::uint8_t>                 expectedInitParams =
         bahamut::map::BuildScriptActorInitParams(
-            "/chara/npc/mapobj/DoorServer",
-            5900016,
-            bahamut::map::BuildDoorServerInitReturnParams(311, 3160));
+            "/chara/npc/mapobj/DoorStandard",
+            5900004,
+            bahamut::map::BuildDoorStandardInitReturnParams(311, 3160));
 
     BAHAMUT_REQUIRE(door.mapObjectProperties.has_value(), "Mun-Tuy door definition should carry BG-object properties");
     BAHAMUT_REQUIRE(door.mapObjectProperties->layout == 311, "Mun-Tuy door BG layout should come from the spawn row");
     BAHAMUT_REQUIRE(door.mapObjectProperties->instance == 3160, "Mun-Tuy door BG instance should come from the spawn row");
-    BAHAMUT_REQUIRE(door.encodedInitParams == expectedInitParams, "Mun-Tuy door class 5900016 should encode the seven-value door tail");
+    BAHAMUT_REQUIRE(door.encodedInitParams == expectedInitParams, "Mun-Tuy door class 5900004 should encode the six-value door tail");
 }
 
 TEST_CASE("Actor spawn definitions build a map object ship port", "[map][script-actors]")

@@ -440,6 +440,7 @@ messages:
 - {id: 40115, en: You have received the required materials.}
 - {id: 40119, en: <quest> synthesis successful. (<n> of <n>)}
 - {id: 40121, en: All items for <quest> complete!}
+- {id: 40132, en: 'The appraisal of your synthesized items increases by <n>. (Total: <n>)'}
 - {id: 40139, en: Synthesis is canceled.}
 - {id: 40141, en: The item is aglow with a pure white light.}
 - {id: 40142, en: The item is aglow with a radiant yellow light.}

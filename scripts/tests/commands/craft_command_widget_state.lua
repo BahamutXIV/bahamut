@@ -719,6 +719,13 @@ describe('Craft command start-widget state isolation', function()
         env.attentionMessage = function(_player, message, id, produced, goal)
             assert(id == 120007 and goal == 2, 'progress must retain the exact selected variant goal')
             table.insert(rec.creditMessages, { message = message, produced = produced, goal = goal })
+            table.insert(rec.actionOrder, 'progress')
+        end
+        rec.toasts = {}
+        player.sendUserData = function(_self, channel, _source, sender, textId, increment, total)
+            assert(channel == 'attention' and sender == '')
+            table.insert(rec.toasts, { textId = textId, increment = increment, total = total })
+            table.insert(rec.actionOrder, 'toast')
         end
         player.getLocalGuildleveCraftResults = function(_self, id)
             assert(id == 120007)
@@ -735,6 +742,7 @@ describe('Craft command start-widget state isolation', function()
                 objectiveComplete = quantity >= attempt.objectiveQuantity,
                 appraisalHeld = rec.appraisal and rec.appraisal.held,
                 appraisalRating = rec.appraisal and rec.appraisal.rating,
+                appraisalIncrement = rec.appraisal and rec.appraisal.increment,
                 plannedRewardQuantity = rec.appraisal and rec.appraisal.planned,
             }
         end
@@ -854,13 +862,13 @@ describe('Craft command start-widget state isolation', function()
 
         local recipe
         for _, quantity in ipairs({ 1, 3 }) do
-            -- Held: native appraisal is not ready, so no rating text is sent.
-            -- Ready: the native owner supplies the typed rating; this spec checks
-            -- only its presentation. The journal formula vectors own the
-            -- quality-184.99 derivation of rating 36.
+            -- Held: native appraisal is not ready, so no appraisal line is sent.
+            -- Ready: the native owner supplies the typed increment and total; this
+            -- spec checks only their presentation.
             rec.appraisal = quantity == 1 and { held = true, rating = 0, planned = 0 } or
-                { held = false, rating = 36, planned = 2 }
+                { held = false, increment = 20, rating = 28, planned = 2 }
             local textsBefore = #rec.textMessages
+            local toastsBefore = #rec.toasts
             recipe =
             {
                 id = quantity == 1 and 17 or 18,
@@ -899,16 +907,25 @@ describe('Craft command start-widget state isolation', function()
                 credit.message == (quantity == 1 and bahamut.gameMessage.CRAFT_QUEST_PROGRESS or
                     bahamut.gameMessage.CRAFT_QUEST_ITEMS_COMPLETE),
                 'native one-unit progress and three-unit completion must reach the actual caller')
+            assert(#rec.textMessages == textsBefore, 'no server-written appraisal text')
             if quantity == 1 then
-                assert(#rec.textMessages == textsBefore,
-                    'a held appraisal must not send a rating message')
+                assert(#rec.toasts == toastsBefore, 'a held appraisal must not send the appraisal toast')
             else
-                assert(#rec.textMessages == textsBefore + 1,
-                    'a ready appraisal must send exactly one rating message')
-                local sent = rec.textCalls[#rec.textCalls]
-                assert(sent.messageType == env.bahamut.messageType.SYSTEM and sent.sender == '' and
-                    sent.message == 'Local leve performance rating: 36. Projected reward quantity: 2.',
-                    'the rating-36 message must carry the typed native rating and planned quantity verbatim')
+                assert(#rec.toasts == toastsBefore + 1, 'a ready appraisal must send one toast')
+                local toast = rec.toasts[#rec.toasts]
+                assert(toast.textId == bahamut.gameMessage.LEVE_APPRAISAL_INCREASE and
+                    toast.increment == 20 and toast.total == 28)
+                local count = #rec.actionOrder
+                local order = rec.actionOrder
+                local found
+                for index = 1, count - 2 do
+                    if order[index] == 'toast' and
+                        order[index + 1] == bahamut.gameMessage.LEVE_APPRAISAL_INCREASE and
+                        order[index + 2] == 'progress' then
+                        found = true
+                    end
+                end
+                assert(found, 'the toast and line must precede the progress message')
             end
         end
 
@@ -918,7 +935,7 @@ describe('Craft command start-widget state isolation', function()
             'each selected craft must consume its own local reservation, never a normal save')
 
         rec.hqSubstitute = true
-        local textsBeforeAbsent = #rec.textMessages
+        local toastsBeforeAbsent = #rec.toasts
         assert(command.startCrafting(player, 'commandactor', 'craftJudge', 1,
                 recipe, attempt, 100, 123.5, 0,
                 {
@@ -946,8 +963,8 @@ describe('Craft command start-widget state isolation', function()
                 }) == true,
             'both HQ replacements must be debited alongside an NQ placement')
         rec.hqSubstitute = false
-        assert(#rec.textMessages == textsBeforeAbsent,
-            'absent appraisal fields must not send a rating message')
+        assert(#rec.toasts == toastsBeforeAbsent,
+            'absent appraisal fields must not send the appraisal toast')
 
         rec.expectFraction = false
         env.getStaticActor = function() return 'craftJudge' end

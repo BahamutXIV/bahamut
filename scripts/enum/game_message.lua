@@ -448,6 +448,7 @@ bahamut.gameMessage =
     M40_HAVE_RECEIVED_REQUIRED_MATERIALS                      = 40115, -- "You have received the required materials."
     CRAFT_QUEST_PROGRESS                                      = 40119, -- "<quest> synthesis successful. (<n> of <n>)"
     CRAFT_QUEST_ITEMS_COMPLETE                                = 40121, -- "All items for <quest> complete!"
+    LEVE_APPRAISAL_INCREASE                                   = 40132, -- "The appraisal of your synthesized items increases by..."
     M40_SYNTHESIS_CANCELED                                    = 40139, -- "Synthesis is canceled."
     M40_ITEM_AGLOW_PURE_WHITE_LIGHT                           = 40141, -- "The item is aglow with a pure white light."
     M40_ITEM_AGLOW_RADIANT_YELLOW_LIGHT                       = 40142, -- "The item is aglow with a radiant yellow light."

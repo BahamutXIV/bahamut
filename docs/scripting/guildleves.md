@@ -877,6 +877,13 @@ count as supplied and are not debited. Paid Retry resets the attempt budget and
 generation while preserving the variant. The next local start has full virtual
 supplies, with no inventory grant or material debit for supplied inputs.
 
+After a credited local craft whose appraisal is saved, the map sends worldMaster
+40132 with that craft's increment and the running total, as a toast and then a
+log line, ahead of progress line 40119 or 40121
+(`xivl-captures:derived/payload_samples.json`, `local_leve_complete.pcapng`).
+The log line is inferred from the toast and line pattern. A held appraisal sends
+neither.
+
 CALIBRATION: picking a local Guildleve in Requested Items mode sends `CraftJudge.confirmLeve`
 with the leve, variant, objective item, items produced by the current attempt
 generation, attempts remaining, 1 and 0. The produced count shows as "Items

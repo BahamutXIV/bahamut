@@ -943,7 +943,7 @@ describe('side quest declared rewards', function()
             name = 'Rustproof',
             id = 110756,
             path = 'scripts/quests/side/Rustproof.lua',
-            zone = bahamut.zone.ULDAH_209,
+            zone = bahamut.zone.EASTERN_THANALAN,
             start = 1,
             turnIn = { 'Papala', 'processEvent_010' },
             reward = { exp = 1980, gil = 13000 },
@@ -973,7 +973,7 @@ describe('side quest declared rewards', function()
             name = 'Sanguine Studies',
             id = 110754,
             path = 'scripts/quests/side/Sanguine_Studies.lua',
-            zone = bahamut.zone.ULDAH_209,
+            zone = bahamut.zone.EASTERN_THANALAN,
             start = 1,
             turnIn = { 'Papala', 'processEvent010' },
             reward =

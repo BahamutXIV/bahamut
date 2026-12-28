@@ -29,6 +29,24 @@ using bahamut::protocol::MapServerOpcode;
 using bahamut::test::TestApplication;
 using bahamut::test::TestPlayer;
 
+class ActiveMapSettingsScope
+{
+public:
+    ActiveMapSettingsScope()
+    : previous_(ActiveMapSettings())
+    {
+        SetActiveMapSettings(MapSettings{});
+    }
+
+    ~ActiveMapSettingsScope()
+    {
+        SetActiveMapSettings(previous_);
+    }
+
+private:
+    MapSettings previous_;
+};
+
 ScriptActorSpawnDefinition Door(const std::uint32_t zoneId, const std::string_view uniqueId)
 {
     const auto actors = bahamut::test::ProductionActorSpawnDefinitions(zoneId);
@@ -103,11 +121,12 @@ Walker Enter(TestApplication& app, const std::uint32_t zoneId, const ScriptActor
 
 TEST_CASE("Every approach door row resolves", "[map][approach-door]")
 {
-    TestApplication       app;
-    bahamut::lua::LuaHost host;
-    MapLuaRuntime         lua(host, std::filesystem::path(BAHAMUT_SOURCE_DIR) / "scripts", MapSettings{});
-    REQUIRE(lua.Load().Succeeded());
-    const auto catalog = lua.GetApproachDoorCatalog();
+    TestApplication        app;
+    ActiveMapSettingsScope settings;
+    bahamut::lua::LuaHost  host{ std::filesystem::current_path() / "scripts" };
+    REQUIRE(host.StartupSucceeded());
+    LuaHostMapRuntime lua{ host };
+    const auto        catalog = lua.GetApproachDoorCatalog();
     REQUIRE(catalog != nullptr);
 
     QueryScriptActors  query;

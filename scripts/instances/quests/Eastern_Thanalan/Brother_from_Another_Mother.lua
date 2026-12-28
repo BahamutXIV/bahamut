@@ -49,8 +49,8 @@ local entryLines =
 }
 
 local function failDuty(state, area, player, eject, left)
-    -- A run already past the fight keeps its journal.
-    if player:getCharVar('Quest[' .. questId .. ']Prog') == 10 then
+    -- A won run keeps its journal: a settlement whose reply was lost has already removed the quest.
+    if state.defeatedAt == nil and player:getCharVar('Quest[' .. questId .. ']Prog') == 10 then
         area:setQuestPhase(questActorId, retryPhase)
     end
 

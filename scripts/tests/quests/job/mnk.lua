@@ -326,6 +326,40 @@ describe('Brother from Another Mother', function()
         end)
     end
 
+    for _, prog in ipairs({ 60, 70 }) do
+        it('keeps Gagaruna\'s marker for Two Sides at Prog ' .. prog, function()
+            local twoSides = bahamut.quest.class.pugilist.TWO_SIDES_TO_EVERY_CHIP
+            -- The spec state registers no quests, so both claimants of the talk are loaded here.
+            bahamut.questDispatch.reset()
+            for _, path in ipairs(
+                {
+                    'scripts/quests/class/pgl/03_Two_Sides_to_Every_Chip.lua',
+                    'scripts/quests/job/mnk/01_Brother_from_Another_Mother.lua',
+                }) do
+                assert(loadfile(path))()
+            end
+
+            local held = { [questId] = 0, [twoSides] = prog }
+            local player =
+            {
+                getZoneId = function() return uldah end,
+                hasQuest = function(_, id) return held[id] ~= nil end,
+                hasCompletedQuest = function(_, id) return id == houseAlwaysWins or id == pirates end,
+                getQuest = function(_, id)
+                    return held[id] and { getPhase = function() return held[id] end } or nil
+                end,
+                getCharVar = function(_, name)
+                    return tonumber(name:match('%d+')) == twoSides and prog or 0
+                end,
+            }
+            local sent = {}
+            local npc = { setQuestGraphic = function(_, _, graphic) sent[#sent + 1] = graphic end }
+            bahamut.questDispatch.applySpawnGraphic(player, npc, 'Gagaruna', false, true)
+            assert(#sent == 1 and sent[1] == bahamut.questGraphic.AVAILABLE,
+                'sent ' .. table.concat(sent, ','))
+        end)
+    end
+
     it('refuses the entry on another class', function()
         local p = start(thanalan, 10)
         chat(p, '!setjob lancer')

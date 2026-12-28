@@ -693,13 +693,16 @@ describe('Culture Shock walkthrough', function()
         p:assertQuestEnpc(questId, bahamut.enpcClass.GAGARUNA, bahamut.questIcon.MAP)
     end)
 
-    -- Both quests claim Gagaruna, so he asks which to talk about and neither plays unprompted.
+    -- The canvass waits while a Pugilist quest is held, and the Pugilist step waits for a Pugilist.
     it('leaves Gagaruna to a held Here There Be Pirates', function()
         local pirates = bahamut.quest.class.pugilist.HERE_THERE_BE_PIRATES
         local p = newWalk(bahamut.zone.ULDAH, 30, { { id = questId, phase = 0 }, { id = pirates, phase = 90 } })
         p.player:seedCharVar('Quest[' .. questId .. ']Prog', 0)
         p.player:seedCharVar('Quest[' .. pirates .. ']Prog', 90)
-        talkTo(p, bahamut.zone.ULDAH, 'Gagaruna'):expectNoDelegatedEvent('processEvent020')
+        talkTo(p, bahamut.zone.ULDAH, 'Gagaruna'):expectDelegatedEvent('defaultTalkWithGagaruna_001')
+        p:expectNoDelegatedEvent('processEvent020')
+        local ok = pcall(p.expectEventFn, p, 'switchEvent')
+        assert(not ok, 'no topic menu opens')
         assertStep(p, questId, 0)
     end)
 

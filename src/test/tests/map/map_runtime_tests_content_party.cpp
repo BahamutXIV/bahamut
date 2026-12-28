@@ -1,3 +1,4 @@
+#include "common/db/fake_database.h"
 #include "fixtures/map_engine_test_access.h"
 #include "harness/character_interface_database.h"
 #include "harness/event_packet_harness.h"
@@ -26,6 +27,7 @@
 #include "protocol/game/support/lua_params.h"
 #include "protocol/opcodes.h"
 #include "protocol/sub_packet.h"
+#include "quest_journal.h"
 #include "session_lifecycle.h"
 #include "zone/zone_in_dispatch.h"
 
@@ -4155,6 +4157,85 @@ TEST_CASE("The imps engage a helper who walks into sight", "[map][content][lua][
     party.Session(kSecond).character->position.z = -158.0F;
     party.Runtime().TickContentUpdate(party.Now());
     CHECK(engaged() == 3);
+}
+
+namespace
+{
+
+// Commits the transaction that inserted a completed quest, then loses its reply.
+class LostSettlementReplyDatabase final : public bahamut::db::Database
+{
+public:
+    std::unique_ptr<bahamut::db::ResultSet> Execute(const std::string& sql, const std::vector<bahamut::db::BoundValue>& params) override
+    {
+        completionSeen_ = completionSeen_ || sql == bahamut::map::kInsertCompletedQuestStrictSql;
+        auto result     = production_.Execute(sql, params);
+        if (sql == "COMMIT" && completionSeen_ && !lost_)
+        {
+            lost_ = true;
+            bahamut::db::detail::SetLastErrorNumber(2013);
+            return nullptr;
+        }
+        return result;
+    }
+
+    std::string GetVersion() override
+    {
+        return production_.GetVersion();
+    }
+
+    std::string GetDriverVersion() override
+    {
+        return production_.GetDriverVersion();
+    }
+
+    [[nodiscard]] bool Lost() const
+    {
+        return lost_;
+    }
+
+private:
+    bahamut::db::Database& production_     = bahamut::db::GetDatabase();
+    bool                   completionSeen_ = false;
+    bool                   lost_           = false;
+};
+
+} // namespace
+
+TEST_CASE("Brother from Another Mother returns the party when the settlement reply is lost", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ ImpsLeader(), { kSecond } }, kImps);
+    REQUIRE(bahamut::map::SetCharacterVar(kLeader, kImps.progVar, kImps.progress, 0).Succeeded());
+    party.SyncParty({ kLeader, kSecond });
+    party.EnterParty({ kSecond });
+
+    const std::vector<std::uint32_t> mobIds = BattleNpcIds(party);
+    REQUIRE(mobIds.size() == 3);
+    party.Runtime().TickContentUpdate(party.Now());
+    for (const std::uint32_t mobId : mobIds)
+    {
+        REQUIRE(party.Runtime().DamageMob(mobId, kSecond, 100000).Succeeded());
+    }
+    party.AwaitWin();
+
+    REQUIRE(party.Player(kLeader).AdvanceEventTime(5.0).succeeded);
+    const std::uint32_t director = party.Player(kLeader).FindDirector(kImps.director);
+    REQUIRE(director != 0);
+    REQUIRE(party.Player(kLeader).StartEvent(director, "noticeEvent", 5).succeeded);
+    REQUIRE(party.Player(kLeader).UpdateEvent(director, 5).succeeded);
+    REQUIRE(party.Player(kLeader).UpdateEvent(director, 5).succeeded);
+
+    LostSettlementReplyDatabase                 faults;
+    bahamut::db::testing::ScopedDatabaseInstall install(&faults);
+    CHECK_FALSE(party.Player(kLeader).UpdateEvent(director, 5).succeeded);
+    REQUIRE(faults.Lost());
+
+    for (int tick = 0; tick < 70; ++tick)
+    {
+        party.Runtime().TickContentUpdate(party.Now());
+    }
+    CHECK_FALSE(party.Session(kLeader).character->currentPrivateArea.has_value());
+    CHECK_FALSE(party.Session(kSecond).character->currentPrivateArea.has_value());
 }
 
 TEST_CASE("Brother from Another Mother pays only the leader when a helper lands the kills", "[map][content][lua][database][party][map-runtime-content-party]")

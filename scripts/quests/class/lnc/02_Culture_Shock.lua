@@ -172,7 +172,11 @@ quest.sections =
 
         [bahamut.zone.ULDAH] =
         {
-            ['Gagaruna'] = { onTrigger = quest:sceneStep('processEvent020', 10, 'gagaruna:canvassed') },
+            ['Gagaruna'] =
+            {
+                onSpawnGraphic = bahamut.questGraphic.AVAILABLE,
+                onTrigger = quest:sceneStep('processEvent020', 10, 'gagaruna:canvassed'),
+            },
         },
     },
 

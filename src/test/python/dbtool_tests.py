@@ -2188,13 +2188,14 @@ class DbToolTests(unittest.TestCase):
         module.migrate(cursor, None)
         self.assertFalse(module.needs_to_run(cursor))
         module.migrate(cursor, None)
-        self.assertEqual(cursor.updates, 11)
+        self.assertEqual(cursor.updates, 12)
 
         # The migrated values are the fresh seed's.
         sql = (REPO_ROOT / "sql" / "actor_class.sql").read_text(encoding="utf-8")
         for name, class_ids, conditions in (
             ("RADIUS_10", module.AETHERYTE_IDS, module.AETHERYTE_CONDITIONS),
             ("RADIUS_3_HEIGHT_30", module.MINING_IDS, module.MINING_CONDITIONS),
+            ("RADIUS_3_HEIGHT_10", module.CHILD_IDS, module.CHILD_CONDITIONS),
         ):
             variable = f"@TALK_NOTICE_PUSH_COMMAND_{name}"
             self.assertIn(f"SET {variable} = '{conditions}';", sql)

@@ -1,4 +1,4 @@
-"""Widen the aetheryte push circles and tighten the mining point circles.
+"""Set the aetheryte and mining point push circles.
 
 Each value is the matching sql/actor_class.sql set.
 """
@@ -28,9 +28,22 @@ MINING_CONDITIONS = (
     '"conditionName":"pushCommandOut"}]}'
 )
 
+CHILD_IDS = (1280067,)
+CHILD_CONDITIONS = (
+    '{"talkEventConditions":[{"unknown1":4,"unknown2":0,"conditionName":"talkDefault"}],'
+    '"noticeEventConditions":[{"unknown1":4,"unknown2":0,"conditionName":"pushCommand"},'
+    '{"unknown1":0,"unknown2":1,"conditionName":"noticeEvent"}],'
+    '"pushWithCircleEventConditions":['
+    '{"radius":"3.0","height":"10.0","outwards":"false","silent":"true",'
+    '"conditionName":"pushCommandIn"},'
+    '{"radius":"3.0","height":"10.0","outwards":"true","silent":"true",'
+    '"conditionName":"pushCommandOut"}]}'
+)
+
 ROWS = (
     (AETHERYTE_IDS, AETHERYTE_CONDITIONS),
     (MINING_IDS, MINING_CONDITIONS),
+    (CHILD_IDS, CHILD_CONDITIONS),
 )
 
 

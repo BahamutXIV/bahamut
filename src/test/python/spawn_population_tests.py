@@ -369,6 +369,7 @@ class IncomingSqlOwnerIntegrationTests(unittest.TestCase):
         expected = (
             (range(1280061, 1280067), (4, 0), 10.0, None),
             (range(1200052, 1200058), (6, 0), 3.0, 30.0),
+            (range(1280067, 1280068), (4, 0), 3.0, 10.0),
         )
         for class_ids, notice, radius, height in expected:
             for class_id in class_ids:

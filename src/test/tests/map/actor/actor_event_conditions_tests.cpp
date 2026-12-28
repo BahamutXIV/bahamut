@@ -153,7 +153,7 @@ TEST_CASE("Seeded aetheryte and mining point circles reach the wire", "[map][act
         float         height;
     };
 
-    for (const Expected& expected : { Expected{ 1280061, 10.0F, 10.0F }, Expected{ 1200052, 3.0F, 30.0F } })
+    for (const Expected& expected : { Expected{ 1280061, 10.0F, 10.0F }, Expected{ 1200052, 3.0F, 30.0F }, Expected{ 1280067, 3.0F, 10.0F } })
     {
         CAPTURE(expected.actorClassId);
         const auto parsed = bahamut::map::ParseActorEventConditions(SeededEventConditions(expected.actorClassId));

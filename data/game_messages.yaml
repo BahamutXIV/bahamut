@@ -356,6 +356,7 @@ messages:
 - {id: 33806, en: You party has exceeded the limit for arcanima items.}
 - {id: 33807, en: Your party has exceeded the limit for traps.}
 - {id: 33809, en: Your party has exceeded the limit for traps.}
+- {id: 33921, en: <name> gains <n> experience points.}
 - {id: 33943, en: Attribute point allotment applied.}
 - {id: 33944, en: Current class attribute points reset.}
 - {id: 34101, en: 'Teleporting to <place>... Animacost: <n> of <n>'}

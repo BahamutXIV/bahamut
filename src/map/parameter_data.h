@@ -139,15 +139,17 @@ enum class PlayerExperienceError
 // One active-class EXP award computed without changing the character.
 struct PendingPlayerExperience
 {
-    ClassId                     classId    = kNoClassId;
-    std::int16_t                priorLevel = 1;
-    std::uint32_t               gain       = 0;
-    SkillLevelUpResult          levelUp;
-    bool                        leveledUp      = false;
-    std::uint16_t               newLevel       = 0;
-    std::uint32_t               newSkillPoint  = 0;
-    std::uint32_t               restedConsumed = 0;
-    std::uint32_t               bonusPercent   = 0;
+    ClassId            classId    = kNoClassId;
+    std::int16_t       priorLevel = 1;
+    std::uint32_t      gain       = 0;
+    SkillLevelUpResult levelUp;
+    bool               leveledUp      = false;
+    std::uint16_t      newLevel       = 0;
+    std::uint32_t      newSkillPoint  = 0;
+    std::uint32_t      restedConsumed = 0;
+    std::uint32_t      bonusPercent   = 0;
+    // A quest, levequest or Behest reward, which prints its own EXP line.
+    bool                        reward = false;
     CharacterExperienceProgress progress;
 };
 

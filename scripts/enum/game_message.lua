@@ -364,6 +364,7 @@ bahamut.gameMessage =
     M33_PARTY_HAS_EXCEEDED_LIMIT_ARCANIMA                     = 33806, -- "You party has exceeded the limit for arcanima items."
     M33_PARTY_HAS_EXCEEDED_LIMIT_TRAPS_33807                  = 33807, -- "Your party has exceeded the limit for traps."
     M33_PARTY_HAS_EXCEEDED_LIMIT_TRAPS_33809                  = 33809, -- "Your party has exceeded the limit for traps."
+    REWARD_EXPERIENCE_EARNED                                  = 33921, -- "<name> gains <n> experience points."
     M33_ATTRIBUTE_POINT_ALLOTMENT_APPLIED                     = 33943, -- "Attribute point allotment applied."
     M33_CURRENT_CLASS_ATTRIBUTE_POINTS_RESET                  = 33944, -- "Current class attribute points reset."
     TELEPORT_CONFIRM                                          = 34101, -- "Teleporting to <place>... Animacost: <n> of <n>"

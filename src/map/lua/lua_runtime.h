@@ -1142,6 +1142,7 @@ struct MapLuaRuntimeAction
     std::int32_t  counterAmount  = 0;
     std::uint16_t counterValue   = 0;
     std::uint32_t expAmount      = 0;
+    bool          expReward      = false;
     // Set for synthesis and gathering awards only.
     RestedActivity restedActivity;
     std::string    synthesisToken;

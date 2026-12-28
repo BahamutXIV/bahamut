@@ -862,7 +862,8 @@ void AppendMobCombatExit(
     ClassId                           classId,
     std::uint32_t                     expGained,
     std::uint32_t                     bonusPercent,
-    std::uint32_t                     earnerActorId);
+    std::uint32_t                     earnerActorId,
+    bool                              reward);
 [[nodiscard]] bool AppendExpLevelUpProperty(
     std::vector<protocol::SubPacket>& sends,
     std::uint32_t                     actorId,

@@ -758,6 +758,7 @@ void MapRuntime::PayGuildleveHelperShare(MapContentAreaState& area, const MapDir
     status.characterId       = member.character->id;
     MapLuaRuntimeAction action;
     action.expAmount            = reward.exp;
+    action.expReward            = true;
     InventorySaveResult outcome = InventorySaveResult::NotSaved;
     MapRuntimeResult    paid;
     if (!ApplyLuaPlayerAddExp(paid, status, action, operations, &outcome) || outcome != InventorySaveResult::Saved)
@@ -2630,6 +2631,7 @@ MapLuaGuildleveRewardHandler MapRuntime::MakeGuildleveRewardHandlerForSession(
         status.characterId       = actorId;
         MapLuaRuntimeAction action;
         action.expAmount                            = quote.rewardExp;
+        action.expReward                            = true;
         InventorySaveResult              resultCode = InventorySaveResult::NotSaved;
         MapRuntimeResult                 claimed;
         std::vector<protocol::SubPacket> inventorySends;

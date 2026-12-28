@@ -967,8 +967,9 @@ TEST_CASE("Ferry deck doors ignore another floor, private areas and unfinished z
     CHECK(told(6000).empty());
     session.zoneInComplete = true;
 
-    CHECK(told(7000).empty());
-    CHECK(told(8000) == std::vector<std::string>{ "open" });
+    // The client has had the door all along, so it is told on its first eligible scan.
+    CHECK(told(7000) == std::vector<std::string>{ "open" });
+    CHECK(told(8000).empty());
 }
 
 TEST_CASE("The approach door table is refused whole", "[map][ferry]")

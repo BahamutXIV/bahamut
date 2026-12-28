@@ -433,6 +433,13 @@ bahamut.journalMarker =
         TATARU_REPORT = 11001804, -- SEQ_015: the report to Tataru
     },
 
+    paladinsPledge =
+    {
+        DUTY_ENTRY = 11224002, -- the duty entry in Western Thanalan
+        JENLYNS = 11224001, -- Jenlyns in Ul'dah
+        JENLYNS_REPORT = 11224003, -- the report back to Jenlyns
+    },
+
     playingWithFire =
     {
         HEARTH_1 = 11065501, -- SEQ_000: first extinguished hearth (xivl-client-data:manifests/tables.json quest_marker.csv row 11065501)

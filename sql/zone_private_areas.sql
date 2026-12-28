@@ -135,3 +135,4 @@ INSERT INTO `zone_private_areas` VALUES (93, @ZONE_EASTERN_LA_NOSCEA, '/Area/Pri
 INSERT INTO `zone_private_areas` VALUES (94, @ZONE_SAILORS_WARD, '/Area/PrivateArea/PrivateAreaMasterPast', 'PrivateAreaMasterPast', 1, 59, 0, 0);
 INSERT INTO `zone_private_areas` VALUES (95, @ZONE_WESTERN_THANALAN, '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent', 'SimpleContentWar0j101', 1, 68, 68, 25);
 INSERT INTO `zone_private_areas` VALUES (96, @ZONE_WESTERN_THANALAN, '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent', 'SimpleContentBlm0j101', 1, 68, 68, 25);
+INSERT INTO `zone_private_areas` VALUES (97, @ZONE_WESTERN_THANALAN, '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent', 'SimpleContentPld0j101', 1, 68, 68, 25);

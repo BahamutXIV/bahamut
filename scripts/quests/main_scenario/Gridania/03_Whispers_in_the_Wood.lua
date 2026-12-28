@@ -507,7 +507,11 @@ quest.sections =
 
         [bahamut.zone.GRIDANIA] =
         {
-            ['Miounne'] = quest:progressEvent('processEventComplete'),
+            ['Miounne'] =
+            {
+                onSpawnGraphic = bahamut.questGraphic.COMPLETE,
+                onTrigger = quest:progressEvent('processEventComplete'),
+            },
 
             onFinish =
             {

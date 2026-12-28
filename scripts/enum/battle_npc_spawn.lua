@@ -462,6 +462,10 @@ bahamut.battleNpcSpawn =
         GUANO_GNAT_1                 = 172919,
         GUANO_GNAT_2                 = 172920,
         GUANO_GNAT_3                 = 172921,
+        WANDERING_MAGE_1             = 172922,
+        WANDERING_WISP_1             = 172923,
+        WANDERING_SOLDIER_1          = 172924,
+        WANDERING_BOGY_1             = 172925,
     },
 
     ULDAH_184 =

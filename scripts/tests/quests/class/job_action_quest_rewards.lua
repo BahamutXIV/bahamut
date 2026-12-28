@@ -27,11 +27,10 @@ describe('job action quest rewards', function()
     end)
 
     -- Independent quest/action expectations: xivl-decomp:docs/script/job-action-grants.md.
-    -- Quests 111201 and 111261 settle natively and are covered by the job specs
-    -- scripts/tests/quests/job/war.lua and blm.lua.
+    -- Quests 111201, 111261 and 111281 settle natively and are covered by the job specs
+    -- under scripts/tests/quests/job/.
     local rewards =
     {
-        { 111281, 27146, 'scripts/quests/job/pld/01_Paladins_Pledge.lua' },
         { 111282, 27147, 'scripts/quests/job/pld/02_Honor_Lost.lua' },
         { 111286, 27148, 'scripts/quests/job/pld/06_Keeping_the_Oath.lua' },
         { 111283, 27149, 'scripts/quests/job/pld/03_Power_Struggles.lua' },

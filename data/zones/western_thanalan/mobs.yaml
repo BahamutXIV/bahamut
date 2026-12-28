@@ -3981,6 +3981,108 @@ templates:
       recast_ms: 0
       cast_type: 0
       despawn_on_condition_loss: true
+  # CALIBRATION: hp of the four Pld0j1 enemies. Video bounds are 2875 to 4283 for the mage, 3159 to
+  # 4132 for the soldier and 1055 to 2702 for the wisp. The bogy, not measured, copies the wisp.
+  pld0j1_wandering_mage:
+    id: 172922
+    pool: pld0j1_wandering_mage
+    script: ''
+    attributes:
+      private_area_name: SimpleContentPld0j101
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 3830
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  pld0j1_wandering_wisp:
+    id: 172923
+    pool: pld0j1_wandering_wisp
+    script: ''
+    attributes:
+      private_area_name: SimpleContentPld0j101
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 2700
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  pld0j1_wandering_soldier:
+    id: 172924
+    pool: pld0j1_wandering_soldier
+    script: ''
+    attributes:
+      private_area_name: SimpleContentPld0j101
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 3830
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  pld0j1_wandering_bogy:
+    id: 172925
+    pool: pld0j1_wandering_bogy
+    script: ''
+    attributes:
+      private_area_name: SimpleContentPld0j101
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 2700
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
 
 spawns:
   # 4 yalms ahead of the Com0u1_Urianger_Trigger post along its rotation, facing it. y is a zone
@@ -9560,3 +9662,34 @@ spawns:
     unique_id: Blm0j1_Guano_Gnat_3
     roams: false
     member: 121
+
+  # One each of the four Pld0j1 enemies around the duty entry, facing it. CALIBRATION: every position
+  # and which western post is the soldier's. Levels are read from video, the wisp's from the wiki.
+  172922:
+    template: pld0j1_wandering_mage
+    at: [-1791.000, 72.250, -8.980, -0.785]
+    level: [34, 34]
+    unique_id: Pld0j1_Wandering_Mage
+    roams: false
+    member: 122
+  172923:
+    template: pld0j1_wandering_wisp
+    at: [-1783.200, 72.260, 1.920, -1.633]
+    level: [32, 32]
+    unique_id: Pld0j1_Wandering_Wisp
+    roams: false
+    member: 123
+  172924:
+    template: pld0j1_wandering_soldier
+    at: [-1826.300, 71.460, -5.180, 1.340]
+    level: [34, 34]
+    unique_id: Pld0j1_Wandering_Soldier
+    roams: false
+    member: 124
+  172925:
+    template: pld0j1_wandering_bogy
+    at: [-1822.600, 71.220, 10.920, 2.005]
+    level: [32, 32]
+    unique_id: Pld0j1_Wandering_Bogy
+    roams: false
+    member: 125

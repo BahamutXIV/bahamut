@@ -106,7 +106,7 @@ local function recruitPending(npcName, flag, speakEvent)
             return prog == 0 and not quest:getFlag(player, flag)
         end,
 
-        [bahamut.zone.ULDAH_209] =
+        [bahamut.zone.ULDAH] =
         {
             [npcName] =
             {
@@ -129,7 +129,7 @@ local function recruitAnswered(npcName, flag, afterEvent)
             return prog == 0 and quest:getFlag(player, flag)
         end,
 
-        [bahamut.zone.ULDAH_209] =
+        [bahamut.zone.ULDAH] =
         {
             [npcName] = quest:progressEvent(afterEvent),
         },

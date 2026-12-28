@@ -401,6 +401,7 @@ describe('side quest offer routing and acceptance', function()
             ['section:155:vkorolon'] = bahamut.quest.side.IN_PLAIN_SIGHT,
             ['section:171:papala'] = bahamut.quest.side.RUSTPROOF,
             ['section:175:otopa_pottopa'] = bahamut.quest.side.IN_PLAIN_SIGHT,
+            ['section:175:thimm'] = bahamut.quest.side.A_CALL_TO_ARMS,
             ['section:206:marcette'] = bahamut.quest.side.SPORES_ON_THE_BRAIN,
             ['section:206:mestonnaux'] = bahamut.quest.side.A_WELL_BALANCED_DIET,
             ['section:206:nicoliaux'] = bahamut.quest.side.IN_PLAIN_SIGHT,
@@ -425,8 +426,8 @@ describe('side quest offer routing and acceptance', function()
                 key .. ' no longer preserves the phase 1 winner')
         end
 
-        assert(sortedContested == 25 and reversedContested == 25,
-            'the real tree should contain exactly 25 contested buckets, got ' .. sortedContested)
+        assert(sortedContested == 26 and reversedContested == 26,
+            'the real tree should contain exactly 26 contested buckets, got ' .. sortedContested)
         assert(#sortedTies == 0 and #reversedTies == 0,
             'real quest buckets must not contain equal-tier entries')
     end)

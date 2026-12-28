@@ -925,6 +925,7 @@ describe('Craft command start-widget state isolation', function()
                         found = true
                     end
                 end
+
                 assert(found, 'the toast and line must precede the progress message')
             end
         end

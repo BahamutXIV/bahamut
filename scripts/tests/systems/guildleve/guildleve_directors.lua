@@ -130,7 +130,13 @@ describe('guildleve directors', function()
         bahamut.guildleve = { completeSignal = 'complete', timeoutSignal = 'timeout' }
         local order = {}
         local leve = { actorId = 7, attemptCount = 1, isCompleted = true }
-        local area = { spawnActor = function() order[#order + 1] = 'spawn' return {} end }
+        local area =
+        {
+            spawnActor = function()
+                order[#order + 1] = 'spawn'
+                return {}
+            end,
+        }
         local player =
         {
             getGuildleveDirector = function() return leve end,

@@ -855,6 +855,7 @@ local function completeCraft(
                     player:sendGameMessage(getWorldMaster(), bahamut.gameMessage.LEVE_APPRAISAL_INCREASE,
                         bahamut.messageType.SYSTEM, result.appraisalIncrement, result.appraisalRating)
                 end
+
                 attentionMessage(player, message, localAttempt.guildleveId, produced, result.objectiveQuantity)
             end
         end

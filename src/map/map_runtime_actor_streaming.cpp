@@ -351,6 +351,11 @@ void AppendQuestEnpcOverlayPackets(
         }
 
         session.streamedActorIds.push_back(actor.actorId);
+        // A fresh spawn replaces any door the client had, so settle and tell it again.
+        std::erase_if(session.approachDoorMarks, [&actor](const ApproachDoorMark& mark)
+                      {
+                          return mark.actorId == actor.actorId;
+                      });
         if (isTruthGatheringActor)
         {
             session.streamedTruthGatheringActorIds.push_back(actor.actorId);
@@ -607,6 +612,7 @@ void MapRuntime::SetForcedInstanceActorSpawn(
     }
     forcedInstanceActorSpawn_ = std::move(actors);
     RebuildQuestGateIndex();
+    Movement().InvalidateApproachDoors();
 }
 
 std::size_t MapRuntime::ForcedInstanceActorSpawnCount() const noexcept
@@ -659,8 +665,11 @@ void MapRuntime::RemoveActorFromStreams(
                 session->streamedActorIds.end(),
                 actorId),
             session->streamedActorIds.end());
-        // A removed door spawns closed again, so a ferry deck door is no longer known open.
-        std::erase(session->ferryOpenDoors, actorId);
+        // A removed door spawns closed again, so nothing it was told still holds.
+        std::erase_if(session->approachDoorMarks, [actorId](const ApproachDoorMark& mark)
+                      {
+                          return mark.actorId == actorId;
+                      });
     }
 }
 

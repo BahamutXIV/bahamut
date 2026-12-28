@@ -1,5 +1,7 @@
 #pragma once
 
+#include "approach_doors.h"
+
 #include "actor/character_persistence.h"
 #include "actor/character_state.h"
 #include "actor/script/script_actor_lookup.h"
@@ -72,9 +74,11 @@ public:
     // Advances one session's ferry crossing and visuals. The event tick calls it once a second.
     // The clock is a parameter so callers can drive a schedule.
     void TickFerryVoyage(std::uint32_t sessionId, std::int64_t nowUtcMillis);
-    // Opens and closes the ferry deck doors for the passengers near them. The event tick calls it
-    // on every poll and it scans on its own interval. The clock only needs to be monotonic.
-    void                                           TickFerryDoors(std::int64_t nowMillis);
+    // Swings approach doors open for players near them and shut again. The event tick calls it on
+    // every poll and it scans on its own interval. The clock only needs to be monotonic.
+    void TickApproachDoors(std::int64_t nowMillis);
+    // The spawn definitions changed, so the door table is resolved again on the next tick.
+    void                                           InvalidateApproachDoors();
     [[nodiscard]] const NavmeshProviderLookup&     Navmeshes() const;
     [[nodiscard]] std::optional<CharacterPosition> SnapToGround(
         std::uint32_t            zoneId,
@@ -384,16 +388,20 @@ private:
     // of zone-line arrivals is drawn from a fixed-seeded engine.
     std::mt19937_64 zoneLineSpreadEngine_{ 0x9E3779B97F4A7C15ULL };
 
-    // One deck door's shared state: every passenger on the deck sees it open or closed together.
-    struct FerryDoorState
+    // One door's shared state: everyone who has it sees it open or closed together.
+    struct ApproachDoorState
     {
-        std::uint32_t actorId          = 0;
-        bool          open             = false;
-        std::int64_t  clearSinceMillis = -1;
+        ApproachDoorPlacement placement;
+        bool                  open             = false;
+        std::int64_t          clearSinceMillis = -1;
     };
 
-    std::vector<FerryDoorState> ferryDoors_;
-    std::int64_t                nextFerryDoorScanMillis_ = 0;
+    void ResolveApproachDoorStates(const ApproachDoorCatalog& catalog);
+
+    std::vector<ApproachDoorState>                 approachDoors_;
+    std::unordered_map<std::uint32_t, std::size_t> approachDoorIndex_;
+    bool                                           approachDoorsStale_         = true;
+    std::int64_t                                   nextApproachDoorScanMillis_ = 0;
 
     MapRuntime& runtime_;
 };

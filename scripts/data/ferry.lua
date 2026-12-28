@@ -103,23 +103,3 @@ bahamut.ferry.visuals =
         Ferry_Route_Thantonoscea = 5144,
     },
 }
-
--- A deck door opens when a passenger comes within openRadius yalms on its floor and closes
--- closeDelayMillis after none remains within holdRadius. The wider hold radius keeps it from
--- chattering. The open and clos aliases are retail.
--- xivl-decomp:docs/resource/ferry-door-schedulers.md, section "Public aliases and effects".
-bahamut.ferry.deckDoors =
-{
-    placements =
-    {
-        Ferry_Door1_Thantonoscea = true,
-        Ferry_Door2_Thantonoscea = true,
-        Ferry_Door1_Nosceatothan = true,
-        Ferry_Door2_Nosceatothan = true,
-    },
-    openRadius = 7,
-    holdRadius = 10,
-    verticalTolerance = 8,
-    closeDelayMillis = 2500,
-    scanIntervalMillis = 250,
-}

@@ -2107,6 +2107,7 @@ bool MapRuntime::ApplyZoneInIntent(
         }
     }
     session->streamedActorIds.clear();
+    session->approachDoorMarks.clear();
     session->streamedTruthGatheringActorIds.clear();
     session->truthGatheringNodes.ClearReveal();
     session->pendingTruthRevealOutput = false;

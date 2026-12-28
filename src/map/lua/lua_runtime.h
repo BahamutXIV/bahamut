@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../approach_doors.h"
+
 #include "crafting/synthesis_actions.h"
 #include "gathering/gathering_actions.h"
 
@@ -1454,6 +1456,8 @@ public:
     [[nodiscard]] virtual std::shared_ptr<const AirshipCatalog> GetAirshipCatalog() const;
     // Ferry authoring is projected once at startup. Fixture runtimes may omit it.
     [[nodiscard]] virtual std::shared_ptr<const FerryCatalog> GetFerryCatalog() const;
+    // The approach door table is projected once at startup. Fixture runtimes may omit it.
+    [[nodiscard]] virtual std::shared_ptr<const ApproachDoorCatalog> GetApproachDoorCatalog() const;
     // Mob behavior declarations are projected once at startup; a runtime without them answers the explicit empty catalog.
     [[nodiscard]] virtual std::shared_ptr<const MobBehaviorCatalog> GetMobBehaviorCatalog() const;
 

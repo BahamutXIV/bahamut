@@ -431,19 +431,6 @@ NpcMovementStepResult AppendNpcMovementStep(
 namespace
 {
 
-// A monster's knockout adds one "defeats" row on the player after the damage rows
-// (xivl-captures:studies/battle-result-backfit/derived/battle-result-rows.csv).
-inline constexpr std::uint16_t kKnockoutTextId = 30108U;
-
-[[nodiscard]] protocol::map::CommandResult knockoutRow(const std::uint32_t targetActorId)
-{
-    protocol::map::CommandResult row;
-    row.targetId          = targetActorId;
-    row.worldMasterTextId = kKnockoutTextId;
-    row.hitNum            = 1;
-    return row;
-}
-
 // Every retail KO, players' too, repeats the unchanged sub-stat four times
 // in one viewer's capture [RCAP attack_rat 288-291, ifrit_fight 7750-7753, 8986-8993].
 inline constexpr int          kRetailKoSubStatCopies = 4;
@@ -2554,7 +2541,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
             {
                 if (playerDamages[index].has_value() && playerDamages[index]->knockedOut)
                 {
-                    wireRows.push_back(knockoutRow(rows[index].targetActorId));
+                    wireRows.push_back(KnockoutRow(rows[index].targetActorId));
                 }
             }
             EventRuntimeResult battleResult = SendBattleActionResult(
@@ -2955,7 +2942,7 @@ MapMobTickResult MapRuntime::TickMobAtBody(
             BuildHitFieldWireRows(rows, mobs_, sessions_);
         if (playerDamage.has_value() && playerDamage->knockedOut)
         {
-            wireRows.push_back(knockoutRow(hitActorId));
+            wireRows.push_back(KnockoutRow(hitActorId));
         }
         EventRuntimeResult battleResult = SendBattleActionResult(
             casterObserverSessionId,
@@ -4416,6 +4403,16 @@ void AbandonCasterCast(
 }
 
 } // namespace runtime_detail
+
+// xivl-captures:studies/battle-result-backfit/derived/battle-result-rows.csv
+[[nodiscard]] protocol::map::CommandResult KnockoutRow(const std::uint32_t targetActorId)
+{
+    protocol::map::CommandResult row;
+    row.targetId          = targetActorId;
+    row.worldMasterTextId = 30108U;
+    row.hitNum            = 1;
+    return row;
+}
 
 [[nodiscard]] std::vector<protocol::map::CommandResult> BuildHitFieldWireRows(
     std::vector<ActionResult>& rows,

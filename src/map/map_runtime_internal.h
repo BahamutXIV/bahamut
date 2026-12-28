@@ -171,6 +171,9 @@ void CancelPlayerBattleCommand(
     const MapSessionContainer& sessions,
     std::uint32_t              targetActorId);
 
+// The "defeats" row a monster's knockout adds on the player after the damage rows.
+[[nodiscard]] protocol::map::CommandResult KnockoutRow(std::uint32_t targetActorId);
+
 [[nodiscard]] std::vector<protocol::map::CommandResult> BuildHitFieldWireRows(
     std::vector<ActionResult>& rows,
     const MobRegistry&         mobs,

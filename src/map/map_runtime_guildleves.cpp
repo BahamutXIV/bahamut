@@ -392,6 +392,8 @@ void ApplyGuildleveCompletionReward(
 
 // Message 50023 is the completion notice and takes the leve id.
 constexpr std::uint16_t kGuildleveCompletedTextId = 50023;
+// Message 50043 reports an obtained objective item: item, quantity, count now and target.
+constexpr std::uint16_t kGuildleveItemObtainedTextId = 50043;
 // Message 50080 announces a member's leve link to the member and the party.
 constexpr std::uint16_t kGuildleveLinkedTextId = 50080;
 // Message 25031 reports the gil a player received.
@@ -3317,6 +3319,50 @@ bool MapRuntime::TryAcquireGuildleveRosterItem(
             return false;
         }
         sends.insert(sends.end(), std::make_move_iterator(properties.clientSends.begin()), std::make_move_iterator(properties.clientSends.end()));
+    }
+    // A mixed roster counts kills on this aim, so it has no item count to report.
+    if (!mixed)
+    {
+        const std::array<std::uint32_t, 4>         counts{ request.output.itemId, request.output.quantity, savedRow->aimCurrent[*aimSlot], savedRow->aimTargets[*aimSlot] };
+        std::vector<std::uint8_t>                  params;
+        std::array<MapLuaRuntimeActionArgument, 8> toast{};
+        toast[0].type        = MapLuaRuntimeActionArgumentType::String;
+        toast[0].stringValue = "attention";
+        toast[1].type        = MapLuaRuntimeActionArgumentType::ActorId;
+        toast[1].actorId     = kWorldMasterActorId;
+        toast[2].type        = MapLuaRuntimeActionArgumentType::String;
+        toast[3].type        = MapLuaRuntimeActionArgumentType::Number;
+        toast[3].numberValue = static_cast<double>(kGuildleveItemObtainedTextId);
+        for (std::size_t index = 0; index < counts.size(); ++index)
+        {
+            toast[4 + index].type        = MapLuaRuntimeActionArgumentType::Number;
+            toast[4 + index].numberValue = static_cast<double>(counts[index]);
+            protocol::game::support::AppendLuaInt32(params, static_cast<std::int32_t>(counts[index]));
+        }
+        protocol::game::support::AppendLuaEnd(params);
+        const auto banner    = runtime_detail::EncodeLuaRuntimeActionParams(toast);
+        const auto noticeFor = [&](const std::uint32_t sessionId, const std::uint32_t characterId)
+        {
+            std::vector<protocol::SubPacket> notice;
+            if (auto packet = banner ? protocol::map::BuildUserDataPacket(characterId, *banner) : std::nullopt)
+            {
+                notice.push_back(std::move(*packet));
+            }
+            auto line = SendGameMessage(sessionId, characterId, kWorldMasterActorId, kGuildleveItemObtainedTextId, protocol::map::kMessageTypeSystem, params);
+            notice.insert(notice.end(), std::make_move_iterator(line.clientSends.begin()), std::make_move_iterator(line.clientSends.end()));
+            return notice;
+        };
+        auto ownerNotice = noticeFor(ownerId, session.character->id);
+        sends.insert(sends.end(), std::make_move_iterator(ownerNotice.begin()), std::make_move_iterator(ownerNotice.end()));
+        for (const auto& participant : area.participants)
+        {
+            const auto* other = sessions_.GetSession(participant.sessionId);
+            if (other && other->character && !other->isLinkDead && participant.sessionId != ownerId &&
+                other->registrationGeneration == participant.registrationGeneration)
+            {
+                AppendPendingSessionSends(participant.sessionId, noticeFor(participant.sessionId, other->character->id));
+            }
+        }
     }
     clientSends.insert(clientSends.end(), std::make_move_iterator(sends.begin()), std::make_move_iterator(sends.end()));
     member.guildleveItemPending          = false;

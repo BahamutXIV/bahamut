@@ -589,6 +589,7 @@ bahamut.gameMessage =
     AETHERIAL_NODE_FADES                                      = 50033, -- "The aetherial node fades..."
     LEVE_STARTED                                              = 50036, -- "<name> started the leve <leve>."
     M50_RETRIEVING_UNCLAIMED_LEVEQUEST_REWARDS_LEVES          = 50040, -- "Retrieving unclaimed levequest rewards for leves still..."
+    LEVE_ITEM_OBTAINED                                        = 50043, -- "You obtain <item>. (<n> of <n>)"
     M50_ENEMY_APPEARS                                         = 50045, -- "The enemy appears!"
     M50_UNEXPECTED_CREATURE_APPEARS                           = 50047, -- "An unexpected creature appears!"
     M50_ENEMY_ATTEMPTING_FLEE                                 = 50048, -- "The enemy is attempting to flee!"

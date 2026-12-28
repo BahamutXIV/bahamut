@@ -9532,13 +9532,18 @@ void ExerciseGuildleveItemRoster(const std::uint16_t guildleveId, const bool bur
         }
         else
         {
+            static_cast<void>(first.DrainPendingSessionSends());
+            std::vector<bahamut::protocol::SubPacket> killSends;
             for (const auto& actor : firstArea.spawnedActors)
             {
                 if (actor.isHostile)
                 {
-                    app.DamageMob(actor.actorId, 0x100, 65535);
+                    auto killed = app.Runtime().DamageMob(actor.actorId, 0x100, 65535);
+                    std::move(killed.clientSends.begin(), killed.clientSends.end(), std::back_inserter(killSends));
                 }
             }
+            // Each saved acquisition reports its item once.
+            CHECK(bahamut::test::CountGameMessages(killSends, 50043) + bahamut::test::CountGameMessages(first.DrainPendingSessionSends().clientSends, 50043) == outputCount);
         }
     }
     auto findNormal = [](const bahamut::map::CharacterCore& character) -> const bahamut::map::CharacterItemPackage*

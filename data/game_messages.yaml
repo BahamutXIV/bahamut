@@ -581,6 +581,7 @@ messages:
 - {id: 50033, en: The aetherial node fades...}
 - {id: 50036, en: <name> started the leve <leve>.}
 - {id: 50040, en: Retrieving unclaimed levequest rewards for leves still in possession...}
+- {id: 50043, en: You obtain <item>. (<n> of <n>)}
 - {id: 50045, en: The enemy appears!}
 - {id: 50047, en: An unexpected creature appears!}
 - {id: 50048, en: The enemy is attempting to flee!}

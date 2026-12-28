@@ -165,6 +165,7 @@ bahamut.gameMessage =
     CLASS_CHANGED                                             = 30103, -- "<name> switches to <job>."
     MOB_GROUP_ENGAGED                                         = 30104, -- "<name>'s group has been engaged."
     PLAYER_DEFEATED                                           = 30108, -- "<name> defeats <name>."
+    REGAINS_CONSCIOUSNESS                                     = 30109, -- "<name> regains consciousness."
     MOB_GROUP_DEFEATED                                        = 30110, -- "<name>'s party is defeated."
     MOB_ENGAGED                                               = 30120, -- "<name> is engaged."
     MOB_DEFEATED                                              = 30121, -- "<name> is defeated."

@@ -808,6 +808,12 @@ worldMaster 30108
 (`xivl-captures:studies/battle-result-backfit/derived/battle-result-rows.csv`).
 A damage-over-time knockout sends none.
 
+An in-place revival sends one result on the revived player: command 0,
+worldMaster 30109, the HP restored, effect `0x30100102` and parameter 1
+(`xivl-captures:studies/battle-result-backfit/derived/battle-result-rows.csv`).
+The captured result followed a won duty, so its use for Raise and items is
+inferred. Return sends none.
+
 Weakness reduces maximum HP and MP by 25 percent. Brink of Death reduces
 those pools, Attack, Defense, all four magic potencies, and elemental
 resistances by half. The rounding and shared stat bases are defined in

@@ -56,6 +56,7 @@ Angle brackets mark a required argument and square brackets an optional one.
 | `!mp` | 3 | `<amount> [player]` | Sets the caller's, selected player's, or named player's mana. |
 | `!nudge` | 2 | `[distance] [up\|down]` | Moves the caller along the current facing or vertically. |
 | `!nudgenpc` | 3 | `[distance] [up\|down\|left\|right\|rotate]` | Moves the selected non-player actor relative to its current position. |
+| `!online` | 1 | none | Prints how many players are on this map process, then the name and zone of up to 8 of them. |
 | `!pardon` | 4 | `<player>` | Returns a jailed player to their saved origin. |
 | `!party` | 3 | `invite <player> \| join <leader> \| kick <player> \| leader <player> \| leave \| disband \| form <leader> \| <member> \| <member>...` | Sends a party request to the world as the caller. `form` needs level 4. See Testing commands. |
 | `!partystate` | 4 | `hp\|mp\|tp <amount> [leader] \| effect <effect> [power] [duration] [tier] [tick] [leader] \| deleffect <effect> [leader] \| raise [leader]` | Applies one state change to each member of the leader's party, else the caller's. |

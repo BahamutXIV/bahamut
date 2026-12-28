@@ -15,6 +15,7 @@
 #include "lua_runtime.h"
 #include "map_lua_recipe.h"
 #include "map_lua_static_actor.h"
+#include "map_session_container.h"
 #include "protocol/game/s2c/0x00ce_set_actor_position.h"
 
 #include <algorithm>
@@ -900,7 +901,7 @@ ArmResult ResolveEntityScope::ResolveWorldHandles() const
     {
         fields.emplace("actorId", static_cast<double>(kWorldManagerHandleActorId));
         for (std::string_view name : {
-                 "getActorInWorldByUniqueId", "getPCInWorld", "getArea", "getZoneIdByName", "getZoneEntranceId", "changeZone", "changeZoneContent", "warpToPublicArea", "warpToPrivateArea", "warpToAetheryte", "warpToPosition", "movePlayerInZone", "releasePlayer", "warpToActor", "movePlayerToActor", "spawnActor", "despawnActor", "setActorState", "spawnAmbientMob", "despawnAmbientMob", "spawnBattleNpcById", "engageContentBattleNpc", "jailPlayer", "pardonPlayer", "setPlayerLevel", "toggleImmortal", "toggleGmBadge", "gmBehest", "gmAcceptGuildleve", "gmRestoreGuildleveAllowance", "requestWorldLinkshellCreate", "requestWorldLinkshellModify", "requestWorldLinkshellDisband", "requestWorldLinkshellChangeActive", "requestWorldLinkshellInviteMember", "requestWorldLinkshellCancelInvite", "requestWorldLinkshellLeave", "requestWorldLinkshellKick", "requestWorldLinkshellRankChange", "requestWorldPartyInvite", "requestWorldPartyJoin", "requestWorldPartyPromote", "requestWorldPartyKick", "requestWorldPartyLeave", "requestWorldPartyDisband", "requestWorldGroupInviteResult", "requestWorldTradeOffer", "requestWorldTradeCancel", "requestWorldTradeAccept" })
+                 "getActorInWorldByUniqueId", "getPCInWorld", "getOnlinePlayers", "getArea", "getZoneIdByName", "getZoneEntranceId", "changeZone", "changeZoneContent", "warpToPublicArea", "warpToPrivateArea", "warpToAetheryte", "warpToPosition", "movePlayerInZone", "releasePlayer", "warpToActor", "movePlayerToActor", "spawnActor", "despawnActor", "setActorState", "spawnAmbientMob", "despawnAmbientMob", "spawnBattleNpcById", "engageContentBattleNpc", "jailPlayer", "pardonPlayer", "setPlayerLevel", "toggleImmortal", "toggleGmBadge", "gmBehest", "gmAcceptGuildleve", "gmRestoreGuildleveAllowance", "requestWorldLinkshellCreate", "requestWorldLinkshellModify", "requestWorldLinkshellDisband", "requestWorldLinkshellChangeActive", "requestWorldLinkshellInviteMember", "requestWorldLinkshellCancelInvite", "requestWorldLinkshellLeave", "requestWorldLinkshellKick", "requestWorldLinkshellRankChange", "requestWorldPartyInvite", "requestWorldPartyJoin", "requestWorldPartyPromote", "requestWorldPartyKick", "requestWorldPartyLeave", "requestWorldPartyDisband", "requestWorldGroupInviteResult", "requestWorldTradeOffer", "requestWorldTradeCancel", "requestWorldTradeAccept" })
         {
             method(name);
         }
@@ -1013,6 +1014,29 @@ ArmResult CallEntityScope::CallWorldManagerArm() const
             return actorId.has_value()
                        ? LuaHandleValue::Reference(LuaHandleKey::Entity({ *actorId }))
                        : LuaHandleValue();
+        }
+        if (name == "getOnlinePlayers")
+        {
+            std::vector<LuaHandleValue> players;
+            if (impl_->context.sessions != nullptr)
+            {
+                for (const std::uint32_t sessionId : impl_->context.sessions->SessionIds())
+                {
+                    const MapSession* online = impl_->context.sessions->GetSession(sessionId);
+                    if (online == nullptr || !online->character.has_value() || online->isClientless)
+                    {
+                        continue;
+                    }
+                    const auto zone = std::find_if(
+                        impl_->context.zones.begin(), impl_->context.zones.end(), [online](const MapLuaZoneEntry& entry)
+                        {
+                            return entry.zoneId == online->character->EffectiveZoneId();
+                        });
+                    players.push_back(MakeHandleTable({ { "name", online->character->name },
+                                                        { "zone", zone != impl_->context.zones.end() ? zone->placeName : std::string() } }));
+                }
+            }
+            return MakeArray(std::move(players));
         }
         if (name == "getArea")
         {

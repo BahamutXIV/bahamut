@@ -23,6 +23,8 @@
 -- Registration: src/map/lua/lua_world_bindings.cpp
 ---@field getArea fun(zone: integer|string): BahamutZone|nil
 -- Registration: src/map/lua/lua_world_bindings.cpp
+---@field getOnlinePlayers fun(): { name: string, zone: string }[] # Lists the connected players on this map process, without trusts.
+-- Registration: src/map/lua/lua_world_bindings.cpp
 ---@field getPCInWorld fun(name: string): BahamutActor|nil
 -- Registration: src/map/lua/lua_world_bindings.cpp
 ---@field getZoneEntranceId fun(zoneId: integer): integer

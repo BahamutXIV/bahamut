@@ -1193,7 +1193,7 @@ describe('side quest declared rewards', function()
             path = 'scripts/quests/side/Sour_Grapes.lua',
             zone = bahamut.zone.EASTERN_LA_NOSCEA,
             start = 1,
-            turnIn = { 'Syzfrusk', 'processEventClear' },
+            turnIn = { 'Q_Syzfrusk', 'processEventClear' },
             reward =
             {
                 exp = 841,

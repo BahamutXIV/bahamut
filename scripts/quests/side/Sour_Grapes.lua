@@ -34,7 +34,7 @@ quest.phases =
 }
 
 quest.onAbandonQuest = function(player)
-    local syzfrusk = getWorldManager():getActorInWorldByUniqueId('Syzfrusk')
+    local syzfrusk = getWorldManager():getActorInWorldByUniqueId('Q_Syzfrusk')
     if syzfrusk ~= nil and quest.canAcceptQuest(player) then
         syzfrusk:setQuestGraphic(player, bahamut.questGraphic.AVAILABLE)
     end
@@ -74,7 +74,7 @@ quest.offers =
     {
         [bahamut.zone.EASTERN_LA_NOSCEA] =
         {
-            ['Syzfrusk'] =
+            ['Q_Syzfrusk'] =
             {
                 onSpawnGraphic = bahamut.questGraphic.AVAILABLE,
                 onTrigger = acceptFromSyzfrusk,
@@ -92,7 +92,7 @@ quest.sections =
 
         [bahamut.zone.EASTERN_LA_NOSCEA] =
         {
-            ['Syzfrusk'] = quest:progressEvent('processEventFree'),
+            ['Q_Syzfrusk'] = quest:progressEvent('processEventFree'),
 
             ['Lolojo'] =
             {
@@ -116,7 +116,7 @@ quest.sections =
         {
             ['Lolojo'] = quest:progressEvent('processlolojoEventFree'),
 
-            ['Syzfrusk'] =
+            ['Q_Syzfrusk'] =
             {
                 onSpawnGraphic = bahamut.questGraphic.COMPLETE,
                 onTrigger = quest:progressEvent('processEventClear'),

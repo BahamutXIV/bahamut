@@ -110,7 +110,7 @@ INSERT INTO `status_effects` VALUES (223239, 'protect2', 9, 2, 0, 0, 0, 0, 30328
 INSERT INTO `status_effects` VALUES (223240, 'sanguine_rite3', 16393, 1, 0, 0, 0, 0, 30328, 30331);
 INSERT INTO `status_effects` VALUES (223241, 'bloodletter2', 21, 2, 0, 0, 0, 0, 30328, 30331);
 INSERT INTO `status_effects` VALUES (223242, 'fully_blissful_mind', 536871185, 1, 0, 0, 0, 0, 30328, 30331);
-INSERT INTO `status_effects` VALUES (223243, 'magic_evasion_down', 9, 2, 0, 0, 0, 0, 30335, 30338);
+INSERT INTO `status_effects` VALUES (223243, 'magic_evasion_down', 21, 2, 0, 0, 0, 0, 30335, 30338);
 INSERT INTO `status_effects` VALUES (223244, 'hundred_fists', 1, 2, 0, 0, 0, 0, 30328, 30331);
 INSERT INTO `status_effects` VALUES (223245, 'spinning_heel', 265, 1, 0, 0, 0, 0, 30328, 30331);
 INSERT INTO `status_effects` VALUES (223248, 'divine_veil', 37145, 2, 0, 0, 0, 0, 30328, 30331);

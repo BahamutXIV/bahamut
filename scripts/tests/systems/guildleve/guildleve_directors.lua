@@ -6,12 +6,14 @@ describe('guildleve directors', function()
     local originalDirector
     local originalGuildleve
     local originalWorld
+    local originalData
     local created
 
     before_each(function()
         originalDirector = rawget(_G, 'Director')
         originalGuildleve = bahamut.guildleve
         originalWorld = rawget(_G, 'getWorldMaster')
+        originalData = rawget(_G, 'getGuildleveData')
         created = {}
         bahamut.guildleve = { startInPlace = function() end }
         _G.getWorldMaster = function() return 'world' end
@@ -32,6 +34,7 @@ describe('guildleve directors', function()
         _G.Director = originalDirector
         bahamut.guildleve = originalGuildleve
         _G.getWorldMaster = originalWorld
+        _G.getGuildleveData = originalData
     end)
 
     it('forwards the attention message arguments to the game message and the user data', function()
@@ -90,14 +93,15 @@ describe('guildleve directors', function()
     end)
 
     it('announces the activation with its stars and then the time limit', function()
-        local originalData = rawget(_G, 'getGuildleveData')
+        _G.getWorldMaster = function() return 'world' end
+        dofile('scripts/enum/game_message.lua')
+        bahamut.guildleve = nil
+        dofile('scripts/enum/guildleve.lua')
+        dofile('scripts/globals/guildleve.lua')
         _G.getGuildleveData = function(id)
             assert(id == 12487)
             return { timeLimit = 30 }
         end
-        _G.getWorldMaster = function() return 'world' end
-        dofile('scripts/enum/game_message.lua')
-        bahamut.guildleve = originalGuildleve
         local lines = {}
         local area = { getContentDirector = function() return { startDirector = function() end } end }
         local player =
@@ -109,14 +113,13 @@ describe('guildleve directors', function()
             getZone = function() return { createGuildleveContentArea = function() return area end } end,
             kickEvent = function() end,
         }
-        originalGuildleve.startInPlace(player,
+        bahamut.guildleve.startInPlace(player,
             {
                 guildleveId = 12487,
                 selectedDifficulty = 0,
                 startGuildleve = function() end,
                 syncAllInfo = function() end,
             })
-        _G.getGuildleveData = originalData
 
         assert(#lines == 2)
         assert(lines[1][1] == 50022 and lines[1][2] == 12487 and lines[1][3] == 1)

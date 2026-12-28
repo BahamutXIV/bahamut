@@ -379,6 +379,7 @@ enum class MapCastBattleCommandError
     CasterIsKO,
     NotActive,
     MissingTarget,
+    TargetIsKO,
     CommandSlotBusy,
     RecastNotReady,
     InvalidCommandId,
@@ -414,6 +415,8 @@ enum class MapCastBattleCommandError
             return "NotActive";
         case MapCastBattleCommandError::MissingTarget:
             return "MissingTarget";
+        case MapCastBattleCommandError::TargetIsKO:
+            return "TargetIsKO";
         case MapCastBattleCommandError::CommandSlotBusy:
             return "CommandSlotBusy";
         case MapCastBattleCommandError::RecastNotReady:

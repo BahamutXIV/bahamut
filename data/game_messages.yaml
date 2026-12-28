@@ -303,7 +303,9 @@ messages:
 - {id: 32506, en: That command can only be performed while engaged in parley.}
 - {id: 32507, en: The command cannot be performed while mounted.}
 - {id: 32508, en: You cannot do that while mounted.}
+- {id: 32509, en: '<command> cannot be performed while KO''d.'}
 - {id: 32511, en: Target does not exist.}
+- {id: 32512, en: '<command> cannot be performed on a KO''d target.'}
 - {id: 32520, en: That target is already engaged.}
 - {id: 32521, en: Your party cannot engage that target.}
 - {id: 32522, en: You cannot attack that target.}

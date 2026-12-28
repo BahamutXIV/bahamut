@@ -73,6 +73,7 @@ bahamut.instance.lookup =
     SimpleContentWar0j101 = 'Western_Thanalan/Pride_and_Duty',
     SimpleContentBlm0j101 = 'Western_Thanalan/Hearing_Voices',
     SimpleContentPld0j101 = 'Western_Thanalan/Paladins_Pledge',
+    SimpleContentDrg0j101 = 'East_Shroud/Eye_of_the_Dragon',
 }
 
 bahamut.instance.gmTutorialQuestVar = 'gm_instance_tutorial_quest'
@@ -319,6 +320,11 @@ bahamut.instance.outcomes =
     SimpleContentPld0j101 =
     {
         winSignal = 'pld0j1WanderersDefeated',
+        canFail = true,
+    },
+    SimpleContentDrg0j101 =
+    {
+        winSignal = 'drg0j1EnemiesDefeated',
         canFail = true,
     },
 }

@@ -2434,3 +2434,4 @@ INSERT INTO `actor_spawn_locations` VALUES (3442, 1600126, 'Hawu_Bajihri', 171, 
 INSERT INTO `actor_spawn_locations` VALUES (3443, 1090008, 'War0j1_Battle_Entry', 172, '', 0, -1090.640, 56.660, 43.220, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3444, 1090008, 'Blm0j1_Battle_Entry', 172, '', 0, -828.540, 120.150, -59.150, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3445, 1090008, 'Pld0j1_Battle_Entry', 172, '', 0, -1800.800, 72.259, 0.820, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3446, 1090008, 'Drg0j1_Battle_Entry', 151, '', 0, 1483.930, 15.500, -895.230, 0.000, 0, 0, NULL);

@@ -70,8 +70,6 @@ bool FerryCatalog::Valid() const
     {
         return false;
     }
-    // A door list needs radii that nest and a positive scan. An empty list leaves the doors alone.
-
     for (std::size_t index = 0; index < routes_.size(); ++index)
     {
         const FerryRoute& route = routes_[index];

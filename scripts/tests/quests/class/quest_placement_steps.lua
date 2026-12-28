@@ -42,15 +42,15 @@ describe('class quest placement first steps', function()
 
     local talks =
     {
-        { 'Filling the Quiver', archer.FILLING_THE_QUIVER, 0, zone.GRIDANIA_206, 'Keelty', 'processEvent010' },
-        { 'The Foreboding Forest', archer.THE_FOREBODING_FOREST, 0, zone.GRIDANIA_206, 'Keelty', 'processEvent010' },
-        { 'There Can Be Only One', archer.THERE_CAN_BE_ONLY_ONE, 45, zone.GRIDANIA_206, 'Keelty', 'processEvent040' },
-        { 'The Beast of the Barrel', fisher.THE_BEAST_OF_THE_BARREL, 0, zone.LIMSA_LOMINSA_230, 'Sisipu', 'processEvent010' },
-        { 'Polishing the Mast', fisher.POLISHING_THE_MAST, 25, zone.LIMSA_LOMINSA_230, 'Sisipu', 'processEvent040' },
-        { 'Unalienable Rights', gladiator.UNALIENABLE_RIGHTS, 40, zone.ULDAH_209, 'Gla300_Yoyobina', 'processEvent065' },
-        { 'Thrill of the Fight', gladiator.THRILL_OF_THE_FIGHT, 0, zone.ULDAH_209, 'Gla300_Yoyobina', 'processEvent003' },
-        { 'Here There Be Pirates', pugilist.HERE_THERE_BE_PIRATES, 60, zone.ULDAH, 'Pgl300_Hurrey', 'processEvent060' },
-        { 'Two Sides to Every Chip', pugilist.TWO_SIDES_TO_EVERY_CHIP, 0, zone.ULDAH, 'Pgl300_Hurrey', 'processEvent020' },
+        { 'Filling the Quiver',      archer.FILLING_THE_QUIVER,        0,  zone.GRIDANIA_206,      'Keelty',          'processEvent010' },
+        { 'The Foreboding Forest',   archer.THE_FOREBODING_FOREST,     0,  zone.GRIDANIA_206,      'Keelty',          'processEvent010' },
+        { 'There Can Be Only One',   archer.THERE_CAN_BE_ONLY_ONE,     45, zone.GRIDANIA_206,      'Keelty',          'processEvent040' },
+        { 'The Beast of the Barrel', fisher.THE_BEAST_OF_THE_BARREL,   0,  zone.LIMSA_LOMINSA_230, 'Sisipu',          'processEvent010' },
+        { 'Polishing the Mast',      fisher.POLISHING_THE_MAST,        25, zone.LIMSA_LOMINSA_230, 'Sisipu',          'processEvent040' },
+        { 'Unalienable Rights',      gladiator.UNALIENABLE_RIGHTS,     40, zone.ULDAH_209,         'Gla300_Yoyobina', 'processEvent065' },
+        { 'Thrill of the Fight',     gladiator.THRILL_OF_THE_FIGHT,    0,  zone.ULDAH_209,         'Gla300_Yoyobina', 'processEvent003' },
+        { 'Here There Be Pirates',   pugilist.HERE_THERE_BE_PIRATES,   60, zone.ULDAH,             'Pgl300_Hurrey',   'processEvent060' },
+        { 'Two Sides to Every Chip', pugilist.TWO_SIDES_TO_EVERY_CHIP, 0,  zone.ULDAH,             'Pgl300_Hurrey',   'processEvent020' },
         {
             'Good Knight Sweet Dreams',
             conjurer.GOOD_KNIGHT_SWEET_DREAMS,

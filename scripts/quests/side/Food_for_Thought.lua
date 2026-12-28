@@ -100,14 +100,14 @@ local function recordPsych(player, npc, activeQuest, flag, resultEvent)
     attentionMessage(player, bahamut.gameMessage.RUMOR_SPREAD, 0, nextCount, informantsWanted)
 end
 
-local function rumorPending(npcName, flag, speakEvent, resultEvent)
+local function rumorPending(zoneId, npcName, flag, speakEvent, resultEvent)
     return
     {
         check = function(player, prog)
             return prog == 0 and not quest:getFlag(player, flag)
         end,
 
-        [bahamut.zone.LIMSA_LOMINSA_230] =
+        [zoneId] =
         {
             [npcName] =
             {
@@ -123,14 +123,14 @@ local function rumorPending(npcName, flag, speakEvent, resultEvent)
     }
 end
 
-local function rumorSpread(npcName, flag, afterEvent)
+local function rumorSpread(zoneId, npcName, flag, afterEvent)
     return
     {
         check = function(player, prog)
             return prog == 0 and quest:getFlag(player, flag)
         end,
 
-        [bahamut.zone.LIMSA_LOMINSA_230] =
+        [zoneId] =
         {
             [npcName] = quest:progressEvent(afterEvent),
         },
@@ -193,25 +193,25 @@ quest.sections =
         },
     },
 
-    rumorPending('Aergwynt', 'PsychedAergwynt',
+    rumorPending(bahamut.zone.LIMSA_LOMINSA, 'Aergwynt', 'PsychedAergwynt',
         'processEventAergwyntSpeak', 'processEventAergwynt'),
-    rumorSpread('Aergwynt', 'PsychedAergwynt', 'processEventAergwyntAfter'),
+    rumorSpread(bahamut.zone.LIMSA_LOMINSA, 'Aergwynt', 'PsychedAergwynt', 'processEventAergwyntAfter'),
 
-    rumorPending('Ferdillaix', 'PsychedFerdillaix',
+    rumorPending(bahamut.zone.LIMSA_LOMINSA_230, 'Ferdillaix', 'PsychedFerdillaix',
         'processEventFerdillaixSpeak', 'processEventFerdillaix'),
-    rumorSpread('Ferdillaix', 'PsychedFerdillaix', 'processEventFerdillaixAfter'),
+    rumorSpread(bahamut.zone.LIMSA_LOMINSA_230, 'Ferdillaix', 'PsychedFerdillaix', 'processEventFerdillaixAfter'),
 
-    rumorPending('Buburoon', 'PsychedBuburoon',
+    rumorPending(bahamut.zone.LIMSA_LOMINSA_230, 'Buburoon', 'PsychedBuburoon',
         'processEventBuburoonSpeak', 'processEventBuburoon'),
-    rumorSpread('Buburoon', 'PsychedBuburoon', 'processEventBuburoonAfter'),
+    rumorSpread(bahamut.zone.LIMSA_LOMINSA_230, 'Buburoon', 'PsychedBuburoon', 'processEventBuburoonAfter'),
 
-    rumorPending('Rbaharra', 'PsychedRbaharra',
+    rumorPending(bahamut.zone.LIMSA_LOMINSA_230, 'Rbaharra', 'PsychedRbaharra',
         'processEventBaharraSpeak', 'processEventBaharra'),
-    rumorSpread('Rbaharra', 'PsychedRbaharra', 'processEventBaharraAfter'),
+    rumorSpread(bahamut.zone.LIMSA_LOMINSA_230, 'Rbaharra', 'PsychedRbaharra', 'processEventBaharraAfter'),
 
-    rumorPending('Fufuna', 'PsychedFufuna',
+    rumorPending(bahamut.zone.LIMSA_LOMINSA_230, 'Fufuna', 'PsychedFufuna',
         'processEventFufunaSpeak', 'processEventFufuna'),
-    rumorSpread('Fufuna', 'PsychedFufuna', 'processEventFufunaAfter'),
+    rumorSpread(bahamut.zone.LIMSA_LOMINSA_230, 'Fufuna', 'PsychedFufuna', 'processEventFufunaAfter'),
 
     {
         check = function(player, prog)

@@ -2416,6 +2416,7 @@ ArmResult CallEntityScope::CallPlayerCleanupArms() const
     MapLuaRuntimeAction action;
     action.kind      = MapLuaRuntimeActionKind::PlayerAddExp;
     action.expAmount = *amount;
+    action.expReward = ReadBooleanArgument(call.arguments, 1).value_or(false);
     return action;
 }
 
@@ -2432,6 +2433,7 @@ ArmResult CallEntityScope::CallPlayerCleanupArms() const
     MapLuaRuntimeAction action;
     action.kind      = MapLuaRuntimeActionKind::PlayerAddExp;
     action.expAmount = *amount;
+    action.expReward = ReadBooleanArgument(call.arguments, 2).value_or(false);
     return action;
 }
 

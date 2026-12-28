@@ -7,12 +7,12 @@ dofile('scripts/enum/quest.lua')
 dofile('scripts/enum/zone.lua')
 
 describe('side quest client dialogue', function()
-    local function start(zoneId, questId, prog)
+    local function start(zoneId, questId, prog, level)
         local p = bahamut.test.walkthrough.start(
             {
                 zoneId = zoneId,
                 mainSkill = bahamut.classId.THM,
-                level = 50,
+                level = level or 50,
                 quests = questId and { { id = questId, phase = prog } } or {},
                 gmLevel = 3,
             })
@@ -41,6 +41,27 @@ describe('side quest client dialogue', function()
         local p = start(bahamut.zone.ULDAH_209, bahamut.quest.side.A_CALL_TO_ARMS, 0)
         talk(p, bahamut.zone.ULDAH_209, 'Fruhybolg'):expectDelegatedEvent('processEvent000')
         p:advanceEvent():expectSucceeded():expectEnd()
+    end)
+
+    it('prints the reward line for EXP paid through the Lua grant', function()
+        local questId = bahamut.quest.side.A_CALL_TO_ARMS
+        -- Below the level cap, so the class can still earn the reward.
+        local p = start(bahamut.zone.ULDAH_209, questId, 1, 30)
+        talk(p, bahamut.zone.ULDAH_209, 'Fruhybolg'):expectDelegatedEvent('processEvent010')
+        p:advanceEvent():expectSucceeded():expectEnd():assertNoQuest(questId)
+
+        -- 33921 is the reward line, 33940 the Thaumaturge class line.
+        local lines = { [33921] = 0, [33940] = 0 }
+        for _, packet in ipairs(p.last.clientSends) do
+            if packet.opcode == 0x0139 then
+                local textId = packet.payload[0x2F] + packet.payload[0x30] * 256
+                if lines[textId] then
+                    lines[textId] = lines[textId] + 1
+                end
+            end
+        end
+
+        assert(lines[33921] == 1 and lines[33940] == 0, 'quest reward EXP takes the reward line')
     end)
 
     it('leaves Stangyth to the airship desk after his Cutthroat Prices errand', function()

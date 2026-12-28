@@ -318,7 +318,8 @@ one describes the refusal.
 Quest and levequest reward EXP prints worldMaster 33921 with the class id
 (`xivl-captures:studies/battle-result-backfit/derived/battle-result-rows.csv`).
 Behest reward EXP takes the same line by inference. Activity EXP, including a
-plain `player:addExp` call, prints the class line.
+plain `player:addExp(amount)` call, prints the class line. An optional second
+argument of `true` marks reward EXP, and `bahamut.questReward.grant` passes it.
 
 A refused admission returns `'refused'` without changing progress, journal
 state, rewards, or quest completion. An `'applied'` transition grants the rewards

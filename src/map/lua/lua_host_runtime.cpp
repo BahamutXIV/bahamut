@@ -2559,8 +2559,9 @@ void applyRecordedRuntimeActions(
             // Roster EXP is accepted only for the session character.
             const std::optional<std::uint32_t> addExpOwner =
                 ReadActorIdOrNumberArgument(call.arguments, 0);
+            // A boolean second argument is the self call's reward flag.
             if (addExpOwner.has_value() && *addExpOwner == status.characterId &&
-                call.arguments.size() >= 2)
+                call.arguments.size() >= 2 && !ReadBooleanArgument(call.arguments, 1))
             {
                 action = MakeRosterPlayerAddExpAction(call);
             }

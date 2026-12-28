@@ -23,7 +23,7 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field addDirector fun(director: BahamutDirector|integer, immediate?: boolean)
 -- Registration: src/map/lua/lua_player_bindings.cpp
----@field addExp fun(amount: integer)
+---@field addExp fun(amount: integer, reward?: boolean)
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field addHP fun(amount: integer) # Records setHP with current + amount.
 -- Registration: src/map/lua/lua_player_bindings.cpp

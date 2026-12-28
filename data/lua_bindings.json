@@ -1226,6 +1226,11 @@
           "name": "amount",
           "type": "integer",
           "optional": false
+        },
+        {
+          "name": "reward",
+          "type": "boolean",
+          "optional": true
         }
       ],
       "returns": []
@@ -7056,6 +7061,11 @@
           "name": "amount",
           "type": "integer",
           "optional": false
+        },
+        {
+          "name": "reward",
+          "type": "boolean",
+          "optional": true
         }
       ],
       "returns": []

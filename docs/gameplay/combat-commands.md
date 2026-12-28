@@ -802,6 +802,12 @@ aftermath follows `src/map/battle/raise.h`: plain Raise applies Weakness,
 a second Raise while weakened progresses to Brink of Death, and a suppressed
 offer applies no penalty. Raise is the only revival spell.
 
+A monster auto-attack or skill that knocks a player out carries one extra
+result row after the damage rows: the knocked out player, amount 0 and
+worldMaster 30108
+(`xivl-captures:studies/battle-result-backfit/derived/battle-result-rows.csv`).
+A damage-over-time knockout sends none.
+
 Weakness reduces maximum HP and MP by 25 percent. Brink of Death reduces
 those pools, Attack, Defense, all four magic potencies, and elemental
 resistances by half. The rounding and shared stat bases are defined in

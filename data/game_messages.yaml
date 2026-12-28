@@ -156,6 +156,7 @@ messages:
 - {id: 26031, en: Unable to cancel melding request. Your inventory is full.}
 - {id: 30103, en: <name> switches to <job>.}
 - {id: 30104, en: <name>'s group has been engaged.}
+- {id: 30108, en: <name> defeats <name>.}
 - {id: 30110, en: <name>'s party is defeated.}
 - {id: 30120, en: <name> is engaged.}
 - {id: 30121, en: <name> is defeated.}

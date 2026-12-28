@@ -4054,6 +4054,121 @@ TEST_CASE("Mob ally skill list targets hostile mob only", "[map][map-runtime-mob
     BAHAMUT_REQUIRE(hostileRequest, "an ally with a behavior skill list should queue it against the hostile mob");
 }
 
+namespace
+{
+
+// Rows of the X10 results that carry the knockout text, as (target, amount, row index).
+[[nodiscard]] std::vector<std::array<std::uint32_t, 3>> KnockoutRows(const bahamut::map::MapMobTickResult& tick)
+{
+    using namespace bahamut::protocol::map;
+    std::vector<std::array<std::uint32_t, 3>> rows;
+    for (const bahamut::protocol::SubPacket& packet : tick.clientSends)
+    {
+        if (!HasOpcode(packet, bahamut::protocol::MapServerOpcode::CommandResultX10))
+        {
+            continue;
+        }
+        for (std::size_t index = 0; index < kCommandResultX10Capacity; ++index)
+        {
+            if (ReadUInt16At(packet.payload, kCommandResultX10TextIdsOffset + index * 2U) == 30108U)
+            {
+                rows.push_back({ ReadUInt32At(packet.payload, kCommandResultX10TargetIdsOffset + index * 4U),
+                                 ReadUInt16At(packet.payload, kCommandResultX10AmountsOffset + index * 2U),
+                                 static_cast<std::uint32_t>(index) });
+                CHECK(ReadUInt32At(packet.payload, kCommandResultX10EffectIdsOffset + index * 4U) == 0U);
+                CHECK(packet.payload[kCommandResultX10HitNumsOffset + index] == 1U);
+            }
+        }
+    }
+    return rows;
+}
+
+} // namespace
+
+TEST_CASE("A mob auto-attack knockout adds one defeats row after the damage row", "[map][map-runtime-mob][ko]")
+{
+    PrimedMapRuntime<RecordingMobBattleCommandRuntime> primed(MakeCharacter());
+    auto& [characterFixture, zoneRegistry, luaRuntime, runtime] = primed;
+
+    bahamut::map::MapSession* player = runtime.Sessions().GetSession(0x100);
+    REQUIRE((player != nullptr && player->character.has_value()));
+    player->character->parameters.hp    = 10;
+    player->character->parameters.hpMax = 100;
+
+    constexpr std::uint32_t kMobActorId = 0x901;
+    bahamut::map::MobState& mob         = runtime.Mobs().GetOrCreate(kMobActorId);
+    mob.actorId                         = kMobActorId;
+    mob.classId                         = 2201407;
+    mob.zoneId                          = 23001;
+    mob.hpMax                           = 500;
+    mob.hp                              = 500;
+    mob.position                        = { 1.300, 0.000, 0.000, 0.000 };
+    mob.homePosition                    = mob.position;
+    mob.combatDelayMs                   = 4200U;
+    mob.currentAIState                  = bahamut::map::MobAIState::Engaged;
+    mob.enmity.AddEnmity(0x100, 100.0);
+    mob.lastTickMillis               = 2900;
+    luaRuntime.mobBattleActionAmount = 5U;
+
+    const auto wounding = runtime.TickMobAt(kMobActorId, 4200U);
+    REQUIRE(player->character->parameters.hp == 5U);
+    CHECK(KnockoutRows(wounding).empty());
+
+    const auto lethal = runtime.TickMobAt(kMobActorId, 8400U);
+    REQUIRE(player->character->parameters.hp == 0U);
+    CHECK(KnockoutRows(lethal) == std::vector<std::array<std::uint32_t, 3>>{ { 0x100U, 0U, 1U } });
+}
+
+TEST_CASE("A mob skill knockout adds one defeats row after the damage row", "[map][map-runtime-mob][ko]")
+{
+    bahamut::test::TestChar          characterFixture = bahamut::test::TestChar::Create(MakeCharacter());
+    bahamut::map::ZoneRegistry       zoneRegistry     = MakeZoneRegistry();
+    RecordingMobBattleCommandRuntime luaRuntime;
+    bahamut::map::SeededMapRuntime   runtime(zoneRegistry, luaRuntime);
+    PrimeLoggedInRuntime(runtime);
+
+    bahamut::map::MapSession* player = runtime.Sessions().GetSession(0x100);
+    REQUIRE((player != nullptr && player->character.has_value()));
+    player->character->parameters.hp    = 10;
+    player->character->parameters.hpMax = 100;
+
+    constexpr std::uint32_t           kMobActorId = 0x904;
+    constexpr std::uint32_t           kFoulBiteId = 23144U;
+    bahamut::map::MobSkillListCatalog skillLists;
+    skillLists.Add(2U, kFoulBiteId);
+    runtime.SetMobSkillLists(std::move(skillLists));
+    bahamut::map::BattleCommandSpec foulBiteSpec;
+    foulBiteSpec.commandType   = bahamut::map::BattleCommandType::WeaponSkill;
+    foulBiteSpec.scriptName    = "actions/mobskills/default";
+    foulBiteSpec.animationId   = 0x13004000U;
+    foulBiteSpec.recastSeconds = 3U;
+    foulBiteSpec.castTimeMs    = 1000U;
+    foulBiteSpec.range         = 6U;
+    foulBiteSpec.rangeHeight   = 10U;
+    runtime.BattleCommands().Register(kFoulBiteId, foulBiteSpec);
+
+    bahamut::map::MobState& mob = runtime.Mobs().GetOrCreate(kMobActorId);
+    mob.actorId                 = kMobActorId;
+    mob.classId                 = 2201407U;
+    mob.zoneId                  = 23001U;
+    mob.hpMax                   = 500U;
+    mob.hp                      = 500U;
+    mob.position                = { 2.000, 0.000, 0.000, 0.000 };
+    mob.homePosition            = mob.position;
+    mob.isHostile               = true;
+    mob.skillListId             = 2U;
+    mob.combatDelayMs           = 3000U;
+    mob.currentAIState          = bahamut::map::MobAIState::Engaged;
+    mob.enmity.AddEnmity(0x100, 100.0);
+    mob.activeBattleCommand.MarkAttacked(3000U);
+    luaRuntime.mobBattleActionAmount = 1000U;
+
+    static_cast<void>(runtime.TickMobAt(kMobActorId, 4000U));
+    const auto resolved = runtime.TickMobAt(kMobActorId, 5000U);
+    REQUIRE(player->character->parameters.hp == 0U);
+    CHECK(KnockoutRows(resolved) == std::vector<std::array<std::uint32_t, 3>>{ { 0x100U, 0U, 1U } });
+}
+
 TEST_CASE("Mob foul bite uses skill list range and recast", "[map][map-runtime-mob]")
 {
     bahamut::test::TestChar characterFixture =

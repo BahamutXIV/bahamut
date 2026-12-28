@@ -387,6 +387,7 @@ MapPlayerDamageResult MapRuntime::DamagePlayer(
             result.clientSends.clear();
             return result;
         }
+        result.knockedOut = true;
     }
     else if (actionType != DamageActionType::PoisonPulse)
     {

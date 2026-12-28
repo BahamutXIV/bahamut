@@ -164,6 +164,7 @@ bahamut.gameMessage =
     M26_UNABLE_CANCEL_MELDING_REQUEST_INVENTORY               = 26031, -- "Unable to cancel melding request. Your inventory is full."
     CLASS_CHANGED                                             = 30103, -- "<name> switches to <job>."
     MOB_GROUP_ENGAGED                                         = 30104, -- "<name>'s group has been engaged."
+    PLAYER_DEFEATED                                           = 30108, -- "<name> defeats <name>."
     MOB_GROUP_DEFEATED                                        = 30110, -- "<name>'s party is defeated."
     MOB_ENGAGED                                               = 30120, -- "<name> is engaged."
     MOB_DEFEATED                                              = 30121, -- "<name> is defeated."

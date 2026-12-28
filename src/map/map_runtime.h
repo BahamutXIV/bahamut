@@ -2051,6 +2051,16 @@ private:
         const MapLuaRuntimeAction&       action,
         const std::vector<std::uint8_t>& encodedLuaParams);
 
+    [[nodiscard]] bool ApplyLuaSendGuildleveAttention(
+        MapRuntimeResult&          result,
+        const MapLuaRuntimeStatus& status,
+        const MapLuaRuntimeAction& action);
+
+    [[nodiscard]] bool ApplyLuaSendGuildleveLine(
+        MapRuntimeResult&          result,
+        const MapLuaRuntimeStatus& status,
+        const MapLuaRuntimeAction& action);
+
     [[nodiscard]] bool ApplyLuaSendGameMessageCustomSender(
         MapRuntimeResult&                result,
         const MapLuaRuntimeStatus&       status,

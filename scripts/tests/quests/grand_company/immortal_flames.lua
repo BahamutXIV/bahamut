@@ -80,11 +80,11 @@ describe('Kindling a Flame walkthrough', function()
     end
 
     -- World master lines ride 0x0166 to 0x0168 with the text id at payload 0x04, and
-    -- addExp rides 0x0139 with its text id at 0x2E (Gladiator row 33935).
+    -- addExp rides 0x0139 with its text id at 0x2E (reward row 33921).
     local MESSAGE_OPCODES = { [0x0166] = true, [0x0167] = true, [0x0168] = true }
     local OBTAIN_ITEM = 25246
     local QUEST_COMPLETE = 25086
-    local EXP_EARNED = 33935
+    local EXP_EARNED = 33921
 
     local function sendCount(p, opcode, offset, textId)
         local count = 0
@@ -307,9 +307,9 @@ describe('Career Opportunities walkthrough', function()
         return count
     end
 
-    -- Gladiator EXP rides 0x0139 with its text id at payload 0x2E (row 33935).
+    -- Reward EXP rides 0x0139 with its text id at payload 0x2E (row 33921).
     local questCompleteText = 25086
-    local expEarnedText = 33935
+    local expEarnedText = 33921
 
     local function expEarnedCount(p)
         local count = 0
@@ -1188,11 +1188,11 @@ describe('Burning a Hole in One\'s Pocket walkthrough', function()
     end
 
     -- World master lines ride 0x0166 to 0x0168 with the text id at payload 0x04, and
-    -- addExp rides 0x0139 with its text id at 0x2E (Gladiator row 33935).
+    -- addExp rides 0x0139 with its text id at 0x2E (reward row 33921).
     local MESSAGE_OPCODES = { [0x0166] = true, [0x0167] = true, [0x0168] = true }
     local OBTAIN_ITEM = 25246
     local QUEST_COMPLETE = 25086
-    local EXP_EARNED = 33935
+    local EXP_EARNED = 33921
 
     local function sendCount(p, opcode, offset, textId)
         local count = 0
@@ -1626,7 +1626,7 @@ describe('Arms Race walkthrough', function()
         p:advanceEvent():expectSucceeded():expectEnd():assertNoQuest(questId)
             :expectQuestGraphic(p.app:scriptActorId(bahamut.zone.HALL_OF_FLAMES, 'Flame_Aubrey'),
                 bahamut.questGraphic.NONE)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 1, 'settlement must grant EXP once')
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 1, 'settlement must grant EXP once')
         assert(messageCount(p, nil, 0x04, 25086) == 1, 'settlement must complete once')
     end
 
@@ -1842,7 +1842,7 @@ describe('Arms Race walkthrough', function()
         local p = readyToFinish()
         finish(p)
         officer(p):expectNoDelegatedEvent('processEvent_050'):assertNoQuest(questId)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         assert(messageCount(p, nil, 0x04, 25086) == 0)
     end)
 
@@ -1852,7 +1852,7 @@ describe('Arms Race walkthrough', function()
         chat(p, '!release')
         p:assertHasQuest(questId)
         assert(p.player:getCharVar(progName) == 40)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         finish(p)
     end)
 
@@ -1864,7 +1864,7 @@ describe('Arms Race walkthrough', function()
         p.player:seedCharVar(progName, 40)
         p:advanceEvent():expectSucceeded():assertHasQuest(questId)
         assert(p.player:getCharVar(progName) == 40, 'the replacement at the same step must not settle')
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         assert(messageCount(p, nil, 0x04, 25086) == 0)
     end)
 
@@ -2457,7 +2457,7 @@ describe('Burning Man walkthrough', function()
     local function finish(p)
         finalTalk(p)
         p:advanceEvent():expectSucceeded():expectEnd():assertNoQuest(questId)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 1, 'settlement must grant EXP once')
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 1, 'settlement must grant EXP once')
         assert(messageCount(p, nil, 0x04, 25086) == 1, 'settlement must complete once')
         assert(messageCount(p, nil, 0x04, OBTAIN_ITEM) == 1, 'settlement must award the Flame Seals once')
         p:assertZone(bahamut.zone.ULDAH_209):assertPublicArea()
@@ -2856,7 +2856,7 @@ describe('Burning Man walkthrough', function()
         pushTo(p, bahamut.zone.ULDAH_209, promenadeName):expectNoDelegatedEvent(joinAsk)
             :expectNoDelegatedEvent('processEvent030'):assertNoQuest(questId)
         p:assertPublicArea()
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         assert(messageCount(p, nil, 0x04, 25086) == 0)
     end)
 
@@ -2866,7 +2866,7 @@ describe('Burning Man walkthrough', function()
         chat(p, '!release')
         p:assertHasQuest(questId)
         assert(progOf(p) == 50)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         finish(p)
     end)
 
@@ -2878,7 +2878,7 @@ describe('Burning Man walkthrough', function()
         p.player:seedCharVar(progName, 50)
         p:advanceEvent():expectSucceeded():assertHasQuest(questId)
         assert(progOf(p) == 50)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         assert(messageCount(p, nil, 0x04, 25086) == 0)
     end)
 
@@ -3406,7 +3406,7 @@ describe('Know Your Enemy walkthrough', function()
     local function finish(p)
         finalTalk(p)
         p:advanceEvent():expectSucceeded():expectEnd():assertNoQuest(questId)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 1, 'settlement must grant EXP once')
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 1, 'settlement must grant EXP once')
         assert(messageCount(p, nil, 0x04, 25086) == 1, 'settlement must complete once')
         assert(messageCount(p, nil, 0x04, OBTAIN_ITEM) == 1, 'settlement must award the Flame Seals once')
         p:assertZone(bahamut.zone.ULDAH_209):assertPublicArea()
@@ -3761,7 +3761,7 @@ describe('Know Your Enemy walkthrough', function()
         chat(p, '!release')
         p:assertHasQuest(questId)
         assert(progOf(p) == 30)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         finish(p)
     end)
 

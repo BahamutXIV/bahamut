@@ -11,6 +11,7 @@ bahamut.npc.loadZoneDefaults(
         actor = bahamut.defaultActor.COERTHAS,
         talk =
         {
+            Alberic = 'defaultTalkAlberic_001',
             Dyrstweitz = 'defaultTalkWithDyrstweitz_001',
             Hourlinet = 'defaultTalkWithHourlinet_001',
             Ortefacuhel = 'defaultTalkWithOrtefauchel_001',

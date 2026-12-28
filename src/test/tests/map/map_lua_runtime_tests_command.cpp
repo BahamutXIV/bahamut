@@ -13612,14 +13612,6 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
     constexpr double        kFirstMult    = 0.365;
     constexpr double        kSecondMult   = 0.5;
 
-    // Hand-written wire text for the rating message; the production serializer is not used.
-    constexpr std::array<std::uint8_t, 64> kRating36 = {
-        0x4C, 0x6F, 0x63, 0x61, 0x6C, 0x20, 0x6C, 0x65, 0x76, 0x65, 0x20, 0x70, 0x65, 0x72, 0x66, 0x6F, 0x72, 0x6D, 0x61, 0x6E, 0x63, 0x65, 0x20, 0x72, 0x61, 0x74, 0x69, 0x6E, 0x67, 0x3A, 0x20, 0x33, 0x36, 0x2E, 0x20, 0x50, 0x72, 0x6F, 0x6A, 0x65, 0x63, 0x74, 0x65, 0x64, 0x20, 0x72, 0x65, 0x77, 0x61, 0x72, 0x64, 0x20, 0x71, 0x75, 0x61, 0x6E, 0x74, 0x69, 0x74, 0x79, 0x3A, 0x20, 0x31, 0x2E
-    };
-    constexpr std::array<std::uint8_t, 64> kRating86 = {
-        0x4C, 0x6F, 0x63, 0x61, 0x6C, 0x20, 0x6C, 0x65, 0x76, 0x65, 0x20, 0x70, 0x65, 0x72, 0x66, 0x6F, 0x72, 0x6D, 0x61, 0x6E, 0x63, 0x65, 0x20, 0x72, 0x61, 0x74, 0x69, 0x6E, 0x67, 0x3A, 0x20, 0x38, 0x36, 0x2E, 0x20, 0x50, 0x72, 0x6F, 0x6A, 0x65, 0x63, 0x74, 0x65, 0x64, 0x20, 0x72, 0x65, 0x77, 0x61, 0x72, 0x64, 0x20, 0x71, 0x75, 0x61, 0x6E, 0x74, 0x69, 0x74, 0x79, 0x3A, 0x20, 0x31, 0x2E
-    };
-
     struct RestoreSettings
     {
         MapSettings previous = ActiveMapSettings();
@@ -13840,7 +13832,7 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
     std::uint32_t remaining = variant.numberOfAttempts - stored;
     std::size_t   crafts    = stored;
 
-    const auto craftOnce = [&](bool first, double multiplier, std::uint64_t tickBase, std::uint32_t expectedIncrement, const std::array<std::uint8_t, 64>& expectedText)
+    const auto craftOnce = [&](bool first, double multiplier, std::uint64_t tickBase, std::uint32_t expectedIncrement, std::uint32_t expectedTotal)
     {
         applyMultiplier(multiplier);
         if (first)
@@ -14020,25 +14012,39 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
         CHECK(live->character->localGuildleves.front().attempt->attemptsRemaining == after);
         CHECK(live->character->localGuildleves.front().attempt->state == (completes ? CharacterLocalGuildleveAttempt::State::Completed : CharacterLocalGuildleveAttempt::State::Active));
 
-        // The rating message is exactly one SendMessage packet: opcode 0x0003, a 0x228-byte payload with
-        // 0x20 empty sender bytes, the SYSTEM type (32) at 0x20 and the text from 0x24.
-        std::vector<bahamut::protocol::SubPacket> ratingMessages;
-        for (const auto& packet : sends)
+        // The appraisal toast carries this craft's increment and the running total, ahead of the progress toast.
+        const auto operandAt = [](const bahamut::protocol::SubPacket& packet, std::size_t offset) -> std::uint32_t
         {
-            if (HasOpcode(packet, bahamut::protocol::MapServerOpcode::SendMessage) && PayloadContainsString(packet, "Local leve performance rating"))
+            std::uint32_t value = 0;
+            for (std::size_t index = offset; index < offset + 4U; ++index)
             {
-                ratingMessages.push_back(packet);
+                value = (value << 8U) | packet.payload.at(index);
             }
-        }
-        REQUIRE(ratingMessages.size() == 1U);
-        const auto& wire = ratingMessages.front();
-        REQUIRE(wire.GameOpcode().has_value());
-        CHECK(*wire.GameOpcode() == 0x0003U);
-        std::vector<std::uint8_t> expected(0x228U, 0U);
-        expected[0x20] = 0x20;
-        std::copy(expectedText.begin(), expectedText.end(), expected.begin() + 0x24);
-        REQUIRE(wire.payload.size() == expected.size());
-        CHECK(wire.payload == expected);
+            return value;
+        };
+        const auto toastIndex = [&](std::uint32_t textId) -> std::optional<std::size_t>
+        {
+            for (std::size_t index = 0; index < sends.size(); ++index)
+            {
+                const auto& packet = sends[index];
+                if (HasOpcode(packet, bahamut::protocol::MapServerOpcode::UserData) && PayloadContainsString(packet, "attention") &&
+                    operandAt(packet, 19) == textId)
+                {
+                    return index;
+                }
+            }
+            return std::nullopt;
+        };
+        const auto appraisalToast = toastIndex(40132U);
+        const auto progressToast  = toastIndex(completes ? 40121U : 40119U);
+        REQUIRE((appraisalToast.has_value() && progressToast.has_value()));
+        CHECK(*appraisalToast < *progressToast);
+        CHECK(operandAt(sends[*appraisalToast], 24) == expectedIncrement);
+        CHECK(operandAt(sends[*appraisalToast], 29) == expectedTotal);
+        CHECK_FALSE(std::any_of(sends.begin(), sends.end(), [](const auto& packet)
+                                {
+                                    return PayloadContainsString(packet, "Local leve performance rating");
+                                }));
 
         succeededRows = std::move(savedReceipts);
         appraisalRows = std::move(savedAppraisals);
@@ -14087,14 +14093,14 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
     if (reconstructed)
     {
         // The login rebuilt the stored increment of 36; this craft adds 50 and rates the sum.
-        craftOnce(true, kSecondMult, 0U, 50U, kRating86);
+        craftOnce(true, kSecondMult, 0U, 50U, 86U);
         return;
     }
-    craftOnce(true, kFirstMult, 0U, 36U, kRating36);
+    craftOnce(true, kFirstMult, 0U, 36U, 36U);
     if (refreshBetween)
     {
         // A settings refresh between saves: the first stored increment stays, the second uses 0.5.
-        craftOnce(false, kSecondMult, 20000U, 50U, kRating86);
+        craftOnce(false, kSecondMult, 20000U, 50U, 86U);
         const auto appraisals = dbInterface.db.callsMatching(kInsertLocalGuildleveAppraisalSql);
         REQUIRE(appraisals.size() == 2U);
         CHECK(Interface::ParamAt<std::uint32_t>(appraisals[0], 6) == 36U);

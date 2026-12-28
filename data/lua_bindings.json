@@ -1226,6 +1226,11 @@
           "name": "amount",
           "type": "integer",
           "optional": false
+        },
+        {
+          "name": "reward",
+          "type": "boolean",
+          "optional": true
         }
       ],
       "returns": []
@@ -3224,6 +3229,29 @@
       ],
       "returns": [],
       "notes": "Releases the talked content coffer's items once into loot lists: each to a random admitted member of a confirmed party, else dealt in turn among the party members in the area."
+    },
+    {
+      "owner": "BahamutPlayer",
+      "name": "sendGuildleveAttention",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        { "name": "textId", "type": "integer", "optional": false },
+        { "name": "count", "type": "integer", "optional": false }
+      ],
+      "returns": [],
+      "notes": "Sends a worldMaster attention toast with one numeric operand to the leve owner and every connected area participant, with no log line."
+    },
+    {
+      "owner": "BahamutPlayer",
+      "name": "sendGuildleveLine",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        { "name": "textId", "type": "integer", "optional": false }
+      ],
+      "returns": [],
+      "notes": "Sends a worldMaster system line without operands to the leve owner and every connected area participant."
     },
     {
       "owner": "BahamutDirector",
@@ -7056,6 +7084,11 @@
           "name": "amount",
           "type": "integer",
           "optional": false
+        },
+        {
+          "name": "reward",
+          "type": "boolean",
+          "optional": true
         }
       ],
       "returns": []

@@ -49,13 +49,15 @@ using bahamut::tests::harness::BuildEventUpdatePacket;
 // Party admission into the Grand Company familiar trials (Breaking the Seals,
 // Career Opportunities, The Price of Integrity): the leader enters with up to
 // two party members, who share the leader's instance. The unlock duties of the Warrior (Pride and
-// Duty), Black Mage (Hearing Voices) and Paladin (Paladin's Pledge) admit three.
+// Duty), Black Mage (Hearing Voices), Paladin (Paladin's Pledge) and Dragoon (Eye of the Dragon)
+// admit three.
 
 namespace
 {
 
 constexpr std::uint32_t kLowerLaNoscea     = 128;
 constexpr std::uint32_t kEasternLaNoscea   = 130;
+constexpr std::uint32_t kEastShroud        = 151;
 constexpr std::uint32_t kSouthShroud       = 154;
 constexpr std::uint32_t kCentralShroud     = 155;
 constexpr std::uint32_t kCentralThanalan   = 170;
@@ -207,6 +209,23 @@ const TrialProfile kWanderers{
     nullptr,
     nullptr,
     { -1800.800, 72.259, 0.820, 0.000 },
+};
+
+const TrialProfile kCrabs{
+    "Crabs",
+    111321,
+    kEastShroud,
+    kCentralShroud,
+    "SimpleContentDrg0j101",
+    "Quest/SimpleQuestBattle/QuestDirectorDrg0j101",
+    "drg0j1EnemiesDefeated",
+    "Quest[111321]Prog",
+    "Drg0j1_Battle_Entry",
+    "pushDefault",
+    2,
+    nullptr,
+    nullptr,
+    { 1483.930, 15.500, -895.230, -1.830 },
 };
 
 struct Recruit
@@ -1033,6 +1052,27 @@ TEST_CASE("Breaking the Seals spawns the familiar for the leader and a helper", 
     RequireFamiliarSpawnedForPair(party);
 }
 
+namespace
+{
+
+// The client's own movement report, so nothing but the live session changes.
+void WalkTo(TrialParty& party, std::uint32_t sessionId, float x, float z)
+{
+    const bahamut::map::CharacterPosition start = party.Session(sessionId).character->position;
+    bahamut::protocol::ByteWriter         payload(0x1A);
+    REQUIRE((payload.WriteUInt64(1) && payload.WriteFloat32(x) && payload.WriteFloat32(static_cast<float>(start.y)) &&
+             payload.WriteFloat32(z) && payload.WriteFloat32(static_cast<float>(start.rotation)) && payload.WriteUInt16(2)));
+    const auto request = bahamut::protocol::MakeGameMessageSubPacket(
+        static_cast<std::uint16_t>(bahamut::protocol::MapClientOpcode::PositionUpdate), sessionId, payload.Bytes());
+    REQUIRE(request.has_value());
+    const auto bytes = bahamut::protocol::SerializeSubPacket(*request);
+    REQUIRE(bytes.has_value());
+    REQUIRE(party.Runtime().ProcessClientPacketStream(*bytes).Succeeded());
+    REQUIRE(party.Session(sessionId).character->position.x == x);
+}
+
+} // namespace
+
 // Movement and damage do not rebuild the player snapshot, so a helper's handle
 // must read the live session.
 TEST_CASE("A content script reads a helper's live position and HP", "[map][content][lua][database][party][map-runtime-content-party]")
@@ -1069,18 +1109,8 @@ TEST_CASE("A content script reads a helper's live position and HP", "[map][conte
                             sol::script_pass_on_error)
                 .valid());
 
-    const bahamut::map::CharacterPosition start = party.Session(kSecond).character->position;
-    const float                           moved = static_cast<float>(start.x) + 4.0F;
-    bahamut::protocol::ByteWriter         payload(0x1A);
-    REQUIRE((payload.WriteUInt64(1) && payload.WriteFloat32(moved) && payload.WriteFloat32(static_cast<float>(start.y)) &&
-             payload.WriteFloat32(static_cast<float>(start.z)) && payload.WriteFloat32(static_cast<float>(start.rotation)) && payload.WriteUInt16(2)));
-    const auto request = bahamut::protocol::MakeGameMessageSubPacket(
-        static_cast<std::uint16_t>(bahamut::protocol::MapClientOpcode::PositionUpdate), kSecond, payload.Bytes());
-    REQUIRE(request.has_value());
-    const auto bytes = bahamut::protocol::SerializeSubPacket(*request);
-    REQUIRE(bytes.has_value());
-    REQUIRE(party.Runtime().ProcessClientPacketStream(*bytes).Succeeded());
-    REQUIRE(party.Session(kSecond).character->position.x == moved);
+    const float moved = static_cast<float>(party.Session(kSecond).character->position.x) + 4.0F;
+    WalkTo(party, kSecond, moved, static_cast<float>(party.Session(kSecond).character->position.z));
     party.Session(kSecond).character->parameters.hp = 7;
 
     party.Runtime().TickContentUpdate(party.Now());
@@ -3820,6 +3850,102 @@ namespace
 }
 
 } // namespace
+
+TEST_CASE("Eye of the Dragon admits a party of four to an ironshell and three crabfishers", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ { kLeader }, { kSecond }, { kThird, false }, { kFourth, false } }, kCrabs);
+    party.SyncParty({ kLeader, kSecond, kThird, kFourth });
+    party.EnterParty({ kSecond, kThird, kFourth });
+
+    CHECK(party.LeaderArea().maxPartySize == 4);
+    CHECK(party.LeaderArea().participants.size() == 3);
+
+    struct Post
+    {
+        double        x;
+        double        z;
+        std::uint32_t hp;
+    };
+
+    const std::array<Post, 4>        posts{ {
+        { 1458.0, -902.0, 4920 },
+        { 1462.0, -897.0, 2655 },
+        { 1465.0, -898.0, 2655 },
+        { 1464.0, -903.0, 2655 },
+    } };
+    const std::vector<std::uint32_t> mobIds = BattleNpcIds(party);
+    REQUIRE(mobIds.size() == posts.size());
+    for (const Post& post : posts)
+    {
+        INFO("post " << post.x << ", " << post.z);
+        CHECK(std::count_if(
+                  mobIds.begin(),
+                  mobIds.end(),
+                  [&party, &post](std::uint32_t actorId)
+                  {
+                      const bahamut::map::MobState* mob = party.Runtime().Mobs().Get(actorId);
+                      return mob != nullptr && mob->hpMax == post.hp &&
+                             std::abs(mob->homePosition.x - post.x) < 0.01 && std::abs(mob->homePosition.z - post.z) < 0.01;
+                  }) == 1);
+    }
+    party.RequireOwnerRunIntact();
+}
+
+TEST_CASE("Eye of the Dragon enemies engage when only a helper walks up", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ { kLeader }, { kSecond } }, kCrabs);
+    party.SyncParty({ kLeader, kSecond });
+    party.EnterParty({ kSecond });
+
+    const auto engaged = [&party]()
+    {
+        const std::vector<std::uint32_t> ids = BattleNpcIds(party);
+        return std::count_if(ids.begin(), ids.end(), [&party](std::uint32_t actorId)
+                             {
+                                 const bahamut::map::MobState* mob = party.Runtime().Mobs().Get(actorId);
+                                 return mob != nullptr && mob->scriptEngaged && mob->enmity.Size() > 0U;
+                             });
+    };
+    party.Runtime().TickContentUpdate(party.Now());
+    REQUIRE(BattleNpcIds(party).size() == 4);
+    REQUIRE(engaged() == 0);
+
+    // 9 units from the nearest post, while the leader stays past the 15 unit radius.
+    const bahamut::map::CharacterPosition leader = party.Session(kLeader).character->position;
+    REQUIRE(std::hypot(leader.x - 1465.0, leader.z + 898.0) > 15.0);
+    WalkTo(party, kSecond, 1474.0F, -898.0F);
+    party.Runtime().TickContentUpdate(party.Now());
+
+    CHECK(engaged() == 4);
+}
+
+TEST_CASE("Eye of the Dragon refuses a party of five and an unready member", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    std::vector<Recruit>       recruits{ { kLeader }, { kSecond }, { kThird } };
+    std::vector<std::uint32_t> members{ kLeader, kSecond, kThird };
+    std::string                refusal;
+    SECTION("five members")
+    {
+        recruits.push_back({ kFourth });
+        recruits.push_back({ kFifth });
+        members.push_back(kFourth);
+        members.push_back(kFifth);
+        refusal = "too large";
+    }
+    SECTION("a member in another zone")
+    {
+        recruits[2].zoneId = kCrabs.otherZoneId;
+        refusal            = "not ready";
+    }
+
+    TrialParty party(recruits, kCrabs);
+    party.SyncParty(members);
+    const std::uint32_t nextContentAreaId = party.Session(kLeader).nextContentAreaId;
+    const auto          talk              = party.Enter();
+    INFO(talk.errorName);
+    REQUIRE(talk.succeeded);
+    party.RequireRefused(talk, nextContentAreaId, refusal);
+}
 
 TEST_CASE("Pride and Duty admits a party of four to four antling workers", "[map][content][lua][database][party][map-runtime-content-party]")
 {

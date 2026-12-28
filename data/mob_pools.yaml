@@ -22259,3 +22259,40 @@ pools:
     is_notorious: false
     detection_type: 4
     detection_range: 15
+  # INFERRED: job-fight candidate classes with these names, with no source tying them to this
+  # quest (xivl-client-data:docs/job-quest-combat-display-joins.md). CALIBRATION: every combat
+  # value. Empty skill lists because no enemy skill name shows on video.
+  drg0j1_ironshell:
+    id: 32124954
+    actor_class_id: 2207612
+    current_job: 3
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 0
+    client_class_path: /Chara/Npc/Monster/Crab/CrabStandard
+    is_hostile: true
+    is_notorious: false
+    detection_type: 4
+    detection_range: 15
+  drg0j1_crabfisher:
+    id: 32124955
+    actor_class_id: 2204511
+    current_job: 2
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 0
+    client_class_path: /Chara/Npc/Monster/Piranha/PiranhaSandyStandard
+    is_hostile: true
+    is_notorious: false
+    detection_type: 2
+    detection_range: 15

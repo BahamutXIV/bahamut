@@ -86,7 +86,7 @@ Validation order is part of the command contract.
 | Post-Raise lock has ended, unless using an item | `RaiseCommandLocked` |
 | Control statuses permit the command type | `ControlStatusPrevented` or `CommandNotAvailable` |
 | Caster is active when required by the command type | `NotActive` |
-| Required target is valid | `MissingTarget` |
+| Required target is valid | `MissingTarget`, or `TargetIsKO` |
 | Command slot is idle | `CommandSlotBusy` |
 | Command's own recast has elapsed | `RecastNotReady` |
 | Target is within configured range | Error specific to the range |
@@ -97,6 +97,14 @@ Raise may target a friendly KO player. Second Wind always targets the caster
 (`main_target` 31, no status required). Cure/Regen target a friendly alive
 player (self included) via `valid_target` bits. Normal attack commands reject
 friendly or defeated mob targets.
+
+A KO target that otherwise fits a command needing a living one is refused with
+32512, "cannot be performed on a KO'd target". This happens after the self
+redirect, so Cure aimed at a fallen ally lands on the caster. A KO caster is
+refused with 32509. A KO player's Active or Passive Mode request changes
+nothing and returns 32509 as actor text with the command id, 1, the current
+target and 0. The target operand is inferred
+(`xivl-captures:derived/payload_samples.json`, `war_quest_update2.pcapng`).
 
 Range checks use the horizontal gap between the two bodies' surfaces (centre
 distance less both body radii), minimum range, and height limits from the
@@ -307,7 +315,7 @@ With the setting on, one Ability, Magic or Weaponskill press waits while
 another command executes or the 1000 ms result window runs. A later press
 replaces it. It keeps the target it was pressed on. When the wait ends it goes
 through normal admission once, so a refusal for recast, range, facing or cost
-arrives then. A dead or missing target refuses it with 32511.
+arrives then. A KO target refuses it with 32512 and a missing one with 32511.
 
 Death, a zone or content change, a class, job or level change, disengaging, a
 control effect that stops the command and an interrupted cast drop the waiting
@@ -801,6 +809,18 @@ the caster holds the Enhanced Raise trait. The Weakness and Brink of Death
 aftermath follows `src/map/battle/raise.h`: plain Raise applies Weakness,
 a second Raise while weakened progresses to Brink of Death, and a suppressed
 offer applies no penalty. Raise is the only revival spell.
+
+A monster auto-attack, skill or spell that knocks a player out carries one extra
+result row after the damage rows: the knocked out player, amount 0 and
+worldMaster 30108
+(`xivl-captures:studies/battle-result-backfit/derived/battle-result-rows.csv`).
+A damage-over-time knockout sends none.
+
+An in-place revival sends one result on the revived player: command 0,
+worldMaster 30109, the HP restored, effect `0x30100102` and parameter 1
+(`xivl-captures:studies/battle-result-backfit/derived/battle-result-rows.csv`).
+The captured result followed a won duty, so its use for Raise and items is
+inferred. Return sends none.
 
 Weakness reduces maximum HP and MP by 25 percent. Brink of Death reduces
 those pools, Attack, Defense, all four magic potencies, and elemental

@@ -28,6 +28,20 @@ void FillMagicDispatchStats(BattleCommandDispatchStats& stats, const BattleEntit
 
 } // namespace bahamut::map
 
+namespace
+{
+
+[[nodiscard]] std::size_t RegainedRows(const std::vector<bahamut::protocol::SubPacket>& sends)
+{
+    return static_cast<std::size_t>(std::count_if(sends.begin(), sends.end(), [](const bahamut::protocol::SubPacket& packet)
+                                                  {
+                                                      return HasOpcode(packet, bahamut::protocol::MapServerOpcode::CommandResultX01) &&
+                                                             ReadUInt16At(packet.payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == 30109U;
+                                                  }));
+}
+
+} // namespace
+
 TEST_CASE("Status stat changes publish pools on add removal and expiry", "[map][status][stats][map-runtime-battle-ko]")
 {
     using namespace bahamut::map;
@@ -1754,6 +1768,7 @@ TEST_CASE("Reviving a player after KO restores state and HP", "[map][map-runtime
     BAHAMUT_REQUIRE(session->character->actorState == bahamut::protocol::map::kSetActorStatePassive, "revive should flip actorState back to Passive");
     BAHAMUT_REQUIRE(!reviveResult.clientSends.empty(), "revive should emit at least one wire packet");
     BAHAMUT_REQUIRE(HasOpcode(reviveResult.clientSends[0], bahamut::protocol::MapServerOpcode::SetActorState), "first revive wire packet should be SetActorState");
+    CHECK(RegainedRows(reviveResult.clientSends) == 0U);
 }
 
 TEST_CASE("A dead player refuses state changes and engage", "[map][map-runtime-battle-ko]")
@@ -2340,6 +2355,7 @@ TEST_CASE("Raise spell revives in place with Weakness", "[map][map-runtime-battl
     const auto accepted = runtime.ResolveConfirmationOffer(0x200U, false, target->pendingRaiseOffer->variation, 1U);
     BAHAMUT_REQUIRE(accepted.error == bahamut::map::MapRuntimeError::None, "accepting the current Raise offer should not report an error");
     BAHAMUT_REQUIRE(!target->pendingRaiseOffer.has_value(), "accepting Raise should consume its offer");
+    CHECK(RegainedRows(accepted.clientSends) == 1U);
 
     bool foundWeaknessRow = false;
     for (const bahamut::map::CharacterStatusEffect& row : target->character->statusEffects)
@@ -2410,6 +2426,7 @@ TEST_CASE("Enhanced Raise spell suppresses Weakness", "[map][map-runtime-battle-
     const auto accepted = runtime.ResolveConfirmationOffer(0x200U, false, target->pendingRaiseOffer->variation, 1U);
     BAHAMUT_REQUIRE(accepted.error == bahamut::map::MapRuntimeError::None, "accepting the current Raise offer should not report an error");
     BAHAMUT_REQUIRE(!target->pendingRaiseOffer.has_value(), "accepting Raise should consume its offer");
+    CHECK(RegainedRows(accepted.clientSends) == 1U);
 
     constexpr bahamut::map::EffectId kWeaknessEffectId =
         bahamut::map::ToEffectId(

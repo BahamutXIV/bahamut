@@ -236,11 +236,11 @@ describe('Seals for the Whorl walkthrough', function()
     end
 
     -- World master lines ride 0x0166 to 0x0168 with the text id at payload 0x04, and
-    -- addExp rides 0x0139 with its text id at 0x2E (Gladiator row 33935).
+    -- addExp rides 0x0139 with its text id at 0x2E (reward row 33921).
     local MESSAGE_OPCODES = { [0x0166] = true, [0x0167] = true, [0x0168] = true }
     local OBTAIN_ITEM = 25246
     local QUEST_COMPLETE = 25086
-    local EXP_EARNED = 33935
+    local EXP_EARNED = 33921
 
     local function sendCount(p, opcode, offset, textId)
         local count = 0
@@ -513,9 +513,9 @@ describe('The Price of Integrity walkthrough', function()
     -- The engine projects every journal write as this line.
     local JOURNAL_UPDATED = 25116
 
-    -- Gladiator EXP rides 0x0139 with its text id at payload 0x2E (row 33935).
+    -- Reward EXP rides 0x0139 with its text id at payload 0x2E (row 33921).
     local questCompleteText = 25086
-    local expEarnedText = 33935
+    local expEarnedText = 33921
 
     local function expEarnedCount(p)
         local count = 0
@@ -1649,7 +1649,7 @@ describe('Engineering Victory walkthrough', function()
     end
 
     local function settlementLines(p)
-        return messageCount(p, 0x0139, 0x2E, 33935) + messageCount(p, nil, 0x04, 25086) +
+        return messageCount(p, 0x0139, 0x2E, 33921) + messageCount(p, nil, 0x04, 25086) +
             messageCount(p, nil, 0x04, OBTAIN_ITEM)
     end
 
@@ -1823,7 +1823,7 @@ describe('Engineering Victory walkthrough', function()
             p:expectQuestGraphic(p.app:scriptActorId(bahamut.zone.MAELSTROM_COMMAND, 'Storm_Guincum'), bahamut.questGraphic.NONE)
         end
 
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 1, 'settlement must grant EXP once')
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 1, 'settlement must grant EXP once')
         assert(messageCount(p, nil, 0x04, 25086) == 1, 'settlement must complete once')
         assert(messageCount(p, nil, 0x04, OBTAIN_ITEM) == 1, 'settlement must award the Storm Seals once')
     end
@@ -2570,7 +2570,7 @@ describe('Engineering Victory walkthrough', function()
             :assertQuestEnpc(questId, bahamut.enpcClass.STORM_LIEUTENANT_GUINCUM, bahamut.questIcon.PLATE)
         assert(progOf(p) == 40, 'a refused wallet keeps the turn-in open')
         assert(p.player:getCharVar(milestoneName) == 0, 'a refused wallet must not mark the reward as paid')
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         chat(p, '!delcurrency ' .. sealItem .. ' 200')
         finish(p)
     end)
@@ -2579,7 +2579,7 @@ describe('Engineering Victory walkthrough', function()
         local p = readyToFinish()
         finish(p)
         officer(p):expectNoDelegatedEvent('processEvent_020'):expectNoDelegatedEvent('sqrwa'):assertNoQuest(questId)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         assert(messageCount(p, nil, 0x04, 25086) == 0)
         assert(messageCount(p, nil, 0x04, OBTAIN_ITEM) == 0)
     end)
@@ -2590,7 +2590,7 @@ describe('Engineering Victory walkthrough', function()
         chat(p, '!release')
         p:assertHasQuest(questId)
         assert(progOf(p) == 40)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         finish(p)
     end)
 
@@ -3423,7 +3423,7 @@ describe('An Officer and a Wise Man walkthrough', function()
     end
 
     local function settlementLines(p)
-        return messageCount(p, 0x0139, 0x2E, 33935) + messageCount(p, nil, 0x04, 25086) +
+        return messageCount(p, 0x0139, 0x2E, 33921) + messageCount(p, nil, 0x04, 25086) +
             messageCount(p, nil, 0x04, OBTAIN_ITEM)
     end
 
@@ -3606,7 +3606,7 @@ describe('An Officer and a Wise Man walkthrough', function()
         openLandingNotice(p)
         expectRewardWindow(p)
         p:advanceEvent():expectSucceeded():expectEnd():expectNoDelegatedEvent('sqrwa'):assertNoQuest(questId)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 1, 'settlement must grant EXP once')
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 1, 'settlement must grant EXP once')
         assert(messageCount(p, nil, 0x04, 25086) == 1, 'settlement must complete once')
         assert(messageCount(p, nil, 0x04, OBTAIN_ITEM) == 1, 'settlement must award the Storm Seals once')
         p:assertZone(bahamut.zone.LIMSA_LOMINSA):assertPublicArea()
@@ -4631,7 +4631,7 @@ describe('An Officer and a Wise Man walkthrough', function()
         chat(p, '!release')
         p:assertHasQuest(questId):assertZone(bahamut.zone.SAILORS_WARD):assertPrivateArea(pastArea, bridgeType)
         assert(progOf(p) == 40)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         finish(p)
     end)
 
@@ -4641,7 +4641,7 @@ describe('An Officer and a Wise Man walkthrough', function()
         chat(p, '!quest remove ' .. questId)
         expectWarped(p:advanceEvent():expectSucceeded())
         p:assertNoQuest(questId):assertZone(bahamut.zone.LIMSA_LOMINSA):assertPublicArea()
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0 and messageCount(p, nil, 0x04, 25086) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0 and messageCount(p, nil, 0x04, 25086) == 0)
     end)
 
     it('refuses a replacement run while Y\'shtola\'s talk is open and rides it out unpaid', function()

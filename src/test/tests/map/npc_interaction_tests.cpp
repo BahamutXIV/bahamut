@@ -3077,10 +3077,12 @@ public:
             sends.push_back(std::move(packet));
         }
 
-        const std::string rating = "Local leve performance rating: " + std::to_string(ledger_.rating) + ".";
+        // Toast 40132 carries the increment and the running total as tagged big-endian integers.
         CHECK(std::count_if(sends.begin(), sends.end(), [&](const auto& packet)
                             {
-                                return fixtures::HasOpcode(packet, bahamut::protocol::MapServerOpcode::SendMessage) && fixtures::PayloadContainsString(packet, rating);
+                                return fixtures::HasOpcode(packet, bahamut::protocol::MapServerOpcode::UserData) && fixtures::PayloadContainsString(packet, "attention") &&
+                                       ::ReadBigEndianUInt32At(packet.payload, 19) == 40132U &&
+                                       ::ReadBigEndianUInt32At(packet.payload, 29) == ledger_.rating;
                             }) == 1);
         auto& session = Session(app_);
         REQUIRE(session.character->localGuildleves.size() == 1);

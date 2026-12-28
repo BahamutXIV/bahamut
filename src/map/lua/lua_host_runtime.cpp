@@ -2559,8 +2559,9 @@ void applyRecordedRuntimeActions(
             // Roster EXP is accepted only for the session character.
             const std::optional<std::uint32_t> addExpOwner =
                 ReadActorIdOrNumberArgument(call.arguments, 0);
+            // A boolean second argument is the self call's reward flag.
             if (addExpOwner.has_value() && *addExpOwner == status.characterId &&
-                call.arguments.size() >= 2)
+                call.arguments.size() >= 2 && !ReadBooleanArgument(call.arguments, 1))
             {
                 action = MakeRosterPlayerAddExpAction(call);
             }
@@ -2578,6 +2579,30 @@ void applyRecordedRuntimeActions(
                 release.kind         = MapLuaRuntimeActionKind::PlayerReleaseCofferLoot;
                 release.batchItemIds = *itemIds;
                 action               = std::move(release);
+            }
+        }
+        else if (call.name == "sendGuildleveLine")
+        {
+            const auto textId = ReadUnsignedNumberArgument<std::uint16_t>(call.arguments, 0);
+            if (call.arguments.size() == 1 && textId)
+            {
+                MapLuaRuntimeAction line;
+                line.kind   = MapLuaRuntimeActionKind::PlayerSendGuildleveLine;
+                line.textId = *textId;
+                action      = std::move(line);
+            }
+        }
+        else if (call.name == "sendGuildleveAttention")
+        {
+            const auto textId = ReadUnsignedNumberArgument<std::uint16_t>(call.arguments, 0);
+            const auto count  = ReadUnsignedNumberArgument<std::uint32_t>(call.arguments, 1);
+            if (call.arguments.size() == 2 && textId && count)
+            {
+                MapLuaRuntimeAction toast;
+                toast.kind     = MapLuaRuntimeActionKind::PlayerSendGuildleveAttention;
+                toast.textId   = *textId;
+                toast.quantity = *count;
+                action         = std::move(toast);
             }
         }
         else if (call.name == "claimCaravanReward")

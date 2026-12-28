@@ -156,6 +156,8 @@ messages:
 - {id: 26031, en: Unable to cancel melding request. Your inventory is full.}
 - {id: 30103, en: <name> switches to <job>.}
 - {id: 30104, en: <name>'s group has been engaged.}
+- {id: 30108, en: <name> defeats <name>.}
+- {id: 30109, en: <name> regains consciousness.}
 - {id: 30110, en: <name>'s party is defeated.}
 - {id: 30120, en: <name> is engaged.}
 - {id: 30121, en: <name> is defeated.}
@@ -301,7 +303,9 @@ messages:
 - {id: 32506, en: That command can only be performed while engaged in parley.}
 - {id: 32507, en: The command cannot be performed while mounted.}
 - {id: 32508, en: You cannot do that while mounted.}
+- {id: 32509, en: '<command> cannot be performed while KO''d.'}
 - {id: 32511, en: Target does not exist.}
+- {id: 32512, en: '<command> cannot be performed on a KO''d target.'}
 - {id: 32520, en: That target is already engaged.}
 - {id: 32521, en: Your party cannot engage that target.}
 - {id: 32522, en: You cannot attack that target.}
@@ -356,6 +360,7 @@ messages:
 - {id: 33806, en: You party has exceeded the limit for arcanima items.}
 - {id: 33807, en: Your party has exceeded the limit for traps.}
 - {id: 33809, en: Your party has exceeded the limit for traps.}
+- {id: 33921, en: <name> gains <n> experience points.}
 - {id: 33943, en: Attribute point allotment applied.}
 - {id: 33944, en: Current class attribute points reset.}
 - {id: 34101, en: 'Teleporting to <place>... Animacost: <n> of <n>'}
@@ -439,6 +444,7 @@ messages:
 - {id: 40115, en: You have received the required materials.}
 - {id: 40119, en: <quest> synthesis successful. (<n> of <n>)}
 - {id: 40121, en: All items for <quest> complete!}
+- {id: 40132, en: 'The appraisal of your synthesized items increases by <n>. (Total: <n>)'}
 - {id: 40139, en: Synthesis is canceled.}
 - {id: 40141, en: The item is aglow with a pure white light.}
 - {id: 40142, en: The item is aglow with a radiant yellow light.}
@@ -577,6 +583,7 @@ messages:
 - {id: 50033, en: The aetherial node fades...}
 - {id: 50036, en: <name> started the leve <leve>.}
 - {id: 50040, en: Retrieving unclaimed levequest rewards for leves still in possession...}
+- {id: 50043, en: You obtain <item>. (<n> of <n>)}
 - {id: 50045, en: The enemy appears!}
 - {id: 50047, en: An unexpected creature appears!}
 - {id: 50048, en: The enemy is attempting to flee!}

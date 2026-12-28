@@ -266,29 +266,30 @@ inline constexpr std::string_view kMan406CampContentSpawnName =
     if (kind == ContentActorSpawnEventConditionKind::GuildleveWarpTalk)
     {
         // Imported actor_class 1200040 supplies the result point's client triggers.
+        // Circles: xivl-captures:sources/pcap-1.23b/manifest.yaml (party_battle_leve).
         static const ActorEventConditions conditions = []
         {
             ActorEventConditions value;
             value.talkEventConditions.push_back({ 4, 0, "talkDefault" });
             value.noticeEventConditions.push_back({ 4, 0, "pushCommand" });
             value.noticeEventConditions.push_back({ 0, 1, "noticeEvent" });
-            value.pushWithCircleEventConditions.push_back({ "pushCommandIn", 5.0F, false, true });
-            value.pushWithCircleEventConditions.push_back({ "pushCommandOut", 5.0F, true, true });
+            value.pushWithCircleEventConditions.push_back({ "pushCommandIn", 5.0F, false, true, true, 30.0F });
+            value.pushWithCircleEventConditions.push_back({ "pushCommandOut", 5.0F, true, true, true, 30.0F });
             return value;
         }();
         return &conditions;
     }
     if (kind == ContentActorSpawnEventConditionKind::GuildleveSearchPointTalk)
     {
-        // xivl-captures:docs/guildleve-search-point-actor.md
+        // https://github.com/XIVLegacy/xivl-captures/blob/96b434970ded0798f9d61293762a85bd79a97dad/docs/guildleve-search-point-actor.md#L25
         static const ActorEventConditions conditions = []
         {
             ActorEventConditions value;
             value.talkEventConditions.push_back({ 4, 0, "talkDefault" });
             value.noticeEventConditions.push_back({ 4, 0, "pushCommand" });
             value.noticeEventConditions.push_back({ 0, 1, "noticeEvent" });
-            value.pushWithCircleEventConditions.push_back({ "pushCommandIn", 3.0F, false, true, true, 30.0F });
-            value.pushWithCircleEventConditions.push_back({ "pushCommandOut", 3.0F, true, true, true, 30.0F });
+            value.pushWithCircleEventConditions.push_back({ "pushCommandIn", 2.0F, false, true, true, 30.0F });
+            value.pushWithCircleEventConditions.push_back({ "pushCommandOut", 2.0F, true, true, true, 30.0F });
             return value;
         }();
         return &conditions;

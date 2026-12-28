@@ -260,7 +260,7 @@ handler.
 | `advanceAndEnd(milestone, phase)` | A trigger handler that steps from the current prog to `phase`, refreshes the NPC rows and ends the event |
 | `sceneStep(eventName, to, milestone)` | A talk handler that plays one scene, ends the event, then steps while the run and prog that opened the scene still stand |
 | `askStep(eventName, to, milestone)` | The same handler for a yes/no scene, where only a yes steps |
-| `offerStep(eventName, actorName)` | An offer whose yes adds the quest and takes its `quest:start` step to prog 0 |
+| `offerStep(eventName, actorName, ...)` | An offer whose yes adds the quest and takes its `quest:start` step to prog 0. Further arguments go to the event |
 | `acceptOffer(eventName, actorName, ...)` | An offer whose yes adds the quest and clears the giver's marker. Extra arguments go to the event |
 | `chainOffer(eventName, actorName)` | The story offer: no question, and `quest.onStart` runs on the new handle |
 | `turnIn(action)` | A completion handler that completes the quest and clears the giver's marker only when `action` answers `applied` |
@@ -314,6 +314,12 @@ Admission uses package reads because writes can be deferred until the hook ends.
 `bahamut.questReward.check(player, rewards)` exposes this check to other callers
 and returns a `bahamut.invError` status, sending an existing game message when
 one describes the refusal.
+
+Quest and levequest reward EXP prints worldMaster 33921 with the class id
+(`xivl-captures:studies/battle-result-backfit/derived/battle-result-rows.csv`).
+Behest reward EXP takes the same line by inference. Activity EXP, including a
+plain `player:addExp(amount)` call, prints the class line. An optional second
+argument of `true` marks reward EXP, and `bahamut.questReward.grant` passes it.
 
 A refused admission returns `'refused'` without changing progress, journal
 state, rewards, or quest completion. An `'applied'` transition grants the rewards

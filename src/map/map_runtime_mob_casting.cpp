@@ -334,7 +334,8 @@ bool MapRuntime::TickSelectedThaumaturgeCast(
     state.spellReadyAt[state.spellId] = state.castStartMs + state.castMs + state.recastMs;
     static_cast<void>(AppendActorStateAtQuicklyForAll(sends, state.actorId));
     AppendNpcChantClear(sends, state.actorId, state.subStatMode, state.subStatGuard, BreakageByte(state.statusEffects));
-    std::vector<ActionResult> rows;
+    std::vector<ActionResult>  rows;
+    std::vector<std::uint32_t> knockedOut;
     for (auto& status : outcomes)
     {
         auto effects = status;
@@ -375,6 +376,10 @@ bool MapRuntime::TickSelectedThaumaturgeCast(
                     auto damage = DamagePlayer(
                         player->sessionId, state.actorId, row.amount, nowMillis, DamageActionType::Spell, false, MobHitDirectionOnPlayer(state, player));
                     row.amount = static_cast<std::uint16_t>(damage.postReactionDamage);
+                    if (damage.knockedOut)
+                    {
+                        knockedOut.push_back(row.targetActorId);
+                    }
                     sends.insert(sends.end(), std::make_move_iterator(damage.clientSends.begin()), std::make_move_iterator(damage.clientSends.end()));
                 }
                 else
@@ -388,8 +393,12 @@ bool MapRuntime::TickSelectedThaumaturgeCast(
             rows.push_back(row);
         }
     }
-    const auto wireRows = BuildHitFieldWireRows(rows, mobs_, sessions_);
-    auto       result   = SendBattleActionResult(observerSessionId, state.actorId, state.spellId, spec->animationId, std::span<const protocol::map::CommandResult>{ wireRows });
+    auto wireRows = BuildHitFieldWireRows(rows, mobs_, sessions_);
+    for (const std::uint32_t targetId : knockedOut)
+    {
+        wireRows.push_back(KnockoutRow(targetId));
+    }
+    auto result = SendBattleActionResult(observerSessionId, state.actorId, state.spellId, spec->animationId, std::span<const protocol::map::CommandResult>{ wireRows });
     if (result.Succeeded())
     {
         sends.insert(sends.end(), std::make_move_iterator(result.clientSends.begin()), std::make_move_iterator(result.clientSends.end()));
@@ -853,14 +862,19 @@ bool MapRuntime::TickCasterCast(
             }
             const std::size_t spellResultPosition = sends.size();
 
-            std::uint32_t actualDamage = 0U;
-            std::uint32_t resultDamage = 0U;
+            std::uint32_t              actualDamage = 0U;
+            std::uint32_t              resultDamage = 0U;
+            std::vector<std::uint32_t> knockedOut;
             if (amount != 0U && targetSessionId != 0U && !isHeal)
             {
                 MapPlayerDamageResult damageResult = DamagePlayer(
                     targetSessionId, state.actorId, amount, nowMillis, DamageActionType::Spell, false, MobHitDirectionOnPlayer(state, sessions_.GetSession(targetSessionId)));
                 actualDamage = damageResult.actualDamageTaken;
                 resultDamage = damageResult.postReactionDamage;
+                if (damageResult.knockedOut)
+                {
+                    knockedOut.push_back(targetActorId);
+                }
                 for (protocol::SubPacket& packet : damageResult.clientSends)
                 {
                     sends.push_back(std::move(packet));
@@ -952,6 +966,10 @@ bool MapRuntime::TickCasterCast(
                             auto damage = DamagePlayer(
                                 player->sessionId, state.actorId, row.amount, nowMillis, DamageActionType::Spell, false, MobHitDirectionOnPlayer(state, player));
                             row.amount = static_cast<std::uint16_t>(damage.postReactionDamage);
+                            if (damage.knockedOut)
+                            {
+                                knockedOut.push_back(other.actorId);
+                            }
                             sends.insert(sends.end(), std::make_move_iterator(damage.clientSends.begin()), std::make_move_iterator(damage.clientSends.end()));
                         }
                         else
@@ -968,6 +986,10 @@ bool MapRuntime::TickCasterCast(
                         ConsumeDecoys(*this, sessions_, { { other.actorId, hold } }, sends);
                     }
                 }
+            }
+            for (const std::uint32_t targetId : knockedOut)
+            {
+                hitRows.push_back(KnockoutRow(targetId));
             }
             EventRuntimeResult spellResult = SendBattleActionResult(
                 observerSessionId,

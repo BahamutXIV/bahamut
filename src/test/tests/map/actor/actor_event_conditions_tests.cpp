@@ -1,12 +1,16 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <cstdint>
+#include <filesystem>
+#include <fstream>
 #include <optional>
 #include <span>
+#include <string>
 #include <string_view>
 #include <vector>
 
 #include "actor/actor_event_conditions.h"
+#include "actor/actor_event_conditions_json.h"
 #include "harness/packet_opcode.h"
 #include "harness/require.h"
 #include "protocol/byte_buffer.h"
@@ -62,6 +66,43 @@ bool PayloadMatchesString(
     return true;
 }
 
+// The event_conditions JSON sql/actor_class.sql seeds for one class, or empty.
+std::string SeededEventConditions(std::uint32_t actorClassId)
+{
+    std::ifstream     input(std::filesystem::current_path() / "sql" / "actor_class.sql");
+    const std::string rowPrefix = "INSERT INTO actor_class VALUES (" + std::to_string(actorClassId) + ",";
+    std::string       line;
+    std::string       sets;
+    while (std::getline(input, line))
+    {
+        if (line.starts_with("SET @"))
+        {
+            sets += line + '\n';
+            continue;
+        }
+        if (!line.starts_with(rowPrefix))
+        {
+            continue;
+        }
+        const std::size_t variable = line.rfind('@');
+        const std::size_t close    = line.rfind(");");
+        if (variable == std::string::npos || close == std::string::npos || close < variable)
+        {
+            return {};
+        }
+        const std::string assignment = "SET " + line.substr(variable, close - variable) + " = '";
+        const std::size_t start      = sets.find(assignment);
+        if (start == std::string::npos)
+        {
+            return {};
+        }
+        const std::size_t begin = start + assignment.size();
+        const std::size_t end   = sets.find("';", begin);
+        return end == std::string::npos ? std::string{} : sets.substr(begin, end - begin);
+    }
+    return {};
+}
+
 bahamut::map::ActorEventConditions MakeEventConditions()
 {
     bahamut::map::ActorEventConditions conditions;
@@ -101,6 +142,39 @@ TEST_CASE("Actor event condition plan keeps order", "[map][actor-event-condition
     BAHAMUT_REQUIRE(PayloadMatchesString(*plan.entries[3].packet, 0x13, "pushCircle"), "actor event condition plan should preserve push circle condition name");
     BAHAMUT_REQUIRE(PayloadMatchesString(*plan.entries[4].packet, 0x1B, "pushFan"), "actor event condition plan should preserve push fan condition name");
     BAHAMUT_REQUIRE(PayloadMatchesString(*plan.entries[5].packet, 0x17, "pushBox"), "actor event condition plan should preserve push box condition name");
+}
+
+TEST_CASE("Seeded aetheryte and mining point circles reach the wire", "[map][actor-event-conditions]")
+{
+    struct Expected
+    {
+        std::uint32_t actorClassId;
+        float         radius;
+        float         height;
+    };
+
+    for (const Expected& expected : { Expected{ 1280061, 10.0F, 10.0F }, Expected{ 1200052, 3.0F, 30.0F } })
+    {
+        CAPTURE(expected.actorClassId);
+        const auto parsed = bahamut::map::ParseActorEventConditions(SeededEventConditions(expected.actorClassId));
+        REQUIRE(parsed.has_value());
+        const auto plan = bahamut::map::BuildActorEventConditionPacketPlan(0x100, *parsed);
+        REQUIRE(plan.Succeeded());
+
+        int circles = 0;
+        for (const auto& entry : plan.entries)
+        {
+            if (entry.kind != bahamut::map::ActorEventConditionEntryKind::SetPushEventConditionWithCirclePacket)
+            {
+                continue;
+            }
+            REQUIRE(entry.HasPacket());
+            ++circles;
+            CHECK(ReadFloat32At(*entry.packet, 0).value_or(0.0F) == expected.radius);
+            CHECK(ReadFloat32At(*entry.packet, 8).value_or(0.0F) == expected.height);
+        }
+        CHECK(circles == 2);
+    }
 }
 
 TEST_CASE("Actor event status plan keeps order and types", "[map][actor-event-conditions]")

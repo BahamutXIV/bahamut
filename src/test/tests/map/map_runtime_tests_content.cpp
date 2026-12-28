@@ -8391,8 +8391,12 @@ void ExerciseGuildleveCampEntry(const std::uint16_t guildleveId, const bool prob
     CHECK(warpConditions.noticeEventConditions.size() == 2);
     REQUIRE(warpConditions.pushWithCircleEventConditions.size() == 2);
     CHECK(warpConditions.pushWithCircleEventConditions[0].radius == 5.0F);
+    REQUIRE(warpConditions.pushWithCircleEventConditions[0].height.has_value());
+    CHECK(*warpConditions.pushWithCircleEventConditions[0].height == 30.0F);
     CHECK_FALSE(warpConditions.pushWithCircleEventConditions[0].outwards);
     CHECK(warpConditions.pushWithCircleEventConditions[1].radius == 5.0F);
+    REQUIRE(warpConditions.pushWithCircleEventConditions[1].height.has_value());
+    CHECK(*warpConditions.pushWithCircleEventConditions[1].height == 30.0F);
     CHECK(warpConditions.pushWithCircleEventConditions[1].outwards);
     CHECK(warp->position.x == firstSession->character->position.x);
     CHECK(warp->position.y == firstSession->character->position.y);
@@ -10926,7 +10930,12 @@ TEST_CASE("The Necrologos hunt completes from its search points and released pai
     CHECK(shown.classPath == "/chara/npc/object/GuildleveSearchPoint");
     REQUIRE(shown.eventConditions);
     REQUIRE(shown.eventConditions->pushWithCircleEventConditions.size() == 2);
-    CHECK(shown.eventConditions->pushWithCircleEventConditions.front().radius == 3.0F);
+    for (const auto& circle : shown.eventConditions->pushWithCircleEventConditions)
+    {
+        CHECK(circle.radius == 2.0F);
+        REQUIRE(circle.height.has_value());
+        CHECK(*circle.height == 30.0F);
+    }
 
     // A miss calls its pair, which must fall before the point opens again.
     for (int round = 0; round < 200 && journal.state == State::Active; ++round)

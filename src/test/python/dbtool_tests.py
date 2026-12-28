@@ -2152,6 +2152,58 @@ class DbToolTests(unittest.TestCase):
         for scene, _ in module.ROWS:
             self.assertIn(module.CONDITIONS % scene, sql)
 
+    def test_interaction_circle_migration_updates_only_stale_rows(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "045_interaction_circles.py"
+        )
+
+        class _Cursor:
+            def __init__(self) -> None:
+                # 1280065 is absent and stays absent.
+                self.rows = {
+                    class_id: "{}"
+                    for class_ids, _ in module.ROWS
+                    for class_id in class_ids
+                    if class_id != 1280065
+                }
+                self.row = None
+                self.updates = 0
+
+            def execute(self, query: str, params=()) -> None:
+                if query.startswith("UPDATE"):
+                    self.rows[params[1]] = params[0]
+                    self.updates += 1
+                elif query.startswith("SELECT event_conditions"):
+                    value = self.rows.get(params[0])
+                    self.row = None if value is None else (value,)
+                else:
+                    self.row = (1,)
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertEqual(cursor.updates, 11)
+
+        # The migrated values are the fresh seed's.
+        sql = (REPO_ROOT / "sql" / "actor_class.sql").read_text(encoding="utf-8")
+        for name, class_ids, conditions in (
+            ("RADIUS_10", module.AETHERYTE_IDS, module.AETHERYTE_CONDITIONS),
+            ("RADIUS_3_HEIGHT_30", module.MINING_IDS, module.MINING_CONDITIONS),
+        ):
+            variable = f"@TALK_NOTICE_PUSH_COMMAND_{name}"
+            self.assertIn(f"SET {variable} = '{conditions}';", sql)
+            for class_id in class_ids:
+                self.assertRegex(
+                    sql,
+                    rf"INSERT INTO actor_class VALUES \({class_id}, [^)]*{variable}\);",
+                )
+
     def test_warrior_unlock_migration_applies_once_to_an_old_database(self) -> None:
         import sqlite3
 

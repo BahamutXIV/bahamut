@@ -886,7 +886,11 @@ local function usePoint(state, player, area, director, guildleve, index)
         point.trapped = true
         content:sendLine(area, bahamut.gameMessage.M50_SEARCH_BUT_UNABLE_FIND_ANYTHING)
         respawn(state, area, director, rule.trapIds)
-        content:sendLine(area, bahamut.gameMessage.M50_UNEXPECTED_CREATURE_APPEARS)
+        -- INFERRED: the captured operand is read as the number of creatures. The sheet text prints none.
+        local spawned = #rule.trapIds
+        player:sendGuildleveAttention(bahamut.gameMessage.M50_UNEXPECTED_CREATURE_APPEARS, spawned)
+
+        content:sendLine(area, bahamut.gameMessage.M50_UNEXPECTED_CREATURE_APPEARS, spawned)
         return
     end
 

@@ -1291,6 +1291,23 @@ TEST_CASE("Setting player battle mode rejects an invalid command id", "[map][map
     BAHAMUT_REQUIRE(result.clientSends.empty(), "setBattleMode with an unrecognized command id should not send any packet");
 }
 
+TEST_CASE("A knocked out player's mode request is explained", "[map][map-runtime-actor-lifecycle]")
+{
+    PrimedMapRuntime          primed(MakeCharacter());
+    bahamut::map::MapRuntime& runtime = primed.runtime;
+    auto*                     session = runtime.Sessions().GetSession(0x100);
+    REQUIRE(session != nullptr);
+    session->playerState  = bahamut::map::PlayerLifeState::KO;
+    const auto actorState = session->character->actorState;
+    const auto result     = runtime.SetPlayerBattleMode(0x100, 21002U);
+
+    REQUIRE(result.Succeeded());
+    REQUIRE(result.clientSends.size() == 1);
+    CHECK(HasOpcode(result.clientSends.front(), bahamut::protocol::MapServerOpcode::GameMessageWithActor4));
+    CHECK(ReadUInt16At(result.clientSends.front().payload, 8) == 32509U);
+    CHECK(session->character->actorState == actorState);
+}
+
 TEST_CASE("Changing player state to revive ships the passive mode reply", "[map][map-runtime-actor-lifecycle]")
 {
     bahamut::map::CharacterCore character = MakeCharacter();

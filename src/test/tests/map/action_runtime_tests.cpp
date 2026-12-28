@@ -5619,7 +5619,7 @@ TEST_CASE("actual Stone completion consumes player and mob Stoneskin exactly onc
             if (x10)
             {
                 CHECK(ReadUInt32At(result->payload, kCommandResultCountOffset) == 2U);
-                CHECK(ReadUInt16At(result->payload, kCommandResultX10TextIdsOffset + 2U) == 30116U);
+                CHECK(ReadUInt16At(result->payload, kCommandResultX10TextIdsOffset + 2U) == (mobRecipient ? 30116U : 30108U));
             }
             CHECK(ReadUInt32At(result->payload, x10 ? kCommandResultX10TargetIdsOffset : kCommandResultX01TargetIdOffset) == recipient);
             CHECK(ReadUInt16At(result->payload, x10 ? kCommandResultX10AmountsOffset : kCommandResultX01AmountOffset) == amount);

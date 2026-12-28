@@ -3440,7 +3440,7 @@ TEST_CASE("Casting a battle command rejects a target beyond range", "[map][map-r
     BAHAMUT_REQUIRE(castResult.error == bahamut::map::MapCastBattleCommandError::TargetTooFar, "error should be TargetTooFar");
     BAHAMUT_REQUIRE(caster->activeBattleCommand.CurrentState() == bahamut::map::BattleCommandState::Idle, "an out-of-range cast must not queue the command slot");
     expectMissingTarget(0x600U, "a nonexistent offensive target should be rejected");
-    expectMissingTarget(kDeadTargetActorId, "a defeated offensive target should be rejected");
+    CHECK(runtime.CastBattleCommand(0x100, kThunderCommandId, kDeadTargetActorId, 0U).error == bahamut::map::MapCastBattleCommandError::TargetIsKO);
     expectMissingTarget(kFriendlyTargetActorId, "a friendly offensive target should be rejected");
     expectMissingTarget(kDifferentZoneTargetActorId, "an offensive target in another zone should be rejected");
     expectMissingTarget(kForeignContentTargetActorId, "a foreign content-owned offensive target should be rejected");
@@ -6857,14 +6857,43 @@ TEST_CASE("A waiting press whose target is lost is refused once", "[map][battle]
             f.runtime.Mobs().GetOrCreate(kOtherMobId).hp = 0U;
         }
         static_cast<void>(f.runtime.TickBattleCommandsAt(0x100U, start + 2000U));
-        const auto drained = f.runtime.TickBattleCommandsAt(0x100U, start + 3000U);
-        CHECK(CountRefusalRows(drained.clientSends, 32511U) == 1U);
+        const auto          drained = f.runtime.TickBattleCommandsAt(0x100U, start + 3000U);
+        const std::uint16_t refusal = despawned ? 32511U : 32512U;
+        CHECK(CountRefusalRows(drained.clientSends, refusal) == 1U);
         CHECK(CountOpcode(drained.clientSends, bahamut::protocol::MapServerOpcode::EndEvent) == 0U);
         CHECK_FALSE(f.session->activeBattleCommand.HasPendingPlayerCommand());
         const auto next = f.runtime.TickBattleCommandsAt(0x100U, start + 3333U);
-        CHECK(CountRefusalRows(next.clientSends, 32511U) == 0U);
+        CHECK(CountRefusalRows(next.clientSends, refusal) == 0U);
         CHECK(f.lua.calls == 1U);
     }
+}
+
+TEST_CASE("Cure on a fallen ally lands on the caster without a refusal", "[map][battle][pending-input][map-runtime-battle-command]")
+{
+    constexpr std::uint32_t kAllyId = 0x502U;
+    constexpr std::uint16_t kCureId = 27346U;
+    PriorityInputFixture    f(true);
+    f.AddMob(kAllyId);
+    auto& ally       = f.runtime.Mobs().GetOrCreate(kAllyId);
+    ally.isHostile   = false;
+    ally.hp          = 0U;
+    auto cure        = MakeThunderSpec();
+    cure.scriptName  = "actions/spells/cure";
+    cure.mainTarget  = 53U;
+    cure.validTarget = 0x4009U;
+    f.Register(kCureId, cure);
+
+    const auto cast = f.runtime.CastBattleCommand(0x100, kCureId, kAllyId, 0U);
+    CHECK(cast.Succeeded());
+    CHECK(cast.targetActorId == f.session->character->id);
+}
+
+TEST_CASE("A knocked out caster is refused with its own line", "[map][battle][pending-input][map-runtime-battle-command]")
+{
+    PriorityInputFixture f(true);
+    f.session->playerState = bahamut::map::PlayerLifeState::KO;
+    const auto sends       = f.Press(kPriorityStoneId);
+    CHECK(CountRefusalRows(sends, 32509U) == 1U);
 }
 
 TEST_CASE("Sentinel damage enmity scales with Antagonize", "[map][battle][enmity][map-runtime-battle-command]")

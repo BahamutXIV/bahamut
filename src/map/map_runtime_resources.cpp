@@ -61,6 +61,22 @@ using runtime_detail::PlayerHasMobEnmity;
 using runtime_detail::RollCounterChance;
 using runtime_detail::ShouldRetaliate;
 
+// worldMaster 30109 "regains consciousness" for an in-place raise, with the HP restored. INFERRED
+// for spells and items: the captured row followed a won duty
+// (xivl-captures:studies/battle-result-backfit/derived/battle-result-rows.csv).
+static std::optional<protocol::SubPacket> BuildRegainedConsciousnessRow(const std::uint32_t actorId, const std::uint32_t hp)
+{
+    protocol::map::CommandResult row;
+    row.targetId          = actorId;
+    row.amount            = static_cast<std::uint16_t>(std::min<std::uint32_t>(hp, std::numeric_limits<std::uint16_t>::max()));
+    row.worldMasterTextId = 30109;
+    row.effectId          = 0x30100102U;
+    row.param             = 1;
+    row.hitNum            = 1;
+    // The message animation: the raise animation is sent on its own.
+    return protocol::map::BuildCommandResultX01Packet(actorId, 0x7C000062U, 0U, row);
+}
+
 [[nodiscard]] std::int32_t GetActorModifier(
     const MapSession& session,
     std::uint32_t     actorId,
@@ -387,6 +403,7 @@ MapPlayerDamageResult MapRuntime::DamagePlayer(
             result.clientSends.clear();
             return result;
         }
+        result.knockedOut = true;
     }
     else if (actionType != DamageActionType::PoisonPulse)
     {
@@ -907,6 +924,12 @@ std::optional<TonicRaisePresentation> MapRuntime::PrepareTonicRaisePresentation(
         return std::nullopt;
     }
     result.recipientSends.push_back(std::move(*animation));
+    auto regained = BuildRegainedConsciousnessRow(actorId, pending.hpMaxAfter);
+    if (!regained)
+    {
+        return std::nullopt;
+    }
+    result.recipientSends.push_back(std::move(*regained));
 
     // This ordered copy is only a wire projection. No character or live status
     // owner is applied, and unrelated rows are never frozen into the outcome.
@@ -1243,6 +1266,14 @@ MapPlayerReviveResult MapRuntime::ReviveSession(
         for (protocol::SubPacket& packet : animationResult.clientSends)
         {
             result.clientSends.push_back(std::move(packet));
+        }
+    }
+    // A Return that stays in place for want of a homepoint sends no line.
+    if (!warpHome)
+    {
+        if (std::optional<protocol::SubPacket> regained = BuildRegainedConsciousnessRow(character.id, character.parameters.hp))
+        {
+            result.clientSends.push_back(std::move(*regained));
         }
     }
 

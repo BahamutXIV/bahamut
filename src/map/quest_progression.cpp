@@ -378,6 +378,7 @@ QuestOutcomeRefusal PrepareQuestOutcome(
         }
         pending.character.classExperience = experience.progress.experience;
         pending.character.classLevels     = experience.progress.levels;
+        experience.reward                 = true;
         pending.experience                = std::move(experience);
     }
     return QuestOutcomeRefusal::None;

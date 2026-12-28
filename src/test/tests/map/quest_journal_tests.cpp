@@ -2557,6 +2557,7 @@ TEST_CASE("Native quest outcomes pay and complete in one transaction", "[map][qu
     CHECK(pending.currencyGrants[0].itemId == kGilId);
     CHECK(pending.currencyGrants[1].itemId == kUldahSeal);
     REQUIRE(pending.experience.has_value());
+    CHECK(pending.experience->reward);
 
     const CharacterTransactionResult result = SaveQuestOutcome(pending, kNowUtc);
     REQUIRE(result.outcome == InventorySaveResult::Saved);

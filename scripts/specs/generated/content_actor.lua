@@ -15,7 +15,7 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field addBaseEnmity fun(target: BahamutActor|BahamutPlayer|BahamutDirector|BahamutContentActor|integer)
 -- Registration: src/map/lua/lua_player_bindings.cpp
----@field addExp fun(amount: integer)
+---@field addExp fun(amount: integer, reward?: boolean)
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field addStatusEffect fun(statusEffectId: integer, tier?: integer, magnitude?: integer, duration?: integer, tick?: integer) # Applies a status to the content mob. It reaches the client as the mob's status snapshot.
 -- Registration: src/map/lua/lua_player_bindings.cpp

@@ -896,6 +896,9 @@ The sheet row for 50022 prints `"<leve>" activated!`, followed by
 CALIBRATION: the owner and every connected area participant get line 50029 once
 per run, as they get completion line 50023.
 
+CALIBRATION: the owner and every connected area participant get the 50047 toast
+and line once per trapped search.
+
 A plain kill count sends no 50043, and neither does a mixed kill and item roster.
 
 After a credited local craft whose appraisal is saved, the map sends worldMaster

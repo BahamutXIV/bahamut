@@ -419,6 +419,19 @@ void ForEachConnectedHelper(
     }
 }
 
+// Visits the helpers of the unfinished leve area the owner is running.
+template <typename Visit>
+void ForEachLeveRunHelper(MapSessionContainer& sessions, const MapSession& owner, const Visit& visit)
+{
+    for (const auto& area : owner.contentAreas)
+    {
+        if (!area.isFinished && area.guildleveDirectorActorId != 0)
+        {
+            ForEachConnectedHelper(sessions, area, owner.sessionId, visit);
+        }
+    }
+}
+
 } // namespace
 
 namespace runtime_detail
@@ -545,17 +558,50 @@ bool MapRuntime::ApplyLuaSendGuildleveLine(
         return false;
     }
     // CALIBRATION: like the completion notice, every connected area participant gets the line.
-    for (const auto& area : owner->contentAreas)
+    ForEachLeveRunHelper(sessions_, *owner, [&](const std::uint32_t sessionId, const std::uint32_t characterId)
+                         {
+                             AppendPendingSessionSends(sessionId, lineFor(sessionId, characterId).clientSends);
+                         });
+    return true;
+}
+
+bool MapRuntime::ApplyLuaSendGuildleveAttention(
+    MapRuntimeResult&          result,
+    const MapLuaRuntimeStatus& status,
+    const MapLuaRuntimeAction& action)
+{
+    const MapSession* owner = sessions_.GetSession(status.sessionId);
+    if (owner == nullptr || !owner->character)
     {
-        if (area.isFinished || area.guildleveDirectorActorId == 0)
-        {
-            continue;
-        }
-        ForEachConnectedHelper(sessions_, area, status.sessionId, [&](const std::uint32_t sessionId, const std::uint32_t characterId)
-                               {
-                                   AppendPendingSessionSends(sessionId, lineFor(sessionId, characterId).clientSends);
-                               });
+        SetLuaActionFailure(result, status, "missing Guildleve attention owner");
+        return false;
     }
+    std::array<MapLuaRuntimeActionArgument, 5> toast{};
+    toast[0].type        = MapLuaRuntimeActionArgumentType::String;
+    toast[0].stringValue = "attention";
+    toast[1].type        = MapLuaRuntimeActionArgumentType::ActorId;
+    toast[1].actorId     = kWorldMasterActorId;
+    toast[2].type        = MapLuaRuntimeActionArgumentType::String;
+    toast[3].type        = MapLuaRuntimeActionArgumentType::Number;
+    toast[3].numberValue = static_cast<double>(action.textId);
+    toast[4].type        = MapLuaRuntimeActionArgumentType::Number;
+    toast[4].numberValue = static_cast<double>(action.quantity);
+    const auto banner    = runtime_detail::EncodeLuaRuntimeActionParams(toast);
+    if (!banner)
+    {
+        SetLuaActionFailure(result, status, "failed to encode Guildleve attention");
+        return false;
+    }
+    // Each participant's packet carries that participant's own character id.
+    if (!AppendLuaActionResult(result, status, SendUserData(status.sessionId, *banner), "SendGuildleveAttention"))
+    {
+        return false;
+    }
+    // CALIBRATION: every connected area participant gets the toast.
+    ForEachLeveRunHelper(sessions_, *owner, [&](const std::uint32_t sessionId, const std::uint32_t)
+                         {
+                             AppendPendingSessionSends(sessionId, SendUserData(sessionId, *banner).clientSends);
+                         });
     return true;
 }
 

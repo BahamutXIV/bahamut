@@ -2592,6 +2592,19 @@ void applyRecordedRuntimeActions(
                 action      = std::move(line);
             }
         }
+        else if (call.name == "sendGuildleveAttention")
+        {
+            const auto textId = ReadUnsignedNumberArgument<std::uint16_t>(call.arguments, 0);
+            const auto count  = ReadUnsignedNumberArgument<std::uint32_t>(call.arguments, 1);
+            if (call.arguments.size() == 2 && textId && count)
+            {
+                MapLuaRuntimeAction toast;
+                toast.kind     = MapLuaRuntimeActionKind::PlayerSendGuildleveAttention;
+                toast.textId   = *textId;
+                toast.quantity = *count;
+                action         = std::move(toast);
+            }
+        }
         else if (call.name == "claimCaravanReward")
         {
             MapLuaRuntimeAction claim;

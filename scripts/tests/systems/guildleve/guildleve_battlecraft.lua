@@ -130,8 +130,7 @@ describe('guildleve battlecraft content', function()
             getGuildleveDirector = function() return guildleve end,
             getServerTime = function() return 10 end,
             addDirector = function() end,
-            sendUserData = function(_self, kind, _sender, _text, textId, operand)
-                assert(kind == 'attention')
+            sendGuildleveAttention = function(_self, textId, operand)
                 world.toasts[#world.toasts + 1] = { textId, operand }
             end,
         }

@@ -3232,6 +3232,18 @@
     },
     {
       "owner": "BahamutPlayer",
+      "name": "sendGuildleveAttention",
+      "kind": "function",
+      "source": "src/map/lua/lua_player_bindings.cpp",
+      "parameters": [
+        { "name": "textId", "type": "integer", "optional": false },
+        { "name": "count", "type": "integer", "optional": false }
+      ],
+      "returns": [],
+      "notes": "Sends a worldMaster attention toast with one numeric operand to the leve owner and every connected area participant, with no log line."
+    },
+    {
+      "owner": "BahamutPlayer",
       "name": "sendGuildleveLine",
       "kind": "function",
       "source": "src/map/lua/lua_player_bindings.cpp",

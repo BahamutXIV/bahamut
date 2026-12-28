@@ -439,6 +439,8 @@
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field sendGameMessageLocalizedDisplayName fun(textOwner: BahamutActor|integer, textId: integer, log: integer, senderDisplayNameId: integer, argument?: any) # Additional message arguments are forwarded dynamically by the runtime.
 -- Registration: src/map/lua/lua_player_bindings.cpp
+---@field sendGuildleveAttention fun(textId: integer, count: integer) # Sends a worldMaster attention toast with one numeric operand to the leve owner and every connected area participant, with no log line.
+-- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field sendGuildleveLine fun(textId: integer) # Sends a worldMaster system line without operands to the leve owner and every connected area participant.
 -- Registration: src/map/lua/lua_player_bindings.cpp
 ---@field sendKeyItemObtained fun(itemId: integer) # Sends the line that job and class rewards print for a key item, with the item by value.

@@ -888,10 +888,7 @@ local function usePoint(state, player, area, director, guildleve, index)
         respawn(state, area, director, rule.trapIds)
         -- INFERRED: the captured operand is read as the number of creatures. The sheet text prints none.
         local spawned = #rule.trapIds
-        for _, member in ipairs(content:listOf(area:getPlayers())) do
-            member:sendUserData('attention', getWorldMaster(), '',
-                bahamut.gameMessage.M50_UNEXPECTED_CREATURE_APPEARS, spawned)
-        end
+        player:sendGuildleveAttention(bahamut.gameMessage.M50_UNEXPECTED_CREATURE_APPEARS, spawned)
 
         content:sendLine(area, bahamut.gameMessage.M50_UNEXPECTED_CREATURE_APPEARS, spawned)
         return

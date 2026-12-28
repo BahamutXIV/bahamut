@@ -5053,6 +5053,8 @@ bool MapRuntime::ApplyLuaRuntimeAction(
             return ApplyLuaCaravan(result, status, action);
         case MapLuaRuntimeActionKind::PlayerReleaseCofferLoot:
             return ApplyLuaReleaseCofferLoot(result, status, action);
+        case MapLuaRuntimeActionKind::PlayerSendGuildleveAttention:
+            return ApplyLuaSendGuildleveAttention(result, status, action);
         case MapLuaRuntimeActionKind::PlayerSendGuildleveLine:
             return ApplyLuaSendGuildleveLine(result, status, action);
         case MapLuaRuntimeActionKind::ContentAreaSpawnActor:

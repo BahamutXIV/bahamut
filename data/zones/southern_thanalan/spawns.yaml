@@ -208,7 +208,7 @@ spawns:
     animation_id: 0
     custom_display_name: null
   - id: 3118
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Zaharak_Door_5841'
     zone_id: 174
     private_area_name: ''
@@ -220,8 +220,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 405
+      map_obj_instance: 5841
+      opening_active_target: 0
   - id: 3119
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Zaharak_Door_5842'
     zone_id: 174
     private_area_name: ''
@@ -233,8 +238,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 405
+      map_obj_instance: 5842
+      opening_active_target: 0
   - id: 3120
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Zaharak_Door_5843'
     zone_id: 174
     private_area_name: ''
@@ -246,6 +256,11 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 405
+      map_obj_instance: 5843
+      opening_active_target: 0
   - id: 3121
     actor_class_id: 5900015
     unique_id: 'Zaharak_Door_15834'
@@ -260,7 +275,7 @@ spawns:
     animation_id: 0
     custom_display_name: null
   - id: 3122
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Zaharak_Door_15835'
     zone_id: 174
     private_area_name: ''
@@ -272,8 +287,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 405
+      map_obj_instance: 15835
+      opening_active_target: 0
   - id: 3123
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Zaharak_Door_15836'
     zone_id: 174
     private_area_name: ''
@@ -285,8 +305,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 405
+      map_obj_instance: 15836
+      opening_active_target: 0
   - id: 3124
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Zaharak_Door_15837'
     zone_id: 174
     private_area_name: ''
@@ -298,8 +323,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 405
+      map_obj_instance: 15837
+      opening_active_target: 0
   - id: 3125
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Zaharak_Door_15838'
     zone_id: 174
     private_area_name: ''
@@ -311,8 +341,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 405
+      map_obj_instance: 15838
+      opening_active_target: 0
   - id: 3126
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Zaharak_Door_15839'
     zone_id: 174
     private_area_name: ''
@@ -324,8 +359,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 405
+      map_obj_instance: 15839
+      opening_active_target: 0
   - id: 3127
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Zaharak_Door_15840'
     zone_id: 174
     private_area_name: ''
@@ -337,6 +377,11 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 405
+      map_obj_instance: 15840
+      opening_active_target: 0
   - id: 3422
     actor_class_id: 1200104
     unique_id: 'Amaljaa_Beastman_Aetheryte'

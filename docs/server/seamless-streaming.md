@@ -139,11 +139,11 @@ streaming pass restores the prior record before returning.
 
 A quest-gated placement (`actor_spawn_quest_gates`) is skipped by zone-in
 spawn, proximity streaming, and partner streaming while the session does not
-hold its quest as an in-progress scenario quest. Private areas apply the same
-rule without a radius. Losing the quest removes the placement with
+hold any of its quests as an in-progress scenario quest. Private areas apply the
+same rule without a radius. Losing the last of them removes the placement with
 `RemoveActor`, once the session has no open event, parked coroutine, or content
 group, and never while the placement is the event owner or another pinned
-actor. Gaining the quest streams the placement at the end of the request that
+actor. Gaining one of them streams the placement at the end of the request that
 changed quest state. The removal wait is a server choice, not a retail value.
 
 When a mob corpse or an ambient mob outside a content instance despawns, every

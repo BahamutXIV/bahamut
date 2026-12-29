@@ -2261,6 +2261,8 @@ INSERT INTO `actor_spawn_locations` VALUES (3213, 1090199, 'Pgl200_Coin_2', 209,
 INSERT INTO `actor_spawn_locations` VALUES (3214, 1090199, 'Pgl200_Coin_3', 209, 'PrivateAreaMasterPast', 9, -120.500, 200.200, 260.000, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3215, 1090199, 'Pgl200_Coin_4', 209, 'PrivateAreaMasterPast', 9, -116.000, 200.200, 260.000, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3216, 1090199, 'Pgl200_Coin_5', 209, 'PrivateAreaMasterPast', 9, -118.000, 200.200, 266.000, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3217, 1001076, 'Gla300_Yoyobina', 209, '', 0, -186.340, 194.500, 188.810, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3218, 1000603, 'Pgl300_Hurrey', 175, '', 0, -178.460, 190.000, 102.620, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3219, 1001013, 'Pgl306_Lewena_Handmaiden', 175, '', 0, -181.810, 190.000, 71.350, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3220, 1090008, 'Pgl306_Silver_Bazaar_Trigger', 172, '', 0, -1387.260, 56.000, 304.200, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3221, 5900010, 'Ferry_Door1_Thanalan_Docks', 172, '', 0, -2188.500, 14.500, -414.500, 0.000, 0, 0, NULL);
@@ -2274,6 +2276,7 @@ INSERT INTO `actor_spawn_locations` VALUES (3230, 1060011, 'Gc_1060011', 145, 'P
 INSERT INTO `actor_spawn_locations` VALUES (3231, 1001632, 'Gc_1001632', 230, 'PrivateAreaMasterPast', 9, -828.913, 6.000, 256.318, -0.732, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3232, 1001631, 'Gc_1001631', 230, 'PrivateAreaMasterPast', 9, -842.658, 3.104, 270.510, -2.447, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3233, 1001633, 'Gc_1001633', 230, 'PrivateAreaMasterPast', 9, -853.560, 4.000, 268.120, -2.447, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3235, 1000370, 'Gc_1000370', 145, '', 0, 2550.820, 175.281, 1304.720, -2.269, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3237, 1090008, 'Com0l4_Battle_Entry', 130, '', 0, 983.920, 64.457, -1566.650, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3238, 1090008, 'Com0g4_Battle_Entry', 152, '', 0, -636.610, 18.129, -2031.650, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3239, 1090008, 'Com0u4_Battle_Entry', 171, '', 0, 1152.500, 311.774, -952.160, 0.000, 0, 0, NULL);
@@ -2333,6 +2336,7 @@ INSERT INTO `actor_spawn_locations` VALUES (3322, 1290003, 'Man2u0_Ward_Privatea
 INSERT INTO `actor_spawn_locations` VALUES (3323, 1290002, 'Man2u0_Sickroom_Privatearea_Exit', 181, 'PrivateAreaMasterPast', 9, -162.178, 0.000, -133.631, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3324, 1290003, 'Man2u0_Corridor_Privatearea_Exit', 181, 'PrivateAreaMasterPast', 10, -180.754, 0.000, -169.455, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3325, 1290002, 'Man2u0_Crypt_Privatearea_Exit', 209, 'PrivateAreaMasterPast', 7, -246.417, 202.000, 212.820, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3326, 1000587, 'Keelty', 206, '', 0, 261.380, 14.000, -1264.700, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3327, 1090008, 'Arc200_Fence_Trigger', 152, '', 0, -1067.160, 20.293, -1764.700, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3328, 1000402, 'Dreues', 175, '', 0, -177.900, 190.550, 95.830, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3329, 1090008, 'Lnc300_Caravan_Trigger', 150, '', 0, 379.700, 6.188, -14.300, 0.000, 0, 0, NULL);
@@ -2349,6 +2353,7 @@ INSERT INTO `actor_spawn_locations` VALUES (3339, 1000607, 'Thm306_Wreck_Rival',
 INSERT INTO `actor_spawn_locations` VALUES (3340, 1090008, 'Thm200_Vengeance_Trigger', 172, '', 0, -1229.530, 57.000, -310.290, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3341, 1000932, 'Slyhhia', 209, '', 0, -215.880, 229.500, 300.480, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3342, 1090008, 'Fsh306_Stairs_Trigger', 230, '', 0, -601.940, 6.250, 359.880, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3343, 1000155, 'Sisipu', 230, '', 0, -620.820, 4.250, 354.550, 1.110, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3344, 1090008, 'Fsh300_Barrel_Trigger_A', 230, '', 0, -819.000, 1.000, 864.000, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3345, 1090008, 'Fsh300_Barrel_Trigger_B', 230, '', 0, -807.000, 1.000, 864.000, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3346, 1090008, 'Fsh300_Barrel_Trigger_C', 230, '', 0, -791.000, 1.000, 864.000, 0.000, 0, 0, NULL);
@@ -2409,6 +2414,20 @@ INSERT INTO `actor_spawn_locations` VALUES (3402, 1090008, 'Arc300_Ambush_Entry'
 INSERT INTO `actor_spawn_locations` VALUES (3403, 1000587, 'Arc300_Keelty_Aftermath', 152, '', 0, -1588.560, 31.300, -1913.510, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3404, 1090008, 'Arc306_Keelty_Search', 150, '', 0, -412.370, 6.100, -445.510, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3405, 1090008, 'Arc306_Guild_Return', 206, '', 0, 226.950, 13.000, -1265.000, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3406, 1090008, 'Exc306_First_Door', 230, '', 0, -779.1991, 6.308, 386.500, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3408, 1090008, 'Exc306_Guild_Entry', 230, '', 0, -753.290, 7.350, 368.390, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3409, 1000003, 'Exc306_Waekbyrt', 230, 'PrivateAreaMasterPast', 8, -752.530, 7.352, 382.140, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3410, 1001652, 'Exc306_Rostnsthal', 230, 'PrivateAreaMasterPast', 8, -784.810, 9.155, 386.610, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3411, 1090008, 'Exc306_Lounge', 230, 'PrivateAreaMasterPast', 8, -772.360, 6.305, 387.800, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3412, 1090008, 'Exc306_Deck', 230, 'PrivateAreaMasterPast', 8, -752.000, 7.352, 391.000, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3413, 1090008, 'Exc306_Second_Door', 230, 'PrivateAreaMasterPast', 8, -779.1991, 6.308, 386.500, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3414, 1090008, 'Exc306_Second_Door', 230, '', 0, -779.1991, 6.308, 386.500, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3415, 1090008, 'Cnj306_Fane_Entry', 206, '', 0, -346.000, 6.250, -1705.000, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3416, 1000372, 'Cnj306_Ingram', 206, 'PrivateAreaMasterPast', 0, -346.000, 6.250, -1705.000, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3417, 1090008, 'Cnj306_Amberscale', 150, '', 0, -543.790, 5.000, -511.350, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3418, 1090008, 'Cnj306_Escort_Entry', 152, '', 0, -1067.000, 20.258, -1765.000, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3419, 1000505, 'Cnj306_Morys', 150, 'PrivateAreaMasterPast', 0, -583.000, 5.000, -440.000, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3420, 1090008, 'Cnj306_Wolf_Entry', 150, 'PrivateAreaMasterPast', 0, -580.000, 5.000, -444.000, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3421, 1090008, 'Cnj306_Wolf_Entry', 150, '', 0, -580.000, 5.000, -444.000, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3422, 1200104, 'Amaljaa_Beastman_Aetheryte', 174, '', 0, 1513.000, 282.000, 1303.000, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3423, 1200104, 'Ixali_Beastman_Aetheryte', 143, '', 0, 1010.000, 299.740, -70.000, 2.400, 0, 0, NULL);

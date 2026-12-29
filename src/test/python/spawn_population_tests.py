@@ -305,7 +305,7 @@ class IncomingSqlOwnerIntegrationTests(unittest.TestCase):
             for spawn_id, quest_id in _seed_rows("actor_spawn_quest_gates")
         ]
         # The ten below are the Com0g6 echo and Com0l6/Com0u6 landing gates.
-        self.assertEqual(len(gates), 131)
+        self.assertEqual(len(gates), 153)
         declared = [
             (3243, 111406),
             (3244, 111806),
@@ -693,8 +693,8 @@ class IncomingSqlOwnerIntegrationTests(unittest.TestCase):
     def test_quest_gate_seed_identities_match_one_placement(self):
         spawns = {row["id"]: row for row in self._spawns()}
         gate_rows = _seed_rows("actor_spawn_quest_gates")
-        # The gate table keys on the spawn id, so a repeated seed row fails setup.
-        self.assertEqual(len({spawn_id for spawn_id, _ in gate_rows}), len(gate_rows))
+        # The gate table keys on the pair, so a repeated seed row fails setup.
+        self.assertEqual(len(set(map(tuple, gate_rows))), len(gate_rows))
         quests = load_yaml(ROOT / "data" / "quests.yaml")
         for spawn_id, quest_id in gate_rows:
             gate = _gate_identity(spawns[spawn_id], quest_id)
@@ -1819,6 +1819,25 @@ class ZoneSpawnSeedTests(unittest.TestCase):
         )
         self.assertIn("VALUES (7, 110001);", rendered["actor_spawn_quest_gates.sql"])
 
+    def test_quest_gate_list_emits_one_row_per_quest(self):
+        from tools.codegen import build_zone_spawn_seeds as seeds
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            shared = self._record(7, 10, quest_gate={"quest_id": [110001, 110002]})
+            self._tree(root, {"north": (10, [shared])})
+            rendered = {p.name: t for p, t in seeds.render(root).items()}
+        gates = rendered["actor_spawn_quest_gates.sql"]
+        self.assertIn("PRIMARY KEY (`spawn_location_id`, `quest_id`)", gates)
+        self.assertEqual(
+            [
+                line.split("VALUES ")[1]
+                for line in gates.splitlines()
+                if "VALUES" in line
+            ],
+            ["(7, 110001);", "(7, 110002);"],
+        )
+
     def test_rejects_inconsistent_spawn_files(self):
         from tools.codegen import build_zone_spawn_seeds as seeds
         from tools.codegen.zone_data import ZoneDataError
@@ -1853,6 +1872,19 @@ class ZoneSpawnSeedTests(unittest.TestCase):
                 None,
                 "match another placement",
             ),
+            **{
+                f"quest gate {value!r}": (
+                    {
+                        "a": (
+                            10,
+                            [self._record(1, 10, quest_gate={"quest_id": value})],
+                        )
+                    },
+                    None,
+                    "quest_id must be",
+                )
+                for value in ([], [110001, 110001], [True], "110001", 0)
+            },
             "replay with a missing column": (
                 {"a": (10, [self._record(1, 10, replay={"replay_kind": 1})])},
                 None,

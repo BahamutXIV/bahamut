@@ -3330,6 +3330,22 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+  # quest-route placement shown only to holders of quest 110081 or 110082 (Gla300, Gla306).
+  - id: 3217
+    actor_class_id: 1001076
+    unique_id: 'Gla300_Yoyobina'
+    zone_id: 209
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -186.340
+    position_y: 194.500
+    position_z: 188.810
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: [110081, 110082]
   # Com0u6 X/Z for 3244-3246 are quest markers 11170501, 11170504 and 11170505 (xivl-client-data:docs/quest-marker-rows.md).
   # Their Y and rotation, and the 3393-3395 landing cast marks, which face E'bolaff or the lift. 3396 and 3397 copy public rows 268 and 240.
   - id: 3244

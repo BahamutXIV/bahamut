@@ -3987,6 +3987,22 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+  # quest-route placement shown only to holders of quest 110160, 110161 or 110162 (Arc200, Arc300, Arc306).
+  - id: 3326
+    actor_class_id: 1000587
+    unique_id: 'Keelty'
+    zone_id: 206
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 261.380
+    position_y: 14.000
+    position_z: -1264.700
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: [110160, 110161, 110162]
   # quest-route placement shown only to holders of quest 110181 (Lnc300).
   - id: 3330
     actor_class_id: 1000403
@@ -4019,6 +4035,38 @@ spawns:
     custom_display_name: null
     quest_gate:
       quest_id: 110162
+  # quest-route placement shown only to holders of quest 110262 (Cnj306).
+  - id: 3415
+    actor_class_id: 1090008
+    unique_id: 'Cnj306_Fane_Entry'
+    zone_id: 206
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -346.000
+    position_y: 6.250
+    position_z: -1705.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110262
+  # quest-route placement shown only to holders of quest 110262 (Cnj306).
+  - id: 3416
+    actor_class_id: 1000372
+    unique_id: 'Cnj306_Ingram'
+    zone_id: 206
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 0
+    position_x: -346.000
+    position_y: 6.250
+    position_z: -1705.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110262
   # Com0g5 amphitheatre bystanders, calibrated in the Com0g5 note above.
   - id: 3424
     actor_class_id: 1000829

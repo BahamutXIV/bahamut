@@ -56,6 +56,12 @@ Paid Retry preserves the variant and resets attempts, so the next local craft
 again needs no inventory materials or crystals. There is no supply grant or
 leftover inventory state.
 
+A successful local synthesis pays class EXP by the ordinary synthesis formula,
+with the same rested and crafters' manual bonuses, in the save that records the
+result. The EXP lines precede the appraisal and progress messages. When the
+server cannot award EXP at that moment, the craft still earns its objective
+credit and pays no EXP.
+
 ## Materia melding
 
 The player's own meld command puts a materia into the first materia slot of a

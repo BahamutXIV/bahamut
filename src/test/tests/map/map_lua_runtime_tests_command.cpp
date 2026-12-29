@@ -13591,7 +13591,18 @@ TEST_CASE("local Guildleve durability exhaustion closes the issued receipt after
 // each stored increment: floor(floor(500 / 5) * multiplier). With processReload the multiplier
 // reaches the active settings through the process settings map and the reload refresh. With
 // reconstructed the session begins from the stored rows of the first craft and runs only the second.
-static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear = false, bool processReload = false, bool reconstructed = false)
+// Each craft also saves class EXP, and mode covers the ways that award can differ.
+enum class LocalCraftExp
+{
+    Paid,
+    Refused,      // No level growth, so EXP is refused before the save.
+    SaveFails,    // The class EXP write fails and the whole result rolls back.
+    LostAck,      // The result commits and its acknowledgement is lost.
+    SuppliedOnly, // No owned HQ unit, so the save has no inventory debit.
+    LevelUp,
+};
+
+static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear = false, bool processReload = false, bool reconstructed = false, LocalCraftExp mode = LocalCraftExp::Paid)
 {
     std::optional<ScopedActivityGearSettings> gearSettings;
     if (gearWear)
@@ -13683,7 +13694,7 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
             auto saw      = MakeInventoryItem(0xB101, kSawItemId, 1, 1);
             saw.modifiers = CharacterItemModifiers{ .durability = 97600 };
             // One HQ stack of two units serves both crafts; slot 1.
-            package.items = { saw, MakeInventoryItem(0xB102, kMaterialId, 2U - stored, 2) };
+            package.items = { saw, MakeInventoryItem(0xB102, kMaterialId, 2U - stored, mode == LocalCraftExp::SuppliedOnly ? std::uint8_t{ 1 } : std::uint8_t{ 2 }) };
         }
         else if (package.packageId == kCharacterItemPackageCurrencyCrystals)
         {
@@ -13708,9 +13719,9 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
     {
         return Row{ sqlInt(receipt.guildleveId), sqlInt(receipt.variant), sqlInt(receipt.generation), sqlInt(receipt.sequence), sqlInt(receipt.recipeId), receipt.token, 0, {}, {} };
     };
-    const auto succeededRow = [&](const LocalGuildleveCraftReceipt& receipt)
+    const auto succeededRow = [&](const LocalGuildleveCraftReceipt& receipt, double quality = 500.0)
     {
-        return Row{ sqlInt(receipt.guildleveId), sqlInt(receipt.variant), sqlInt(receipt.generation), sqlInt(receipt.sequence), sqlInt(receipt.recipeId), receipt.token, 1, 1, 500.0 };
+        return Row{ sqlInt(receipt.guildleveId), sqlInt(receipt.variant), sqlInt(receipt.generation), sqlInt(receipt.sequence), sqlInt(receipt.recipeId), receipt.token, 1, 1, quality };
     };
     const auto appraisalRow = [&](std::uint32_t sequence, std::uint32_t increment)
     {
@@ -13770,6 +13781,10 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
         {},
         staticData->localGuildleves);
     SeededMapRuntime runtime(zones, luaRuntime);
+    if (mode != LocalCraftExp::Refused)
+    {
+        runtime.SetLevelGrowth(bahamut::tests::harness::MakeTestLevelGrowth());
+    }
     REQUIRE(runtime.ProcessSessionBegin({ 0x100, true }).Succeeded());
     {
         auto* loaded = runtime.Sessions().GetSession(0x100);
@@ -13783,8 +13798,10 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
         static_cast<void>(loaded->character->classLevels.SetLevelForClassId(bahamut::ClassId::Crp, 1));
         loaded->character->hotbar.classId = bahamut::ClassId::Crp;
         loaded->character->hotbar.entries = { { 0, 29502, 0, 1 } };
+        // Level 1 needs 570, so only the level-up mode crosses it on the first craft.
+        REQUIRE(loaded->character->classExperience.SetExperienceForClassId(bahamut::ClassId::Crp, mode == LocalCraftExp::LevelUp ? 569U : 0U));
+        loaded->character->restBonus = 0;
     }
-    const auto experienceBefore = runtime.Sessions().GetSession(0x100)->character->classExperience.GetExperienceForClassId(bahamut::ClassId::Crp);
 
     std::uint32_t responseIndex = 0;
     const auto    reply         = [&](const std::vector<std::uint8_t>& tail)
@@ -13871,7 +13888,7 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
             }
         }
         REQUIRE(logSlot < normal->items.size());
-        CHECK(normal->items[logSlot].quality == 2);
+        CHECK(normal->items[logSlot].quality == (mode == LocalCraftExp::SuppliedOnly ? 1 : 2));
         CHECK(normal->items[logSlot].quantity == 2U - crafts);
 
         std::vector<std::uint8_t> materials;
@@ -13941,7 +13958,37 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
         CHECK(live->backgroundCoroutineWait.has_value());
         runtime.TickEventCoroutines(tickBase + 3667U);
 
-        dbInterface.db.onNextCommit(commitDone);
+        const auto classExperience = [&]()
+        {
+            return runtime.Sessions().GetSession(0x100)->character->classExperience.GetExperienceForClassId(bahamut::ClassId::Crp).value_or(0);
+        };
+        const auto expBefore       = classExperience();
+        const auto expWritesBefore = dbInterface.db.callsMatching(kSaveCharacterClassExperienceSql).size();
+        if (mode == LocalCraftExp::SaveFails)
+        {
+            dbInterface.db.onFailureOnce(std::string(kSaveCharacterClassExperienceSql), 1);
+            dbInterface.db.onUpdate(std::string(kCloseLocalGuildleveCraftSql), 1);
+        }
+        else if (mode == LocalCraftExp::SuppliedOnly)
+        {
+            // The saved rows carry the quality and increment this craft really wrote.
+            dbInterface.db.onNextCommit([&]()
+                                        {
+                                            commitDone();
+                                            const double quality    = Interface::ParamAt<double>(dbInterface.db.callsMatching(kFinishLocalGuildleveCraftSql).back(), 1);
+                                            const auto   increment  = Interface::ParamAt<std::uint32_t>(dbInterface.db.callsMatching(kInsertLocalGuildleveAppraisalSql).back(), 6);
+                                            auto         receipts   = succeededRows;
+                                            auto         appraisals = appraisalRows;
+                                            receipts.push_back(succeededRow(receipt, quality));
+                                            appraisals.push_back(appraisalRow(receipt.sequence, increment));
+                                            dbInterface.db.onSelect(std::string(kReadLocalGuildleveCraftsSql), receiptColumns, receipts);
+                                            dbInterface.db.onSelect(std::string(kReadLocalGuildleveAppraisalsSql), appraisalColumns, appraisals);
+                                        });
+        }
+        else
+        {
+            dbInterface.db.onNextCommit(commitDone, mode == LocalCraftExp::LostAck);
+        }
         const auto refreshed = reply({ 0x0F });
         const auto closed    = reply({ 0x0F });
         REQUIRE(refreshed.Succeeded());
@@ -13950,6 +13997,91 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
         for (auto& packet : runtime.DrainPendingSessionSends(0x100U))
         {
             sends.push_back(std::move(packet));
+        }
+
+        const auto rowsWithText = [&](std::uint16_t textId)
+        {
+            std::vector<std::size_t> found;
+            for (std::size_t index = 0; index < sends.size(); ++index)
+            {
+                if (HasOpcode(sends[index], bahamut::protocol::MapServerOpcode::CommandResultX01) &&
+                    ReadUInt16At(sends[index].payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == textId)
+                {
+                    found.push_back(index);
+                }
+            }
+            return found;
+        };
+        const auto expRows   = rowsWithText(33945);
+        const auto expWrites = dbInterface.db.callsMatching(kSaveCharacterClassExperienceSql).size() - expWritesBefore;
+        const auto saidText  = [&](std::uint32_t textId)
+        {
+            return std::any_of(sends.begin(), sends.end(), [&](const auto& packet)
+                               {
+                                   return HasOpcode(packet, bahamut::protocol::MapServerOpcode::UserData) && PayloadContainsString(packet, "attention") &&
+                                          packet.payload.at(22) == static_cast<std::uint8_t>(textId) && packet.payload.at(21) == static_cast<std::uint8_t>(textId >> 8U);
+                               });
+        };
+        const auto savedExperience = [&]()
+        {
+            const auto saved = LoadCharacterCore(runtime.Sessions().GetSession(0x100)->character->id);
+            REQUIRE(saved.Succeeded());
+            return saved.character->classExperience.GetExperienceForClassId(bahamut::ClassId::Crp).value_or(0);
+        };
+        if (mode == LocalCraftExp::SaveFails)
+        {
+            CHECK(expRows.empty());
+            CHECK_FALSE((saidText(40132U) || saidText(40119U)));
+            CHECK(classExperience() == expBefore);
+            CHECK(savedExperience() == expBefore);
+            CHECK(dbInterface.db.callsMatching(kCloseLocalGuildleveCraftSql).size() == 1U);
+            return;
+        }
+        if (mode == LocalCraftExp::LostAck)
+        {
+            CHECK(expWrites == 1U);
+            CHECK(expRows.empty());
+            CHECK_FALSE((saidText(40132U) || saidText(40119U)));
+            CHECK(savedExperience() > expBefore);
+            CHECK(dbInterface.db.callsMatching(kCloseLocalGuildleveCraftSql).empty());
+            static_cast<void>(reply({ 0x0F }));
+            CHECK(dbInterface.db.callsMatching(kSaveCharacterClassExperienceSql).size() == expWritesBefore + 1U);
+            return;
+        }
+        const auto award = static_cast<std::uint32_t>(crafting::SynthesisExperience::GetExperience(1, static_cast<int>(recipe->level), 0));
+        REQUIRE(award > 0U);
+        if (mode == LocalCraftExp::Refused)
+        {
+            CHECK(expRows.empty());
+            CHECK(expWrites == 0U);
+            CHECK(classExperience() == expBefore);
+        }
+        else
+        {
+            CHECK(expWrites == 1U);
+            REQUIRE(expRows.size() == 1U);
+            CHECK(ReadUInt16At(sends[expRows.front()].payload, bahamut::protocol::map::kCommandResultX01AmountOffset) == award);
+        }
+        if (mode == LocalCraftExp::LevelUp)
+        {
+            const auto levelRows = rowsWithText(33909);
+            REQUIRE(levelRows.size() == 1U);
+            CHECK(expRows.front() < levelRows.front());
+            const auto saved = LoadCharacterCore(runtime.Sessions().GetSession(0x100)->character->id);
+            REQUIRE(saved.Succeeded());
+            CHECK(saved.character->classLevels.GetLevelForClassId(bahamut::ClassId::Crp) == 2);
+            CHECK(runtime.Sessions().GetSession(0x100)->character->classLevels.GetLevelForClassId(bahamut::ClassId::Crp) == 2);
+            return;
+        }
+        if (mode == LocalCraftExp::SuppliedOnly)
+        {
+            CHECK(classExperience() == expBefore + award);
+            CHECK(savedExperience() == expBefore + award);
+            CHECK(dbInterface.db.callsMatching(kFinishLocalGuildleveCraftSql).size() == 1U);
+            CHECK(units(kMaterialId, kCharacterItemPackageNormal) == 2U);
+            static_cast<void>(reply({ 0x0F }));
+            CHECK(dbInterface.db.callsMatching(kSaveCharacterClassExperienceSql).size() == expWritesBefore + 1U);
+            return;
         }
 
         // Result owner writes: finish row, appraisal increment, and the objective state.
@@ -13987,10 +14119,16 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
             CHECK(Interface::ParamAt<std::uint32_t>(states.back(), 6) == after);
         }
 
-        // Local synthesis requests no EXP and consumes only the HQ unit; supplied crystals stay.
+        // Local synthesis pays class EXP and consumes only the HQ unit. Supplied crystals stay.
         live = runtime.Sessions().GetSession(0x100);
         REQUIRE((live != nullptr && live->character.has_value()));
-        CHECK(live->character->classExperience.GetExperienceForClassId(bahamut::ClassId::Crp) == experienceBefore);
+        if (mode == LocalCraftExp::Paid)
+        {
+            CHECK(classExperience() == expBefore + award);
+            CHECK(savedExperience() == expBefore + award);
+            static_cast<void>(reply({ 0x0F }));
+            CHECK(dbInterface.db.callsMatching(kSaveCharacterClassExperienceSql).size() == expWritesBefore + 1U);
+        }
         if (gearWear)
         {
             const auto gear = ActivityGear(*live->character);
@@ -14039,6 +14177,10 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
         const auto progressToast  = toastIndex(completes ? 40121U : 40119U);
         REQUIRE((appraisalToast.has_value() && progressToast.has_value()));
         CHECK(*appraisalToast < *progressToast);
+        if (mode == LocalCraftExp::Paid)
+        {
+            CHECK(expRows.front() < *appraisalToast);
+        }
         CHECK(operandAt(sends[*appraisalToast], 24) == expectedIncrement);
         CHECK(operandAt(sends[*appraisalToast], 29) == expectedTotal);
         CHECK_FALSE(std::any_of(sends.begin(), sends.end(), [](const auto& packet)
@@ -14129,9 +14271,36 @@ TEST_CASE("reconstructed local Guildleve session rates its next craft with the s
     LocalGuildleveHqAppraisalCrafts(false, false, false, true);
 }
 
-TEST_CASE("zero EXP synthesis saves one gear step per completion", "[map][lua][craft][guildleve][database][map-lua-runtime-command]")
+TEST_CASE("local synthesis saves EXP and one gear step per completion", "[map][lua][craft][guildleve][database][map-lua-runtime-command]")
 {
     LocalGuildleveHqAppraisalCrafts(true, true);
+}
+
+TEST_CASE("local synthesis keeps its objective credit when EXP is refused", "[map][lua][craft][guildleve][local-lifecycle][database][map-lua-runtime-command]")
+{
+    const bool gearWear = GENERATE(false, true);
+    CAPTURE(gearWear);
+    LocalGuildleveHqAppraisalCrafts(true, gearWear, false, false, LocalCraftExp::Refused);
+}
+
+TEST_CASE("local synthesis rolls back with a failed EXP write", "[map][lua][craft][guildleve][local-lifecycle][database][map-lua-runtime-command]")
+{
+    LocalGuildleveHqAppraisalCrafts(false, false, false, false, LocalCraftExp::SaveFails);
+}
+
+TEST_CASE("local synthesis pays EXP once when the commit acknowledgement is lost", "[map][lua][craft][guildleve][local-lifecycle][database][map-lua-runtime-command]")
+{
+    LocalGuildleveHqAppraisalCrafts(false, false, false, false, LocalCraftExp::LostAck);
+}
+
+TEST_CASE("local synthesis with only supplied materials pays EXP", "[map][lua][craft][guildleve][local-lifecycle][database][map-lua-runtime-command]")
+{
+    LocalGuildleveHqAppraisalCrafts(false, false, false, false, LocalCraftExp::SuppliedOnly);
+}
+
+TEST_CASE("local synthesis EXP levels the crafter", "[map][lua][craft][guildleve][local-lifecycle][database][map-lua-runtime-command]")
+{
+    LocalGuildleveHqAppraisalCrafts(false, false, false, false, LocalCraftExp::LevelUp);
 }
 
 TEST_CASE("normal synthesis preserves completion and replacement", "[map][lua][craft][local-lifecycle][map-lua-runtime-command]")

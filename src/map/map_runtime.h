@@ -154,9 +154,11 @@ struct TrustLoadout
 // An EXP award saved with an item outcome. save writes both in one transaction.
 struct ExperienceItemOutcome
 {
-    std::span<const InventoryOperation>                                                                        operations;
-    bool                                                                                                       crafting        = false;
-    bool                                                                                                       guildleveReward = false;
+    std::span<const InventoryOperation> operations;
+    bool                                crafting        = false;
+    bool                                guildleveReward = false;
+    // The outputs are supplied, so operations may be debit-only or empty.
+    bool                                                                                                       supplied = false;
     std::function<CharacterTransactionResult(std::span<const ItemChange>, const CharacterExperienceProgress&)> save;
     // Set by save when the rows already hold this award: nothing is applied or published.
     const bool* replayed = nullptr;

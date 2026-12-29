@@ -805,17 +805,14 @@ local function completeCraft(
     local grantedQuality = resultQuality
     if resultItemId ~= recipe.resultItemID then grantedQuality = 1 end
 
-    local experience, qualityBonusPercent = 0, 0
-    if localAttempt == nil then
-        experience, qualityBonusPercent = craftExperienceAward(player, recipeRank, state)
-    end
+    local experience, qualityBonusPercent = craftExperienceAward(player, recipeRank, state)
 
     local operations = buildCraftOperations(recipe, resultItemId, grantedQuality, selectedStacks, localAttempt ~= nil)
     local applied, errorCode = false, 'unavailable'
     if localAttempt ~= nil then
         if operations ~= nil then
             applied, errorCode = player:completeLocalGuildleveSynthesis(
-                synthesisToken, operations, experience, state.quality)
+                synthesisToken, operations, experience, state.quality, qualityBonusPercent)
         end
     elseif operations ~= nil then
         applied, errorCode = player:completeSynthesis(synthesisToken, operations, experience,
@@ -839,6 +836,9 @@ local function completeCraft(
     player:playCraftingCompletion(true, resultQuality == 2)
 
     if localAttempt ~= nil then
+        -- A local craft reports its EXP ahead of the appraisal and progress toasts.
+        presentCraftExperience(player, synthesisToken, qualityBonusPercent)
+
         local result = player:getLocalGuildleveCraftResults(localAttempt.guildleveId)
         if result ~= nil and result.guildleveId == localAttempt.guildleveId and
             result.variant == localAttempt.variant and result.generation == localAttempt.generation and
@@ -864,9 +864,9 @@ local function completeCraft(
     if localAttempt == nil then
         player:addRecentRecipe(recipe.id)
         player:addAwardedRecipe(recipe.id)
+        presentCraftExperience(player, synthesisToken, qualityBonusPercent)
     end
 
-    presentCraftExperience(player, synthesisToken, qualityBonusPercent)
     wait(4.5)
     return true
 end

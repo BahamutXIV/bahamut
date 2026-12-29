@@ -2899,6 +2899,10 @@ TEST_CASE("Local Guildleve native snapshot and disabled operation retain owned i
     const auto       completeDisabled = resolver.CallEntityMethodResults(player, "completeLocalGuildleveSynthesis", localComplete);
     REQUIRE(completeDisabled);
     CHECK_FALSE(std::get<bool>((*completeDisabled)[0].value));
+    const std::array localBonus        = { Value("123"), Value::Table({}, {}), Value(100.0), Value(36.75), Value(8.0) };
+    const auto       completeWithBonus = resolver.CallEntityMethodResults(player, "completeLocalGuildleveSynthesis", localBonus);
+    REQUIRE(completeWithBonus);
+    CHECK(std::get<std::string>((*completeWithBonus)[1].value) == "unavailable");
     CHECK(synthesisCalls == 0);
     CHECK(database.calls.empty());
     enabled           = true; // Pending resolver boundary only; production eligibility remains false.

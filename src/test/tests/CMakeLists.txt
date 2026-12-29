@@ -91,6 +91,7 @@ set(BAHAMUT_NATIVE_TEST_SOURCES
     lobby/session/lobby_session_handler_tests.cpp
     lobby/session/lobby_session_tests.cpp
     map/airship_tests.cpp
+    map/approach_door_tests.cpp
     map/ferry_tests.cpp
     map/all_saints_wake_tests.cpp
     map/ai/helpers/mob_detection_tests.cpp

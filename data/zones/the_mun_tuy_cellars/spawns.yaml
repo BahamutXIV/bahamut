@@ -13,7 +13,7 @@ spawns:
     animation_id: 0
     custom_display_name: null
   - id: 2919
-    actor_class_id: 5900016
+    actor_class_id: 5900004
     unique_id: 'Muntuy_Cellars_Door_3160'
     zone_id: 157
     private_area_name: ''
@@ -26,7 +26,7 @@ spawns:
     animation_id: 0
     custom_display_name: null
     replay:
-      replay_kind: 3
+      replay_kind: 1
       map_obj_layout: 311
       map_obj_instance: 3160
       opening_active_target: 0
@@ -44,7 +44,7 @@ spawns:
     animation_id: 0
     custom_display_name: null
   - id: 2922
-    actor_class_id: 5900016
+    actor_class_id: 5900004
     unique_id: 'Muntuy_Cellars_Door_3161'
     zone_id: 157
     private_area_name: ''
@@ -57,12 +57,12 @@ spawns:
     animation_id: 0
     custom_display_name: null
     replay:
-      replay_kind: 3
+      replay_kind: 1
       map_obj_layout: 311
       map_obj_instance: 3161
       opening_active_target: 0
   - id: 2933
-    actor_class_id: 5900016
+    actor_class_id: 5900004
     unique_id: 'Muntuy_Cellars_Door_3167'
     zone_id: 157
     private_area_name: ''
@@ -75,12 +75,12 @@ spawns:
     animation_id: 0
     custom_display_name: null
     replay:
-      replay_kind: 3
+      replay_kind: 1
       map_obj_layout: 311
       map_obj_instance: 3167
       opening_active_target: 0
   - id: 2934
-    actor_class_id: 5900016
+    actor_class_id: 5900004
     unique_id: 'Muntuy_Cellars_Door_3164'
     zone_id: 157
     private_area_name: ''
@@ -93,12 +93,12 @@ spawns:
     animation_id: 0
     custom_display_name: null
     replay:
-      replay_kind: 3
+      replay_kind: 1
       map_obj_layout: 311
       map_obj_instance: 3164
       opening_active_target: 0
   - id: 2935
-    actor_class_id: 5900016
+    actor_class_id: 5900004
     unique_id: 'Muntuy_Cellars_Door_3165'
     zone_id: 157
     private_area_name: ''
@@ -111,12 +111,12 @@ spawns:
     animation_id: 0
     custom_display_name: null
     replay:
-      replay_kind: 3
+      replay_kind: 1
       map_obj_layout: 311
       map_obj_instance: 3165
       opening_active_target: 0
   - id: 2936
-    actor_class_id: 5900016
+    actor_class_id: 5900004
     unique_id: 'Muntuy_Cellars_Door_3166'
     zone_id: 157
     private_area_name: ''
@@ -129,12 +129,12 @@ spawns:
     animation_id: 0
     custom_display_name: null
     replay:
-      replay_kind: 3
+      replay_kind: 1
       map_obj_layout: 311
       map_obj_instance: 3166
       opening_active_target: 0
   - id: 2937
-    actor_class_id: 5900016
+    actor_class_id: 5900004
     unique_id: 'Muntuy_Cellars_Door_3168'
     zone_id: 157
     private_area_name: ''
@@ -147,12 +147,12 @@ spawns:
     animation_id: 0
     custom_display_name: null
     replay:
-      replay_kind: 3
+      replay_kind: 1
       map_obj_layout: 311
       map_obj_instance: 3168
       opening_active_target: 0
   - id: 2938
-    actor_class_id: 5900016
+    actor_class_id: 5900004
     unique_id: 'Muntuy_Cellars_Door_3169'
     zone_id: 157
     private_area_name: ''
@@ -165,12 +165,12 @@ spawns:
     animation_id: 0
     custom_display_name: null
     replay:
-      replay_kind: 3
+      replay_kind: 1
       map_obj_layout: 311
       map_obj_instance: 3169
       opening_active_target: 0
   - id: 2939
-    actor_class_id: 5900016
+    actor_class_id: 5900004
     unique_id: 'Muntuy_Cellars_Door_3172'
     zone_id: 157
     private_area_name: ''
@@ -183,12 +183,12 @@ spawns:
     animation_id: 0
     custom_display_name: null
     replay:
-      replay_kind: 3
+      replay_kind: 1
       map_obj_layout: 311
       map_obj_instance: 3172
       opening_active_target: 0
   - id: 2940
-    actor_class_id: 5900016
+    actor_class_id: 5900004
     unique_id: 'Muntuy_Cellars_Door_3173'
     zone_id: 157
     private_area_name: ''
@@ -201,12 +201,12 @@ spawns:
     animation_id: 0
     custom_display_name: null
     replay:
-      replay_kind: 3
+      replay_kind: 1
       map_obj_layout: 311
       map_obj_instance: 3173
       opening_active_target: 0
   - id: 2941
-    actor_class_id: 5900016
+    actor_class_id: 5900004
     unique_id: 'Muntuy_Cellars_Door_3162'
     zone_id: 157
     private_area_name: ''
@@ -219,12 +219,12 @@ spawns:
     animation_id: 0
     custom_display_name: null
     replay:
-      replay_kind: 3
+      replay_kind: 1
       map_obj_layout: 311
       map_obj_instance: 3162
       opening_active_target: 0
   - id: 2942
-    actor_class_id: 5900016
+    actor_class_id: 5900004
     unique_id: 'Muntuy_Cellars_Door_3163'
     zone_id: 157
     private_area_name: ''
@@ -237,12 +237,12 @@ spawns:
     animation_id: 0
     custom_display_name: null
     replay:
-      replay_kind: 3
+      replay_kind: 1
       map_obj_layout: 311
       map_obj_instance: 3163
       opening_active_target: 0
   - id: 2943
-    actor_class_id: 5900016
+    actor_class_id: 5900004
     unique_id: 'Muntuy_Cellars_Door_3170'
     zone_id: 157
     private_area_name: ''
@@ -255,12 +255,12 @@ spawns:
     animation_id: 0
     custom_display_name: null
     replay:
-      replay_kind: 3
+      replay_kind: 1
       map_obj_layout: 311
       map_obj_instance: 3170
       opening_active_target: 0
   - id: 2944
-    actor_class_id: 5900016
+    actor_class_id: 5900004
     unique_id: 'Muntuy_Cellars_Door_3171'
     zone_id: 157
     private_area_name: ''
@@ -273,12 +273,12 @@ spawns:
     animation_id: 0
     custom_display_name: null
     replay:
-      replay_kind: 3
+      replay_kind: 1
       map_obj_layout: 311
       map_obj_instance: 3171
       opening_active_target: 0
   - id: 3176
-    actor_class_id: 5900016
+    actor_class_id: 5900004
     unique_id: 'Muntuy_Cellars_Door_3156'
     zone_id: 157
     private_area_name: ''
@@ -290,8 +290,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 311
+      map_obj_instance: 3156
+      opening_active_target: 0
   - id: 3177
-    actor_class_id: 5900016
+    actor_class_id: 5900004
     unique_id: 'Muntuy_Cellars_Door_3157'
     zone_id: 157
     private_area_name: ''
@@ -303,8 +308,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 311
+      map_obj_instance: 3157
+      opening_active_target: 0
   - id: 3178
-    actor_class_id: 5900016
+    actor_class_id: 5900004
     unique_id: 'Muntuy_Cellars_Door_3158'
     zone_id: 157
     private_area_name: ''
@@ -316,8 +326,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 311
+      map_obj_instance: 3158
+      opening_active_target: 0
   - id: 3179
-    actor_class_id: 5900016
+    actor_class_id: 5900004
     unique_id: 'Muntuy_Cellars_Door_3159'
     zone_id: 157
     private_area_name: ''
@@ -329,6 +344,11 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 311
+      map_obj_instance: 3159
+      opening_active_target: 0
   - id: 3180
     actor_class_id: 5900016
     unique_id: 'Muntuy_Cellars_Door_3225'

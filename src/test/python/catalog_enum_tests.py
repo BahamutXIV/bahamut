@@ -222,7 +222,7 @@ class CatalogEnumTests(unittest.TestCase):
         self.assertEqual(len(rows), 2440)
         self.assertEqual(
             digest.hexdigest(),
-            "71822c1e8bfab070cfbce5a761d7740f9df34644b118e8f1677780ea7afd8fde",
+            "0a076a502d0cbdd86506f41c69454432124ecc989e0c98f7b409b649f3152b4a",
         )
         rotations = {
             3226: 2.474,

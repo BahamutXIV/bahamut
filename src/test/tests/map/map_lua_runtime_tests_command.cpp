@@ -14214,15 +14214,15 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
         CHECK((*resumed)[4].boolValue == !completes);
         if (!completes)
         {
-            const auto recipe = std::find_if(staticData->recipes.begin(), staticData->recipes.end(), [](const auto& row)
-                                             {
-                                                 return row.id == 17U;
-                                             });
-            REQUIRE(recipe != staticData->recipes.end());
+            const auto requested = std::find_if(staticData->recipes.begin(), staticData->recipes.end(), [](const auto& row)
+                                                {
+                                                    return row.id == 17U;
+                                                });
+            REQUIRE(requested != staticData->recipes.end());
             for (std::size_t slot = 0; slot < 8U; ++slot)
             {
                 INFO("prefill slot " << slot);
-                CHECK((*resumed)[5U + slot].numberValue == static_cast<double>(recipe->materials[slot]));
+                CHECK((*resumed)[5U + slot].numberValue == static_cast<double>(requested->materials[slot]));
             }
             // Requested Items again leaves the resumed request.
             REQUIRE(reply(LuaNumberTail({ 3 })).Succeeded());

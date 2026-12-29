@@ -782,8 +782,13 @@ describe('Craft command start-widget state isolation', function()
             rec.recipeId = recipeId
             return rec.token
         end
-        player.completeLocalGuildleveSynthesis = function(_self, token, operations, experience, finalQuality,
-                                                          qualityBonusPercent)
+        player.completeLocalGuildleveSynthesis = function(
+            _self,
+            token,
+            operations,
+            experience,
+            finalQuality,
+            qualityBonusPercent)
             assert(token == rec.token and experience == rec.expReward and qualityBonusPercent == 8,
                 'result must consume the reserved token with the ordinary synthesis award')
             assert(#operations == #rec.localOperations,

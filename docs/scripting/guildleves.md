@@ -877,6 +877,37 @@ count as supplied and are not debited. Paid Retry resets the attempt budget and
 generation while preserving the variant. The next local start has full virtual
 supplies, with no inventory grant or material debit for supplied inputs.
 
+A regional run sends these worldMaster lines
+(`xivl-captures:derived/payload_samples.json`, `party_battle_leve.pcapng`).
+Applying one captured battle leve to every regional leve, field leves included,
+is inferred.
+
+| Moment | Text | Operands |
+| --- | --- | --- |
+| Activation, toast and line | 50022 | Leve id and star count |
+| Activation, line | 50026 | Time limit in minutes |
+| Saved objective item drop, toast and line | 50043 | Item id, quantity, count now and target |
+| Search trap, toast and line | 50047 | Number of creatures spawned, inferred |
+| Reward point spawned, line | 50029 | None |
+
+The sheet row for 50022 prints `"<leve>" activated!`, followed by
+` (Difficulty: <stars>)` when operand 2 is nonzero.
+
+CALIBRATION: the owner and every connected area participant get line 50029 once
+per run, as they get completion line 50023.
+
+CALIBRATION: the owner and every connected area participant get the 50047 toast
+and line once per trapped search.
+
+A plain kill count sends no 50043, and neither does a mixed kill and item roster.
+
+After a credited local craft whose appraisal is saved, the map sends worldMaster
+40132 with that craft's increment and the running total, as a toast and then a
+log line, ahead of progress line 40119 or 40121
+(`xivl-captures:derived/payload_samples.json`, `local_leve_complete.pcapng`).
+The log line is inferred from the toast and line pattern. A held appraisal sends
+neither.
+
 CALIBRATION: picking a local Guildleve in Requested Items mode sends `CraftJudge.confirmLeve`
 with the leve, variant, objective item, items produced by the current attempt
 generation, attempts remaining, 1 and 0. The produced count shows as "Items

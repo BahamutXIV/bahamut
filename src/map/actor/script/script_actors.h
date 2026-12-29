@@ -54,7 +54,8 @@ inline constexpr std::string_view kGetMapActorSpawnSqlPrefix =
     "COALESCE(actor_push_commands.push_command, 0) AS push_command, "
     "COALESCE(actor_push_commands.push_command_sub, 0) AS push_command_sub, "
     "COALESCE(actor_push_commands.push_command_priority, 0) AS push_command_priority, "
-    "actor_spawn_quest_gates.quest_id "
+    "(SELECT GROUP_CONCAT(quest_id ORDER BY quest_id) FROM actor_spawn_quest_gates "
+    "WHERE actor_spawn_quest_gates.spawn_location_id = actor_spawn_locations.id) AS quest_ids "
     "FROM actor_spawn_locations "
     "INNER JOIN actor_class "
     "ON actor_spawn_locations.actor_class_id = actor_class.id "
@@ -64,8 +65,6 @@ inline constexpr std::string_view kGetMapActorSpawnSqlPrefix =
     "ON spawn_actor_replays.spawn_location_id = actor_spawn_locations.id "
     "LEFT JOIN actor_push_commands "
     "ON actor_push_commands.actor_class_id = actor_spawn_locations.actor_class_id "
-    "LEFT JOIN actor_spawn_quest_gates "
-    "ON actor_spawn_quest_gates.spawn_location_id = actor_spawn_locations.id "
     "WHERE actor_class.class_path <> ''";
 
 inline constexpr std::uint32_t kActorSpawnKindStandard   = 0;

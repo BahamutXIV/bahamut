@@ -13,3 +13,11 @@ private_areas:
     day_music: 52
     night_music: 52
     battle_music: 13
+  # CALIBRATION: the duty music repeats the sibling East Shroud duty.
+  - id: 98
+    class_path: '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent'
+    private_area_name: 'SimpleContentDrg0j101'
+    private_area_type: 1
+    day_music: 52
+    night_music: 52
+    battle_music: 13

@@ -280,8 +280,18 @@ SET @PUSH_DISABLED_RADIUS_25 = '{"pushWithCircleEventConditions":[{"isEnabled":"
 SET @EMPTY_TALK_NOTICE_PUSH_COMMAND_RADIUS_2 = '{"talkEventConditions":[],"noticeEventConditions":[{"unknown1":4,"unknown2":0,"conditionName":"pushCommand"},{"unknown1":0,"unknown2":1,"conditionName":"noticeEvent"}],"pushWithCircleEventConditions":[{"radius":"2.0","outwards":"false","silent":"true","conditionName":"pushCommandIn"},{"radius":"2.0","outwards":"true","silent":"true","conditionName":"pushCommandOut"}]}';
 SET @TALK_NOTICE_PUSH_COMMAND_RADIUS_3 = '{"talkEventConditions":[{"unknown1":4,"unknown2":0,"conditionName":"talkDefault"}],"noticeEventConditions":[{"unknown1":4,"unknown2":0,"conditionName":"pushCommand"},{"unknown1":0,"unknown2":1,"conditionName":"noticeEvent"}],"pushWithCircleEventConditions":[{"radius":"3.0","outwards":"false","silent":"true","conditionName":"pushCommandIn"},{"radius":"3.0","outwards":"true","silent":"true","conditionName":"pushCommandOut"}]}';
 SET @EMPTY_TALK_NOTICE_PUSH_COMMAND_RADIUS_3 = '{"talkEventConditions":[],"noticeEventConditions":[{"unknown1":4,"unknown2":0,"conditionName":"pushCommand"},{"unknown1":0,"unknown2":1,"conditionName":"noticeEvent"}],"pushWithCircleEventConditions":[{"radius":"3.0","outwards":"false","silent":"true","conditionName":"pushCommandIn"},{"radius":"3.0","outwards":"true","silent":"true","conditionName":"pushCommandOut"}]}';
-SET @TALK_NOTICE_PUSH_COMMAND_RADIUS_4 = '{"talkEventConditions":[{"unknown1":4,"unknown2":0,"conditionName":"talkDefault"}],"noticeEventConditions":[{"unknown1":6,"unknown2":0,"conditionName":"pushCommand"},{"unknown1":0,"unknown2":1,"conditionName":"noticeEvent"}],"pushWithCircleEventConditions":[{"radius":"4.0","outwards":"false","silent":"true","conditionName":"pushCommandIn"},{"radius":"4.0","outwards":"true","silent":"true","conditionName":"pushCommandOut"}]}';
+-- Mining points: xivl-captures:sources/pcap-1.23b/manifest.yaml, captures
+-- gridania_to_coerthas, party_battle_leve and teleport_to_camp_tranquil.
+-- Class 1200056 is INFERRED from its class path.
+SET @TALK_NOTICE_PUSH_COMMAND_RADIUS_3_HEIGHT_30 = '{"talkEventConditions":[{"unknown1":4,"unknown2":0,"conditionName":"talkDefault"}],"noticeEventConditions":[{"unknown1":6,"unknown2":0,"conditionName":"pushCommand"},{"unknown1":0,"unknown2":1,"conditionName":"noticeEvent"}],"pushWithCircleEventConditions":[{"radius":"3.0","height":"30.0","outwards":"false","silent":"true","conditionName":"pushCommandIn"},{"radius":"3.0","height":"30.0","outwards":"true","silent":"true","conditionName":"pushCommandOut"}]}';
+-- Aetheryte child 1280067: xivl-captures:sources/pcap-1.23b/manifest.yaml,
+-- capture teleport_to_camp_tranquil.
+SET @TALK_NOTICE_PUSH_COMMAND_RADIUS_3_HEIGHT_10 = '{"talkEventConditions":[{"unknown1":4,"unknown2":0,"conditionName":"talkDefault"}],"noticeEventConditions":[{"unknown1":4,"unknown2":0,"conditionName":"pushCommand"},{"unknown1":0,"unknown2":1,"conditionName":"noticeEvent"}],"pushWithCircleEventConditions":[{"radius":"3.0","height":"10.0","outwards":"false","silent":"true","conditionName":"pushCommandIn"},{"radius":"3.0","height":"10.0","outwards":"true","silent":"true","conditionName":"pushCommandOut"}]}';
 SET @EMPTY_TALK_NOTICE_PUSH_COMMAND_RADIUS_4 = '{"talkEventConditions":[],"noticeEventConditions":[{"unknown1":4,"unknown2":0,"conditionName":"pushCommand"},{"unknown1":0,"unknown2":1,"conditionName":"noticeEvent"}],"pushWithCircleEventConditions":[{"radius":"4.0","outwards":"false","silent":"true","conditionName":"pushCommandIn"},{"radius":"4.0","outwards":"true","silent":"true","conditionName":"pushCommandOut"}]}';
+-- Aetheryte parents 1280061-1280066: xivl-captures:sources/pcap-1.23b/manifest.yaml,
+-- captures teleport_to_gridania, teleport_to_camp_nine_ivies, gridania_to_coerthas
+-- and teleport_to_camp_tranquil.
+-- Classes 1280062 and 1280065 are INFERRED from their class.
 SET @TALK_NOTICE_PUSH_COMMAND_RADIUS_10 = '{"talkEventConditions":[{"unknown1":4,"unknown2":0,"conditionName":"talkDefault"}],"noticeEventConditions":[{"unknown1":4,"unknown2":0,"conditionName":"pushCommand"},{"unknown1":0,"unknown2":1,"conditionName":"noticeEvent"}],"pushWithCircleEventConditions":[{"radius":"10.0","outwards":"false","silent":"true","conditionName":"pushCommandIn"},{"radius":"10.0","outwards":"true","silent":"true","conditionName":"pushCommandOut"}]}';
 
 -- Exit and caution boundaries. An inward circle fires as soon as the player
@@ -661,7 +671,7 @@ INSERT INTO actor_class VALUES (1000366, '', 1200031, 0, NULL);
 INSERT INTO actor_class VALUES (1000367, @POPULACE_STANDARD, 1900052, @NPC_PROPERTY_FLAGS, @TALK_NOTICE_CONDITIONS);
 INSERT INTO actor_class VALUES (1000368, '', 1500065, 0, NULL);
 INSERT INTO actor_class VALUES (1000369, '', 1200033, 0, NULL);
-INSERT INTO actor_class VALUES (1000370, @POPULACE_STANDARD, 1200022, @NPC_PROPERTY_FLAGS, NULL);
+INSERT INTO actor_class VALUES (1000370, @POPULACE_STANDARD, 1200022, @NPC_PROPERTY_FLAGS, @TALK_NOTICE_CONDITIONS);
 INSERT INTO actor_class VALUES (1000371, '', 1600270, 0, NULL);
 INSERT INTO actor_class VALUES (1000372, @POPULACE_STANDARD, 1000141, @NPC_PROPERTY_FLAGS, @TALK_NOTICE_CONDITIONS);
 INSERT INTO actor_class VALUES (1000373, '', 1000233, 0, NULL);
@@ -2196,7 +2206,7 @@ INSERT INTO actor_class VALUES (1001927, '', 1900217, 0, NULL);
 INSERT INTO actor_class VALUES (1001928, '', 1900218, 0, NULL);
 INSERT INTO actor_class VALUES (1001931, '', 4000652, 0, NULL);
 INSERT INTO actor_class VALUES (1001932, @POPULACE_STANDARD, 2200217, @NPC_PROPERTY_FLAGS, @TALK_NOTICE_CONDITIONS);
-INSERT INTO actor_class VALUES (1001936, '', 2480005, 0, NULL);
+INSERT INTO actor_class VALUES (1001936, @POPULACE_STANDARD, 2480005, @NPC_PROPERTY_FLAGS, @TALK_NOTICE_CONDITIONS);
 INSERT INTO actor_class VALUES (1001937, '', 2480004, 0, NULL);
 INSERT INTO actor_class VALUES (1001938, '', 2480002, 0, NULL);
 INSERT INTO actor_class VALUES (1001951, @POPULACE_STANDARD, 1000036, @NPC_PROPERTY_FLAGS, @TALK_NOTICE_CONDITIONS);
@@ -2396,7 +2406,7 @@ INSERT INTO actor_class VALUES (1060035, @POPULACE_STANDARD, 1500186, @NPC_PROPE
 INSERT INTO actor_class VALUES (1060036, @POPULACE_STANDARD, 2420027, @NPC_PROPERTY_FLAGS, @TALK_NOTICE_CONDITIONS);
 INSERT INTO actor_class VALUES (1060037, @POPULACE_STANDARD, 2430006, @NPC_PROPERTY_FLAGS, @TALK_NOTICE_CONDITIONS);
 INSERT INTO actor_class VALUES (1060038, @POPULACE_STANDARD, 2440001, @NPC_PROPERTY_FLAGS, @TALK_NOTICE_CONDITIONS);
-INSERT INTO actor_class VALUES (1060039, '', 1200133, 0, NULL);
+INSERT INTO actor_class VALUES (1060039, @POPULACE_STANDARD, 1200133, @NPC_PROPERTY_FLAGS, @TALK_NOTICE_CONDITIONS);
 INSERT INTO actor_class VALUES (1060040, '', 1200199, 0, NULL);
 INSERT INTO actor_class VALUES (1060041, '', 1600175, 0, NULL);
 INSERT INTO actor_class VALUES (1060042, @POPULACE_STANDARD, 1000146, @NPC_PROPERTY_FLAGS, @TALK_NOTICE_CONDITIONS);
@@ -3352,12 +3362,12 @@ INSERT INTO actor_class VALUES (1200048, '', 0, 0, NULL);
 INSERT INTO actor_class VALUES (1200049, '', 0, 0, NULL);
 INSERT INTO actor_class VALUES (1200050, '', 4000257, 0, NULL);
 INSERT INTO actor_class VALUES (1200051, '', 4000257, 0, NULL);
-INSERT INTO actor_class VALUES (1200052, @OBJECT_MINING_POINT, 0, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_4);
-INSERT INTO actor_class VALUES (1200053, @OBJECT_MINING_POINT, 0, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_4);
-INSERT INTO actor_class VALUES (1200054, @OBJECT_MINING_POINT, 0, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_4);
-INSERT INTO actor_class VALUES (1200055, @OBJECT_MINING_POINT, 0, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_4);
-INSERT INTO actor_class VALUES (1200056, @OBJECT_MINING_POINT, 0, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_4);
-INSERT INTO actor_class VALUES (1200057, @OBJECT_MINING_POINT, 0, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_4);
+INSERT INTO actor_class VALUES (1200052, @OBJECT_MINING_POINT, 0, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3_HEIGHT_30);
+INSERT INTO actor_class VALUES (1200053, @OBJECT_MINING_POINT, 0, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3_HEIGHT_30);
+INSERT INTO actor_class VALUES (1200054, @OBJECT_MINING_POINT, 0, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3_HEIGHT_30);
+INSERT INTO actor_class VALUES (1200055, @OBJECT_MINING_POINT, 0, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3_HEIGHT_30);
+INSERT INTO actor_class VALUES (1200056, @OBJECT_MINING_POINT, 0, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3_HEIGHT_30);
+INSERT INTO actor_class VALUES (1200057, @OBJECT_MINING_POINT, 0, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3_HEIGHT_30);
 INSERT INTO actor_class VALUES (1200058, '', 4000257, 0, NULL);
 INSERT INTO actor_class VALUES (1200059, '', 4000257, 0, NULL);
 INSERT INTO actor_class VALUES (1200060, '', 4000257, 0, NULL);
@@ -3760,13 +3770,13 @@ INSERT INTO actor_class VALUES (1280056, @AETHERYTE_CHILD, 4010015, 3, @TALK_NOT
 INSERT INTO actor_class VALUES (1280057, @AETHERYTE_PARENT, 4010014, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3);
 INSERT INTO actor_class VALUES (1280058, @AETHERYTE_PARENT, 4010014, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3);
 INSERT INTO actor_class VALUES (1280059, @AETHERYTE_PARENT, 4010014, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3);
-INSERT INTO actor_class VALUES (1280061, @AETHERYTE_PARENT, 4010014, 3, @TALK_NOTICE_CONDITIONS);
-INSERT INTO actor_class VALUES (1280062, @AETHERYTE_PARENT, 4010014, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3);
-INSERT INTO actor_class VALUES (1280063, @AETHERYTE_PARENT, 4010014, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3);
-INSERT INTO actor_class VALUES (1280064, @AETHERYTE_PARENT, 4010014, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3);
-INSERT INTO actor_class VALUES (1280065, @AETHERYTE_PARENT, 4010014, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3);
-INSERT INTO actor_class VALUES (1280066, @AETHERYTE_PARENT, 4010014, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3);
-INSERT INTO actor_class VALUES (1280067, @AETHERYTE_CHILD, 4010015, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3);
+INSERT INTO actor_class VALUES (1280061, @AETHERYTE_PARENT, 4010014, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_10);
+INSERT INTO actor_class VALUES (1280062, @AETHERYTE_PARENT, 4010014, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_10);
+INSERT INTO actor_class VALUES (1280063, @AETHERYTE_PARENT, 4010014, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_10);
+INSERT INTO actor_class VALUES (1280064, @AETHERYTE_PARENT, 4010014, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_10);
+INSERT INTO actor_class VALUES (1280065, @AETHERYTE_PARENT, 4010014, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_10);
+INSERT INTO actor_class VALUES (1280066, @AETHERYTE_PARENT, 4010014, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_10);
+INSERT INTO actor_class VALUES (1280067, @AETHERYTE_CHILD, 4010015, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3_HEIGHT_10);
 INSERT INTO actor_class VALUES (1280068, @AETHERYTE_CHILD, 4010015, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3);
 INSERT INTO actor_class VALUES (1280069, @AETHERYTE_CHILD, 4010015, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3);
 INSERT INTO actor_class VALUES (1280070, @AETHERYTE_CHILD, 4010015, 3, @TALK_NOTICE_PUSH_COMMAND_RADIUS_3);

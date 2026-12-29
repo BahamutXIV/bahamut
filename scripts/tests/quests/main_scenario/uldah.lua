@@ -314,11 +314,8 @@ describe('Man0u0 exit trigger blocked push', function()
         assert(waitKind == '_WAIT_EVENT',
             'the blocked push should park on the delegate answer')
         assert(warp == nil, 'the bounce must not fire before the delegate answers')
-        assert(#calls == 3
-            and calls[1] == 'startTutorialMode'
-            and calls[2] == 'endTutorialMode'
-            and calls[3] == 'delegateEvent',
-            'the block delegate must be preceded by startTutorialMode: ' .. table.concat(calls, ','))
+        assert(#calls == 1 and calls[1] == 'delegateEvent',
+            'the block delegate must not touch tutorial mode: ' .. table.concat(calls, ','))
 
         local ok2 = coroutine.resume(co)
         assert(ok2, 'exit trigger should resume after the delegate answer')
@@ -326,9 +323,9 @@ describe('Man0u0 exit trigger blocked push', function()
         assert(warp.x == -22.000 and warp.y == 196.000,
             'the bounce should target the strip re-entry point')
         assert(endCount == 1, 'the blocked push should end the event exactly once')
-        assert(#calls == 5
-            and calls[4] == 'bounce'
-            and calls[5] == 'endEvent',
+        assert(#calls == 3
+            and calls[2] == 'bounce'
+            and calls[3] == 'endEvent',
             'the delegate answer must bounce and endEvent after the delegated dialogue')
     end)
 end)
@@ -9536,10 +9533,10 @@ describe('Man402 Of Men They Sing walkthrough', function()
     local QUEST_COMPLETE = 25086
     local OBTAIN_ITEM = 25246
     -- addExp rides a CommandResultX01 (0x0139) whose world-master text id sits at
-    -- payload offset 0x2E; Gladiator (mainSkill 3) earns row 33935.
+    -- payload offset 0x2E; a reward prints row 33921.
     local OP_COMMAND_RESULT = 0x0139
     local EXP_TEXT_OFFSET = 0x2E
-    local GLADIATOR_EXP_TEXT = 33935
+    local REWARD_EXP_TEXT = 33921
     local OP_DELEGATE = 0x0130
 
     setup(function()
@@ -9902,7 +9899,7 @@ describe('Man402 Of Men They Sing walkthrough', function()
         p:advanceEvent():expectSucceeded()
         expectSendOrder(p,
             {
-                { commandText = GLADIATOR_EXP_TEXT },
+                { commandText = REWARD_EXP_TEXT },
                 { message = OBTAIN_ITEM },
                 { message = QUEST_COMPLETE },
             })
@@ -9963,10 +9960,10 @@ describe('Man406 Futures Perfect walkthrough', function()
     local QUEST_COMPLETE = 25086
     local OBTAIN_ITEM = 25246
     -- addExp rides a CommandResultX01 (0x0139) whose world-master text id sits at
-    -- payload offset 0x2E; Gladiator (mainSkill 3) earns row 33935.
+    -- payload offset 0x2E; a reward prints row 33921.
     local OP_COMMAND_RESULT = 0x0139
     local EXP_TEXT_OFFSET = 0x2E
-    local GLADIATOR_EXP_TEXT = 33935
+    local REWARD_EXP_TEXT = 33921
     local OP_DELEGATE = 0x0130
     -- 0x0161-0x0165 carry the sender's display id at payload offset 0 and the text id at 0x08.
     local DISPLAY_ID_SENDER = { [0x0161] = true, [0x0162] = true, [0x0163] = true, [0x0164] = true, [0x0165] = true }
@@ -10606,7 +10603,7 @@ describe('Man406 Futures Perfect walkthrough', function()
         p:advanceEvent():expectSucceeded()
         expectSendOrder(p,
             {
-                { commandText = GLADIATOR_EXP_TEXT },
+                { commandText = REWARD_EXP_TEXT },
                 { message = OBTAIN_ITEM },
                 { message = QUEST_COMPLETE },
             })

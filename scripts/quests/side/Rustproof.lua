@@ -73,7 +73,7 @@ quest.offers =
     {
         priority = bahamut.questPriority.DEFAULT,
 
-        [bahamut.zone.ULDAH_209] =
+        [bahamut.zone.EASTERN_THANALAN] =
         {
             ['Papala'] =
             {
@@ -93,7 +93,7 @@ quest.sections =
             return prog == 0
         end,
 
-        [bahamut.zone.ULDAH_209] =
+        [bahamut.zone.EASTERN_THANALAN] =
         {
             ['Papala'] = quest:progressEvent('processEvent_000_1', quest.OBJECTIVE_AMOUNT),
         },
@@ -106,7 +106,7 @@ quest.sections =
             return prog == 1
         end,
 
-        [bahamut.zone.ULDAH_209] =
+        [bahamut.zone.EASTERN_THANALAN] =
         {
             ['Papala'] =
             {

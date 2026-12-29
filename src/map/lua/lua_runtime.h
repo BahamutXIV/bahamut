@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../approach_doors.h"
+
 #include "crafting/synthesis_actions.h"
 #include "gathering/gathering_actions.h"
 
@@ -772,6 +774,8 @@ enum class MapLuaRuntimeActionKind
     DirectorFailCaravan,
     PlayerClaimCaravanReward,
     PlayerReleaseCofferLoot,
+    PlayerSendGuildleveLine,
+    PlayerSendGuildleveAttention,
     DirectorUpdateGuildleveAim,
     DirectorUpdateGuildleveMarkers,
     DirectorUpdateGuildleveWork,
@@ -1142,6 +1146,7 @@ struct MapLuaRuntimeAction
     std::int32_t  counterAmount  = 0;
     std::uint16_t counterValue   = 0;
     std::uint32_t expAmount      = 0;
+    bool          expReward      = false;
     // Set for synthesis and gathering awards only.
     RestedActivity restedActivity;
     std::string    synthesisToken;
@@ -1454,6 +1459,8 @@ public:
     [[nodiscard]] virtual std::shared_ptr<const AirshipCatalog> GetAirshipCatalog() const;
     // Ferry authoring is projected once at startup. Fixture runtimes may omit it.
     [[nodiscard]] virtual std::shared_ptr<const FerryCatalog> GetFerryCatalog() const;
+    // The approach door table is projected once at startup. Fixture runtimes may omit it.
+    [[nodiscard]] virtual std::shared_ptr<const ApproachDoorCatalog> GetApproachDoorCatalog() const;
     // Mob behavior declarations are projected once at startup; a runtime without them answers the explicit empty catalog.
     [[nodiscard]] virtual std::shared_ptr<const MobBehaviorCatalog> GetMobBehaviorCatalog() const;
 

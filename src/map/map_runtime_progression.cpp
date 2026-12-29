@@ -415,7 +415,8 @@ inline constexpr std::uint32_t kPlayerMessageResultAnim = 0x7C000062U;
     ClassId                           classId,
     std::uint32_t                     expGained,
     std::uint32_t                     bonusPercent,
-    std::uint32_t                     earnerActorId)
+    std::uint32_t                     earnerActorId,
+    bool                              reward)
 {
     const std::optional<std::uint16_t> textId = ClassExperienceTextId(ClassIdValue<std::uint8_t>(classId));
     if (!textId.has_value())
@@ -431,6 +432,13 @@ inline constexpr std::uint32_t kPlayerMessageResultAnim = 0x7C000062U;
     // The line's "(+N%)" (xivl-captures:studies/battle-result-backfit/derived/battle-result-rows.csv).
     row.param  = static_cast<std::uint8_t>(std::min<std::uint32_t>(bonusPercent, std::numeric_limits<std::uint8_t>::max()));
     row.hitNum = 1;
+    // Reward rows print 33921 "gains N experience points" and carry the class id
+    // (xivl-captures:studies/battle-result-backfit/derived/battle-result-rows.csv).
+    if (reward)
+    {
+        row.worldMasterTextId = 33921;
+        row.param             = ClassIdValue<std::uint8_t>(classId);
+    }
 
     std::optional<protocol::SubPacket> packet =
         protocol::map::BuildCommandResultX01Packet(actorId, kPlayerMessageResultAnim, 0, row);
@@ -965,7 +973,7 @@ bool MapRuntime::DistributeExperiencePoints(
         // Retail sends the chain row just before the EXP row it boosts.
         return (earner.chainNumber == 0 ||
                 AppendExpChainCommandResult(rows, recipientId, earner.chainNumber, earner.chainWindowSeconds, earner.character.id)) &&
-               AppendExpEarnedCommandResult(rows, recipientId, earner.classId, earner.gain, earner.bonusPercent, earner.character.id);
+               AppendExpEarnedCommandResult(rows, recipientId, earner.classId, earner.gain, earner.bonusPercent, earner.character.id, false);
     };
 
     std::vector<Candidate>                   candidates;
@@ -3201,6 +3209,7 @@ bool MapRuntime::ApplyPlayerExperience(
         return false;
     }
     std::optional<CharacterCore> nextCharacter;
+    award.reward = action.expReward;
     if (!PrepareLeveledCharacter(*session->character, award, nextCharacter))
     {
         SetLuaActionFailure(result, status, "PlayerAddExp equipment parameters");
@@ -3262,6 +3271,7 @@ bool MapRuntime::ApplyPlayerExperienceWithItems(
         return false;
     }
     std::optional<CharacterCore> nextCharacter;
+    award.reward = action.expReward;
     if (!PrepareLeveledCharacter(*session->character, award, nextCharacter))
     {
         SetLuaActionFailure(result, status, "PlayerAddExp equipment parameters");
@@ -3465,7 +3475,7 @@ bool MapRuntime::PublishPlayerExperience(
         return false;
     }
     if (!AppendExpEarnedCommandResult(
-            result.clientSends, session->character->id, classId, pending.gain, pending.bonusPercent, session->character->id))
+            result.clientSends, session->character->id, classId, pending.gain, pending.bonusPercent, session->character->id, pending.reward))
     {
         SetLuaActionFailure(
             result,

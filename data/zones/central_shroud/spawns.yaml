@@ -473,6 +473,54 @@ spawns:
     quest_gate:
       quest_id: 110162
   # quest-route placement shown only to holders of quest 110262 (Cnj306).
+  - id: 3417
+    actor_class_id: 1090008
+    unique_id: 'Cnj306_Amberscale'
+    zone_id: 150
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -543.790
+    position_y: 5.000
+    position_z: -511.350
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110262
+  # quest-route placement shown only to holders of quest 110262 (Cnj306).
+  - id: 3419
+    actor_class_id: 1000505
+    unique_id: 'Cnj306_Morys'
+    zone_id: 150
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 0
+    position_x: -583.000
+    position_y: 5.000
+    position_z: -440.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110262
+  # quest-route placement shown only to holders of quest 110262 (Cnj306).
+  - id: 3420
+    actor_class_id: 1090008
+    unique_id: 'Cnj306_Wolf_Entry'
+    zone_id: 150
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 0
+    position_x: -580.000
+    position_y: 5.000
+    position_z: -444.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110262
+  # quest-route placement shown only to holders of quest 110262 (Cnj306).
   - id: 3421
     actor_class_id: 1090008
     unique_id: 'Cnj306_Wolf_Entry'

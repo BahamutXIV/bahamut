@@ -2755,6 +2755,57 @@ templates:
       recast_ms: 0
       cast_type: 0
       despawn_on_condition_loss: true
+  # CALIBRATION: hp is estimated from one two-player fight on video, the same for every party size.
+  drg0j1_ironshell:
+    id: 151913
+    pool: drg0j1_ironshell
+    script: ''
+    attributes:
+      private_area_name: SimpleContentDrg0j101
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 4920
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  drg0j1_crabfisher:
+    id: 151914
+    pool: drg0j1_crabfisher
+    script: ''
+    attributes:
+      private_area_name: SimpleContentDrg0j101
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 2655
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
 spawns:
   151000:
     template: imperial_retiarius
@@ -6963,6 +7014,36 @@ spawns:
     unique_id: Com0g6_Diremite_3
     roams: false
     member: 112
+
+  # The roster is on video. Levels are video and wiki values. CALIBRATION: positions and facings.
+  151913:
+    template: drg0j1_ironshell
+    at: [1458.000, 15.500, -902.000, 1.320]
+    level: [35, 35]
+    unique_id: Drg0j1_Ironshell
+    roams: false
+    member: 110
+  151914:
+    template: drg0j1_crabfisher
+    at: [1462.000, 15.500, -897.000, 1.320]
+    level: [33, 33]
+    unique_id: Drg0j1_Crabfisher_1
+    roams: false
+    member: 111
+  151915:
+    template: drg0j1_crabfisher
+    at: [1465.000, 15.500, -898.000, 1.320]
+    level: [33, 33]
+    unique_id: Drg0j1_Crabfisher_2
+    roams: false
+    member: 112
+  151916:
+    template: drg0j1_crabfisher
+    at: [1464.000, 15.500, -903.000, 1.320]
+    level: [33, 33]
+    unique_id: Drg0j1_Crabfisher_3
+    roams: false
+    member: 113
 
   55232011:
     template: guildleve_5232_circle_anchor

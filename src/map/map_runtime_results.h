@@ -379,6 +379,7 @@ enum class MapCastBattleCommandError
     CasterIsKO,
     NotActive,
     MissingTarget,
+    TargetIsKO,
     CommandSlotBusy,
     RecastNotReady,
     InvalidCommandId,
@@ -414,6 +415,8 @@ enum class MapCastBattleCommandError
             return "NotActive";
         case MapCastBattleCommandError::MissingTarget:
             return "MissingTarget";
+        case MapCastBattleCommandError::TargetIsKO:
+            return "TargetIsKO";
         case MapCastBattleCommandError::CommandSlotBusy:
             return "CommandSlotBusy";
         case MapCastBattleCommandError::RecastNotReady:
@@ -610,6 +613,8 @@ struct MapPlayerDamageResult
     // Vengeance counter held for the attacker's own result when the caller
     // asked to merge it; zero when none fired or it shipped separately.
     std::uint32_t vengeanceCounter = 0U;
+    // This damage put the player into KO.
+    bool knockedOut = false;
 
     [[nodiscard]] bool Succeeded() const
     {

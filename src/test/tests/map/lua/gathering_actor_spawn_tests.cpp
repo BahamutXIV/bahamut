@@ -33,7 +33,7 @@ using bahamut::db::testing::Row;
 using bahamut::db::testing::ScopedFakeDatabase;
 
 constexpr std::string_view kNodeEventConditions =
-    R"({"talkEventConditions":[{"unknown1":4,"unknown2":0,"conditionName":"talkDefault"}],"noticeEventConditions":[{"unknown1":6,"unknown2":0,"conditionName":"pushCommand"},{"unknown1":0,"unknown2":1,"conditionName":"noticeEvent"}],"pushWithCircleEventConditions":[{"radius":"4.0","outwards":"false","silent":"true","conditionName":"pushCommandIn"},{"radius":"4.0","outwards":"true","silent":"true","conditionName":"pushCommandOut"}]})";
+    R"({"talkEventConditions":[{"unknown1":4,"unknown2":0,"conditionName":"talkDefault"}],"noticeEventConditions":[{"unknown1":6,"unknown2":0,"conditionName":"pushCommand"},{"unknown1":0,"unknown2":1,"conditionName":"noticeEvent"}],"pushWithCircleEventConditions":[{"radius":"3.0","height":"30.0","outwards":"false","silent":"true","conditionName":"pushCommandIn"},{"radius":"3.0","height":"30.0","outwards":"true","silent":"true","conditionName":"pushCommandOut"}]})";
 
 const std::vector<std::uint32_t> kGatheringActorClassIds = {
     bahamut::map::gathering::kActorMine,
@@ -92,7 +92,7 @@ void TestLoadsStockGatheringActorConditions()
         CHECK(result.classes[index].pushCommandPriority == 6);
     }
     BAHAMUT_REQUIRE(mining != result.classes.end(), "mining actor class should be present");
-    BAHAMUT_REQUIRE((mining->eventConditions.noticeEventConditions.size() == 2 && mining->eventConditions.noticeEventConditions[0].conditionName == "pushCommand" && mining->eventConditions.noticeEventConditions[0].unknown1 == 6 && mining->eventConditions.pushWithCircleEventConditions.size() == 2 && mining->eventConditions.pushWithCircleEventConditions[0].radius == 4.0F), "actor_class click and proximity conditions should be retained");
+    BAHAMUT_REQUIRE((mining->eventConditions.noticeEventConditions.size() == 2 && mining->eventConditions.noticeEventConditions[0].conditionName == "pushCommand" && mining->eventConditions.noticeEventConditions[0].unknown1 == 6 && mining->eventConditions.pushWithCircleEventConditions.size() == 2 && mining->eventConditions.pushWithCircleEventConditions[0].radius == 3.0F && mining->eventConditions.pushWithCircleEventConditions[0].height == 30.0F), "actor_class click and proximity conditions should be retained");
 }
 
 void TestActorClassQueryRejectsMissingCatalogClass()
@@ -170,9 +170,9 @@ bahamut::map::GatheringActorClassesResult MakeActorClassCatalog()
         actorClass.eventConditions.noticeEventConditions.push_back({ 6, 0, "pushCommand" });
         actorClass.eventConditions.noticeEventConditions.push_back({ 0, 1, "noticeEvent" });
         actorClass.eventConditions.pushWithCircleEventConditions.push_back(
-            { "pushCommandIn", 4.0F, false, true, true });
+            { "pushCommandIn", 3.0F, false, true, true, 30.0F });
         actorClass.eventConditions.pushWithCircleEventConditions.push_back(
-            { "pushCommandOut", 4.0F, true, true, true });
+            { "pushCommandOut", 3.0F, true, true, true, 30.0F });
         result.classes.push_back(std::move(actorClass));
     }
     return result;

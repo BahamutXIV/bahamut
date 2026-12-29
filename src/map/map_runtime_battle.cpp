@@ -41,6 +41,7 @@
 #include "protocol/game/s2c/0x0144_set_actor_sub_stat.h"
 #include "protocol/game/s2c/0x0195_set_enmity_indicator.h"
 #include "protocol/game/s2c/command_results.h"
+#include "protocol/game/support/lua_params.h"
 #include "protocol/sub_packet.h"
 #include "spell.h"
 #include "utils/charutils.h"
@@ -99,6 +100,8 @@ inline constexpr std::uint16_t kWeaponSkillTpCostStub      = 1000U;
 inline constexpr std::uint32_t kWeaponSkillAnimationIdStub = 0x10000000U;
 inline constexpr std::uint32_t kAbilityAnimationIdStub     = 0x30000000U;
 inline constexpr std::uint16_t kNotActiveTextId            = 32503U;
+inline constexpr std::uint16_t kCasterIsKOTextId           = 32509U;
+inline constexpr std::uint16_t kTargetIsKOTextId           = 32512U;
 inline constexpr std::uint16_t kMissingTargetTextId        = 32511U;
 inline constexpr std::uint16_t kCommandSlotBusyTextId      = 32535U;
 inline constexpr std::uint16_t kRecastNotReadyTextId       = 32544U;
@@ -3005,10 +3008,17 @@ MapBattleCommandTickResult MapRuntime::DrainPendingPlayerBattleCommand(
         {
             admission.error = MapCastBattleCommandError::CommandNotAvailable;
         }
-        else if (!find.IsValidTarget(input->caster, { TargetRelation::Self, TargetLife::Alive }) ||
-                 !find.IsValidTarget(input->target, input->targetFilter))
+        else if (!find.IsValidTarget(input->caster, { TargetRelation::Self, TargetLife::Alive }))
         {
-            admission.error = MapCastBattleCommandError::MissingTarget;
+            admission.error = find.IsValidTarget(input->caster, { TargetRelation::Self, TargetLife::Dead })
+                                  ? MapCastBattleCommandError::CasterIsKO
+                                  : MapCastBattleCommandError::MissingTarget;
+        }
+        else if (!find.IsValidTarget(input->target, input->targetFilter))
+        {
+            const bool knockedOut = input->targetFilter.life == TargetLife::Alive &&
+                                    find.IsValidTarget(input->target, { input->targetFilter.relation, TargetLife::Dead });
+            admission.error       = knockedOut ? MapCastBattleCommandError::TargetIsKO : MapCastBattleCommandError::MissingTarget;
         }
         else
         {
@@ -3686,6 +3696,10 @@ namespace
             return kInsufficientMpTextId;
         case MapCastBattleCommandError::MissingTarget:
             return kMissingTargetTextId;
+        case MapCastBattleCommandError::CasterIsKO:
+            return kCasterIsKOTextId;
+        case MapCastBattleCommandError::TargetIsKO:
+            return kTargetIsKOTextId;
         case MapCastBattleCommandError::CommandSlotBusy:
             return kCommandSlotBusyTextId;
         case MapCastBattleCommandError::RecastNotReady:
@@ -3877,7 +3891,9 @@ MapCastBattleCommandResult MapRuntime::AdmitBattleCommand(
             if (!AcceptsSelfAsSubTarget(*spec) ||
                 !targetFind.FindSingleTarget(session->character->id, { TargetRelation::Self, TargetLife::Alive }))
             {
-                result.error = MapCastBattleCommandError::MissingTarget;
+                result.error = targetFind.FindSingleTarget(targetActorId, { TargetRelation::Friendly, TargetLife::Dead })
+                                   ? MapCastBattleCommandError::TargetIsKO
+                                   : MapCastBattleCommandError::MissingTarget;
                 return result;
             }
             effectiveTargetActorId = session->character->id;
@@ -3908,7 +3924,9 @@ MapCastBattleCommandResult MapRuntime::AdmitBattleCommand(
                 !targetFind.FindSingleTarget(
                     targetActorId, { TargetRelation::Hostile, TargetLife::Alive }))
             {
-                result.error = MapCastBattleCommandError::MissingTarget;
+                result.error = targetFind.FindSingleTarget(targetActorId, { TargetRelation::Hostile, TargetLife::Dead })
+                                   ? MapCastBattleCommandError::TargetIsKO
+                                   : MapCastBattleCommandError::MissingTarget;
                 return result;
             }
             break;
@@ -4912,10 +4930,24 @@ EventRuntimeResult MapRuntime::SetPlayerBattleMode(
         return result;
     }
 
-    // The client only sends the id its own main state allows; a KO player
-    // has no weapon-state UI to press it from.
+    // The client refuses these itself while KO'd, so a request here raced the knockout.
     if (session->playerState == PlayerLifeState::KO)
     {
+        if (commandId == static_cast<std::uint32_t>(bahamut::Command::PassiveMode) ||
+            commandId == static_cast<std::uint32_t>(bahamut::Command::ActiveMode))
+        {
+            // INFERRED: the third operand is the target. The sheet text prints only the command.
+            const std::uint32_t       self = session->character->id;
+            const std::uint32_t       aim  = session->currentTarget != kInvalidActorId ? session->currentTarget : self;
+            std::vector<std::uint8_t> params;
+            protocol::game::support::AppendLuaInt32(params, commandId);
+            protocol::game::support::AppendLuaInt32(params, 1);
+            protocol::game::support::AppendLuaActor(params, aim);
+            protocol::game::support::AppendLuaInt32(params, 0);
+            protocol::game::support::AppendLuaEnd(params);
+            return SendGameMessageWithActor(
+                sessionId, self, self, kWorldMasterActorId, kCasterIsKOTextId, static_cast<std::uint8_t>(protocol::map::kMessageTypeSystem), params);
+        }
         return result;
     }
 
@@ -5671,6 +5703,10 @@ void ApplyCombatStatModifiers(
     stats.sourceAccuracy = AddCombatModifier(
         stats.sourceAccuracy,
         GetCombatModifier(sessions, mobs, sourceActorId, kAccuracyModifierId));
+    // Status bonuses only: traits, food and gear are already in the base value.
+    stats.sourceMagicAccuracy = AddCombatModifier(
+        stats.sourceMagicAccuracy,
+        GetCombatModifier(sessions, mobs, sourceActorId, kMagicAccuracyModifierId));
     stats.targetEvasion = AddCombatModifier(
         stats.targetEvasion,
         GetCombatModifier(sessions, mobs, targetActorId, kEvasionModifierId));

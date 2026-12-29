@@ -987,6 +987,7 @@ pools:
   feral_watchdog_1007:
     id: 101007
     actor_class_id: 2101404
+    mob_race_id: 1014
     current_job: 2
     combat_skill: 1
     combat_delay: 4200
@@ -1062,6 +1063,7 @@ pools:
   feral_watchdog_1011:
     id: 101011
     actor_class_id: 2101404
+    mob_race_id: 1014
     current_job: 2
     combat_skill: 1
     combat_delay: 4200
@@ -1685,6 +1687,7 @@ pools:
   molting_miteling_1050:
     id: 101050
     actor_class_id: 2101111
+    mob_race_id: 1037
     current_job: 8
     combat_skill: 1
     combat_delay: 4200
@@ -1815,6 +1818,7 @@ pools:
   molting_miteling_1057:
     id: 101057
     actor_class_id: 2101111
+    mob_race_id: 1037
     current_job: 8
     combat_skill: 1
     combat_delay: 4200
@@ -2766,6 +2770,7 @@ pools:
   molting_miteling_1122:
     id: 101122
     actor_class_id: 2201103
+    mob_race_id: 1037
     current_job: 8
     combat_skill: 1
     combat_delay: 4200
@@ -3094,6 +3099,7 @@ pools:
   shrieker_1140:
     id: 101140
     actor_class_id: 2105909
+    mob_race_id: 1059
     current_job: 23
     combat_skill: 1
     combat_delay: 4200
@@ -4989,6 +4995,7 @@ pools:
   rabid_jackal_1246:
     id: 101246
     actor_class_id: 2201405
+    mob_race_id: 1014
     current_job: 2
     combat_skill: 1
     combat_delay: 4200
@@ -5369,6 +5376,7 @@ pools:
   wild_jackal_1267:
     id: 101267
     actor_class_id: 2101406
+    mob_race_id: 1014
     current_job: 2
     combat_skill: 1
     combat_delay: 4200
@@ -5423,6 +5431,7 @@ pools:
   pharosfly_1270:
     id: 101270
     actor_class_id: 2105804
+    mob_race_id: 1058
     current_job: 23
     combat_skill: 1
     combat_delay: 4200
@@ -6058,6 +6067,7 @@ pools:
   dusty_mongrel_1306:
     id: 101306
     actor_class_id: 2101409
+    mob_race_id: 1014
     current_job: 2
     combat_skill: 1
     combat_delay: 4200
@@ -6587,6 +6597,7 @@ pools:
   molting_miteling_1335:
     id: 101335
     actor_class_id: 2101117
+    mob_race_id: 1037
     current_job: 8
     combat_skill: 1
     combat_delay: 4200
@@ -6752,6 +6763,7 @@ pools:
   toadstool_1344:
     id: 101344
     actor_class_id: 2105902
+    mob_race_id: 1059
     current_job: 23
     combat_skill: 1
     combat_delay: 4200
@@ -9492,6 +9504,7 @@ pools:
   molting_miteling_39327:
     id: 139327
     actor_class_id: 2101111
+    mob_race_id: 1037
     current_job: 8
     combat_skill: 1
     combat_delay: 4200
@@ -9801,6 +9814,7 @@ pools:
   molting_miteling_39366:
     id: 139366
     actor_class_id: 2101111
+    mob_race_id: 1037
     current_job: 8
     combat_skill: 1
     combat_delay: 4200
@@ -9965,6 +9979,7 @@ pools:
   jackal_pup_39385:
     id: 139385
     actor_class_id: 2101416
+    mob_race_id: 1014
     current_job: 2
     combat_skill: 1
     combat_delay: 4200
@@ -10689,6 +10704,7 @@ pools:
   wild_jackal_39434:
     id: 139434
     actor_class_id: 2101406
+    mob_race_id: 1014
     current_job: 2
     combat_skill: 1
     combat_delay: 4200
@@ -11732,6 +11748,7 @@ pools:
   burned_brother_39810:
     id: 139810
     actor_class_id: 2162045
+    mob_race_id: 1065
     current_job: 8
     combat_skill: 1
     combat_delay: 4200
@@ -17523,6 +17540,7 @@ pools:
   arbor_squirrel:
     id: 32124686
     actor_class_id: 2104005
+    mob_race_id: 1040
     current_job: 2
     combat_skill: 1
     combat_delay: 4200
@@ -22188,6 +22206,131 @@ pools:
     is_hostile: true
     is_notorious: false
     detection_type: 2
+    detection_range: 15
+  # CALIBRATION: every combat value of the four Pld0j1 enemies.
+  pld0j1_wandering_mage:
+    id: 32124950
+    actor_class_id: 2201808
+    current_job: 22
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 2
+    skill_list_id: 0
+    client_class_path: /Chara/Npc/Monster/Livingdead/LivingdeadThaumaturgePld0j1
+    is_hostile: true
+    is_notorious: false
+    detection_type: 4
+    detection_range: 15
+  pld0j1_wandering_wisp:
+    id: 32124951
+    actor_class_id: 2209905
+    current_job: 2
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 98
+    client_class_path: /Chara/Npc/Monster/WillOTheWisp/WillOTheWispNormalStandard
+    is_hostile: true
+    is_notorious: false
+    detection_type: 4
+    detection_range: 15
+  pld0j1_wandering_soldier:
+    id: 32124952
+    actor_class_id: 2201807
+    current_job: 8
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 97
+    client_class_path: /Chara/Npc/Monster/Livingdead/LivingdeadLancerPld0j1
+    attack_override: 40
+    is_hostile: true
+    is_notorious: false
+    detection_type: 4
+    detection_range: 15
+  pld0j1_wandering_bogy:
+    id: 32124953
+    actor_class_id: 2204318
+    current_job: 2
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 0
+    client_class_path: /Chara/Npc/Monster/Petitghost/PetitghostLesserPld0j1
+    is_hostile: true
+    is_notorious: false
+    detection_type: 4
+    detection_range: 15
+  # INFERRED: job-fight candidate classes with these names, with no source tying them to this
+  # quest (xivl-client-data:docs/job-quest-combat-display-joins.md). CALIBRATION: every combat
+  # value. Empty skill lists because no enemy skill name shows on video.
+  drg0j1_ironshell:
+    id: 32124954
+    actor_class_id: 2207612
+    current_job: 3
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 0
+    client_class_path: /Chara/Npc/Monster/Crab/CrabStandard
+    is_hostile: true
+    is_notorious: false
+    detection_type: 4
+    detection_range: 15
+  drg0j1_crabfisher:
+    id: 32124955
+    actor_class_id: 2204511
+    current_job: 2
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 0
+    client_class_path: /Chara/Npc/Monster/Piranha/PiranhaSandyStandard
+    is_hostile: true
+    is_notorious: false
+    detection_type: 2
+    detection_range: 15
+  # CALIBRATION: every combat value. Class 2206306 is the only one with the shirrer display name.
+  brd0j1_qiqirn_shirrer:
+    id: 32124956
+    actor_class_id: 2206306
+    current_job: 2
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 5048
+    client_class_path: /Chara/Npc/Monster/Qiqirn/QiqirnBarehandsStandard
+    is_hostile: true
+    is_notorious: false
+    detection_type: 4
     detection_range: 15
   # CALIBRATION: every combat value, on the firestarter_imp_1298 pool.
   mnk0j1_runagate_imp:

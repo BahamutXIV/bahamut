@@ -262,6 +262,22 @@ spawns:
     quest_gate:
       quest_id: 111404
   # quest-route placement shown only to holders of quest 110261 (Cnj300).
+  - id: 3235
+    actor_class_id: 1000370
+    unique_id: 'Gc_1000370'
+    zone_id: 145
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 2550.820
+    position_y: 175.281
+    position_z: 1304.720
+    rotation: -2.269
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110261
+  # quest-route placement shown only to holders of quest 110261 (Cnj300).
   - id: 3335
     actor_class_id: 1000573
     unique_id: 'Newly_Outfitted_Knight'

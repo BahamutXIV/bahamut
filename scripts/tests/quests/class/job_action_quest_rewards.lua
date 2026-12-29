@@ -27,11 +27,10 @@ describe('job action quest rewards', function()
     end)
 
     -- Independent quest/action expectations: xivl-decomp:docs/script/job-action-grants.md.
-    -- Quests 111201, 111221 and 111261 settle natively and are covered by the job
-    -- specs scripts/tests/quests/job/war.lua, mnk.lua and blm.lua.
+    -- Quests 111201, 111221, 111261, 111281, 111301 and 111321 settle natively and are covered by
+    -- the job specs under scripts/tests/quests/job/.
     local rewards =
     {
-        { 111281, 27146, 'scripts/quests/job/pld/01_Paladins_Pledge.lua' },
         { 111282, 27147, 'scripts/quests/job/pld/02_Honor_Lost.lua' },
         { 111286, 27148, 'scripts/quests/job/pld/06_Keeping_the_Oath.lua' },
         { 111283, 27149, 'scripts/quests/job/pld/03_Power_Struggles.lua' },
@@ -44,14 +43,12 @@ describe('job action quest rewards', function()
         { 111222, 27107, 'scripts/quests/job/mnk/02_Insulted_Intelligence.lua' },
         { 111223, 27109, 'scripts/quests/job/mnk/03_The_Pursuit_of_Power.lua' },
         { 111224, 27118, 'scripts/quests/job/mnk/04_Good_Vibrations.lua' },
-        { 111321, 27266, 'scripts/quests/job/drg/01_Eye_of_the_Dragon.lua' },
         { 111323, 27267, 'scripts/quests/job/drg/03_Unfading_Scars.lua' },
         { 111326, 27268, 'scripts/quests/job/drg/06_Into_the_Dragons_Maw.lua' },
         { 111322, 27272, 'scripts/quests/job/drg/02_Lance_of_Fury.lua' },
         { 111325, 27277, 'scripts/quests/job/drg/05_Fatal_Seduction.lua' },
         { 111306, 27227, 'scripts/quests/job/brd/06_Requiem_for_the_Fallen.lua' },
         { 111304, 27232, 'scripts/quests/job/brd/04_Doing_It_the_Bard_Way.lua' },
-        { 111301, 27237, 'scripts/quests/job/brd/01_A_Song_of_Bards_and_Bowmen.lua' },
         { 111303, 27238, 'scripts/quests/job/brd/03_Bards_Eye_View.lua' },
         { 111302, 27239, 'scripts/quests/job/brd/02_The_Archers_Anthem.lua' },
         { 111241, 27344, 'scripts/quests/job/whm/01_Seeds_of_Initiative.lua' },
@@ -65,7 +62,7 @@ describe('job action quest rewards', function()
         { 111262, 27319, 'scripts/quests/job/blm/02_A_Time_to_Kill.lua' },
     }
 
-    it('grants exactly the declared action once for each of the 32 quest completions', function()
+    it('grants exactly the declared action once for each of the 29 quest completions', function()
         for _, row in ipairs(rewards) do
             local questId, commandId, path = unpackRow(row)
             savedDefinitions[questId] = bahamut.quest._byQuestId[questId] or false

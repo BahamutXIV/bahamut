@@ -32,6 +32,7 @@
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
+#include <sol/sol.hpp>
 
 #include "lua/lua_host.h"
 #include "lua/lua_host_runtime.h"
@@ -8391,8 +8392,12 @@ void ExerciseGuildleveCampEntry(const std::uint16_t guildleveId, const bool prob
     CHECK(warpConditions.noticeEventConditions.size() == 2);
     REQUIRE(warpConditions.pushWithCircleEventConditions.size() == 2);
     CHECK(warpConditions.pushWithCircleEventConditions[0].radius == 5.0F);
+    REQUIRE(warpConditions.pushWithCircleEventConditions[0].height.has_value());
+    CHECK(*warpConditions.pushWithCircleEventConditions[0].height == 30.0F);
     CHECK_FALSE(warpConditions.pushWithCircleEventConditions[0].outwards);
     CHECK(warpConditions.pushWithCircleEventConditions[1].radius == 5.0F);
+    REQUIRE(warpConditions.pushWithCircleEventConditions[1].height.has_value());
+    CHECK(*warpConditions.pushWithCircleEventConditions[1].height == 30.0F);
     CHECK(warpConditions.pushWithCircleEventConditions[1].outwards);
     CHECK(warp->position.x == firstSession->character->position.x);
     CHECK(warp->position.y == firstSession->character->position.y);
@@ -9532,13 +9537,18 @@ void ExerciseGuildleveItemRoster(const std::uint16_t guildleveId, const bool bur
         }
         else
         {
+            static_cast<void>(first.DrainPendingSessionSends());
+            std::vector<bahamut::protocol::SubPacket> killSends;
             for (const auto& actor : firstArea.spawnedActors)
             {
                 if (actor.isHostile)
                 {
-                    app.DamageMob(actor.actorId, 0x100, 65535);
+                    auto killed = app.Runtime().DamageMob(actor.actorId, 0x100, 65535);
+                    std::move(killed.clientSends.begin(), killed.clientSends.end(), std::back_inserter(killSends));
                 }
             }
+            // Each saved acquisition reports its item once.
+            CHECK(bahamut::test::CountGameMessages(killSends, 50043) + bahamut::test::CountGameMessages(first.DrainPendingSessionSends().clientSends, 50043) == outputCount);
         }
     }
     auto findNormal = [](const bahamut::map::CharacterCore& character) -> const bahamut::map::CharacterItemPackage*
@@ -10926,7 +10936,12 @@ TEST_CASE("The Necrologos hunt completes from its search points and released pai
     CHECK(shown.classPath == "/chara/npc/object/GuildleveSearchPoint");
     REQUIRE(shown.eventConditions);
     REQUIRE(shown.eventConditions->pushWithCircleEventConditions.size() == 2);
-    CHECK(shown.eventConditions->pushWithCircleEventConditions.front().radius == 3.0F);
+    for (const auto& circle : shown.eventConditions->pushWithCircleEventConditions)
+    {
+        CHECK(circle.radius == 2.0F);
+        REQUIRE(circle.height.has_value());
+        CHECK(*circle.height == 30.0F);
+    }
 
     // A miss calls its pair, which must fall before the point opens again.
     for (int round = 0; round < 200 && journal.state == State::Active; ++round)
@@ -12601,8 +12616,15 @@ TEST_CASE("Guildleve party helper is paid its share once at completion", "[map][
     const auto paid = gil(*helped);
     CHECK(paid > before);
     CHECK(helped->character->regionalGuildleves.empty());
-    CHECK(bahamut::test::HasGameMessage(helper.DrainPendingSessionSends().clientSends, 25031));
-    CHECK_FALSE(bahamut::test::HasGameMessage(member.DrainPendingSessionSends().clientSends, 25031));
+    leader.TickContentUpdate();
+    const auto helperSends = helper.DrainPendingSessionSends().clientSends;
+    const auto memberSends = member.DrainPendingSessionSends().clientSends;
+    CHECK(bahamut::test::HasGameMessage(helperSends, 25031));
+    CHECK_FALSE(bahamut::test::HasGameMessage(memberSends, 25031));
+    // The reward node line reaches each participant who is not the owner once.
+    CHECK(bahamut::test::CountGameMessages(helperSends, 50029) == 1);
+    CHECK(bahamut::test::CountGameMessages(memberSends, 50029) == 1);
+    CHECK(bahamut::test::CountGameMessages(leader.DrainPendingSessionSends().clientSends, 50029) == 1);
     const auto& participants = owner->contentAreas.front().participants;
     const auto  row          = std::find_if(participants.begin(), participants.end(), [](const auto& participant)
                                             {
@@ -12618,7 +12640,62 @@ TEST_CASE("Guildleve party helper is paid its share once at completion", "[map][
     leader.TickContentUpdate();
     leader.TickContentUpdate();
     CHECK(gil(*helped) == paid);
-    CHECK_FALSE(bahamut::test::HasGameMessage(helper.DrainPendingSessionSends().clientSends, 25031));
+    const auto laterSends = helper.DrainPendingSessionSends().clientSends;
+    CHECK_FALSE(bahamut::test::HasGameMessage(laterSends, 25031));
+    CHECK_FALSE(bahamut::test::HasGameMessage(laterSends, 50029));
+}
+
+TEST_CASE("Guildleve trapped search point toasts and logs once for each participant", "[map][guildleve][party][lua][database][map-runtime-content]")
+{
+    using namespace bahamut::map;
+    bahamut::test::TestApplication app{ bahamut::test::ProductionMapStaticData() };
+    bahamut::test::TestPlayer      leader(app, 0x100);
+    bahamut::test::TestPlayer      helper(app, 0x101);
+    static_cast<void>(EnterRegionalGuildleve(app, leader, 12487, 1280067, "Humblehearth_Aetherytegate", "central_shroud"));
+    PrepareGuildlevePartyEntrant(app, helper, false, true, true, 1280067, "Humblehearth_Aetherytegate");
+    const auto* owner = app.Runtime().Sessions().GetSession(0x100);
+    REQUIRE(owner);
+    REQUIRE(owner->contentAreas.front().participants.size() == 1);
+    ContentBeat(leader);
+    const auto& actors = owner->contentAreas.front().spawnedActors;
+    const auto  found  = std::find_if(actors.begin(), actors.end(), [](const auto& row)
+                                      {
+                                        return row.actorClassId == 1200036;
+                                      });
+    REQUIRE(found != actors.end());
+    const auto point = *found;
+    const auto move  = BuildPositionUpdatePacket(0x100, static_cast<float>(point.position.x), static_cast<float>(point.position.y), static_cast<float>(point.position.z), 0.0F, 2);
+    REQUIRE(move);
+    REQUIRE(ProcessClientPacket(app.Runtime(), *move).Succeeded());
+    // Every roll draws its upper bound, so the 65 percent search misses into its trap.
+    auto* host = bahamut::map::MapEngineTestAccess::LuaHost(app.EngineForTest());
+    REQUIRE(host != nullptr);
+    sol::state_view(host->RawState()).script("math.random = function(low, high) return high or low or 0.999 end");
+    leader.SeedStreamedActor(point.actorId);
+    REQUIRE(leader.StartEvent(point.actorId, "talkDefault", 2).succeeded);
+    static_cast<void>(leader.DrainPendingSessionSends());
+    static_cast<void>(helper.DrainPendingSessionSends());
+    ContentBeat(leader);
+
+    std::vector<std::uint8_t> toast;
+    bahamut::protocol::game::support::AppendLuaString(toast, "attention");
+    bahamut::protocol::game::support::AppendLuaActor(toast, kWorldMasterActorId);
+    bahamut::protocol::game::support::AppendLuaString(toast, "");
+    bahamut::protocol::game::support::AppendLuaInt32(toast, 50047);
+    bahamut::protocol::game::support::AppendLuaInt32(toast, 2);
+    bahamut::protocol::game::support::AppendLuaEnd(toast);
+    for (auto* player : { &leader, &helper })
+    {
+        CAPTURE(player->SessionId());
+        const auto sends = player->DrainPendingSessionSends().clientSends;
+        CHECK(std::count_if(sends.begin(), sends.end(), [&](const auto& packet)
+                            {
+                                return packet.opcode == static_cast<std::uint16_t>(bahamut::protocol::MapServerOpcode::UserData) &&
+                                       packet.sourceId == player->SessionId() && packet.payload.size() >= toast.size() &&
+                                       std::equal(toast.begin(), toast.end(), packet.payload.begin());
+                            }) == 1);
+        CHECK(bahamut::test::CountGameMessages(sends, 50047) == 1);
+    }
 }
 
 // The in-place run is shared with the leader's party. The member joins through the camp,

@@ -35,6 +35,7 @@ local function watchRun(player, thisDirector, noticeOpen)
         assert(area:spawnActor(WARP_POINT_CLASS_ID, 'GuildleveWarpPoint',
                 position[0], position[1], position[2], position[3]) ~= nil,
             'Guildleve reward point failed to spawn')
+        player:sendGuildleveLine(bahamut.gameMessage.M50_AETHERIAL_NODE_MATERIALIZES)
         return
     end
 

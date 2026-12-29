@@ -1,5 +1,7 @@
 #pragma once
 
+#include "approach_doors.h"
+
 #include "battle/battle_displacement.h"
 #include "data/enums/status_effect.h"
 #include "ipc/ipc_envelope.h"
@@ -655,10 +657,8 @@ struct MapSession : public BattleEntity
     // The ferry visual phase this session last saw, or -1 until the first tick observes it.
     // The ship-port, route-land-out and route-land-in windows last replayed, or -1 until primed.
     std::array<std::int64_t, 3> ferryVisualPhase{ -1, -1, -1 };
-    // The deck doors this client was last told to open. A door that left its view is dropped.
-    std::vector<std::uint32_t> ferryOpenDoors;
-    // The zone-in count those records belong to. A later zone-in rebuilt the actors.
-    std::size_t ferryOpenDoorsZoneIn = 0;
+    // The approach doors streamed to this client and what it was last told about each.
+    std::vector<ApproachDoorMark> approachDoorMarks;
     // Counts successful in-zone moves, so the ferry can tell one it did not order.
     std::size_t sameZoneMoveCount = 0;
     // The zone-in count the ferry last examined. A different count is a new zone-in to consider.
@@ -814,6 +814,9 @@ void                       HydrateActiveQuestsFromCharacter(MapSession& session)
 // True while the character holds the quest as an in-progress scenario row. Reads the
 // persisted rows, which exist before the activeQuests cache is hydrated.
 [[nodiscard]] bool SessionHoldsScenarioQuest(const MapSession& session, std::uint32_t questId);
+
+// True while the character holds at least one of the quests.
+[[nodiscard]] bool SessionHoldsAnyScenarioQuest(const MapSession& session, std::span<const std::uint32_t> questIds);
 
 // True while the session holds a live content area that declared noTrusts.
 [[nodiscard]] bool SessionInNoTrustContent(const MapSession& session);

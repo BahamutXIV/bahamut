@@ -3,9 +3,13 @@ DROP TABLE IF EXISTS `actor_spawn_quest_gates`;
 CREATE TABLE IF NOT EXISTS `actor_spawn_quest_gates` (
   `spawn_location_id` int(10) unsigned NOT NULL,
   `quest_id` int(10) unsigned NOT NULL,
-  PRIMARY KEY (`spawn_location_id`)
+  PRIMARY KEY (`spawn_location_id`, `quest_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+INSERT INTO `actor_spawn_quest_gates` VALUES (3217, 110081);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3217, 110082);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3218, 110061);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3218, 110062);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3219, 110062);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3220, 110062);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3226, 111401);
@@ -13,6 +17,7 @@ INSERT INTO `actor_spawn_quest_gates` VALUES (3230, 111404);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3231, 111804);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3232, 111804);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3233, 111804);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3235, 110261);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3237, 111404);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3238, 111604);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3239, 111804);
@@ -51,6 +56,9 @@ INSERT INTO `actor_spawn_quest_gates` VALUES (3302, 110010);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3303, 110010);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3304, 110010);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3305, 110010);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3326, 110160);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3326, 110161);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3326, 110162);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3327, 110160);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3328, 110181);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3329, 110181);
@@ -123,6 +131,20 @@ INSERT INTO `actor_spawn_quest_gates` VALUES (3402, 110161);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3403, 110161);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3404, 110162);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3405, 110162);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3406, 110102);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3408, 110102);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3409, 110102);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3410, 110102);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3411, 110102);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3412, 110102);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3413, 110102);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3414, 110102);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3415, 110262);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3416, 110262);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3417, 110262);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3418, 110262);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3419, 110262);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3420, 110262);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3421, 110262);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3424, 111605);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3425, 111605);
@@ -134,4 +156,7 @@ INSERT INTO `actor_spawn_quest_gates` VALUES (3433, 111404);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3434, 111404);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3443, 111201);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3444, 111261);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3445, 111281);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3446, 111321);
+INSERT INTO `actor_spawn_quest_gates` VALUES (3449, 111301);
 INSERT INTO `actor_spawn_quest_gates` VALUES (3450, 111221);

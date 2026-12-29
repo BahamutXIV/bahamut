@@ -2714,6 +2714,35 @@ templates:
       recast_ms: 0
       cast_type: 0
       despawn_on_condition_loss: true
+  # CALIBRATION: hp is borrowed from the Warrior duty, and the family skill list is not proven for
+  # this fight. xivl-captures:studies/elemen-bestiary/derived/mob-skill-list.csv gives 23204 to
+  # 23206 no damage and a status each, and frontal cones for 23205 and 23206. Here they deal
+  # damage, apply no status and hit one target.
+  brd0j1_qiqirn_shirrer:
+    id: 154914
+    pool: brd0j1_qiqirn_shirrer
+    script: ''
+    attributes:
+      private_area_name: SimpleContentBrd0j101
+      private_area_level: 0
+      spawn_type: 1
+      animation_id: 0
+      actor_state: 0
+      is_ambient: false
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 0
+      hp: 2973
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
 
 spawns:
   # 4 yalms ahead of the Com0g1_Urianger_Trigger post along its rotation, facing it.
@@ -7574,3 +7603,34 @@ spawns:
     unique_id: Com0g5_Golem_Tender_3
     roams: false
     member: 113
+
+  # Four Qiqirn shirrers facing the duty entry. CALIBRATION: positions and facings. The count
+  # is one wiki source, the level is xivl-captures:studies/gamerescape-tables/derived/mob-locations.csv.
+  154914:
+    template: brd0j1_qiqirn_shirrer
+    at: [1549.810, 0.070, 1010.260, -0.840]
+    level: [34, 34]
+    unique_id: Brd0j1_Qiqirn_Shirrer_1
+    roams: false
+    member: 114
+  154915:
+    template: brd0j1_qiqirn_shirrer
+    at: [1552.810, 0.250, 1010.260, -0.970]
+    level: [34, 34]
+    unique_id: Brd0j1_Qiqirn_Shirrer_2
+    roams: false
+    member: 115
+  154916:
+    template: brd0j1_qiqirn_shirrer
+    at: [1549.810, 0.070, 1013.260, -1.050]
+    level: [34, 34]
+    unique_id: Brd0j1_Qiqirn_Shirrer_3
+    roams: false
+    member: 116
+  154917:
+    template: brd0j1_qiqirn_shirrer
+    at: [1552.810, 0.070, 1013.260, -1.160]
+    level: [34, 34]
+    unique_id: Brd0j1_Qiqirn_Shirrer_4
+    roams: false
+    member: 117

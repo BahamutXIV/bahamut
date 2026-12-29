@@ -2051,6 +2051,16 @@ private:
         const MapLuaRuntimeAction&       action,
         const std::vector<std::uint8_t>& encodedLuaParams);
 
+    [[nodiscard]] bool ApplyLuaSendGuildleveAttention(
+        MapRuntimeResult&          result,
+        const MapLuaRuntimeStatus& status,
+        const MapLuaRuntimeAction& action);
+
+    [[nodiscard]] bool ApplyLuaSendGuildleveLine(
+        MapRuntimeResult&          result,
+        const MapLuaRuntimeStatus& status,
+        const MapLuaRuntimeAction& action);
+
     [[nodiscard]] bool ApplyLuaSendGameMessageCustomSender(
         MapRuntimeResult&                result,
         const MapLuaRuntimeStatus&       status,
@@ -3629,8 +3639,8 @@ private:
     std::unordered_map<std::uint32_t, AmbientMobSpawn> ambientMobDefinitions_;
     // actorId -> bnpcId of ambientMobDefinitions_. Every mob tick looks each mob up by actor id.
     std::unordered_map<std::uint32_t, std::uint32_t> ambientMobBnpcIdsByActorId_;
-    // actorId -> requiredQuestId for the gated rows of forcedInstanceActorSpawn_.
-    std::unordered_map<std::uint32_t, std::uint32_t> questGatedActorQuestIds_;
+    // actorId -> requiredQuestIds for the gated rows of forcedInstanceActorSpawn_.
+    std::unordered_map<std::uint32_t, std::vector<std::uint32_t>> questGatedActorQuestIds_;
     // Private ambient definitions are materialized once per live content
     // instance. The actor id is instance-slot packed, so concurrent same-name
     // instances cannot share lifecycle or packet identity.

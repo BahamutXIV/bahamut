@@ -848,12 +848,15 @@ local function completeCraft(
             if produced ~= nil then
                 local message = result.objectiveComplete and bahamut.gameMessage.CRAFT_QUEST_ITEMS_COMPLETE or
                     bahamut.gameMessage.CRAFT_QUEST_PROGRESS
-                attentionMessage(player, message, localAttempt.guildleveId, produced, result.objectiveQuantity)
                 if result.appraisalHeld == false then
-                    player:sendMessage(bahamut.messageType.SYSTEM, '', string.format(
-                        'Local leve performance rating: %d. Projected reward quantity: %d.',
-                        result.appraisalRating, result.plannedRewardQuantity))
+                    -- Retail shows the toast first. The matching log line is inferred.
+                    player:sendUserData('attention', getWorldMaster(), '',
+                        bahamut.gameMessage.LEVE_APPRAISAL_INCREASE, result.appraisalIncrement, result.appraisalRating)
+                    player:sendGameMessage(getWorldMaster(), bahamut.gameMessage.LEVE_APPRAISAL_INCREASE,
+                        bahamut.messageType.SYSTEM, result.appraisalIncrement, result.appraisalRating)
                 end
+
+                attentionMessage(player, message, localAttempt.guildleveId, produced, result.objectiveQuantity)
             end
         end
     end

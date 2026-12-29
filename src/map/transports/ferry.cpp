@@ -44,15 +44,13 @@ FerryCatalog::FerryCatalog(
     std::uint32_t            steersmanActorClassId,
     std::uint32_t            deckZoneId,
     std::vector<FerryRoute>  routes,
-    std::vector<std::string> visualPlacements,
-    FerryDeckDoors           deckDoors)
+    std::vector<std::string> visualPlacements)
 : schedule_(schedule)
 , text_(text)
 , steersmanActorClassId_(steersmanActorClassId)
 , deckZoneId_(deckZoneId)
 , routes_(std::move(routes))
 , visualPlacements_(std::move(visualPlacements))
-, deckDoors_(std::move(deckDoors))
 {
     std::sort(routes_.begin(), routes_.end(), [](const auto& left, const auto& right)
               {
@@ -69,15 +67,6 @@ bool FerryCatalog::Valid() const
     }
     // The deck half is chosen by the side of the centre line, so the two ships must differ in sign.
     if ((routes_[0].deck.z < 0) == (routes_[1].deck.z < 0))
-    {
-        return false;
-    }
-    // A door list needs radii that nest and a positive scan. An empty list leaves the doors alone.
-    if (!deckDoors_.placements.empty() &&
-        !(std::isfinite(deckDoors_.openRadius) && std::isfinite(deckDoors_.holdRadius) &&
-          std::isfinite(deckDoors_.verticalTolerance) && deckDoors_.openRadius > 0 &&
-          deckDoors_.holdRadius >= deckDoors_.openRadius && deckDoors_.verticalTolerance > 0 &&
-          deckDoors_.scanIntervalMillis > 0 && deckDoors_.closeDelayMillis >= 0))
     {
         return false;
     }
@@ -133,16 +122,6 @@ const FerryRoute* FerryCatalog::Route(const std::uint32_t attendantActorClassId)
 bool FerryCatalog::IsVisualPlacement(const std::string_view uniqueId) const
 {
     return std::find(visualPlacements_.begin(), visualPlacements_.end(), uniqueId) != visualPlacements_.end();
-}
-
-const FerryDeckDoors& FerryCatalog::DeckDoors() const noexcept
-{
-    return deckDoors_;
-}
-
-bool FerryCatalog::IsDeckDoor(const std::string_view uniqueId) const
-{
-    return std::find(deckDoors_.placements.begin(), deckDoors_.placements.end(), uniqueId) != deckDoors_.placements.end();
 }
 
 const FerryRoute* FerryCatalog::RouteForDeckSide(const double z) const

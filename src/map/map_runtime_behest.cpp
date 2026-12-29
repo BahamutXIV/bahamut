@@ -913,7 +913,7 @@ bool MapRuntime::SpawnBehestWave(BehestSite& site, const std::uint64_t nowSecond
         for (const auto& [id, definition] : ambientMobDefinitions_)
         {
             static_cast<void>(id);
-            if (definition.spawn.zoneId == site.zoneId && definition.privateAreaName.empty() && definition.spawn.requiredQuestId == 0 &&
+            if (definition.spawn.zoneId == site.zoneId && definition.privateAreaName.empty() && definition.spawn.requiredQuestIds.empty() &&
                 definition.isHostile && definition.spawn.actorClassId == classId && (!selected || definition.bnpcId < selected->bnpcId))
             {
                 selected = &definition;
@@ -1727,8 +1727,10 @@ bool MapRuntime::ClaimBehestReward(const std::uint32_t sessionId, const std::uin
     status.characterId = session->ActorId();
     status.zoneId      = site.zoneId;
     MapLuaRuntimeAction action;
-    action.kind                    = MapLuaRuntimeActionKind::PlayerAddExp;
-    action.expAmount               = reward.experience;
+    action.kind      = MapLuaRuntimeActionKind::PlayerAddExp;
+    action.expAmount = reward.experience;
+    // INFERRED: no captured Behest reward, so it takes the quest and leve line.
+    action.expReward               = true;
     InventorySaveResult resultCode = InventorySaveResult::NotSaved;
     MapRuntimeResult    result;
     const bool          applied = ApplyLuaPlayerAddExp(result, status, action, std::span(&gil, reward.gil ? 1 : 0), &resultCode);

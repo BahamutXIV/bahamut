@@ -73,6 +73,9 @@ bahamut.instance.lookup =
     SimpleContentWar0j101 = 'Western_Thanalan/Pride_and_Duty',
     SimpleContentBlm0j101 = 'Western_Thanalan/Hearing_Voices',
     SimpleContentMnk0j101 = 'Eastern_Thanalan/Brother_from_Another_Mother',
+    SimpleContentPld0j101 = 'Western_Thanalan/Paladins_Pledge',
+    SimpleContentDrg0j101 = 'East_Shroud/Eye_of_the_Dragon',
+    SimpleContentBrd0j101 = 'South_Shroud/A_Song_of_Bards_and_Bowmen',
 }
 
 bahamut.instance.gmTutorialQuestVar = 'gm_instance_tutorial_quest'
@@ -319,6 +322,21 @@ bahamut.instance.outcomes =
     SimpleContentMnk0j101 =
     {
         winSignal = 'mnk0j1ImpsDefeated',
+        canFail = true,
+    },
+    SimpleContentBrd0j101 =
+    {
+        winSignal = 'brd0j1ShirrersDefeated',
+        canFail = true,
+    },
+    SimpleContentPld0j101 =
+    {
+        winSignal = 'pld0j1WanderersDefeated',
+        canFail = true,
+    },
+    SimpleContentDrg0j101 =
+    {
+        winSignal = 'drg0j1EnemiesDefeated',
         canFail = true,
     },
 }

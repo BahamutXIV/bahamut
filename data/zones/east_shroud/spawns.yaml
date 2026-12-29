@@ -248,3 +248,19 @@ spawns:
     custom_display_name: null
     quest_gate:
       quest_id: 111606
+  # Drg0j1 duty entry at quest marker 11226002 of the client data. CALIBRATION: the height.
+  - id: 3446
+    actor_class_id: 1090008
+    unique_id: 'Drg0j1_Battle_Entry'
+    zone_id: 151
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1483.930
+    position_y: 15.500
+    position_z: -895.230
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111321

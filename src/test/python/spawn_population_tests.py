@@ -305,7 +305,7 @@ class IncomingSqlOwnerIntegrationTests(unittest.TestCase):
             for spawn_id, quest_id in _seed_rows("actor_spawn_quest_gates")
         ]
         # The ten below are the Com0g6 echo and Com0l6/Com0u6 landing gates.
-        self.assertEqual(len(gates), 129)
+        self.assertEqual(len(gates), 154)
         declared = [
             (3243, 111406),
             (3244, 111806),
@@ -362,6 +362,39 @@ class IncomingSqlOwnerIntegrationTests(unittest.TestCase):
                 # The second byte selects the Block leaf, which the delegated scene call needs.
                 self.assertEqual(by_name[scene]["unknown2"], 0, class_id)
                 self.assertIn("noticeEvent", by_name, class_id)
+
+    def test_aetheryte_parent_and_mining_point_push_circles(self):
+        classes = {row[0]: row for row in _seed_rows("actor_class")}
+        # Class ids, pushCommand notice, circle radius, circle height.
+        expected = (
+            (range(1280061, 1280067), (4, 0), 10.0, None),
+            (range(1200052, 1200058), (6, 0), 3.0, 30.0),
+            (range(1280067, 1280068), (4, 0), 3.0, 10.0),
+        )
+        for class_ids, notice, radius, height in expected:
+            for class_id in class_ids:
+                conditions = json.loads(classes[class_id][4])
+                notices = {
+                    entry["conditionName"]: (entry["unknown1"], entry["unknown2"])
+                    for entry in conditions["noticeEventConditions"]
+                }
+                self.assertEqual(notices.get("pushCommand"), notice, class_id)
+                circles = {
+                    entry["conditionName"]: (
+                        float(entry["radius"]),
+                        float(entry["height"]) if "height" in entry else None,
+                        entry["outwards"],
+                    )
+                    for entry in conditions.get("pushWithCircleEventConditions", [])
+                }
+                self.assertEqual(
+                    circles,
+                    {
+                        "pushCommandIn": (radius, height, "false"),
+                        "pushCommandOut": (radius, height, "true"),
+                    },
+                    class_id,
+                )
 
     def test_invisible_push_trigger_class_starts_disabled(self):
         classes = {row[0]: row for row in _seed_rows("actor_class")}
@@ -660,8 +693,8 @@ class IncomingSqlOwnerIntegrationTests(unittest.TestCase):
     def test_quest_gate_seed_identities_match_one_placement(self):
         spawns = {row["id"]: row for row in self._spawns()}
         gate_rows = _seed_rows("actor_spawn_quest_gates")
-        # The gate table keys on the spawn id, so a repeated seed row fails setup.
-        self.assertEqual(len({spawn_id for spawn_id, _ in gate_rows}), len(gate_rows))
+        # The gate table keys on the pair, so a repeated seed row fails setup.
+        self.assertEqual(len(set(map(tuple, gate_rows))), len(gate_rows))
         quests = load_yaml(ROOT / "data" / "quests.yaml")
         for spawn_id, quest_id in gate_rows:
             gate = _gate_identity(spawns[spawn_id], quest_id)
@@ -1543,6 +1576,7 @@ class DirectPopulationTests(unittest.TestCase):
                 "spitfire_3101": 6035,
                 "blm0j1_guano_gnat": 96,
                 "mnk0j1_runagate_imp": 97,
+                "pld0j1_wandering_mage": 2,
                 **wired_spell_lists,
             },
         )
@@ -1655,6 +1689,48 @@ class DirectPopulationTests(unittest.TestCase):
         self.assertEqual(template["pool"], "path_companion")
         self.assertEqual(template["script"], "path_companion")
 
+    def test_ambient_family_pools_carry_a_race_id(self):
+        # Client class folders whose race carries an HP multiplier.
+        families = frozenset(
+            "Bat Dodo Firefly Flower Funguar Goblin Lemming Lizardman Mole Ogre "
+            "Spider Wolf".split()
+        )
+        # Its actor class is unsettled.
+        unsettled = {"sultans_trumpet_1287"}
+        class_paths = {row[0]: row[1] for row in _seed_rows("actor_class")}
+        checked = 0
+        missing = set()
+        for zone in self.data["zones"].values():
+            for spawn in zone.get("spawns", {}).values():
+                template = zone["templates"][spawn["template"]]
+                attributes = template.get("attributes", {})
+                name = template["pool"]
+                pool = self.data["profiles"][name]
+                hp_override = max(
+                    pool.get("hp_override", 0),
+                    spawn.get("hp_override", 0),
+                    attributes.get("hp", 0),
+                )
+                if (
+                    not attributes.get("is_ambient")
+                    or pool.get("is_notorious")
+                    or hp_override > 1
+                ):
+                    continue
+                path = class_paths[pool["actor_class_id"]] or pool.get(
+                    "client_class_path", ""
+                )
+                folders = path.split("/")
+                if "Monster" not in folders:
+                    continue
+                if folders[folders.index("Monster") + 1] not in families:
+                    continue
+                checked += 1
+                if not pool.get("mob_race_id"):
+                    missing.add(name)
+        self.assertGreater(checked, 0)
+        self.assertEqual(sorted(missing - unsettled), [])
+
 
 class ZoneSpawnSeedTests(unittest.TestCase):
     """The per-zone spawns.yaml files and the seeds generated from them."""
@@ -1744,6 +1820,25 @@ class ZoneSpawnSeedTests(unittest.TestCase):
         )
         self.assertIn("VALUES (7, 110001);", rendered["actor_spawn_quest_gates.sql"])
 
+    def test_quest_gate_list_emits_one_row_per_quest(self):
+        from tools.codegen import build_zone_spawn_seeds as seeds
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            shared = self._record(7, 10, quest_gate={"quest_id": [110001, 110002]})
+            self._tree(root, {"north": (10, [shared])})
+            rendered = {p.name: t for p, t in seeds.render(root).items()}
+        gates = rendered["actor_spawn_quest_gates.sql"]
+        self.assertIn("PRIMARY KEY (`spawn_location_id`, `quest_id`)", gates)
+        self.assertEqual(
+            [
+                line.split("VALUES ")[1]
+                for line in gates.splitlines()
+                if "VALUES" in line
+            ],
+            ["(7, 110001);", "(7, 110002);"],
+        )
+
     def test_rejects_inconsistent_spawn_files(self):
         from tools.codegen import build_zone_spawn_seeds as seeds
         from tools.codegen.zone_data import ZoneDataError
@@ -1778,6 +1873,19 @@ class ZoneSpawnSeedTests(unittest.TestCase):
                 None,
                 "match another placement",
             ),
+            **{
+                f"quest gate {value!r}": (
+                    {
+                        "a": (
+                            10,
+                            [self._record(1, 10, quest_gate={"quest_id": value})],
+                        )
+                    },
+                    None,
+                    "quest_id must be",
+                )
+                for value in ([], [110001, 110001], [True], "110001", 0)
+            },
             "replay with a missing column": (
                 {"a": (10, [self._record(1, 10, replay={"replay_kind": 1})])},
                 None,

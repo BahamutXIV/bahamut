@@ -361,10 +361,12 @@ struct LocalGuildleveCraftSnapshot
     bool                                    appraisalReady  = true;
     bool                                    rewardFrozen    = false;
     std::uint32_t                           appraisalRating = 0;
-    std::uint32_t                           rewardItemId    = 0;
-    std::uint32_t                           rewardQuantity  = 0;
-    std::optional<bool>                     extraRewardSelected;
-    std::uint64_t                           plannedRewardQuantity = 0;
+    // The current attempt's latest recorded craft, not the running total.
+    std::uint32_t       appraisalIncrement = 0;
+    std::uint32_t       rewardItemId       = 0;
+    std::uint32_t       rewardQuantity     = 0;
+    std::optional<bool> extraRewardSelected;
+    std::uint64_t       plannedRewardQuantity = 0;
 };
 
 struct LocalGuildleveCraftResultUpdate

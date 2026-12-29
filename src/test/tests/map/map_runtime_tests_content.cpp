@@ -11847,9 +11847,11 @@ TEST_CASE("A completed regional leve pays class EXP once, at completion", "[map]
         StaleCache,
         FailedSave,
         LostReply,
-        UnsavedRest
+        UnsavedRest,
+        Relog,
+        LevelUp
     };
-    const auto which = GENERATE(Case::Plain, Case::GateClosed, Case::StaleCache, Case::FailedSave, Case::LostReply, Case::UnsavedRest);
+    const auto which = GENERATE(Case::Plain, Case::GateClosed, Case::StaleCache, Case::FailedSave, Case::LostReply, Case::UnsavedRest, Case::Relog, Case::LevelUp);
     INFO("case=" << static_cast<int>(which));
     bahamut::test::TestApplication app{ bahamut::test::MapStaticDataWithCollectGuildleves() };
     bahamut::test::TestPlayer      player(app, 0x100);
@@ -11870,6 +11872,23 @@ TEST_CASE("A completed regional leve pays class EXP once, at completion", "[map]
         return loaded.character->classExperience.GetExperienceForClassId(id).value_or(0);
     };
     const auto before      = savedExp(classId);
+    const auto levelBefore = session->character->classLevels.GetLevelForClassId(classId).value_or(1);
+    const auto savedLevel  = [&]()
+    {
+        const auto loaded = LoadCharacterCore(0x100);
+        REQUIRE(loaded.Succeeded());
+        return loaded.character->classLevels.GetLevelForClassId(classId).value_or(1);
+    };
+    const auto gilOf = [](const CharacterCore& character)
+    {
+        const auto*   currency = FindCharacterItemPackage(character, kCharacterItemPackageCurrencyCrystals);
+        std::uint32_t total    = 0;
+        for (const auto& item : currency ? currency->items : decltype(currency->items){})
+        {
+            total += item.itemId == 1000001 ? item.quantity : 0U;
+        }
+        return total;
+    };
     const auto other       = static_cast<bahamut::ClassId>(bahamut::ClassIdValue<std::uint8_t>(classId) == 3 ? 2 : 3);
     const auto otherBefore = savedExp(other);
     const auto placement   = LoadBloodshorePlacement(10863);
@@ -11904,6 +11923,15 @@ TEST_CASE("A completed regional leve pays class EXP once, at completion", "[map]
             {
                 // Rested EXP accrued in an inn and not yet saved.
                 session->character->restBonus = 10;
+            }
+            if (which == Case::LevelUp)
+            {
+                // Any award crosses this level and none crosses the next.
+                auto growth = bahamut::tests::harness::MakeTestLevelGrowth();
+
+                growth.entries.at(static_cast<std::size_t>(levelBefore - 1)).expToNext = 1;
+                growth.entries.at(static_cast<std::size_t>(levelBefore)).expToNext     = 1000000;
+                app.Runtime().SetLevelGrowth(growth);
             }
             if (which == Case::FailedSave || which == Case::LostReply)
             {
@@ -11949,7 +11977,17 @@ TEST_CASE("A completed regional leve pays class EXP once, at completion", "[map]
     const bool paid = which != Case::GateClosed;
     CHECK(journal.expPaid == paid);
     CHECK(SavedExpPaid(0x100, 10863) == paid);
-    CHECK(savedExp(classId) == before + (paid ? journal.rewardExp : 0U));
+    const auto completedExp = savedExp(classId);
+    if (which == Case::LevelUp)
+    {
+        CHECK(savedLevel() == levelBefore + 1);
+        CHECK(session->character->classLevels.GetLevelForClassId(classId).value_or(1) == levelBefore + 1);
+        CHECK(GuildleveExpRows(sends, 0x100) == 1);
+    }
+    else
+    {
+        CHECK(completedExp == before + (paid ? journal.rewardExp : 0U));
+    }
     CHECK(savedExp(other) == otherBefore);
     CHECK(session->character->classExperience.GetExperienceForClassId(classId).value_or(0) == savedExp(classId));
     if (which == Case::UnsavedRest)
@@ -11979,12 +12017,31 @@ TEST_CASE("A completed regional leve pays class EXP once, at completion", "[map]
     REQUIRE(point != spawned.end());
     const auto pointId = point->actorId;
     moveTo(*point);
-    const auto claim = player.StartEvent(pointId, "talkDefault", 2);
+    if (which == Case::Relog)
+    {
+        // The claim works from what the database holds.
+        const auto loaded = LoadCharacterCore(0x100);
+        REQUIRE(loaded.Succeeded());
+        session->character->regionalGuildleves  = loaded.character->regionalGuildleves;
+        session->character->classExperience     = loaded.character->classExperience;
+        session->character->classLevels         = loaded.character->classLevels;
+        session->character->itemPackages        = loaded.character->itemPackages;
+        session->character->restBonus           = loaded.character->restBonus;
+        session->character->restBonusCheckpoint = loaded.character->restBonusCheckpoint;
+        CHECK(session->character->regionalGuildleves.front().expPaid);
+    }
+    const auto gilBefore = gilOf(*session->character);
+    const auto claim     = player.StartEvent(pointId, "talkDefault", 2);
     REQUIRE(claim.succeeded);
     session = app.Runtime().Sessions().GetSession(0x100);
     REQUIRE(session);
     CHECK(session->character->regionalGuildleves.front().rewardClaimed);
-    CHECK(savedExp(classId) == before + journal.rewardExp);
+    CHECK(savedExp(classId) == (paid ? completedExp : before + journal.rewardExp));
+    CHECK(gilOf(*session->character) == gilBefore + journal.rewardGil);
+    if (which == Case::LevelUp)
+    {
+        CHECK(savedLevel() == levelBefore + 1);
+    }
     CHECK(GuildleveExpRows(claim.clientSends, 0x100) == (paid ? 0U : 1U));
 
     // A retried attempt starts unpaid.

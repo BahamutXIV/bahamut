@@ -815,6 +815,9 @@ void                       HydrateActiveQuestsFromCharacter(MapSession& session)
 // persisted rows, which exist before the activeQuests cache is hydrated.
 [[nodiscard]] bool SessionHoldsScenarioQuest(const MapSession& session, std::uint32_t questId);
 
+// True while the character holds at least one of the quests.
+[[nodiscard]] bool SessionHoldsAnyScenarioQuest(const MapSession& session, std::span<const std::uint32_t> questIds);
+
 // True while the session holds a live content area that declared noTrusts.
 [[nodiscard]] bool SessionInNoTrustContent(const MapSession& session);
 

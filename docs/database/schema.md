@@ -56,9 +56,10 @@ Company offices (232, 233 and 234) exit to their cities through `zone_lines`
 rows rather than actors.
 
 `actor_spawn_quest_gates` binds a spawn placement to a scenario quest by
-`spawn_location_id`. A bound placement streams only to a character whose
-in-progress quests include its `quest_id`. A placement without a row is visible
-to every character in its zone and private area. The gate is authored as the
+`spawn_location_id` and `quest_id`, its composite key. A placement may have one
+row per quest. A bound placement streams only to a character whose in-progress
+quests include at least one of them. A placement without a row is visible to
+every character in its zone and private area. The gate is authored as the
 placement's `quest_gate` record in `data/zones/*/spawns.yaml`, from which
 `python -m tools.codegen.build_zone_spawn_seeds` writes the seed. An installed
 database may hold other spawn ids. Migrations resolve placements by unique id,

@@ -10,7 +10,8 @@ record's optional `replay` and `quest_gate` blocks nest the rows of
 `spawn_actor_replays` and `actor_spawn_quest_gates` that key on its id, so the
 three seeds share one source: `sql/actor_spawn_locations.sql`,
 `sql/spawn_actor_replays.sql` and `sql/actor_spawn_quest_gates.sql`. Rows are
-written in spawn id order. Placements whose `zone_id` has no `zones` row (the
+written in spawn id order. `quest_gate.quest_id` is one quest id or a list of
+them, and a gated placement is visible while any of them is held. Placements whose `zone_id` has no `zones` row (the
 source zone 1 rows the native zone registry skips) live in
 `data/zones/unregistered_spawns.yaml`. `--check` compares the committed seeds
 byte for byte and exits nonzero on drift.
@@ -63,7 +64,7 @@ class Spawn:
     animation_id: int
     custom_display_name: str | None
     replay: Replay | None = None
-    quest_id: int | None = None
+    quest_ids: tuple[int, ...] = ()
 
     def identity(self) -> tuple[str, int, int, str, int]:
         """The placement identity migrations resolve a spawn by.
@@ -82,7 +83,7 @@ class Spawn:
         )
 
 
-_COLUMNS = [f.name for f in fields(Spawn) if f.name not in ("replay", "quest_id")]
+_COLUMNS = [f.name for f in fields(Spawn) if f.name not in ("replay", "quest_ids")]
 _STRING_COLUMNS = {"unique_id", "private_area_name"}
 _FLOAT_COLUMNS = {"position_x", "position_y", "position_z", "rotation"}
 _REPLAY_COLUMNS = [f.name for f in fields(Replay)]
@@ -101,6 +102,23 @@ def _int_block(path: Path, where: str, block: object, keys: list[str]) -> dict:
                 f"{path}: {where} {name} must be a non-negative integer"
             )
     return block
+
+
+def _gate_quest_ids(path: Path, where: str, block: object) -> tuple[int, ...]:
+    if not isinstance(block, dict) or set(block) != {"quest_id"}:
+        raise ZoneDataError(f"{path}: {where} keys must be exactly quest_id")
+    value = block["quest_id"]
+    ids = value if isinstance(value, list) else [value]
+    if (
+        not ids
+        or not all(_is_int(quest_id) and quest_id > 0 for quest_id in ids)
+        or len(set(ids)) != len(ids)
+    ):
+        raise ZoneDataError(
+            f"{path}: {where} quest_id must be a positive integer"
+            " or a list of distinct ones"
+        )
+    return tuple(ids)
 
 
 def _spawn_from_record(path: Path, record: object) -> Spawn:
@@ -132,16 +150,13 @@ def _spawn_from_record(path: Path, record: object) -> Spawn:
         replay = Replay(
             **_int_block(path, f"{where} replay", record["replay"], _REPLAY_COLUMNS)
         )
-    quest_id = None
+    quest_ids = ()
     if "quest_gate" in record:
-        gate = _int_block(
-            path, f"{where} quest_gate", record["quest_gate"], ["quest_id"]
-        )
-        quest_id = gate["quest_id"]
+        quest_ids = _gate_quest_ids(path, f"{where} quest_gate", record["quest_gate"])
     values = {name: record[name] for name in _COLUMNS}
     for name in _FLOAT_COLUMNS:
         values[name] = float(values[name])
-    return Spawn(**values, replay=replay, quest_id=quest_id)
+    return Spawn(**values, replay=replay, quest_ids=quest_ids)
 
 
 def _spawns_of(path: Path, document: object) -> list[Spawn]:
@@ -189,7 +204,7 @@ def load_spawns(root: Path) -> list[Spawn]:
     for spawn in spawns:
         owners[spawn.identity()] = owners.get(spawn.identity(), 0) + 1
     for spawn in spawns:
-        if spawn.quest_id is not None and owners[spawn.identity()] > 1:
+        if spawn.quest_ids and owners[spawn.identity()] > 1:
             raise ZoneDataError(
                 f"spawn {spawn.id} is quest gated, but its unique id, class, zone, "
                 "private area name and level match another placement"
@@ -226,10 +241,11 @@ def _replay_row(spawn: Spawn) -> str:
     return f"INSERT INTO `spawn_actor_replays` VALUES ({', '.join(map(str, values))});"
 
 
-def _gate_row(spawn: Spawn) -> str:
-    return (
-        f"INSERT INTO `actor_spawn_quest_gates` VALUES ({spawn.id}, {spawn.quest_id});"
-    )
+def _gate_rows(spawn: Spawn) -> list[str]:
+    return [
+        f"INSERT INTO `actor_spawn_quest_gates` VALUES ({spawn.id}, {quest_id});"
+        for quest_id in spawn.quest_ids
+    ]
 
 
 GENERATED = (
@@ -282,7 +298,7 @@ DROP TABLE IF EXISTS `actor_spawn_quest_gates`;
 CREATE TABLE IF NOT EXISTS `actor_spawn_quest_gates` (
   `spawn_location_id` int(10) unsigned NOT NULL,
   `quest_id` int(10) unsigned NOT NULL,
-  PRIMARY KEY (`spawn_location_id`)
+  PRIMARY KEY (`spawn_location_id`, `quest_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 """
 )
@@ -300,7 +316,7 @@ def render(root: Path) -> dict[Path, str]:
             REPLAY_HEADER, [_replay_row(s) for s in spawns if s.replay is not None]
         ),
         root / GATE_SQL: _file(
-            GATE_HEADER, [_gate_row(s) for s in spawns if s.quest_id is not None]
+            GATE_HEADER, [row for s in spawns for row in _gate_rows(s)]
         ),
     }
 

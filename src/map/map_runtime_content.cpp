@@ -3065,8 +3065,8 @@ bool MapRuntime::ApplyLuaWorldManagerSpawnActor(
     ScriptActorSpawnDefinition definition;
     if (source != nullptr)
     {
-        definition                 = *source;
-        definition.requiredQuestId = 0;
+        definition = *source;
+        definition.requiredQuestIds.clear();
     }
     else
     {

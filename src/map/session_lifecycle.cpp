@@ -1680,6 +1680,17 @@ bool SessionHoldsScenarioQuest(const MapSession& session, std::uint32_t questId)
         });
 }
 
+bool SessionHoldsAnyScenarioQuest(const MapSession& session, std::span<const std::uint32_t> questIds)
+{
+    return std::any_of(
+        questIds.begin(),
+        questIds.end(),
+        [&session](const std::uint32_t questId)
+        {
+            return SessionHoldsScenarioQuest(session, questId);
+        });
+}
+
 bool SessionInNoTrustContent(const MapSession& session)
 {
     return std::any_of(

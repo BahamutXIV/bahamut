@@ -236,6 +236,7 @@ set(BAHAMUT_NATIVE_TEST_SOURCES
     map/player_title_selection_tests.cpp
     map/player_titles_tests.cpp
     map/quest_journal_tests.cpp
+    map/quest_placement_coverage_tests.cpp
     map/quest_script_static_checks_tests.cpp
     map/quest_spawn_routing_tests.cpp
     map/support_ticket_save_tests.cpp

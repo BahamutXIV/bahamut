@@ -2415,7 +2415,6 @@ INSERT INTO `actor_spawn_locations` VALUES (3403, 1000587, 'Arc300_Keelty_Afterm
 INSERT INTO `actor_spawn_locations` VALUES (3404, 1090008, 'Arc306_Keelty_Search', 150, '', 0, -412.370, 6.100, -445.510, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3405, 1090008, 'Arc306_Guild_Return', 206, '', 0, 226.950, 13.000, -1265.000, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3406, 1090008, 'Exc306_First_Door', 230, '', 0, -779.1991, 6.308, 386.500, 0.000, 0, 0, NULL);
-INSERT INTO `actor_spawn_locations` VALUES (3407, 1090008, 'Exc306_Barrel', 230, '', 0, 603.580, 7.350, 627.710, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3408, 1090008, 'Exc306_Guild_Entry', 230, '', 0, -753.290, 7.350, 368.390, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3409, 1000003, 'Exc306_Waekbyrt', 230, 'PrivateAreaMasterPast', 8, -752.530, 7.352, 382.140, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3410, 1001652, 'Exc306_Rostnsthal', 230, 'PrivateAreaMasterPast', 8, -784.810, 9.155, 386.610, 0.000, 0, 0, NULL);

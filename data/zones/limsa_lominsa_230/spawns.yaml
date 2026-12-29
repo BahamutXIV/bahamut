@@ -4536,22 +4536,6 @@ spawns:
     quest_gate:
       quest_id: 110102
   # quest-route placement shown only to holders of quest 110102 (Exc306).
-  - id: 3407
-    actor_class_id: 1090008
-    unique_id: 'Exc306_Barrel'
-    zone_id: 230
-    private_area_name: ''
-    private_area_level: 0
-    position_x: 603.580
-    position_y: 7.350
-    position_z: 627.710
-    rotation: 0.000
-    actor_state: 0
-    animation_id: 0
-    custom_display_name: null
-    quest_gate:
-      quest_id: 110102
-  # quest-route placement shown only to holders of quest 110102 (Exc306).
   - id: 3408
     actor_class_id: 1090008
     unique_id: 'Exc306_Guild_Entry'

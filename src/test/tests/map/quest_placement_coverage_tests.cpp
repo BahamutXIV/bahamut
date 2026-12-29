@@ -143,6 +143,8 @@ const std::vector<Unplaced>& ReviewedUnplaced()
         { 110800, { "Ursielle", "Mudede", "Yvane" }, "seasonal runner spawned by C++", "scripts/events/all_saints_wake.lua" },
         { 110800, { "Halloween_Imp_0_1", "Halloween_Imp_0_2", "Halloween_Imp_0_3", "Halloween_Imp_1_1", "Halloween_Imp_1_2", "Halloween_Imp_1_3", "Halloween_Imp_2_1", "Halloween_Imp_2_2", "Halloween_Imp_2_3" }, "seasonal imps spawned by C++", "src/map/map_runtime_environment.cpp", "\"Halloween_Imp_\"" },
 
+        { 110102, { "Exc306_Barrel" }, "no placement until its position is established", "scripts/quests/class/mrd/03_Captains_Orders.lua" },
+
         { 110829, { "The_Roost_Bed" }, "bed offer hook, no actor" },
         { 110839, { "Mizzenmast_Bed" }, "bed offer hook, no actor" },
         { 110849, { "Hourglass_Bed" }, "bed offer hook, no actor" },
@@ -153,7 +155,6 @@ const std::vector<Unplaced>& ReviewedUnplaced()
         { 110641, { "Aergwynt" }, "Food for Thought: routed in 230, row in 133", {}, {}, true },
         { 110646, { "Misty_Marker_Etc2l3" }, "A Misty Past: no row", {}, {}, true },
         { 110695, { "Lettice", "Thimm", "Zoengterbin" }, "A Call to Arms: routed in 209, rows in 175", {}, {}, true },
-        { 110755, { "Abelard" }, "Secrets Unearthed: routed in 170, row in 172", {}, {}, true },
         { 110839, { "Abraham", "Bertrand", "Cutscene_Push_Trigger_Etc5l1", "Private_Area_Entrance_Etc5l1" }, "Private Eyes: rows carry other names and zones", {}, {}, true },
         { 110840, { "Book_Etc5l2", "Cutscene_Push_Trigger_Etc5l2", "Inn_Exit_Etc5l2" }, "Mysteries of the Red Moon: no rows by these names", {}, {}, true },
         { 110841, { "Coffer_Coffin_Push_Etc5l3" }, "Prophecy Inspection: row is named Etc5l3_Push_Coffin_Coffer", {}, {}, true },

@@ -2511,7 +2511,7 @@ class DbToolTests(unittest.TestCase):
 
         spawns, gates, classes = applied
         self.assertEqual(classes, [(1000370, module.TALKER_CONDITIONS)])
-        self.assertEqual((len(spawns), len(gates)), (20, 23))
+        self.assertEqual((len(spawns), len(gates)), (19, 22))
         self.assertEqual(
             [quest_id for spawn_id, quest_id in gates if spawn_id == 9000],
             [110160, 110161, 110162],

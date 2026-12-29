@@ -83,7 +83,9 @@ function bahamut.test.jobHunt.describe(spec)
 
     local function completeLines(p)
         local count = 0
-        for _, packet in ipairs(p.last.clientSends) do
+        local sends = p.last.clientSends
+        for index = 1, #sends do
+            local packet = sends[index]
             if packet.opcode >= 0x0166 and packet.opcode <= 0x0168 and
                 packet.payload[5] + packet.payload[6] * 0x100 == questCompleteText then
                 count = count + 1
@@ -99,7 +101,9 @@ function bahamut.test.jobHunt.describe(spec)
         chat(p, '!setjob ' .. spec.className)
         chat(p, '!addactions ' .. spec.jobKey)
         local expected = string.format('Granted %d job actions; %d already known.', 5 - known, known)
-        for _, send in ipairs(p.last.clientSends) do
+        local sends = p.last.clientSends
+        for sendIndex = 1, #sends do
+            local send = sends[sendIndex]
             if send.opcode == 0x0003 then
                 local text = {}
                 for index = 0x25, 0x24 + 0x200 do

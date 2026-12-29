@@ -323,7 +323,16 @@ ResultsArmResult CallResultsScope::CallSynthesisArm() const
         {
             return std::vector<LuaHandleValue>{ false, result.error };
         }
-        return begin ? std::vector<LuaHandleValue>{ result.token, LuaHandleValue() } : std::vector<LuaHandleValue>{ true, LuaHandleValue() };
+        if (begin)
+        {
+            return std::vector<LuaHandleValue>{ result.token, LuaHandleValue() };
+        }
+        if (local && !cancel)
+        {
+            // A local craft also answers the EXP it paid, which is 0 when EXP was refused.
+            return std::vector<LuaHandleValue>{ true, LuaHandleValue(), static_cast<double>(result.paidExperience) };
+        }
+        return std::vector<LuaHandleValue>{ true, LuaHandleValue() };
     }
 
     return {};

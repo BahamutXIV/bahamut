@@ -307,7 +307,8 @@ namespace
 struct SynthesisSaveResult
 {
     std::string         error;
-    InventorySaveResult resultCode = InventorySaveResult::NotSaved;
+    InventorySaveResult resultCode     = InventorySaveResult::NotSaved;
+    std::uint32_t       paidExperience = 0;
 };
 
 } // namespace
@@ -431,8 +432,9 @@ MapLuaSynthesisSessionHandler MapRuntimeInventory::MakeSynthesisSessionHandlerFo
                 if (localCraft && !saveReached)
                 {
                     // EXP was refused with nothing written, and the spent attempt still earns its credit.
-                    creditOnly = true;
-                    ShowWarningFmt("local synthesis EXP refused: characterId={} reason={}", characterId, result.luaRuntimeStatus.message);
+                    creditOnly          = true;
+                    const auto& refusal = result.luaRuntimeStatus.message;
+                    ShowWarningFmt("local synthesis EXP refused: characterId={} reason={}", characterId, refusal.empty() ? "class experience unavailable" : refusal);
                 }
                 else if (!applied || result.error != MapRuntimeError::None)
                 {
@@ -440,7 +442,8 @@ MapLuaSynthesisSessionHandler MapRuntimeInventory::MakeSynthesisSessionHandlerFo
                 }
                 else
                 {
-                    experienceSends = std::move(result.clientSends);
+                    experienceSends      = std::move(result.clientSends);
+                    saved.paidExperience = experience;
                 }
             }
         }
@@ -853,7 +856,7 @@ MapLuaSynthesisSessionHandler MapRuntimeInventory::MakeSynthesisSessionHandlerFo
         session->pendingClientSends.insert(session->pendingClientSends.end(),
                                            std::make_move_iterator(sends.begin()),
                                            std::make_move_iterator(sends.end()));
-        return {};
+        return { {}, {}, saved.paidExperience };
     };
 }
 

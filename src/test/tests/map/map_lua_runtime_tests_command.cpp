@@ -19387,7 +19387,9 @@ TEST_CASE("Mob getMod covers modifier ids up to 5057", "[map][lua][map-lua-runti
 TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcomes", "[map][lua][Tonic][medicine][inventory][status][database][map-lua-runtime-command]")
 {
     using namespace bahamut::map;
-    const std::string_view mode         = GENERATE("known", "failure", "lostAck", "allPRE", "mixedHP", "staleBrink", "relog", "capacityRemove", "capacityExpiry", "foodLegacyRuntime", "foodLegacyRegistry", "foodProfileRuntime", "foodProfileRegistry", "weakened");
+    const std::string_view mode         = GENERATE("known", "failure", "lostAck", "allPRE", "mixedHP", "staleBrink", "relog", "capacityRemove", "capacityExpiry", "foodLegacyRuntime", "foodLegacyRegistry", "foodProfileRuntime", "foodProfileRegistry", "weakened", "observed");
+    const bool             observed     = mode == "observed";
+    const bool             weakened     = mode == "weakened" || observed;
     const bool             capacityMode = mode == "capacityRemove" || mode == "capacityExpiry";
     const bool             foodMode     = mode.starts_with("food");
     const bool             profiledFood = mode.starts_with("foodProfile");
@@ -19407,7 +19409,7 @@ TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcome
     {
         recipientSeed.character->statusEffects.push_back({ 223197U, 1U, 100U, 0U, 0U, 0U });
     }
-    if (mode == "weakened")
+    if (weakened)
     {
         recipientSeed.character->statusEffects = { { 223165U, 180U, 100U, 0U, 0U, 0U }, { 223005U, 3600U, 0U, 0U, 1U, 0U } };
     }
@@ -19417,6 +19419,15 @@ TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcome
     }
     bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(*seed.character);
     dbInterface.db.AddCharacter(*recipientSeed.character);
+    auto observerSeed      = MakeSession();
+    observerSeed.sessionId = observerSeed.character->id = 0x400U;
+    observerSeed.character->name                        = "TonicObserver";
+    observerSeed.character->statusEffects.clear();
+    observerSeed.character->itemPackages.clear();
+    if (observed)
+    {
+        dbInterface.db.AddCharacter(*observerSeed.character);
+    }
     const auto catalog = QueryItems{}.GetItems();
     REQUIRE(catalog.Succeeded());
     auto                  zones = MakeZoneRegistry();
@@ -19436,6 +19447,14 @@ TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcome
     SeededMapRuntime runtime(zones, lua);
     REQUIRE(runtime.ProcessSessionBegin({ seed.sessionId, true }).Succeeded());
     REQUIRE(runtime.ProcessSessionBegin({ recipientSeed.sessionId, true }).Succeeded());
+    if (observed)
+    {
+        REQUIRE(runtime.ProcessSessionBegin({ observerSeed.sessionId, true }).Succeeded());
+        // Weakness has no catalog row, so give it a wear-off row to count.
+        StatusEffectCatalog losses;
+        losses.Add(223165U, { false, 30331U });
+        runtime.SetStatusEffectCatalog(std::move(losses));
+    }
     auto* source    = runtime.Sessions().GetSession(seed.sessionId);
     auto* recipient = runtime.Sessions().GetSession(recipientSeed.sessionId);
     REQUIRE(source);
@@ -19456,7 +19475,7 @@ TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcome
     }
     const auto physicalPre = LoadCharacterCore(recipient->ActorId());
     REQUIRE(physicalPre.Succeeded());
-    if (mode == "weakened")
+    if (weakened)
     {
         // Load order is not application order.
         recipient->character->statusEffects = recipientSeed.character->statusEffects;
@@ -19503,6 +19522,23 @@ TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcome
     mob.actorId = 0x300U;
     mob.zoneId  = recipient->zoneId;
     mob.enmity.AddEnmity(recipient->ActorId(), 50.0);
+    if (observed)
+    {
+        const MapPartyState party{ 1U, observerSeed.sessionId, { recipientSeed.sessionId, observerSeed.sessionId } };
+        for (const auto id : { seed.sessionId, recipientSeed.sessionId, observerSeed.sessionId })
+        {
+            auto* live = runtime.Sessions().GetSession(id);
+            REQUIRE(live);
+            live->zoneInComplete = true;
+            live->updatesLocked  = false;
+            if (id != seed.sessionId)
+            {
+                live->currentParty = party;
+            }
+            REQUIRE(runtime.Players().AddOrMovePlayer(*live, PlanLoginZoneIn(*live, zones)).Succeeded());
+        }
+        static_cast<void>(runtime.ProcessDrainPendingSends(observerSeed.sessionId));
+    }
     static_cast<void>(runtime.ProcessDrainPendingSends(seed.sessionId));
     static_cast<void>(runtime.ProcessDrainPendingSends(recipientSeed.sessionId));
     const auto savingHold = [&]
@@ -19732,6 +19768,38 @@ TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcome
     CHECK(savedSource.character->itemPackages.front().items.front().quantity == 1U);
     CHECK(recipient->playerState == PlayerLifeState::Normal);
     CHECK(recipient->character->actorState == bahamut::protocol::map::kSetActorStatePassive);
+    if (observed)
+    {
+        const auto observerSends = runtime.ProcessDrainPendingSends(observerSeed.sessionId).clientSends;
+        const auto raisedActor   = recipient->ActorId();
+        const auto passiveStates = [&](const auto& sends)
+        {
+            return std::count_if(sends.begin(), sends.end(), [&](const auto& packet)
+                                 {
+                                     return packet.header.sourceId == raisedActor &&
+                                            HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorState) &&
+                                            ReadUInt64At(packet.payload, 0U) == bahamut::protocol::map::kSetActorStatePassive;
+                                 });
+        };
+        const auto wearOffRows = [&](const auto& sends)
+        {
+            return std::count_if(sends.begin(), sends.end(), [&](const auto& packet)
+                                 {
+                                     return packet.header.sourceId == raisedActor &&
+                                            HasOpcode(packet, bahamut::protocol::MapServerOpcode::CommandResultX01) &&
+                                            ReadUInt16At(packet.payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == 30331U;
+                                 });
+        };
+        CHECK(passiveStates(observerSends) == 1);
+        CHECK(passiveStates(sourceSends) == 1);
+        CHECK(TonicAnimationCount(observerSends, raisedActor, 0x01000066U) == 1U);
+        CHECK(TonicAnimationCount(sourceSends, raisedActor, 0x01000066U) == 1U);
+        CHECK(TonicAnimationCount(observerSends, actor, 0x05FA1001U) == 1U);
+        CHECK(wearOffRows(observerSends) == 1);
+        CHECK(wearOffRows(recipientSends) == 1);
+        CHECK(wearOffRows(sourceSends) == 0);
+        return;
+    }
     if (mode == "weakened")
     {
         // Brink of Death replaces Weakness, so the held status moves down to slot 0.
@@ -19873,6 +19941,7 @@ TEST_CASE("Tonic ItemCommand ends action when a saved participant is replaced", 
     mob.actorId = 0x300U;
     mob.zoneId  = recipient->zoneId;
     mob.enmity.AddEnmity(recipientActor, 50.0);
+    recipient->currentParty = MapPartyState{ 1U, sourceActor, { sourceActor, recipientActor } };
     static_cast<void>(runtime.ProcessDrainPendingSends(seed.sessionId));
     static_cast<void>(runtime.ProcessDrainPendingSends(other.sessionId));
     const auto              replacedId         = replaceSource ? seed.sessionId : other.sessionId;
@@ -19905,6 +19974,10 @@ TEST_CASE("Tonic ItemCommand ends action when a saved participant is replaced", 
     CHECK(source->character->itemPackages.front().items.front().quantity == 1U);
     CHECK(recipient->character->parameters.hp == 531U);
     CHECK(recipient->character->parameters.mp == std::min<std::uint32_t>(recipientBefore.mp, 254U));
+    if (replaceSource)
+    {
+        CHECK(TonicSnapshotHas(sourcePending.clientSends, recipientActor, 23165U));
+    }
     CHECK(TonicAnimationCount(use.clientSends, sourceActor, 0x05FA1001U) == 0U);
     CHECK(TonicAnimationCount(use.clientSends, recipientActor, 0x01000066U) == 0U);
     for (const auto* sends : { &sourcePending.clientSends, &recipientPending.clientSends })
@@ -20364,6 +20437,10 @@ TEST_CASE("friendly Protect saves only its source debit and recipient defense", 
     const auto recipientActor = recipient->ActorId();
     source->currentTarget     = recipientActor;
     recipient->actorModifiers.push_back({ recipientActor, 18U, 7 });
+    if (mode == "known")
+    {
+        recipient->currentParty = MapPartyState{ 1U, actor, { actor, recipientActor } };
+    }
     if (mode == "stale-row")
     {
         const auto* old = recipient->statusEffects.Get(ToEffectId(23129U));
@@ -20558,6 +20635,7 @@ TEST_CASE("friendly Protect saves only its source debit and recipient defense", 
     CheckTonicStatusDelta(sourceSends, actor, 23998U, sourceMedicated->appliedAt, 60U);
     CHECK(TonicSnapshotHas(recipientSends, recipientActor, 23129U));
     CheckTonicStatusDelta(recipientSends, recipientActor, 23129U, protect->appliedAt, 300U);
+    CHECK(TonicSnapshotHas(sourceSends, recipientActor, 23129U) == (mode == "known"));
     const auto physicalSource    = LoadCharacterCore(actor);
     const auto physicalRecipient = LoadCharacterCore(recipientActor);
     REQUIRE(physicalSource.Succeeded());

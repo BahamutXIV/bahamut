@@ -258,3 +258,76 @@ TEST_CASE("A monster's Berserk raises its weaponskill Attack by 30 percent", "[m
     REQUIRE(lua.multipliers.size() == 1U);
     CHECK(lua.multipliers.back() == Catch::Approx(held ? 2.6 : 2.0));
 }
+
+TEST_CASE("The runagate imps fail Impish Incantations with the client's line", "[map][lua][mob][mob-self-buff]")
+{
+    using namespace bahamut::map;
+    constexpr std::uint32_t kActorId = 0x902U;
+    constexpr std::uint16_t kSkillId = 23116U;
+    const bool              duty     = GENERATE(true, false);
+    CAPTURE(duty);
+
+    auto seed = luaFixtures::MakeSession();
+    seed.character->statusEffects.clear();
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(*seed.character);
+    auto                                                      zones = luaFixtures::MakeZoneRegistry();
+    bahamut::lua::LuaHost                                     host(luaFixtures::ProjectScriptsRoot());
+    LuaHostMapRuntime                                         lua(host);
+    SeededMapRuntime                                          runtime(zones, lua);
+    REQUIRE(runtime.ProcessSessionBegin({ seed.sessionId, true }).Succeeded());
+    auto* player = runtime.Sessions().GetSession(seed.sessionId);
+    REQUIRE(player != nullptr);
+    player->character->parameters.hp = player->character->parameters.hpMax = 20000U;
+    player->character->position                                            = { 3.0, 0.0, 0.0, 0.0 };
+    const auto plan                                                        = PlanLoginZoneIn(*player, zones);
+    REQUIRE(plan.Succeeded());
+    REQUIRE(runtime.Players().AddOrMovePlayer(*player, plan).Succeeded());
+
+    auto       rows  = LoadMobSkillsList();
+    const auto skill = std::find_if(rows.begin(), rows.end(), [](const MobSkill& row)
+                                    {
+                                        return row.id == kSkillId;
+                                    });
+    REQUIRE(skill != rows.end());
+    REQUIRE(runtime.BattleCommands().Register(kSkillId, skill->battle));
+    MobSkillListCatalog lists;
+    lists.Add(99U, kSkillId);
+    runtime.SetMobSkillLists(std::move(lists));
+
+    MobState& mob = runtime.Mobs().GetOrCreate(kActorId);
+    mob.actorId   = kActorId;
+    mob.zoneId    = player->zoneId;
+    mob.level     = 35;
+    mob.hp = mob.hpMax = 4050;
+    mob.battleNpcId    = duty ? 171905U : 0U;
+    mob.position = mob.homePosition = { 0.0, 0.0, 0.0, 0.0 };
+    mob.isHostile                   = true;
+    mob.skillListId                 = 99U;
+    mob.tp                          = 1000U;
+    mob.combatDelayMs               = 100000U;
+    mob.currentAIState              = MobAIState::Engaged;
+    mob.activeBattleCommand.MarkAttacked(1000U);
+    mob.enmity.AddEnmity(player->ActorId(), 100.0);
+
+    REQUIRE(runtime.TickMobAt(kActorId, 1000U).Succeeded());
+    REQUIRE(mob.activeSkillRequest);
+    const auto resolved = runtime.TickMobAt(kActorId, mob.skillResolveMillis);
+    REQUIRE(resolved.Succeeded());
+
+    std::size_t failures = 0;
+    for (const auto& packet : resolved.clientSends)
+    {
+        using namespace bahamut::protocol::map;
+        if (HasOpcode(packet, bahamut::protocol::MapServerOpcode::CommandResultX01) &&
+            ReadUInt16At(packet.payload, kCommandResultCommandIdOffset) == kSkillId &&
+            ReadUInt16At(packet.payload, kCommandResultX01TextIdOffset) == 30208U)
+        {
+            ++failures;
+            CHECK(ReadUInt32At(packet.payload, kCommandResultX01TargetIdOffset) == player->ActorId());
+            CHECK(ReadUInt16At(packet.payload, kCommandResultX01AmountOffset) == 0U);
+        }
+    }
+    // Outside the duty the same skill lands as before.
+    CHECK(failures == (duty ? 1U : 0U));
+    CHECK((player->character->parameters.hp == 20000U) == duty);
+}

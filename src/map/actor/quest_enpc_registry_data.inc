@@ -6,7 +6,7 @@ namespace detail
 [[nodiscard]] inline std::vector<QuestEnpcRegistryEntry> MakeStarterQuestEnpcRegistryEntries()
 {
     std::vector<QuestEnpcRegistryEntry> entries;
-    entries.reserve(506);
+    entries.reserve(507);
 
     {
         QuestEnpcRegistryEntry entry;
@@ -3927,6 +3927,7 @@ namespace detail
         entry.altUniqueIds.push_back("Cnj306_Wolf_Entry");
         entry.altUniqueIds.push_back("War0j1_Battle_Entry");
         entry.altUniqueIds.push_back("Blm0j1_Battle_Entry");
+        entry.altUniqueIds.push_back("Mnk0j1_Battle_Entry");
         entry.altUniqueIds.push_back("Pld0j1_Battle_Entry");
         entry.altUniqueIds.push_back("Drg0j1_Battle_Entry");
         entry.altUniqueIds.push_back("Brd0j1_Battle_Entry");
@@ -4308,6 +4309,14 @@ namespace detail
         QuestEnpcRegistryEntry entry;
         entry.actorClassId = 1060038;
         entry.uniqueId = "269th_Order_Mendicant_Da_Za";
+        entry.conditions.talkEventConditions.push_back({ 4, 0, "talkDefault" });
+        entries.push_back(std::move(entry));
+    }
+
+    {
+        QuestEnpcRegistryEntry entry;
+        entry.actorClassId = 1060033;
+        entry.uniqueId = "Erik";
         entry.conditions.talkEventConditions.push_back({ 4, 0, "talkDefault" });
         entries.push_back(std::move(entry));
     }

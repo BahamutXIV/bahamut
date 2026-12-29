@@ -1,3 +1,4 @@
+#include "common/db/fake_database.h"
 #include "fixtures/map_engine_test_access.h"
 #include "harness/character_interface_database.h"
 #include "harness/event_packet_harness.h"
@@ -27,6 +28,7 @@
 #include "protocol/game/support/lua_params.h"
 #include "protocol/opcodes.h"
 #include "protocol/sub_packet.h"
+#include "quest_journal.h"
 #include "session_lifecycle.h"
 #include "zone/zone_in_dispatch.h"
 
@@ -49,8 +51,8 @@ using bahamut::tests::harness::BuildEventUpdatePacket;
 // Party admission into the Grand Company familiar trials (Breaking the Seals,
 // Career Opportunities, The Price of Integrity): the leader enters with up to
 // two party members, who share the leader's instance. The unlock duties of the Warrior (Pride and
-// Duty), Black Mage (Hearing Voices), Paladin (Paladin's Pledge), Bard (A Song of Bards and
-// Bowmen) and Dragoon (Eye of the Dragon) admit three.
+// Duty), Black Mage (Hearing Voices), Monk (Brother from Another Mother), Paladin (Paladin's Pledge),
+// Bard (A Song of Bards and Bowmen) and Dragoon (Eye of the Dragon) admit three.
 
 namespace
 {
@@ -61,6 +63,7 @@ constexpr std::uint32_t kEastShroud        = 151;
 constexpr std::uint32_t kSouthShroud       = 154;
 constexpr std::uint32_t kCentralShroud     = 155;
 constexpr std::uint32_t kCentralThanalan   = 170;
+constexpr std::uint32_t kEasternThanalan   = 171;
 constexpr std::uint32_t kWesternThanalan   = 172;
 constexpr std::uint64_t kTrialPartyGroupId = 0x5EA150000ULL;
 constexpr std::uint32_t kLeader            = 0x100;
@@ -192,6 +195,25 @@ const TrialProfile kGnats{
     { -828.540, 120.150, -59.150, -2.356 },
     0,
     0,
+};
+
+const TrialProfile kImps{
+    "Imps",
+    111221,
+    kEasternThanalan,
+    kCentralThanalan,
+    "SimpleContentMnk0j101",
+    "Quest/SimpleQuestBattle/QuestDirectorMnk0j101",
+    "mnk0j1ImpsDefeated",
+    "Quest[111221]Prog",
+    "Mnk0j1_Battle_Entry",
+    "pushDefault",
+    2,
+    nullptr,
+    nullptr,
+    { 1283.360, 256.630, -127.500, 3.142 },
+    1,
+    10,
 };
 
 const TrialProfile kWanderers{
@@ -4501,4 +4523,257 @@ TEST_CASE("A Song of Bards and Bowmen credits only the leader and sends each lin
     party.RequirePublicAtPost(kSecond);
     CHECK(party.Player(kSecond).GetCharVar(kShirrers.progVar) == 20);
     CHECK(party.Player(kSecond).QuestPhase(kShirrers.questId) == 2);
+}
+
+namespace
+{
+
+// The Monk entry needs an active Pugilist 30 who has Lancer 15.
+[[nodiscard]] Recruit ImpsLeader()
+{
+    Recruit leader{ kLeader, true, static_cast<std::uint8_t>(bahamut::ClassId::Pug), 0, 0.0, 30 };
+    leader.spareClassId     = static_cast<std::uint8_t>(bahamut::ClassId::Lnc);
+    leader.spareClassLevel  = 15;
+    leader.spareWeaponId    = kLancerWeaponId;
+    leader.spareWeaponDurab = kLancerWeaponDurability;
+    return leader;
+}
+
+[[nodiscard]] std::size_t PackageCount(TrialParty& party, std::uint16_t packageId, std::uint32_t itemId)
+{
+    std::size_t count = 0;
+    for (const auto& package : party.Session(kLeader).character->itemPackages)
+    {
+        if (package.packageId != packageId)
+        {
+            continue;
+        }
+        count += static_cast<std::size_t>(std::count_if(
+            package.items.begin(), package.items.end(), [itemId](const auto& item)
+            {
+                return item.itemId == itemId;
+            }));
+    }
+    return count;
+}
+
+} // namespace
+
+TEST_CASE("Brother from Another Mother admits a party of four to three imps", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ ImpsLeader(), { kSecond }, { kThird, false }, { kFourth, false } }, kImps);
+    party.SyncParty({ kLeader, kSecond, kThird, kFourth });
+    party.EnterParty({ kSecond, kThird, kFourth });
+
+    CHECK(party.LeaderArea().maxPartySize == 4);
+    CHECK(party.LeaderArea().participants.size() == 3);
+
+    const std::array<std::pair<double, double>, 3> posts{ {
+        { 1279.36, -149.00 },
+        { 1283.36, -149.00 },
+        { 1281.36, -145.50 },
+    } };
+    const std::vector<std::uint32_t>               mobIds = BattleNpcIds(party);
+    REQUIRE(mobIds.size() == posts.size());
+    for (const auto& [x, z] : posts)
+    {
+        INFO("post " << x << ", " << z);
+        CHECK(std::count_if(
+                  mobIds.begin(),
+                  mobIds.end(),
+                  [&party, x = x, z = z](std::uint32_t actorId)
+                  {
+                      const bahamut::map::MobState* mob = party.Runtime().Mobs().Get(actorId);
+                      return mob != nullptr && mob->hpMax == 4050 && mob->level == 35 &&
+                             mob->spellListId == 97 && mob->skillListId == 99 && mob->isCaster && mob->mp > 0 &&
+                             std::abs(mob->homePosition.x - x) < 0.01 && std::abs(mob->homePosition.z - z) < 0.01;
+                  }) == 1);
+    }
+    party.RequireOwnerRunIntact();
+}
+
+TEST_CASE("Brother from Another Mother refuses a party of five", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ ImpsLeader(), { kSecond }, { kThird }, { kFourth }, { kFifth } }, kImps);
+    party.SyncParty({ kLeader, kSecond, kThird, kFourth, kFifth });
+    const std::uint32_t nextContentAreaId = party.Session(kLeader).nextContentAreaId;
+    const auto          talk              = party.Enter();
+    INFO(talk.errorName);
+    REQUIRE(talk.succeeded);
+    party.RequireRefused(talk, nextContentAreaId, "too large");
+}
+
+TEST_CASE("The imps engage a helper who walks into sight", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ ImpsLeader(), { kSecond } }, kImps);
+    party.SyncParty({ kLeader, kSecond });
+    party.EnterParty({ kSecond });
+
+    const std::vector<std::uint32_t> mobIds = BattleNpcIds(party);
+    REQUIRE(mobIds.size() == 3);
+    const auto engaged = [&party, &mobIds]
+    {
+        return std::count_if(mobIds.begin(), mobIds.end(), [&party](std::uint32_t mobId)
+                             {
+                                 const bahamut::map::MobState* mob = party.Runtime().Mobs().Get(mobId);
+                                 return mob != nullptr && mob->enmity.Size() > 0U;
+                             });
+    };
+    party.Runtime().TickContentUpdate(party.Now());
+    CHECK(engaged() == 0);
+
+    party.Session(kSecond).character->position.x = 1281.36F;
+    party.Session(kSecond).character->position.z = -158.0F;
+    party.Runtime().TickContentUpdate(party.Now());
+    CHECK(engaged() == 3);
+}
+
+namespace
+{
+
+// Commits the transaction that inserted a completed quest, then loses its reply.
+class LostSettlementReplyDatabase final : public bahamut::db::Database
+{
+public:
+    std::unique_ptr<bahamut::db::ResultSet> Execute(const std::string& sql, const std::vector<bahamut::db::BoundValue>& params) override
+    {
+        completionSeen_ = completionSeen_ || sql == bahamut::map::kInsertCompletedQuestStrictSql;
+        auto result     = production_.Execute(sql, params);
+        if (sql == "COMMIT" && completionSeen_ && !lost_)
+        {
+            lost_ = true;
+            bahamut::db::detail::SetLastErrorNumber(2013);
+            return nullptr;
+        }
+        return result;
+    }
+
+    std::string GetVersion() override
+    {
+        return production_.GetVersion();
+    }
+
+    std::string GetDriverVersion() override
+    {
+        return production_.GetDriverVersion();
+    }
+
+    [[nodiscard]] bool Lost() const
+    {
+        return lost_;
+    }
+
+private:
+    bahamut::db::Database& production_     = bahamut::db::GetDatabase();
+    bool                   completionSeen_ = false;
+    bool                   lost_           = false;
+};
+
+} // namespace
+
+TEST_CASE("Brother from Another Mother returns the party when the settlement reply is lost", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ ImpsLeader(), { kSecond } }, kImps);
+    REQUIRE(bahamut::map::SetCharacterVar(kLeader, kImps.progVar, kImps.progress, 0).Succeeded());
+    party.SyncParty({ kLeader, kSecond });
+    party.EnterParty({ kSecond });
+
+    const std::vector<std::uint32_t> mobIds = BattleNpcIds(party);
+    REQUIRE(mobIds.size() == 3);
+    party.Runtime().TickContentUpdate(party.Now());
+    for (const std::uint32_t mobId : mobIds)
+    {
+        REQUIRE(party.Runtime().DamageMob(mobId, kSecond, 100000).Succeeded());
+    }
+    party.AwaitWin();
+
+    REQUIRE(party.Player(kLeader).AdvanceEventTime(5.0).succeeded);
+    const std::uint32_t director = party.Player(kLeader).FindDirector(kImps.director);
+    REQUIRE(director != 0);
+    REQUIRE(party.Player(kLeader).StartEvent(director, "noticeEvent", 5).succeeded);
+    REQUIRE(party.Player(kLeader).UpdateEvent(director, 5).succeeded);
+    REQUIRE(party.Player(kLeader).UpdateEvent(director, 5).succeeded);
+
+    LostSettlementReplyDatabase                 faults;
+    bahamut::db::testing::ScopedDatabaseInstall install(&faults);
+    CHECK_FALSE(party.Player(kLeader).UpdateEvent(director, 5).succeeded);
+    REQUIRE(faults.Lost());
+
+    for (int tick = 0; tick < 70; ++tick)
+    {
+        party.Runtime().TickContentUpdate(party.Now());
+    }
+    CHECK_FALSE(party.Session(kLeader).character->currentPrivateArea.has_value());
+    CHECK_FALSE(party.Session(kSecond).character->currentPrivateArea.has_value());
+}
+
+TEST_CASE("Brother from Another Mother pays only the leader when a helper lands the kills", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    // A seeded variable alone is not saved progress, so settlement refuses it.
+    const bool saved = GENERATE(true, false);
+    CAPTURE(saved);
+
+    TrialParty party({ ImpsLeader(), { kSecond } }, kImps);
+    REQUIRE(bahamut::map::SetCharacterVar(kLeader, kImps.progVar, saved ? kImps.progress : 0, 0).Succeeded());
+    party.SyncParty({ kLeader, kSecond });
+    party.EnterParty({ kSecond });
+
+    const std::uint32_t helperDirector = party.Player(kSecond).FindDirector(kImps.director);
+    REQUIRE(helperDirector != 0);
+    const auto helperNotice = party.Player(kSecond).StartEvent(helperDirector, "noticeEvent", 5);
+    INFO(helperNotice.errorName);
+    REQUIRE(helperNotice.succeeded);
+    REQUIRE(party.Player(kSecond).UpdateEvent(helperDirector, 5).succeeded);
+    CHECK(party.Player(kSecond).CoroutineWaitSignal().empty());
+
+    const std::vector<std::uint32_t> mobIds = BattleNpcIds(party);
+    REQUIRE(mobIds.size() == 3);
+    party.Runtime().TickContentUpdate(party.Now());
+    for (const std::uint32_t mobId : mobIds)
+    {
+        REQUIRE(party.Runtime().DamageMob(mobId, kSecond, 100000).Succeeded());
+    }
+    party.AwaitWin();
+
+    REQUIRE(party.Player(kLeader).CoroutineWaitTime() == 5.0);
+    REQUIRE(party.Player(kLeader).AdvanceEventTime(5.0).succeeded);
+    const std::uint32_t director = party.Player(kLeader).FindDirector(kImps.director);
+    REQUIRE(director != 0);
+    const auto scene = party.Player(kLeader).StartEvent(director, "noticeEvent", 5);
+    INFO(scene.errorName);
+    REQUIRE(scene.succeeded);
+    REQUIRE(HasDelegatedEvent(scene.clientSends, "processEvent010"));
+    const auto second = party.Player(kLeader).UpdateEvent(director, 5);
+    REQUIRE(second.succeeded);
+    REQUIRE(HasDelegatedEvent(second.clientSends, "processEvent010_2_system"));
+    const auto third = party.Player(kLeader).UpdateEvent(director, 5);
+    REQUIRE(third.succeeded);
+    REQUIRE(HasDelegatedEvent(third.clientSends, "processEvent010_3_system"));
+    const auto finished = party.Player(kLeader).UpdateEvent(director, 5);
+    INFO(finished.errorName);
+    INFO(DescribeSends(finished.clientSends));
+    const auto& completed = party.Session(kLeader).character->completedQuests;
+    CHECK((std::find(completed.begin(), completed.end(), kImps.questId) != completed.end()) == saved);
+    CHECK(PackageCount(party, bahamut::map::kCharacterItemPackageNormal, 3020410) == (saved ? 1U : 0U));
+    CHECK(PackageCount(party, bahamut::map::kCharacterItemPackageKeyItems, 2000202) == 1U);
+    if (!saved)
+    {
+        // The refusal drops the teardown, so the duty's win deadline returns the players.
+        CHECK_FALSE(finished.succeeded);
+        CHECK(party.Session(kLeader).currentEventOwner == 0);
+        for (int tick = 0; tick < 70; ++tick)
+        {
+            party.Runtime().TickContentUpdate(party.Now());
+        }
+        CHECK_FALSE(party.Session(kLeader).character->currentPrivateArea.has_value());
+        CHECK(party.Player(kLeader).GetCharVar(kImps.progVar) == 10);
+        return;
+    }
+    REQUIRE(finished.succeeded);
+    const std::vector<std::uint16_t> textIds = GameMessageTextIds(finished.clientSends);
+    CHECK(std::count(textIds.begin(), textIds.end(), kUnboundFromDutyText) == 1);
+    party.RequirePublicAtPost(kLeader);
+    party.RequirePublicAtPost(kSecond);
+    CHECK(party.Player(kSecond).GetCharVar(kImps.progVar) == 10);
+    CHECK(party.Player(kSecond).QuestPhase(kImps.questId) == 1);
 }

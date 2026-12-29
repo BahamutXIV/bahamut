@@ -2457,3 +2457,4 @@ INSERT INTO `actor_spawn_locations` VALUES (3446, 1090008, 'Drg0j1_Battle_Entry'
 INSERT INTO `actor_spawn_locations` VALUES (3447, 1060039, 'Jehantel', 154, '', 0, 737.490, 0.120, 1025.730, -1.570, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3448, 1001936, 'Pukno_Poki', 154, '', 0, 1139.020, -25.020, 1012.670, 1.570, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3449, 1090008, 'Brd0j1_Battle_Entry', 154, '', 0, 1540.310, 0.070, 1018.760, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3450, 1090008, 'Mnk0j1_Battle_Entry', 171, '', 0, 1283.360, 256.390, -155.490, 0.000, 0, 0, NULL);

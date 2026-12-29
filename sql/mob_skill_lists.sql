@@ -79,6 +79,10 @@ INSERT INTO `mob_skill_lists` VALUES (97, 23232); -- cloud_of_pestilence
 INSERT INTO `mob_skill_lists` VALUES (98, 23258); -- stellar_flame
 INSERT INTO `mob_skill_lists` VALUES (98, 23260); -- innernova
 
+-- Skill list 99: mnk0j1_runagate_imp. 23117 and 23118 are left out, CALIBRATION.
+INSERT INTO `mob_skill_lists` VALUES (99, 23116); -- impish_incantations
+INSERT INTO `mob_skill_lists` VALUES (99, 23119); -- stardust
+
 -- Skill list 5001
 INSERT INTO `mob_skill_lists` VALUES (5001, 23094); -- level_5_petrify
 INSERT INTO `mob_skill_lists` VALUES (5001, 23095); -- aural_vacuum

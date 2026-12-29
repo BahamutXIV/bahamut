@@ -109,3 +109,6 @@ INSERT INTO `mob_spell_lists` VALUES (7311, 27313); -- thunder
 INSERT INTO `mob_spell_lists` VALUES (96, 28953); -- thunder_ii
 INSERT INTO `mob_spell_lists` VALUES (96, 28978); -- shock
 INSERT INTO `mob_spell_lists` VALUES (96, 29027); -- shock_spikes
+
+-- Spell list 97: mnk0j1_runagate_imp, CALIBRATION.
+INSERT INTO `mob_spell_lists` VALUES (97, 28967); -- frost_ii

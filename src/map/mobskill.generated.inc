@@ -98,7 +98,7 @@ const std::array<MobSkill, 711> kDefinitions = { {
     { 23113U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::WeaponSkill, .scriptName = "" }, "mine_dust" },
     { 23114U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::WeaponSkill, .scriptName = "" }, "cluster_geyser" },
     { 23115U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::WeaponSkill, .scriptName = "" }, "sphere_of_cold" },
-    { 23116U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::WeaponSkill, .scriptName = "" }, "impish_incantations" },
+    { 23116U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::WeaponSkill, .scriptName = "actions/mobskills/impish_incantations" }, "impish_incantations" },
     { 23117U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::WeaponSkill, .scriptName = "" }, "impish_incantations" },
     { 23118U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::WeaponSkill, .scriptName = "" }, "impish_incantations" },
     { 23119U, 0, 1, BattleCommandSpec{ .commandType = BattleCommandType::WeaponSkill, .scriptName = "" }, "stardust" },

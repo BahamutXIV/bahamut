@@ -268,7 +268,10 @@ quest.offers =
 
 quest.sections =
 {
+    -- Below the Thaumaturge offers, whose marker this reminder would otherwise hide.
     {
+        priority = bahamut.questPriority.DEFAULT,
+
         check = function(player, prog)
             return prog == 0
         end,
@@ -276,6 +279,16 @@ quest.sections =
         [bahamut.zone.ULDAH_209] =
         {
             ['Yayake'] = quest:progressEvent('processEventYayake000Follow'),
+        },
+    },
+
+    {
+        check = function(player, prog)
+            return prog == 0
+        end,
+
+        [bahamut.zone.ULDAH_209] =
+        {
             ['Lalai'] = quest:progressEvent('processEventLalai000Follow'),
         },
 

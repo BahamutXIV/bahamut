@@ -169,6 +169,11 @@ Use separate sections when one phase has more than one visible state. Abandon
 handling restores the offer graphic and clears graphics owned by active
 sections.
 
+A matching section hides the offers on the same actor, marker included. An actor
+that passes `allowChoices` to `applySpawnGraphic` lists offers beside held
+quests, so there a section with no marker leaves the offer marker in place. A turn-in section on
+such an actor must declare `onSpawnGraphic`, or an offer marker covers it.
+
 The offer and section marker declared by `onSpawnGraphic` reaches the client
 only through an actor script's `onSpawn`, which calls
 `bahamut.questDispatch.applySpawnGraphic`. The map runtime calls the hook when actors enter the stream in public zones
@@ -206,7 +211,9 @@ actor shows, never whether it streams. An actor in a shared private-area key
 reaches every character in that key. `actor_spawn_quest_gates` keeps a
 quest-owned placement from characters who do not hold the quest. Author the
 gate as the placement's `quest_gate` record in its zone's `spawns.yaml`, beside
-the placement and its optional `replay`. `python -m tools.codegen.build_zone_spawn_seeds`
+the placement and its optional `replay`. `quest_id` takes one quest id or a
+list such as `[110061, 110062]` for a placement several quests share, which is
+visible while the character holds any of them. `python -m tools.codegen.build_zone_spawn_seeds`
 writes the three spawn seeds. See
 [`docs/database/schema.md`](../database/schema.md) and
 [`docs/server/seamless-streaming.md`](../server/seamless-streaming.md).

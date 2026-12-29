@@ -57,6 +57,7 @@ struct TonicRaisePresentation
 {
     std::vector<protocol::SubPacket> recipientSends;
     std::vector<protocol::SubPacket> statusSends;
+    std::vector<protocol::SubPacket> statSends;
 };
 
 } // namespace bahamut::map

@@ -14,12 +14,13 @@
 #include <memory>
 
 // Quest-gated placements: a spawn row bound through actor_spawn_quest_gates
-// streams only while the session holds the quest as an in-progress scenario row.
+// streams only while the session holds one of its quests as an in-progress scenario row.
 
 namespace
 {
 
 constexpr std::uint32_t kGateQuestId   = 111606;
+constexpr std::uint32_t kOtherQuestId  = 111806;
 constexpr std::uint32_t kZoneId        = 166;
 constexpr std::uint32_t kUngatedNumber = 701;
 constexpr std::uint32_t kGatedNumber   = 702;
@@ -56,7 +57,11 @@ bahamut::map::ScriptActorSpawnDefinition MakeRosterActor(
     actor.actorId                                  = bahamut::map::MakeNpcActorId(kZoneId, actorNumber);
     actor.uniqueId                                 = std::move(uniqueId);
     actor.zoneId                                   = kZoneId;
-    actor.requiredQuestId                          = requiredQuestId;
+    actor.requiredQuestIds.clear();
+    if (requiredQuestId != 0)
+    {
+        actor.requiredQuestIds.push_back(requiredQuestId);
+    }
     actor.position.x += offsetX;
     if (inPrivateArea)
     {
@@ -71,9 +76,9 @@ bahamut::map::ScriptActorSpawnDefinition MakeRosterActor(
     return actor;
 }
 
-bahamut::map::CharacterScenarioQuest MakeGateQuestRow()
+bahamut::map::CharacterScenarioQuest MakeGateQuestRow(std::uint32_t questId = kGateQuestId)
 {
-    return { 0, kGateQuestId, "{}", 0, 0 };
+    return { 0, questId, "{}", 0, 0 };
 }
 
 struct GateHarness
@@ -98,19 +103,19 @@ struct GateHarness
                    session->streamedActorIds.end();
     }
 
-    void DropQuest() const
+    void DropQuest(std::uint32_t questId = kGateQuestId) const
     {
         std::erase_if(
             Session()->character->scenarioQuests,
-            [](const bahamut::map::CharacterScenarioQuest& row)
+            [questId](const bahamut::map::CharacterScenarioQuest& row)
             {
-                return row.questId == kGateQuestId;
+                return row.questId == questId;
             });
     }
 
-    void GrantQuest() const
+    void GrantQuest(std::uint32_t questId = kGateQuestId) const
     {
-        Session()->character->scenarioQuests.push_back(MakeGateQuestRow());
+        Session()->character->scenarioQuests.push_back(MakeGateQuestRow(questId));
     }
 };
 
@@ -465,6 +470,60 @@ TEST_CASE("Quest gated actor cannot start talk event", "[map][map-runtime-quest-
     BAHAMUT_REQUIRE(startTalk(false) == 0, "a session without the quest should have the gated actor's talk event released");
 }
 
+TEST_CASE("Two quest placement stays while either quest is held", "[map][map-runtime-quest-gate]")
+{
+    std::vector<bahamut::map::ScriptActorSpawnDefinition> roster = {
+        MakeRosterActor(kGatedNumber, "Gated", kGateQuestId, false),
+    };
+    roster[0].requiredQuestIds.push_back(kOtherQuestId);
+
+    const auto refresh = [](GateHarness& harness)
+    {
+        harness.Session()->pendingActorSpawnHookRefresh = true;
+        const bahamut::map::MapRuntimeResult result     = SendChat(harness);
+        BAHAMUT_REQUIRE(result.Succeeded(), "two-quest chat request should process");
+        return result;
+    };
+
+    for (const std::uint32_t first : { kGateQuestId, kOtherQuestId })
+    {
+        const std::uint32_t second = first == kGateQuestId ? kOtherQuestId : kGateQuestId;
+
+        HarnessOptions options;
+        options.withLuaRuntime               = true;
+        std::unique_ptr<GateHarness> harness = OpenGateSession(options, roster);
+        BAHAMUT_REQUIRE((harness->ready && !harness->Streamed(GatedId())), "two-quest fixture should start without the gated placement");
+
+        harness->GrantQuest(first);
+        BAHAMUT_REQUIRE(ContainsAddActorFromSource(refresh(*harness).clientSends, GatedId()), "either quest alone should stream the placement");
+
+        harness->GrantQuest(second);
+        (void)refresh(*harness);
+        harness->DropQuest(first);
+        BAHAMUT_REQUIRE(!ShipsRemoveActor(refresh(*harness), GatedId()), "losing one quest should keep the placement");
+        BAHAMUT_REQUIRE(harness->Streamed(GatedId()), "the kept placement should stay recorded");
+
+        harness->DropQuest(second);
+        BAHAMUT_REQUIRE(ShipsRemoveActor(refresh(*harness), GatedId()), "losing both quests should remove the placement");
+        BAHAMUT_REQUIRE(!harness->Streamed(GatedId()), "the removed placement should leave the record");
+
+        std::optional<bahamut::protocol::SubPacket> eventStart =
+            BuildEventStartPacket(0x100, 0x100, GatedId(), 0, 0, 1, "talkDefault", { 0x0F });
+        BAHAMUT_REQUIRE(eventStart.has_value(), "two-quest event packet should build");
+        const bahamut::map::MapRuntimeResult talk = ProcessClientPacket(*harness->runtime, *eventStart);
+        BAHAMUT_REQUIRE(std::any_of(talk.clientSends.begin(), talk.clientSends.end(), [](const bahamut::protocol::SubPacket& packet)
+                                    {
+                                        return HasOpcode(packet, bahamut::protocol::MapServerOpcode::EndEvent);
+                                    }),
+                        "a closed two-quest gate should release the talk event");
+        BAHAMUT_REQUIRE(std::none_of(talk.eventStates.begin(), talk.eventStates.end(), [](const bahamut::map::MapRuntimeEventState& state)
+                                     {
+                                         return state.kind == bahamut::map::MapRuntimeEventStateKind::Started;
+                                     }),
+                        "a closed two-quest gate should record no started event");
+    }
+}
+
 TEST_CASE("World manager spawn actor clears placement gate", "[map][map-runtime-quest-gate]")
 {
     std::vector<bahamut::map::ScriptActorSpawnDefinition> roster = {
@@ -523,7 +582,7 @@ TEST_CASE("Production seed gates the Com0g6 Echo rows and leaves the Man0g1 Echo
     std::size_t gatedInZone = 0;
     for (const bahamut::map::ScriptActorSpawnDefinition& actor : definitions)
     {
-        gatedInZone += actor.requiredQuestId != 0 ? 1U : 0U;
+        gatedInZone += actor.requiredQuestIds.empty() ? 0U : 1U;
     }
 
     const auto find = [&definitions](std::string_view uniqueId) -> const bahamut::map::ScriptActorSpawnDefinition*
@@ -543,7 +602,7 @@ TEST_CASE("Production seed gates the Com0g6 Echo rows and leaves the Man0g1 Echo
     BAHAMUT_REQUIRE((lewin != nullptr && cid != nullptr && yda != nullptr), "the Echo placements should exist in the production roster");
 
     // Beyond the Com0g6 pair, the owned roster gates the Com0l6 Limsa Cid, the
-    // seven Com0u6 landing cast rows and the 118 quest-staging rows, 11 of them
+    // seven Com0u6 landing cast rows and the 140 quest-staging rows, 14 of them
     // in Gridania.
     bahamut::map::QueryScriptActors                 repository;
     const bahamut::map::ActorSpawnDefinitionsResult all =
@@ -554,17 +613,18 @@ TEST_CASE("Production seed gates the Com0g6 Echo rows and leaves the Man0g1 Echo
         all.definitions.end(),
         [](const bahamut::map::ScriptActorSpawnDefinition& actor)
         {
-            return actor.requiredQuestId != 0;
+            return !actor.requiredQuestIds.empty();
         }));
 
-    BAHAMUT_REQUIRE((lewin->requiredQuestId == kGateQuestId && cid->requiredQuestId == kGateQuestId), "Com0g6 Lewin and Cid should carry the Com0g6 quest gate");
+    const std::vector<std::uint32_t> echoGate{ kGateQuestId };
+    BAHAMUT_REQUIRE((lewin->requiredQuestIds == echoGate && cid->requiredQuestIds == echoGate), "Com0g6 Lewin and Cid should carry the Com0g6 quest gate");
     BAHAMUT_REQUIRE((lewin->privateAreaName == kPrivateAreaName && lewin->privateAreaLevel == 0 && cid->privateAreaName == kPrivateAreaName && cid->privateAreaLevel == 0 && yda->privateAreaName == kPrivateAreaName && yda->privateAreaLevel == 0), "the gated rows should share the Echo's private-area key");
-    BAHAMUT_REQUIRE((gatedInZone == 13 && gatedEverywhere == 128), "the production seed should gate the two Com0g6 placements, the Com0l6 Limsa Cid, seven Com0u6 and 118 quest-staging rows");
+    BAHAMUT_REQUIRE((gatedInZone == 16 && gatedEverywhere == 150), "the production seed should gate the two Com0g6 placements, the Com0l6 Limsa Cid, seven Com0u6 and 140 quest-staging rows");
     for (const bahamut::map::ScriptActorSpawnDefinition& actor : definitions)
     {
         if (actor.uniqueId.starts_with("Man0g1_") && actor.uniqueId.ends_with("_Echo"))
         {
-            BAHAMUT_REQUIRE(actor.requiredQuestId == 0, "a Man0g1 Echo row should stay ungated");
+            BAHAMUT_REQUIRE(actor.requiredQuestIds.empty(), "a Man0g1 Echo row should stay ungated");
         }
     }
 

@@ -48,17 +48,6 @@ struct FerryRoute
     std::uint16_t     arrivalTextId = 0;
 };
 
-// The deck doors that open for a passenger who comes near and close once none is left.
-struct FerryDeckDoors
-{
-    std::vector<std::string> placements;
-    double                   openRadius         = 0;
-    double                   holdRadius         = 0;
-    double                   verticalTolerance  = 0;
-    std::int64_t             closeDelayMillis   = 0;
-    std::int64_t             scanIntervalMillis = 0;
-};
-
 // Immutable startup projection of scripts/data/ferry.lua. No native route
 // values are supplied as fallback data.
 class FerryCatalog
@@ -70,8 +59,7 @@ public:
         std::uint32_t            steersmanActorClassId,
         std::uint32_t            deckZoneId,
         std::vector<FerryRoute>  routes,
-        std::vector<std::string> visualPlacements = {},
-        FerryDeckDoors           deckDoors        = {});
+        std::vector<std::string> visualPlacements = {});
 
     [[nodiscard]] bool                        Valid() const;
     [[nodiscard]] const FerrySchedule&        Schedule() const noexcept;
@@ -83,9 +71,7 @@ public:
     // The ship whose deck lies on this side of the deck zone's centre line.
     [[nodiscard]] const FerryRoute* RouteForDeckSide(double z) const;
     // True for the dock ship ports and deck route-land objects the ferry animates.
-    [[nodiscard]] bool                  IsVisualPlacement(std::string_view uniqueId) const;
-    [[nodiscard]] const FerryDeckDoors& DeckDoors() const noexcept;
-    [[nodiscard]] bool                  IsDeckDoor(std::string_view uniqueId) const;
+    [[nodiscard]] bool IsVisualPlacement(std::string_view uniqueId) const;
 
 private:
     FerrySchedule            schedule_;
@@ -94,7 +80,6 @@ private:
     std::uint32_t            deckZoneId_            = 0;
     std::vector<FerryRoute>  routes_;
     std::vector<std::string> visualPlacements_;
-    FerryDeckDoors           deckDoors_;
 };
 
 // The first departure a passenger registering at nowSeconds can still board: a

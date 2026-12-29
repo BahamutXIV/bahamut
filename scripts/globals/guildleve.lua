@@ -266,6 +266,11 @@ end
 function bahamut.guildleve.startInPlace(player, thisDirector)
     thisDirector:startGuildleve()
     thisDirector:syncAllInfo()
+    -- The second operand of 50022 is the star count, which the client sheet prints.
+    attentionMessage(player, bahamut.gameMessage.LEVE_ACTIVATED, thisDirector.guildleveId,
+        thisDirector.selectedDifficulty + 1)
+    player:sendGameMessage(getWorldMaster(), bahamut.gameMessage.LEVE_TIME_REMAINING, bahamut.messageType.SYSTEM,
+        getGuildleveData(thisDirector.guildleveId).timeLimit)
     local area = player:getZone():createGuildleveContentArea(player, thisDirector)
     assert(area ~= nil, 'Guildleve field creation failed')
     local areaDirector = area:getContentDirector()

@@ -392,6 +392,8 @@ void ApplyGuildleveCompletionReward(
 
 // Message 50023 is the completion notice and takes the leve id.
 constexpr std::uint16_t kGuildleveCompletedTextId = 50023;
+// Message 50043 reports an obtained objective item: item, quantity, count now and target.
+constexpr std::uint16_t kGuildleveItemObtainedTextId = 50043;
 // Message 50080 announces a member's leve link to the member and the party.
 constexpr std::uint16_t kGuildleveLinkedTextId = 50080;
 // Message 25031 reports the gil a player received.
@@ -400,6 +402,35 @@ constexpr std::uint16_t kGilReceivedTextId = 25031;
 // quality for a unique item already held.
 constexpr std::uint16_t kInventoryFullTextId   = 60022;
 constexpr std::uint16_t kUniqueItemLimitTextId = 40279;
+
+// Visits every connected participant of a leve area other than its owner.
+template <typename Visit>
+void ForEachConnectedHelper(
+    MapSessionContainer& sessions, const MapContentAreaState& area, const std::uint32_t ownerId, const Visit& visit)
+{
+    for (const auto& participant : area.participants)
+    {
+        const auto* member = sessions.GetSession(participant.sessionId);
+        if (member && member->character && !member->isLinkDead && participant.sessionId != ownerId &&
+            member->registrationGeneration == participant.registrationGeneration)
+        {
+            visit(participant.sessionId, member->character->id);
+        }
+    }
+}
+
+// Visits the helpers of the unfinished leve area the owner is running.
+template <typename Visit>
+void ForEachLeveRunHelper(MapSessionContainer& sessions, const MapSession& owner, const Visit& visit)
+{
+    for (const auto& area : owner.contentAreas)
+    {
+        if (!area.isFinished && area.guildleveDirectorActorId != 0)
+        {
+            ForEachConnectedHelper(sessions, area, owner.sessionId, visit);
+        }
+    }
+}
 
 } // namespace
 
@@ -503,6 +534,75 @@ void MapRuntime::TickGuildleveTrackerRefresh(const std::uint64_t nowMillis)
             }
         }
     }
+}
+
+bool MapRuntime::ApplyLuaSendGuildleveLine(
+    MapRuntimeResult&          result,
+    const MapLuaRuntimeStatus& status,
+    const MapLuaRuntimeAction& action)
+{
+    const MapSession* owner = sessions_.GetSession(status.sessionId);
+    if (owner == nullptr || !owner->character)
+    {
+        SetLuaActionFailure(result, status, "missing Guildleve line owner");
+        return false;
+    }
+    std::vector<std::uint8_t> params;
+    protocol::game::support::AppendLuaEnd(params);
+    const auto lineFor = [&](const std::uint32_t sessionId, const std::uint32_t characterId)
+    {
+        return SendGameMessage(sessionId, characterId, kWorldMasterActorId, action.textId, protocol::map::kMessageTypeSystem, params);
+    };
+    if (!AppendLuaActionResult(result, status, lineFor(status.sessionId, owner->character->id), "SendGuildleveLine"))
+    {
+        return false;
+    }
+    // CALIBRATION: like the completion notice, every connected area participant gets the line.
+    ForEachLeveRunHelper(sessions_, *owner, [&](const std::uint32_t sessionId, const std::uint32_t characterId)
+                         {
+                             AppendPendingSessionSends(sessionId, lineFor(sessionId, characterId).clientSends);
+                         });
+    return true;
+}
+
+bool MapRuntime::ApplyLuaSendGuildleveAttention(
+    MapRuntimeResult&          result,
+    const MapLuaRuntimeStatus& status,
+    const MapLuaRuntimeAction& action)
+{
+    const MapSession* owner = sessions_.GetSession(status.sessionId);
+    if (owner == nullptr || !owner->character)
+    {
+        SetLuaActionFailure(result, status, "missing Guildleve attention owner");
+        return false;
+    }
+    std::array<MapLuaRuntimeActionArgument, 5> toast{};
+    toast[0].type        = MapLuaRuntimeActionArgumentType::String;
+    toast[0].stringValue = "attention";
+    toast[1].type        = MapLuaRuntimeActionArgumentType::ActorId;
+    toast[1].actorId     = kWorldMasterActorId;
+    toast[2].type        = MapLuaRuntimeActionArgumentType::String;
+    toast[3].type        = MapLuaRuntimeActionArgumentType::Number;
+    toast[3].numberValue = static_cast<double>(action.textId);
+    toast[4].type        = MapLuaRuntimeActionArgumentType::Number;
+    toast[4].numberValue = static_cast<double>(action.quantity);
+    const auto banner    = runtime_detail::EncodeLuaRuntimeActionParams(toast);
+    if (!banner)
+    {
+        SetLuaActionFailure(result, status, "failed to encode Guildleve attention");
+        return false;
+    }
+    // Each participant's packet carries that participant's own character id.
+    if (!AppendLuaActionResult(result, status, SendUserData(status.sessionId, *banner), "SendGuildleveAttention"))
+    {
+        return false;
+    }
+    // CALIBRATION: every connected area participant gets the toast.
+    ForEachLeveRunHelper(sessions_, *owner, [&](const std::uint32_t sessionId, const std::uint32_t)
+                         {
+                             AppendPendingSessionSends(sessionId, SendUserData(sessionId, *banner).clientSends);
+                         });
+    return true;
 }
 
 bool MapRuntime::JoinLeaderGuildleve(MapSession& member, const bool checkOnly)
@@ -758,6 +858,7 @@ void MapRuntime::PayGuildleveHelperShare(MapContentAreaState& area, const MapDir
     status.characterId       = member.character->id;
     MapLuaRuntimeAction action;
     action.expAmount            = reward.exp;
+    action.expReward            = true;
     InventorySaveResult outcome = InventorySaveResult::NotSaved;
     MapRuntimeResult    paid;
     if (!ApplyLuaPlayerAddExp(paid, status, action, operations, &outcome) || outcome != InventorySaveResult::Saved)
@@ -2630,6 +2731,7 @@ MapLuaGuildleveRewardHandler MapRuntime::MakeGuildleveRewardHandlerForSession(
         status.characterId       = actorId;
         MapLuaRuntimeAction action;
         action.expAmount                            = quote.rewardExp;
+        action.expReward                            = true;
         InventorySaveResult              resultCode = InventorySaveResult::NotSaved;
         MapRuntimeResult                 claimed;
         std::vector<protocol::SubPacket> inventorySends;
@@ -3316,6 +3418,50 @@ bool MapRuntime::TryAcquireGuildleveRosterItem(
         }
         sends.insert(sends.end(), std::make_move_iterator(properties.clientSends.begin()), std::make_move_iterator(properties.clientSends.end()));
     }
+    // A mixed roster counts kills on this aim, so it has no item count to report.
+    if (!mixed)
+    {
+        const std::array<std::uint32_t, 4>         counts{ request.output.itemId, request.output.quantity, savedRow->aimCurrent[*aimSlot], savedRow->aimTargets[*aimSlot] };
+        std::vector<std::uint8_t>                  params;
+        std::array<MapLuaRuntimeActionArgument, 8> toast{};
+        toast[0].type        = MapLuaRuntimeActionArgumentType::String;
+        toast[0].stringValue = "attention";
+        toast[1].type        = MapLuaRuntimeActionArgumentType::ActorId;
+        toast[1].actorId     = kWorldMasterActorId;
+        toast[2].type        = MapLuaRuntimeActionArgumentType::String;
+        toast[3].type        = MapLuaRuntimeActionArgumentType::Number;
+        toast[3].numberValue = static_cast<double>(kGuildleveItemObtainedTextId);
+        for (std::size_t index = 0; index < counts.size(); ++index)
+        {
+            toast[4 + index].type        = MapLuaRuntimeActionArgumentType::Number;
+            toast[4 + index].numberValue = static_cast<double>(counts[index]);
+            protocol::game::support::AppendLuaInt32(params, static_cast<std::int32_t>(counts[index]));
+        }
+        protocol::game::support::AppendLuaEnd(params);
+        const auto banner    = runtime_detail::EncodeLuaRuntimeActionParams(toast);
+        const auto noticeFor = [&](const std::uint32_t sessionId, const std::uint32_t characterId)
+        {
+            std::vector<protocol::SubPacket> notice;
+            if (auto packet = banner ? protocol::map::BuildUserDataPacket(characterId, *banner) : std::nullopt)
+            {
+                notice.push_back(std::move(*packet));
+            }
+            auto line = SendGameMessage(sessionId, characterId, kWorldMasterActorId, kGuildleveItemObtainedTextId, protocol::map::kMessageTypeSystem, params);
+            notice.insert(notice.end(), std::make_move_iterator(line.clientSends.begin()), std::make_move_iterator(line.clientSends.end()));
+            return notice;
+        };
+        auto ownerNotice = noticeFor(ownerId, session.character->id);
+        sends.insert(sends.end(), std::make_move_iterator(ownerNotice.begin()), std::make_move_iterator(ownerNotice.end()));
+        for (const auto& participant : area.participants)
+        {
+            const auto* other = sessions_.GetSession(participant.sessionId);
+            if (other && other->character && !other->isLinkDead && participant.sessionId != ownerId &&
+                other->registrationGeneration == participant.registrationGeneration)
+            {
+                AppendPendingSessionSends(participant.sessionId, noticeFor(participant.sessionId, other->character->id));
+            }
+        }
+    }
     clientSends.insert(clientSends.end(), std::make_move_iterator(sends.begin()), std::make_move_iterator(sends.end()));
     member.guildleveItemPending          = false;
     member.guildleveItemUnknown          = false;
@@ -3983,16 +4129,10 @@ bool MapRuntime::SaveGuildleveTerminal(
             {
                 continue;
             }
-            for (const auto& participant : area.participants)
-            {
-                const auto* member = sessions_.GetSession(participant.sessionId);
-                if (!member || !member->character || member->isLinkDead || participant.sessionId == ownerId ||
-                    member->registrationGeneration != participant.registrationGeneration)
-                {
-                    continue;
-                }
-                AppendPendingSessionSends(participant.sessionId, noticeFor(participant.sessionId, member->character->id));
-            }
+            ForEachConnectedHelper(sessions_, area, ownerId, [&](const std::uint32_t sessionId, const std::uint32_t characterId)
+                                   {
+                                       AppendPendingSessionSends(sessionId, noticeFor(sessionId, characterId));
+                                   });
         }
         live.signal = 0xFF;
         for (const auto& [target, value] : BuildGuildleveSignalGroups(live))

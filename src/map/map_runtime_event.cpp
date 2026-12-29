@@ -3011,7 +3011,7 @@ void MapRuntime::TickEventCoroutines(const std::uint64_t nowMillis)
     {
         nextAirshipJourneyTickMillis_ = nowMillis + 1000;
     }
-    Movement().TickFerryDoors(static_cast<std::int64_t>(nowMillis));
+    Movement().TickApproachDoors(static_cast<std::int64_t>(nowMillis));
     std::vector<std::uint32_t> recovering;
     for (const auto& [characterId, reload] : Inventory().synthesisReloads_)
     {

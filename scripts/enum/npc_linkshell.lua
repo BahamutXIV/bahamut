@@ -20,6 +20,7 @@ bahamut.npcLinkshell =
     STILLGLADE_FANE              = 16,
     AMAJINA_SONS_MINERAL_CONCERN = 25,
     CURIOUS_GORGE                = 28,
+    PROFESSOR_ERIK               = 29,
     LALAI_THE_ABJECT             = 31,
 }
 

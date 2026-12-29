@@ -71,7 +71,11 @@ quest.phases =
 {
     [0] =
     {
-        enpcs = { { enpc = bahamut.enpcClass.WAEKBYRT, icon = bahamut.questIcon.MAP } },
+        enpcs =
+        {
+            { enpc = bahamut.enpcClass.WAEKBYRT, icon = bahamut.questIcon.MAP },
+            bahamut.enpcClass.GAGARUNA,
+        },
         markers = { bahamut.journalMarker.hereThereBePirates.WAEKBYRT },
     },
 

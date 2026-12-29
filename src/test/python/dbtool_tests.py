@@ -2152,6 +2152,150 @@ class DbToolTests(unittest.TestCase):
         for scene, _ in module.ROWS:
             self.assertIn(module.CONDITIONS % scene, sql)
 
+    def test_interaction_circle_migration_updates_only_stale_rows(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "045_interaction_circles.py"
+        )
+
+        class _Cursor:
+            def __init__(self) -> None:
+                # 1280065 is absent and stays absent.
+                self.rows = {
+                    class_id: "{}"
+                    for class_ids, _ in module.ROWS
+                    for class_id in class_ids
+                    if class_id != 1280065
+                }
+                self.row = None
+                self.updates = 0
+
+            def execute(self, query: str, params=()) -> None:
+                if query.startswith("UPDATE"):
+                    self.rows[params[1]] = params[0]
+                    self.updates += 1
+                elif query.startswith("SELECT event_conditions"):
+                    value = self.rows.get(params[0])
+                    self.row = None if value is None else (value,)
+                else:
+                    self.row = (1,)
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertEqual(cursor.updates, 12)
+
+        # The migrated values are the fresh seed's.
+        sql = (REPO_ROOT / "sql" / "actor_class.sql").read_text(encoding="utf-8")
+        for name, class_ids, conditions in (
+            ("RADIUS_10", module.AETHERYTE_IDS, module.AETHERYTE_CONDITIONS),
+            ("RADIUS_3_HEIGHT_30", module.MINING_IDS, module.MINING_CONDITIONS),
+            ("RADIUS_3_HEIGHT_10", module.CHILD_IDS, module.CHILD_CONDITIONS),
+        ):
+            variable = f"@TALK_NOTICE_PUSH_COMMAND_{name}"
+            self.assertIn(f"SET {variable} = '{conditions}';", sql)
+            for class_id in class_ids:
+                self.assertRegex(
+                    sql,
+                    rf"INSERT INTO actor_class VALUES \({class_id}, [^)]*{variable}\);",
+                )
+
+    def test_bard_unlock_migration_applies_once_to_an_old_database(self) -> None:
+        import sqlite3
+
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "042_bard_unlock_quest_rows.py"
+        )
+        database = sqlite3.connect(":memory:")
+        self.addCleanup(database.close)
+        database.executescript(
+            "CREATE TABLE actor_class (id INTEGER PRIMARY KEY, class_path, "
+            "display_name_id, property_flags, event_conditions);"
+            "CREATE TABLE actor_spawn_locations (id INTEGER PRIMARY KEY, "
+            "actor_class_id, unique_id, zone_id, private_area_name, "
+            "private_area_level, position_x, position_y, position_z, rotation, "
+            "actor_state, animation_id, custom_display_name);"
+            "CREATE TABLE actor_spawn_quest_gates (spawn_location_id PRIMARY KEY, "
+            "quest_id);"
+            "CREATE TABLE zone_private_areas (id INTEGER PRIMARY KEY, "
+            "parent_zone_id, class_path, private_area_name, private_area_type, "
+            "day_music, night_music, battle_music);"
+            "INSERT INTO actor_class VALUES (1060039, '', 1200133, 0, NULL);"
+            "INSERT INTO actor_class VALUES (1001936, '', 2480005, 0, NULL);"
+        )
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.cursor = database.cursor()
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if "information_schema" in query:
+                    self.row = (1,)
+                    return
+                self.cursor.execute(query, params)
+                self.row = self.cursor.fetchone()
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+
+        spawns = database.execute(
+            "SELECT actor_class_id, unique_id, position_x, position_y, position_z, "
+            "rotation FROM actor_spawn_locations ORDER BY id"
+        ).fetchall()
+        self.assertEqual(spawns, list(module.PLACEMENTS))
+        self.assertEqual(
+            database.execute("SELECT quest_id FROM actor_spawn_quest_gates").fetchall(),
+            [(111301,)],
+        )
+        self.assertEqual(
+            database.execute("SELECT COUNT(*) FROM zone_private_areas").fetchone(),
+            (1,),
+        )
+
+        # The migrated values are the fresh seed's.
+        classes = (REPO_ROOT / "sql" / "actor_class.sql").read_text(encoding="utf-8")
+        for definition in (
+            f"SET @POPULACE_STANDARD = '{module.CLASS_PATH}';",
+            f"SET @NPC_PROPERTY_FLAGS = {module.PROPERTY_FLAGS};",
+            f"SET @TALK_NOTICE_CONDITIONS = '{module.EVENT_CONDITIONS}';",
+        ):
+            self.assertIn(definition, classes)
+        filled = (module.CLASS_PATH, module.PROPERTY_FLAGS, module.EVENT_CONDITIONS)
+        self.assertEqual(
+            database.execute(
+                "SELECT class_path, property_flags, event_conditions FROM actor_class"
+            ).fetchall(),
+            [filled, filled],
+        )
+        for class_id in module.CLASS_IDS:
+            self.assertIn(f"({class_id}, @POPULACE_STANDARD, ", classes)
+        spawn_sql = (REPO_ROOT / "sql" / "actor_spawn_locations.sql").read_text(
+            encoding="utf-8"
+        )
+        for class_id, unique_id, x, y, z, rotation in module.PLACEMENTS:
+            self.assertIn(
+                f"{class_id}, '{unique_id}', 154, '', 0, "
+                f"{x:.3f}, {y:.3f}, {z:.3f}, {rotation:.3f}",
+                spawn_sql,
+            )
+        areas = (REPO_ROOT / "sql" / "zone_private_areas.sql").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("'SimpleContentBrd0j101', 1, 52, 52, 13", areas)
+
     def test_warrior_unlock_migration_applies_once_to_an_old_database(self) -> None:
         import sqlite3
 
@@ -2301,6 +2445,411 @@ class DbToolTests(unittest.TestCase):
         )
         self.assertEqual(
             database.execute("SELECT base_potency FROM actions").fetchone()[0], 120
+        )
+
+    def test_approach_door_migration_matches_the_seeds_and_runs_once(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "044_approach_door_rows.py"
+        )
+        spawn_sql = REPO_ROOT / "sql" / "actor_spawn_locations.sql"
+        replay_sql = REPO_ROOT / "sql" / "spawn_actor_replays.sql"
+        doors = {
+            f"{prefix}{instance}": (zone_id, layout, instance)
+            for zone_id, layout, prefix, instances in module.GROUPS
+            for instance in instances
+        }
+        self.assertEqual(len(doors), 79)
+        seeds = {
+            int(row[0]): row
+            for row in self.SeedRows(spawn_sql, "actor_spawn_locations")
+        }
+        replays = {
+            int(row[0]): tuple(int(value) for value in row[1:])
+            for row in self.SeedRows(replay_sql, "spawn_actor_replays")
+        }
+        door_ids = {
+            spawn_id: doors[row[2].strip("'")]
+            for spawn_id, row in seeds.items()
+            if row[2].strip("'") in doors
+        }
+        self.assertEqual(len(door_ids), 79)
+        for spawn_id, (zone_id, layout, instance) in door_ids.items():
+            self.assertEqual(int(seeds[spawn_id][1]), 5900004, spawn_id)
+            self.assertEqual(int(seeds[spawn_id][3]), zone_id, spawn_id)
+            self.assertEqual(replays[spawn_id], (1, layout, instance, 0), spawn_id)
+
+        database = sqlite3.connect(":memory:")
+        self.addCleanup(database.close)
+        database.executescript(
+            "CREATE TABLE actor_spawn_locations (id INTEGER PRIMARY KEY, "
+            "actor_class_id, unique_id, zone_id, private_area_name, "
+            "private_area_level, position_y);"
+            "CREATE TABLE spawn_actor_replays (spawn_location_id INTEGER PRIMARY KEY, "
+            "replay_kind, map_obj_layout, map_obj_instance, opening_active_target);"
+        )
+        for spawn_id, (zone_id, layout, instance) in door_ids.items():
+            row = seeds[spawn_id]
+            height = float(row[7]) - (2.1 if zone_id == 137 else 0.0)
+            database.execute(
+                "INSERT INTO actor_spawn_locations VALUES (?, 5900015, ?, ?, '', 0, ?)",
+                (spawn_id, row[2].strip("'"), zone_id, height),
+            )
+            # Some old rows already carry a seven-value pair.
+            if zone_id == 157:
+                database.execute(
+                    "INSERT INTO spawn_actor_replays VALUES (?, 3, ?, ?, 0)",
+                    (spawn_id, layout, instance),
+                )
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.cursor = database.cursor()
+
+            def execute(self, query: str, params=()) -> None:
+                if "information_schema" in query:
+                    query, params = "SELECT 1", ()
+                self.cursor.execute(query, params)
+
+            def fetchone(self):
+                return self.cursor.fetchone()
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+
+        migrated = database.execute(
+            "SELECT s.id, s.actor_class_id, s.position_y, r.replay_kind, "
+            "r.map_obj_layout, r.map_obj_instance, r.opening_active_target "
+            "FROM actor_spawn_locations s JOIN spawn_actor_replays r "
+            "ON r.spawn_location_id = s.id"
+        ).fetchall()
+        self.assertEqual(len(migrated), 79)
+        for spawn_id, class_id, height, *replay in migrated:
+            self.assertEqual(class_id, 5900004, spawn_id)
+            self.assertAlmostEqual(height, float(seeds[spawn_id][7]), 3)
+            self.assertEqual(tuple(replay), replays[spawn_id], spawn_id)
+
+    def test_paladin_unlock_migration_applies_once_to_an_old_database(self) -> None:
+        import sqlite3
+
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "038_paladin_unlock_quest_rows.py"
+        )
+        database = sqlite3.connect(":memory:")
+        self.addCleanup(database.close)
+        database.executescript(
+            "CREATE TABLE actor_spawn_locations (id INTEGER PRIMARY KEY, "
+            "actor_class_id, unique_id, zone_id, private_area_name, "
+            "private_area_level, position_x, position_y, position_z, rotation, "
+            "actor_state, animation_id, custom_display_name);"
+            "CREATE TABLE actor_spawn_quest_gates (spawn_location_id PRIMARY KEY, "
+            "quest_id);"
+            "CREATE TABLE zone_private_areas (id INTEGER PRIMARY KEY, "
+            "parent_zone_id, class_path, private_area_name, private_area_type, "
+            "day_music, night_music, battle_music);"
+            "CREATE TABLE mob_skill_lists (skill_list_id, skill_id, "
+            "PRIMARY KEY (skill_list_id, skill_id));"
+        )
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.cursor = database.cursor()
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if "information_schema" in query:
+                    self.row = (1,)
+                    return
+                self.cursor.execute(query, params)
+                self.row = self.cursor.fetchone()
+
+            def fetchone(self):
+                return self.row
+
+        def rows() -> list:
+            return [
+                database.execute(f"SELECT * FROM {table} ORDER BY 1, 2").fetchall()
+                for table in module.TABLES
+            ]
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        applied = rows()
+        module.migrate(cursor, None)
+        self.assertEqual(rows(), applied)
+
+        self.assertEqual(
+            database.execute(
+                "SELECT unique_id, position_x, position_y, position_z, rotation "
+                "FROM actor_spawn_locations"
+            ).fetchall(),
+            [(module.ENTRY_UNIQUE_ID, *module.ENTRY_POSITION)],
+        )
+        self.assertEqual(
+            database.execute("SELECT quest_id FROM actor_spawn_quest_gates").fetchall(),
+            [(111281,)],
+        )
+        self.assertEqual(
+            database.execute("SELECT COUNT(*) FROM zone_private_areas").fetchone(),
+            (1,),
+        )
+        self.assertEqual(
+            database.execute(
+                "SELECT skill_list_id, skill_id FROM mob_skill_lists ORDER BY 1, 2"
+            ).fetchall(),
+            [(97, 23232), (98, 23258), (98, 23260)],
+        )
+
+        # The migrated values are the fresh seed's.
+        seeds = {
+            "actor_spawn_locations": "1090008, 'Pld0j1_Battle_Entry', 172, '', 0, "
+            "-1800.800, 72.259, 0.820, 0.000",
+            "zone_private_areas": "'SimpleContentPld0j101', 1, 68, 68, 25",
+            "mob_skill_lists": "(98, 23260)",
+        }
+        for table, fragment in seeds.items():
+            sql = (REPO_ROOT / "sql" / f"{table}.sql").read_text(encoding="utf-8")
+            self.assertIn(fragment, sql, table)
+
+    def test_class_quest_placement_migration_widens_the_gate_key_first(self) -> None:
+        import sqlite3
+
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "048_class_quest_placements.py"
+        )
+        database = sqlite3.connect(":memory:")
+        self.addCleanup(database.close)
+        database.executescript(
+            "CREATE TABLE actor_spawn_locations (id INTEGER PRIMARY KEY, "
+            "actor_class_id, unique_id COLLATE NOCASE, zone_id, "
+            "private_area_name, private_area_level, position_x, position_y, "
+            "position_z, rotation, actor_state, animation_id, custom_display_name);"
+            "CREATE TABLE actor_spawn_quest_gates (spawn_location_id PRIMARY KEY, "
+            "quest_id);"
+            "CREATE TABLE actor_class (id INTEGER PRIMARY KEY, event_conditions);"
+            "INSERT INTO actor_class VALUES (1000370, NULL);"
+        )
+        # One row already present under another id and without its gate.
+        database.execute(
+            "INSERT INTO actor_spawn_locations VALUES (9000, 1000587, 'keelty', "
+            "206, '', 0, 261.380, 14.000, -1264.700, 0.000, 0, 0, NULL)"
+        )
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.cursor = database.cursor()
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if "information_schema.tables" in query:
+                    self.row = (1,)
+                    return
+                if "information_schema.statistics" in query:
+                    columns = database.execute(f"PRAGMA table_info({params[0]})")
+                    self.row = (sum(1 for column in columns if column[5]),)
+                    return
+                if query.startswith("ALTER TABLE"):
+                    database.executescript(
+                        "ALTER TABLE actor_spawn_quest_gates RENAME TO old_gates;"
+                        "CREATE TABLE actor_spawn_quest_gates (spawn_location_id, "
+                        "quest_id, PRIMARY KEY (spawn_location_id, quest_id));"
+                        "INSERT INTO actor_spawn_quest_gates "
+                        "SELECT * FROM old_gates;"
+                        "DROP TABLE old_gates;"
+                    )
+                    return
+                self.cursor.execute(query, params)
+                self.row = self.cursor.fetchone()
+
+            def fetchone(self):
+                return self.row
+
+        def rows() -> list:
+            return [
+                database.execute(f"SELECT * FROM {table} ORDER BY 1, 2").fetchall()
+                for table in module.TABLES
+            ]
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        applied = rows()
+        module.migrate(cursor, None)
+        self.assertEqual(rows(), applied)
+
+        spawns, gates, classes = applied
+        self.assertEqual(classes, [(1000370, module.TALKER_CONDITIONS)])
+        self.assertEqual((len(spawns), len(gates)), (19, 22))
+        self.assertEqual(
+            [quest_id for spawn_id, quest_id in gates if spawn_id == 9000],
+            [110160, 110161, 110162],
+        )
+
+        # The migrated values are the fresh seed's.
+        seed_sql = (REPO_ROOT / "sql" / "actor_spawn_locations.sql").read_text(
+            encoding="utf-8"
+        )
+        gate_sql = (REPO_ROOT / "sql" / "actor_spawn_quest_gates.sql").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("PRIMARY KEY (`spawn_location_id`, `quest_id`)", gate_sql)
+        class_sql = (REPO_ROOT / "sql" / "actor_class.sql").read_text(encoding="utf-8")
+        self.assertIn(
+            f"TALK_NOTICE_CONDITIONS = '{module.TALKER_CONDITIONS}'", class_sql
+        )
+        for row in module.ROWS:
+            class_id, unique_id, zone_id, area, level, position, quest_ids = row
+            values = ", ".join(f"{value:.3f}" for value in position)
+            match = re.search(
+                rf"\((\d+), {class_id}, '{unique_id}', {zone_id}, '{area}', "
+                rf"{level}, ([^)]*?), 0, 0, NULL\)",
+                seed_sql,
+            )
+            self.assertIsNotNone(match, unique_id)
+            seeded = ", ".join(f"{float(v):.3f}" for v in match[2].split(", "))
+            self.assertEqual(seeded, values, unique_id)
+            for quest_id in quest_ids:
+                self.assertIn(f"({match[1]}, {quest_id});", gate_sql, unique_id)
+
+    def test_dragoon_unlock_migration_applies_once_to_an_old_database(self) -> None:
+        import sqlite3
+
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "039_dragoon_unlock_quest_rows.py"
+        )
+        database = sqlite3.connect(":memory:")
+        self.addCleanup(database.close)
+        database.executescript(
+            "CREATE TABLE actor_spawn_locations (id INTEGER PRIMARY KEY, "
+            "actor_class_id, unique_id, zone_id, private_area_name, "
+            "private_area_level, position_x, position_y, position_z, rotation, "
+            "actor_state, animation_id, custom_display_name);"
+            "CREATE TABLE actor_spawn_quest_gates (spawn_location_id PRIMARY KEY, "
+            "quest_id);"
+            "CREATE TABLE zone_private_areas (id INTEGER PRIMARY KEY, "
+            "parent_zone_id, class_path, private_area_name, private_area_type, "
+            "day_music, night_music, battle_music);"
+        )
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.cursor = database.cursor()
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if "information_schema" in query:
+                    self.row = (1,)
+                    return
+                self.cursor.execute(query, params)
+                self.row = self.cursor.fetchone()
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        changes = database.total_changes
+        module.migrate(cursor, None)
+        self.assertEqual(database.total_changes, changes)
+
+        self.assertEqual(
+            database.execute(
+                "SELECT unique_id, position_x, position_y, position_z, rotation "
+                "FROM actor_spawn_locations"
+            ).fetchall(),
+            [(module.ENTRY_UNIQUE_ID, *module.ENTRY_POSITION)],
+        )
+        self.assertEqual(
+            database.execute("SELECT quest_id FROM actor_spawn_quest_gates").fetchall(),
+            [(111321,)],
+        )
+        self.assertEqual(
+            database.execute("SELECT COUNT(*) FROM zone_private_areas").fetchone(),
+            (1,),
+        )
+
+        # The migrated values are the fresh seed's.
+        seeds = {
+            "actor_spawn_locations": "'Drg0j1_Battle_Entry', 151, '', 0, "
+            "1483.930, 15.500, -895.230, 0.000",
+            "zone_private_areas": "'SimpleContentDrg0j101', 1, 52, 52, 13",
+        }
+        for table, fragment in seeds.items():
+            sql = (REPO_ROOT / "sql" / f"{table}.sql").read_text(encoding="utf-8")
+            self.assertIn(fragment, sql, table)
+
+    def test_monk_unlock_migration_applies_once_to_an_old_database(self) -> None:
+        import sqlite3
+
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "040_monk_unlock_quest_rows.py"
+        )
+        database = sqlite3.connect(":memory:")
+        self.addCleanup(database.close)
+        database.executescript(
+            "CREATE TABLE actor_spawn_locations (id INTEGER PRIMARY KEY, "
+            "actor_class_id, unique_id, zone_id, private_area_name, "
+            "private_area_level, position_x, position_y, position_z, rotation, "
+            "actor_state, animation_id, custom_display_name);"
+            "CREATE TABLE actor_spawn_quest_gates (spawn_location_id PRIMARY KEY, "
+            "quest_id);"
+            "CREATE TABLE zone_private_areas (id INTEGER PRIMARY KEY, "
+            "parent_zone_id, class_path, private_area_name, private_area_type, "
+            "day_music, night_music, battle_music);"
+            "CREATE TABLE mob_skill_lists (skill_list_id, skill_id, "
+            "PRIMARY KEY (skill_list_id, skill_id));"
+            "CREATE TABLE mob_spell_lists (spell_list_id, spell_id, "
+            "PRIMARY KEY (spell_list_id, spell_id));"
+        )
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.cursor = database.cursor()
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if "information_schema" in query:
+                    self.row = (1,)
+                    return
+                self.cursor.execute(query, params)
+                self.row = self.cursor.fetchone()
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+
+        def count(table: str) -> int:
+            return database.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+
+        self.assertEqual(
+            [
+                count(table)
+                for table in (
+                    "actor_spawn_locations",
+                    "actor_spawn_quest_gates",
+                    "zone_private_areas",
+                    "mob_skill_lists",
+                    "mob_spell_lists",
+                )
+            ],
+            [1, 1, 1, 2, 1],
         )
 
     def test_discover_migration_files_missing_dir_returns_empty(self) -> None:
@@ -3134,6 +3683,31 @@ class DbToolTests(unittest.TestCase):
             dict(database.execute("SELECT * FROM status_effects")),
             {223193: 8, 223194: 7, 230001: 1},
         )
+
+    def test_magic_evasion_down_flag_migration_matches_the_seeds(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "046_magic_evasion_down_esuna.py"
+        )
+        statuses = (REPO_ROOT / "sql" / "status_effects.sql").read_text(
+            encoding="utf-8"
+        )
+        row = re.search(r"VALUES \(223243, '[^']+', (\d+),", statuses)
+        self.assertEqual(int(row.group(1)), 21)
+        self.assertEqual(module.STATUS_FLAGS, ((223243, 9, 21),))
+
+        for before, after in ((9, 21), (7, 7)):
+            database = sqlite3.connect(":memory:")
+            database.execute("CREATE TABLE status_effects (id INTEGER, flags INTEGER)")
+            database.execute("INSERT INTO status_effects VALUES (223243, ?)", (before,))
+            cursor = database.cursor()
+
+            self.assertEqual(module.needs_to_run(cursor), before == 9)
+            module.migrate(cursor, None)
+            self.assertFalse(module.needs_to_run(cursor))
+            self.assertEqual(
+                database.execute("SELECT * FROM status_effects").fetchall(),
+                [(223243, after)],
+            )
 
     def test_cone_angle_migration_matches_the_seeds(self) -> None:
         module = dbtool.LoadMigrationModule(

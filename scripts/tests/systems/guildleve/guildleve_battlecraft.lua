@@ -21,7 +21,7 @@ describe('guildleve battlecraft content', function()
 
     -- A world with spawned mobs. A defeated or despawned mob leaves getMobs.
     local function newRun(data, spawnIds, markerIds)
-        local world = { mobs = {}, order = {}, messages = {}, markers = {}, despawned = {}, signals = {}, points = {}, nextActor = 1000 }
+        local world = { mobs = {}, order = {}, messages = {}, operands = {}, toasts = {}, markers = {}, despawned = {}, signals = {}, points = {}, nextActor = 1000 }
         local function newMob(id, hostile)
             world.nextActor = world.nextActor + 1
             local mob =
@@ -130,6 +130,9 @@ describe('guildleve battlecraft content', function()
             getGuildleveDirector = function() return guildleve end,
             getServerTime = function() return 10 end,
             addDirector = function() end,
+            sendGuildleveAttention = function(_self, textId, operand)
+                world.toasts[#world.toasts + 1] = { textId, operand }
+            end,
         }
         local members, grouped = {}, 0
         local director =
@@ -161,9 +164,11 @@ describe('guildleve battlecraft content', function()
 
                 return allies
             end,
-            sendGameMessage = function(_self, _owner, messageId)
+            sendGameMessage = function(_self, _owner, messageId, _messageType, operand)
                 world.messages[#world.messages + 1] = messageId
+                world.operands[messageId] = operand
             end,
+            getPlayers = function() return { player } end,
             -- An examined point is a populace actor outside the battle roster.
             spawnActor = function(_self, classId, name, x, y, z)
                 world.nextActor = world.nextActor + 1
@@ -985,6 +990,9 @@ describe('guildleve battlecraft content', function()
             run.update(1)
             assert(run.world.mobs[31] ~= nil and #run.guildleve.credits == 0)
             assert(count(run.world.messages, SEARCH_FAILS) == 1 and count(run.world.messages, CREATURE_APPEARS) == 1)
+            assert(run.world.operands[CREATURE_APPEARS] == 1, 'the line carries the creature count')
+            assert(#run.world.toasts == 1 and run.world.toasts[1][1] == CREATURE_APPEARS and
+                run.world.toasts[1][2] == 1)
             run.update(2)
             assert(#run.world.points == 2)
             run.kill(31)

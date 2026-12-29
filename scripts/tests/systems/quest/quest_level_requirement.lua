@@ -246,6 +246,88 @@ describe('Quest:meetsLevelRequirement eligibility matrix', function()
         assert(meets(30, 15, bahamut.classId.PUG) == false, 'the Thaumaturge must be the active class')
     end)
 
+    it('the Monk unlock needs Pugilist 30 and Lancer 15 as a Pugilist', function()
+        local quest = Quest:new(bahamut.quest.job.monk.BROTHER_FROM_ANOTHER_MOTHER)
+        local function meets(pugilist, lancer, active)
+            local levels = { [bahamut.classId.PUG] = pugilist, [bahamut.classId.LNC] = lancer }
+            return quest:meetsLevelRequirement(makePlayer(
+                {
+                    getClassLevel = function(_, classId) return levels[classId or active or bahamut.classId.PUG] or 0 end,
+                    getClass = function() return active or bahamut.classId.PUG end,
+                }))
+        end
+
+        assert(meets(30, 15) == true)
+        assert(meets(29, 15) == false, 'Pugilist 29 is too low')
+        assert(meets(30, 14) == false, 'Lancer 14 is too low')
+        assert(meets(30, 15, bahamut.classId.LNC) == false, 'the Pugilist must be the active class')
+    end)
+
+    it('the Bard unlock promotes its Conjurer level', function()
+        local row = bahamut.quest._levelReqById[bahamut.quest.job.bard.A_SONG_OF_BARDS_AND_BOWMEN]
+        assert(row.level == 30 and row.eligibility.classId == bahamut.classId.ARC and
+            row.eligibility.secondaryClassId == bahamut.classId.CNJ and row.eligibility.secondaryLevel == 15,
+            'quest 111301 should need Archer 30 and Conjurer 15')
+    end)
+
+    it('the Paladin unlock needs an active Gladiator 30 with Conjurer 15', function()
+        local quest = Quest:new(bahamut.quest.job.paladin.PALADINS_PLEDGE)
+        local function gladiator(active, gladiatorLevel, conjurerLevel)
+            local levels =
+            {
+                [bahamut.classId.GLA] = gladiatorLevel,
+                [bahamut.classId.CNJ] = conjurerLevel,
+            }
+            return makePlayer(
+                {
+                    getClass = function() return active end,
+                    getClassLevel = function(_, classId) return levels[classId or active] or 0 end,
+                })
+        end
+
+        assert(quest:meetsLevelRequirement(gladiator(bahamut.classId.GLA, 30, 15)) == true,
+            'an active Gladiator 30 with Conjurer 15 should pass')
+        assert(quest:meetsLevelRequirement(gladiator(bahamut.classId.GLA, 29, 15)) == false,
+            'Gladiator 29 should fail')
+        assert(quest:meetsLevelRequirement(gladiator(bahamut.classId.GLA, 30, 14)) == false,
+            'Conjurer 14 should fail')
+        assert(quest:meetsLevelRequirement(gladiator(bahamut.classId.CNJ, 30, 50)) == false,
+            'a Conjurer must switch to Gladiator first')
+    end)
+
+    it('the Dragoon unlock needs an active Lancer 30 and Pugilist 15', function()
+        local questId = bahamut.quest.job.dragoon.EYE_OF_THE_DRAGON
+        local previous = bahamut.quest._byQuestId[questId]
+        local quest = Quest:new(questId)
+        local function lancer(active, lancerLevel, pugilistLevel)
+            local levels =
+            {
+                [bahamut.classId.LNC] = lancerLevel,
+                [bahamut.classId.PUG] = pugilistLevel,
+            }
+            return makePlayer(
+                {
+                    getClass = function() return active end,
+                    getClassLevel = function(_, classId) return levels[classId or active] or 0 end,
+                })
+        end
+
+        local ok, err = pcall(function()
+            assert(quest:meetsLevelRequirement(lancer(bahamut.classId.LNC, 30, 15)) == true,
+                'an active Lancer 30 with Pugilist 15 should pass')
+            assert(quest:meetsLevelRequirement(lancer(bahamut.classId.LNC, 29, 15)) == false,
+                'Lancer 29 should fail')
+            assert(quest:meetsLevelRequirement(lancer(bahamut.classId.LNC, 30, 14)) == false,
+                'Pugilist 14 should fail')
+            assert(quest:meetsLevelRequirement(lancer(bahamut.classId.PUG, 30, 50)) == false,
+                'a Pugilist must switch to Lancer first')
+        end)
+        bahamut.quest._byQuestId[questId] = previous
+        if not ok then
+            error(err, 0)
+        end
+    end)
+
     it('type class asserts: the trailing-class threshold is unknown', function()
         withLevelReq(999106,
             {

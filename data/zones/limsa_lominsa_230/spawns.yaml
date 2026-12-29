@@ -4310,6 +4310,19 @@ spawns:
     custom_display_name: null
     quest_gate:
       quest_id: 110502
+  - id: 3343
+    actor_class_id: 1000155
+    unique_id: 'Sisipu'
+    zone_id: 230
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -620.820
+    position_y: 4.250
+    position_z: 354.550
+    rotation: 1.110
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
   # quest-route placement shown only to holders of quest 110501 (Fsh300).
   - id: 3344
     actor_class_id: 1090008
@@ -4506,3 +4519,131 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+  # quest-route placement shown only to holders of quest 110102 (Exc306).
+  - id: 3406
+    actor_class_id: 1090008
+    unique_id: 'Exc306_First_Door'
+    zone_id: 230
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -779.1991
+    position_y: 6.308
+    position_z: 386.500
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110102
+  # quest-route placement shown only to holders of quest 110102 (Exc306).
+  - id: 3408
+    actor_class_id: 1090008
+    unique_id: 'Exc306_Guild_Entry'
+    zone_id: 230
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -753.290
+    position_y: 7.350
+    position_z: 368.390
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110102
+  # quest-route placement shown only to holders of quest 110102 (Exc306).
+  - id: 3409
+    actor_class_id: 1000003
+    unique_id: 'Exc306_Waekbyrt'
+    zone_id: 230
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 8
+    position_x: -752.530
+    position_y: 7.352
+    position_z: 382.140
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110102
+  # quest-route placement shown only to holders of quest 110102 (Exc306).
+  - id: 3410
+    actor_class_id: 1001652
+    unique_id: 'Exc306_Rostnsthal'
+    zone_id: 230
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 8
+    position_x: -784.810
+    position_y: 9.155
+    position_z: 386.610
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110102
+  # quest-route placement shown only to holders of quest 110102 (Exc306).
+  - id: 3411
+    actor_class_id: 1090008
+    unique_id: 'Exc306_Lounge'
+    zone_id: 230
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 8
+    position_x: -772.360
+    position_y: 6.305
+    position_z: 387.800
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110102
+  # quest-route placement shown only to holders of quest 110102 (Exc306).
+  - id: 3412
+    actor_class_id: 1090008
+    unique_id: 'Exc306_Deck'
+    zone_id: 230
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 8
+    position_x: -752.000
+    position_y: 7.352
+    position_z: 391.000
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110102
+  # quest-route placement shown only to holders of quest 110102 (Exc306).
+  - id: 3413
+    actor_class_id: 1090008
+    unique_id: 'Exc306_Second_Door'
+    zone_id: 230
+    private_area_name: 'PrivateAreaMasterPast'
+    private_area_level: 8
+    position_x: -779.1991
+    position_y: 6.308
+    position_z: 386.500
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110102
+  # quest-route placement shown only to holders of quest 110102 (Exc306).
+  - id: 3414
+    actor_class_id: 1090008
+    unique_id: 'Exc306_Second_Door'
+    zone_id: 230
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -779.1991
+    position_y: 6.308
+    position_z: 386.500
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 110102

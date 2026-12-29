@@ -183,7 +183,7 @@ quest.getJournalInformation = function(player)
 
     result[4] = 0
     result[5] = 0
-    return result
+    return unpack(result, 1, 5)
 end
 
 -- Event names: xivl-client-scripts:lua/registry.json (Com0u4).

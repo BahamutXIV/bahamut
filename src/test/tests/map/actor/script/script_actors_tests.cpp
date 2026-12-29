@@ -32,7 +32,7 @@ const std::vector<std::string> kSpawnColumns = {
 };
 
 const std::vector<std::string> kActorSpawnColumns = {
-    "id", "actor_class_id", "unique_id", "zone_id", "private_area_name", "private_area_level", "position_x", "position_y", "position_z", "rotation", "actor_state", "animation_id", "custom_display_name", "class_path", "property_flags", "display_name_id", "event_conditions", "base", "size", "hair_style", "hair_highlight_color", "hair_variation", "face_type", "characteristics", "characteristics_color", "face_eyebrows", "face_iris_size", "face_eye_shape", "face_nose", "face_features", "face_mouth", "ears", "hair_color", "skin_color", "eye_color", "voice", "main_hand", "off_hand", "sp_main_hand", "sp_off_hand", "throwing", "pack", "pouch", "head", "body", "legs", "hands", "feet", "waist", "neck", "left_ear", "right_ear", "left_index", "right_index", "left_finger", "right_finger", "replay_kind", "map_obj_layout", "map_obj_instance", "opening_active_target", "push_command", "push_command_sub", "push_command_priority", "quest_id"
+    "id", "actor_class_id", "unique_id", "zone_id", "private_area_name", "private_area_level", "position_x", "position_y", "position_z", "rotation", "actor_state", "animation_id", "custom_display_name", "class_path", "property_flags", "display_name_id", "event_conditions", "base", "size", "hair_style", "hair_highlight_color", "hair_variation", "face_type", "characteristics", "characteristics_color", "face_eyebrows", "face_iris_size", "face_eye_shape", "face_nose", "face_features", "face_mouth", "ears", "hair_color", "skin_color", "eye_color", "voice", "main_hand", "off_hand", "sp_main_hand", "sp_off_hand", "throwing", "pack", "pouch", "head", "body", "legs", "hands", "feet", "waist", "neck", "left_ear", "right_ear", "left_index", "right_index", "left_finger", "right_finger", "replay_kind", "map_obj_layout", "map_obj_instance", "opening_active_target", "push_command", "push_command_sub", "push_command_priority", "quest_ids"
 };
 
 Row MakeScriptActorRow(
@@ -82,7 +82,7 @@ Row MakeActorSpawnRow(
     std::uint16_t                        pushCommand         = 0,
     std::uint32_t                        pushCommandSub      = 0,
     std::uint8_t                         pushCommandPriority = 0,
-    std::uint32_t                        requiredQuestId     = 0)
+    Cell                                 questIds            = Cell{})
 {
     baseRow.push_back(static_cast<std::int64_t>(propertyFlags));
     baseRow.push_back(static_cast<std::int64_t>(displayNameId));
@@ -98,8 +98,8 @@ Row MakeActorSpawnRow(
     baseRow.push_back(static_cast<std::int64_t>(pushCommand));
     baseRow.push_back(static_cast<std::int64_t>(pushCommandSub));
     baseRow.push_back(static_cast<std::int64_t>(pushCommandPriority));
-    // The gate table is a LEFT JOIN, so an ungated placement reads NULL.
-    baseRow.push_back(requiredQuestId == 0 ? Cell{} : Cell{ static_cast<std::int64_t>(requiredQuestId) });
+    // GROUP_CONCAT over the gate rows, so an ungated placement reads NULL.
+    baseRow.push_back(std::move(questIds));
 
     return baseRow;
 }
@@ -462,7 +462,7 @@ TEST_CASE("Natalan gate seed has a six-value door tail", "[map][script-actors]")
         0x04, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC9, 0x00, 0x00, 0x00, 0x0F, 0xA8
     };
     const auto expectedInit = bahamut::map::BuildScriptActorInitParams(
-        "/chara/npc/mapobj/DoorServer", 5900015, expectedTail);
+        "/chara/npc/mapobj/DoorStandard", 5900004, expectedTail);
     REQUIRE(gate->encodedInitParams == expectedInit);
 }
 
@@ -501,12 +501,12 @@ TEST_CASE("Actor spawn definitions build a door server", "[map][script-actors]")
     BAHAMUT_REQUIRE(door.encodedInitParams == expectedInitParams, "door server init params should encode the seven-value door tail");
 }
 
-TEST_CASE("Actor spawn definitions build a Mun Tuy door server", "[map][script-actors]")
+TEST_CASE("Actor spawn definitions build a Mun Tuy door", "[map][script-actors]")
 {
     ScopedFakeDatabase            fake;
     std::array<std::uint32_t, 39> appearance = {};
-    fake.db.enqueueSelect(kActorSpawnColumns, { MakeActorSpawnRow(MakeScriptActorRow(2919, 5900016, "Muntuy_Cellars_Door_3160", 157, "", 0, -968.302, -24.0, -2194.46, 0.0, 0, 0, Cell{}, "/Chara/Npc/MapObj/DoorServer"), 1, 0xFFFFFFFFU, Cell{}, appearance,
-                                                                  /*spawnKind=*/3,
+    fake.db.enqueueSelect(kActorSpawnColumns, { MakeActorSpawnRow(MakeScriptActorRow(2919, 5900004, "Muntuy_Cellars_Door_3160", 157, "", 0, -968.302, -24.0, -2194.46, 0.0, 0, 0, Cell{}, "/Chara/Npc/MapObj/DoorStandard"), 1, 0xFFFFFFFFU, Cell{}, appearance,
+                                                                  /*spawnKind=*/1,
                                                                   /*mapObjLayout=*/311,
                                                                   /*mapObjInstance=*/3160,
                                                                   /*openingActiveTarget=*/0) });
@@ -526,14 +526,14 @@ TEST_CASE("Actor spawn definitions build a Mun Tuy door server", "[map][script-a
     const bahamut::map::ScriptActorSpawnDefinition& door = result.definitions[0];
     const std::vector<std::uint8_t>                 expectedInitParams =
         bahamut::map::BuildScriptActorInitParams(
-            "/chara/npc/mapobj/DoorServer",
-            5900016,
-            bahamut::map::BuildDoorServerInitReturnParams(311, 3160));
+            "/chara/npc/mapobj/DoorStandard",
+            5900004,
+            bahamut::map::BuildDoorStandardInitReturnParams(311, 3160));
 
     BAHAMUT_REQUIRE(door.mapObjectProperties.has_value(), "Mun-Tuy door definition should carry BG-object properties");
     BAHAMUT_REQUIRE(door.mapObjectProperties->layout == 311, "Mun-Tuy door BG layout should come from the spawn row");
     BAHAMUT_REQUIRE(door.mapObjectProperties->instance == 3160, "Mun-Tuy door BG instance should come from the spawn row");
-    BAHAMUT_REQUIRE(door.encodedInitParams == expectedInitParams, "Mun-Tuy door class 5900016 should encode the seven-value door tail");
+    BAHAMUT_REQUIRE(door.encodedInitParams == expectedInitParams, "Mun-Tuy door class 5900004 should encode the six-value door tail");
 }
 
 TEST_CASE("Actor spawn definitions build a map object ship port", "[map][script-actors]")
@@ -682,7 +682,7 @@ TEST_CASE("Actor spawn definitions map a quest gate", "[map][script-actors]")
     std::array<std::uint32_t, 39> appearance = {};
     appearance[0]                            = 1;
 
-    const auto makeRow = [&appearance](std::uint32_t spawnId, std::string uniqueId, std::uint32_t requiredQuestId)
+    const auto makeRow = [&appearance](std::uint32_t spawnId, std::string uniqueId, Cell questIds)
     {
         return MakeActorSpawnRow(
             MakeScriptActorRow(spawnId, 1000020, std::move(uniqueId), 166, "PrivateAreaMasterPast", 0, 1.0, 2.0, 3.0, 0.0, 0, 0, Cell{}, "/Chara/Npc/Populace/PopulaceStandard"),
@@ -697,9 +697,9 @@ TEST_CASE("Actor spawn definitions map a quest gate", "[map][script-actors]")
             0,
             0,
             0,
-            requiredQuestId);
+            std::move(questIds));
     };
-    fake.db.enqueueSelect(kActorSpawnColumns, { makeRow(700, "Gated", 111606), makeRow(701, "Ungated", 0) });
+    fake.db.enqueueSelect(kActorSpawnColumns, { makeRow(700, "Gated", std::string("111606")), makeRow(701, "Ungated", Cell{}), makeRow(702, "Shared", std::string("110061,110062")) });
     bahamut::map::QueryScriptActors repository;
     bahamut::map::ZoneRegistry      zoneRegistry = MakeSpawnZoneRegistry();
 
@@ -707,16 +707,22 @@ TEST_CASE("Actor spawn definitions map a quest gate", "[map][script-actors]")
         repository.GetActorSpawnDefinitions(zoneRegistry);
 
     BAHAMUT_REQUIRE(result.Succeeded(), "quest-gate spawn query should succeed");
-    BAHAMUT_REQUIRE(result.definitions.size() == 2, "quest-gate spawn query should build both definitions");
+    BAHAMUT_REQUIRE(result.definitions.size() == 3, "quest-gate spawn query should build every definition");
 
-    std::uint32_t gatedQuest   = 0xFFFFFFFFU;
-    std::uint32_t ungatedQuest = 0xFFFFFFFFU;
-    for (const bahamut::map::ScriptActorSpawnDefinition& actor : result.definitions)
+    const auto questIdsOf = [&result](std::string_view uniqueId)
     {
-        (actor.uniqueId == "Gated" ? gatedQuest : ungatedQuest) = actor.requiredQuestId;
-    }
-    BAHAMUT_REQUIRE(gatedQuest == 111606, "a gate row should map its quest id onto the definition");
-    BAHAMUT_REQUIRE(ungatedQuest == 0, "a NULL gate column should leave the placement ungated");
+        for (const bahamut::map::ScriptActorSpawnDefinition& actor : result.definitions)
+        {
+            if (actor.uniqueId == uniqueId)
+            {
+                return actor.requiredQuestIds;
+            }
+        }
+        return std::vector<std::uint32_t>{ 0xFFFFFFFFU };
+    };
+    BAHAMUT_REQUIRE(questIdsOf("Gated") == std::vector<std::uint32_t>{ 111606 }, "a gate row should map its quest id onto the definition");
+    BAHAMUT_REQUIRE((questIdsOf("Shared") == std::vector<std::uint32_t>{ 110061, 110062 }), "several gate rows should map every quest id onto the definition");
+    BAHAMUT_REQUIRE(questIdsOf("Ungated").empty(), "a NULL gate column should leave the placement ungated");
 }
 
 TEST_CASE("Actor spawn query failure maps to query failed", "[map][script-actors]")

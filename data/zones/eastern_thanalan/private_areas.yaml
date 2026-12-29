@@ -6,3 +6,11 @@ private_areas:
     day_music: 68
     night_music: 68
     battle_music: 25
+  # CALIBRATION: the duty music repeats the sibling Eastern Thanalan duty.
+  - id: 100
+    class_path: '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent'
+    private_area_name: 'SimpleContentMnk0j101'
+    private_area_type: 1
+    day_music: 68
+    night_music: 68
+    battle_music: 25

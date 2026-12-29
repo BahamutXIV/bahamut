@@ -365,6 +365,22 @@ itKillsWithFire.new = function(questId)
         return true
     end
 
+    -- A kill hook opens no event, so its transition is immediate.
+    local function advanceOnKill(player, to, milestone)
+        local result = quest:transition(player,
+            {
+                milestone = milestone,
+                prog = { from = quest:getProg(player), to = to },
+                journal = { phase = to },
+                cause = 'immediate',
+            })
+        if result == 'applied' then
+            bahamut.quest.refreshENpcs(player:getQuest(questId))
+        end
+
+        return result
+    end
+
     -- Kills count for the player who lands them; the six beasts in any order,
     -- then the Voidtongue for the Inferno Flambeau.
     quest.onKillBNpc = function(player, activeQuest, bnpcClassId)
@@ -374,7 +390,7 @@ itKillsWithFire.new = function(questId)
                 if beast.bnpcClass == bnpcClassId and not quest:getFlag(activeQuest, beast.flag) then
                     quest:setFlag(activeQuest, beast.flag, true)
                     if hasAllCrystals(activeQuest, beast.flag) then
-                        return quest:advanceTo(player, 2, 'crystals:gathered')
+                        return advanceOnKill(player, 2, 'crystals:gathered')
                     end
 
                     return
@@ -382,7 +398,7 @@ itKillsWithFire.new = function(questId)
             end
         elseif prog == 3 and bnpcClassId == bahamut.bnpcClass.VOIDTONGUE_AHZABB_CHAH then
             quest:setFlag(activeQuest, 'InfernoFlambeau', true)
-            return quest:advanceTo(player, 4, 'flambeau:taken')
+            return advanceOnKill(player, 4, 'flambeau:taken')
         end
     end
 

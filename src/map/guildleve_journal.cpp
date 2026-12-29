@@ -1533,7 +1533,8 @@ bool readLocalCraftAppraisal(std::uint32_t characterId, LocalGuildleveCraftSnaps
         }
         if (generation == attempt.generation)
         {
-            snapshot.appraisalRating = static_cast<std::uint32_t>(rating);
+            snapshot.appraisalRating    = static_cast<std::uint32_t>(rating);
+            snapshot.appraisalIncrement = increment;
         }
     }
     for (const auto& receipt : snapshot.receipts)

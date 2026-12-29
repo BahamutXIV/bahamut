@@ -120,6 +120,13 @@ end
 
 quest.onEventStarted = quest:eventStartedWhileValid()
 
+-- Quest item rows: xivl-client-data:docs/grand-company-dialogue-variants.md
+-- (Journal item parameter branches). INFERRED: each value is 1 while the item is held.
+quest.getJournalInformation = function(player)
+    return bahamut.questItems.has(player, bahamut.item.CEREMONY_INVITATION) and 1 or 0,
+        bahamut.questItems.has(player, bahamut.item.EARTHBREAKER) and 1 or 0
+end
+
 -- Clay golem client class 2208903 (xivl-captures:studies/gamerescape-tables/derived/mob-gap-brackets.csv row 50).
 local clayGolemClass = 2208903
 -- The use range and both magnitudes, flat ATK and DEF like Riot Blade's Defense Down.

@@ -3956,6 +3956,26 @@ TEST_CASE("Esuna removes a cleansable status from a party member and keeps a buf
     CHECK(PartyActionFixture::Holds(member, kProtectStatus));
 }
 
+TEST_CASE("Esuna removes Magic Evasion Down", "[map][lua][spells][esuna][party-actions][action-runtime]")
+{
+    using namespace bahamut::map;
+    constexpr std::uint16_t kEsuna                  = 27357U;
+    constexpr std::uint32_t kMagicEvasionDownStatus = 223243U;
+    PartyActionFixture      f(1U);
+    auto&                   member = *f.others[0];
+    f.Caster(static_cast<std::uint8_t>(bahamut::ClassId::Cnj), static_cast<std::uint8_t>(bahamut::ClassId::Whm), { kEsuna });
+    f.Party({ f.caster, &member });
+    f.Place(member, 5.0);
+    const auto                  now = static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::milliseconds>(
+                                                                     std::chrono::system_clock::now().time_since_epoch())
+                                                                     .count());
+    const CharacterStatusEffect row{ kMagicEvasionDownStatus, 600U, 10U, 0U, 1U, 0U };
+    REQUIRE(member.statusEffects.Add(StatusEffect::FromCharacterRow(row, now)) == AddResult::Applied);
+    member.character->statusEffects.push_back(row);
+    f.Use(kEsuna, member.ActorId(), 1000U);
+    CHECK_FALSE(PartyActionFixture::Holds(member, kMagicEvasionDownStatus));
+}
+
 // A status another player's spell adds or removes reaches the holder's own client; a self-cast stays on the caster's reply.
 TEST_CASE("Stoneskin and Esuna on another player queue the status packets for that player", "[map][lua][spells][esuna][party-actions][action-runtime]")
 {
@@ -5619,7 +5639,7 @@ TEST_CASE("actual Stone completion consumes player and mob Stoneskin exactly onc
             if (x10)
             {
                 CHECK(ReadUInt32At(result->payload, kCommandResultCountOffset) == 2U);
-                CHECK(ReadUInt16At(result->payload, kCommandResultX10TextIdsOffset + 2U) == 30116U);
+                CHECK(ReadUInt16At(result->payload, kCommandResultX10TextIdsOffset + 2U) == (mobRecipient ? 30116U : 30108U));
             }
             CHECK(ReadUInt32At(result->payload, x10 ? kCommandResultX10TargetIdsOffset : kCommandResultX01TargetIdOffset) == recipient);
             CHECK(ReadUInt16At(result->payload, x10 ? kCommandResultX10AmountsOffset : kCommandResultX01AmountOffset) == amount);
@@ -14483,6 +14503,7 @@ TEST_CASE("Aerora and combo Demolish dispel a buff from a mob target", "[map][lu
     constexpr std::uint32_t kMobId         = 0x40001001U;
     constexpr std::uint32_t kDispellableId = 23001U; // Quick, seeded with the dispel flag
     constexpr std::uint32_t kPlainId       = 23003U; // Slow, seeded without it
+    constexpr std::uint32_t kEnfeebleId    = 23243U; // Magic Evasion Down, an Esuna enfeeble
 
     struct Case
     {
@@ -14539,6 +14560,7 @@ TEST_CASE("Aerora and combo Demolish dispel a buff from a mob target", "[map][lu
             stats.skillBasePotency                = 100U;
             stats.isCombo                         = scripted.commandType == BattleCommandType::WeaponSkill;
             stats.targetStatusEffects.push_back(makeMobEffect(kPlainId));
+            stats.targetStatusEffects.push_back(makeMobEffect(kEnfeebleId));
             if (held)
             {
                 stats.targetStatusEffects.push_back(makeMobEffect(kDispellableId));

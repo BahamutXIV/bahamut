@@ -238,9 +238,9 @@ describe('Breaking the Seals walkthrough', function()
         return nil
     end
 
-    -- Gladiator EXP rides 0x0139 with its text id at payload 0x2E (row 33935).
+    -- Reward EXP rides 0x0139 with its text id at payload 0x2E (row 33921).
     local questCompleteText = 25086
-    local expEarnedText = 33935
+    local expEarnedText = 33921
 
     local function expEarnedCount(p)
         local count = 0
@@ -1106,11 +1106,11 @@ describe('Adder\'s Nest Egg walkthrough', function()
     end
 
     -- World master lines ride 0x0166 to 0x0168 with the text id at payload 0x04, and
-    -- addExp rides 0x0139 with its text id at 0x2E (Gladiator row 33935).
+    -- addExp rides 0x0139 with its text id at 0x2E (reward row 33921).
     local MESSAGE_OPCODES = { [0x0166] = true, [0x0167] = true, [0x0168] = true }
     local OBTAIN_ITEM = 25246
     local QUEST_COMPLETE = 25086
-    local EXP_EARNED = 33935
+    local EXP_EARNED = 33921
 
     local function sendCount(p, opcode, offset, textId)
         local count = 0
@@ -1537,7 +1537,7 @@ describe('The Mail Must Get Through walkthrough', function()
         p:advanceEvent():expectSucceeded():expectEnd():assertNoQuest(questId)
             :expectQuestGraphic(p.app:scriptActorId(bahamut.zone.ADDERS_NEST, 'Serpent_Fulke'),
                 bahamut.questGraphic.NONE)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 1, 'settlement must grant EXP once')
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 1, 'settlement must grant EXP once')
         assert(messageCount(p, nil, 0x04, 25086) == 1, 'settlement must complete once')
         assert(messageCount(p, nil, 0x04, OBTAIN_ITEM) == 1, 'settlement must award the Serpent Seals once')
     end
@@ -1714,7 +1714,7 @@ describe('The Mail Must Get Through walkthrough', function()
             :assertQuestEnpc(questId, bahamut.enpcClass.SERPENT_LIEUTENANT_FULKE, bahamut.questIcon.PLATE)
         assert(p.player:getCharVar(progName) == 40, 'a refused wallet keeps the report open')
         assert(p.player:getCharVar(milestoneName) == 0, 'a refused wallet must not mark the reward as paid')
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         chat(p, '!delcurrency ' .. sealItem .. ' 200')
         finish(p)
     end)
@@ -1723,7 +1723,7 @@ describe('The Mail Must Get Through walkthrough', function()
         local p = readyToFinish()
         finish(p)
         officer(p):expectNoDelegatedEvent('processEventClear'):assertNoQuest(questId)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         assert(messageCount(p, nil, 0x04, 25086) == 0)
         assert(messageCount(p, nil, 0x04, OBTAIN_ITEM) == 0)
     end)
@@ -1734,7 +1734,7 @@ describe('The Mail Must Get Through walkthrough', function()
         chat(p, '!release')
         p:assertHasQuest(questId)
         assert(p.player:getCharVar(progName) == 40)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         finish(p)
     end)
 
@@ -1746,7 +1746,7 @@ describe('The Mail Must Get Through walkthrough', function()
         p.player:seedCharVar(progName, 40)
         p:advanceEvent():expectSucceeded():assertHasQuest(questId)
         assert(p.player:getCharVar(progName) == 40, 'the replacement at the same step must not settle')
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         assert(messageCount(p, nil, 0x04, 25086) == 0)
         assert(messageCount(p, nil, 0x04, OBTAIN_ITEM) == 0)
     end)
@@ -2469,7 +2469,7 @@ describe('Their Finest Hour walkthrough', function()
     end
 
     local function settlementLines(p)
-        return messageCount(p, 0x0139, 0x2E, 33935) + messageCount(p, nil, 0x04, 25086) +
+        return messageCount(p, 0x0139, 0x2E, 33921) + messageCount(p, nil, 0x04, 25086) +
             messageCount(p, nil, 0x04, OBTAIN_ITEM)
     end
 
@@ -2487,7 +2487,7 @@ describe('Their Finest Hour walkthrough', function()
         p:advanceEvent():expectSucceeded()
         expectRewardWindow(p)
         p:advanceEvent():expectSucceeded():expectEnd():expectNoDelegatedEvent('sqrwa'):assertNoQuest(questId)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 1, 'settlement must grant EXP once')
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 1, 'settlement must grant EXP once')
         assert(messageCount(p, nil, 0x04, 25086) == 1, 'settlement must complete once')
         assert(messageCount(p, nil, 0x04, OBTAIN_ITEM) == 1, 'settlement must award the Serpent Seals once')
         p:assertZone(bahamut.zone.SOUTH_SHROUD):assertPublicArea()
@@ -3199,7 +3199,7 @@ describe('Their Finest Hour walkthrough', function()
         p:assertPublicArea()
         talkAtRootslake(p, 'Com0g5_Urianger_Field'):expectNoDelegatedEvent('processEvent030')
             :expectNoDelegatedEvent('sqrwa'):assertNoQuest(questId)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         assert(messageCount(p, nil, 0x04, 25086) == 0)
     end)
 
@@ -3209,7 +3209,7 @@ describe('Their Finest Hour walkthrough', function()
         chat(p, '!release')
         p:assertHasQuest(questId)
         assert(progOf(p) == 40)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         finish(p)
     end)
 
@@ -3221,7 +3221,7 @@ describe('Their Finest Hour walkthrough', function()
         p.player:seedCharVar(progName, 40)
         p:advanceEvent():expectSucceeded():expectNoDelegatedEvent('sqrwa'):assertHasQuest(questId)
         assert(progOf(p) == 40)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         assert(messageCount(p, nil, 0x04, 25086) == 0)
     end)
 
@@ -3691,7 +3691,7 @@ describe('Appetite for Destruction walkthrough', function()
     local function finish(p)
         finalTalk(p)
         p:advanceEvent():expectSucceeded():expectEnd():assertNoQuest(questId)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 1, 'settlement must grant EXP once')
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 1, 'settlement must grant EXP once')
         assert(messageCount(p, nil, 0x04, 25086) == 1, 'settlement must complete once')
         assert(messageCount(p, nil, 0x04, 25246) == 1, 'settlement must award the Serpent Seals once')
     end
@@ -3791,7 +3791,7 @@ describe('Appetite for Destruction walkthrough', function()
         p.player:completeZoneIn()
         moveTo(p, bahamut.zone.GRIDANIA_206)
         talkTo(p, bahamut.zone.GRIDANIA_206, 'Com0g6_Cid', 'PrivateAreaMasterPast'):expectNoDelegatedEvent('processEventClear'):assertNoQuest(questId)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         assert(messageCount(p, nil, 0x04, 25086) == 0)
     end)
 
@@ -3801,7 +3801,7 @@ describe('Appetite for Destruction walkthrough', function()
         chat(p, '!release')
         p:assertHasQuest(questId)
         assert(p.player:getCharVar(progName) == 30)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         finish(p)
     end)
 
@@ -3813,7 +3813,7 @@ describe('Appetite for Destruction walkthrough', function()
         p.player:seedCharVar(progName, 30)
         p:advanceEvent():expectSucceeded():assertHasQuest(questId)
         assert(p.player:getCharVar(progName) == 30)
-        assert(messageCount(p, 0x0139, 0x2E, 33935) == 0)
+        assert(messageCount(p, 0x0139, 0x2E, 33921) == 0)
         assert(messageCount(p, nil, 0x04, 25086) == 0)
     end)
 

@@ -125,32 +125,33 @@ public:
         std::string_view                             zoneName,
         std::span<const MapLuaRuntimeActionArgument> arguments) override;
 
-    void                                                    SetPlayersInWorld(std::vector<MapLuaPlayerInWorldEntry> players) override;
-    void                                                    SetPlayerReadinessSources(const MapSessionContainer* sessions, const PlayerRegistry* players) override;
-    void                                                    ReleasePlayerReadinessSources(const MapSessionContainer* sessions, const PlayerRegistry* players) override;
-    void                                                    SetStatusEffectCatalogSource(const StatusEffectCatalog* catalog) override;
-    void                                                    SetCraftInventoryBatchHandler(MapLuaCraftInventoryBatchHandler handler) override;
-    void                                                    SetSynthesisSessionHandler(MapLuaSynthesisSessionHandler handler) override;
-    void                                                    SetResourceMedicineHandler(MapLuaResourceMedicineHandler handler) override;
-    void                                                    SetMateriaConversionHandler(MapLuaMateriaConversionHandler handler) override;
-    void                                                    SetMateriaMeldHandler(MapLuaMateriaMeldHandler handler) override;
-    void                                                    SetArmoireHandler(MapLuaArmoireHandler handler) override;
-    void                                                    SetBazaarPurchaseHandler(MapLuaBazaarPurchaseHandler handler) override;
-    void                                                    SetChocoboIssuanceHandler(MapLuaChocoboIssuanceHandler handler) override;
-    void                                                    SetGrandCompanyPromotionHandler(MapLuaGrandCompanyPromotionHandler handler) override;
-    void                                                    SetGrandCompanySupplyHandler(MapLuaGrandCompanySupplyHandler handler) override;
-    void                                                    SetGrandCompanyEnlistmentHandler(MapLuaGrandCompanyEnlistmentHandler handler) override;
-    void                                                    SetDolMethodHandler(MapLuaDolMethodHandler handler) override;
-    void                                                    SetGuildleveRewardHandler(MapLuaGuildleveRewardHandler handler) override;
-    void                                                    SetGuildleveInteractionHandler(MapLuaGuildleveInteractionHandler handler) override;
-    void                                                    SetBehestHandler(MapLuaBehestHandler handler) override;
-    [[nodiscard]] std::shared_ptr<const GatheringCatalog>   GetGatheringCatalog() const override;
-    [[nodiscard]] std::shared_ptr<const FishingCatalog>     GetFishingCatalog() const override;
-    void                                                    SetAirshipHandler(MapLuaAirshipHandler handler) override;
-    [[nodiscard]] std::uint32_t                             AirshipSceneDirectorActorId() const override;
-    [[nodiscard]] std::shared_ptr<const AirshipCatalog>     GetAirshipCatalog() const override;
-    [[nodiscard]] std::shared_ptr<const FerryCatalog>       GetFerryCatalog() const override;
-    [[nodiscard]] std::shared_ptr<const MobBehaviorCatalog> GetMobBehaviorCatalog() const override;
+    void                                                     SetPlayersInWorld(std::vector<MapLuaPlayerInWorldEntry> players) override;
+    void                                                     SetPlayerReadinessSources(const MapSessionContainer* sessions, const PlayerRegistry* players) override;
+    void                                                     ReleasePlayerReadinessSources(const MapSessionContainer* sessions, const PlayerRegistry* players) override;
+    void                                                     SetStatusEffectCatalogSource(const StatusEffectCatalog* catalog) override;
+    void                                                     SetCraftInventoryBatchHandler(MapLuaCraftInventoryBatchHandler handler) override;
+    void                                                     SetSynthesisSessionHandler(MapLuaSynthesisSessionHandler handler) override;
+    void                                                     SetResourceMedicineHandler(MapLuaResourceMedicineHandler handler) override;
+    void                                                     SetMateriaConversionHandler(MapLuaMateriaConversionHandler handler) override;
+    void                                                     SetMateriaMeldHandler(MapLuaMateriaMeldHandler handler) override;
+    void                                                     SetArmoireHandler(MapLuaArmoireHandler handler) override;
+    void                                                     SetBazaarPurchaseHandler(MapLuaBazaarPurchaseHandler handler) override;
+    void                                                     SetChocoboIssuanceHandler(MapLuaChocoboIssuanceHandler handler) override;
+    void                                                     SetGrandCompanyPromotionHandler(MapLuaGrandCompanyPromotionHandler handler) override;
+    void                                                     SetGrandCompanySupplyHandler(MapLuaGrandCompanySupplyHandler handler) override;
+    void                                                     SetGrandCompanyEnlistmentHandler(MapLuaGrandCompanyEnlistmentHandler handler) override;
+    void                                                     SetDolMethodHandler(MapLuaDolMethodHandler handler) override;
+    void                                                     SetGuildleveRewardHandler(MapLuaGuildleveRewardHandler handler) override;
+    void                                                     SetGuildleveInteractionHandler(MapLuaGuildleveInteractionHandler handler) override;
+    void                                                     SetBehestHandler(MapLuaBehestHandler handler) override;
+    [[nodiscard]] std::shared_ptr<const GatheringCatalog>    GetGatheringCatalog() const override;
+    [[nodiscard]] std::shared_ptr<const FishingCatalog>      GetFishingCatalog() const override;
+    void                                                     SetAirshipHandler(MapLuaAirshipHandler handler) override;
+    [[nodiscard]] std::uint32_t                              AirshipSceneDirectorActorId() const override;
+    [[nodiscard]] std::shared_ptr<const AirshipCatalog>      GetAirshipCatalog() const override;
+    [[nodiscard]] std::shared_ptr<const FerryCatalog>        GetFerryCatalog() const override;
+    [[nodiscard]] std::shared_ptr<const ApproachDoorCatalog> GetApproachDoorCatalog() const override;
+    [[nodiscard]] std::shared_ptr<const MobBehaviorCatalog>  GetMobBehaviorCatalog() const override;
     [[nodiscard]] std::span<const MapLuaGatheringPointActorBinding>
     GatheringPointActorBindings() const override;
 
@@ -384,6 +385,7 @@ private:
     std::shared_ptr<const FishingCatalog>                       fishingCatalog_;
     std::shared_ptr<const AirshipCatalog>                       airshipCatalog_;
     std::shared_ptr<const FerryCatalog>                         ferryCatalog_;
+    std::shared_ptr<const ApproachDoorCatalog>                  approachDoorCatalog_;
     std::shared_ptr<const MobBehaviorCatalog>                   mobBehaviors_;
     std::vector<MapLuaGatheringPointActorBinding>               gatheringPointActorBindings_;
     MapLuaCraftInventoryBatchHandler                            craftInventoryBatchHandler_;

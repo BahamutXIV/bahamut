@@ -943,7 +943,7 @@ describe('side quest declared rewards', function()
             name = 'Rustproof',
             id = 110756,
             path = 'scripts/quests/side/Rustproof.lua',
-            zone = bahamut.zone.ULDAH_209,
+            zone = bahamut.zone.EASTERN_THANALAN,
             start = 1,
             turnIn = { 'Papala', 'processEvent_010' },
             reward = { exp = 1980, gil = 13000 },
@@ -973,7 +973,7 @@ describe('side quest declared rewards', function()
             name = 'Sanguine Studies',
             id = 110754,
             path = 'scripts/quests/side/Sanguine_Studies.lua',
-            zone = bahamut.zone.ULDAH_209,
+            zone = bahamut.zone.EASTERN_THANALAN,
             start = 1,
             turnIn = { 'Papala', 'processEvent010' },
             reward =
@@ -1072,7 +1072,7 @@ describe('side quest declared rewards', function()
                 {
                     name = 'pays nothing at the Abelard handoff',
                     run = function(f)
-                        f:startAt(0, bahamut.zone.CENTRAL_THANALAN)
+                        f:startAt(0, bahamut.zone.WESTERN_THANALAN)
                         f:route('Abelard', 'processEvent_010')
                         assert(f.rec.transitions[1] ~= nil and
                             f.rec.transitions[1].milestone == 'handoff:event' and
@@ -1193,7 +1193,7 @@ describe('side quest declared rewards', function()
             path = 'scripts/quests/side/Sour_Grapes.lua',
             zone = bahamut.zone.EASTERN_LA_NOSCEA,
             start = 1,
-            turnIn = { 'Syzfrusk', 'processEventClear' },
+            turnIn = { 'Q_Syzfrusk', 'processEventClear' },
             reward =
             {
                 exp = 841,

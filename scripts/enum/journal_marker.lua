@@ -24,6 +24,14 @@ bahamut.journalMarker =
         ZSSAPA2 = 11046003, -- Z'ssapa's appraisal
     },
 
+    aSongOfBardsAndBowmen =
+    {
+        DUTY_ENTRY = 11225003, -- the duty entry in South Shroud
+        JEHANTEL = 11225001, -- Jehantel in South Shroud
+        JEHANTEL_REPORT = 11225004, -- the report back to Jehantel
+        PUKNO_POKI = 11225002, -- Pukno Poki in South Shroud
+    },
+
     aWailingWelcome =
     {
         JMOLDVA = 11018001, -- J'moldva's briefing
@@ -90,6 +98,12 @@ bahamut.journalMarker =
     {
         AILITH = 11160001, -- Ailith at Quarrymill
         URIANGER = 11160002, -- Urianger near Quarrymill
+    },
+
+    brotherFromAnotherMother =
+    {
+        DUTY_ENTRY = 11221002, -- the duty entry in Eastern Thanalan
+        ERIK = 11221001, -- Erik in Ul'dah
     },
 
     burningMan =
@@ -175,6 +189,13 @@ bahamut.journalMarker =
         EBRELNAUX = 11150303, -- Ebrelnaux at Millers' Glade (xivl-client-data:docs/quest-marker-rows.md row 11150303); CALIBRATION: no phase binds it
         GLADE_ENTRY = 11150304, -- the Millers' Glade objective in Coerthas Eastern Lowlands (xivl-client-data:docs/quest-marker-rows.md row 11150304); CALIBRATION: phase binding
         GUINCUM = 11150302, -- Guincum in Maelstrom Command (xivl-client-data:docs/quest-marker-rows.md row 11150302); CALIBRATION: phase binding
+    },
+
+    eyeOfTheDragon =
+    {
+        ALBERIC = 11226001, -- Alberic in the Coerthas Central Highlands
+        ALBERIC_REPORT = 11226003, -- the report back to Alberic
+        DUTY_ENTRY = 11226002, -- the duty entry in the East Shroud
     },
 
     fadeToWhite =
@@ -433,6 +454,13 @@ bahamut.journalMarker =
         TATARU_REPORT = 11001804, -- SEQ_015: the report to Tataru
     },
 
+    paladinsPledge =
+    {
+        DUTY_ENTRY = 11224002, -- the duty entry in Western Thanalan
+        JENLYNS = 11224001, -- Jenlyns in Ul'dah
+        JENLYNS_REPORT = 11224003, -- the report back to Jenlyns
+    },
+
     playingWithFire =
     {
         HEARTH_1 = 11065501, -- SEQ_000: first extinguished hearth (xivl-client-data:manifests/tables.json quest_marker.csv row 11065501)
@@ -664,6 +692,11 @@ bahamut.journalMarker =
         BATTLE_ENTRY = 11160303, -- the battle objective in the North Shroud (xivl-client-data:docs/quest-marker-rows.md row 11160303); CALIBRATION: phase binding
         FULKE = 11160301, -- Fulke at the Adders' Nest (xivl-client-data:docs/quest-marker-rows.md row 11160301); CALIBRATION: phase binding
         RADULF = 11160302, -- Radulf in Little Ala Mhigo (xivl-client-data:docs/quest-marker-rows.md row 11160302); CALIBRATION: phase binding
+    },
+
+    thePenultimatePrank =
+    {
+        AURORA_ANGLERS = 11065801, -- aurora angler hunting area (xivl-client-data:docs/quest-marker-rows.md row 11065801; xivl-captures:studies/quest-journal-map-wire/derived/evidence-map.md packet 96)
     },
 
     thePriceOfIntegrity =

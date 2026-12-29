@@ -178,7 +178,7 @@ function bahamut.questReward.grant(player, rewards)
     end
 
     if rewards.exp ~= nil and rewards.exp > 0 then
-        player:addExp(rewards.exp)
+        player:addExp(rewards.exp, true)
     end
 
     if rewards.gil ~= nil and rewards.gil > 0 then

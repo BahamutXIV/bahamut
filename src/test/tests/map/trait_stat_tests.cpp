@@ -130,3 +130,51 @@ TEST_CASE("stat traits reach player parameters and combat dispatch", "[map][lua]
     become(ClassId::Gla);
     CHECK(player->criticalHitResilience == 10U);
 }
+
+TEST_CASE("Minuet of Rigor raises the dispatched magic accuracy", "[map][lua][effects][traits][database]")
+{
+    using namespace bahamut;
+    using namespace bahamut::map;
+    constexpr std::uint32_t kMinuetStatus = 223256U;
+    constexpr std::uint32_t kNoActor      = 0x40009999U;
+
+    auto seed = luaFixtures::MakeSession();
+    seed.character->statusEffects.clear();
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(*seed.character);
+    auto                                                      zones = luaFixtures::MakeZoneRegistry();
+    bahamut::lua::LuaHost                                     host(luaFixtures::ProjectScriptsRoot());
+    LuaHostMapRuntime                                         lua(host);
+    SeededMapRuntime                                          runtime(zones, lua);
+
+    REQUIRE(runtime.ProcessSessionBegin({ seed.sessionId, true }).Succeeded());
+    auto* player = runtime.Sessions().GetSession(seed.sessionId);
+    REQUIRE(player != nullptr);
+    REQUIRE(player->character.has_value());
+    const auto actorId = player->character->id;
+    *player->character = CharacterAtLevel(ClassId::Cnj, 50);
+    runtime.Commands() = LoadCommandAcquisition();
+    REQUIRE(runtime.RecalculatePlayerStats(*player));
+
+    const auto filled = [&]
+    {
+        BattleCommandDispatchStats stats;
+        FillMagicDispatchStats(stats, *player, *player);
+        return stats;
+    };
+    const auto dispatched = [&]
+    {
+        auto stats = filled();
+        ApplyCombatStatModifiers(stats, runtime.Sessions(), runtime.Mobs(), actorId, kNoActor, BattleCommandType::Magic);
+        return stats.sourceMagicAccuracy;
+    };
+
+    // The trait is already in the base value, so it is not added again.
+    const auto base = filled().sourceMagicAccuracy;
+    CHECK(dispatched() == base);
+
+    REQUIRE(runtime.AddActorStatusEffect(seed.sessionId, actorId, kMinuetStatus, 1U, 35U, 180U, 0U).Succeeded());
+    CHECK(dispatched() == base + 35);
+
+    REQUIRE(runtime.RemoveActorStatusEffect(seed.sessionId, actorId, kMinuetStatus).Succeeded());
+    CHECK(dispatched() == base);
+}

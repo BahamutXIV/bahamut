@@ -6,6 +6,7 @@
 #include "script_actor_init_params.h"
 
 #include <algorithm>
+#include <charconv>
 #include <memory>
 #include <optional>
 #include <string>
@@ -24,6 +25,31 @@ namespace
         return defaultValue;
     }
     return rset.Get<std::uint32_t>(key);
+}
+
+// quest_ids is the GROUP_CONCAT of a placement's gate rows, NULL when it has none.
+[[nodiscard]] std::vector<std::uint32_t> readQuestIds(const db::ResultSet& rset)
+{
+    std::vector<std::uint32_t> questIds;
+    if (rset.IsNull("quest_ids"))
+    {
+        return questIds;
+    }
+    const std::string list   = rset.Get<std::string>("quest_ids");
+    const char*       cursor = list.data();
+    const char* const end    = cursor + list.size();
+    while (cursor < end)
+    {
+        std::uint32_t questId = 0;
+        const auto    parsed  = std::from_chars(cursor, end, questId);
+        if (parsed.ec != std::errc{})
+        {
+            break;
+        }
+        questIds.push_back(questId);
+        cursor = parsed.ptr == end ? end : parsed.ptr + 1;
+    }
+    return questIds;
 }
 
 [[nodiscard]] std::optional<ScriptActorSpawn> makeScriptActorSpawn(const db::ResultSet& rset)
@@ -76,7 +102,7 @@ struct ActorSpawnRowExtras
     std::uint16_t              pushCommand         = 0;
     std::uint32_t              pushCommandSub      = 0;
     std::uint8_t               pushCommandPriority = 0;
-    std::uint32_t              requiredQuestId     = 0;
+    std::vector<std::uint32_t> requiredQuestIds;
 };
 
 [[nodiscard]] ActorSpawnRowExtras readActorSpawnRowExtras(const db::ResultSet& rset)
@@ -93,7 +119,7 @@ struct ActorSpawnRowExtras
     extras.pushCommand         = rset.Get<std::uint16_t>("push_command");
     extras.pushCommandSub      = rset.Get<std::uint32_t>("push_command_sub");
     extras.pushCommandPriority = rset.Get<std::uint8_t>("push_command_priority");
-    extras.requiredQuestId     = ReadUInt32OrZero(rset, "quest_id");
+    extras.requiredQuestIds    = readQuestIds(rset);
     return extras;
 }
 
@@ -258,13 +284,14 @@ ActorSpawnDefinitionsResult QueryScriptActors::GetActorSpawnDefinitions(
         definition.actorNumber                         = entry.actorNumber;
         definition.actorClassId                        = entry.spawn.actorClassId;
         definition.propertyFlags                       = extras.propertyFlags;
+        definition.spawnKind                           = extras.spawnKind;
         definition.uniqueId                            = entry.spawn.uniqueId;
         definition.zoneId                              = entry.spawn.zoneId;
         definition.zoneName                            = zone->zoneName;
         definition.isPrivateArea                       = false;
         definition.privateAreaName                     = entry.spawn.privateAreaName;
         definition.privateAreaLevel                    = entry.spawn.privateAreaLevel;
-        definition.requiredQuestId                     = extras.requiredQuestId;
+        definition.requiredQuestIds                    = extras.requiredQuestIds;
         definition.classPath                           = BuildScriptActorClientClassPath(entry.spawn.classPath);
         definition.className                           = BuildScriptActorClassName(definition.classPath);
         definition.position                            = entry.spawn.position;

@@ -3486,7 +3486,8 @@ quests:
     level: 15
     kind: job_monk
     level_req: 30
-    eligibility: {type: class, class_id: 2, secondary_class_id: 8, raw_text: 'Pugilist, Level 30 & Lancer'}
+    # xivl-captures:studies/lodestone-manual/derived/tables/jobs.csv
+    eligibility: {type: class, class_id: 2, secondary_class_id: 8, secondary_level: 15, raw_text: 'Pugilist, Level 30 & Lancer'}
   '111222':
     id: 111222
     actor_name: Mnk0j2
@@ -3653,7 +3654,8 @@ quests:
     level: 15
     kind: job_paladin
     level_req: 30
-    eligibility: {type: class, class_id: 3, secondary_class_id: 23, raw_text: 'Gladiator, Level 30 & Conjurer'}
+    # xivl-captures:studies/lodestone-manual/derived/tables/jobs.csv
+    eligibility: {type: class, class_id: 3, secondary_class_id: 23, secondary_level: 15, raw_text: 'Gladiator, Level 30 & Conjurer'}
   '111282':
     id: 111282
     actor_name: Pld0j2
@@ -3707,7 +3709,8 @@ quests:
     level: 15
     kind: job_bard
     level_req: 30
-    eligibility: {type: class, class_id: 7, secondary_class_id: 23, raw_text: 'Archer, Level 30 & Conjurer'}
+    # xivl-captures:studies/lodestone-manual/derived/tables/jobs.csv
+    eligibility: {type: class, class_id: 7, secondary_class_id: 23, secondary_level: 15, raw_text: 'Archer, Level 30 & Conjurer'}
   '111302':
     id: 111302
     actor_name: Brd0j2
@@ -3763,7 +3766,8 @@ quests:
     level: 15
     kind: job_dragoon
     level_req: 30
-    eligibility: {type: class, class_id: 8, secondary_class_id: 2, raw_text: 'Lancer, Level 30 & Pugilist'}
+    # xivl-captures:studies/lodestone-manual/derived/tables/jobs.csv
+    eligibility: {type: class, class_id: 8, secondary_class_id: 2, secondary_level: 15, raw_text: 'Lancer, Level 30 & Pugilist'}
   '111322':
     id: 111322
     actor_name: Drg0j2

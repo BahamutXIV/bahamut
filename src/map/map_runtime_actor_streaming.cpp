@@ -188,7 +188,7 @@ namespace runtime_detail
     const ScriptActorSpawnDefinition& actor,
     const MapSession&                 session)
 {
-    return actor.requiredQuestId == 0 || SessionHoldsScenarioQuest(session, actor.requiredQuestId);
+    return actor.requiredQuestIds.empty() || SessionHoldsAnyScenarioQuest(session, actor.requiredQuestIds);
 }
 
 [[nodiscard]] bool QuestEnpcEntryMatchesActor(
@@ -351,6 +351,11 @@ void AppendQuestEnpcOverlayPackets(
         }
 
         session.streamedActorIds.push_back(actor.actorId);
+        // A fresh spawn replaces any door the client had, so settle and tell it again.
+        std::erase_if(session.approachDoorMarks, [&actor](const ApproachDoorMark& mark)
+                      {
+                          return mark.actorId == actor.actorId;
+                      });
         if (isTruthGatheringActor)
         {
             session.streamedTruthGatheringActorIds.push_back(actor.actorId);
@@ -607,6 +612,7 @@ void MapRuntime::SetForcedInstanceActorSpawn(
     }
     forcedInstanceActorSpawn_ = std::move(actors);
     RebuildQuestGateIndex();
+    Movement().InvalidateApproachDoors();
 }
 
 std::size_t MapRuntime::ForcedInstanceActorSpawnCount() const noexcept
@@ -659,8 +665,11 @@ void MapRuntime::RemoveActorFromStreams(
                 session->streamedActorIds.end(),
                 actorId),
             session->streamedActorIds.end());
-        // A removed door spawns closed again, so a ferry deck door is no longer known open.
-        std::erase(session->ferryOpenDoors, actorId);
+        // A removed door spawns closed again, so nothing it was told still holds.
+        std::erase_if(session->approachDoorMarks, [actorId](const ApproachDoorMark& mark)
+                      {
+                          return mark.actorId == actorId;
+                      });
     }
 }
 
@@ -1491,9 +1500,9 @@ void MapRuntime::RebuildQuestGateIndex()
     questGatedActorQuestIds_.clear();
     for (const ScriptActorSpawnDefinition& actor : forcedInstanceActorSpawn_)
     {
-        if (actor.requiredQuestId != 0)
+        if (!actor.requiredQuestIds.empty())
         {
-            questGatedActorQuestIds_[actor.actorId] = actor.requiredQuestId;
+            questGatedActorQuestIds_[actor.actorId] = actor.requiredQuestIds;
         }
     }
 }
@@ -1501,7 +1510,7 @@ void MapRuntime::RebuildQuestGateIndex()
 bool MapRuntime::IsQuestGateClosed(const MapSession& session, const std::uint32_t actorId) const
 {
     const auto gated = questGatedActorQuestIds_.find(actorId);
-    return gated != questGatedActorQuestIds_.end() && !SessionHoldsScenarioQuest(session, gated->second);
+    return gated != questGatedActorQuestIds_.end() && !SessionHoldsAnyScenarioQuest(session, gated->second);
 }
 
 // Removal waits on the same conditions as PruneOutOfRangeStreamedActors. The wait is a
@@ -1518,12 +1527,12 @@ bool MapRuntime::DespawnQuestGatedActors(MapRuntimeResult& result, MapSession& s
     const std::vector<std::uint32_t> pinned = StreamPrunePinnedActorIds(session);
 
     std::vector<std::uint32_t> despawned;
-    for (const auto& [actorId, questId] : questGatedActorQuestIds_)
+    for (const auto& [actorId, questIds] : questGatedActorQuestIds_)
     {
         if (std::find(session.streamedActorIds.begin(), session.streamedActorIds.end(), actorId) ==
                 session.streamedActorIds.end() ||
             std::find(pinned.begin(), pinned.end(), actorId) != pinned.end() ||
-            SessionHoldsScenarioQuest(session, questId))
+            SessionHoldsAnyScenarioQuest(session, questIds))
         {
             continue;
         }
@@ -1566,7 +1575,7 @@ bool MapRuntime::StreamQuestGatedActors(MapRuntimeResult& result, MapSession& se
     std::vector<ScriptActorSpawnDefinition> opened;
     for (const ScriptActorSpawnDefinition& actor : forcedInstanceActorSpawn_)
     {
-        if (actor.requiredQuestId != 0 && SessionHoldsScenarioQuest(session, actor.requiredQuestId))
+        if (!actor.requiredQuestIds.empty() && ActorQuestGateOpen(actor, session))
         {
             opened.push_back(actor);
         }

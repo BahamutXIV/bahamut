@@ -2376,7 +2376,9 @@ MapMobTickResult MapRuntime::TickMobAtBody(
                 }
                 PopulateHitFields(row, ResolveDefenderMaxHp(mobs_, sessions_, row.targetActorId));
                 // A self buff's row is the status it landed, with or without a behavior.
-                if ((behaviorReports || (selfTarget && FindAbility(request.commandId) == nullptr)) &&
+                // A script's failed row (no damage, not landed) always keeps its own text.
+                const bool failedRow = action.actionNoDamage && !action.actionLanded;
+                if ((behaviorReports || failedRow || (selfTarget && FindAbility(request.commandId) == nullptr)) &&
                     action.actionHasResultFields)
                 {
                     row.hasResultFields   = true;
@@ -2535,8 +2537,15 @@ MapMobTickResult MapRuntime::TickMobAtBody(
 
         if (observerSessionId != 0U && spec.has_value() && (!affected.empty() || !rows.empty()))
         {
-            const std::vector<protocol::map::CommandResult> wireRows =
+            std::vector<protocol::map::CommandResult> wireRows =
                 BuildHitFieldWireRows(rows, mobs_, sessions_);
+            for (std::size_t index = 0U; index < rows.size(); ++index)
+            {
+                if (playerDamages[index].has_value() && playerDamages[index]->knockedOut)
+                {
+                    wireRows.push_back(KnockoutRow(rows[index].targetActorId));
+                }
+            }
             EventRuntimeResult battleResult = SendBattleActionResult(
                 observerSessionId,
                 mobActorId,
@@ -2931,8 +2940,12 @@ MapMobTickResult MapRuntime::TickMobAtBody(
             }
         }
 
-        const std::vector<protocol::map::CommandResult> wireRows =
+        std::vector<protocol::map::CommandResult> wireRows =
             BuildHitFieldWireRows(rows, mobs_, sessions_);
+        if (playerDamage.has_value() && playerDamage->knockedOut)
+        {
+            wireRows.push_back(KnockoutRow(hitActorId));
+        }
         EventRuntimeResult battleResult = SendBattleActionResult(
             casterObserverSessionId,
             mobActorId,
@@ -4392,6 +4405,16 @@ void AbandonCasterCast(
 }
 
 } // namespace runtime_detail
+
+// xivl-captures:studies/battle-result-backfit/derived/battle-result-rows.csv
+[[nodiscard]] protocol::map::CommandResult KnockoutRow(const std::uint32_t targetActorId)
+{
+    protocol::map::CommandResult row;
+    row.targetId          = targetActorId;
+    row.worldMasterTextId = 30108U;
+    row.hitNum            = 1;
+    return row;
+}
 
 [[nodiscard]] std::vector<protocol::map::CommandResult> BuildHitFieldWireRows(
     std::vector<ActionResult>& rows,

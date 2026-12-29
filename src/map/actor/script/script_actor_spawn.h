@@ -77,8 +77,9 @@ struct ScriptActorSpawnDefinition
     // Roster filtering only; isPrivateArea controls the client init shape.
     std::string   privateAreaName;
     std::uint32_t privateAreaLevel = 0;
-    // Placement gate: streams only while the session holds this scenario quest. 0 = ungated.
-    std::uint32_t requiredQuestId = 0;
+    // Placement gate: streams only while the session holds any of these scenario quests.
+    // Empty = ungated.
+    std::vector<std::uint32_t> requiredQuestIds;
     // Runtime-only content identity. A private actor with this stamp belongs
     // to one live content instance, even when another instance uses the same
     // private-area name and level.
@@ -98,7 +99,9 @@ struct ScriptActorSpawnDefinition
     std::optional<std::string>                    customDisplayName;
     CharacterAppearance                           appearance;
     std::optional<ScriptActorMapObjectProperties> mapObjectProperties;
-    std::vector<std::uint8_t>                     encodedInitParams;
+    // The spawn row's replay kind, zero without one.
+    std::uint32_t             spawnKind = 0;
+    std::vector<std::uint8_t> encodedInitParams;
     // Battle-common partsExists as a server part mask; 0 for actors without parts.
     std::uint8_t                        partsExistsMask = 0;
     std::optional<ActorEventConditions> eventConditions;

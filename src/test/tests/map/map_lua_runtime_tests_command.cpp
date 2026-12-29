@@ -13612,14 +13612,6 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
     constexpr double        kFirstMult    = 0.365;
     constexpr double        kSecondMult   = 0.5;
 
-    // Hand-written wire text for the rating message; the production serializer is not used.
-    constexpr std::array<std::uint8_t, 64> kRating36 = {
-        0x4C, 0x6F, 0x63, 0x61, 0x6C, 0x20, 0x6C, 0x65, 0x76, 0x65, 0x20, 0x70, 0x65, 0x72, 0x66, 0x6F, 0x72, 0x6D, 0x61, 0x6E, 0x63, 0x65, 0x20, 0x72, 0x61, 0x74, 0x69, 0x6E, 0x67, 0x3A, 0x20, 0x33, 0x36, 0x2E, 0x20, 0x50, 0x72, 0x6F, 0x6A, 0x65, 0x63, 0x74, 0x65, 0x64, 0x20, 0x72, 0x65, 0x77, 0x61, 0x72, 0x64, 0x20, 0x71, 0x75, 0x61, 0x6E, 0x74, 0x69, 0x74, 0x79, 0x3A, 0x20, 0x31, 0x2E
-    };
-    constexpr std::array<std::uint8_t, 64> kRating86 = {
-        0x4C, 0x6F, 0x63, 0x61, 0x6C, 0x20, 0x6C, 0x65, 0x76, 0x65, 0x20, 0x70, 0x65, 0x72, 0x66, 0x6F, 0x72, 0x6D, 0x61, 0x6E, 0x63, 0x65, 0x20, 0x72, 0x61, 0x74, 0x69, 0x6E, 0x67, 0x3A, 0x20, 0x38, 0x36, 0x2E, 0x20, 0x50, 0x72, 0x6F, 0x6A, 0x65, 0x63, 0x74, 0x65, 0x64, 0x20, 0x72, 0x65, 0x77, 0x61, 0x72, 0x64, 0x20, 0x71, 0x75, 0x61, 0x6E, 0x74, 0x69, 0x74, 0x79, 0x3A, 0x20, 0x31, 0x2E
-    };
-
     struct RestoreSettings
     {
         MapSettings previous = ActiveMapSettings();
@@ -13840,7 +13832,7 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
     std::uint32_t remaining = variant.numberOfAttempts - stored;
     std::size_t   crafts    = stored;
 
-    const auto craftOnce = [&](bool first, double multiplier, std::uint64_t tickBase, std::uint32_t expectedIncrement, const std::array<std::uint8_t, 64>& expectedText)
+    const auto craftOnce = [&](bool first, double multiplier, std::uint64_t tickBase, std::uint32_t expectedIncrement, std::uint32_t expectedTotal)
     {
         applyMultiplier(multiplier);
         if (first)
@@ -14020,25 +14012,39 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
         CHECK(live->character->localGuildleves.front().attempt->attemptsRemaining == after);
         CHECK(live->character->localGuildleves.front().attempt->state == (completes ? CharacterLocalGuildleveAttempt::State::Completed : CharacterLocalGuildleveAttempt::State::Active));
 
-        // The rating message is exactly one SendMessage packet: opcode 0x0003, a 0x228-byte payload with
-        // 0x20 empty sender bytes, the SYSTEM type (32) at 0x20 and the text from 0x24.
-        std::vector<bahamut::protocol::SubPacket> ratingMessages;
-        for (const auto& packet : sends)
+        // The appraisal toast carries this craft's increment and the running total, ahead of the progress toast.
+        const auto operandAt = [](const bahamut::protocol::SubPacket& packet, std::size_t offset) -> std::uint32_t
         {
-            if (HasOpcode(packet, bahamut::protocol::MapServerOpcode::SendMessage) && PayloadContainsString(packet, "Local leve performance rating"))
+            std::uint32_t value = 0;
+            for (std::size_t index = offset; index < offset + 4U; ++index)
             {
-                ratingMessages.push_back(packet);
+                value = (value << 8U) | packet.payload.at(index);
             }
-        }
-        REQUIRE(ratingMessages.size() == 1U);
-        const auto& wire = ratingMessages.front();
-        REQUIRE(wire.GameOpcode().has_value());
-        CHECK(*wire.GameOpcode() == 0x0003U);
-        std::vector<std::uint8_t> expected(0x228U, 0U);
-        expected[0x20] = 0x20;
-        std::copy(expectedText.begin(), expectedText.end(), expected.begin() + 0x24);
-        REQUIRE(wire.payload.size() == expected.size());
-        CHECK(wire.payload == expected);
+            return value;
+        };
+        const auto toastIndex = [&](std::uint32_t textId) -> std::optional<std::size_t>
+        {
+            for (std::size_t index = 0; index < sends.size(); ++index)
+            {
+                const auto& packet = sends[index];
+                if (HasOpcode(packet, bahamut::protocol::MapServerOpcode::UserData) && PayloadContainsString(packet, "attention") &&
+                    operandAt(packet, 19) == textId)
+                {
+                    return index;
+                }
+            }
+            return std::nullopt;
+        };
+        const auto appraisalToast = toastIndex(40132U);
+        const auto progressToast  = toastIndex(completes ? 40121U : 40119U);
+        REQUIRE((appraisalToast.has_value() && progressToast.has_value()));
+        CHECK(*appraisalToast < *progressToast);
+        CHECK(operandAt(sends[*appraisalToast], 24) == expectedIncrement);
+        CHECK(operandAt(sends[*appraisalToast], 29) == expectedTotal);
+        CHECK_FALSE(std::any_of(sends.begin(), sends.end(), [](const auto& packet)
+                                {
+                                    return PayloadContainsString(packet, "Local leve performance rating");
+                                }));
 
         succeededRows = std::move(savedReceipts);
         appraisalRows = std::move(savedAppraisals);
@@ -14087,14 +14093,14 @@ static void LocalGuildleveHqAppraisalCrafts(bool refreshBetween, bool gearWear =
     if (reconstructed)
     {
         // The login rebuilt the stored increment of 36; this craft adds 50 and rates the sum.
-        craftOnce(true, kSecondMult, 0U, 50U, kRating86);
+        craftOnce(true, kSecondMult, 0U, 50U, 86U);
         return;
     }
-    craftOnce(true, kFirstMult, 0U, 36U, kRating36);
+    craftOnce(true, kFirstMult, 0U, 36U, 36U);
     if (refreshBetween)
     {
         // A settings refresh between saves: the first stored increment stays, the second uses 0.5.
-        craftOnce(false, kSecondMult, 20000U, 50U, kRating86);
+        craftOnce(false, kSecondMult, 20000U, 50U, 86U);
         const auto appraisals = dbInterface.db.callsMatching(kInsertLocalGuildleveAppraisalSql);
         REQUIRE(appraisals.size() == 2U);
         CHECK(Interface::ParamAt<std::uint32_t>(appraisals[0], 6) == 36U);
@@ -19381,7 +19387,9 @@ TEST_CASE("Mob getMod covers modifier ids up to 5057", "[map][lua][map-lua-runti
 TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcomes", "[map][lua][Tonic][medicine][inventory][status][database][map-lua-runtime-command]")
 {
     using namespace bahamut::map;
-    const std::string_view mode         = GENERATE("known", "failure", "lostAck", "allPRE", "mixedHP", "staleBrink", "relog", "capacityRemove", "capacityExpiry", "foodLegacyRuntime", "foodLegacyRegistry", "foodProfileRuntime", "foodProfileRegistry", "weakened");
+    const std::string_view mode         = GENERATE("known", "failure", "lostAck", "allPRE", "mixedHP", "staleBrink", "relog", "capacityRemove", "capacityExpiry", "foodLegacyRuntime", "foodLegacyRegistry", "foodProfileRuntime", "foodProfileRegistry", "weakened", "observed");
+    const bool             observed     = mode == "observed";
+    const bool             weakened     = mode == "weakened" || observed;
     const bool             capacityMode = mode == "capacityRemove" || mode == "capacityExpiry";
     const bool             foodMode     = mode.starts_with("food");
     const bool             profiledFood = mode.starts_with("foodProfile");
@@ -19401,7 +19409,7 @@ TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcome
     {
         recipientSeed.character->statusEffects.push_back({ 223197U, 1U, 100U, 0U, 0U, 0U });
     }
-    if (mode == "weakened")
+    if (weakened)
     {
         recipientSeed.character->statusEffects = { { 223165U, 180U, 100U, 0U, 0U, 0U }, { 223005U, 3600U, 0U, 0U, 1U, 0U } };
     }
@@ -19411,6 +19419,15 @@ TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcome
     }
     bahamut::tests::harness::ScopedCharacterInterfaceDatabase dbInterface(*seed.character);
     dbInterface.db.AddCharacter(*recipientSeed.character);
+    auto observerSeed      = MakeSession();
+    observerSeed.sessionId = observerSeed.character->id = 0x400U;
+    observerSeed.character->name                        = "TonicObserver";
+    observerSeed.character->statusEffects.clear();
+    observerSeed.character->itemPackages.clear();
+    if (observed)
+    {
+        dbInterface.db.AddCharacter(*observerSeed.character);
+    }
     const auto catalog = QueryItems{}.GetItems();
     REQUIRE(catalog.Succeeded());
     auto                  zones = MakeZoneRegistry();
@@ -19430,6 +19447,14 @@ TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcome
     SeededMapRuntime runtime(zones, lua);
     REQUIRE(runtime.ProcessSessionBegin({ seed.sessionId, true }).Succeeded());
     REQUIRE(runtime.ProcessSessionBegin({ recipientSeed.sessionId, true }).Succeeded());
+    if (observed)
+    {
+        REQUIRE(runtime.ProcessSessionBegin({ observerSeed.sessionId, true }).Succeeded());
+        // Weakness has no catalog row, so give it a wear-off row to count.
+        StatusEffectCatalog losses;
+        losses.Add(223165U, { false, 30331U });
+        runtime.SetStatusEffectCatalog(std::move(losses));
+    }
     auto* source    = runtime.Sessions().GetSession(seed.sessionId);
     auto* recipient = runtime.Sessions().GetSession(recipientSeed.sessionId);
     REQUIRE(source);
@@ -19450,7 +19475,7 @@ TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcome
     }
     const auto physicalPre = LoadCharacterCore(recipient->ActorId());
     REQUIRE(physicalPre.Succeeded());
-    if (mode == "weakened")
+    if (weakened)
     {
         // Load order is not application order.
         recipient->character->statusEffects = recipientSeed.character->statusEffects;
@@ -19497,6 +19522,23 @@ TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcome
     mob.actorId = 0x300U;
     mob.zoneId  = recipient->zoneId;
     mob.enmity.AddEnmity(recipient->ActorId(), 50.0);
+    if (observed)
+    {
+        const MapPartyState party{ 1U, observerSeed.sessionId, { recipientSeed.sessionId, observerSeed.sessionId } };
+        for (const auto id : { seed.sessionId, recipientSeed.sessionId, observerSeed.sessionId })
+        {
+            auto* live = runtime.Sessions().GetSession(id);
+            REQUIRE(live);
+            live->zoneInComplete = true;
+            live->updatesLocked  = false;
+            if (id != seed.sessionId)
+            {
+                live->currentParty = party;
+            }
+            REQUIRE(runtime.Players().AddOrMovePlayer(*live, PlanLoginZoneIn(*live, zones)).Succeeded());
+        }
+        static_cast<void>(runtime.ProcessDrainPendingSends(observerSeed.sessionId));
+    }
     static_cast<void>(runtime.ProcessDrainPendingSends(seed.sessionId));
     static_cast<void>(runtime.ProcessDrainPendingSends(recipientSeed.sessionId));
     const auto savingHold = [&]
@@ -19726,6 +19768,38 @@ TEST_CASE("Tonic ItemCommand couples exact inventory and recipient Raise outcome
     CHECK(savedSource.character->itemPackages.front().items.front().quantity == 1U);
     CHECK(recipient->playerState == PlayerLifeState::Normal);
     CHECK(recipient->character->actorState == bahamut::protocol::map::kSetActorStatePassive);
+    if (observed)
+    {
+        const auto observerSends = runtime.ProcessDrainPendingSends(observerSeed.sessionId).clientSends;
+        const auto raisedActor   = recipient->ActorId();
+        const auto passiveStates = [&](const auto& sends)
+        {
+            return std::count_if(sends.begin(), sends.end(), [&](const auto& packet)
+                                 {
+                                     return packet.header.sourceId == raisedActor &&
+                                            HasOpcode(packet, bahamut::protocol::MapServerOpcode::SetActorState) &&
+                                            ReadUInt64At(packet.payload, 0U) == bahamut::protocol::map::kSetActorStatePassive;
+                                 });
+        };
+        const auto wearOffRows = [&](const auto& sends)
+        {
+            return std::count_if(sends.begin(), sends.end(), [&](const auto& packet)
+                                 {
+                                     return packet.header.sourceId == raisedActor &&
+                                            HasOpcode(packet, bahamut::protocol::MapServerOpcode::CommandResultX01) &&
+                                            ReadUInt16At(packet.payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == 30331U;
+                                 });
+        };
+        CHECK(passiveStates(observerSends) == 1);
+        CHECK(passiveStates(sourceSends) == 1);
+        CHECK(TonicAnimationCount(observerSends, raisedActor, 0x01000066U) == 1U);
+        CHECK(TonicAnimationCount(sourceSends, raisedActor, 0x01000066U) == 1U);
+        CHECK(TonicAnimationCount(observerSends, actor, 0x05FA1001U) == 1U);
+        CHECK(wearOffRows(observerSends) == 1);
+        CHECK(wearOffRows(recipientSends) == 1);
+        CHECK(wearOffRows(sourceSends) == 0);
+        return;
+    }
     if (mode == "weakened")
     {
         // Brink of Death replaces Weakness, so the held status moves down to slot 0.
@@ -19867,6 +19941,7 @@ TEST_CASE("Tonic ItemCommand ends action when a saved participant is replaced", 
     mob.actorId = 0x300U;
     mob.zoneId  = recipient->zoneId;
     mob.enmity.AddEnmity(recipientActor, 50.0);
+    recipient->currentParty = MapPartyState{ 1U, sourceActor, { sourceActor, recipientActor } };
     static_cast<void>(runtime.ProcessDrainPendingSends(seed.sessionId));
     static_cast<void>(runtime.ProcessDrainPendingSends(other.sessionId));
     const auto              replacedId         = replaceSource ? seed.sessionId : other.sessionId;
@@ -19899,6 +19974,10 @@ TEST_CASE("Tonic ItemCommand ends action when a saved participant is replaced", 
     CHECK(source->character->itemPackages.front().items.front().quantity == 1U);
     CHECK(recipient->character->parameters.hp == 531U);
     CHECK(recipient->character->parameters.mp == std::min<std::uint32_t>(recipientBefore.mp, 254U));
+    if (replaceSource)
+    {
+        CHECK(TonicSnapshotHas(sourcePending.clientSends, recipientActor, 23165U));
+    }
     CHECK(TonicAnimationCount(use.clientSends, sourceActor, 0x05FA1001U) == 0U);
     CHECK(TonicAnimationCount(use.clientSends, recipientActor, 0x01000066U) == 0U);
     for (const auto* sends : { &sourcePending.clientSends, &recipientPending.clientSends })
@@ -20358,6 +20437,10 @@ TEST_CASE("friendly Protect saves only its source debit and recipient defense", 
     const auto recipientActor = recipient->ActorId();
     source->currentTarget     = recipientActor;
     recipient->actorModifiers.push_back({ recipientActor, 18U, 7 });
+    if (mode == "known")
+    {
+        recipient->currentParty = MapPartyState{ 1U, actor, { actor, recipientActor } };
+    }
     if (mode == "stale-row")
     {
         const auto* old = recipient->statusEffects.Get(ToEffectId(23129U));
@@ -20552,6 +20635,7 @@ TEST_CASE("friendly Protect saves only its source debit and recipient defense", 
     CheckTonicStatusDelta(sourceSends, actor, 23998U, sourceMedicated->appliedAt, 60U);
     CHECK(TonicSnapshotHas(recipientSends, recipientActor, 23129U));
     CheckTonicStatusDelta(recipientSends, recipientActor, 23129U, protect->appliedAt, 300U);
+    CHECK(TonicSnapshotHas(sourceSends, recipientActor, 23129U) == (mode == "known"));
     const auto physicalSource    = LoadCharacterCore(actor);
     const auto physicalRecipient = LoadCharacterCore(recipientActor);
     REQUIRE(physicalSource.Succeeded());
@@ -23946,7 +24030,7 @@ const bahamut::map::ScriptActorSpawnDefinition* FindLocalDeliveryContactActor(st
             for (auto& actor : actors)
             {
                 const std::string_view path = actor.classPath;
-                if (actor.privateAreaName.empty() && !actor.isPrivateArea && !actor.customDisplayName && actor.requiredQuestId == 0 &&
+                if (actor.privateAreaName.empty() && !actor.isPrivateArea && !actor.customDisplayName && actor.requiredQuestIds.empty() &&
                     actor.displayNameId != 0 && actor.displayNameId != 0xFFFFFFFFU &&
                     (path.ends_with("/PopulaceStandard") || path.ends_with("/PopulaceCampMaster") || path.ends_with("/PopulaceCampSubMaster")))
                 {

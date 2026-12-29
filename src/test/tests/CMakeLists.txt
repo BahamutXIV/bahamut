@@ -91,6 +91,7 @@ set(BAHAMUT_NATIVE_TEST_SOURCES
     lobby/session/lobby_session_handler_tests.cpp
     lobby/session/lobby_session_tests.cpp
     map/airship_tests.cpp
+    map/approach_door_tests.cpp
     map/ferry_tests.cpp
     map/all_saints_wake_tests.cpp
     map/ai/helpers/mob_detection_tests.cpp
@@ -236,6 +237,7 @@ set(BAHAMUT_NATIVE_TEST_SOURCES
     map/player_title_selection_tests.cpp
     map/player_titles_tests.cpp
     map/quest_journal_tests.cpp
+    map/quest_placement_coverage_tests.cpp
     map/quest_script_static_checks_tests.cpp
     map/quest_spawn_routing_tests.cpp
     map/support_ticket_save_tests.cpp

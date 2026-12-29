@@ -3703,7 +3703,8 @@ quests:
     level: 15
     kind: job_bard
     level_req: 30
-    eligibility: {type: class, class_id: 7, secondary_class_id: 23, raw_text: 'Archer, Level 30 & Conjurer'}
+    # xivl-captures:studies/lodestone-manual/derived/tables/jobs.csv
+    eligibility: {type: class, class_id: 7, secondary_class_id: 23, secondary_level: 15, raw_text: 'Archer, Level 30 & Conjurer'}
   '111302':
     id: 111302
     actor_name: Brd0j2

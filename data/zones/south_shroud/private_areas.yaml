@@ -13,3 +13,11 @@ private_areas:
     day_music: 52
     night_music: 0
     battle_music: 0
+  # CALIBRATION: the duty music repeats the zone's other duty.
+  - id: 99
+    class_path: '/Area/PrivateArea/Content/PrivateAreaMasterSimpleContent'
+    private_area_name: 'SimpleContentBrd0j101'
+    private_area_type: 1
+    day_music: 52
+    night_music: 52
+    battle_music: 13

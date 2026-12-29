@@ -22314,3 +22314,21 @@ pools:
     is_notorious: false
     detection_type: 2
     detection_range: 15
+  # CALIBRATION: every combat value. Class 2206306 is the only one with the shirrer display name.
+  brd0j1_qiqirn_shirrer:
+    id: 32124956
+    actor_class_id: 2206306
+    current_job: 2
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 5048
+    client_class_path: /Chara/Npc/Monster/Qiqirn/QiqirnBarehandsStandard
+    is_hostile: true
+    is_notorious: false
+    detection_type: 4
+    detection_range: 15

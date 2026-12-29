@@ -602,7 +602,7 @@ TEST_CASE("Production seed gates the Com0g6 Echo rows and leaves the Man0g1 Echo
     BAHAMUT_REQUIRE((lewin != nullptr && cid != nullptr && yda != nullptr), "the Echo placements should exist in the production roster");
 
     // Beyond the Com0g6 pair, the owned roster gates the Com0l6 Limsa Cid, the
-    // seven Com0u6 landing cast rows and the 139 quest-staging rows, 14 of them
+    // seven Com0u6 landing cast rows and the 140 quest-staging rows, 14 of them
     // in Gridania.
     bahamut::map::QueryScriptActors                 repository;
     const bahamut::map::ActorSpawnDefinitionsResult all =
@@ -619,7 +619,7 @@ TEST_CASE("Production seed gates the Com0g6 Echo rows and leaves the Man0g1 Echo
     const std::vector<std::uint32_t> echoGate{ kGateQuestId };
     BAHAMUT_REQUIRE((lewin->requiredQuestIds == echoGate && cid->requiredQuestIds == echoGate), "Com0g6 Lewin and Cid should carry the Com0g6 quest gate");
     BAHAMUT_REQUIRE((lewin->privateAreaName == kPrivateAreaName && lewin->privateAreaLevel == 0 && cid->privateAreaName == kPrivateAreaName && cid->privateAreaLevel == 0 && yda->privateAreaName == kPrivateAreaName && yda->privateAreaLevel == 0), "the gated rows should share the Echo's private-area key");
-    BAHAMUT_REQUIRE((gatedInZone == 16 && gatedEverywhere == 149), "the production seed should gate the two Com0g6 placements, the Com0l6 Limsa Cid, seven Com0u6 and 139 quest-staging rows");
+    BAHAMUT_REQUIRE((gatedInZone == 16 && gatedEverywhere == 150), "the production seed should gate the two Com0g6 placements, the Com0l6 Limsa Cid, seven Com0u6 and 140 quest-staging rows");
     for (const bahamut::map::ScriptActorSpawnDefinition& actor : definitions)
     {
         if (actor.uniqueId.starts_with("Man0g1_") && actor.uniqueId.ends_with("_Echo"))

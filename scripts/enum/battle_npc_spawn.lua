@@ -442,6 +442,9 @@ bahamut.battleNpcSpawn =
         IMPERIAL_TRIARIUS_1          = 171902,
         IMPERIAL_SPECULATOR_1        = 171903,
         IMPERIAL_VELES_1             = 171904,
+        RUNAGATE_IMP_1               = 171905,
+        RUNAGATE_IMP_2               = 171906,
+        RUNAGATE_IMP_3               = 171907,
     },
 
     WESTERN_THANALAN =

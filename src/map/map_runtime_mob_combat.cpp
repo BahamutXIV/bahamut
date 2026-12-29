@@ -2376,7 +2376,9 @@ MapMobTickResult MapRuntime::TickMobAtBody(
                 }
                 PopulateHitFields(row, ResolveDefenderMaxHp(mobs_, sessions_, row.targetActorId));
                 // A self buff's row is the status it landed, with or without a behavior.
-                if ((behaviorReports || (selfTarget && FindAbility(request.commandId) == nullptr)) &&
+                // A script's failed row (no damage, not landed) always keeps its own text.
+                const bool failedRow = action.actionNoDamage && !action.actionLanded;
+                if ((behaviorReports || failedRow || (selfTarget && FindAbility(request.commandId) == nullptr)) &&
                     action.actionHasResultFields)
                 {
                     row.hasResultFields   = true;

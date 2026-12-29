@@ -692,6 +692,22 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+  # Mnk0j1 duty entry at the client quest marker. CALIBRATION: the height.
+  - id: 3450
+    actor_class_id: 1090008
+    unique_id: 'Mnk0j1_Battle_Entry'
+    zone_id: 171
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1283.360
+    position_y: 256.390
+    position_z: -155.490
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111221
   # CALIBRATION position on walkable ground at the camp. The repairer's
   # map cell is from xivl-captures:studies/elemen-zone-guide/derived/service-npcs.csv.
   - id: 3468

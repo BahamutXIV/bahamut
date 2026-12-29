@@ -56,7 +56,11 @@ quest.phases =
 {
     [0] =
     {
-        enpcs = { { enpc = bahamut.enpcClass.HURREY, icon = bahamut.questIcon.MAP } },
+        enpcs =
+        {
+            { enpc = bahamut.enpcClass.HURREY, icon = bahamut.questIcon.MAP },
+            bahamut.enpcClass.GAGARUNA,
+        },
         markers = { bahamut.journalMarker.twoSidesToEveryChip.OBJECTIVE },
     },
 
@@ -239,7 +243,11 @@ quest.sections =
 
         [bahamut.zone.ULDAH] =
         {
-            ['Gagaruna'] = { onTrigger = newWarpSceneOnTrigger('processEvent070', gagarunaPost, 70, 'gagaruna:heard') },
+            ['Gagaruna'] =
+            {
+                onSpawnGraphic = bahamut.questGraphic.AVAILABLE,
+                onTrigger = newWarpSceneOnTrigger('processEvent070', gagarunaPost, 70, 'gagaruna:heard'),
+            },
         },
     },
 
@@ -252,7 +260,11 @@ quest.sections =
 
         [bahamut.zone.ULDAH] =
         {
-            ['Gagaruna'] = { onTrigger = gagarunaResolveOnTrigger },
+            ['Gagaruna'] =
+            {
+                onSpawnGraphic = bahamut.questGraphic.AVAILABLE,
+                onTrigger = gagarunaResolveOnTrigger,
+            },
         },
     },
 

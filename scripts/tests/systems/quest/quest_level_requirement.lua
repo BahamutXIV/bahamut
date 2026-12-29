@@ -246,6 +246,23 @@ describe('Quest:meetsLevelRequirement eligibility matrix', function()
         assert(meets(30, 15, bahamut.classId.PUG) == false, 'the Thaumaturge must be the active class')
     end)
 
+    it('the Monk unlock needs Pugilist 30 and Lancer 15 as a Pugilist', function()
+        local quest = Quest:new(bahamut.quest.job.monk.BROTHER_FROM_ANOTHER_MOTHER)
+        local function meets(pugilist, lancer, active)
+            local levels = { [bahamut.classId.PUG] = pugilist, [bahamut.classId.LNC] = lancer }
+            return quest:meetsLevelRequirement(makePlayer(
+                {
+                    getClassLevel = function(_, classId) return levels[classId or active or bahamut.classId.PUG] or 0 end,
+                    getClass = function() return active or bahamut.classId.PUG end,
+                }))
+        end
+
+        assert(meets(30, 15) == true)
+        assert(meets(29, 15) == false, 'Pugilist 29 is too low')
+        assert(meets(30, 14) == false, 'Lancer 14 is too low')
+        assert(meets(30, 15, bahamut.classId.LNC) == false, 'the Pugilist must be the active class')
+    end)
+
     it('the Bard unlock promotes its Conjurer level', function()
         local row = bahamut.quest._levelReqById[bahamut.quest.job.bard.A_SONG_OF_BARDS_AND_BOWMEN]
         assert(row.level == 30 and row.eligibility.classId == bahamut.classId.ARC and

@@ -708,3 +708,18 @@ spawns:
     custom_display_name: null
     quest_gate:
       quest_id: 111221
+  # CALIBRATION position on walkable ground at the camp. The repairer's
+  # map cell is from xivl-captures:studies/elemen-zone-guide/derived/service-npcs.csv.
+  - id: 3468
+    actor_class_id: 1500263
+    unique_id: 'Baynard'
+    zone_id: 171
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1355.610
+    position_y: 255.530
+    position_z: -228.560
+    rotation: 2.026
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

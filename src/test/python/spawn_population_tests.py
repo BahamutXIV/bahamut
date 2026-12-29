@@ -2624,6 +2624,21 @@ class CampPlacementTests(unittest.TestCase):
         ) ** 0.5
         self.assertGreater(gap, 10.0)
 
+    def test_each_camp_repairer_stands_once_and_can_be_talked_to(self):
+        classes = (ROOT / "sql/actor_class.sql").read_text(encoding="utf-8")
+        spawns = [
+            row["actor_class_id"]
+            for path in (ROOT / "data/zones").glob("*/spawns.yaml")
+            for row in yaml.safe_load(path.read_text())["spawns"]
+        ]
+        for class_id in (1500240, 1500251, 1500253, 1500263):
+            self.assertEqual(spawns.count(class_id), 1, class_id)
+            self.assertRegex(
+                classes,
+                rf"VALUES \({class_id}, @POPULACE_ITEM_REPAIRER, \d+, "
+                r"@NPC_PROPERTY_FLAGS, @TALK_NOTICE_CONDITIONS\)",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

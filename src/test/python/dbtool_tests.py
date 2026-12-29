@@ -3885,6 +3885,34 @@ class DbToolTests(unittest.TestCase):
             [(0, None), (module.PROPERTY_FLAGS, module.EVENT_CONDITIONS)],
         )
 
+    def test_camp_repairer_migration_fills_only_the_unfilled_rows_once(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "053_camp_repairer_classes.py"
+        )
+
+        connection = sqlite3.connect(":memory:")
+        self.addCleanup(connection.close)
+        cursor = connection.cursor()
+        cursor.execute(
+            "CREATE TABLE actor_class (id INTEGER, class_path TEXT, "
+            "property_flags INTEGER, event_conditions TEXT)"
+        )
+        cursor.executemany(
+            "INSERT INTO actor_class VALUES (?, ?, 0, NULL)",
+            [(1, ""), (1500240, ""), (1500253, ""), (1500263, "custom")],
+        )
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        filled = (module.CLASS_PATH, module.PROPERTY_FLAGS, module.EVENT_CONDITIONS)
+        self.assertEqual(
+            cursor.execute(
+                "SELECT class_path, property_flags, event_conditions "
+                "FROM actor_class ORDER BY id"
+            ).fetchall(),
+            [("", 0, None), filled, filled, ("custom", 0, None)],
+        )
+
     def test_bazaar_modeling_migration_adds_the_column_once(self) -> None:
         path = (
             REPO_ROOT / "tools" / "migrations" / "023_add_retainer_bazaar_modeling.py"

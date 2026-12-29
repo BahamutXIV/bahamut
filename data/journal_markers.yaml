@@ -204,6 +204,10 @@ markers:
 - {id: 11224001, quest_actor_name: Pld0j1, name: JENLYNS, note: Jenlyns in Ul'dah}
 - {id: 11224002, quest_actor_name: Pld0j1, name: DUTY_ENTRY, note: the duty entry in Western Thanalan}
 - {id: 11224003, quest_actor_name: Pld0j1, name: JENLYNS_REPORT, note: the report back to Jenlyns}
+- {id: 11225001, quest_actor_name: Brd0j1, name: JEHANTEL, note: Jehantel in South Shroud}
+- {id: 11225002, quest_actor_name: Brd0j1, name: PUKNO_POKI, note: Pukno Poki in South Shroud}
+- {id: 11225003, quest_actor_name: Brd0j1, name: DUTY_ENTRY, note: the duty entry in South Shroud}
+- {id: 11225004, quest_actor_name: Brd0j1, name: JEHANTEL_REPORT, note: the report back to Jehantel}
 - {id: 11226001, quest_actor_name: Drg0j1, name: ALBERIC, note: Alberic in the Coerthas Central Highlands}
 - {id: 11226002, quest_actor_name: Drg0j1, name: DUTY_ENTRY, note: the duty entry in the East Shroud}
 - {id: 11226003, quest_actor_name: Drg0j1, name: ALBERIC_REPORT, note: the report back to Alberic}

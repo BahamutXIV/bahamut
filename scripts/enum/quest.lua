@@ -1498,7 +1498,7 @@ bahamut.quest._levelReqById =
     [111284] = { level = 45, eligibility = { type = 'class', classId = 3, secondaryClassId = 23 } },
     [111285] = { level = 45, eligibility = { type = 'class', classId = 3, secondaryClassId = 23 } },
     [111286] = { level = 50, eligibility = { type = 'class', classId = 3, secondaryClassId = 23 } },
-    [111301] = { level = 30, eligibility = { type = 'class', classId = 7, secondaryClassId = 23 } },
+    [111301] = { level = 30, eligibility = { type = 'class', classId = 7, secondaryClassId = 23, secondaryLevel = 15 } },
     [111302] = { level = 35, eligibility = { type = 'class', classId = 7, secondaryClassId = 23 } },
     [111303] = { level = 40, eligibility = { type = 'class', classId = 7, secondaryClassId = 23 } },
     [111304] = { level = 45, eligibility = { type = 'class', classId = 7, secondaryClassId = 23 } },

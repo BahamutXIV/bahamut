@@ -413,3 +413,47 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+  # Brd0j1. Positions are the client quest markers. CALIBRATION: heights and facings.
+  # INFERRED: class 1060039 for Jehantel, from video of a later quest, and the populace class
+  # path for the moogle Pukno Poki, which no moogle townsperson carries.
+  - id: 3447
+    actor_class_id: 1060039
+    unique_id: 'Jehantel'
+    zone_id: 154
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 737.490
+    position_y: 0.120
+    position_z: 1025.730
+    rotation: -1.570
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3448
+    actor_class_id: 1001936
+    unique_id: 'Pukno_Poki'
+    zone_id: 154
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1139.020
+    position_y: -25.020
+    position_z: 1012.670
+    rotation: 1.570
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+  - id: 3449
+    actor_class_id: 1090008
+    unique_id: 'Brd0j1_Battle_Entry'
+    zone_id: 154
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 1540.310
+    position_y: 0.070
+    position_z: 1018.760
+    rotation: 0.000
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null
+    quest_gate:
+      quest_id: 111301

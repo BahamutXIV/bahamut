@@ -246,6 +246,13 @@ describe('Quest:meetsLevelRequirement eligibility matrix', function()
         assert(meets(30, 15, bahamut.classId.PUG) == false, 'the Thaumaturge must be the active class')
     end)
 
+    it('the Bard unlock promotes its Conjurer level', function()
+        local row = bahamut.quest._levelReqById[bahamut.quest.job.bard.A_SONG_OF_BARDS_AND_BOWMEN]
+        assert(row.level == 30 and row.eligibility.classId == bahamut.classId.ARC and
+            row.eligibility.secondaryClassId == bahamut.classId.CNJ and row.eligibility.secondaryLevel == 15,
+            'quest 111301 should need Archer 30 and Conjurer 15')
+    end)
+
     it('the Paladin unlock needs an active Gladiator 30 with Conjurer 15', function()
         local quest = Quest:new(bahamut.quest.job.paladin.PALADINS_PLEDGE)
         local function gladiator(active, gladiatorLevel, conjurerLevel)

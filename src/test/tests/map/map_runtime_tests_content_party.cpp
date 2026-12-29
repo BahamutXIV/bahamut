@@ -49,8 +49,8 @@ using bahamut::tests::harness::BuildEventUpdatePacket;
 // Party admission into the Grand Company familiar trials (Breaking the Seals,
 // Career Opportunities, The Price of Integrity): the leader enters with up to
 // two party members, who share the leader's instance. The unlock duties of the Warrior (Pride and
-// Duty), Black Mage (Hearing Voices), Paladin (Paladin's Pledge) and Dragoon (Eye of the Dragon)
-// admit three.
+// Duty), Black Mage (Hearing Voices), Paladin (Paladin's Pledge), Bard (A Song of Bards and
+// Bowmen) and Dragoon (Eye of the Dragon) admit three.
 
 namespace
 {
@@ -226,6 +226,25 @@ const TrialProfile kCrabs{
     nullptr,
     nullptr,
     { 1483.930, 15.500, -895.230, -1.830 },
+};
+
+const TrialProfile kShirrers{
+    "Shirrers",
+    111301,
+    kSouthShroud,
+    kCentralShroud,
+    "SimpleContentBrd0j101",
+    "Quest/SimpleQuestBattle/QuestDirectorBrd0j101",
+    "brd0j1ShirrersDefeated",
+    "Quest[111301]Prog",
+    "Brd0j1_Battle_Entry",
+    "pushDefault",
+    2,
+    nullptr,
+    nullptr,
+    { 1540.310, 0.070, 1018.760, 2.140 },
+    2,
+    20,
 };
 
 struct Recruit
@@ -4380,4 +4399,106 @@ TEST_CASE("Paladin's Pledge raises a fallen leader and credits no helper", "[map
     CHECK(party.Player(kSecond).GetCharVar(kWanderers.progVar) == 10);
     CHECK(party.Player(kSecond).QuestPhase(kWanderers.questId) == 1);
     CHECK(crystals(kSecond) == 0);
+}
+
+TEST_CASE("A Song of Bards and Bowmen admits a party of four to four shirrers", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ { kLeader }, { kSecond }, { kThird, false }, { kFourth, false } }, kShirrers);
+    party.SyncParty({ kLeader, kSecond, kThird, kFourth });
+    party.EnterParty({ kSecond, kThird, kFourth });
+
+    CHECK(party.LeaderArea().maxPartySize == 4);
+    CHECK(party.LeaderArea().participants.size() == 3);
+
+    const std::array<std::pair<double, double>, 4> posts{ {
+        { 1549.81, 1010.26 },
+        { 1552.81, 1010.26 },
+        { 1549.81, 1013.26 },
+        { 1552.81, 1013.26 },
+    } };
+    const std::vector<std::uint32_t>               mobIds = BattleNpcIds(party);
+    REQUIRE(mobIds.size() == posts.size());
+    for (const auto& [x, z] : posts)
+    {
+        INFO("post " << x << ", " << z);
+        CHECK(std::count_if(
+                  mobIds.begin(),
+                  mobIds.end(),
+                  [&party, x = x, z = z](std::uint32_t actorId)
+                  {
+                      const bahamut::map::MobState* mob = party.Runtime().Mobs().Get(actorId);
+                      return mob != nullptr && mob->hpMax == 2973 &&
+                             std::abs(mob->homePosition.x - x) < 0.01 && std::abs(mob->homePosition.z - z) < 0.01;
+                  }) == 1);
+    }
+    party.RequireOwnerRunIntact();
+}
+
+TEST_CASE("A Song of Bards and Bowmen refuses a party of five", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    TrialParty party({ { kLeader }, { kSecond }, { kThird }, { kFourth }, { kFifth } }, kShirrers);
+    party.SyncParty({ kLeader, kSecond, kThird, kFourth, kFifth });
+    const std::uint32_t nextContentAreaId = party.Session(kLeader).nextContentAreaId;
+    const auto          talk              = party.Enter();
+    INFO(talk.errorName);
+    REQUIRE(talk.succeeded);
+    party.RequireRefused(talk, nextContentAreaId, "too large");
+}
+
+TEST_CASE("A Song of Bards and Bowmen credits only the leader and sends each line once", "[map][content][lua][database][party][map-runtime-content-party]")
+{
+    const bool leaderDown = GENERATE(false, true);
+    CAPTURE(leaderDown);
+    TrialParty party({ { kLeader }, { kSecond } }, kShirrers);
+    party.SyncParty({ kLeader, kSecond });
+    party.EnterParty({ kSecond });
+
+    const std::vector<std::uint32_t> mobIds = BattleNpcIds(party);
+    REQUIRE(mobIds.size() == 4);
+    party.Runtime().TickContentUpdate(party.Now());
+    if (leaderDown)
+    {
+        REQUIRE(party.Player(kLeader).KnockOut().succeeded);
+    }
+    for (const std::uint32_t mobId : mobIds)
+    {
+        REQUIRE(party.Runtime().DamageMob(mobId, kSecond, 100000).Succeeded());
+    }
+    party.AwaitWin();
+    CHECK_FALSE(party.Session(kLeader).IsKO());
+
+    const std::uint32_t director = party.Player(kLeader).FindDirector(kShirrers.director);
+    REQUIRE(director != 0);
+    const auto notice = party.Player(kLeader).StartEvent(director, "noticeEvent", 5);
+    INFO(notice.errorName);
+    REQUIRE(notice.succeeded);
+    REQUIRE(party.Player(kLeader).CoroutineWaitTime() == 7.0);
+
+    const auto messages = party.Player(kLeader).AdvanceEventTime(7.0);
+    INFO(messages.errorName);
+    REQUIRE(messages.succeeded);
+    REQUIRE(party.Player(kLeader).CoroutineWaitTime() == 3.0);
+    const auto finished = party.Player(kLeader).AdvanceEventTime(3.0);
+    INFO(finished.errorName);
+    REQUIRE(finished.succeeded);
+
+    // The whole win, including the slice that moves Prog, sends the objectives line once.
+    std::vector<std::uint16_t>       textIds = GameMessageTextIds(messages.clientSends);
+    const std::vector<std::uint16_t> last    = GameMessageTextIds(finished.clientSends);
+    textIds.insert(textIds.end(), last.begin(), last.end());
+    CHECK(std::count(textIds.begin(), textIds.end(), kObjectivesCompleteText) == 1);
+    CHECK(std::count(textIds.begin(), textIds.end(), kJournalUpdatedText) == 1);
+    CHECK(std::count(textIds.begin(), textIds.end(), kUnboundFromDutyText) == 1);
+
+    CHECK(party.Player(kLeader).GetCharVar(kShirrers.progVar) == 30);
+    CHECK(party.Player(kLeader).QuestPhase(kShirrers.questId) == 3);
+    const bahamut::map::MapSession& leader = party.Session(kLeader);
+    CHECK(leader.character->currentZoneId == kSouthShroud);
+    CHECK_FALSE(leader.character->currentPrivateArea.has_value());
+    CHECK(std::abs(leader.character->position.x - 1540.310) < 0.01);
+    CHECK(std::abs(leader.character->position.z - 1006.760) < 0.01);
+    CHECK_FALSE(party.Session(kLeader).IsKO());
+    party.RequirePublicAtPost(kSecond);
+    CHECK(party.Player(kSecond).GetCharVar(kShirrers.progVar) == 20);
+    CHECK(party.Player(kSecond).QuestPhase(kShirrers.questId) == 2);
 }

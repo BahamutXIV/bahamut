@@ -912,7 +912,7 @@ bool MapRuntimeInventory::RetryTonicMedicineRecord(const std::shared_ptr<Resourc
         const auto                       applicationTime = CurrentMillisecondsUtc();
         if (!status || !animation || !presentation ||
             !runtime_.ApplyInPlaceTonicRaiseData(raised, outcome.pending, applicationTime) ||
-            !runtime_.AppendPlayerStatProperties(presentation->recipientSends, raised) ||
+            !runtime_.AppendPlayerStatProperties(presentation->statSends, raised) ||
             !BuildInventoryResync(source->ActorId(), *copy.character, *source->character, sourceSends))
         {
             return false;
@@ -952,9 +952,16 @@ bool MapRuntimeInventory::RetryTonicMedicineRecord(const std::shared_ptr<Resourc
     {
         return false;
     }
+    runtime_.MirrorPeerVisibleSends(source->sessionId, outcome.sourceSends);
     runtime_.AppendPendingSessionSends(source->sessionId, std::move(outcome.sourceSends));
-    runtime_.FanStatusToParty(recipient->ActorId(), outcome.presentation->statusSends);
-    runtime_.AppendPendingSessionSends(recipient->sessionId, std::move(outcome.presentation->recipientSends));
+    auto& presentation = *outcome.presentation;
+    // Statuses reach only the party, so they stay out of the mirrored lists and no wear-off row shows twice.
+    runtime_.MirrorPeerVisibleSends(recipient->sessionId, presentation.recipientSends);
+    runtime_.FanStatusToParty(recipient->ActorId(), presentation.statusSends);
+    runtime_.MirrorPeerVisibleSends(recipient->sessionId, presentation.statSends);
+    runtime_.AppendPendingSessionSends(recipient->sessionId, std::move(presentation.recipientSends));
+    runtime_.AppendPendingSessionSends(recipient->sessionId, std::move(presentation.statusSends));
+    runtime_.AppendPendingSessionSends(recipient->sessionId, std::move(presentation.statSends));
     record->published = true;
     return true;
 }
@@ -1114,6 +1121,8 @@ bool MapRuntimeInventory::ReconcileEndedTonicMedicine(const std::shared_ptr<Reso
         record->recipientSettled             = true;
         recipient->tonicMedicineRaisePending = false;
         liveChanged                          = true;
+        runtime_.MirrorPeerVisibleSends(recipient->sessionId, *sends);
+        runtime_.FanStatusToParty(recipient->ActorId(), *sends);
         runtime_.AppendPendingSessionSends(recipient->sessionId, std::move(*sends));
     }
     return record->sourceSettled && record->recipientSettled;
@@ -1561,7 +1570,9 @@ bool MapRuntimeInventory::RetryFriendlyProtectRecord(const std::shared_ptr<Resou
     record->applied                             = true;
     record->published                           = true;
     ReleaseFriendlyProtectHolds(*record);
+    runtime_.MirrorPeerVisibleSends(source->sessionId, sourceSends);
     runtime_.AppendPendingSessionSends(source->sessionId, std::move(sourceSends));
+    runtime_.FanStatusToParty(recipient->ActorId(), *recipientSends);
     runtime_.AppendPendingSessionSends(recipient->sessionId, std::move(*recipientSends));
     return true;
 }
@@ -1681,6 +1692,7 @@ bool MapRuntimeInventory::ReconcileEndedFriendlyProtect(const std::shared_ptr<Re
         recipient->friendlyProtectMedicinePending  = false;
         recipient->friendlyProtectMedicineStatusId = static_cast<std::uint32_t>(bahamut::StatusEffect::Protect);
         record->recipientSettled                   = true;
+        runtime_.FanStatusToParty(recipient->ActorId(), *sends);
         runtime_.AppendPendingSessionSends(recipient->sessionId, std::move(*sends));
     }
     return record->sourceSettled && record->recipientSettled;
@@ -1989,6 +2001,7 @@ bool MapRuntimeInventory::RetryHarmfulMedicineRecord(const std::shared_ptr<Resou
         record->applied              = true;
         record->published            = true;
     }
+    runtime_.MirrorPeerVisibleSends(source->sessionId, sends);
     runtime_.AppendPendingSessionSends(source->sessionId, std::move(sends));
     return true;
 }
@@ -2145,14 +2158,17 @@ bool MapRuntimeInventory::RetryResourceMedicineRecord(const std::shared_ptr<Reso
     {
         return false;
     }
-    sends.push_back(std::move(*status));
+    // Kept apart for the party: sends also carries the inventory resync.
+    std::vector<protocol::SubPacket> statusSends;
+    statusSends.push_back(std::move(*status));
     const std::array appliedIds{ record->transaction.medicated.statusId,
                                  record->transaction.protect ? record->transaction.protect->statusId : 0U,
                                  record->transaction.attribute ? record->transaction.attribute->statusId : 0U };
-    if (!appendMovedStatusSlots(sends, copy.ActorId(), session->character->statusEffects, copy.character->statusEffects, session->statusEffects, publicationTime, appliedIds, record->appliedAt))
+    if (!appendMovedStatusSlots(statusSends, copy.ActorId(), session->character->statusEffects, copy.character->statusEffects, session->statusEffects, publicationTime, appliedIds, record->appliedAt))
     {
         return false;
     }
+    sends.insert(sends.end(), statusSends.begin(), statusSends.end());
     if (record->transaction.attribute || record->transaction.protect)
     {
         auto animation = protocol::map::BuildUnknown0xDAPacket(copy.ActorId(), 0x05FA1001U);
@@ -2227,6 +2243,8 @@ bool MapRuntimeInventory::RetryResourceMedicineRecord(const std::shared_ptr<Reso
     CopyPlayerParametersToBattleEntity(session->character->parameters, *session);
     record->published                         = true;
     session->resourceMedicineInventoryUnknown = false;
+    runtime_.MirrorPeerVisibleSends(session->sessionId, sends);
+    runtime_.FanStatusToParty(session->ActorId(), statusSends);
     runtime_.AppendPendingSessionSends(session->sessionId, std::move(sends));
     return true;
 }
@@ -2694,6 +2712,7 @@ bool MapRuntimeInventory::RetryCleanseMedicineRecord(const std::shared_ptr<Resou
     record->published = true;
     ReleaseCleanseMedicineHolds(*record);
     runtime_.FanStatusToParty(recipient->ActorId(), *recipientSends);
+    runtime_.MirrorPeerVisibleSends(source->sessionId, sourceSends);
     runtime_.AppendPendingSessionSends(source->sessionId, std::move(sourceSends));
     runtime_.AppendPendingSessionSends(recipient->sessionId, std::move(*recipientSends));
     return true;

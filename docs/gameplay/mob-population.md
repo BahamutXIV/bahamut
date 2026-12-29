@@ -444,7 +444,8 @@ the last segment's growth rate above level 88.
 The family multiplier is keyed by the pool's `mob_race_id` through the names in
 `sql/mob_races.sql`. The table lives in `src/map/utils/mobutils.cpp`. Every race
 not listed, and every pool without a race id, uses 1.0. Pools are keyed to a
-race by name in `data/mob_pools.yaml` for this multiplier.
+race by name or client class family in `data/mob_pools.yaml` for this
+multiplier.
 
 | Multiplier | Races (id) |
 |---|---|

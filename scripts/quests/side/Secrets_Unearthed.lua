@@ -101,7 +101,7 @@ quest.sections =
             return prog == 0
         end,
 
-        [bahamut.zone.CENTRAL_THANALAN] =
+        [bahamut.zone.WESTERN_THANALAN] =
         {
             ['Abelard'] =
             {
@@ -121,7 +121,7 @@ quest.sections =
             return prog == 1
         end,
 
-        [bahamut.zone.CENTRAL_THANALAN] =
+        [bahamut.zone.WESTERN_THANALAN] =
         {
             ['Abelard'] = quest:progressEvent('processEvent_010_1'),
         },

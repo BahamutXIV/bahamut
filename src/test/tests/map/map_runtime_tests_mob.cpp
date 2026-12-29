@@ -10851,7 +10851,7 @@ TEST_CASE("pools keyed to a race by name spawn with the family HP multiplier", "
     CHECK(checked > 0U);
 }
 
-TEST_CASE("dodo and diremite pools spawn with their family HP multiplier", "[map][mob][data][map-runtime-mob]")
+TEST_CASE("family pools spawn with their family HP multiplier", "[map][mob][data][map-runtime-mob]")
 {
     using namespace bahamut::map;
     const data::Population& population = bahamut::test::ProductionMapStaticData()->population;
@@ -10870,7 +10870,25 @@ TEST_CASE("dodo and diremite pools spawn with their family HP multiplier", "[map
                                   Family{ "fat_dodo_1020", 1036U, 1.2 },
                                   Family{ "cockatrice_1318", 1036U, 1.2 },
                                   Family{ "diremite_1307", 1037U, 0.92 },
-                                  Family{ "dwarf_diremite_1121", 1037U, 0.92 } })
+                                  Family{ "dwarf_diremite_1121", 1037U, 0.92 },
+                                  Family{ "feral_watchdog_1007", 1014U, 0.92 },
+                                  Family{ "feral_watchdog_1011", 1014U, 0.92 },
+                                  Family{ "rabid_jackal_1246", 1014U, 0.92 },
+                                  Family{ "wild_jackal_1267", 1014U, 0.92 },
+                                  Family{ "dusty_mongrel_1306", 1014U, 0.92 },
+                                  Family{ "jackal_pup_39385", 1014U, 0.92 },
+                                  Family{ "wild_jackal_39434", 1014U, 0.92 },
+                                  Family{ "molting_miteling_1050", 1037U, 0.92 },
+                                  Family{ "molting_miteling_1057", 1037U, 0.92 },
+                                  Family{ "molting_miteling_1122", 1037U, 0.92 },
+                                  Family{ "molting_miteling_1335", 1037U, 0.92 },
+                                  Family{ "molting_miteling_39327", 1037U, 0.92 },
+                                  Family{ "molting_miteling_39366", 1037U, 0.92 },
+                                  Family{ "pharosfly_1270", 1058U, 0.85 },
+                                  Family{ "shrieker_1140", 1059U, 1.2 },
+                                  Family{ "toadstool_1344", 1059U, 1.2 },
+                                  Family{ "arbor_squirrel", 1040U, 1.2 },
+                                  Family{ "burned_brother_39810", 1065U, 1.2 } })
     {
         CAPTURE(family.pool);
         const auto& pool = population.pools.at(std::string(family.pool));

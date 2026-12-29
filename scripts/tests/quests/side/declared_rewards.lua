@@ -1072,7 +1072,7 @@ describe('side quest declared rewards', function()
                 {
                     name = 'pays nothing at the Abelard handoff',
                     run = function(f)
-                        f:startAt(0, bahamut.zone.CENTRAL_THANALAN)
+                        f:startAt(0, bahamut.zone.WESTERN_THANALAN)
                         f:route('Abelard', 'processEvent_010')
                         assert(f.rec.transitions[1] ~= nil and
                             f.rec.transitions[1].milestone == 'handoff:event' and

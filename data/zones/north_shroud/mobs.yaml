@@ -32,7 +32,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -70,7 +70,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -111,7 +111,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -149,7 +149,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -187,7 +187,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -227,7 +227,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -266,7 +266,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -305,7 +305,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -344,7 +344,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -388,7 +388,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -430,7 +430,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -473,7 +473,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -512,7 +512,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -551,7 +551,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -590,7 +590,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -629,7 +629,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -668,7 +668,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -707,7 +707,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -746,7 +746,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -785,7 +785,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -824,7 +824,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -863,7 +863,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -902,7 +902,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -941,7 +941,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -980,7 +980,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1019,7 +1019,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1063,7 +1063,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1106,7 +1106,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1149,7 +1149,7 @@ templates:
       spawn_start_hour: 8
       spawn_end_hour: 20
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1192,7 +1192,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1234,7 +1234,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1277,7 +1277,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1316,7 +1316,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1355,7 +1355,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1398,7 +1398,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1442,7 +1442,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1483,7 +1483,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1524,7 +1524,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1565,7 +1565,7 @@ templates:
       spawn_start_hour: 8
       spawn_end_hour: 20
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1603,7 +1603,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1641,7 +1641,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1684,7 +1684,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1725,7 +1725,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1768,7 +1768,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1808,7 +1808,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1843,7 +1843,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -4356,7 +4356,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0

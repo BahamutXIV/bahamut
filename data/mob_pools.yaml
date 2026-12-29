@@ -22332,3 +22332,40 @@ pools:
     is_notorious: false
     detection_type: 4
     detection_range: 15
+  # Seen near Camp Tranquil in 1.23b captures. CALIBRATION: every combat value.
+  canopy_galago:
+    id: 32124972
+    actor_class_id: 2100502
+    current_job: 2
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 5043
+    client_class_path: /Chara/Npc/Monster/Monkey/MonkeyLesserStandard
+    attack_override: 40
+    is_hostile: false
+    is_notorious: false
+    detection_type: 1
+    detection_range: 15
+  tree_slug:
+    id: 32124973
+    actor_class_id: 2104217
+    current_job: 2
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 5053
+    client_class_path: /Chara/Npc/Monster/Slug/SlugLesserStandard
+    attack_override: 40
+    is_hostile: false
+    is_notorious: false
+    detection_type: 4
+    detection_range: 15

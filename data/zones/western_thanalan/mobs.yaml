@@ -18,7 +18,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -48,7 +48,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -78,7 +78,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -108,7 +108,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -151,7 +151,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -194,7 +194,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -235,7 +235,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -275,7 +275,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -319,7 +319,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -359,7 +359,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -399,7 +399,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -429,7 +429,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -459,7 +459,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -489,7 +489,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -519,7 +519,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -563,7 +563,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -593,7 +593,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -623,7 +623,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -666,7 +666,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -709,7 +709,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -753,7 +753,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -789,7 +789,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -834,7 +834,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -865,7 +865,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -896,7 +896,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -927,7 +927,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -2594,7 +2594,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -2637,7 +2637,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -2679,7 +2679,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -2723,7 +2723,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -2762,7 +2762,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -2795,7 +2795,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -2838,7 +2838,7 @@ templates:
       spawn_start_hour: 18
       spawn_end_hour: 6
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -4274,8 +4274,8 @@ spawns:
     template: aldgoat_billy_1047
     at: [-1153.230, 55.955, -260.562, 1.140]
     level:
-    - 12
-    - 15
+    - 20
+    - 22
     unique_id: Aldgoat_Billy_172_1
     slot_key: ''
     link_group: ''
@@ -4304,8 +4304,8 @@ spawns:
     template: aldgoat_billy_1047
     at: [-1084.320, 55.669, -311.246, -1.380]
     level:
-    - 12
-    - 15
+    - 20
+    - 22
     unique_id: Aldgoat_Billy_172_2
     slot_key: ''
     link_group: ''
@@ -4364,8 +4364,8 @@ spawns:
     template: aldgoat_billy_1047
     at: [-1131.040, 56.970, -143.952, 1.030]
     level:
-    - 12
-    - 15
+    - 20
+    - 22
     unique_id: Aldgoat_Billy_172_3
     slot_key: ''
     link_group: ''
@@ -4374,8 +4374,8 @@ spawns:
     template: aldgoat_billy_1047
     at: [-1093.470, 56.520, -174.184, -2.970]
     level:
-    - 12
-    - 15
+    - 20
+    - 22
     unique_id: Aldgoat_Billy_172_4
     slot_key: ''
     link_group: ''
@@ -4404,7 +4404,7 @@ spawns:
     template: cactuar_1048
     at: [-1284.670, 56.125, -201.816, -2.410]
     level:
-    - 2
+    - 20
     - 22
     unique_id: Cactuar_172_1
     slot_key: ''
@@ -4414,7 +4414,7 @@ spawns:
     template: cactuar_1048
     at: [-1322.190, 56.657, -191.963, 0.390]
     level:
-    - 2
+    - 20
     - 22
     unique_id: Cactuar_172_2
     slot_key: ''
@@ -4424,7 +4424,7 @@ spawns:
     template: cactuar_1048
     at: [-1347.960, 55.843, -157.188, 1.300]
     level:
-    - 2
+    - 20
     - 22
     unique_id: Cactuar_172_3
     slot_key: ''
@@ -4434,7 +4434,7 @@ spawns:
     template: cactuar_1048
     at: [-1364.820, 53.248, -121.209, 3.010]
     level:
-    - 2
+    - 20
     - 22
     unique_id: Cactuar_172_4
     slot_key: ''
@@ -4444,7 +4444,7 @@ spawns:
     template: cactuar_1048
     at: [-1394.430, 48.835, -90.823, -0.710]
     level:
-    - 2
+    - 20
     - 22
     unique_id: Cactuar_172_5
     slot_key: ''
@@ -4454,7 +4454,7 @@ spawns:
     template: cactuar_1048
     at: [-1344.980, 50.075, -83.838, 1.260]
     level:
-    - 2
+    - 20
     - 22
     unique_id: Cactuar_172_6
     slot_key: ''
@@ -4464,7 +4464,7 @@ spawns:
     template: cactuar_1048
     at: [-1332.830, 46.897, -59.974, -0.880]
     level:
-    - 2
+    - 20
     - 22
     unique_id: Cactuar_172_7
     slot_key: ''
@@ -4474,7 +4474,7 @@ spawns:
     template: cactuar_1048
     at: [-1297.860, 42.633, -51.565, -1.660]
     level:
-    - 2
+    - 20
     - 22
     unique_id: Cactuar_172_8
     slot_key: ''
@@ -4484,7 +4484,7 @@ spawns:
     template: cactuar_1048
     at: [-1278.770, 40.111, -70.376, -2.330]
     level:
-    - 2
+    - 20
     - 22
     unique_id: Cactuar_172_9
     slot_key: ''
@@ -4494,8 +4494,8 @@ spawns:
     template: cactuar_1048
     at: [-1255.780, 47.731, -88.838, 1.860]
     level:
-    - 2
-    - 22
+    - 23
+    - 25
     unique_id: Cactuar_172_10
     slot_key: ''
     link_group: ''
@@ -4504,8 +4504,8 @@ spawns:
     template: cactuar_1048
     at: [-1230.450, 55.498, -119.854, -0.270]
     level:
-    - 2
-    - 22
+    - 23
+    - 25
     unique_id: Cactuar_172_11
     slot_key: ''
     link_group: ''
@@ -4514,7 +4514,7 @@ spawns:
     template: cactuar_1048
     at: [-1251.170, 56.294, -135.784, 0.370]
     level:
-    - 2
+    - 20
     - 22
     unique_id: Cactuar_172_12
     slot_key: ''
@@ -4524,7 +4524,7 @@ spawns:
     template: cactuar_1048
     at: [-1257.760, 61.399, -154.841, -1.240]
     level:
-    - 2
+    - 20
     - 22
     unique_id: Cactuar_172_13
     slot_key: ''
@@ -4534,7 +4534,7 @@ spawns:
     template: cactuar_1048
     at: [-1270.200, 59.879, -167.943, -2.150]
     level:
-    - 2
+    - 20
     - 22
     unique_id: Cactuar_172_14
     slot_key: ''
@@ -4544,7 +4544,7 @@ spawns:
     template: cactuar_1048
     at: [-1286.190, 56.012, -163.178, 2.170]
     level:
-    - 2
+    - 20
     - 22
     unique_id: Cactuar_172_15
     slot_key: ''
@@ -4554,8 +4554,8 @@ spawns:
     template: cactuar_1048
     at: [-1285.970, 55.380, 55.177, -2.680]
     level:
-    - 2
-    - 22
+    - 23
+    - 25
     unique_id: Cactuar_172_16
     slot_key: ''
     link_group: ''
@@ -4564,8 +4564,8 @@ spawns:
     template: cactuar_1048
     at: [-1318.780, 56.833, 72.656, 1.130]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_17
     slot_key: ''
     link_group: ''
@@ -4574,8 +4574,8 @@ spawns:
     template: cactuar_1048
     at: [-1356.720, 54.613, 61.254, 1.490]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_18
     slot_key: ''
     link_group: ''
@@ -4584,8 +4584,8 @@ spawns:
     template: cactuar_1048
     at: [-1394.240, 48.387, 35.423, 1.470]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_19
     slot_key: ''
     link_group: ''
@@ -4594,8 +4594,8 @@ spawns:
     template: cactuar_1048
     at: [-1417.720, 48.545, 39.842, 2.190]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_20
     slot_key: ''
     link_group: ''
@@ -4604,8 +4604,8 @@ spawns:
     template: cactuar_1048
     at: [-1419.020, 47.644, 67.147, 1.310]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_21
     slot_key: ''
     link_group: ''
@@ -4614,8 +4614,8 @@ spawns:
     template: cactuar_1048
     at: [-1408.470, 52.821, 99.309, -2.960]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_22
     slot_key: ''
     link_group: ''
@@ -4624,8 +4624,8 @@ spawns:
     template: cactuar_1048
     at: [-1397.100, 55.321, 118.572, -3.040]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_23
     slot_key: ''
     link_group: ''
@@ -4634,8 +4634,8 @@ spawns:
     template: cactuar_1048
     at: [-1406.020, 55.716, 136.031, 1.910]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_24
     slot_key: ''
     link_group: ''
@@ -4644,8 +4644,8 @@ spawns:
     template: cactuar_1048
     at: [-1415.670, 56.558, 152.768, -1.790]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_25
     slot_key: ''
     link_group: ''
@@ -4654,8 +4654,8 @@ spawns:
     template: cactuar_1048
     at: [-1392.280, 57.490, 179.565, 1.710]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_26
     slot_key: ''
     link_group: ''
@@ -4664,8 +4664,8 @@ spawns:
     template: cactuar_1048
     at: [-1368.170, 56.630, 192.686, 0.010]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_27
     slot_key: ''
     link_group: ''
@@ -4674,8 +4674,8 @@ spawns:
     template: cactuar_1048
     at: [-1375.670, 59.356, 208.456, -1.910]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_28
     slot_key: ''
     link_group: ''
@@ -4684,8 +4684,8 @@ spawns:
     template: cactuar_1048
     at: [-1300.080, 56.663, 200.595, 1.980]
     level:
-    - 2
-    - 22
+    - 23
+    - 25
     unique_id: Cactuar_172_29
     slot_key: ''
     link_group: ''
@@ -4694,8 +4694,8 @@ spawns:
     template: cactuar_1048
     at: [-1266.040, 58.381, 222.941, -0.230]
     level:
-    - 2
-    - 22
+    - 23
+    - 25
     unique_id: Cactuar_172_30
     slot_key: ''
     link_group: ''
@@ -4704,8 +4704,8 @@ spawns:
     template: cactuar_1048
     at: [-1258.050, 57.027, 247.097, -0.100]
     level:
-    - 2
-    - 22
+    - 23
+    - 25
     unique_id: Cactuar_172_31
     slot_key: ''
     link_group: ''
@@ -4714,8 +4714,8 @@ spawns:
     template: cactuar_1048
     at: [-1235.850, 57.929, 270.487, 1.170]
     level:
-    - 2
-    - 22
+    - 23
+    - 25
     unique_id: Cactuar_172_32
     slot_key: ''
     link_group: ''
@@ -4724,8 +4724,8 @@ spawns:
     template: cactuar_1048
     at: [-1352.720, 56.568, 155.918, -0.700]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_33
     slot_key: ''
     link_group: ''
@@ -4734,8 +4734,8 @@ spawns:
     template: cactuar_1048
     at: [-1334.010, 56.802, 135.101, -0.440]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_34
     slot_key: ''
     link_group: ''
@@ -4744,8 +4744,8 @@ spawns:
     template: cactuar_1048
     at: [-1337.640, 56.737, 105.554, 2.240]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_35
     slot_key: ''
     link_group: ''
@@ -4754,8 +4754,8 @@ spawns:
     template: cactuar_1048
     at: [-1372.960, 52.781, 62.187, 1.020]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_36
     slot_key: ''
     link_group: ''
@@ -4764,8 +4764,8 @@ spawns:
     template: cactuar_1048
     at: [-1656.500, 55.871, -57.141, -0.620]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_37
     slot_key: ''
     link_group: ''
@@ -4774,8 +4774,8 @@ spawns:
     template: cactuar_1048
     at: [-1684.460, 56.657, -60.428, 1.090]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_38
     slot_key: ''
     link_group: ''
@@ -4784,8 +4784,8 @@ spawns:
     template: cactuar_1048
     at: [-1716.820, 56.103, -72.021, -1.450]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_39
     slot_key: ''
     link_group: ''
@@ -4794,8 +4794,8 @@ spawns:
     template: cactuar_1048
     at: [-1728.360, 55.641, -53.245, 1.790]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_40
     slot_key: ''
     link_group: ''
@@ -4804,8 +4804,8 @@ spawns:
     template: cactuar_1048
     at: [-1725.870, 55.740, 7.386, -0.520]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_41
     slot_key: ''
     link_group: ''
@@ -4814,8 +4814,8 @@ spawns:
     template: cactuar_1048
     at: [-1702.910, 56.467, 2.265, 0.410]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_42
     slot_key: ''
     link_group: ''
@@ -4824,8 +4824,8 @@ spawns:
     template: cactuar_1048
     at: [-1676.990, 57.332, 10.878, -1.380]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_43
     slot_key: ''
     link_group: ''
@@ -4834,8 +4834,8 @@ spawns:
     template: cactuar_1048
     at: [-1655.030, 55.332, 5.646, 1.420]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_44
     slot_key: ''
     link_group: ''
@@ -4844,8 +4844,8 @@ spawns:
     template: cactuar_1048
     at: [-1634.140, 54.766, -76.923, 0.410]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_45
     slot_key: ''
     link_group: ''
@@ -4854,8 +4854,8 @@ spawns:
     template: cactuar_1048
     at: [-1667.060, 56.000, -60.937, 1.290]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_46
     slot_key: ''
     link_group: ''
@@ -4864,8 +4864,8 @@ spawns:
     template: cactuar_1048
     at: [-1719.670, 55.675, -62.833, -1.970]
     level:
-    - 2
-    - 22
+    - 23
+    - 26
     unique_id: Cactuar_172_47
     slot_key: ''
     link_group: ''
@@ -4874,8 +4874,8 @@ spawns:
     template: cactuar_1048
     at: [-1756.060, 55.446, -81.280, -1.320]
     level:
-    - 2
-    - 22
+    - 28
+    - 29
     unique_id: Cactuar_172_48
     slot_key: ''
     link_group: ''
@@ -4884,8 +4884,8 @@ spawns:
     template: cactuar_1048
     at: [-1777.890, 55.275, -106.268, -1.160]
     level:
-    - 2
-    - 22
+    - 28
+    - 29
     unique_id: Cactuar_172_49
     slot_key: ''
     link_group: ''
@@ -4894,8 +4894,8 @@ spawns:
     template: cactuar_1048
     at: [-1816.810, 55.325, -108.552, -1.880]
     level:
-    - 2
-    - 22
+    - 28
+    - 29
     unique_id: Cactuar_172_50
     slot_key: ''
     link_group: ''
@@ -4904,8 +4904,8 @@ spawns:
     template: cactuar_1048
     at: [-1848.180, 54.853, -110.049, -1.180]
     level:
-    - 2
-    - 22
+    - 28
+    - 29
     unique_id: Cactuar_172_51
     slot_key: ''
     link_group: ''
@@ -4914,8 +4914,8 @@ spawns:
     template: cactuar_1048
     at: [-1827.280, 57.375, -130.210, -2.250]
     level:
-    - 2
-    - 22
+    - 28
+    - 29
     unique_id: Cactuar_172_52
     slot_key: ''
     link_group: ''
@@ -4924,8 +4924,8 @@ spawns:
     template: cactuar_1048
     at: [-1818.980, 57.035, -161.205, 2.630]
     level:
-    - 2
-    - 22
+    - 28
+    - 29
     unique_id: Cactuar_172_53
     slot_key: ''
     link_group: ''
@@ -4934,8 +4934,8 @@ spawns:
     template: cactuar_1048
     at: [-1786.770, 56.054, -188.192, -0.790]
     level:
-    - 2
-    - 22
+    - 28
+    - 29
     unique_id: Cactuar_172_54
     slot_key: ''
     link_group: ''
@@ -4944,8 +4944,8 @@ spawns:
     template: cactuar_1048
     at: [-1775.470, 55.255, -221.714, -0.300]
     level:
-    - 2
-    - 22
+    - 28
+    - 29
     unique_id: Cactuar_172_55
     slot_key: ''
     link_group: ''
@@ -4954,8 +4954,8 @@ spawns:
     template: cactuar_1048
     at: [-1754.600, 54.881, -216.376, -0.040]
     level:
-    - 2
-    - 22
+    - 28
+    - 29
     unique_id: Cactuar_172_56
     slot_key: ''
     link_group: ''
@@ -4964,8 +4964,8 @@ spawns:
     template: cactuar_1048
     at: [-1722.600, 55.947, -251.977, 1.930]
     level:
-    - 2
-    - 22
+    - 28
+    - 29
     unique_id: Cactuar_172_57
     slot_key: ''
     link_group: ''
@@ -4974,8 +4974,8 @@ spawns:
     template: cactuar_1048
     at: [-1688.480, 56.568, -257.214, 2.030]
     level:
-    - 2
-    - 22
+    - 28
+    - 29
     unique_id: Cactuar_172_58
     slot_key: ''
     link_group: ''
@@ -4984,7 +4984,7 @@ spawns:
     template: cactuar_1048
     at: [-1666.130, 56.278, -281.964, 3.120]
     level:
-    - 2
+    - 20
     - 22
     unique_id: Cactuar_172_59
     slot_key: ''
@@ -4994,7 +4994,7 @@ spawns:
     template: cactuar_1048
     at: [-1654.130, 55.128, -212.127, 0.370]
     level:
-    - 2
+    - 20
     - 22
     unique_id: Cactuar_172_60
     slot_key: ''
@@ -5004,7 +5004,7 @@ spawns:
     template: cactuar_1048
     at: [-1637.930, 55.100, -221.804, -2.030]
     level:
-    - 2
+    - 20
     - 22
     unique_id: Cactuar_172_61
     slot_key: ''
@@ -5014,7 +5014,7 @@ spawns:
     template: cactuar_1048
     at: [-1630.270, 57.443, -193.238, 0.170]
     level:
-    - 2
+    - 20
     - 22
     unique_id: Cactuar_172_62
     slot_key: ''
@@ -5064,8 +5064,8 @@ spawns:
     template: aldgoat_billy_1047
     at: [-1576.510, 57.411, -582.670, -0.020]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Aldgoat_Billy_172_5
     slot_key: ''
     link_group: ''
@@ -5124,8 +5124,8 @@ spawns:
     template: aldgoat_billy_1047
     at: [-1656.750, 56.468, -628.258, 1.990]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Aldgoat_Billy_172_6
     slot_key: ''
     link_group: ''
@@ -5154,8 +5154,8 @@ spawns:
     template: aldgoat_billy_1047
     at: [-1677.680, 57.077, -606.631, -2.940]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Aldgoat_Billy_172_7
     slot_key: ''
     link_group: ''
@@ -5164,8 +5164,8 @@ spawns:
     template: aldgoat_billy_1047
     at: [-1676.520, 54.483, -583.769, -0.300]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Aldgoat_Billy_172_8
     slot_key: ''
     link_group: ''
@@ -5254,8 +5254,8 @@ spawns:
     template: aldgoat_billy_1047
     at: [-1789.420, 57.278, -472.052, 0.380]
     level:
-    - 12
-    - 15
+    - 28
+    - 29
     unique_id: Aldgoat_Billy_172_9
     slot_key: ''
     link_group: ''
@@ -5284,8 +5284,8 @@ spawns:
     template: aldgoat_billy_1047
     at: [-1835.440, 57.124, -581.433, -1.450]
     level:
-    - 12
-    - 15
+    - 28
+    - 29
     unique_id: Aldgoat_Billy_172_10
     slot_key: ''
     link_group: ''
@@ -5314,8 +5314,8 @@ spawns:
     template: aldgoat_billy_1047
     at: [-1824.760, 57.375, -319.494, -1.350]
     level:
-    - 12
-    - 15
+    - 28
+    - 29
     unique_id: Aldgoat_Billy_172_11
     slot_key: ''
     link_group: ''
@@ -5324,8 +5324,8 @@ spawns:
     template: aldgoat_billy_1047
     at: [-1784.890, 56.203, -296.737, -0.010]
     level:
-    - 12
-    - 15
+    - 28
+    - 29
     unique_id: Aldgoat_Billy_172_12
     slot_key: ''
     link_group: ''
@@ -5334,8 +5334,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1838.970, 55.096, -737.667, 0.150]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_1
     slot_key: ''
     link_group: ''
@@ -5344,8 +5344,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1856.260, 55.633, -756.683, -1.150]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_2
     slot_key: ''
     link_group: ''
@@ -5354,8 +5354,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1844.740, 56.647, -767.673, 1.390]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_3
     slot_key: ''
     link_group: ''
@@ -5364,8 +5364,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1851.120, 56.552, -791.709, -2.890]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_4
     slot_key: ''
     link_group: ''
@@ -5374,8 +5374,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1871.500, 54.299, -815.125, 0.260]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_5
     slot_key: ''
     link_group: ''
@@ -5384,8 +5384,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1912.930, 55.754, -834.836, -0.940]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_6
     slot_key: ''
     link_group: ''
@@ -5394,8 +5394,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1869.800, 55.969, -836.056, 0.060]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_7
     slot_key: ''
     link_group: ''
@@ -5404,8 +5404,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1845.770, 55.231, -865.116, -3.000]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_8
     slot_key: ''
     link_group: ''
@@ -5414,8 +5414,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1783.220, 57.981, -861.854, 0.090]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_9
     slot_key: ''
     link_group: ''
@@ -5424,8 +5424,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1718.640, 56.798, -863.132, 1.300]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_10
     slot_key: ''
     link_group: ''
@@ -5434,8 +5434,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1708.830, 54.681, -844.264, -0.890]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_11
     slot_key: ''
     link_group: ''
@@ -5444,8 +5444,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1694.760, 57.428, -835.197, 2.940]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_12
     slot_key: ''
     link_group: ''
@@ -5454,8 +5454,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1666.340, 56.657, -789.667, 0.860]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_13
     slot_key: ''
     link_group: ''
@@ -5464,8 +5464,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1689.640, 57.500, -771.537, -0.760]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_14
     slot_key: ''
     link_group: ''
@@ -5474,8 +5474,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1693.300, 57.460, -774.121, -0.770]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_15
     slot_key: ''
     link_group: ''
@@ -5484,8 +5484,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1699.640, 55.048, -739.072, -1.740]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_16
     slot_key: ''
     link_group: ''
@@ -5494,8 +5494,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1694.120, 55.820, -706.011, 2.850]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_17
     slot_key: ''
     link_group: ''
@@ -5504,8 +5504,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1738.780, 55.860, -694.320, -1.990]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_18
     slot_key: ''
     link_group: ''
@@ -5514,8 +5514,8 @@ spawns:
     template: drifting_dud_1049
     at: [-1778.820, 55.788, -716.351, 2.180]
     level:
-    - 12
-    - 15
+    - 23
+    - 26
     unique_id: Drifting_Dud_172_19
     slot_key: ''
     link_group: ''

@@ -25,7 +25,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -63,7 +63,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -100,7 +100,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -139,7 +139,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -178,7 +178,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -220,7 +220,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -259,7 +259,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -297,7 +297,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -338,7 +338,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -381,7 +381,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -421,7 +421,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -467,7 +467,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -506,7 +506,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -538,7 +538,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -569,7 +569,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -600,7 +600,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -636,7 +636,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -771,7 +771,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -807,7 +807,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -840,7 +840,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -875,7 +875,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -910,7 +910,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -945,7 +945,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -980,7 +980,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1015,7 +1015,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1051,7 +1051,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1095,7 +1095,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -5214,8 +5214,8 @@ spawns:
     template: pus_gnat_1329
     at: [1490.270, 288.924, 497.297, 0.000]
     level:
-    - 40
-    - 43
+    - 45
+    - 47
     unique_id: Pus_Gnat_Aggressive_174_24
     slot_key: ''
     link_group: ''
@@ -5224,8 +5224,8 @@ spawns:
     template: pus_gnat_1329
     at: [1430.560, 303.417, 554.029, 0.000]
     level:
-    - 40
-    - 43
+    - 45
+    - 47
     unique_id: Pus_Gnat_Aggressive_174_25
     slot_key: ''
     link_group: ''
@@ -5234,8 +5234,8 @@ spawns:
     template: pus_gnat_1329
     at: [1391.350, 309.256, 601.465, 0.000]
     level:
-    - 40
-    - 43
+    - 45
+    - 47
     unique_id: Pus_Gnat_Aggressive_174_26
     slot_key: ''
     link_group: ''
@@ -5244,8 +5244,8 @@ spawns:
     template: pus_gnat_1329
     at: [1364.110, 319.866, 597.063, 0.000]
     level:
-    - 40
-    - 43
+    - 45
+    - 47
     unique_id: Pus_Gnat_Aggressive_174_27
     slot_key: ''
     link_group: ''
@@ -5254,8 +5254,8 @@ spawns:
     template: pus_gnat_1329
     at: [1309.240, 322.820, 631.749, 0.000]
     level:
-    - 40
-    - 43
+    - 45
+    - 47
     unique_id: Pus_Gnat_Aggressive_174_28
     slot_key: ''
     link_group: ''
@@ -5264,8 +5264,8 @@ spawns:
     template: pus_gnat_1329
     at: [1344.180, 323.096, 686.433, 0.000]
     level:
-    - 40
-    - 43
+    - 45
+    - 47
     unique_id: Pus_Gnat_Aggressive_174_29
     slot_key: ''
     link_group: ''
@@ -5274,8 +5274,8 @@ spawns:
     template: pus_gnat_1329
     at: [1413.250, 307.432, 681.461, 0.000]
     level:
-    - 40
-    - 43
+    - 45
+    - 47
     unique_id: Pus_Gnat_Aggressive_174_30
     slot_key: ''
     link_group: ''
@@ -5294,8 +5294,8 @@ spawns:
     template: pus_gnat_1329
     at: [1265.040, 325.582, 676.124, 0.000]
     level:
-    - 40
-    - 43
+    - 45
+    - 47
     unique_id: Pus_Gnat_Aggressive_174_32
     slot_key: ''
     link_group: ''
@@ -5354,8 +5354,8 @@ spawns:
     template: pus_gnat_1329
     at: [999.881, 309.726, 880.265, 0.000]
     level:
-    - 40
-    - 43
+    - 47
+    - 49
     unique_id: Pus_Gnat_Aggressive_174_34
     slot_key: ''
     link_group: ''
@@ -5384,8 +5384,8 @@ spawns:
     template: pus_gnat_1329
     at: [979.684, 309.585, 730.678, 0.000]
     level:
-    - 40
-    - 43
+    - 47
+    - 49
     unique_id: Pus_Gnat_Aggressive_174_35
     slot_key: ''
     link_group: ''
@@ -5424,8 +5424,8 @@ spawns:
     template: pus_gnat_1329
     at: [1048.390, 310.569, 650.870, 0.000]
     level:
-    - 40
-    - 43
+    - 47
+    - 49
     unique_id: Pus_Gnat_Aggressive_174_36
     slot_key: ''
     link_group: ''

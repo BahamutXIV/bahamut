@@ -31,6 +31,9 @@ not name the actor. For example, its actor alias is `Path_Companion`, while
 its template, pool, and script remain `path_companion`.
 A nonempty `slot_key` groups ambient spawn candidates. The runtime keeps one
 eligible candidate active per key and selects again after its respawn delay.
+An ambient monster that is not notorious respawns 180 seconds after its corpse
+is removed unless its template sets a different group delay. The 180-second
+figure is a CALIBRATION value.
 `slot_key` and `link_group` are grouping identities, not actor names. Preserve
 their values and memberships when an actor lookup name changes.
 

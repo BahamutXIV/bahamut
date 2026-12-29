@@ -917,7 +917,7 @@ TEST_CASE("normal mob additions load their pools and ranges and typed drops", "[
         const auto& definition = zone->templates.at(std::string(value.name));
         CHECK(population.pools.at(definition.pool).actorClassId == value.actorClassId);
         CHECK(definition.attributes.isAmbient);
-        CHECK(definition.attributes.respawnTime == 60U);
+        CHECK(definition.attributes.respawnTime == 180U);
         REQUIRE(definition.loot);
         REQUIRE(definition.loot->drops.size() == value.drops);
         REQUIRE(definition.authoredDrops.size() == value.drops);
@@ -948,7 +948,7 @@ TEST_CASE("normal mob additions load their pools and ranges and typed drops", "[
             CHECK(row->level == value.minimum);
             CHECK(row->maxLevel == value.maximum);
             CHECK(row->loot == definition.loot);
-            CHECK(row->respawnTimeSeconds == 60U);
+            CHECK(row->respawnTimeSeconds == 180U);
             CHECK(row->roams);
             CHECK(row->despawnOnConditionLoss);
             CHECK(row->spawnStartHour == definition.attributes.spawnStartHour);

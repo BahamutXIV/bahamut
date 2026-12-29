@@ -29,7 +29,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -67,7 +67,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -107,7 +107,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -140,7 +140,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -181,7 +181,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -220,7 +220,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -261,7 +261,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -301,7 +301,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -335,7 +335,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -376,7 +376,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -414,7 +414,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -452,7 +452,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -489,7 +489,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -528,7 +528,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -566,7 +566,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -598,7 +598,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -634,7 +634,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -671,7 +671,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -711,7 +711,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -749,7 +749,7 @@ templates:
       spawn_start_hour: 0
       spawn_end_hour: 0
       spawn_weather: 0
-      respawn_time: 60
+      respawn_time: 180
       hp: 0
       mp: 0
       allegiance: 0
@@ -1855,8 +1855,8 @@ spawns:
     template: cockatrice_1318
     at: [450.838, 264.000, -2369.350, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_1
     slot_key: ''
     link_group: ''
@@ -1865,8 +1865,8 @@ spawns:
     template: cockatrice_1318
     at: [443.982, 263.845, -2398.060, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_2
     slot_key: ''
     link_group: ''
@@ -1875,8 +1875,8 @@ spawns:
     template: cockatrice_1318
     at: [449.646, 264.000, -2434.540, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_3
     slot_key: ''
     link_group: ''
@@ -1885,8 +1885,8 @@ spawns:
     template: cockatrice_1318
     at: [481.029, 263.799, -2432.060, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_4
     slot_key: ''
     link_group: ''
@@ -1895,8 +1895,8 @@ spawns:
     template: cockatrice_1318
     at: [528.631, 262.742, -2455.980, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_5
     slot_key: ''
     link_group: ''
@@ -1905,8 +1905,8 @@ spawns:
     template: cockatrice_1318
     at: [517.233, 264.530, -2475.050, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_6
     slot_key: ''
     link_group: ''
@@ -1915,8 +1915,8 @@ spawns:
     template: cockatrice_1318
     at: [542.125, 263.912, -2492.040, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_7
     slot_key: ''
     link_group: ''
@@ -1925,8 +1925,8 @@ spawns:
     template: cockatrice_1318
     at: [571.133, 263.700, -2487.110, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_8
     slot_key: ''
     link_group: ''
@@ -1935,8 +1935,8 @@ spawns:
     template: cockatrice_1318
     at: [563.110, 265.042, -2475.570, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_9
     slot_key: ''
     link_group: ''
@@ -1945,8 +1945,8 @@ spawns:
     template: cockatrice_1318
     at: [595.215, 264.749, -2452.920, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_10
     slot_key: ''
     link_group: ''
@@ -1955,8 +1955,8 @@ spawns:
     template: cockatrice_1318
     at: [570.082, 263.908, -2435.100, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_11
     slot_key: ''
     link_group: ''
@@ -1965,8 +1965,8 @@ spawns:
     template: cockatrice_1318
     at: [513.449, 264.294, -2512.770, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_12
     slot_key: ''
     link_group: ''
@@ -1975,8 +1975,8 @@ spawns:
     template: cockatrice_1318
     at: [524.446, 264.707, -2546.310, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_13
     slot_key: ''
     link_group: ''
@@ -1985,8 +1985,8 @@ spawns:
     template: cockatrice_1318
     at: [579.001, 263.639, -2547.910, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_14
     slot_key: ''
     link_group: ''
@@ -1995,8 +1995,8 @@ spawns:
     template: cockatrice_1318
     at: [575.867, 264.329, -2512.980, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_15
     slot_key: ''
     link_group: ''
@@ -2775,8 +2775,8 @@ spawns:
     template: cockatrice_1318
     at: [-243.519, 247.981, -1349.240, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_16
     slot_key: ''
     link_group: ''
@@ -2785,8 +2785,8 @@ spawns:
     template: cockatrice_1318
     at: [-210.878, 248.578, -1340.930, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_17
     slot_key: ''
     link_group: ''
@@ -2795,8 +2795,8 @@ spawns:
     template: cockatrice_1318
     at: [-212.126, 248.519, -1356.730, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_18
     slot_key: ''
     link_group: ''
@@ -2805,8 +2805,8 @@ spawns:
     template: cockatrice_1318
     at: [-206.769, 250.372, -1392.510, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_19
     slot_key: ''
     link_group: ''
@@ -2815,8 +2815,8 @@ spawns:
     template: cockatrice_1318
     at: [-191.653, 248.000, -1408.430, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_20
     slot_key: ''
     link_group: ''
@@ -2825,8 +2825,8 @@ spawns:
     template: cockatrice_1318
     at: [-199.229, 248.692, -1422.530, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_21
     slot_key: ''
     link_group: ''
@@ -2835,8 +2835,8 @@ spawns:
     template: cockatrice_1318
     at: [-187.781, 248.000, -1470.860, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_22
     slot_key: ''
     link_group: ''
@@ -2845,8 +2845,8 @@ spawns:
     template: cockatrice_1318
     at: [-136.420, 247.652, -1466.060, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_23
     slot_key: ''
     link_group: ''
@@ -2855,8 +2855,8 @@ spawns:
     template: cockatrice_1318
     at: [-132.311, 247.939, -1444.010, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_24
     slot_key: ''
     link_group: ''
@@ -2865,8 +2865,8 @@ spawns:
     template: cockatrice_1318
     at: [-109.495, 248.839, -1423.980, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_25
     slot_key: ''
     link_group: ''
@@ -2875,8 +2875,8 @@ spawns:
     template: cockatrice_1318
     at: [-64.870, 248.234, -1424.240, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_26
     slot_key: ''
     link_group: ''
@@ -2885,8 +2885,8 @@ spawns:
     template: cockatrice_1318
     at: [-78.231, 248.026, -1468.170, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_27
     slot_key: ''
     link_group: ''
@@ -2895,8 +2895,8 @@ spawns:
     template: cockatrice_1318
     at: [-96.807, 247.816, -1469.870, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_28
     slot_key: ''
     link_group: ''
@@ -2905,8 +2905,8 @@ spawns:
     template: cockatrice_1318
     at: [-11.805, 247.650, -1471.510, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_29
     slot_key: ''
     link_group: ''
@@ -2915,8 +2915,8 @@ spawns:
     template: cockatrice_1318
     at: [-0.900, 247.947, -1413.220, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_30
     slot_key: ''
     link_group: ''
@@ -2925,8 +2925,8 @@ spawns:
     template: cockatrice_1318
     at: [65.317, 248.657, -1494.080, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_31
     slot_key: ''
     link_group: ''
@@ -2935,8 +2935,8 @@ spawns:
     template: cockatrice_1318
     at: [71.991, 247.780, -1532.680, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_32
     slot_key: ''
     link_group: ''
@@ -2945,8 +2945,8 @@ spawns:
     template: cockatrice_1318
     at: [105.695, 247.284, -1549.780, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_33
     slot_key: ''
     link_group: ''
@@ -2955,8 +2955,8 @@ spawns:
     template: cockatrice_1318
     at: [145.298, 248.165, -1486.130, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_34
     slot_key: ''
     link_group: ''
@@ -2965,8 +2965,8 @@ spawns:
     template: cockatrice_1318
     at: [182.702, 247.691, -1476.000, 0.000]
     level:
-    - 35
-    - 38
+    - 50
+    - 54
     unique_id: Cockatrice_173_35
     slot_key: ''
     link_group: ''

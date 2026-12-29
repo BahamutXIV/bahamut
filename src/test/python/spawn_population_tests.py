@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import collections
 from functools import lru_cache
 import importlib.util
 import json
@@ -2603,6 +2604,108 @@ class CastrumCofferKeyTests(unittest.TestCase):
                 drops = self.templates[name]["loot"]["drops"]
                 for item in (key, *materials):
                     self.assertIn({"item": item, "quantity": 1, "chance": 5}, drops)
+
+
+def _zone_mobs(zone: str) -> dict:
+    return load_yaml(ROOT / "data" / "zones" / zone / "mobs.yaml")
+
+
+def _spawns_of(zone: str, template: str) -> list[dict]:
+    return [r for r in _zone_mobs(zone)["spawns"].values() if r["template"] == template]
+
+
+class CapturedRoadMonsterTests(unittest.TestCase):
+    # (class, x, z, level) from xivl-captures derived/spawn_observations.csv
+    SIGHTINGS = (
+        (2100502, 897.872, 1084.568, 23),
+        (2100502, 898.125, 1073.922, 21),
+        (2104217, 840.624, 1155.199, 26),
+        (2104217, 894.006, 1113.847, 24),
+    )
+
+    def test_each_sighting_has_its_monster_nearby(self):
+        data = _zone_mobs("south_shroud")
+        pools = load_yaml(ROOT / "data" / "mob_pools.yaml")["pools"]
+        for actor_class, x, z, level in self.SIGHTINGS:
+            near = [
+                row
+                for row in data["spawns"].values()
+                if pools[data["templates"][row["template"]]["pool"]]["actor_class_id"]
+                == actor_class
+                and (row["at"][0] - x) ** 2 + (row["at"][2] - z) ** 2 <= 75**2
+                and row["level"][0] <= level <= row["level"][1]
+            ]
+            self.assertTrue(near, (actor_class, x, z, level))
+
+
+class MapMarkerLevelTests(unittest.TestCase):
+    # Map cells are 100 yalms. Bands are CALIBRATION from fan-map markers.
+    THANALAN = (27, 31)
+    LA_NOSCEA = (25, 30)
+
+    def test_spawns_take_the_band_of_their_nearest_marker(self):
+        cases = (
+            (
+                "western_thanalan",
+                "drifting_dud_1049",
+                self.THANALAN,
+                {(8, 22): (23, 26)},
+            ),
+            (
+                "western_thanalan",
+                "aldgoat_billy_1047",
+                self.THANALAN,
+                {(15, 27): (20, 22), (11, 25): (23, 26), (9, 25): (28, 29)},
+            ),
+            (
+                "western_thanalan",
+                "cactuar_1048",
+                self.THANALAN,
+                {
+                    (12, 28.5): (20, 22),
+                    (11, 30.5): (23, 26),
+                    (8.5, 29): (28, 29),
+                    (17, 31.5): (23, 25),
+                },
+            ),
+            (
+                "western_la_noscea",
+                "puk_hatchling_1064",
+                self.LA_NOSCEA,
+                {(15, 21): (10, 12), (13, 20): (10, 12), (16, 24): (17, 19)},
+            ),
+        )
+        for zone, template, origin, markers in cases:
+            for row in _spawns_of(zone, template):
+                cell = (origin[0] + row["at"][0] / 100, origin[1] + row["at"][2] / 100)
+                marker = min(
+                    markers,
+                    key=lambda m: (m[0] - cell[0]) ** 2 + (m[1] - cell[1]) ** 2,
+                )
+                self.assertEqual(tuple(row["level"]), markers[marker], (template, row))
+
+    def test_cockatrices_and_gnats_keep_their_bands(self):
+        birds = _spawns_of("northern_thanalan", "cockatrice_1318")
+        self.assertEqual({tuple(r["level"]) for r in birds}, {(50, 54)})
+        gnats = collections.Counter(
+            tuple(r["level"]) for r in _spawns_of("southern_thanalan", "pus_gnat_1329")
+        )
+        self.assertEqual(gnats, {(45, 47): 8, (47, 49): 3, (40, 43): 25})
+
+
+class AmbientRespawnTests(unittest.TestCase):
+    def test_ordinary_ambient_monsters_wait_180_seconds(self):
+        pools = load_yaml(ROOT / "data" / "mob_pools.yaml")["pools"]
+        for path in sorted((ROOT / "data" / "zones").glob("*/mobs.yaml")):
+            for name, template in (load_yaml(path).get("templates") or {}).items():
+                attributes = template["attributes"]
+                if (
+                    not attributes.get("is_ambient")
+                    or pools[template["pool"]].get("is_notorious")
+                    or name == "burned_brother_39810"
+                ):
+                    continue
+                self.assertIn(attributes["respawn_time"], (30, 180, 300), (path, name))
 
 
 class CampPlacementTests(unittest.TestCase):

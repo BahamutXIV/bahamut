@@ -3369,10 +3369,10 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
             local restored = 'setHP 900, setMP 400, line 50028, '
             local cases =
             {
-                { choice = 3, expected = restored .. 'move' },
-                { choice = 4, expected = restored .. 'endDirector' },
-                { choice = 3, dead = true, expected = 'move' },
-                { choice = 4, dead = true, expected = 'endDirector' },
+                { choice = 3,   expected = restored .. 'move' },
+                { choice = 4,   expected = restored .. 'endDirector' },
+                { choice = 3,   dead = true,                         expected = 'move' },
+                { choice = 4,   dead = true,                         expected = 'endDirector' },
                 { expected = '' },
             }
             for _, case in ipairs(cases) do

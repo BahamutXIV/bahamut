@@ -1,6 +1,7 @@
 #include "map_runtime.h"
 
 #include "actor/static_actors.h"
+#include "actor/system_actor_spawn.h"
 #include "battle/battle_entity.h"
 #include "battle/combat_status.h"
 #include "data/enums/class_name.h"
@@ -15,6 +16,7 @@
 #include "parameter_data.h"
 #include "protocol/game/c2s/0x0003_chat.h"
 #include "protocol/game/s2c/0x0003_send_message.h"
+#include "protocol/game/support/lua_params.h"
 #include "protocol/sub_packet.h"
 #include "utils/charutils.h"
 
@@ -69,6 +71,9 @@ PlayerRepairCatalog PlayerRepairData(const MapLuaItemEntry& entry)
 
 namespace
 {
+
+// Message 40125 reports an NPC repair: item id, item quality and percent of condition restored.
+constexpr std::uint16_t kNpcRepairRestoredTextId = 40125;
 
 // Repair EXP increases by 100 per ten repair levels, capped at 500.
 [[nodiscard]] std::uint32_t repairExperienceAmount(int repairLevel)
@@ -907,6 +912,21 @@ EventRuntimeResult MapRuntimeInventory::ItemPackageRepairItemNpc(
     {
         ApplyAirshipInventory(*session->character, *saved.character, 0);
         result.clientSends = std::move(saved.clientSends);
+        for (const NpcRepairQuote& quote : quotes)
+        {
+            // CALIBRATION: the prior condition rounds down, matching the repair menu.
+            const auto                restored = 100 - static_cast<std::int32_t>(std::uint64_t{ quote.expectedDurability } * 100U / quote.targetDurability);
+            std::vector<std::uint8_t> params;
+            protocol::game::support::AppendLuaInt32(params, static_cast<std::int32_t>(quote.itemId));
+            protocol::game::support::AppendLuaInt32(params, quote.quality);
+            protocol::game::support::AppendLuaInt32(params, restored);
+            protocol::game::support::AppendLuaEnd(params);
+            auto sent = runtime_.SendGameMessage(sessionId, actorId, kWorldMasterActorId, kNpcRepairRestoredTextId, protocol::map::kMessageTypeSystem, params);
+            if (sent.error == EventRuntimeError::None)
+            {
+                result.clientSends.insert(result.clientSends.end(), std::make_move_iterator(sent.clientSends.begin()), std::make_move_iterator(sent.clientSends.end()));
+            }
+        }
         // A repaired equipped item contributes its stats again.
         if (runtime_.RecalculatePlayerStats(*session))
         {

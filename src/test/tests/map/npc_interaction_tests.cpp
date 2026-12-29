@@ -340,6 +340,39 @@ EventCallResult AnswerRepair(TestPlayer& player, bool accepted)
     return player.UpdateEvent(0U, std::nullopt, tail);
 }
 
+// The operands of each NPC repair line, in send order: item id, quality and percent restored.
+std::vector<std::array<double, 3>> RepairLines(const EventCallResult& result)
+{
+    std::vector<std::array<double, 3>> lines;
+    for (const auto& send : result.clientSends)
+    {
+        const auto view = bahamut::test::ReadGameMessage(send);
+        if (!view || view->textId != 40125)
+        {
+            continue;
+        }
+        const auto decoded = bahamut::map::DecodeLuaParams(std::span<const std::uint8_t>(send.payload).subspan(view->paramsOffset));
+        REQUIRE(decoded.Succeeded());
+        REQUIRE(decoded.arguments.size() == 3U);
+        lines.push_back({ decoded.arguments[0].numberValue, decoded.arguments[1].numberValue, decoded.arguments[2].numberValue });
+    }
+    return lines;
+}
+
+// The percent an NPC repair restores to an item seeded at durability 500.
+double RestoredPercent(std::uint32_t itemId)
+{
+    bahamut::map::QueryItems repository;
+    const auto               catalog = repository.GetItems();
+    REQUIRE(catalog.Succeeded());
+    const auto found = std::find_if(catalog.entries.begin(), catalog.entries.end(), [itemId](const auto& item)
+                                    {
+                                        return item.itemId == itemId;
+                                    });
+    REQUIRE(found != catalog.entries.end());
+    return 100.0 - static_cast<double>(50000U / found->durability);
+}
+
 void CheckChooser(const EventCallResult& result, bool offersQuest)
 {
     const auto arguments = Call(result, "switchEvent");
@@ -702,8 +735,10 @@ TEST_CASE("production Garthrite restores repair and retains facility refusal", "
     CheckActor(confirmation[0], kSessionId);
     CHECK(confirmation[1].numberValue == 90.0);
     CHECK(confirmation[2].numberValue == 8011608.0);
-    REQUIRE(HasCall(AnswerRepair(player, true), "finishTalkTurn"));
+    const auto settled = AnswerRepair(player, true);
+    REQUIRE(HasCall(settled, "finishTalkTurn"));
     CHECK(ItemCount(app, 1000001U) == 410U);
+    CHECK(RepairLines(settled) == std::vector<std::array<double, 3>>{ { 8011608.0, 1.0, RestoredPercent(8011608U) } });
     const auto repaired = std::find_if(Session(app).character->itemPackages.begin(),
                                        Session(app).character->itemPackages.end(),
                                        [](const auto& entry)
@@ -1986,7 +2021,16 @@ TEST_CASE("production Garthrite repair-all asks once and settles every item toge
         CHECK(RepairOpcodeCount(result, bahamut::protocol::MapServerOpcode::InventoryBeginChange) == (accept ? 1U : 0U));
         REQUIRE(HasCall(result, "finishTalkTurn"));
     }
-    const bool repaired = gil >= kTotal && accept;
+    const bool                         repaired = gil >= kTotal && accept;
+    std::vector<std::array<double, 3>> expectedLines;
+    if (repaired)
+    {
+        for (const std::uint32_t itemId : kPieces)
+        {
+            expectedLines.push_back({ static_cast<double>(itemId), itemId == kHora ? 2.0 : 1.0, RestoredPercent(itemId) });
+        }
+    }
+    CHECK(RepairLines(result) == expectedLines);
     CheckClosed(app, Reply(player));
 
     const auto loaded = LoadCharacterCore(kSessionId);

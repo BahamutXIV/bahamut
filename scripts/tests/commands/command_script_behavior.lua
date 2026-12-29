@@ -3257,6 +3257,18 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
     end)
 
     describe('GuildleveWarpPoint', function()
+        local function addVitals(env, player, log, dead)
+            player.isDead = function() return dead == true end
+            player.getMaxHP = function() return 900 end
+            player.mpMax = 400
+            player.setHP = function(_self, value) log[#log + 1] = 'setHP ' .. value end
+            player.setMP = function(_self, value) log[#log + 1] = 'setMP ' .. value end
+            player.sendGameMessage = function(_self, sender, textId, messageType)
+                assert(sender == 'worldMaster' and messageType == bahamut.messageType.SYSTEM)
+                log[#log + 1] = 'line ' .. textId
+            end
+            env.getWorldMaster = function() return 'worldMaster' end
+        end
         it('claims the exact stored attempt before showing its quote', function()
             for _, outcome in ipairs({ 'saved', 'refused', 'alreadyClaimed' }) do
                 local entity, env = loadCommand('scripts/actor_templates/object/GuildleveWarpPoint.lua')
@@ -3298,6 +3310,7 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                     endEvent = function() end,
                 }
                 env.getGuildleveData = function() return { aetheryte = 1280022, campOverride = 1280032 } end
+                addVitals(env, player, {})
                 env.callClientFunction = function(_player, method, ...)
                     if method == 'eventGuildleveReward' then
                         assert(claimed == 1 and outcome == 'saved')
@@ -3337,6 +3350,7 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                     endEvent = function() end,
                 }
                 env.getGuildleveData = function() return { aetheryte = 1280022, campOverride = 1280032 } end
+                addVitals(env, player, {})
                 env.callClientFunction = function(_player, method)
                     if method == 'eventTalkGuildleveWarp' then
                         return 4
@@ -3349,6 +3363,59 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                 assert(directorEnded, 'remaining should end the Director, which detaches a participant')
                 assert(contentFinished == (not participant), 'only the owner finishes the area')
                 assert(not changedZone, 'remaining should not change zone')
+            end
+        end)
+        it('restores HP and MP only when a living player leaves by either choice', function()
+            local restored = 'setHP 900, setMP 400, line 50028, '
+            local cases =
+            {
+                { choice = 3, expected = restored .. 'move' },
+                { choice = 4, expected = restored .. 'endDirector' },
+                { choice = 3, dead = true, expected = 'move' },
+                { choice = 4, dead = true, expected = 'endDirector' },
+                { expected = '' },
+            }
+            for _, case in ipairs(cases) do
+                local entity, env = loadCommand('scripts/actor_templates/object/GuildleveWarpPoint.lua')
+                env.bahamut.aetheryte.teleportPositions =
+                {
+                    [1280032] = { 33.000, 200.100, -482.000, 0.000, 170 },
+                }
+                local log = {}
+                local director =
+                {
+                    guildleveId = 11601,
+                    campId = 1280032,
+                    -- A participant's zone change leaves the Director to the server.
+                    isPartyParticipant = case.choice == 3,
+                    endDirector = function() log[#log + 1] = 'endDirector' end,
+                }
+                local player =
+                {
+                    getGuildleveDirector = function() return director end,
+                    getGuildleveReward = function() return nil end,
+                    getZoneId = function() return 171 end,
+                    getZone = function() return { contentFinished = function() end } end,
+                    endEvent = function() end,
+                }
+                addVitals(env, player, log, case.dead)
+                env.getGuildleveData = function() return { aetheryte = 1280022, campOverride = 1280032 } end
+                env.callClientFunction = function(_player, method)
+                    if method == 'eventTalkGuildleveWarp' then
+                        return case.choice
+                    end
+                end
+                env.bahamut.utils = env.bahamut.utils or {}
+                env.bahamut.utils.getRandomPointInBand = function() return { x = 35.000, y = -484.000 } end
+                env.bahamut.utils.getAngleFacing = function() return 1.5 end
+                env.getWorldManager = function()
+                    return { changeZone = function() log[#log + 1] = 'move' end }
+                end
+
+                entity.onEventStarted(player, nil, 'talkDefault')
+
+                local actual = table.concat(log, ', ')
+                assert(actual == case.expected, actual)
             end
         end)
         it('reads landing data as x, y, z, rotation, then zone id', function()
@@ -3388,6 +3455,7 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                 end,
             }
 
+            addVitals(env, player, {})
             env.getGuildleveData = function(guildleveId)
                 assert(guildleveId == 11601, 'expected the active Guildleve id')
                 return { aetheryte = 1280022, campOverride = 1280032 }
@@ -3460,6 +3528,7 @@ describe('command script content behavior (emote / chocobo / ability / party)', 
                     endEvent = function() order[#order + 1] = 'endEvent' end,
                 }
                 env.getGuildleveData = function() return { aetheryte = 1280022, campOverride = 1280032 } end
+                addVitals(env, player, {})
                 env.callClientFunction = function(_player, method)
                     if method == 'eventTalkGuildleveWarp' then
                         return 3

@@ -8484,6 +8484,28 @@ void ExerciseGuildleveCampEntry(const std::uint16_t guildleveId, const bool prob
         REQUIRE(talk.succeeded);
         CHECK(firstSession->character->regionalGuildleves.front().rewardClaimed);
         CHECK(gil() == gilBefore + saved);
+        // The claim line follows the inventory update and names the gil paid.
+        const auto isClaimLine = [](const auto& packet)
+        {
+            const auto view = bahamut::test::ReadGameMessage(packet);
+            return view && view->textId == 33931;
+        };
+        CHECK(bahamut::test::CountGameMessages(talk.clientSends, 33931) == 1);
+        CHECK_FALSE(bahamut::test::HasGameMessage(talk.clientSends, 25031));
+        const auto claimLine = std::find_if(talk.clientSends.begin(), talk.clientSends.end(), isClaimLine);
+        REQUIRE(claimLine != talk.clientSends.end());
+        CHECK(std::any_of(talk.clientSends.begin(), claimLine, [](const auto& packet)
+                          {
+                              return packet.opcode == static_cast<std::uint16_t>(bahamut::protocol::MapServerOpcode::InventoryEndChange);
+                          }));
+        CHECK(std::none_of(claimLine, talk.clientSends.end(), [](const auto& packet)
+                           {
+                               return packet.opcode == static_cast<std::uint16_t>(bahamut::protocol::MapServerOpcode::InventoryBeginChange);
+                           }));
+        const auto lineArgs = bahamut::map::DecodeLuaParams(std::span<const std::uint8_t>(claimLine->payload).subspan(bahamut::test::ReadGameMessage(*claimLine)->paramsOffset));
+        REQUIRE(lineArgs.Succeeded());
+        REQUIRE(lineArgs.arguments.size() == 1);
+        CHECK(lineArgs.arguments[0].numberValue == static_cast<double>(saved));
         // The camp claim shows the saved clear time, not 0:00.
         const auto shown = std::find_if(talk.clientSends.begin(), talk.clientSends.end(), [](const auto& packet)
                                         {
@@ -8507,6 +8529,10 @@ void ExerciseGuildleveCampEntry(const std::uint16_t guildleveId, const bool prob
                           {
                               return area.isFinished;
                           }));
+        const auto again = first.StartEvent(camp, "talkDefault", 2);
+        REQUIRE(again.succeeded);
+        CHECK_FALSE(bahamut::test::HasGameMessage(again.clientSends, 33931));
+        CHECK(gil() == gilBefore + saved);
         return;
     }
     SECTION("live result cancellation and camp return")
@@ -8535,7 +8561,13 @@ void ExerciseGuildleveCampEntry(const std::uint16_t guildleveId, const bool prob
         REQUIRE(first.UpdateEvent(camp, 2, { 0x0f }).succeeded);
         CHECK(first.FindDirector("Guildleve/PrivateGLBattleSweepNormal") == firstMaster);
         REQUIRE(first.StartEvent(warpId, "talkDefault", 2).succeeded);
-        REQUIRE(first.UpdateEvent(warpId, 2, { 0x00, 0, 0, 0, 3, 0x0f }).succeeded);
+        REQUIRE(app.Runtime().SetActorHp(0x100, 1).Succeeded());
+        REQUIRE(app.Runtime().SetActorMp(0x100, 0).Succeeded());
+        const auto left = first.UpdateEvent(warpId, 2, { 0x00, 0, 0, 0, 3, 0x0f });
+        REQUIRE(left.succeeded);
+        CHECK(bahamut::test::CountGameMessages(left.clientSends, 50028) == 1);
+        CHECK(firstSession->character->parameters.hp == firstSession->character->parameters.hpMax);
+        CHECK(firstSession->character->parameters.mp == firstSession->character->parameters.mpMax);
         CHECK(first.CurrentPrivateAreaType() == 0);
         CHECK(first.FindDirector("Guildleve/PrivateGLBattleSweepNormal") == 0);
         const auto& landing = firstSession->character->position;
@@ -11807,6 +11839,7 @@ TEST_CASE("A Guildleve reward claim refuses a full inventory before paying", "[m
     session = app.Runtime().Sessions().GetSession(0x100);
     REQUIRE(session);
     CHECK(bahamut::test::HasGameMessage(refused.clientSends, 60022));
+    CHECK_FALSE(bahamut::test::HasGameMessage(refused.clientSends, 33931));
     CHECK_FALSE(session->character->regionalGuildleves.front().rewardClaimed);
     CHECK(normalItems().size() == *capacity);
     const auto saved = bahamut::db::PreparedStmt("SELECT reward_claimed FROM chara_quest_guildleve_regional WHERE character_id=? AND guildleve_id=?", 0x100U, std::uint16_t{ 10863 });

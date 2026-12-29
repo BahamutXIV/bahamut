@@ -511,6 +511,8 @@ struct CharacterRegionalGuildleve
     std::uint32_t clearSeconds = 0;
     // Percent a history bonus leve adds to its completion reward, or 0 for an ordinary accept.
     std::uint8_t historyBonus = 0;
+    // Class EXP was saved with the completion, so the claim pays none.
+    bool expPaid = false;
 
     void SetAttemptState(AttemptState value)
     {

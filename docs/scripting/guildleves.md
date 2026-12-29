@@ -460,8 +460,13 @@ bonus, in one transaction, with message 25031 for the gil. A save that did
 not commit is retried while the run lasts. An unknown outcome is not paid
 again. There is no claim step for a helper.
 
-The claim pays the saved gil and EXP and grants the publisher's offer items in
-the same transaction. A confirmed claim that paid gil sends message 33931 with
+The leve owner and each linked member are paid the EXP at completion, in the
+transaction that saves the completed attempt, to the class active at the first
+save of that completion. Message 33921 follows the completion notice. A
+completion whose EXP cannot be applied still saves, and the claim pays that EXP.
+
+The claim pays the saved gil, and the EXP only when completion did not pay it,
+and grants the publisher's offer items in the same transaction. A confirmed claim that paid gil sends message 33931 with
 the amount. An offer item that does not fit, or a rare or exclusive
 non-currency item already held, refuses the claim before anything changes: a
 full inventory sends message 60022, and a held item sends 40279 with the item.

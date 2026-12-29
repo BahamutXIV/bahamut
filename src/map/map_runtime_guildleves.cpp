@@ -973,9 +973,12 @@ bool MapRuntime::SyncGuildleveParticipants(MapSession& owner, MapContentAreaStat
             continue;
         }
         member->guildleveTerminalSaving = true;
-        GenericVarScopeExit memberSave{ [member]
+        GenericVarScopeExit memberSave{ [this, id = participant.sessionId, generation = participant.registrationGeneration]
                                         {
-                                            member->guildleveTerminalSaving = false;
+                                            if (auto* held = sessions_.GetSession(id); held && held->registrationGeneration == generation)
+                                            {
+                                                held->guildleveTerminalSaving = false;
+                                            }
                                         } };
         if (participant.guildleveAttemptCount != 0)
         {
@@ -1010,7 +1013,31 @@ bool MapRuntime::SyncGuildleveParticipants(MapSession& owner, MapContentAreaStat
                 {
                     ApplyGuildleveCompletionReward(terminalJournal, definition->catalog, source->difficulty, source->completionTime > entry->startTime && entry->startTime != 0 ? source->completionTime - entry->startTime : 0, LinkedGuildleveMembers(area));
                 }
-                if (!SaveRegionalGuildleve(member->ActorId(), terminalJournal).Succeeded())
+                std::vector<protocol::SubPacket> experienceSends;
+                if (terminalJournal.state == CharacterRegionalGuildleve::AttemptState::Completed)
+                {
+                    MapRuntimeResult recovery;
+                    const auto       saved = SaveGuildleveCompletion(participant.sessionId, terminalJournal, recovery, experienceSends);
+                    // A reload or level-up can replace the member's journal rows.
+                    member = sessions_.GetSession(participant.sessionId);
+                    if (!member || member->registrationGeneration != participant.registrationGeneration || !member->character)
+                    {
+                        synced = false;
+                        continue;
+                    }
+                    if (!member->isLinkDead)
+                    {
+                        AppendPendingSessionSends(member->sessionId, std::move(recovery.clientSends));
+                    }
+                    mirror = FindGuildleveDirector(*member, area.guildleveDirectorActorId);
+                    entry  = FindRegionalGuildleve(*member, area.guildleveId);
+                    if (!saved.Succeeded() || !mirror || !entry)
+                    {
+                        synced = false;
+                        continue;
+                    }
+                }
+                else if (!SaveRegionalGuildleve(member->ActorId(), terminalJournal).Succeeded())
                 {
                     synced = false;
                     continue;
@@ -1019,6 +1046,10 @@ bool MapRuntime::SyncGuildleveParticipants(MapSession& owner, MapContentAreaStat
                 if (const auto update = BuildRegionalGuildleveUpdatePacket(member->ActorId(), *entry); update && !member->isLinkDead)
                 {
                     AppendPendingSessionSends(member->sessionId, { *update });
+                }
+                if (!experienceSends.empty() && !member->isLinkDead)
+                {
+                    AppendPendingSessionSends(member->sessionId, std::move(experienceSends));
                 }
             }
         }
@@ -2011,6 +2042,9 @@ bool MapRuntime::RecoverGuildleveReward(MapRuntimeResult& result, std::uint32_t 
     copy.character->classLevels        = loaded.character->classLevels;
     copy.character->regionalGuildleves = loaded.character->regionalGuildleves;
     copy.character->hotbar             = loaded.character->hotbar;
+    // Keep rested EXP that accrued since the last save.
+    copy.character->restBonus           = std::max(live->character->restBonus, loaded.character->restBonus);
+    copy.character->restBonusCheckpoint = std::max(live->character->restBonusCheckpoint, loaded.character->restBonusCheckpoint);
     if (!RecalculateCharacterStats(*copy.character))
     {
         return false;
@@ -2043,6 +2077,8 @@ bool MapRuntime::RecoverGuildleveReward(MapRuntimeResult& result, std::uint32_t 
     current.battleTemp               = saved.battleTemp;
     current.foodBonuses              = saved.foodBonuses;
     current.attributeMedicineBonuses = saved.attributeMedicineBonuses;
+    current.restBonus                = saved.restBonus;
+    current.restBonusCheckpoint      = saved.restBonusCheckpoint;
     current.restBonusExpRate         = saved.restBonusExpRate;
     live->bonusPointBudget           = copy.bonusPointBudget;
     live->bonusPointCap              = copy.bonusPointCap;
@@ -2732,7 +2768,7 @@ MapLuaGuildleveRewardHandler MapRuntime::MakeGuildleveRewardHandlerForSession(
         status.sessionGeneration = generation;
         status.characterId       = actorId;
         MapLuaRuntimeAction action;
-        action.expAmount                            = quote.rewardExp;
+        action.expAmount                            = quote.expPaid ? 0U : quote.rewardExp;
         action.expReward                            = true;
         InventorySaveResult              resultCode = InventorySaveResult::NotSaved;
         MapRuntimeResult                 claimed;
@@ -4069,8 +4105,24 @@ bool MapRuntime::SaveGuildleveTerminal(
                                              });
         ApplyGuildleveCompletionReward(*live.pendingTerminalJournal, definition->catalog, live.selectedDifficulty, completion > live.startTime && live.startTime != 0 ? completion - live.startTime : 0, area != session.contentAreas.end() ? LinkedGuildleveMembers(*area) : 0);
     }
-    const CharacterRegionalGuildleve journal = *live.pendingTerminalJournal;
-    const auto                       saved   = SaveRegionalGuildleve(session.character->id, journal);
+    CharacterRegionalGuildleve       journal = *live.pendingTerminalJournal;
+    std::vector<protocol::SubPacket> experienceSends;
+    CharacterSaveResult              saved;
+    if (journal.state == CharacterRegionalGuildleve::AttemptState::Completed)
+    {
+        saved = SaveGuildleveCompletion(ownerId, journal, result, experienceSends);
+        // A reload or level-up can replace the journal rows.
+        auto* current = sessions_.GetSession(ownerId);
+        entry         = current && current->registrationGeneration == ownerGeneration ? FindRegionalGuildleve(*current, live.guildleveId) : nullptr;
+        if (entry == nullptr)
+        {
+            return FailLuaAction(result, status, "DirectorEndGuildleve");
+        }
+    }
+    else
+    {
+        saved = SaveRegionalGuildleve(session.character->id, journal);
+    }
     if (!saved.Succeeded())
     {
         live.terminalRetryAtMillis      = saved.error == CharacterRepositoryError::QueryFailed || saved.error == CharacterRepositoryError::TransactionFailed
@@ -4136,6 +4188,7 @@ bool MapRuntime::SaveGuildleveTerminal(
         // participant gets the notice, helpers with no accepted leve included.
         auto ownerNotice = noticeFor(ownerId, session.character->id);
         result.clientSends.insert(result.clientSends.end(), std::make_move_iterator(ownerNotice.begin()), std::make_move_iterator(ownerNotice.end()));
+        result.clientSends.insert(result.clientSends.end(), std::make_move_iterator(experienceSends.begin()), std::make_move_iterator(experienceSends.end()));
         for (const auto& area : session.contentAreas)
         {
             if (area.isFinished || area.guildleveDirectorActorId != director.actorId)

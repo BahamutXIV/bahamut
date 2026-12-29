@@ -97,7 +97,7 @@ const std::vector<std::string> kCommandColumns = { "command_id" };
 const std::vector<std::string> kLocalGuildleveColumns = { "slot", "quest_id", "abandoned", "completed", "variant", "attempt_generation", "attempt_state", "attempts_remaining" };
 
 const std::vector<std::string> kRegionalGuildleveColumns = {
-    "slot", "guildleve_id", "abandoned", "completed", "attempt_state", "attempt_count", "difficulty", "start_time", "completion_time", "aim_num1", "aim_num2", "aim_num3", "aim_num4", "aim_num_now1", "aim_num_now2", "aim_num_now3", "aim_num_now4", "reward_claimed", "reward_gil", "reward_exp", "history_bonus", "clear_seconds"
+    "slot", "guildleve_id", "abandoned", "completed", "attempt_state", "attempt_count", "difficulty", "start_time", "completion_time", "aim_num1", "aim_num2", "aim_num3", "aim_num4", "aim_num_now1", "aim_num_now2", "aim_num_now3", "aim_num_now4", "reward_claimed", "reward_gil", "reward_exp", "history_bonus", "clear_seconds", "exp_paid"
 };
 
 const std::vector<std::string> kNpcLinkshellColumns = { "npc_linkshell_id", "is_calling", "is_extra" };
@@ -429,7 +429,7 @@ Row RegionalGuildleveRow(const bahamut::map::CharacterRegionalGuildleve& guildle
 {
     using State = bahamut::map::CharacterRegionalGuildleve::AttemptState;
     return Row{
-        static_cast<std::uint64_t>(guildleve.slot), static_cast<std::uint64_t>(guildleve.guildleveId), static_cast<std::int64_t>(guildleve.state == State::Completed || guildleve.state == State::Failed), static_cast<std::int64_t>(guildleve.state == State::Active || guildleve.state == State::Completed), static_cast<std::int64_t>(guildleve.state), static_cast<std::uint64_t>(guildleve.attemptCount), static_cast<std::uint64_t>(guildleve.difficulty), static_cast<std::uint64_t>(guildleve.startTime), static_cast<std::uint64_t>(guildleve.completionTime), static_cast<std::uint64_t>(guildleve.aimTargets[0]), static_cast<std::uint64_t>(guildleve.aimTargets[1]), static_cast<std::uint64_t>(guildleve.aimTargets[2]), static_cast<std::uint64_t>(guildleve.aimTargets[3]), static_cast<std::uint64_t>(guildleve.aimCurrent[0]), static_cast<std::uint64_t>(guildleve.aimCurrent[1]), static_cast<std::uint64_t>(guildleve.aimCurrent[2]), static_cast<std::uint64_t>(guildleve.aimCurrent[3]), static_cast<std::int64_t>(guildleve.rewardClaimed), static_cast<std::uint64_t>(guildleve.rewardGil), static_cast<std::uint64_t>(guildleve.rewardExp), static_cast<std::uint64_t>(guildleve.historyBonus), static_cast<std::uint64_t>(guildleve.clearSeconds)
+        static_cast<std::uint64_t>(guildleve.slot), static_cast<std::uint64_t>(guildleve.guildleveId), static_cast<std::int64_t>(guildleve.state == State::Completed || guildleve.state == State::Failed), static_cast<std::int64_t>(guildleve.state == State::Active || guildleve.state == State::Completed), static_cast<std::int64_t>(guildleve.state), static_cast<std::uint64_t>(guildleve.attemptCount), static_cast<std::uint64_t>(guildleve.difficulty), static_cast<std::uint64_t>(guildleve.startTime), static_cast<std::uint64_t>(guildleve.completionTime), static_cast<std::uint64_t>(guildleve.aimTargets[0]), static_cast<std::uint64_t>(guildleve.aimTargets[1]), static_cast<std::uint64_t>(guildleve.aimTargets[2]), static_cast<std::uint64_t>(guildleve.aimTargets[3]), static_cast<std::uint64_t>(guildleve.aimCurrent[0]), static_cast<std::uint64_t>(guildleve.aimCurrent[1]), static_cast<std::uint64_t>(guildleve.aimCurrent[2]), static_cast<std::uint64_t>(guildleve.aimCurrent[3]), static_cast<std::int64_t>(guildleve.rewardClaimed), static_cast<std::uint64_t>(guildleve.rewardGil), static_cast<std::uint64_t>(guildleve.rewardExp), static_cast<std::uint64_t>(guildleve.historyBonus), static_cast<std::uint64_t>(guildleve.clearSeconds), static_cast<std::int64_t>(guildleve.expPaid)
     };
 }
 
@@ -2450,14 +2450,18 @@ TEST_CASE("Saving regional guildleve locks and updates exact row", "[map][charac
     active.SetAttemptState(bahamut::map::CharacterRegionalGuildleve::AttemptState::Active);
     active.startTime  = 500;
     active.difficulty = 3;
+    // A paid flag left on a row that is not completed is stale and must not survive a save.
+    auto stored    = accepted;
+    stored.expPaid = true;
     fake.db.enqueueUpdate(0);
-    EnqueueRegionalLock(fake.db, accepted);
+    EnqueueRegionalLock(fake.db, stored);
     fake.db.enqueueUpdate(1);
     fake.db.enqueueUpdate(0);
     const auto result = bahamut::map::SaveRegionalGuildleve(0x100, active);
     BAHAMUT_REQUIRE((result.Succeeded() && fake.db.calls.size() == 4), "start should commit the locked accepted attempt");
     BAHAMUT_REQUIRE(fake.db.calls[1].query == bahamut::map::kFindCharacterRegionalGuildleveForUpdateSql, "start should lock the exact regional row");
-    BAHAMUT_REQUIRE((fake.db.calls[2].params.size() == 19 && ParamAs<std::uint8_t>(fake.db.calls[2].params[2]) == 1 && ParamAs<std::uint32_t>(fake.db.calls[2].params[4]) == 500 && ParamAs<std::uint32_t>(fake.db.calls[2].params[14]) == 777 && ParamAs<std::uint32_t>(fake.db.calls[2].params[15]) == 888 && ParamAs<std::uint16_t>(fake.db.calls[2].params[18]) == 3), "start should persist canonical state, time, and locked attempt identity");
+    BAHAMUT_REQUIRE((fake.db.calls[2].params.size() == 20 && ParamAs<std::uint8_t>(fake.db.calls[2].params[2]) == 1 && ParamAs<std::uint32_t>(fake.db.calls[2].params[4]) == 500 && ParamAs<std::uint32_t>(fake.db.calls[2].params[14]) == 777 && ParamAs<std::uint32_t>(fake.db.calls[2].params[15]) == 888 && ParamAs<std::uint16_t>(fake.db.calls[2].params[19]) == 3), "start should persist canonical state, time, and locked attempt identity");
+    BAHAMUT_REQUIRE(!ParamAs<bool>(fake.db.calls[2].params[16]), "start should clear a stale paid flag");
 }
 
 TEST_CASE("Saving regional guildleve maps existing flags to state", "[map][character-persistence]")
@@ -2503,6 +2507,7 @@ TEST_CASE("Saving a completed regional guildleve writes its final reward and low
     completed.difficulty     = 1;
     completed.rewardGil      = 3257;
     completed.rewardExp      = 1488;
+    completed.expPaid        = true;
     {
         ScopedFakeDatabase fake;
         fake.db.enqueueUpdate(0);
@@ -2515,6 +2520,7 @@ TEST_CASE("Saving a completed regional guildleve writes its final reward and low
         const auto result = bahamut::map::SaveRegionalGuildleve(0x100, completed);
         BAHAMUT_REQUIRE((result.Succeeded() && fake.db.calls.size() == 7), "completion should save the final reward");
         BAHAMUT_REQUIRE((ParamAs<std::uint8_t>(fake.db.calls[2].params[3]) == 1 && ParamAs<std::uint32_t>(fake.db.calls[2].params[14]) == 3257 && ParamAs<std::uint32_t>(fake.db.calls[2].params[15]) == 1488), "the row should carry the lowered difficulty and final reward");
+        BAHAMUT_REQUIRE(ParamAs<bool>(fake.db.calls[2].params[16]), "completion should write the paid flag it was given");
         BAHAMUT_REQUIRE((ParamAs<std::uint8_t>(fake.db.calls[4].params[6]) == 1 && ParamAs<std::uint32_t>(fake.db.calls[4].params[8]) == 3257 && ParamAs<std::uint32_t>(fake.db.calls[4].params[9]) == 1488), "the history receipt should record the final reward");
     }
     for (const bool raised : { true, false })

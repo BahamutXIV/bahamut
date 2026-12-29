@@ -576,6 +576,15 @@ struct MapSession : public BattleEntity
     bool guildleveRewardSaving        = false;
     bool guildleveInteractionSaving   = false;
     bool guildleveTerminalSaving      = false;
+
+    // The class active at an attempt's first completion save, which every retry pays.
+    struct GuildleveExpClass
+    {
+        std::uint16_t guildleveId  = 0;
+        std::uint16_t attemptCount = 0;
+        ClassId       classId      = kNoClassId;
+    } guildleveExpClass;
+
     // A quest settlement whose save went unanswered; the saved quest rows decide it.
     std::optional<QuestOutcomeReload> questOutcomeReload;
     // Set while a settlement or coupled acceptance transaction runs.

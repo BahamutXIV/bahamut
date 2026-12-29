@@ -482,3 +482,18 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+  # CALIBRATION position on walkable ground at the camp. The repairer's
+  # map cell is from xivl-captures:studies/elemen-zone-guide/derived/service-npcs.csv.
+  - id: 3467
+    actor_class_id: 1500253
+    unique_id: 'Jeantremont'
+    zone_id: 129
+    private_area_name: ''
+    private_area_level: 0
+    position_x: -1793.600
+    position_y: 62.430
+    position_z: -955.200
+    rotation: -1.500
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

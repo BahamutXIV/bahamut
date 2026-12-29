@@ -693,3 +693,18 @@ spawns:
     custom_display_name: null
     quest_gate:
       quest_id: 110462
+  # CALIBRATION position on walkable ground at the camp. The repairer's
+  # map cell is from xivl-captures:studies/elemen-zone-guide/derived/service-npcs.csv.
+  - id: 3465
+    actor_class_id: 1500251
+    unique_id: 'Monh_Mujuuk'
+    zone_id: 170
+    private_area_name: ''
+    private_area_level: 0
+    position_x: 52.570
+    position_y: 199.800
+    position_z: -461.620
+    rotation: -2.400
+    actor_state: 0
+    animation_id: 0
+    custom_display_name: null

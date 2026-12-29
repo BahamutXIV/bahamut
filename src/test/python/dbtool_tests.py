@@ -2447,6 +2447,91 @@ class DbToolTests(unittest.TestCase):
             database.execute("SELECT base_potency FROM actions").fetchone()[0], 120
         )
 
+    def test_approach_door_migration_matches_the_seeds_and_runs_once(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "044_approach_door_rows.py"
+        )
+        spawn_sql = REPO_ROOT / "sql" / "actor_spawn_locations.sql"
+        replay_sql = REPO_ROOT / "sql" / "spawn_actor_replays.sql"
+        doors = {
+            f"{prefix}{instance}": (zone_id, layout, instance)
+            for zone_id, layout, prefix, instances in module.GROUPS
+            for instance in instances
+        }
+        self.assertEqual(len(doors), 79)
+        seeds = {
+            int(row[0]): row
+            for row in self.SeedRows(spawn_sql, "actor_spawn_locations")
+        }
+        replays = {
+            int(row[0]): tuple(int(value) for value in row[1:])
+            for row in self.SeedRows(replay_sql, "spawn_actor_replays")
+        }
+        door_ids = {
+            spawn_id: doors[row[2].strip("'")]
+            for spawn_id, row in seeds.items()
+            if row[2].strip("'") in doors
+        }
+        self.assertEqual(len(door_ids), 79)
+        for spawn_id, (zone_id, layout, instance) in door_ids.items():
+            self.assertEqual(int(seeds[spawn_id][1]), 5900004, spawn_id)
+            self.assertEqual(int(seeds[spawn_id][3]), zone_id, spawn_id)
+            self.assertEqual(replays[spawn_id], (1, layout, instance, 0), spawn_id)
+
+        database = sqlite3.connect(":memory:")
+        self.addCleanup(database.close)
+        database.executescript(
+            "CREATE TABLE actor_spawn_locations (id INTEGER PRIMARY KEY, "
+            "actor_class_id, unique_id, zone_id, private_area_name, "
+            "private_area_level, position_y);"
+            "CREATE TABLE spawn_actor_replays (spawn_location_id INTEGER PRIMARY KEY, "
+            "replay_kind, map_obj_layout, map_obj_instance, opening_active_target);"
+        )
+        for spawn_id, (zone_id, layout, instance) in door_ids.items():
+            row = seeds[spawn_id]
+            height = float(row[7]) - (2.1 if zone_id == 137 else 0.0)
+            database.execute(
+                "INSERT INTO actor_spawn_locations VALUES (?, 5900015, ?, ?, '', 0, ?)",
+                (spawn_id, row[2].strip("'"), zone_id, height),
+            )
+            # Some old rows already carry a seven-value pair.
+            if zone_id == 157:
+                database.execute(
+                    "INSERT INTO spawn_actor_replays VALUES (?, 3, ?, ?, 0)",
+                    (spawn_id, layout, instance),
+                )
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.cursor = database.cursor()
+
+            def execute(self, query: str, params=()) -> None:
+                if "information_schema" in query:
+                    query, params = "SELECT 1", ()
+                self.cursor.execute(query, params)
+
+            def fetchone(self):
+                return self.cursor.fetchone()
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertFalse(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+
+        migrated = database.execute(
+            "SELECT s.id, s.actor_class_id, s.position_y, r.replay_kind, "
+            "r.map_obj_layout, r.map_obj_instance, r.opening_active_target "
+            "FROM actor_spawn_locations s JOIN spawn_actor_replays r "
+            "ON r.spawn_location_id = s.id"
+        ).fetchall()
+        self.assertEqual(len(migrated), 79)
+        for spawn_id, class_id, height, *replay in migrated:
+            self.assertEqual(class_id, 5900004, spawn_id)
+            self.assertAlmostEqual(height, float(seeds[spawn_id][7]), 3)
+            self.assertEqual(tuple(replay), replays[spawn_id], spawn_id)
+
     def test_paladin_unlock_migration_applies_once_to_an_old_database(self) -> None:
         import sqlite3
 

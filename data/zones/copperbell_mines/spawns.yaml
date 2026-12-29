@@ -121,7 +121,7 @@ spawns:
       map_obj_instance: 2657
       opening_active_target: 0
   - id: 3182
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Copperbell_Mines_Door_2645'
     zone_id: 178
     private_area_name: ''
@@ -133,8 +133,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 414
+      map_obj_instance: 2645
+      opening_active_target: 0
   - id: 3183
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Copperbell_Mines_Door_2652'
     zone_id: 178
     private_area_name: ''
@@ -146,6 +151,11 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 414
+      map_obj_instance: 2652
+      opening_active_target: 0
   - id: 3184
     actor_class_id: 5900015
     unique_id: 'Copperbell_Mines_Door_2654'
@@ -160,7 +170,7 @@ spawns:
     animation_id: 0
     custom_display_name: null
   - id: 3185
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Copperbell_Mines_Door_2658'
     zone_id: 178
     private_area_name: ''
@@ -172,8 +182,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 414
+      map_obj_instance: 2658
+      opening_active_target: 0
   - id: 3186
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Copperbell_Mines_Door_2661'
     zone_id: 178
     private_area_name: ''
@@ -185,3 +200,8 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 414
+      map_obj_instance: 2661
+      opening_active_target: 0

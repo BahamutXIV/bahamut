@@ -13,7 +13,7 @@ spawns:
     animation_id: 0
     custom_display_name: null
   - id: 3153
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Mistbeard_Cove_Door_3616'
     zone_id: 131
     private_area_name: ''
@@ -25,8 +25,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 111
+      map_obj_instance: 3616
+      opening_active_target: 0
   - id: 3154
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Mistbeard_Cove_Door_3617'
     zone_id: 131
     private_area_name: ''
@@ -38,8 +43,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 111
+      map_obj_instance: 3617
+      opening_active_target: 0
   - id: 3155
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Mistbeard_Cove_Door_3619'
     zone_id: 131
     private_area_name: ''
@@ -51,8 +61,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 111
+      map_obj_instance: 3619
+      opening_active_target: 0
   - id: 3156
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Mistbeard_Cove_Door_3620'
     zone_id: 131
     private_area_name: ''
@@ -64,8 +79,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 111
+      map_obj_instance: 3620
+      opening_active_target: 0
   - id: 3157
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Mistbeard_Cove_Door_3621'
     zone_id: 131
     private_area_name: ''
@@ -77,8 +97,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 111
+      map_obj_instance: 3621
+      opening_active_target: 0
   - id: 3158
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Mistbeard_Cove_Door_3622'
     zone_id: 131
     private_area_name: ''
@@ -90,8 +115,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 111
+      map_obj_instance: 3622
+      opening_active_target: 0
   - id: 3159
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Mistbeard_Cove_Door_3623'
     zone_id: 131
     private_area_name: ''
@@ -103,8 +133,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 111
+      map_obj_instance: 3623
+      opening_active_target: 0
   - id: 3160
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Mistbeard_Cove_Door_3624'
     zone_id: 131
     private_area_name: ''
@@ -116,8 +151,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 111
+      map_obj_instance: 3624
+      opening_active_target: 0
   - id: 3161
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Mistbeard_Cove_Door_3625'
     zone_id: 131
     private_area_name: ''
@@ -129,8 +169,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 111
+      map_obj_instance: 3625
+      opening_active_target: 0
   - id: 3162
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Mistbeard_Cove_Door_3626'
     zone_id: 131
     private_area_name: ''
@@ -142,8 +187,13 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 111
+      map_obj_instance: 3626
+      opening_active_target: 0
   - id: 3163
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Mistbeard_Cove_Door_3627'
     zone_id: 131
     private_area_name: ''
@@ -155,3 +205,8 @@ spawns:
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 111
+      map_obj_instance: 3627
+      opening_active_target: 0

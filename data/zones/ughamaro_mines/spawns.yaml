@@ -209,184 +209,254 @@ spawns:
     animation_id: 0
     custom_display_name: null
   - id: 3128
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Ughamaro_Door_490'
     zone_id: 137
     private_area_name: ''
     private_area_level: 0
     position_x: 64.000
-    position_y: -14.043
+    position_y: -11.943
     position_z: -3088.000
     rotation: 0.000
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 116
+      map_obj_instance: 490
+      opening_active_target: 0
   - id: 3129
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Ughamaro_Door_492'
     zone_id: 137
     private_area_name: ''
     private_area_level: 0
     position_x: 0.000
-    position_y: -14.043
+    position_y: -11.943
     position_z: -2896.000
     rotation: 0.000
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 116
+      map_obj_instance: 492
+      opening_active_target: 0
   - id: 3130
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Ughamaro_Door_493'
     zone_id: 137
     private_area_name: ''
     private_area_level: 0
     position_x: 352.000
-    position_y: -22.043
+    position_y: -19.943
     position_z: -2976.000
     rotation: 0.000
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 116
+      map_obj_instance: 493
+      opening_active_target: 0
   - id: 3131
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Ughamaro_Door_495'
     zone_id: 137
     private_area_name: ''
     private_area_level: 0
     position_x: 224.000
-    position_y: -14.043
+    position_y: -11.943
     position_z: -2992.000
     rotation: 0.000
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 116
+      map_obj_instance: 495
+      opening_active_target: 0
   - id: 3132
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Ughamaro_Door_496'
     zone_id: 137
     private_area_name: ''
     private_area_level: 0
     position_x: 36.772
-    position_y: -13.860
+    position_y: -11.760
     position_z: -3023.284
     rotation: 0.000
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 116
+      map_obj_instance: 496
+      opening_active_target: 0
   - id: 3133
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Ughamaro_Door_497'
     zone_id: 137
     private_area_name: ''
     private_area_level: 0
     position_x: -16.000
-    position_y: -14.043
+    position_y: -11.943
     position_z: -3168.000
     rotation: 0.000
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 116
+      map_obj_instance: 497
+      opening_active_target: 0
   - id: 3134
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Ughamaro_Door_498'
     zone_id: 137
     private_area_name: ''
     private_area_level: 0
     position_x: 79.562
-    position_y: -13.834
+    position_y: -11.734
     position_z: -3067.947
     rotation: 0.000
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 116
+      map_obj_instance: 498
+      opening_active_target: 0
   - id: 3135
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Ughamaro_Door_499'
     zone_id: 137
     private_area_name: ''
     private_area_level: 0
     position_x: 144.000
-    position_y: -14.043
+    position_y: -11.943
     position_z: -3136.000
     rotation: 0.000
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 116
+      map_obj_instance: 499
+      opening_active_target: 0
   - id: 3136
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Ughamaro_Door_500'
     zone_id: 137
     private_area_name: ''
     private_area_level: 0
     position_x: 208.000
-    position_y: -14.043
+    position_y: -11.943
     position_z: -3136.000
     rotation: 0.000
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 116
+      map_obj_instance: 500
+      opening_active_target: 0
   - id: 3137
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Ughamaro_Door_1114'
     zone_id: 137
     private_area_name: ''
     private_area_level: 0
     position_x: 184.469
-    position_y: -14.188
+    position_y: -12.088
     position_z: -3089.935
     rotation: 0.000
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 116
+      map_obj_instance: 1114
+      opening_active_target: 0
   - id: 3138
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Ughamaro_Door_1116'
     zone_id: 137
     private_area_name: ''
     private_area_level: 0
     position_x: 132.833
-    position_y: -13.779
+    position_y: -11.679
     position_z: -2991.160
     rotation: 0.000
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 116
+      map_obj_instance: 1116
+      opening_active_target: 0
   - id: 3139
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Ughamaro_Door_1124'
     zone_id: 137
     private_area_name: ''
     private_area_level: 0
     position_x: 14.558
-    position_y: -14.388
+    position_y: -12.288
     position_z: -2956.049
     rotation: 0.000
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 116
+      map_obj_instance: 1124
+      opening_active_target: 0
   - id: 3140
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Ughamaro_Door_1132'
     zone_id: 137
     private_area_name: ''
     private_area_level: 0
     position_x: 90.323
-    position_y: -14.141
+    position_y: -12.041
     position_z: -2992.092
     rotation: 0.000
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 116
+      map_obj_instance: 1132
+      opening_active_target: 0
   - id: 3141
-    actor_class_id: 5900015
+    actor_class_id: 5900004
     unique_id: 'Ughamaro_Door_1280'
     zone_id: 137
     private_area_name: ''
     private_area_level: 0
     position_x: -15.974
-    position_y: -13.957
+    position_y: -11.857
     position_z: -3071.999
     rotation: 0.000
     actor_state: 0
     animation_id: 0
     custom_display_name: null
+    replay:
+      replay_kind: 1
+      map_obj_layout: 116
+      map_obj_instance: 1280
+      opening_active_target: 0

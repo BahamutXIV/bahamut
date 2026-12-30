@@ -44,6 +44,10 @@ values:
     id: 2100314
   TOLL_PUK:
     id: 2100113
+  SIROCCO:
+    id: 2100309
+  DADDY_LONGLEGS:
+    id: 2105513
   CANOPY_GALAGO:
     id: 2100502
   OPO_OPO:

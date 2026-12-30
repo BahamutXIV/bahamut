@@ -27,15 +27,14 @@ describe('job action quest rewards', function()
     end)
 
     -- Independent quest/action expectations: xivl-decomp:docs/script/job-action-grants.md.
-    -- Quests 111201, 111221, 111261, 111281, 111301 and 111321 settle natively and are covered by
-    -- the job specs under scripts/tests/quests/job/.
+    -- Quests 111201, 111202, 111221, 111261, 111262, 111281, 111301 and 111321 settle natively and are
+    -- covered by the job specs under scripts/tests/quests/job/.
     local rewards =
     {
         { 111282, 27147, 'scripts/quests/job/pld/02_Honor_Lost.lua' },
         { 111286, 27148, 'scripts/quests/job/pld/06_Keeping_the_Oath.lua' },
         { 111283, 27149, 'scripts/quests/job/pld/03_Power_Struggles.lua' },
         { 111285, 27159, 'scripts/quests/job/pld/05_Parley_on_High_Ground.lua' },
-        { 111202, 27187, 'scripts/quests/job/war/02_Embracing_the_Beast.lua' },
         { 111203, 27188, 'scripts/quests/job/war/03_Curious_Gorge_Goes_to_the_Bazaar.lua' },
         { 111206, 27189, 'scripts/quests/job/war/06_How_to_Quit_You.lua' },
         { 111205, 27192, 'scripts/quests/job/war/05_Proof_is_in_the_Pudding.lua' },
@@ -59,10 +58,9 @@ describe('job action quest rewards', function()
         { 111266, 27316, 'scripts/quests/job/blm/06_Always_Bet_on_Black.lua' },
         { 111264, 27317, 'scripts/quests/job/blm/04_The_Voidgate_Breathes_Gloomy.lua' },
         { 111263, 27318, 'scripts/quests/job/blm/03_International_Relations.lua' },
-        { 111262, 27319, 'scripts/quests/job/blm/02_A_Time_to_Kill.lua' },
     }
 
-    it('grants exactly the declared action once for each of the 29 quest completions', function()
+    it('grants exactly the declared action once for each of the 27 quest completions', function()
         for _, row in ipairs(rewards) do
             local questId, commandId, path = unpackRow(row)
             savedDefinitions[questId] = bahamut.quest._byQuestId[questId] or false

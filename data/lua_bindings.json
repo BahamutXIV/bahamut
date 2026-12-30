@@ -2897,6 +2897,19 @@
     },
     {
       "owner": "BahamutWorldManager",
+      "name": "getOnlinePlayers",
+      "kind": "function",
+      "source": "src/map/lua/lua_world_bindings.cpp",
+      "parameters": [],
+      "returns": [
+        {
+          "type": "{ name: string, zone: string }[]"
+        }
+      ],
+      "notes": "Lists the connected players on this map process, without trusts."
+    },
+    {
+      "owner": "BahamutWorldManager",
       "name": "getPCInWorld",
       "kind": "function",
       "source": "src/map/lua/lua_world_bindings.cpp",

@@ -1527,6 +1527,93 @@ templates:
       recast_ms: 0
       cast_type: 0
       despawn_on_condition_loss: true
+  serpent_reaver_claw:
+    id: 131019
+    pool: serpent_reaver_claw
+    script: serpent_reaver_claw
+    loot:
+      drops:
+        - {item: FAERIE_APPLE, quantity: 1, chance: 5}
+        - {item: ALA_MHIGAN_MUSTARD, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  serpent_reaver_fin:
+    id: 131020
+    pool: serpent_reaver_fin
+    script: serpent_reaver_fin
+    loot:
+      drops:
+        - {item: FAERIE_APPLE, quantity: 1, chance: 5}
+        - {item: HAWKSBILL_SHELL, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  serpent_reaver_eye:
+    id: 131021
+    pool: serpent_reaver_eye
+    script: serpent_reaver_eye
+    loot:
+      drops:
+        - {item: ALA_MHIGAN_MUSTARD, quantity: 1, chance: 5}
+        - {item: BLACK_PEPPER, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
 spawns:
   131128:
     template: anemone_39416
@@ -2688,6 +2775,43 @@ spawns:
     slot_key: ''
     link_group: ''
     roams: true
+  # CALIBRATION: positions inside the documented map square.
+  131244:
+    template: serpent_reaver_claw
+    at: [-1776.000, -27.802, -1825.000, 0.000]
+    level: [45, 45]
+    unique_id: Serpent_Reaver_Claw_131_1
+    roams: false
+  131245:
+    template: serpent_reaver_fin
+    at: [-1768.000, -27.802, -1850.000, 0.000]
+    level: [45, 45]
+    unique_id: Serpent_Reaver_Fin_131_1
+    roams: false
+  131246:
+    template: serpent_reaver_eye
+    at: [-1742.000, -27.802, -1850.000, 0.000]
+    level: [45, 45]
+    unique_id: Serpent_Reaver_Eye_131_1
+    roams: false
+  131247:
+    template: serpent_reaver_claw
+    at: [-1721.000, -27.802, -1815.000, 0.000]
+    level: [45, 45]
+    unique_id: Serpent_Reaver_Claw_131_2
+    roams: false
+  131248:
+    template: serpent_reaver_fin
+    at: [-1720.000, -27.802, -1863.000, 0.000]
+    level: [45, 45]
+    unique_id: Serpent_Reaver_Fin_131_2
+    roams: false
+  131249:
+    template: serpent_reaver_eye
+    at: [-1712.000, -27.669, -1887.000, 0.000]
+    level: [45, 45]
+    unique_id: Serpent_Reaver_Eye_131_2
+    roams: false
 
   64115000:
     template: guildleve_1115_aim1_calibration

@@ -1355,6 +1355,99 @@ templates:
     attributes:
       is_ambient: true
       respawn_time: 180
+  stormcry_quartermaster:
+    id: 132016
+    pool: stormcry_quartermaster
+    script: stormcry_quartermaster
+    loot:
+      drops:
+        - {item: FAERIE_APPLE, quantity: 1, chance: 5}
+        - {item: ALA_MHIGAN_MUSTARD, quantity: 1, chance: 5}
+        - {item: HAWKSBILL_SHELL, quantity: 1, chance: 5}
+        - {item: BLACK_PEPPER, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  stormcry_boatswain:
+    id: 132017
+    pool: stormcry_boatswain
+    script: stormcry_boatswain
+    loot:
+      drops:
+        - {item: FAERIE_APPLE, quantity: 1, chance: 5}
+        - {item: ALA_MHIGAN_MUSTARD, quantity: 1, chance: 5}
+        - {item: HAWKSBILL_SHELL, quantity: 1, chance: 5}
+        - {item: BLACK_PEPPER, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
+  stormcry_powder_monkey:
+    id: 132018
+    pool: stormcry_powder_monkey
+    script: stormcry_powder_monkey
+    loot:
+      drops:
+        - {item: FAERIE_APPLE, quantity: 1, chance: 5}
+        - {item: ALA_MHIGAN_MUSTARD, quantity: 1, chance: 5}
+        - {item: HAWKSBILL_SHELL, quantity: 1, chance: 5}
+        - {item: BLACK_PEPPER, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
 spawns:
   # xivl-captures:studies/elemen-bestiary/derived/nm-spawns.csv (western Cassiopeia Hollow)
   132344:
@@ -4395,4 +4488,41 @@ spawns:
     at: [1414.301, -78.375, -671.398, 0.000]
     level: [30, 30]
     unique_id: guildleve_11426_add_9
+    roams: false
+  # CALIBRATION: positions inside the documented map square.
+  132345:
+    template: stormcry_quartermaster
+    at: [1713.000, -76.270, -855.000, 0.000]
+    level: [30, 30]
+    unique_id: Stormcry_Quartermaster_132_1
+    roams: false
+  132346:
+    template: stormcry_boatswain
+    at: [1721.000, -77.891, -799.000, 0.000]
+    level: [30, 30]
+    unique_id: Stormcry_Boatswain_132_1
+    roams: false
+  132347:
+    template: stormcry_powder_monkey
+    at: [1747.000, -77.871, -795.000, 0.000]
+    level: [30, 30]
+    unique_id: Stormcry_Powder_Monkey_132_1
+    roams: false
+  132348:
+    template: stormcry_quartermaster
+    at: [1758.000, -78.002, -815.000, 0.000]
+    level: [30, 30]
+    unique_id: Stormcry_Quartermaster_132_2
+    roams: false
+  132349:
+    template: stormcry_boatswain
+    at: [1764.000, -77.965, -838.000, 0.000]
+    level: [30, 30]
+    unique_id: Stormcry_Boatswain_132_2
+    roams: false
+  132350:
+    template: stormcry_powder_monkey
+    at: [1767.000, -77.590, -797.000, 0.000]
+    level: [30, 30]
+    unique_id: Stormcry_Powder_Monkey_132_2
     roams: false

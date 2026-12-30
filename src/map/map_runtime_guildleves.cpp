@@ -398,6 +398,8 @@ constexpr std::uint16_t kGuildleveItemObtainedTextId = 50043;
 constexpr std::uint16_t kGuildleveLinkedTextId = 50080;
 // Message 25031 reports the gil a player received.
 constexpr std::uint16_t kGilReceivedTextId = 25031;
+// Message 33931 reports the gil a levequest reward claim paid.
+constexpr std::uint16_t kGuildleveClaimGilTextId = 33931;
 // A refused reward claim reads 60022 for a full inventory, or 40279 with the item and its
 // quality for a unique item already held.
 constexpr std::uint16_t kInventoryFullTextId   = 60022;
@@ -2785,6 +2787,17 @@ MapLuaGuildleveRewardHandler MapRuntime::MakeGuildleveRewardHandlerForSession(
                                              });
         const bool claimedNow = saved != live->character->regionalGuildleves.end() && saved->state == State::Completed && saved->rewardClaimed;
         // The quote was unclaimed, so a claimed row means this call committed it, even if the reply was lost.
+        if (claimedNow && quote.rewardGil != 0)
+        {
+            std::vector<std::uint8_t> params;
+            protocol::game::support::AppendLuaInt32(params, static_cast<std::int32_t>(std::min<std::uint32_t>(quote.rewardGil, std::numeric_limits<std::int32_t>::max())));
+            protocol::game::support::AppendLuaEnd(params);
+            auto sent = SendGameMessage(id, actorId, kWorldMasterActorId, kGuildleveClaimGilTextId, protocol::map::kMessageTypeSystem, params);
+            if (sent.error == EventRuntimeError::None)
+            {
+                result.clientSends.insert(result.clientSends.end(), std::make_move_iterator(sent.clientSends.begin()), std::make_move_iterator(sent.clientSends.end()));
+            }
+        }
         // [DESIGN] A faction levequest counts toward the faction tiers only.
         if (claimedNow &&
             !UpdateAchievements(*live, LevequestAchievementChanges(factionLeve ? LevequestKind::Faction : LevequestKind::Regional, quote.rewardGil), result.clientSends))

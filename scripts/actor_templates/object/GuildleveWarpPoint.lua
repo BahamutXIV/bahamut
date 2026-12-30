@@ -9,6 +9,17 @@ entity.init = function(npc)
     return false, false, 0, 0
 end
 
+-- CALIBRATION: leaving a result point by either choice restores full HP and MP.
+local function restore(player)
+    if player:isDead() then
+        return
+    end
+
+    player:setHP(player:getMaxHP())
+    player:setMP(player.mpMax)
+    player:sendGameMessage(getWorldMaster(), bahamut.gameMessage.M50_HP_MP_RESTORED, bahamut.messageType.SYSTEM)
+end
+
 entity.onEventStarted = function(player, npc, triggerName)
     local director = player:getGuildleveDirector()
     if director == nil then
@@ -58,6 +69,7 @@ entity.onEventStarted = function(player, npc, triggerName)
             return
         end
 
+        restore(player)
         local landing = bahamut.utils.getRandomPointInBand(destination[1], destination[3], 3, 5)
         local rotation = bahamut.utils.getAngleFacing(landing.x, landing.y, destination[1], destination[3])
         if director.isPartyParticipant ~= true then
@@ -81,6 +93,7 @@ entity.onEventStarted = function(player, npc, triggerName)
         getWorldManager():changeZone(player, nil, 0, 2,
             landing.x, destination[2], landing.y, rotation, destination[5])
     elseif choice == 4 then
+        restore(player)
         -- A participant stays in the zone but leaves the run: ending its mirror detaches it.
         if director.isPartyParticipant ~= true then
             player:getZone():contentFinished()

@@ -2075,7 +2075,9 @@ TEST_CASE("Behest completion raises a guildleve warp point that pays and returns
         const auto claimed = fixture.Gil();
         const auto menu    = WardenCall(fixture.TalkTo(warp), "eventTalkGuildleveWarp");
         CHECK(menu[0].numberValue == 1280002);
-        REQUIRE(fixture.Reply(3).succeeded);
+        const auto left = fixture.Reply(3);
+        REQUIRE(left.succeeded);
+        CHECK_FALSE(bahamut::test::HasGameMessage(left.clientSends, 50028));
         CHECK(player->character->position.x == 10);
         CHECK(fixture.Gil() == claimed);
     }
@@ -2083,7 +2085,9 @@ TEST_CASE("Behest completion raises a guildleve warp point that pays and returns
     {
         WardenCall(fixture.TalkTo(warp), "eventGuildleveReward");
         WardenCall(fixture.Reply(0), "eventTalkGuildleveWarp");
-        REQUIRE(fixture.Reply(4).succeeded);
+        const auto stayed = fixture.Reply(4);
+        REQUIRE(stayed.succeeded);
+        CHECK_FALSE(bahamut::test::HasGameMessage(stayed.clientSends, 50028));
         CHECK(player->character->position.x != 10);
         CHECK(fixture.Visit().registered);
     }

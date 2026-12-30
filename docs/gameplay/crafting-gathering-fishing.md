@@ -148,6 +148,13 @@ composition from the repairer's client text, with the answers in
 capture shows a repair-all confirmation. The up-front refusal is a server choice,
 and the repair-all reading of the six retail prompts is an inference.
 
+A saved repair sends `worldMaster` row 40125 for each restored item, with the
+item, its quality and the percent of condition restored. Repair-all sends the
+rows in menu order. CALIBRATION: the restored percent is 100 less the prior
+condition rounded down, matching the menu. One row per item on repair-all is an
+inference from single-item repairs. A refused or unconfirmed repair sends no
+row.
+
 ## Gathering
 
 [`gathering.yaml`](../../data/gathering.yaml) defines node positions,

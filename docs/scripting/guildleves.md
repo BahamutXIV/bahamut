@@ -292,7 +292,11 @@ owner's current position and retains the area until its reward/return
 event. The event claims the exact persisted attempt before showing its gil quote.
 Returning to camp uses the selected camp override and the calibrated 3-5 landing
 band. Remaining in place releases the area where the owner stands.
-Cancelled return menus retain the area for another attempt. Completed unclaimed
+Cancelled return menus retain the area for another attempt.
+CALIBRATION: leaving the result point, by returning to camp or by remaining,
+restores a living player's HP and MP and sends message 50028. A knocked out
+player leaves without the restore, and a cancelled menu restores nothing.
+Completed unclaimed
 quotes are also recovered through public parent or linked-child aetherytes.
 CALIBRATION: while a finished run is unclaimed, an aetheryte talk claims its saved
 quote and closes the run in place of the active-run menu. A refused claim leaves
@@ -457,7 +461,8 @@ not commit is retried while the run lasts. An unknown outcome is not paid
 again. There is no claim step for a helper.
 
 The claim pays the saved gil and EXP and grants the publisher's offer items in
-the same transaction. An offer item that does not fit, or a rare or exclusive
+the same transaction. A confirmed claim that paid gil sends message 33931 with
+the amount. An offer item that does not fit, or a rare or exclusive
 non-currency item already held, refuses the claim before anything changes: a
 full inventory sends message 60022, and a held item sends 40279 with the item.
 The reward window fills the retained client slots: elapsed seconds, completion gil, difficulty bonus, faction, faction bonus,

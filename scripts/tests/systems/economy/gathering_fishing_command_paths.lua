@@ -631,6 +631,7 @@ describe('gathering and fishing command paths', function()
         it('sends the obtain lines and remaining count for ' .. case.name, function()
             local env = makeEnv()
             local order, lines = {}, {}
+            env.wait = function(seconds) return coroutine.yield(seconds) end
             env.getStaticActor = function() return {} end
             env.getWorldMaster = function() return {} end
             env.callClientFunction = function() return true end
@@ -640,6 +641,7 @@ describe('gathering and fishing command paths', function()
                     return { sessionId = 96, stepToken = 3, terminal = false, grade = 1 }
                 end,
                 advanceLandGatheringSession = function()
+                    order[#order + 1] = 'strike'
                     return
                     {
                         sessionId = 96,
@@ -655,8 +657,11 @@ describe('gathering and fishing command paths', function()
                 cancelLandGatheringSession = function() return { terminal = true } end,
                 completeLandGatheringNode = function()
                     assert(case.remaining == 0, 'only a spent point should complete')
+                    order[#order + 1] = 'deplete'
                 end,
-                changeState = function() end,
+                changeState = function()
+                    error('secondary gathering must not draw or stow the primary tool')
+                end,
                 endEvent = function() order[#order + 1] = 'end' end,
                 playAnimation = function() end,
                 sendGameMessage = function(_self, _source, textId, kind, value)
@@ -671,10 +676,15 @@ describe('gathering and fishing command paths', function()
             }
             local command = loadScript('scripts/commands/client/DummyCommand.lua', env)
 
-            command.onEventStarted(player, { actorId = case.command }, 'commandJudgeMode',
+            local thread = coroutine.create(command.onEventStarted)
+            local ok, seconds = coroutine.resume(thread, player, { actorId = case.command }, 'commandJudgeMode',
                 0, 0, 0, 0, 0x4E26, 0, nil, 15, { actorId = 0x44B00039 })
+            assert(ok and seconds == 22 / 3, 'hold the event until the authored offhand stow')
+            assert(table.concat(order, ',') == '27,strike', 'keep the spent target through the hit')
+            assert(coroutine.resume(thread))
+            assert(coroutine.status(thread) == 'dead')
 
-            local expected = case.remaining > 0 and '27,40345:32:5,end' or '27,end'
+            local expected = case.remaining > 0 and '27,strike,40345:32:5,end' or '27,strike,deplete,end'
             assert(table.concat(order, ',') == expected, 'unexpected chat lines: ' .. table.concat(order, ','))
             assert(#lines == 1 and lines[1][1] == 40303 and lines[1][2] == 9002 and
                 lines[1][3] == 2 and lines[1][4] == 3,
@@ -719,9 +729,9 @@ describe('gathering and fishing command paths', function()
             'Mine should send the logging lines once')
     end)
 
-    it('plays the retail Harvest motion instead of a Log swing', function()
+    it('delegates a single Harvest strike to the validated native action', function()
         local env = makeEnv()
-        local animations = {}
+        local strikes = 0
         env.getStaticActor = function() return {} end
         env.callClientFunction = function() return true end
         local player =
@@ -731,7 +741,9 @@ describe('gathering and fishing command paths', function()
                     'expected Harvest to check its own minigame target')
                 return { sessionId = 95, stepToken = 3, terminal = false, grade = 1 }
             end,
-            advanceLandGatheringSession = function()
+            advanceLandGatheringSession = function(_self, sessionId, commandId, value, token)
+                assert(sessionId == 95 and commandId == 22007 and value == 50 and token == 3)
+                strikes = strikes + 1
                 return { sessionId = 95, terminal = true, itemId = 9002, quantity = 1 }
             end,
             sendGatheredItemLines = function() end,
@@ -739,9 +751,7 @@ describe('gathering and fishing command paths', function()
             completeLandGatheringNode = function() end,
             changeState = function() end,
             endEvent = function() end,
-            playAnimation = function(_self, animation)
-                animations[#animations + 1] = animation
-            end,
+            playAnimation = function() error('generic motion duplicates the native strike') end,
             sendGameMessage = function() end,
         }
         local command = loadScript('scripts/commands/client/DummyCommand.lua', env)
@@ -749,8 +759,33 @@ describe('gathering and fishing command paths', function()
         command.onEventStarted(player, { actorId = 0xA0F055F7 }, 'commandJudgeMode',
             0, 0, 0, 0, 0x4E26, 0, nil, 15, { actorId = 0x44B00039 })
 
-        assert(#animations == 1 and animations[1] == 0x04FA1FAC,
-            'Harvest should play its captured swing motion once')
+        assert(strikes == 1, 'Harvest must resolve exactly one strike')
+    end)
+
+    it('closes a refused secondary strike without waiting for an unplayed motion', function()
+        local env = makeEnv()
+        env.wait = function() error('a refused strike has no motion to wait for') end
+        env.getStaticActor = function() return {} end
+        env.callClientFunction = function() return true end
+        local ended, refused = 0, 0
+        local player =
+        {
+            beginLandGatheringSession = function() return { sessionId = 97, stepToken = 4 } end,
+            advanceLandGatheringSession = function()
+                return { terminal = true, completedAttempt = true, error = 'persistenceFailed' }
+            end,
+            cancelLandGatheringSession = function() end,
+            endEvent = function() ended = ended + 1 end,
+            sendGameMessage = function() end,
+            sendMessage = function(_self, _kind, _source, reason)
+                assert(reason == 'persistenceFailed')
+                refused = refused + 1
+            end,
+        }
+        local command = loadScript('scripts/commands/client/DummyCommand.lua', env)
+        command.onEventStarted(player, { actorId = 0xA0F055F6 }, 'commandJudgeMode',
+            0, 0, 0, 0, 0x4E26, 0, nil, 15, { actorId = 0x44B00039 })
+        assert(ended == 1 and refused == 1)
     end)
 
     it('carries expected-step tokens through depth and jig input', function()

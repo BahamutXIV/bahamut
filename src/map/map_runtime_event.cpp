@@ -1140,6 +1140,15 @@ EventRuntimeResult MapRuntime::EndCurrentEvent(std::uint32_t sessionId, std::uin
         session->pendingLinkshellOperation->eventName == session->currentEventName;
     packet->header.targetId   = session->sessionId;
     const bool isCraftCommand = IsCraftCommandOwner(session->currentEventOwner);
+    // An interrupted offhand stroke must not resume its stow in the next event.
+    const auto ownsOffhandStow = [&](const std::optional<MapEventCoroutineWait>& park)
+    {
+        const auto command = MaskBattleCommandId(session->currentEventOwner);
+        return park && park->waitKind == MapCoroutineWaitKind::Time &&
+               park->actorId == session->ActorId() && park->eventTriggerActor == session->currentEventTriggerActor &&
+               session->currentEventName == "commandJudgeMode" && gathering::IsSecondaryCommand(command) &&
+               IsDolReadyOwner(session->currentEventOwner, command);
+    };
     // A background waiter that parked inside this very event dies with it. One
     // that parked elsewhere, or under a non-craft command actor, keeps
     // waiting. Owner, type and name all have to match: one actor hosts several
@@ -1152,7 +1161,7 @@ EventRuntimeResult MapRuntime::EndCurrentEvent(std::uint32_t sessionId, std::uin
         session->backgroundCoroutineWait->eventName == session->currentEventName;
     const bool clearsBackgroundPark =
         matchingBackgroundPark &&
-        (isCraftCommand ||
+        (isCraftCommand || ownsOffhandStow(session->backgroundCoroutineWait) ||
          !IsCommandStaticActorOwner(session->backgroundCoroutineWait->eventOwner));
     if (pendingLinkshellMatchesCurrentEvent &&
         (!matchingBackgroundPark || clearsBackgroundPark))
@@ -1161,7 +1170,7 @@ EventRuntimeResult MapRuntime::EndCurrentEvent(std::uint32_t sessionId, std::uin
     }
     const bool clearsTimedPark =
         parkOwnsCurrentEvent(*session, session->timedCoroutineWait) &&
-        (isCraftCommand ||
+        (isCraftCommand || ownsOffhandStow(session->timedCoroutineWait) ||
          !IsCommandStaticActorOwner(session->timedCoroutineWait->eventOwner));
     DebugEventsFmt(
         "trace-events action=END_GUARD preserve={} owner={} sessionId={}",

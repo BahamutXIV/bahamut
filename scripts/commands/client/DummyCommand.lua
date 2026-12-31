@@ -19,15 +19,8 @@ local INPUT_LOG_CANCEL = 22706
 local INPUT_TUTORIAL = 22710
 
 local GATHERING_STATE = 50
-local LAND_ANIMATIONS =
-{
-    bahamut.animation.MINING_STRIKE_1,
-    bahamut.animation.MINING_STRIKE_2,
-    bahamut.animation.MINING_STRIKE_3,
-}
--- Retail Harvest swings carry this motion instead of a Log-style swing.
-local HARVEST_ANIMATIONS = { 0x04FA1FAC }
-
+-- Both secondary action banks begin stowing at scheduler tick 2200000 (300000 ticks/s).
+local SECONDARY_STOW_SECONDS = 22 / 3
 local LAND_SESSION =
 {
     advance = 'advanceLandGatheringSession',
@@ -106,7 +99,9 @@ local function finishEvent(
             commandActor, commandId)
     end
 
-    bahamut.gatheringCommand.closeSession(player, LAND_SESSION, sessionId, result, reason, stepToken)
+    local enteredGatheringState = commandId == COMMAND_MINE or commandId == COMMAND_LOG
+    bahamut.gatheringCommand.closeSession(player, LAND_SESSION, sessionId, result, reason,
+        stepToken, enteredGatheringState)
 end
 
 local function sendBeginFailure(player, result)
@@ -177,22 +172,22 @@ function commandObject.onEventStarted(
     end
 
     if commandId == COMMAND_QUARRY or commandId == COMMAND_HARVEST then
+        -- The secondary action presents its own tool. State 50 draws the primary tool.
         local placeKind = commandId == COMMAND_HARVEST and 2 or 1
-        player:changeState(GATHERING_STATE)
         player:sendGameMessage(harvestJudge, 27, bahamut.messageType.SYSTEM,
             placeKind, result.grade or 1, placeKind)
-        local animations = commandId == COMMAND_HARVEST and HARVEST_ANIMATIONS or LAND_ANIMATIONS
-        player:playAnimation(animations[math.random(1, #animations)])
         result = bahamut.gatheringCommand.advanceSession(player, LAND_SESSION, sessionId,
             commandId, 50, result)
         sendResult(player, commandActor, harvestJudge, commandId, result)
-        wait(1)
-        -- The zero case is not captured, so a spent point sends no count.
         if result ~= nil and (result.completedAttempt == true or result.completedAttempt == 1) and
-            (tonumber(result.attemptsRemaining) or 0) > 0 then
-            player:sendGameMessage(getWorldMaster(),
-                bahamut.gameMessage.GATHERING_VICINITY_ATTEMPTS_REMAINING,
-                bahamut.messageType.SYSTEM, result.attemptsRemaining)
+            (result.error == nil or result.error == '') then
+            wait(SECONDARY_STOW_SECONDS)
+            -- The zero case is not captured, so a spent point sends no count.
+            if (tonumber(result.attemptsRemaining) or 0) > 0 then
+                player:sendGameMessage(getWorldMaster(),
+                    bahamut.gameMessage.GATHERING_VICINITY_ATTEMPTS_REMAINING,
+                    bahamut.messageType.SYSTEM, result.attemptsRemaining)
+            end
         end
 
         finishEvent(player, commandActor, harvestJudge, commandId, sessionId, false,

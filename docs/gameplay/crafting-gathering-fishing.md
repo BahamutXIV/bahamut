@@ -215,6 +215,31 @@ stone impact; the exact effect variant a retail Mine command used is unknown.
 The wire regression covers the result header and target. It cannot verify
 audible feedback or contact timing in a running client.
 
+### Offhand strike and node lifetime
+
+Quarry and Harvest use the same targeted result as a mainhand swing, but
+their action already includes the tool draw, contact and stow. Forcing the
+primary gathering stance (state 50) can show a pickaxe or hatchet instead.
+The two [retained Harvest results](https://github.com/XIVLegacy/xivl-captures/blob/da54bfcf069cfa9166a20ccccd7483869a19451a/studies/battle-result-backfit/derived/battle-result-rows.csv#L52-L55)
+use 0x04FA1FAC. Neither observed attempt sends a separate stance, animation
+or equipment appearance change. Both finish about 7.3 to 7.7 seconds after
+the strike. That interval is an observation, not a universal retail timeout.
+
+Quarry uses 0x04FA0FA2: the stock sledgehammer action (bank 4000) paired with
+the stone effect (4002). Harvest uses banks 4001 and 4012. Their [bank routing](https://github.com/XIVLegacy/xivl-decomp/blob/83432830ec5e42961ba875f8ef2c5ed417107a93/docs/actor/animation-bank-routing.md)
+and [clip timing](https://github.com/XIVLegacy/xivl-decomp/blob/83432830ec5e42961ba875f8ef2c5ed417107a93/docs/resource/cut-scheduler-clip-timing.md)
+support the pairing, but no retail Quarry packet confirms this variant. Both
+stock stow motions begin at tick 2,200,000 (7 1/3 seconds). The event waits
+until then only for an accepted attempt. The last use spends the point
+immediately but keeps the target visible through contact; spending a Truth
+point does not spawn an ordinary replacement. Interrupting that event
+clears its own timer without cancelling a separate duty wait.
+
+In a 1.23b client, equip visibly different mainhand and offhand tools. Repeat
+each command on an ordinary and a revealed point, through the final attempt:
+check the tool shown, sound at contact, one stow and when the target vanishes.
+Server tests cannot confirm any of those audiovisual observations.
+
 ### Obtain lines
 
 A Logging or Harvest yield sends `worldMaster` row 40302 or 40303 with log type

@@ -1819,8 +1819,16 @@ using runtime_detail::SelectFishingBait;
                     session.normalGatheringNodes.Remove(session.character->id, zoneId, pointId);
                 }
             }
-            if (point && catalog->Policy() && !point->hidden && !point->requiresTruth)
+            const bool secondaryTruth = point && (point->hidden || point->requiresTruth) &&
+                                        gathering::IsSecondaryCommand(point->commandId);
+            if (point && catalog->Policy() && ((!point->hidden && !point->requiresTruth) || secondaryTruth))
             {
+                // The reveal is spent now. Keep the normal stream record pinned until the
+                // offhand action stows, rather than letting reveal expiry remove its target.
+                if (secondaryTruth)
+                {
+                    std::erase(session.streamedTruthGatheringActorIds, actorId);
+                }
                 if (std::none_of(session.pendingGatheringNodeCompletions.begin(), session.pendingGatheringNodeCompletions.end(), [dolSessionId](const auto& pending)
                                  {
                                      return pending.sessionId == dolSessionId;
@@ -2345,23 +2353,21 @@ using runtime_detail::SelectFishingBait;
                 resetLand();
                 return MakeLandAdvanceResult(step, errorName(step.error));
             }
-            std::optional<protocol::SubPacket> strikePacket;
-            if (!secondary)
+            using Motion = protocol::map::GatheringStrikeMotion;
+            constexpr std::array kMainhandMotions = { Motion::Mainhand1, Motion::Mainhand2, Motion::Mainhand3 };
+            // Captured Logging: kind 13, material 1, severity 3. The 1.23b client
+            // decodes material at bits 7..10: 0 selects its stone-hit scheduler;
+            // keep all other fields. Mining is decoder-backed, not packet-confirmed.
+            constexpr std::uint32_t kWoodImpact = 0x680000CBU;
+            constexpr std::uint32_t kRockImpact = 0x6800004BU;
+            const auto motion = secondary ? (point.commandId == gathering::kCommandHarvest ? Motion::Harvest : Motion::Quarry)
+                                          : kMainhandMotions[(step.consumedToken.sequence - 1) % kMainhandMotions.size()];
+            auto strikePacket = protocol::map::BuildGatheringStrikePacket(character.id, active.SourceActorId(), motion,
+                                                                          secondary ? 0U : (logging ? kWoodImpact : kRockImpact));
+            if (!strikePacket)
             {
-                using Motion = protocol::map::GatheringStrikeMotion;
-                constexpr std::array kMainhandMotions = { Motion::Mainhand1, Motion::Mainhand2, Motion::Mainhand3 };
-                // Retail Logging uses wood (material 1). The client dispatches material 0
-                // to stone; the exact retail Mining variant has not been observed.
-                constexpr std::uint32_t kWoodImpact = 0x680000CBU;
-                constexpr std::uint32_t kRockImpact = 0x6800004BU;
-                const auto motion = kMainhandMotions[(step.consumedToken.sequence - 1) % kMainhandMotions.size()];
-                strikePacket = protocol::map::BuildGatheringStrikePacket(character.id, active.SourceActorId(), motion,
-                                                                         logging ? kWoodImpact : kRockImpact);
-                if (!strikePacket)
-                {
-                    resetLand();
-                    return MakeLandAdvanceResult({}, "strikePresentationFailed");
-                }
+                resetLand();
+                return MakeLandAdvanceResult({}, "strikePresentationFailed");
             }
             std::optional<protocol::SubPacket> removePacket;
             if (step.depleted && IsActorStreamed(session, active.SourceActorId()))
@@ -2428,10 +2434,7 @@ using runtime_detail::SelectFishingBait;
             }
             // A rejected token or failed settlement must not render another impact.
             // Queue before any node removal so the client can still resolve the target.
-            if (strikePacket)
-            {
-                session.pendingClientSends.push_back(std::move(*strikePacket));
-            }
+            session.pendingClientSends.push_back(std::move(*strikePacket));
             // Stored only once any award is saved.
             if (secondary && FindOwnedGatherSource(session, active.SourceActorId()) == nullptr)
             {
@@ -3731,7 +3734,9 @@ bool MapRuntimeInventory::CompleteGatheringNode(MapSession& session, std::uint64
         }
     }
     const auto                       playerId    = session.character->id;
-    const auto                       replacement = session.normalGatheringNodes.ReplacementFor(playerId, pending->zoneId, *spent, *catalog->Policy(), candidates);
+    const auto                       replacement = spent->hidden || spent->requiresTruth
+                                                       ? std::nullopt
+                                                       : session.normalGatheringNodes.ReplacementFor(playerId, pending->zoneId, *spent, *catalog->Policy(), candidates);
     std::vector<protocol::SubPacket> spawnPackets;
     std::uint32_t                    replacementActorId = 0;
     const bool                       inZone             = publish && session.character->EffectiveZoneId() == pending->zoneId &&

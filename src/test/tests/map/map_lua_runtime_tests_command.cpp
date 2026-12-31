@@ -45,6 +45,7 @@
 #include "protocol/game/s2c/0x0137_set_actor_property.h"
 #include "protocol/game/s2c/0x0179_set_actor_status_all.h"
 #include "protocol/game/s2c/command_results.h"
+#include "protocol/game/s2c/gathering_strike.h"
 #include "protocol/game/s2c/inventory_list.h"
 #include "protocol/game/support/lua_params.h"
 #include "quest_journal.h"
@@ -4456,6 +4457,18 @@ static void RunLandGatheringProductionCommand(
             strikeSends.insert(strikeSends.end(), strikeResult.clientSends.begin(), strikeResult.clientSends.end());
             BAHAMUT_REQUIRE(rollCount == (forceMisses ? 1U : 3U), "land strike should consume exactly the pinned rolls");
             BAHAMUT_REQUIRE(strikeResult.Succeeded(), "land strike should resume DummyCommand");
+            {
+                const std::uint32_t expectedImpact = logging ? 0x680000CBU : 0x6800004BU;
+                const auto impactCount = std::count_if(strikeResult.clientSends.begin(), strikeResult.clientSends.end(), [&](const auto& packet)
+                                                       {
+                                                           return bahamut::protocol::map::IsGatheringStrikePacket(packet) &&
+                                                                  ReadUInt32At(packet.payload, 0) == character.id &&
+                                                                  ReadUInt32At(packet.payload, 0x28) == candidateActorId &&
+                                                                  ReadUInt32At(packet.payload, 0x30) == expectedImpact;
+                                                       });
+                CHECK(impactCount == (fillInventory ? 0 : 1));
+                CHECK_FALSE(ContainsOpcode(strikeResult, bahamut::protocol::MapServerOpcode::Unknown0xDA));
+            }
             if (statusProbe != nullptr && statusProbe->feedbackRows != nullptr)
             {
                 statusProbe->feedbackRows->push_back(LandWidgetFeedbackRow(strikeResult.clientSends));

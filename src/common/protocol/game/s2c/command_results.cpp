@@ -1,5 +1,6 @@
 // opcodes: 0x0139,0x013a,0x013b
 #include "protocol/game/s2c/command_results.h"
+#include "protocol/game/s2c/gathering_strike.h"
 
 #include "protocol/byte_buffer.h"
 #include "protocol/game/support/make_packet.h"
@@ -28,6 +29,8 @@ using support::WriteZeroBytes;
 
 namespace
 {
+
+constexpr std::uint16_t kGatheringStrikeFlags = 0x0800;
 
 [[nodiscard]] bool WriteCommandResultHeader(
     std::vector<std::uint8_t>& payload,
@@ -144,6 +147,59 @@ std::optional<SubPacket> BuildCommandResultX01Packet(
         sourceActorId,
         std::move(payload),
         timestamp);
+}
+
+std::optional<SubPacket> BuildGatheringStrikePacket(
+    std::uint32_t sourceActorId, std::uint32_t nodeActorId, GatheringStrikeMotion motion, std::uint32_t impactEffectId)
+{
+    if (sourceActorId == 0 || nodeActorId == 0)
+    {
+        return std::nullopt;
+    }
+
+    auto packet = BuildCommandResultX01Packet(sourceActorId, static_cast<std::uint32_t>(motion), 0,
+                                              CommandResult{ .targetId = nodeActorId, .effectId = impactEffectId });
+    // The Logging and Harvest frames use these sentinel words and flags, not
+    // the zero-filled header and 0x0810 flags of a normal battle result.
+    if (!packet || !WriteUInt32At(packet->payload, 0x08, 0xFFFFFFFFU) ||
+        !WriteUInt32At(packet->payload, 0x0C, 0xFFFFFFFFU) ||
+        !WriteUInt16At(packet->payload, kCommandResultFooterOffset, kGatheringStrikeFlags))
+    {
+        return std::nullopt;
+    }
+    for (std::size_t offset = 0x10; offset < kCommandResultCountOffset; offset += sizeof(std::uint32_t))
+    {
+        if (!WriteUInt32At(packet->payload, offset, 0x7F7FFFFFU))
+        {
+            return std::nullopt;
+        }
+    }
+    return packet;
+}
+
+bool IsGatheringStrikePacket(const SubPacket& packet)
+{
+    if (packet.GameOpcode() != static_cast<std::uint16_t>(MapServerOpcode::CommandResultX01) ||
+        packet.payload.size() != kCommandResultX01PayloadSize)
+    {
+        return false;
+    }
+    const std::span<const std::uint8_t> payload(packet.payload);
+    ByteReader flags(payload.subspan(kCommandResultFooterOffset));
+    if (flags.ReadUInt16() != kGatheringStrikeFlags)
+    {
+        return false;
+    }
+    ByteReader motion(payload.subspan(kCommandResultAnimationOffset));
+    switch (static_cast<GatheringStrikeMotion>(motion.ReadUInt32().value()))
+    {
+        case GatheringStrikeMotion::Mainhand1:
+        case GatheringStrikeMotion::Mainhand2:
+        case GatheringStrikeMotion::Mainhand3:
+            return true;
+        default:
+            return false;
+    }
 }
 
 std::optional<SubPacket> BuildCommandResultX10Packet(

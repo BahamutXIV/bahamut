@@ -714,7 +714,13 @@ describe('Craft command start-widget state isolation', function()
         player.beginSynthesis = function() error('local synthesis must reserve its owned attempt') end
         player.completeSynthesis = function() error('local results must use the same owned reservation') end
         player.getCraftingResultItemId = function() error('local output must retain the selected recipe item') end
-        player.getCraftingSynthesisExperience = function() error('local EXP has no source grant in this sub-stop') end
+        player.getCraftingSynthesisExperience = function() return rec.expReward end
+        player.getCraftingQualityExperienceBonusPercent = function() return 8 end
+        player.publishSynthesisExperience = function(_self, token)
+            assert(token == rec.token, 'the saved award must publish for the consumed reservation')
+            table.insert(rec.actionOrder, 'exp')
+        end
+        rec.expReward = 250
         rec.creditMessages = {}
         env.attentionMessage = function(_player, message, id, produced, goal)
             assert(id == 120007 and goal == 2, 'progress must retain the exact selected variant goal')
@@ -776,9 +782,15 @@ describe('Craft command start-widget state isolation', function()
             rec.recipeId = recipeId
             return rec.token
         end
-        player.completeLocalGuildleveSynthesis = function(_self, token, operations, experience, finalQuality)
-            assert(token == rec.token and experience == 0,
-                'result must consume the reserved token without invented local EXP')
+        player.completeLocalGuildleveSynthesis = function(
+            _self,
+            token,
+            operations,
+            experience,
+            finalQuality,
+            qualityBonusPercent)
+            assert(token == rec.token and experience == rec.expReward and qualityBonusPercent == 8,
+                'result must consume the reserved token with the ordinary synthesis award')
             assert(#operations == #rec.localOperations,
                 'save must retain only the owned replacements from begin')
             for index, operation in ipairs(rec.localOperations) do
@@ -799,7 +811,7 @@ describe('Craft command start-widget state isolation', function()
             saved = saved + 1
             rec.output = operations[#operations]
             rec.experienceToken = token
-            return true
+            return true, nil, rec.refuseExperience and 0 or experience
         end
         player.cancelSynthesis = function(_self, token)
             assert(token == rec.token, 'terminal cleanup must close the same native reservation')
@@ -868,7 +880,11 @@ describe('Craft command start-widget state isolation', function()
             rec.appraisal = quantity == 1 and { held = true, rating = 0, planned = 0 } or
                 { held = false, increment = 20, rating = 28, planned = 2 }
             local textsBefore = #rec.textMessages
+            -- The second craft has its EXP refused, so it may claim no quality bonus.
+            rec.refuseExperience = quantity == 3
+            rec.messages = {}
             local toastsBefore = #rec.toasts
+            local actionsBefore = #rec.actionOrder
             recipe =
             {
                 id = quantity == 1 and 17 or 18,
@@ -897,6 +913,28 @@ describe('Craft command start-widget state isolation', function()
             assert(command.startCrafting(player, 'commandactor', 'craftJudge', 1,
                     recipe, attempt, 100, 123.5, 0, selections) == true,
                 'a successful last supply must still save its selected recipe result')
+            local published, expIndex, progressIndex, toastIndex = 0, nil, nil, nil
+            for index = actionsBefore + 1, #rec.actionOrder do
+                local entry = rec.actionOrder[index]
+                if entry == 'exp' then
+                    published, expIndex = published + 1, index
+                elseif entry == 'progress' then
+                    progressIndex = index
+                elseif entry == 'toast' then
+                    toastIndex = index
+                end
+            end
+
+            assert(published == 1 and progressIndex ~= nil and expIndex < progressIndex and
+                (toastIndex == nil or expIndex < toastIndex),
+                'a local craft must publish its EXP once, ahead of the appraisal and progress toasts')
+            local bonusLines = 0
+            for _, message in ipairs(rec.messages) do
+                if message.textId == 40138 then bonusLines = bonusLines + 1 end
+            end
+
+            assert(bonusLines == (rec.refuseExperience and 0 or 1),
+                'the quality bonus line follows the EXP actually paid')
             assert(#rec.localOperations == 1,
                 'an owned NQ placement must count as supplied at begin and save without a debit')
             assert(rec.recipeId == recipe.id and rec.output.itemId == recipe.resultItemID and
@@ -931,6 +969,7 @@ describe('Craft command start-widget state isolation', function()
         end
 
         rec.appraisal = nil
+        rec.refuseExperience = false
 
         assert(saved == 2 and closed == 2 and sequence == 2 and #rec.transactions == 0,
             'each selected craft must consume its own local reservation, never a normal save')
@@ -1266,7 +1305,7 @@ describe('Craft command start-widget state isolation', function()
             if not options.credited then return false, 'persistenceFailed' end
 
             rec.experienceToken = token
-            return true
+            return true, nil, 0
         end
         env.callClientFunction = function(_player, _name, _actor, sub, ...)
             if sub == 'selectCraftQuest' then return { actorId = 0xA0F00000 + 120007 } end

@@ -3240,7 +3240,7 @@ bool MapRuntime::ApplyPlayerExperienceWithItems(
     {
         return false;
     }
-    if (!outcome.operations.empty() && !AirshipInventoryReady(*session))
+    if ((!outcome.operations.empty() || outcome.supplied) && !AirshipInventoryReady(*session))
     {
         SetLuaActionFailure(result, status, "airship inventory outcome unknown");
         return false;
@@ -3279,10 +3279,16 @@ bool MapRuntime::ApplyPlayerExperienceWithItems(
     }
 
     // The live character stays unchanged until the save is confirmed.
-    CharacterCore            pending     = *session->character;
-    InventoryOperationResult transaction = outcome.crafting
-                                               ? ApplyCraftInventoryOperations(pending, pending.id, outcome.operations)
-                                               : ApplyInventoryOperations(pending, pending.id, outcome.operations);
+    CharacterCore            pending = *session->character;
+    InventoryOperationResult transaction;
+    if (!outcome.crafting)
+    {
+        transaction = ApplyInventoryOperations(pending, pending.id, outcome.operations);
+    }
+    else if (!outcome.supplied || !outcome.operations.empty())
+    {
+        transaction = ApplyCraftInventoryOperations(pending, pending.id, outcome.operations, outcome.supplied);
+    }
     if (!transaction.Succeeded())
     {
         SetLuaActionFailure(

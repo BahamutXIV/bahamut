@@ -502,8 +502,9 @@ struct MapLuaSynthesisRequest
 
 struct MapLuaSynthesisResult
 {
-    std::string token;
-    std::string error;
+    std::string   token;
+    std::string   error;
+    std::uint32_t paidExperience{};
 };
 
 using MapLuaSynthesisSessionHandler = std::function<MapLuaSynthesisResult(const MapLuaSynthesisRequest&)>;

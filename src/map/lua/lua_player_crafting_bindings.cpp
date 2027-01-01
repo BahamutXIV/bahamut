@@ -207,8 +207,8 @@ ResultsArmResult CallResultsScope::CallSynthesisArm() const
         const bool local  = name == "beginLocalGuildleveSynthesis" || name == "completeLocalGuildleveSynthesis";
         const bool begin  = name == "beginSynthesis" || name == "beginLocalGuildleveSynthesis";
         const bool cancel = name == "cancelSynthesis";
-        // A normal completion may also report its quality EXP bonus percent.
-        const bool hasBonus = !local && !begin && !cancel && arguments.size() == 4U;
+        // A completion may also report its quality EXP bonus percent.
+        const bool hasBonus = !begin && !cancel && arguments.size() == (local ? 5U : 4U);
         if (!hasBonus && arguments.size() != (cancel ? 1U : local ? (begin ? 6U : 4U)
                                                                   : 3U))
         {
@@ -299,7 +299,7 @@ ResultsArmResult CallResultsScope::CallSynthesisArm() const
                 request.experience = *experience;
                 if (hasBonus)
                 {
-                    const auto bonus = AsHandleUnsigned<std::uint32_t>(arguments[3]);
+                    const auto bonus = AsHandleUnsigned<std::uint32_t>(arguments[local ? 4U : 3U]);
                     const auto limit = crafting::SynthesisExperience::GetQualityBonusPercent(crafting::kMaxSynthesisQuality);
                     if (!bonus || *bonus > static_cast<std::uint32_t>(limit))
                     {
@@ -323,7 +323,16 @@ ResultsArmResult CallResultsScope::CallSynthesisArm() const
         {
             return std::vector<LuaHandleValue>{ false, result.error };
         }
-        return begin ? std::vector<LuaHandleValue>{ result.token, LuaHandleValue() } : std::vector<LuaHandleValue>{ true, LuaHandleValue() };
+        if (begin)
+        {
+            return std::vector<LuaHandleValue>{ result.token, LuaHandleValue() };
+        }
+        if (local && !cancel)
+        {
+            // A local craft also answers the EXP it paid, which is 0 when EXP was refused.
+            return std::vector<LuaHandleValue>{ true, LuaHandleValue(), static_cast<double>(result.paidExperience) };
+        }
+        return std::vector<LuaHandleValue>{ true, LuaHandleValue() };
     }
 
     return {};

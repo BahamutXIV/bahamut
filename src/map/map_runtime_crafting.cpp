@@ -307,7 +307,8 @@ namespace
 struct SynthesisSaveResult
 {
     std::string         error;
-    InventorySaveResult resultCode = InventorySaveResult::NotSaved;
+    InventorySaveResult resultCode     = InventorySaveResult::NotSaved;
+    std::uint32_t       paidExperience = 0;
 };
 
 } // namespace
@@ -371,7 +372,82 @@ MapLuaSynthesisSessionHandler MapRuntimeInventory::MakeSynthesisSessionHandlerFo
                          });
             craftOperations = debitsOnly;
         }
-        if (experience == 0)
+        bool creditOnly = experience == 0;
+        if (!creditOnly)
+        {
+            std::vector<InventoryOperation> operations;
+            if (!localCraft || !craftOperations.empty())
+            {
+                saved.error = PrepareCraftInventoryOperations(
+                    *copy.character, characterId, craftOperations, *runtime_.luaRuntime_, operations);
+            }
+            if (saved.error.empty())
+            {
+                MapRuntimeResult    result;
+                MapLuaRuntimeStatus status;
+                status.sessionId   = copy.sessionId;
+                status.characterId = characterId;
+                status.zoneId      = copy.character->EffectiveZoneId();
+                MapLuaRuntimeAction action;
+                action.kind      = MapLuaRuntimeActionKind::PlayerAddExp;
+                action.expAmount = experience;
+                if (copy.synthesisTransaction)
+                {
+                    const ClassId classId     = copy.character->parameters.mainSkill;
+                    const int     playerLevel = copy.character->classLevels.GetLevelForClassId(classId).value_or(copy.character->parameters.mainSkillLevel);
+                    const int     recipeLevel = copy.synthesisTransaction->recipeLevel;
+                    const int     baseTwice   = crafting::SynthesisExperience::GetBaseExperienceTwice(playerLevel, recipeLevel != 0 ? recipeLevel : playerLevel);
+                    const auto    base        = static_cast<std::uint32_t>(baseTwice) * 50U;
+                    const auto    exact       = static_cast<std::uint32_t>(baseTwice) * (100U + qualityBonusPercent) / 2U;
+                    // An award that differs from the formula has no known fraction.
+                    action.restedActivity = exact / 100U == experience
+                                                ? RestedActivity{ base, exact % 100U }
+                                                : RestedActivity{ std::min(base, experience * 100U), 0U };
+                }
+                action.restedActivity.manualStatusId    = static_cast<std::uint32_t>(bahamut::StatusEffect::CraftersGrace);
+                action.restedActivity.manualBase        = experience;
+                bool                        saveReached = false;
+                const ExperienceItemOutcome items{
+                    .operations = operations,
+                    .crafting   = true,
+                    .supplied   = localCraft != nullptr,
+                    .save       = [characterId, localCraft, &saveReached](std::span<const ItemChange> changes, const CharacterExperienceProgress& progress)
+                    {
+                        saveReached = true;
+                        return RunCharacterTransaction(characterId, [&]() -> CharacterSaveResult
+                                                       {
+                                                           if (localCraft)
+                                                           {
+                                                               CharacterSaveResult craft = SaveLocalGuildleveCraftResultInCurrentTransaction(characterId, *localCraft);
+                                                               if (!craft.Succeeded())
+                                                               {
+                                                                   return craft;
+                                                               }
+                                                           }
+                                                           return WriteItemChangesWithExperienceInCurrentTransaction(characterId, changes, progress);
+                                                       });
+                    }
+                };
+                const bool applied = runtime_.ApplyPlayerExperienceWithItems(result, status, action, copy, items, inventorySends, saved.resultCode);
+                if (localCraft && !saveReached)
+                {
+                    // EXP was refused with nothing written, and the spent attempt still earns its credit.
+                    creditOnly          = true;
+                    const auto& refusal = result.luaRuntimeStatus.message;
+                    ShowWarningFmt("local synthesis EXP refused: characterId={} reason={}", characterId, refusal.empty() ? "class experience unavailable" : refusal);
+                }
+                else if (!applied || result.error != MapRuntimeError::None)
+                {
+                    saved.error = result.luaRuntimeStatus.message.empty() ? "synthesisReloadRequired" : result.luaRuntimeStatus.message;
+                }
+                else
+                {
+                    experienceSends      = std::move(result.clientSends);
+                    saved.paidExperience = experience;
+                }
+            }
+        }
+        if (creditOnly)
         {
             std::vector<InventoryOperation> operations;
             if (!localCraft || !craftOperations.empty())
@@ -425,66 +501,6 @@ MapLuaSynthesisSessionHandler MapRuntimeInventory::MakeSynthesisSessionHandlerFo
                             static_cast<void>(runtime_.AppendPlayerStatProperties(inventorySends, copy));
                         }
                     }
-                }
-            }
-        }
-        else
-        {
-            std::vector<InventoryOperation> operations;
-            saved.error = PrepareCraftInventoryOperations(
-                *copy.character, characterId, craftOperations, *runtime_.luaRuntime_, operations);
-            if (saved.error.empty())
-            {
-                MapRuntimeResult    result;
-                MapLuaRuntimeStatus status;
-                status.sessionId   = copy.sessionId;
-                status.characterId = characterId;
-                status.zoneId      = copy.character->EffectiveZoneId();
-                MapLuaRuntimeAction action;
-                action.kind      = MapLuaRuntimeActionKind::PlayerAddExp;
-                action.expAmount = experience;
-                if (copy.synthesisTransaction)
-                {
-                    const ClassId classId     = copy.character->parameters.mainSkill;
-                    const int     playerLevel = copy.character->classLevels.GetLevelForClassId(classId).value_or(copy.character->parameters.mainSkillLevel);
-                    const int     recipeLevel = copy.synthesisTransaction->recipeLevel;
-                    const int     baseTwice   = crafting::SynthesisExperience::GetBaseExperienceTwice(playerLevel, recipeLevel != 0 ? recipeLevel : playerLevel);
-                    const auto    base        = static_cast<std::uint32_t>(baseTwice) * 50U;
-                    const auto    exact       = static_cast<std::uint32_t>(baseTwice) * (100U + qualityBonusPercent) / 2U;
-                    // An award that differs from the formula has no known fraction.
-                    action.restedActivity = exact / 100U == experience
-                                                ? RestedActivity{ base, exact % 100U }
-                                                : RestedActivity{ std::min(base, experience * 100U), 0U };
-                }
-                action.restedActivity.manualStatusId = static_cast<std::uint32_t>(bahamut::StatusEffect::CraftersGrace);
-                action.restedActivity.manualBase     = experience;
-                const ExperienceItemOutcome items{
-                    .operations = operations,
-                    .crafting   = true,
-                    .save       = [characterId, localCraft](std::span<const ItemChange> changes, const CharacterExperienceProgress& progress)
-                    {
-                        return RunCharacterTransaction(characterId, [&]() -> CharacterSaveResult
-                                                       {
-                                                           if (localCraft)
-                                                           {
-                                                               CharacterSaveResult craft = SaveLocalGuildleveCraftResultInCurrentTransaction(characterId, *localCraft);
-                                                               if (!craft.Succeeded())
-                                                               {
-                                                                   return craft;
-                                                               }
-                                                           }
-                                                           return WriteItemChangesWithExperienceInCurrentTransaction(characterId, changes, progress);
-                                                       });
-                    }
-                };
-                const bool applied = runtime_.ApplyPlayerExperienceWithItems(result, status, action, copy, items, inventorySends, saved.resultCode);
-                if (!applied || result.error != MapRuntimeError::None)
-                {
-                    saved.error = result.luaRuntimeStatus.message.empty() ? "synthesisReloadRequired" : result.luaRuntimeStatus.message;
-                }
-                else
-                {
-                    experienceSends = std::move(result.clientSends);
                 }
             }
         }
@@ -726,7 +742,7 @@ MapLuaSynthesisSessionHandler MapRuntimeInventory::MakeSynthesisSessionHandlerFo
                                              });
             if (source == request.localDefinitions.end() || output->itemId != source->variants[active->localCraft->receipt.variant - 1].objectiveItemId ||
                 active->localCraft->objectiveQuantity != source->variants[active->localCraft->receipt.variant - 1].objectiveQuantity ||
-                output->quantity != active->localCraft->outputQuantity || output->quality != 1 || request.experience != 0)
+                output->quantity != active->localCraft->outputQuantity || output->quality != 1)
             {
                 return { {}, "invalidOperation" };
             }
@@ -840,7 +856,7 @@ MapLuaSynthesisSessionHandler MapRuntimeInventory::MakeSynthesisSessionHandlerFo
         session->pendingClientSends.insert(session->pendingClientSends.end(),
                                            std::make_move_iterator(sends.begin()),
                                            std::make_move_iterator(sends.end()));
-        return {};
+        return { {}, {}, saved.paidExperience };
     };
 }
 

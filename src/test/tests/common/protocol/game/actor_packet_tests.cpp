@@ -955,9 +955,7 @@ TEST_CASE("A gathering impact carries the retail target and presentation header"
     // All fourteen little-endian words of the captured Logging X01 payload,
     // with fixture source and node substituted for the retail session actors.
     const std::array<std::uint32_t, 14> expected = {
-        0x100U, 0x14002000U, 0xFFFFFFFFU, 0xFFFFFFFFU,
-        0x7F7FFFFFU, 0x7F7FFFFFU, 0x7F7FFFFFU, 0x7F7FFFFFU,
-        1U, 0x08000000U, 0x300U, 0U, 0x680000CBU, 0x100U
+        0x100U, 0x14002000U, 0xFFFFFFFFU, 0xFFFFFFFFU, 0x7F7FFFFFU, 0x7F7FFFFFU, 0x7F7FFFFFU, 0x7F7FFFFFU, 1U, 0x08000000U, 0x300U, 0U, 0x680000CBU, 0x100U
     };
     REQUIRE(roundTrip->payload.size() == expected.size() * sizeof(std::uint32_t));
     for (std::size_t i = 0; i < expected.size(); ++i)

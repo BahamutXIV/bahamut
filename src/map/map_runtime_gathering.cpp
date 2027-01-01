@@ -2353,17 +2353,16 @@ using runtime_detail::SelectFishingBait;
                 resetLand();
                 return MakeLandAdvanceResult(step, errorName(step.error));
             }
-            using Motion = protocol::map::GatheringStrikeMotion;
+            using Motion                          = protocol::map::GatheringStrikeMotion;
             constexpr std::array kMainhandMotions = { Motion::Mainhand1, Motion::Mainhand2, Motion::Mainhand3 };
             // Captured Logging: kind 13, material 1, severity 3. The 1.23b client
             // decodes material at bits 7..10: 0 selects its stone-hit scheduler;
             // keep all other fields. Mining is decoder-backed, not packet-confirmed.
-            constexpr std::uint32_t kWoodImpact = 0x680000CBU;
-            constexpr std::uint32_t kRockImpact = 0x6800004BU;
-            const auto motion = secondary ? (point.commandId == gathering::kCommandHarvest ? Motion::Harvest : Motion::Quarry)
-                                          : kMainhandMotions[(step.consumedToken.sequence - 1) % kMainhandMotions.size()];
-            auto strikePacket = protocol::map::BuildGatheringStrikePacket(character.id, active.SourceActorId(), motion,
-                                                                          secondary ? 0U : (logging ? kWoodImpact : kRockImpact));
+            constexpr std::uint32_t kWoodImpact  = 0x680000CBU;
+            constexpr std::uint32_t kRockImpact  = 0x6800004BU;
+            const auto              motion       = secondary ? (point.commandId == gathering::kCommandHarvest ? Motion::Harvest : Motion::Quarry)
+                                                             : kMainhandMotions[(step.consumedToken.sequence - 1) % kMainhandMotions.size()];
+            auto                    strikePacket = protocol::map::BuildGatheringStrikePacket(character.id, active.SourceActorId(), motion, secondary ? 0U : (logging ? kWoodImpact : kRockImpact));
             if (!strikePacket)
             {
                 resetLand();

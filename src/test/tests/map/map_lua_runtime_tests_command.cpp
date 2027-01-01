@@ -4313,7 +4313,9 @@ static void RunLandGatheringProductionCommand(
                     beforeSecondaryStrike()
                     return advance(...)
                 end
-            )lua", sol::script_pass_on_error).valid());
+            )lua",
+                                      sol::script_pass_on_error)
+                        .valid());
             std::size_t rolls = 0;
             runtime.Inventory().SetGatheringDraw([&]
                                                  {
@@ -4330,13 +4332,13 @@ static void RunLandGatheringProductionCommand(
             // Harvest is capture-backed. Quarry uses the stock stone-hit scheduler
             // called by the offhand mining bank, calibrated against Harvest's wire shape.
             const std::uint32_t expectedMotion = commandId == bahamut::map::gathering::kCommandHarvest ? 0x04FA1FACU : 0x04FA0FA2U;
-            const auto count = std::count_if(attempted.clientSends.begin(), attempted.clientSends.end(), [&](const auto& packet)
-                                             {
+            const auto          count          = std::count_if(attempted.clientSends.begin(), attempted.clientSends.end(), [&](const auto& packet)
+                                                               {
                                                  return bahamut::protocol::map::IsGatheringStrikePacket(packet) &&
                                                         ReadUInt32At(packet.payload, 4) == expectedMotion &&
                                                         ReadUInt32At(packet.payload, 0x28) == candidateActorId &&
                                                         ReadUInt32At(packet.payload, 0x30) == 0U;
-                                             });
+                                                               });
             CHECK(count == (toolFault == LandGatheringToolFault::None ? 1 : 0));
             CHECK_FALSE(ContainsOpcode(attempted, bahamut::protocol::MapServerOpcode::Unknown0xDA));
             const bool  success   = toolFault == LandGatheringToolFault::None;
@@ -4473,13 +4475,13 @@ static void RunLandGatheringProductionCommand(
             BAHAMUT_REQUIRE(strikeResult.Succeeded(), "land strike should resume DummyCommand");
             {
                 const std::uint32_t expectedImpact = logging ? 0x680000CBU : 0x6800004BU;
-                const auto impactCount = std::count_if(strikeResult.clientSends.begin(), strikeResult.clientSends.end(), [&](const auto& packet)
-                                                       {
+                const auto          impactCount    = std::count_if(strikeResult.clientSends.begin(), strikeResult.clientSends.end(), [&](const auto& packet)
+                                                                   {
                                                            return bahamut::protocol::map::IsGatheringStrikePacket(packet) &&
                                                                   ReadUInt32At(packet.payload, 0) == character.id &&
                                                                   ReadUInt32At(packet.payload, 0x28) == candidateActorId &&
                                                                   ReadUInt32At(packet.payload, 0x30) == expectedImpact;
-                                                       });
+                                                                   });
                 CHECK(impactCount == (fillInventory ? 0 : 1));
                 CHECK_FALSE(ContainsOpcode(strikeResult, bahamut::protocol::MapServerOpcode::Unknown0xDA));
             }

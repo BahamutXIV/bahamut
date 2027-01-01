@@ -4253,7 +4253,7 @@ static void RunLandGatheringProductionCommand(
                 static_cast<void>(reply(noArguments));
                 static_cast<void>(reply(noArguments));
                 runtime.TickEventCoroutines(nowMillis);
-                runtime.TickEventCoroutines(nowMillis + 5000U);
+                runtime.TickEventCoroutines(nowMillis + 8000U);
                 CaptureWardProbe(*ward, character, classId, initialExperience, faultDatabase);
                 ++wardAwards;
                 if (ward->secondAwardAfterReload && wardAwards == 1U)
@@ -4283,8 +4283,8 @@ static void RunLandGatheringProductionCommand(
             }
             bool            admitted = false;
             sol::state_view state(host.RawState());
-            // Secondary commands select an animation between admission and their immediate strike.
-            state["math"]["random"] = [&](int minimum, int)
+            // Inject tool changes at the actual strike boundary, not in the visual RNG.
+            state["beforeSecondaryStrike"] = [&]()
             {
                 admitted = session->activeLandGatheringSession.has_value();
                 if (toolFault == LandGatheringToolFault::RemoveOffhandBeforeStrike ||
@@ -4306,8 +4306,16 @@ static void RunLandGatheringProductionCommand(
                         }
                     }
                 }
-                return minimum;
             };
+            REQUIRE(state.safe_script(R"lua(
+                local advance = bahamut.gatheringCommand.advanceSession
+                bahamut.gatheringCommand.advanceSession = function(...)
+                    beforeSecondaryStrike()
+                    return advance(...)
+                end
+            )lua",
+                                      sol::script_pass_on_error)
+                        .valid());
             std::size_t rolls = 0;
             runtime.Inventory().SetGatheringDraw([&]
                                                  {
@@ -4321,16 +4329,18 @@ static void RunLandGatheringProductionCommand(
                                       toolFault == LandGatheringToolFault::WrongOffhand ||
                                       toolFault == LandGatheringToolFault::MissingMainhand;
             REQUIRE(admitted == !entryRefused);
-            if (admitted)
-            {
-                // Harvest plays its captured swing; Quarry keeps the shared land swing.
-                const std::uint64_t swing = commandId == bahamut::map::gathering::kCommandHarvest ? 0x04FA1FACU : 0x14001000U;
-                CHECK(std::any_of(attempted.clientSends.begin(), attempted.clientSends.end(), [swing](const auto& packet)
-                                  {
-                                      return HasOpcode(packet, bahamut::protocol::MapServerOpcode::Unknown0xDA) &&
-                                             packet.payload.size() >= 8U && ReadUInt64At(packet.payload, 0U) == swing;
-                                  }));
-            }
+            // Harvest is capture-backed. Quarry uses the stock stone-hit scheduler
+            // called by the offhand mining bank, calibrated against Harvest's wire shape.
+            const std::uint32_t expectedMotion = commandId == bahamut::map::gathering::kCommandHarvest ? 0x04FA1FACU : 0x04FA0FA2U;
+            const auto          count          = std::count_if(attempted.clientSends.begin(), attempted.clientSends.end(), [&](const auto& packet)
+                                                               {
+                                                 return bahamut::protocol::map::IsGatheringStrikePacket(packet) &&
+                                                        ReadUInt32At(packet.payload, 4) == expectedMotion &&
+                                                        ReadUInt32At(packet.payload, 0x28) == candidateActorId &&
+                                                        ReadUInt32At(packet.payload, 0x30) == 0U;
+                                                               });
+            CHECK(count == (toolFault == LandGatheringToolFault::None ? 1 : 0));
+            CHECK_FALSE(ContainsOpcode(attempted, bahamut::protocol::MapServerOpcode::Unknown0xDA));
             const bool  success   = toolFault == LandGatheringToolFault::None;
             const auto* inventory = FindPackage(character, bahamut::map::kCharacterItemPackageNormal);
             REQUIRE(inventory != nullptr);
@@ -4359,6 +4369,12 @@ static void RunLandGatheringProductionCommand(
             }
             runtime.TickEventCoroutines(nowMillis);
             runtime.TickEventCoroutines(nowMillis + 5000U);
+            if (success)
+            {
+                // The offhand bank is still executing its draw, hit, and stow.
+                REQUIRE(session->currentEventOwner != 0);
+            }
+            runtime.TickEventCoroutines(nowMillis + 8000U);
             REQUIRE(!session->activeLandGatheringSession);
             REQUIRE(!session->pendingLandGatheringSource);
             REQUIRE(session->currentEventOwner == 0);

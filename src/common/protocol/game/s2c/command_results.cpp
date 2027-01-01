@@ -195,6 +195,8 @@ bool IsGatheringStrikePacket(const SubPacket& packet)
         case GatheringStrikeMotion::Mainhand1:
         case GatheringStrikeMotion::Mainhand2:
         case GatheringStrikeMotion::Mainhand3:
+        case GatheringStrikeMotion::Quarry:
+        case GatheringStrikeMotion::Harvest:
             return true;
         default:
             return false;

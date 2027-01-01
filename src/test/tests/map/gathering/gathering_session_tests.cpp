@@ -1,4 +1,5 @@
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 #include <catch2/matchers/catch_matchers_floating_point.hpp>
 
 #include "../map_lua_runtime_tests_common.h"
@@ -6,6 +7,7 @@
 #include "map/gathering/gathering_session.h"
 #include "map/lua/gathering_catalog.h"
 #include "map/map_runtime_internal.h"
+#include "protocol/game/s2c/0x00cb_remove_actor.h"
 #include "protocol/game/s2c/0x0131_end_event.h"
 
 #include <algorithm>
@@ -142,18 +144,23 @@ struct LandBeginFixture
     bahamut::map::MapSession session;
     std::uint16_t            commandId = bahamut::map::gathering::kCommandMine;
 
-    explicit LandBeginFixture(bool secondary = false)
+    explicit LandBeginFixture(bool secondary = false, bool truth = false)
     {
         using namespace bahamut::map;
-        auto point     = secondary ? QuarryPoint() : MiningPoint();
-        commandId      = static_cast<std::uint16_t>(point.commandId);
-        point.radius   = 6.0F;
-        point.minLevel = 1;
+        auto point                        = secondary ? QuarryPoint() : MiningPoint();
+        commandId                         = static_cast<std::uint16_t>(point.commandId);
+        point.radius                      = 6.0F;
+        point.minLevel                    = 1;
+        point.hidden                      = truth;
+        point.requiresTruth               = truth;
+        runtime.bindings[0].hidden        = truth;
+        runtime.bindings[0].requiresTruth = truth;
         gathering::NodeSelectionPolicy policy;
         policy.normalGroupLimit = 1;
         policy.normalSpacing    = 1.0;
         // Truth-node selection divides time by this bucket even for normal points.
         policy.truthSelectionBucketSeconds = 600;
+        policy.truthRevealLeaseSeconds     = 600;
         runtime.catalog                    = std::make_shared<const GatheringCatalog>(
             std::vector{ point }, std::vector{ secondary ? QuarryPool() : MiningPool() }, std::vector<gathering::LandGatheringPoolEntry>{ { 9001, 1001, "Ore", 100, 1, 1, 0 } }, policy);
         session.sessionId = 12;
@@ -166,8 +173,13 @@ struct LandBeginFixture
         character.parameters.hp        = 100;
         character.parameters.hpMax     = 100;
         REQUIRE(character.classLevels.SetLevelForClassId(bahamut::ClassId::Min, 1));
-        character.activeEquipment.entries  = { { 0, 77, 7010001, 0 } };
-        session.streamedActorIds           = { 501 };
+        character.activeEquipment.entries = { { 0, 77, 7010001, 0 } };
+        session.streamedActorIds          = { 501 };
+        if (truth)
+        {
+            session.truthGatheringNodes.Publish(character.id, session.zoneId, point.id, 501, policy);
+            session.streamedTruthGatheringActorIds = { 501 };
+        }
         session.pendingLandGatheringSource = MapSession::PendingGatheringSource{ 501, commandId };
     }
 
@@ -983,7 +995,8 @@ TEST_CASE("A secondary point spends one attempt per command", "[map][gathering][
 TEST_CASE("A secondary point keeps its count across commands", "[map][gathering][gathering-session]")
 {
     using namespace bahamut::map;
-    LandBeginFixture fixture(true);
+    const auto       truth = GENERATE(false, true);
+    LandBeginFixture fixture(true, truth);
     auto&            character = *fixture.session.character;
     character.activeEquipment.entries.push_back({ 1, 78, kQuarryOffhandItemId, 0 });
     CharacterInventoryItem offhand;
@@ -1044,6 +1057,81 @@ TEST_CASE("A secondary point keeps its count across commands", "[map][gathering]
         CHECK(remaining(result) == expected);
         CHECK(std::get<bool>(result.AsTable()->fields.at("depleted").value) == (expected == 0));
     }
-    CHECK(fixture.session.depletedGatheringPoints.size() == 1U);
+    CHECK(fixture.session.depletedGatheringPoints.size() == (truth ? 0U : 1U));
+    REQUIRE(fixture.session.pendingGatheringNodeCompletions.size() == 1U);
+    const auto hasRemove = [&]
+    {
+        return std::count_if(fixture.session.pendingClientSends.begin(), fixture.session.pendingClientSends.end(), [](const auto& packet)
+                             {
+                                 return packet.GameOpcode() == static_cast<std::uint16_t>(bahamut::protocol::MapServerOpcode::RemoveActor);
+                             });
+    };
+    CHECK(hasRemove() == 0);
+    CHECK(fixture.session.streamedActorIds == std::vector<std::uint32_t>{ 501 });
+    if (truth)
+    {
+        CHECK(fixture.session.streamedTruthGatheringActorIds.empty());
+        CHECK_FALSE(fixture.session.truthGatheringNodes.Reveal());
+    }
     CHECK(fixture.session.secondaryGatheringAttempts.empty());
+}
+
+TEST_CASE("A spent offhand Truth node is removed only in its original zone on event close", "[map][gathering][database][gathering-session]")
+{
+    using namespace bahamut::map;
+    const bool                         inOriginalZone = GENERATE(false, true);
+    PrimedMapRuntime<LandBeginRuntime> fixture(MakeCharacter());
+    auto*                              session = fixture.runtime.Sessions().GetSession(0x100);
+    REQUIRE(session);
+    auto point   = QuarryPoint();
+    point.hidden = point.requiresTruth = true;
+    point.zoneId                       = inOriginalZone ? session->character->EffectiveZoneId() : 100;
+    fixture.luaRuntime.catalog         = std::make_shared<const GatheringCatalog>(
+        std::vector{ point }, std::vector{ QuarryPool() }, std::vector<gathering::LandGatheringPoolEntry>{}, gathering::NodeSelectionPolicy{});
+    const auto remove = bahamut::protocol::map::BuildRemoveActorPacket(501);
+    REQUIRE(remove);
+    session->currentEventOwner = kStaticActorIdBase | gathering::kCommandQuarry;
+    session->currentEventName  = "commandJudgeMode";
+    session->streamedActorIds.push_back(501);
+    session->currentEventTriggerActor = 501;
+    const bool            nestedTimer = GENERATE(false, true);
+    MapEventCoroutineWait stow{};
+    stow.coroutineId       = 73;
+    stow.actorId           = session->ActorId();
+    stow.eventOwner        = session->currentEventOwner;
+    stow.eventType         = session->currentEventType;
+    stow.eventName         = session->currentEventName;
+    stow.waitKind          = MapCoroutineWaitKind::Time;
+    stow.waitSeconds       = 22.0 / 3.0;
+    stow.eventTriggerActor = 501;
+    if (nestedTimer)
+    {
+        auto& duty                  = session->backgroundCoroutineWait.emplace();
+        duty.coroutineId            = 74;
+        duty.eventOwner             = 99;
+        duty.eventName              = "duty";
+        duty.waitKind               = MapCoroutineWaitKind::Signal;
+        session->timedCoroutineWait = stow;
+    }
+    else
+    {
+        session->backgroundCoroutineWait = stow;
+    }
+    session->pendingGatheringNodeCompletions.push_back({ 1, point.zoneId, point.id, 501, session->currentEventOwner, remove });
+    session->pendingClientSends.clear();
+    REQUIRE(fixture.runtime.EndCurrentEvent(session->sessionId).Succeeded());
+    CHECK(session->pendingGatheringNodeCompletions.empty());
+    CHECK_FALSE(session->timedCoroutineWait);
+    CHECK(session->backgroundCoroutineWait.has_value() == nestedTimer);
+    if (nestedTimer)
+    {
+        REQUIRE(session->backgroundCoroutineWait);
+        CHECK(session->backgroundCoroutineWait->coroutineId == 74);
+    }
+    CHECK(std::find(session->streamedActorIds.begin(), session->streamedActorIds.end(), 501) == session->streamedActorIds.end());
+    CHECK(std::count_if(session->pendingClientSends.begin(), session->pendingClientSends.end(), [&](const auto& packet)
+                        {
+                            return packet.GameOpcode() == remove->GameOpcode() && packet.payload == remove->payload;
+                        }) == (inOriginalZone ? 1 : 0));
+    CHECK_FALSE(session->normalGatheringNodes.Cached(session->ActorId(), point.zoneId));
 }

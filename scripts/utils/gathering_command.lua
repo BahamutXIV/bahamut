@@ -61,10 +61,11 @@ function bahamut.gatheringCommand.advanceSession(
     return advanced
 end
 
--- Returns the player to passive, depletes the source when the result says so,
--- releases the session and ends the event.
-function bahamut.gatheringCommand.closeSession(player, session, sessionId, result, reason, stepToken)
-    player:changeState(bahamut.actorState.PASSIVE)
+-- Only return to passive if this event entered a sustained stance.
+function bahamut.gatheringCommand.closeSession(player, session, sessionId, result, reason, stepToken, enteredGatheringState)
+    if enteredGatheringState ~= false then
+        player:changeState(bahamut.actorState.PASSIVE)
+    end
 
     if sessionId ~= nil and sessionId ~= 0 then
         if type(result) == 'table' and

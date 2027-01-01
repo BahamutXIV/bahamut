@@ -15,6 +15,8 @@ dofile('scripts/enum/game_message.lua')
 dofile('scripts/enum/message_type.lua')
 dofile('scripts/enum/actor_id.lua')
 dofile('scripts/enum/bnpc_class.lua')
+dofile('scripts/enum/npc_linkshell.lua')
+dofile('scripts/enum/action.lua')
 dofile('scripts/data/instance_routes.lua')
 dofile('scripts/data/company_field_posts.lua')
 dofile('scripts/globals/interaction/quest_items.lua')
@@ -74,6 +76,18 @@ describe('quest journal replies', function()
         local path = 'scripts/quests/side/The_Penultimate_Prank.lua'
         expectReply(request(path, 0, {}), { 'requestedData', 'qtdata', 110658, 0, 0, 0, 0, 0, 8 })
         expectReply(request(path, 0, {}, 2), { 'requestedData', 'qtmap', 110658, 11065801 })
+    end)
+
+    it('returns the original Lance of Fury marker while the hunt is active', function()
+        expectReply(request('scripts/quests/job/drg/02_Lance_of_Fury.lua', 0, {}, 1),
+            { 'requestedData', 'qtmap', 111322, 11226101 })
+    end)
+
+    it('omits the Lance of Fury marker once the hunt is finished', function()
+        local reply = request('scripts/quests/job/drg/02_Lance_of_Fury.lua', 1, {}, 1)
+        assert(reply.count == 4)
+        assert(reply[1] == 'requestedData' and reply[2] == 'qtmap' and reply[3] == 111322)
+        assert(reply[4] == nil)
     end)
 
     it('flags each held Arms Race contract', function()

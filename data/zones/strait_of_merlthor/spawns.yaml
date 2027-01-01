@@ -1,6 +1,6 @@
 spawns:
   - id: 729
-    actor_class_id: 5900013
+    actor_class_id: 5900014
     unique_id: 'Ferry_Route_Thantonoscea'
     zone_id: 200
     private_area_name: ''
@@ -98,7 +98,7 @@ spawns:
       map_obj_instance: 326
       opening_active_target: 0
   - id: 3487
-    actor_class_id: 5900014
+    actor_class_id: 5900013
     unique_id: 'Ferry_Departure_Limsa'
     zone_id: 200
     private_area_name: ''

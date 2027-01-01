@@ -52,10 +52,10 @@ class FerryArrivalTests(unittest.TestCase):
         self.migration.migrate(cur, self.db)
         self.assertEqual(self.db.total_changes, changes)
         expected = [
-            ("Ferry_Departure_Limsa", -128, 5900014, 5144, 201),
+            ("Ferry_Departure_Limsa", -128, 5900013, 5144, 201),
             ("Ferry_Arrival_Vesper_Bay", -128, 5900013, 5145, 252),
             ("Ferry_Route_Nosceatothan", 128, 5900014, 5145, 252),
-            ("Ferry_Route_Thantonoscea", 128, 5900013, 5144, 201),
+            ("Ferry_Route_Thantonoscea", 128, 5900014, 5144, 201),
         ]
         self.assertCountEqual(self._coasts(), expected)
         zone = ROOT / "data/zones/strait_of_merlthor/spawns.yaml"
@@ -71,6 +71,52 @@ class FerryArrivalTests(unittest.TestCase):
             if s["actor_class_id"] in (5900013, 5900014) and s["zone_id"] == 200
         ]
         self.assertCountEqual(fresh, expected)
+
+    def test_known_earlier_class_pairing_is_corrected_without_replacing_ids(self):
+        cur = self.db.cursor()
+        cur.execute("UPDATE actor_spawn_locations SET position_z = 128 WHERE id = 11")
+        cur.execute(
+            "INSERT INTO actor_spawn_locations VALUES "
+            "(21,5900014,'Ferry_Departure_Limsa',200,'',0,0,10,-128,0,0,0),"
+            "(22,5900013,'Ferry_Arrival_Vesper_Bay',200,'',0,0,10,-128,0,0,0)"
+        )
+        cur.execute(
+            "INSERT INTO spawn_actor_replays VALUES (21,1,5144,201,0),(22,1,5145,252,0)"
+        )
+        self.assertTrue(self.migration.needs_to_run(cur))
+        self.migration.migrate(cur, self.db)
+        self.assertEqual(
+            cur.execute(
+                "SELECT id, actor_class_id, position_z FROM actor_spawn_locations ORDER BY id"
+            ).fetchall(),
+            [
+                (11, 5900014, 128),
+                (12, 5900014, 128),
+                (21, 5900013, -128),
+                (22, 5900013, -128),
+            ],
+        )
+        self.assertFalse(self.migration.needs_to_run(cur))
+
+    def test_unreviewed_class_and_deck_pair_is_preserved(self):
+        cur = self.db.cursor()
+        cur.execute(
+            "UPDATE actor_spawn_locations SET actor_class_id = 5900014 WHERE id = 11"
+        )
+        before = self._coasts()
+        with self.assertRaisesRegex(ValueError, "custom ferry coast placement"):
+            self.migration.migrate(cur, self.db)
+        self.assertEqual(self._coasts(), before)
+
+    def test_unreviewed_class_is_preserved(self):
+        cur = self.db.cursor()
+        cur.execute(
+            "UPDATE actor_spawn_locations SET actor_class_id = 5900012 WHERE id = 11"
+        )
+        before = self._coasts()
+        with self.assertRaisesRegex(ValueError, "custom ferry coast placement"):
+            self.migration.migrate(cur, self.db)
+        self.assertEqual(self._coasts(), before)
 
     def test_partial_replay_insert_is_recoverable(self):
         cur = self.db.cursor()

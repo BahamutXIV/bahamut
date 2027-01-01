@@ -239,9 +239,9 @@ class CatalogEnumTests(unittest.TestCase):
         # Each ferry deck must stream its origin and destination coast. Keep
         # the reviewed placement IDs and directions explicit alongside the digest.
         coast_placements = {
-            729: (5900013, "Ferry_Route_Thantonoscea", 128.0),
+            729: (5900014, "Ferry_Route_Thantonoscea", 128.0),
             730: (5900014, "Ferry_Route_Nosceatothan", 128.0),
-            3487: (5900014, "Ferry_Departure_Limsa", -128.0),
+            3487: (5900013, "Ferry_Departure_Limsa", -128.0),
             3488: (5900013, "Ferry_Arrival_Vesper_Bay", -128.0),
         }
         for actor_id, (actor_class_id, name, deck_z) in coast_placements.items():

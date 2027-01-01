@@ -2348,15 +2348,14 @@ using runtime_detail::SelectFishingBait;
             std::optional<protocol::SubPacket> strikePacket;
             if (!secondary)
             {
-                using Motion = protocol::map::GatheringStrikeMotion;
+                using Motion                          = protocol::map::GatheringStrikeMotion;
                 constexpr std::array kMainhandMotions = { Motion::Mainhand1, Motion::Mainhand2, Motion::Mainhand3 };
                 // Retail Logging uses wood (material 1). The client dispatches material 0
                 // to stone; the exact retail Mining variant has not been observed.
                 constexpr std::uint32_t kWoodImpact = 0x680000CBU;
                 constexpr std::uint32_t kRockImpact = 0x6800004BU;
-                const auto motion = kMainhandMotions[(step.consumedToken.sequence - 1) % kMainhandMotions.size()];
-                strikePacket = protocol::map::BuildGatheringStrikePacket(character.id, active.SourceActorId(), motion,
-                                                                         logging ? kWoodImpact : kRockImpact);
+                const auto              motion      = kMainhandMotions[(step.consumedToken.sequence - 1) % kMainhandMotions.size()];
+                strikePacket                        = protocol::map::BuildGatheringStrikePacket(character.id, active.SourceActorId(), motion, logging ? kWoodImpact : kRockImpact);
                 if (!strikePacket)
                 {
                     resetLand();

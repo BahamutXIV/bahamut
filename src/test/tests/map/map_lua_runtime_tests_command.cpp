@@ -4459,13 +4459,13 @@ static void RunLandGatheringProductionCommand(
             BAHAMUT_REQUIRE(strikeResult.Succeeded(), "land strike should resume DummyCommand");
             {
                 const std::uint32_t expectedImpact = logging ? 0x680000CBU : 0x6800004BU;
-                const auto impactCount = std::count_if(strikeResult.clientSends.begin(), strikeResult.clientSends.end(), [&](const auto& packet)
-                                                       {
+                const auto          impactCount    = std::count_if(strikeResult.clientSends.begin(), strikeResult.clientSends.end(), [&](const auto& packet)
+                                                                   {
                                                            return bahamut::protocol::map::IsGatheringStrikePacket(packet) &&
                                                                   ReadUInt32At(packet.payload, 0) == character.id &&
                                                                   ReadUInt32At(packet.payload, 0x28) == candidateActorId &&
                                                                   ReadUInt32At(packet.payload, 0x30) == expectedImpact;
-                                                       });
+                                                                   });
                 CHECK(impactCount == (fillInventory ? 0 : 1));
                 CHECK_FALSE(ContainsOpcode(strikeResult, bahamut::protocol::MapServerOpcode::Unknown0xDA));
             }

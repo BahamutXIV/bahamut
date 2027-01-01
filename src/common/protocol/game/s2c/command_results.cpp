@@ -157,8 +157,7 @@ std::optional<SubPacket> BuildGatheringStrikePacket(
         return std::nullopt;
     }
 
-    auto packet = BuildCommandResultX01Packet(sourceActorId, static_cast<std::uint32_t>(motion), 0,
-                                              CommandResult{ .targetId = nodeActorId, .effectId = impactEffectId });
+    auto packet = BuildCommandResultX01Packet(sourceActorId, static_cast<std::uint32_t>(motion), 0, CommandResult{ .targetId = nodeActorId, .effectId = impactEffectId });
     // The Logging and Harvest frames use these sentinel words and flags, not
     // the zero-filled header and 0x0810 flags of a normal battle result.
     if (!packet || !WriteUInt32At(packet->payload, 0x08, 0xFFFFFFFFU) ||
@@ -185,7 +184,7 @@ bool IsGatheringStrikePacket(const SubPacket& packet)
         return false;
     }
     const std::span<const std::uint8_t> payload(packet.payload);
-    ByteReader flags(payload.subspan(kCommandResultFooterOffset));
+    ByteReader                          flags(payload.subspan(kCommandResultFooterOffset));
     if (flags.ReadUInt16() != kGatheringStrikeFlags)
     {
         return false;

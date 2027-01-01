@@ -1392,6 +1392,24 @@ class DirectPopulationTests(unittest.TestCase):
                     self.assertEqual(spawn["slot_key"], "")
                     self.assertEqual(spawn["level"][0], spawn["level"][1])
 
+    def test_bomb_baron_uses_the_client_identity_and_public_hollow_spawn(self):
+        # xivl-captures:studies/gamerescape-tables/derived/mob-client-crosscheck.csv
+        # Actor 2101610 has display name 3101612; the two numeric tails differ.
+        zone = self.data["zones"]["cassiopeia_hollow"]
+        spawn = next(
+            s for s in zone["spawns"].values() if s.get("unique_id") == "Bomb_Baron"
+        )
+        template = zone["templates"][spawn["template"]]
+        pool = self.data["profiles"][template["pool"]]
+        self.assertEqual(pool["actor_class_id"], 2101610)
+        self.assertEqual((pool["hp_override"], pool["mp_override"]), (29988, 23190))
+        self.assertTrue(pool["is_notorious"])
+        self.assertEqual(spawn["level"], [42, 42])
+        self.assertTrue(template["attributes"]["is_ambient"])
+        self.assertEqual(template["attributes"].get("private_area_name", ""), "")
+        self.assertGreater(template["attributes"]["respawn_time"], 0)
+        self.assertEqual(pool["spell_list_id"], 6004)
+
     def test_authored_values_match_reviewed_population(self):
         # Pin current behavior bindings.
         expected_skill_lists = {
@@ -1511,6 +1529,7 @@ class DirectPopulationTests(unittest.TestCase):
         }
         # Notorious monsters and their spell lists, where every skill on the list works.
         wired_nm_skill_lists = {
+            "bomb_baron": 6004,
             "barometz_3004": 6003,
             "cactuar_jack_3009": 6006,
             "daddy_longlegs_3013": 6008,
@@ -1570,6 +1589,7 @@ class DirectPopulationTests(unittest.TestCase):
                 "kobold_pickman": 3,
                 "gc04_speculator": 4,
                 "spitfire_3101": 6035,
+                "bomb_baron": 6004,
                 "blm0j1_guano_gnat": 96,
                 "mnk0j1_runagate_imp": 97,
                 "pld0j1_wandering_mage": 2,

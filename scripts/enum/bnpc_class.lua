@@ -35,6 +35,7 @@ bahamut.bnpcClass =
     PUGOT                         = 2101508,
     PUROBOROS                     = 2101608,
     BOMB_EMBER                    = 2101609,
+    BOMB_BARON                    = 2101610,
     EVIL_EYE                      = 2101703,
     SMOLENKOS                     = 2101707,
     DODORE                        = 2101710,

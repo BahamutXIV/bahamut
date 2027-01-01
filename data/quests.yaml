@@ -3776,7 +3776,7 @@ quests:
     level: 15
     kind: job_dragoon
     level_req: 35
-    eligibility: {type: class, class_id: 8, secondary_class_id: 2, raw_text: 'Dragoon, Level 35 & Pugilist'}
+    eligibility: {type: class, class_id: 8, secondary_class_id: 2, secondary_level: 15, raw_text: 'Dragoon, Level 35 & Pugilist'}
   '111323':
     id: 111323
     actor_name: Drg0j3

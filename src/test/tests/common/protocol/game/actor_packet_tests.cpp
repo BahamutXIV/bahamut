@@ -54,6 +54,7 @@
 #include "protocol/game/s2c/0x0193_set_control_state.h"
 #include "protocol/game/s2c/0x0195_set_enmity_indicator.h"
 #include "protocol/game/s2c/command_results.h"
+#include "protocol/game/s2c/gathering_strike.h"
 #include "protocol/game/support/lua_params.h"
 #include "protocol/opcodes.h"
 #include "protocol/sub_packet.h"
@@ -940,6 +941,32 @@ TEST_CASE("Command result X00 packet round-trips", "[common][actor-packet]")
     BAHAMUT_REQUIRE(ReadUInt32At(*roundTrip, bahamut::protocol::map::kCommandResultCountOffset) == 0, "CommandResultX00Packet should write zero action count");
     BAHAMUT_REQUIRE(ReadUInt16At(*roundTrip, bahamut::protocol::map::kCommandResultCommandIdOffset) == 0x5566, "CommandResultX00Packet should write command id");
     BAHAMUT_REQUIRE(ReadUInt16At(*roundTrip, bahamut::protocol::map::kCommandResultFooterOffset) == 0x0810, "CommandResultX00Packet should write footer");
+}
+
+TEST_CASE("A gathering impact carries the retail target and presentation header", "[common][actor-packet][gathering-strike]")
+{
+    using namespace bahamut::protocol::map;
+    const auto packet = BuildGatheringStrikePacket(0x100, 0x300, GatheringStrikeMotion::Mainhand2, 0x680000CBU);
+    REQUIRE(packet.has_value());
+    const auto roundTrip = RoundTrip(*packet);
+    REQUIRE(roundTrip.has_value());
+    REQUIRE(IsGatheringStrikePacket(*roundTrip));
+
+    // All fourteen little-endian words of the captured Logging X01 payload,
+    // with fixture source and node substituted for the retail session actors.
+    const std::array<std::uint32_t, 14> expected = {
+        0x100U, 0x14002000U, 0xFFFFFFFFU, 0xFFFFFFFFU, 0x7F7FFFFFU, 0x7F7FFFFFU, 0x7F7FFFFFU, 0x7F7FFFFFU, 1U, 0x08000000U, 0x300U, 0U, 0x680000CBU, 0x100U
+    };
+    REQUIRE(roundTrip->payload.size() == expected.size() * sizeof(std::uint32_t));
+    for (std::size_t i = 0; i < expected.size(); ++i)
+    {
+        CHECK(ReadUInt32At(*roundTrip, i * sizeof(std::uint32_t)) == expected[i]);
+    }
+    CHECK_FALSE(BuildGatheringStrikePacket(0, 0x300, GatheringStrikeMotion::Mainhand2, 0).has_value());
+    CHECK_FALSE(BuildGatheringStrikePacket(0x100, 0, GatheringStrikeMotion::Mainhand2, 0).has_value());
+    const auto ordinary = BuildCommandResultX01Packet(0x100, 0x14002000U, 0, CommandResult{ .targetId = 0x300 });
+    REQUIRE(ordinary.has_value());
+    CHECK_FALSE(IsGatheringStrikePacket(*ordinary));
 }
 
 TEST_CASE("Command result X01 packet round-trips", "[common][actor-packet]")

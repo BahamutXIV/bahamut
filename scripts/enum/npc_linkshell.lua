@@ -22,6 +22,7 @@ bahamut.npcLinkshell =
     CURIOUS_GORGE                = 28,
     PROFESSOR_ERIK               = 29,
     LALAI_THE_ABJECT             = 31,
+    SER_ALBERIC_BALE             = 34,
 }
 
 ---@enum bahamut.npcLs

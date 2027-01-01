@@ -22351,3 +22351,27 @@ pools:
     is_notorious: false
     detection_type: 1
     detection_range: 15
+
+  # xivl-captures:studies/gamerescape-tables/derived/mob-client-crosscheck.csv (Bomb Baron)
+  bomb_baron:
+    id: 32124961
+    actor_class_id: 2101610
+    current_job: 23
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 6004
+    skill_list_id: 6004
+    client_class_path: /Chara/Npc/Monster/Bomb/BombLesserNM
+    hp_override: 29988
+    mp_override: 23190
+    attack_override: 40
+    is_hostile: true
+    is_notorious: true
+    detection_type: 1
+    detection_range: 10
+    modifiers:
+      - {id: 102, value: 100, is_mob_mod: false} # SPELL_INTERRUPT_RESISTANCE

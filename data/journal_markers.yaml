@@ -213,6 +213,7 @@ markers:
 - {id: 11226001, quest_actor_name: Drg0j1, name: ALBERIC, note: Alberic in the Coerthas Central Highlands}
 - {id: 11226002, quest_actor_name: Drg0j1, name: DUTY_ENTRY, note: the duty entry in the East Shroud}
 - {id: 11226003, quest_actor_name: Drg0j1, name: ALBERIC_REPORT, note: the report back to Alberic}
+- {id: 11226101, quest_actor_name: Drg0j2, name: HUNT_AREA, note: 1.23b quest_marker row 11226101 in Cassiopeia Hollow}
 - {id: 11042001, quest_actor_name: Alc200, name: NOMOMO, note: Nomomo and the Mummified Mole in Central Thanalan}
 - {id: 11042003, quest_actor_name: Alc200, name: NOGELOIX, note: Nogeloix inspects the Potent Medication}
 - {id: 11042004, quest_actor_name: Alc200, name: SLYHHIA, note: S'lyhhia takes the medicine}

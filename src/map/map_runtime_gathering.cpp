@@ -18,6 +18,7 @@
 #include "protocol/game/s2c/0x0133_user_data.h"
 #include "protocol/game/s2c/0x0134_set_actor_state.h"
 #include "protocol/game/s2c/game_message_variants.h"
+#include "protocol/game/s2c/gathering_strike.h"
 #include "protocol/game/support/lua_params.h"
 #include "protocol/sub_packet.h"
 #include "quest_journal.h"
@@ -2344,6 +2345,23 @@ using runtime_detail::SelectFishingBait;
                 resetLand();
                 return MakeLandAdvanceResult(step, errorName(step.error));
             }
+            std::optional<protocol::SubPacket> strikePacket;
+            if (!secondary)
+            {
+                using Motion                          = protocol::map::GatheringStrikeMotion;
+                constexpr std::array kMainhandMotions = { Motion::Mainhand1, Motion::Mainhand2, Motion::Mainhand3 };
+                // Retail Logging uses wood (material 1). The client dispatches material 0
+                // to stone; the exact retail Mining variant has not been observed.
+                constexpr std::uint32_t kWoodImpact = 0x680000CBU;
+                constexpr std::uint32_t kRockImpact = 0x6800004BU;
+                const auto              motion      = kMainhandMotions[(step.consumedToken.sequence - 1) % kMainhandMotions.size()];
+                strikePacket                        = protocol::map::BuildGatheringStrikePacket(character.id, active.SourceActorId(), motion, logging ? kWoodImpact : kRockImpact);
+                if (!strikePacket)
+                {
+                    resetLand();
+                    return MakeLandAdvanceResult({}, "strikePresentationFailed");
+                }
+            }
             std::optional<protocol::SubPacket> removePacket;
             if (step.depleted && IsActorStreamed(session, active.SourceActorId()))
             {
@@ -2406,6 +2424,12 @@ using runtime_detail::SelectFishingBait;
                     step.terminal = true;
                     return MakeLandAdvanceResult(step, saveError);
                 }
+            }
+            // A rejected token or failed settlement must not render another impact.
+            // Queue before any node removal so the client can still resolve the target.
+            if (strikePacket)
+            {
+                session.pendingClientSends.push_back(std::move(*strikePacket));
             }
             // Stored only once any award is saved.
             if (secondary && FindOwnedGatherSource(session, active.SourceActorId()) == nullptr)

@@ -442,12 +442,13 @@ TEST_CASE("production mob modifier rows carry the removed table rows", "[map][da
     CHECK(ModifierRows(pools.at("bloodthirsty_wolf").modifiers) == std::vector<ModifierRow>{ { 2, 3, true }, { 3, 3, true }, { 24, 0, true } });
     CHECK(ModifierRows(pools.at("yda").modifiers) == std::vector<ModifierRow>{ { 24, 0, true }, { 49, 1, false } });
     CHECK(ModifierRows(pools.at("papalymo").modifiers) == std::vector<ModifierRow>{ { 24, 0, true }, { 49, 1, false } });
+    CHECK(ModifierRows(pools.at("bomb_baron").modifiers) == std::vector<ModifierRow>{ { 102, 100, false } });
     std::size_t poolRows{};
     for (const auto& entry : pools)
     {
         poolRows += entry.second.modifiers.size();
     }
-    CHECK(poolRows == 22U);
+    CHECK(poolRows == 23U);
 
     std::map<std::uint32_t, std::vector<ModifierRow>> spawnRows;
     for (const auto& zone : population.zones)
@@ -488,14 +489,15 @@ TEST_CASE("Production ambient mob rows carry visible actor class flags and pinne
         CHECK(actorClass->second.propertyFlags == 23);
     }
 
-    constexpr std::array<ExpectedSpawn, 2> expected = { {
+    constexpr std::array<ExpectedSpawn, 3> expected = { {
         { 128232, { 91.262, 44.324, -47.474, 3.090 }, 4, 5, "Chigoe_128_1" },
         { 128611, { 601.105, 44.735, 261.248, 0.000 }, 42, 42, "Nm_Gluttonous_Gertrude_128_1" },
+        { 132344, { 1205.730, -70.500, -1153.130, 0.000 }, 42, 42, "Bomb_Baron" },
     } };
 
     const auto loaded = bahamut::map::QueryAmbientMobs{ population }.GetAmbientMobRows();
     REQUIRE(loaded.Succeeded());
-    CHECK(loaded.rows.size() == 7170U);
+    CHECK(loaded.rows.size() == 7171U);
     for (const ExpectedSpawn& value : expected)
     {
         const auto found = std::find_if(

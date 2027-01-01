@@ -78,6 +78,18 @@ describe('quest journal replies', function()
         expectReply(request(path, 0, {}, 2), { 'requestedData', 'qtmap', 110658, 11065801 })
     end)
 
+    it('returns the original Lance of Fury marker while the hunt is active', function()
+        expectReply(request('scripts/quests/job/drg/02_Lance_of_Fury.lua', 0, {}, 1),
+            { 'requestedData', 'qtmap', 111322, 11226101 })
+    end)
+
+    it('omits the Lance of Fury marker once the hunt is finished', function()
+        local reply = request('scripts/quests/job/drg/02_Lance_of_Fury.lua', 1, {}, 1)
+        assert(reply.count == 4)
+        assert(reply[1] == 'requestedData' and reply[2] == 'qtmap' and reply[3] == 111322)
+        assert(reply[4] == nil)
+    end)
+
     it('flags each held Arms Race contract', function()
         local path = 'scripts/quests/grand_company/immortal_flames/04_Arms_Race.lua'
         local woolvale = bahamut.item.WOOLVALE_ARMS_CONTRACT

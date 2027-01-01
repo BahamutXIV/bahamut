@@ -24,6 +24,7 @@
 #include "protocol/byte_buffer.h"
 #include "protocol/game/s2c/0x013c_command_result_x00.h"
 #include "protocol/game/s2c/0x0193_set_control_state.h"
+#include "protocol/game/s2c/gathering_strike.h"
 #include "protocol/opcodes.h"
 #include "protocol/sub_packet.h"
 #include "session_lifecycle.h"
@@ -890,6 +891,12 @@ void MapRuntime::MirrorPeerVisibleSends(
             visible             = std::search(payload.begin(), payload.end(), kForAll.begin(), kForAll.end()) != payload.end();
         }
         if (!visible)
+        {
+            continue;
+        }
+        // Land points, including private leve copies, are streamed per player.
+        // A nearby peer does not necessarily know the result's target actor.
+        if (protocol::map::IsGatheringStrikePacket(packet))
         {
             continue;
         }

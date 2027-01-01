@@ -198,6 +198,23 @@ After a swing that leaves attempts, `worldMaster` row 40345 sends the count with
 log type 32. The same captures show it for Harvest. Using it for Quarry is an
 inference. No line is sent for a count of zero.
 
+### Mainhand strike presentation
+
+An accepted Log or Mine swing sends a single targeted `CommandResultX01`
+(0x0139). It addresses the node validated by the server. A miss still consumes
+a swing; a rejected step or failed award save must not play another impact.
+The separate generic motion is not needed. Do not mirror the result to a peer
+who may not have the same personal node.
+
+The [observed Logging rows](https://github.com/XIVLegacy/xivl-captures/blob/da54bfcf069cfa9166a20ccccd7483869a19451a/studies/battle-result-backfit/derived/battle-result-rows.csv#L41-L46)
+show three mainhand motions and wood impacts. Bahamut rotates those motions and
+uses the observed wood effect 0x680000CB. The 1.23b [hit dispatcher](https://github.com/XIVLegacy/xivl-decomp/blob/83432830ec5e42961ba875f8ef2c5ed417107a93/docs/actor/hit-damage-schedulers.md)
+routes effect family 13 using material bits 7 through 10. Mining changes wood
+(material 1) to stone (material 0), giving 0x6800004B. This selects the stock
+stone impact; the exact effect variant a retail Mine command used is unknown.
+The wire regression covers the result header and target. It cannot verify
+audible feedback or contact timing in a running client.
+
 ### Obtain lines
 
 A Logging or Harvest yield sends `worldMaster` row 40302 or 40303 with log type

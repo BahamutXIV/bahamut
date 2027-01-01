@@ -6,6 +6,9 @@ meta:
     table: bahamut.bnpcClass
 
 values:
+  # xivl-captures:studies/gamerescape-tables/derived/mob-client-crosscheck.csv
+  BOMB_BARON:
+    id: 2101610
   ESCORT_RING:
     id: 1290003
   BLOODTHIRSTY_WOLF:

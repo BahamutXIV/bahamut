@@ -508,7 +508,7 @@ describe('airship attendant production paths', function()
         return entity, player, npc, played, calls
     end
 
-    it('plays the ferry route-land animations and initializes the idle arrival coast', function()
+    it('plays the deck route-land fdot and fdin only inside their windows', function()
         local expected =
         {
             Ferry_Route_Nosceatothan =
@@ -517,7 +517,7 @@ describe('airship attendant production paths', function()
             },
             Ferry_Route_Thantonoscea =
             {
-                { 0, 'set0' }, { 239, 'set0' }, { 240, 'set0' }, { 359, 'set0' }, { 360, 'fdin' }, { 599, 'fdin' },
+                { 0, nil }, { 239, nil }, { 240, nil }, { 359, nil }, { 360, 'fdin' }, { 599, 'fdin' },
             },
         }
         for name, rows in pairs(expected) do

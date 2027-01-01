@@ -124,40 +124,28 @@ describe('ferry registration production paths', function()
             local attendant, departure, arrival = unpack(route)
             local deck = env.bahamut.ferry.routes[attendant].deck
             assert((deck[3] < 0) == (attendant == GERT))
-            local function check(second, departureOffset, arrivalAnimation, arrivalOffset)
+            local function check(second, expectedActor, clip, offset)
                 local player = { getServerTime = function() return 600000 + second end }
                 local count = 0
                 for _, name in ipairs({ departure, arrival }) do
                     local npc = makeNpc(nil, env.bahamut.ferry.deckZone, name)
-                    local expectedAnimation = name == arrival and arrivalAnimation or (departureOffset and 'fdot')
-                    local expectedOffset = departureOffset
-                    if name == arrival then
-                        expectedOffset = arrivalOffset
-                    end
-
-                    local actorCalls = 0
                     npc.playBgAnimation = function(_self, animation, elapsed, plainFirst)
-                        assert(animation == expectedAnimation and elapsed == expectedOffset)
-                        assert(plainFirst == (expectedOffset and true or nil))
-                        actorCalls = actorCalls + 1
+                        assert(name == expectedActor and animation == clip and elapsed == offset and plainFirst == true)
+                        count = count + 1
                     end
                     entity.onSpawn(player, npc)
-                    assert(actorCalls == (expectedAnimation and 1 or 0), 'unexpected coast count at second ' .. second .. ': ' .. name)
-                    count = count + actorCalls
                 end
 
-                assert(count == (departureOffset and 2 or 1))
+                assert(count == (clip and 1 or 0), 'unexpected coast count at second ' .. second)
             end
 
-            check(0, 240, 'set0')
-            check(212, 28, 'set0')
-            check(239, 1, 'set0')
-            check(240, nil, 'set0')
-            check(300, nil, 'set0')
-            check(359, nil, 'set0')
-            check(360, nil, 'fdin', 0)
-            check(510, nil, 'fdin', 150)
-            check(539, nil, 'fdin', 179)
+            check(0, departure, 'fdot', 240)
+            check(239, departure, 'fdot', 1)
+            check(240)
+            check(359)
+            check(360, arrival, 'fdin', 0)
+            check(510, arrival, 'fdin', 150)
+            check(539, arrival, 'fdin', 179)
         end
     end)
 

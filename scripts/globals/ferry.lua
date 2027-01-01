@@ -101,19 +101,15 @@ function bahamut.ferry.getDockAnimation(actorName, serverTime)
     return 'spin', second - DOCK_HALF_SECONDS
 end
 
--- Returns the route-land animation and optional client offset. An arrival coast starts
--- in its authored idle pose until its approach window opens.
+-- Returns the animation a deck route-land object plays at the given server time and its client
+-- offset, or nil outside its windows. The outbound clip's offset counts down to its window's end.
 function bahamut.ferry.getRouteLandAnimation(actorName, serverTime)
     local clip = bahamut.ferry.visuals.routeLand[actorName]
     local second = serverTime % VISUAL_CYCLE_SECONDS
     if clip == 'fdot' and second < ROUTE_LAND_OUT_END_SECOND then
         return clip, ROUTE_LAND_OUT_END_SECOND - second
-    elseif clip == 'fdin' then
-        if second >= ROUTE_LAND_IN_START_SECOND then
-            return clip, second - ROUTE_LAND_IN_START_SECOND
-        end
-
-        return 'set0'
+    elseif clip == 'fdin' and second >= ROUTE_LAND_IN_START_SECOND then
+        return clip, second - ROUTE_LAND_IN_START_SECOND
     end
 
     return nil
@@ -128,16 +124,11 @@ function bahamut.ferry.playDockAnimation(player, npc)
     end
 end
 
--- Moving clips send the plain animation first, then the scheduler call. The authored
--- idle pose is instantaneous and only needs a plain animation.
+-- A route-land object sends the plain animation first, then the scheduler call.
 function bahamut.ferry.playRouteLandAnimation(player, npc)
     local animation, offset = bahamut.ferry.getRouteLandAnimation(npc.actorName, player:getServerTime())
     if animation ~= nil then
-        if offset == nil then
-            npc:playBgAnimation(animation)
-        else
-            npc:playBgAnimation(animation, offset, true)
-        end
+        npc:playBgAnimation(animation, offset, true)
     end
 end
 

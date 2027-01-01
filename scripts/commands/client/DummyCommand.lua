@@ -256,7 +256,6 @@ function commandObject.onEventStarted(
                 elseif chosenCommand == INPUT_TUTORIAL then
                     sendTutorial(player, harvestJudge, 2)
                 elseif chosenCommand == inputStrike then
-                    player:playAnimation(LAND_ANIMATIONS[math.random(1, #LAND_ANIMATIONS)])
                     -- A missing mining reading counts as half power. A missing angle is a miss.
                     local gaugeValue = tonumber(strikeValue)
                     if commandId == COMMAND_MINE then

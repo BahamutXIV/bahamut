@@ -14,7 +14,7 @@ dofile('scripts/enum/enpc_class.lua')
 dofile('scripts/enum/quest_graphic.lua')
 
 describe('Unfading Scars', function()
-    local questId = 111453
+    local questId = 111323
     local path = 'scripts/quests/job/drg/03_Unfading_Scars.lua'
     local previous
     local quest
@@ -38,7 +38,7 @@ describe('Unfading Scars', function()
                     return options.completed == true
                 end
 
-                assert(id == 111452)
+                assert(id == 111322)
                 return options.prerequisite ~= false
             end,
             getClass = function() return options.class or 8 end,
@@ -93,7 +93,7 @@ describe('Unfading Scars', function()
                 zoneId = bahamut.zone.COERTHAS_CENTRAL_HIGHLANDS,
                 mainSkill = bahamut.classId.PUG,
                 level = 15,
-                completed = { 111452 },
+                completed = { 111322 },
                 gmLevel = 4,
             })
         local function chat(text)

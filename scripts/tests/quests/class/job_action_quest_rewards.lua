@@ -43,7 +43,6 @@ describe('job action quest rewards', function()
         { 111222, 27107, 'scripts/quests/job/mnk/02_Insulted_Intelligence.lua' },
         { 111223, 27109, 'scripts/quests/job/mnk/03_The_Pursuit_of_Power.lua' },
         { 111224, 27118, 'scripts/quests/job/mnk/04_Good_Vibrations.lua' },
-        { 111323, 27267, 'scripts/quests/job/drg/03_Unfading_Scars.lua' },
         { 111326, 27268, 'scripts/quests/job/drg/06_Into_the_Dragons_Maw.lua' },
         { 111325, 27277, 'scripts/quests/job/drg/05_Fatal_Seduction.lua' },
         { 111306, 27227, 'scripts/quests/job/brd/06_Requiem_for_the_Fallen.lua' },

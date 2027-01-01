@@ -3785,7 +3785,7 @@ quests:
     level: 15
     kind: job_dragoon
     level_req: 40
-    eligibility: {type: class, class_id: 8, secondary_class_id: 2, raw_text: 'Dragoon, Level 40 & Pugilist'}
+    eligibility: {type: class, class_id: 8, secondary_class_id: 2, secondary_level: 15, raw_text: 'Dragoon, Level 40 & Pugilist'}
   '111324':
     id: 111324
     actor_name: Drg0j4

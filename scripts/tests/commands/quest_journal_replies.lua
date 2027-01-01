@@ -107,6 +107,18 @@ describe('quest journal replies', function()
         end
     end)
 
+    it('returns the original Unfading Scars marker while the hunt is active', function()
+        expectReply(request('scripts/quests/job/drg/03_Unfading_Scars.lua', 0, {}, 1),
+            { 'requestedData', 'qtmap', 111323, 11226201 })
+    end)
+
+    it('omits the Unfading Scars marker once the hunt is finished', function()
+        local reply = request('scripts/quests/job/drg/03_Unfading_Scars.lua', 1, {}, 1)
+        assert(reply.count == 4)
+        assert(reply[1] == 'requestedData' and reply[2] == 'qtmap' and reply[3] == 111323)
+        assert(reply[4] == nil)
+    end)
+
     it('sends the empty campaign values as separate numbers', function()
         for questId, name in pairs({ [111805] = '05_Burning_Man', [111806] = '06_Know_Your_Enemy' }) do
             expectReply(request('scripts/quests/grand_company/immortal_flames/' .. name .. '.lua', 0, {}),

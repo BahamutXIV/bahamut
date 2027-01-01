@@ -816,6 +816,11 @@ bahamut.journalMarker =
         YOYOBINA2 = 11008107, -- Yoyobina's follow-up talks
     },
 
+    unfadingScars =
+    {
+        SPITFIRE = 11226201, -- 1.23b quest_marker row 11226201
+    },
+
     whispersInTheWood =
     {
         ANAIDJAA = 11000701, -- SEQ_000/005/010/015 public: Anaidjaa at the Oak Atrium counter

@@ -476,3 +476,4 @@ markers:
 - {id: 11026206, quest_actor_name: Cnj306, name: WOLVES, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11026206; CALIBRATION: server phase binding'}
 - {id: 11026207, quest_actor_name: Cnj306, name: INGRAM_RETURN, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11026207; CALIBRATION: server phase binding'}
 - {id: 11026208, quest_actor_name: Cnj306, name: SOILEINE, note: 'xivl-client-data:manifests/tables.json quest_marker.csv row 11026208; CALIBRATION: server phase binding'}
+- {id: 11226201, quest_actor_name: Drg0j3, name: SPITFIRE, note: 1.23b quest_marker row 11226201}

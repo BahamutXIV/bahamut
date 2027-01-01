@@ -355,6 +355,35 @@ describe('quest scene helpers', function()
     end)
 
     describe('offers', function()
+        it('rechecks eligibility when an offer choice resumes before adding the quest', function()
+            local h = newHarness()
+            h.env.getStaticActor = function(name) return name end
+            local step = {}
+            step.actor = function() return step end
+            step.expect = step.actor
+            h.quest.event = function() return step end
+            h.quest.lambda = function(_self, fn) return fn end
+            h.quest.sequence = function(_self, _event, fn) return fn end
+            local eligible = true
+            h.quest.canAcceptQuest = function(player)
+                assert(player == h.player)
+                return eligible
+            end
+            local additions = 0
+            h.player.addQuest = function() additions = additions + 1 end
+            h.player.getQuest = function() return h.activeQuest end
+            h.quest.advanceTo = function() h.log[#h.log + 1] = 'accepted' end
+
+            local resume = h.quest:offerStep('offerEvt', 'Giver')()
+            eligible = false
+            resume(h.player)
+            assert(additions == 0 and #h.log == 0, 'lost eligibility must prevent acceptance')
+
+            eligible = true
+            resume(h.player)
+            assert(additions == 1 and logged(h) == 'accepted')
+        end)
+
         it('keeps the marker and skips onStart when the journal refuses the quest', function()
             local h = newHarness()
             h.env.getStaticActor = function(name) return name end

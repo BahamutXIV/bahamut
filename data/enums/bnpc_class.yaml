@@ -332,3 +332,6 @@ values:
     id: 2100510
   VOIDTONGUE_AHZABB_CHAH:
     id: 2162061
+  # xivl-captures:studies/gamerescape-tables/derived/mob-client-crosscheck.csv
+  SPITFIRE:
+    id: 2106207

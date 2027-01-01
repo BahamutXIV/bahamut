@@ -71,6 +71,7 @@ bahamut.bnpcClass =
     QUEEN_BOLETE                  = 2105915,
     MATURE_FUNGUAR                = 2105916,
     LOST_EWE                      = 2106002,
+    SPITFIRE                      = 2106207,
     SABLETOOTH_SPRIGGAN           = 2106214,
     QIQIRN_SCRAMBLER              = 2106304,
     AMALJAA_GRUNT                 = 2106537,

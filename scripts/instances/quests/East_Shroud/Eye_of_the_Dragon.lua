@@ -9,7 +9,7 @@
 
 local simpleQuestDuty = require('globals/simple_quest_duty')
 
-return simpleQuestDuty(
+local content = simpleQuestDuty(
     {
         name = 'SimpleContentDrg0j101',
         questId = bahamut.quest.job.dragoon.EYE_OF_THE_DRAGON,
@@ -26,3 +26,5 @@ return simpleQuestDuty(
             bahamut.battleNpcSpawn.EAST_SHROUD.CRABFISHER_3,
         },
     })
+
+return content

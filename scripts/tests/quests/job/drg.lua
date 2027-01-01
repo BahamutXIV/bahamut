@@ -598,6 +598,12 @@ describe('Eye of the Dragon', function()
             assert(chunk, 'failed to loadfile ' .. contentPath .. ': ' .. tostring(err))
             setfenv(chunk, env)
             bahamut.test.content.load(env)
+            env.require = function(name)
+                assert(name == 'globals/simple_quest_duty')
+                local duty = assert(loadfile('scripts/globals/simple_quest_duty.lua'))
+                setfenv(duty, env)
+                return duty()
+            end
             local content = chunk()
 
             local starter = { actorId = starterId, dead = false, privateArea = nil, prog = 10, event = '' }

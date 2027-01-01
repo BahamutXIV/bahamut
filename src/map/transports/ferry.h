@@ -48,18 +48,32 @@ struct FerryRoute
     std::uint16_t     arrivalTextId = 0;
 };
 
+// The native coast class identifies its sailing direction, not its animation role.
+enum class FerryVisualRole : std::uint8_t
+{
+    DockPort,
+    DepartureCoast,
+    ArrivalCoast,
+};
+
+struct FerryVisualPlacement
+{
+    std::string     uniqueId;
+    FerryVisualRole role;
+};
+
 // Immutable startup projection of scripts/data/ferry.lua. No native route
 // values are supplied as fallback data.
 class FerryCatalog
 {
 public:
     FerryCatalog(
-        FerrySchedule            schedule,
-        FerryTextIds             text,
-        std::uint32_t            steersmanActorClassId,
-        std::uint32_t            deckZoneId,
-        std::vector<FerryRoute>  routes,
-        std::vector<std::string> visualPlacements = {});
+        FerrySchedule                     schedule,
+        FerryTextIds                      text,
+        std::uint32_t                     steersmanActorClassId,
+        std::uint32_t                     deckZoneId,
+        std::vector<FerryRoute>           routes,
+        std::vector<FerryVisualPlacement> visualPlacements = {});
 
     [[nodiscard]] bool                        Valid() const;
     [[nodiscard]] const FerrySchedule&        Schedule() const noexcept;
@@ -71,16 +85,21 @@ public:
     // The ship whose deck lies on this side of the deck zone's centre line.
     [[nodiscard]] const FerryRoute* RouteForDeckSide(double z) const;
     // True for the dock ship ports and deck route-land objects the ferry animates.
-    [[nodiscard]] bool IsVisualPlacement(std::string_view uniqueId) const;
+    [[nodiscard]] bool                           IsVisualPlacement(std::string_view uniqueId) const;
+    [[nodiscard]] std::optional<FerryVisualRole> VisualRole(std::string_view uniqueId) const;
 
 private:
-    FerrySchedule            schedule_;
-    FerryTextIds             text_;
-    std::uint32_t            steersmanActorClassId_ = 0;
-    std::uint32_t            deckZoneId_            = 0;
-    std::vector<FerryRoute>  routes_;
-    std::vector<std::string> visualPlacements_;
+    FerrySchedule                     schedule_;
+    FerryTextIds                      text_;
+    std::uint32_t                     steersmanActorClassId_ = 0;
+    std::uint32_t                     deckZoneId_            = 0;
+    std::vector<FerryRoute>           routes_;
+    std::vector<FerryVisualPlacement> visualPlacements_;
 };
+
+// Counts the windows of a visual role since the epoch, using the authored
+// 600-second client scheduler cycle (ports: 300, departure: 240, arrival: 360).
+[[nodiscard]] std::int64_t FerryVisualWindow(FerryVisualRole role, std::int64_t seconds);
 
 // The first departure a passenger registering at nowSeconds can still board: a
 // registration inside the cutoff before a departure takes the one after.

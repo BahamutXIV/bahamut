@@ -29,24 +29,10 @@ constexpr std::string_view kFerrySceneEventName = "ferryTravel";
 constexpr std::uint8_t kFerryWaitingSpawnType = 10;
 // The client's pending notice block, answered before the scene's own event starts.
 constexpr std::uint8_t kFerryPendingNoticeType = 55;
-// The dock ship ports and the deck route-land objects replay their animation at these windows.
-// xivl-decomp:docs/resource/ferry-door-schedulers.md, section "Scripted map-object selectors".
-constexpr std::uint32_t kShipPortActorClassId    = 5900011;
-constexpr std::uint32_t kRouteLandInClassId      = 5900013;
-constexpr std::uint32_t kRouteLandOutClassId     = 5900014;
-constexpr std::int64_t  kFerryVisualCycleSeconds = 600;
 // A deck zone-in this soon after a departure hears the casting-off text. One within the first
 // seconds of a cycle is a late arrival of the sailing before, since the departure scene is longer.
 constexpr std::int64_t kFreshSailingSeconds = 60;
 constexpr std::int64_t kLateArrivalSeconds  = 15;
-
-// Counts the animation windows of one class since the epoch. Ports change at second 300 of a
-// cycle, route-land out ends at 240 and route-land in starts at 360, and each restarts at 0.
-std::int64_t FerryVisualWindow(const std::uint32_t actorClassId, const std::int64_t seconds)
-{
-    const std::int64_t boundary = actorClassId == kShipPortActorClassId ? 300 : (actorClassId == kRouteLandOutClassId ? 240 : 360);
-    return (seconds / kFerryVisualCycleSeconds) * 2 + (seconds % kFerryVisualCycleSeconds >= boundary ? 1 : 0);
-}
 
 TransportSceneReceipt MakeFerryReceipt(const MapSession& session, const std::uint32_t attendantActorId, const std::int64_t deadlineMillis)
 {
@@ -312,15 +298,15 @@ void MapRuntimeMovement::ReplayFerryVisuals(const std::uint32_t id, const std::i
         return;
     }
     // The spawn hooks already play the current window.
-    // Replay a class only when its window changes.
-    const std::array<std::uint32_t, 3> classes{ kShipPortActorClassId, kRouteLandOutClassId, kRouteLandInClassId };
-    std::vector<std::uint32_t>         replayed;
-    for (std::size_t index = 0; index != classes.size(); ++index)
+    // Replay a placement only when its authored animation role's window changes.
+    const std::array<FerryVisualRole, 3> roles{ FerryVisualRole::DockPort, FerryVisualRole::DepartureCoast, FerryVisualRole::ArrivalCoast };
+    std::vector<FerryVisualRole>         replayed;
+    for (std::size_t index = 0; index != roles.size(); ++index)
     {
-        const auto window = FerryVisualWindow(classes[index], nowSeconds);
+        const auto window = FerryVisualWindow(roles[index], nowSeconds);
         if (session->ferryVisualPhase[index] >= 0 && session->ferryVisualPhase[index] != window)
         {
-            replayed.push_back(classes[index]);
+            replayed.push_back(roles[index]);
         }
         session->ferryVisualPhase[index] = window;
     }
@@ -331,8 +317,9 @@ void MapRuntimeMovement::ReplayFerryVisuals(const std::uint32_t id, const std::i
     std::vector<std::uint32_t> animated;
     for (const auto& entry : runtime_.scriptActorLookup_->Entries())
     {
-        if (std::find(replayed.begin(), replayed.end(), entry.spawn.actorClassId) != replayed.end() &&
-            catalog->IsVisualPlacement(entry.spawn.uniqueId) && entry.spawn.zoneId == session->zoneId &&
+        const auto role = catalog->VisualRole(entry.spawn.uniqueId);
+        if (role && std::find(replayed.begin(), replayed.end(), *role) != replayed.end() &&
+            entry.spawn.zoneId == session->zoneId &&
             std::find(session->streamedActorIds.begin(), session->streamedActorIds.end(), entry.actorId) != session->streamedActorIds.end())
         {
             animated.push_back(entry.actorId);

@@ -15,13 +15,16 @@
 #include "transports/ferry.h"
 
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
+#include <memory>
 #include <span>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace
@@ -448,6 +451,149 @@ TEST_CASE("Ferry projects the authored catalog", "[map][lua][ferry]")
         // The ship whose deck lies on this side of the centre line owns the route.
         CHECK(catalog->RouteForDeckSide(leg->deck.z) == route);
     }
+}
+
+TEST_CASE("Ferry wakes same-class coast placements in their own role windows", "[map][lua][ferry]")
+{
+    ActiveMapSettingsScope settings;
+    bahamut::lua::LuaHost  host{ std::filesystem::current_path() / "scripts" };
+    REQUIRE(host.StartupSucceeded());
+    LuaHostMapRuntime lua{ host };
+    const auto        catalog = lua.GetFerryCatalog();
+    REQUIRE(catalog);
+    CHECK(catalog->VisualRole("Ferry_Departure_Limsa") == FerryVisualRole::DepartureCoast);
+    CHECK(catalog->VisualRole("Ferry_Route_Nosceatothan") == FerryVisualRole::DepartureCoast);
+    CHECK(catalog->VisualRole("Ferry_Arrival_Vesper_Bay") == FerryVisualRole::ArrivalCoast);
+    CHECK(catalog->VisualRole("Ferry_Route_Thantonoscea") == FerryVisualRole::ArrivalCoast);
+    CHECK(catalog->VisualRole("Limsa_Shipport") == FerryVisualRole::DockPort);
+    CHECK(catalog->VisualRole("Thanalan_Ferry_Shipport") == FerryVisualRole::DockPort);
+    CHECK_FALSE(catalog->IsVisualPlacement("OtherRouteLand"));
+
+    // Use the direction-specific classes: both shores share a class on a deck,
+    // yet the registered placement names have different animation boundaries.
+    struct Coast
+    {
+        std::uint32_t    spawnId;
+        std::string_view name;
+        std::uint32_t    actorClass;
+    };
+
+    const std::array<Coast, 5> deckCoasts{
+        Coast{ 729, "Ferry_Route_Thantonoscea", 5900014 },
+        Coast{ 730, "Ferry_Route_Nosceatothan", 5900014 },
+        Coast{ 3487, "Ferry_Departure_Limsa", 5900013 },
+        Coast{ 3488, "Ferry_Arrival_Vesper_Bay", 5900013 },
+        Coast{ 9999, "OtherRouteLand", 5900013 },
+    };
+    ZoneRegistry zones;
+    REQUIRE(zones.AddZone(MakeZone(kDeckZone, "sea1Cruise01")) == ZoneRegistryError::None);
+    REQUIRE(zones.AddZone(MakeZone(kLimsaZone, "sea0Town01a")) == ZoneRegistryError::None);
+    std::vector<ScriptActorSpawn> spawns;
+    for (const auto& [spawnId, name, actorClass] : deckCoasts)
+    {
+        ScriptActorSpawn spawn;
+        spawn.spawnId      = spawnId;
+        spawn.uniqueId     = name;
+        spawn.actorClassId = actorClass;
+        spawn.zoneId       = kDeckZone;
+        spawns.push_back(std::move(spawn));
+    }
+    ScriptActorSpawn dock;
+    dock.spawnId      = 500;
+    dock.actorClassId = 5900011;
+    dock.uniqueId     = "Limsa_Shipport";
+    dock.zoneId       = kLimsaZone;
+    spawns.push_back(std::move(dock));
+    auto actors = BuildScriptActorLookup(spawns, zones);
+    REQUIRE(actors.Succeeded());
+
+    // Tick the real movement runtime at controlled timestamps and observe
+    // exactly which actor IDs it hands to the spawn-hook Lua boundary. This
+    // avoids relying on getServerTime()'s real wall-clock in a unit test.
+    class RecordingRuntime final : public IMapLuaRuntime
+    {
+    public:
+        explicit RecordingRuntime(std::shared_ptr<const FerryCatalog> catalog)
+        : catalog_(std::move(catalog))
+        {
+        }
+
+        [[nodiscard]] std::shared_ptr<const FerryCatalog> GetFerryCatalog() const override
+        {
+            return catalog_;
+        }
+
+        MapLuaRuntimeStatus CallPlayerHook(MapLuaHookKind, MapSession&, std::uint32_t, std::string_view) override
+        {
+            MapLuaRuntimeStatus status;
+            status.executed = false;
+            return status;
+        }
+
+        MapLuaRuntimeStatus CallActorSpawnHooks(MapSession&, std::uint32_t, std::string_view, std::span<const std::uint32_t> actorIds) override
+        {
+            replayed.assign(actorIds.begin(), actorIds.end());
+            MapLuaRuntimeStatus status;
+            status.executed = false;
+            return status;
+        }
+
+        std::vector<std::uint32_t> replayed;
+
+    private:
+        std::shared_ptr<const FerryCatalog> catalog_;
+    } recording(catalog);
+
+    bahamut::test::PlayerSpec spec;
+    spec.sessionId = 0x201;
+    spec.zoneId    = kDeckZone;
+    spec.position  = kGert.deck;
+    bahamut::tests::harness::ScopedCharacterInterfaceDatabase characterInterface(
+        bahamut::test::MakeTestCharacter(spec));
+    SeededMapRuntime runtime(zones, recording);
+    runtime.SetRetainerRuntime(actors.lookup);
+    REQUIRE(runtime.ProcessSessionBegin({ spec.sessionId, true, 0, 1 }).Succeeded());
+    auto* session = runtime.Sessions().GetSession(spec.sessionId);
+    REQUIRE(session);
+    REQUIRE(session->character);
+    REQUIRE(session->zoneId == kDeckZone);
+    session->zoneInComplete = true;
+    session->pendingZoneIn.reset();
+    session->isLinkDead = false;
+    // No crossing is being tested here; isolate the visual tick.
+    session->ferrySeenZoneIn = session->zoneInArrivalCount;
+    const auto actorId       = [&](const std::string_view name)
+    {
+        const auto* actor = actors.lookup.FindByUniqueId(name);
+        REQUIRE(actor);
+        return actor->actorId;
+    };
+    // Include the unrelated actor and a wrong-zone dock deliberately.
+    session->streamedActorIds.clear();
+    for (const auto& entry : actors.lookup.Entries())
+    {
+        session->streamedActorIds.push_back(entry.actorId);
+    }
+    const auto check = [&](std::int64_t second, std::vector<std::uint32_t> expected)
+    {
+        recording.replayed.clear();
+        runtime.Movement().TickFerryVoyage(spec.sessionId, (kDeparture + second) * 1000);
+        std::sort(recording.replayed.begin(), recording.replayed.end());
+        std::sort(expected.begin(), expected.end());
+        CHECK(recording.replayed == expected);
+    };
+    check(239, {});
+    check(240, { actorId("Ferry_Route_Nosceatothan"), actorId("Ferry_Departure_Limsa") });
+    check(241, {});
+    check(300, {});
+    check(360, { actorId("Ferry_Route_Thantonoscea"), actorId("Ferry_Arrival_Vesper_Bay") });
+    check(361, {});
+    // Unstreamed coasts must not be replayed at the next cycle.
+    std::erase(session->streamedActorIds, actorId("Ferry_Arrival_Vesper_Bay"));
+    check(600, { actorId("Ferry_Route_Nosceatothan"), actorId("Ferry_Departure_Limsa"), actorId("Ferry_Route_Thantonoscea") });
+    // The exact dock name still replays on the port's own half-cycle.
+    session->zoneId = kLimsaZone;
+    check(900, { actorId("Limsa_Shipport") });
 }
 
 TEST_CASE("Ferry registration warps to the pad and waits without a kick", "[map][ferry]")

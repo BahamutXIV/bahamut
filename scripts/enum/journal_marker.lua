@@ -350,6 +350,11 @@ bahamut.journalMarker =
         WELLHEAD_LIFT_LVL3 = 11170506, -- the Wellhead Lift Lvl3 at the airship landing (xivl-client-data:docs/quest-marker-rows.md row 11170506); CALIBRATION: phase binding
     },
 
+    lanceOfFury =
+    {
+        HUNT_AREA = 11226101, -- 1.23b quest_marker row 11226101 in Cassiopeia Hollow
+    },
+
     lawAndTheOrder =
     {
         ILLOFII = 11024201, -- I'llofii's briefing

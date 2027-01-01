@@ -1348,7 +1348,21 @@ templates:
       recast_ms: 0
       cast_type: 0
       despawn_on_condition_loss: true
+  bomb_baron:
+    id: 132344
+    pool: bomb_baron
+    script: bomb_baron
+    attributes:
+      is_ambient: true
+      respawn_time: 180
 spawns:
+  # xivl-captures:studies/elemen-bestiary/derived/nm-spawns.csv (western Cassiopeia Hollow)
+  132344:
+    template: bomb_baron
+    at: [1205.730, -70.500, -1153.130, 0.000]
+    level: [42, 42]
+    unique_id: Bomb_Baron
+    roams: true
   132128:
     template: bomb_39400
     at: [1205.730, -70.500, -1153.130, 0.000]

@@ -138,6 +138,11 @@ function Quest:offerStep(eventName, actorName, ...)
         return self:sequence(
             self:event(eventName, unpack(eventArgs)):actor(getStaticActor(actorName)):expect(1),
             self:lambda(function(acceptingPlayer)
+                -- Eligibility may change while the client is choosing its answer.
+                if self.canAcceptQuest ~= nil and not self.canAcceptQuest(acceptingPlayer) then
+                    return true
+                end
+
                 acceptingPlayer:addQuest(self.questId)
                 if acceptingPlayer:getQuest(self.questId) == nil then
                     return true

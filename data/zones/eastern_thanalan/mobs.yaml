@@ -2993,6 +2993,38 @@ templates:
       cast_type: 0
       despawn_on_condition_loss: true
 
+  amalj_aa_striker:
+    id: 171906
+    pool: amalj_aa_striker
+    script: amalj_aa_striker
+    loot:
+      drops:
+        - {item: BRONZE_AMALJOK, quantity: 1, chance: 5}
+        - {item: BUFFALO_SIRLOIN, quantity: 1, chance: 5}
+        - {item: THANALAN_TEA_LEAVES, quantity: 1, chance: 5}
+        - {item: BUFFALO_MILK, quantity: 1, chance: 5}
+        - {item: SAGOLII_SAGE, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
 spawns:
   171128:
     template: antling_digger_1289
@@ -8505,3 +8537,58 @@ spawns:
     unique_id: Mnk0j1_Runagate_Imp_3
     roams: false
     member: 107
+  # CALIBRATION: positions inside the documented map square.
+  171908:
+    template: amalj_aa_striker
+    at: [2000.000, 256.777, -387.000, 0.000]
+    level: [32, 34]
+    unique_id: Amalj_Aa_Striker_171_1
+    roams: false
+  171909:
+    template: amalj_aa_striker
+    at: [2000.000, 257.779, -319.000, 0.000]
+    level: [32, 34]
+    unique_id: Amalj_Aa_Striker_171_2
+    roams: false
+  171910:
+    template: amalj_aa_striker
+    at: [2034.000, 256.556, -381.000, 0.000]
+    level: [32, 34]
+    unique_id: Amalj_Aa_Striker_171_3
+    roams: false
+  171911:
+    template: amalj_aa_striker
+    at: [2046.000, 261.416, -345.000, 0.000]
+    level: [32, 34]
+    unique_id: Amalj_Aa_Striker_171_4
+    roams: false
+  171912:
+    template: amalj_aa_striker
+    at: [2067.000, 254.516, -393.000, 0.000]
+    level: [32, 34]
+    unique_id: Amalj_Aa_Striker_171_5
+    roams: false
+  171913:
+    template: amalj_aa_striker
+    at: [2074.000, 260.928, -325.000, 0.000]
+    level: [32, 34]
+    unique_id: Amalj_Aa_Striker_171_6
+    roams: false
+  171914:
+    template: amalj_aa_striker
+    at: [2093.000, 254.137, -353.000, 0.000]
+    level: [32, 34]
+    unique_id: Amalj_Aa_Striker_171_7
+    roams: false
+  171915:
+    template: amalj_aa_striker
+    at: [2097.000, 256.400, -301.000, 0.000]
+    level: [32, 34]
+    unique_id: Amalj_Aa_Striker_171_8
+    roams: false
+  171916:
+    template: amalj_aa_striker
+    at: [2099.000, 249.755, -386.000, 0.000]
+    level: [32, 34]
+    unique_id: Amalj_Aa_Striker_171_9
+    roams: false

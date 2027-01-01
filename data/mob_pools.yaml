@@ -2824,7 +2824,7 @@ pools:
     detection_range: 15
   lemur_1125:
     id: 101125
-    actor_class_id: 2100505
+    actor_class_id: 2100512
     current_job: 2
     combat_skill: 1
     combat_delay: 4200
@@ -22375,3 +22375,195 @@ pools:
     detection_range: 10
     modifiers:
       - {id: 102, value: 100, is_mob_mod: false} # SPELL_INTERRUPT_RESISTANCE
+  # CALIBRATION: combat values and skills copied from the aurelia_1232 pool.
+  jetsam_jelly:
+    id: 32124962
+    actor_class_id: 2105409
+    current_job: 23
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 5036
+    client_class_path: /Chara/Npc/Monster/Jellyfish/JellyfishNormalStandard
+    attack_override: 40
+    is_hostile: false
+    is_notorious: false
+    detection_type: 4
+    detection_range: 15
+  # CALIBRATION: combat values and skills copied from the pruned_roselet_1009 pool.
+  mirror_roselet:
+    id: 32124963
+    actor_class_id: 2102708
+    mob_race_id: 1027
+    current_job: 23
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 5023
+    client_class_path: ''
+    attack_override: 40
+    is_hostile: true
+    is_notorious: false
+    detection_type: 4
+    detection_range: 15
+  # CALIBRATION: combat values and skills copied from the fallen_captain_1308 pool.
+  dapper_cadaver:
+    id: 32124964
+    actor_class_id: 2101816
+    current_job: 22
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 0
+    client_class_path: /Chara/Npc/Monster/Livingdead/LivingdeadStandard
+    attack_override: 40
+    is_hostile: true
+    is_notorious: false
+    detection_type: 4
+    detection_range: 15
+  # CALIBRATION: combat values and skills copied from the amalj_aa_scout_1043 pool.
+  amalj_aa_striker:
+    id: 32124965
+    actor_class_id: 2106541
+    mob_race_id: 1065
+    current_job: 2
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 86
+    client_class_path: /Chara/Npc/Monster/Lizardman/LizardmanPugilistStandard
+    attack_override: 40
+    is_hostile: true
+    is_notorious: false
+    detection_type: 0
+    detection_range: 15
+  # CALIBRATION: combat values and skills copied from the black_crow_swashbuckler_1067 pool.
+  serpent_reaver_claw:
+    id: 32124966
+    actor_class_id: 2180301
+    current_job: 3
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 91
+    client_class_path: /Chara/Npc/Monster/Fighter/FighterEnemyGladiatorStandard
+    attack_override: 40
+    is_hostile: true
+    is_notorious: false
+    detection_type: 1
+    detection_range: 15
+  # CALIBRATION: combat values and skills copied from the black_crow_cleaver_1066 pool.
+  serpent_reaver_fin:
+    id: 32124967
+    actor_class_id: 2180302
+    current_job: 4
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 90
+    client_class_path: /Chara/Npc/Monster/Fighter/FighterEnemyMarauderStandard
+    attack_override: 40
+    is_hostile: true
+    is_notorious: false
+    detection_type: 1
+    detection_range: 15
+  # CALIBRATION: combat values and skills copied from the black_crow_archer_1256 pool.
+  serpent_reaver_eye:
+    id: 32124968
+    actor_class_id: 2180303
+    current_job: 7
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 87
+    client_class_path: /Chara/Npc/Monster/Fighter/FighterEnemyArcherStandard
+    attack_override: 40
+    is_hostile: true
+    is_notorious: false
+    detection_type: 1
+    detection_range: 15
+  # CALIBRATION: combat values and skills copied from the black_crow_swashbuckler_1067 pool.
+  stormcry_quartermaster:
+    id: 32124969
+    actor_class_id: 2180210
+    current_job: 3
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 91
+    client_class_path: /Chara/Npc/Monster/Fighter/FighterEnemyGladiatorStandard
+    attack_override: 40
+    is_hostile: true
+    is_notorious: false
+    detection_type: 1
+    detection_range: 15
+  # CALIBRATION: combat values and skills copied from the black_crow_cleaver_1066 pool.
+  stormcry_boatswain:
+    id: 32124970
+    actor_class_id: 2180211
+    current_job: 4
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 90
+    client_class_path: /Chara/Npc/Monster/Fighter/FighterEnemyMarauderStandard
+    attack_override: 40
+    is_hostile: true
+    is_notorious: false
+    detection_type: 1
+    detection_range: 15
+  # CALIBRATION: combat values and skills copied from the black_crow_archer_1256 pool.
+  stormcry_powder_monkey:
+    id: 32124971
+    actor_class_id: 2180212
+    current_job: 7
+    combat_skill: 1
+    combat_delay: 4200
+    combat_dmg_mult: 1
+    aggro_type: 0
+    immunity: 0
+    link_type: 0
+    spell_list_id: 0
+    skill_list_id: 87
+    client_class_path: /Chara/Npc/Monster/Fighter/FighterEnemyArcherStandard
+    attack_override: 40
+    is_hostile: true
+    is_notorious: false
+    detection_type: 1
+    detection_range: 15

@@ -4085,6 +4085,38 @@ templates:
       recast_ms: 0
       cast_type: 0
       despawn_on_condition_loss: true
+  jetsam_jelly:
+    id: 130925
+    pool: jetsam_jelly
+    script: jetsam_jelly
+    loot:
+      drops:
+        - {item: JELLYFISH_CNIDA, quantity: 1, chance: 5}
+        - {item: JELLYFISH_UMBRELLA, quantity: 1, chance: 5}
+        - {item: FINGER_SHRIMP, quantity: 1, chance: 5}
+        - {item: MITER_SHELL, quantity: 1, chance: 5}
+        - {item: SCALLOP_SHELL, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
 spawns:
   # 4 yalms ahead of the Com0l1_Urianger_Trigger post along its rotation, facing it. y adds the
   # navmesh ground rise between the post and this point.
@@ -8210,6 +8242,55 @@ spawns:
     unique_id: Com0l4_Veles
     roams: false
     member: 104
+  # CALIBRATION: positions in and around the documented map square. The cliff edges leave no room to roam.
+  130925:
+    template: jetsam_jelly
+    at: [1560.000, 39.174, -1067.000, 0.000]
+    level: [20, 20]
+    unique_id: Jetsam_Jelly_130_1
+    roams: false
+  130926:
+    template: jetsam_jelly
+    at: [1576.000, 38.890, -982.000, 0.000]
+    level: [20, 20]
+    unique_id: Jetsam_Jelly_130_2
+    roams: false
+  130927:
+    template: jetsam_jelly
+    at: [1578.000, 40.582, -1050.000, 0.000]
+    level: [20, 20]
+    unique_id: Jetsam_Jelly_130_3
+    roams: false
+  130928:
+    template: jetsam_jelly
+    at: [1579.000, 39.604, -1001.000, 0.000]
+    level: [20, 20]
+    unique_id: Jetsam_Jelly_130_4
+    roams: false
+  130929:
+    template: jetsam_jelly
+    at: [1596.000, 45.697, -1033.000, 0.000]
+    level: [20, 20]
+    unique_id: Jetsam_Jelly_130_5
+    roams: false
+  130930:
+    template: jetsam_jelly
+    at: [1607.000, 45.160, -1015.000, 0.000]
+    level: [20, 20]
+    unique_id: Jetsam_Jelly_130_6
+    roams: false
+  130931:
+    template: jetsam_jelly
+    at: [1627.000, 39.944, -1001.000, 0.000]
+    level: [20, 20]
+    unique_id: Jetsam_Jelly_130_7
+    roams: false
+  130932:
+    template: jetsam_jelly
+    at: [1656.000, 46.397, -977.000, 0.000]
+    level: [20, 20]
+    unique_id: Jetsam_Jelly_130_8
+    roams: false
   60941000:
     template: guildleve_10941_aim1_hedgemole_calibration
     at: [1630.000, 60.120, -444.333, 0.000]

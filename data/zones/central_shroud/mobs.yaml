@@ -3628,6 +3628,35 @@ templates:
       allegiance: 1
       hp: 1000
 
+  mirror_roselet:
+    id: 150922
+    pool: mirror_roselet
+    script: mirror_roselet
+    loot:
+      drops:
+        - {item: COTTON_BOLL, quantity: 1, chance: 5}
+        - {item: FLAX, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
 spawns:
   150128:
     template: star_marmot_1000
@@ -8763,6 +8792,37 @@ spawns:
     unique_id: Arc306_Siward
     roams: false
     member: 120
+  # CALIBRATION: positions inside the documented map square.
+  150922:
+    template: mirror_roselet
+    at: [100.000, 16.000, -500.000, 0.000]
+    level: [25, 29]
+    unique_id: Mirror_Roselet_150_1
+    roams: false
+  150923:
+    template: mirror_roselet
+    at: [129.000, 16.583, -547.000, 0.000]
+    level: [25, 29]
+    unique_id: Mirror_Roselet_150_2
+    roams: false
+  150924:
+    template: mirror_roselet
+    at: [135.000, 16.890, -528.000, 0.000]
+    level: [25, 29]
+    unique_id: Mirror_Roselet_150_3
+    roams: false
+  150925:
+    template: mirror_roselet
+    at: [150.000, 16.094, -515.000, 0.000]
+    level: [25, 29]
+    unique_id: Mirror_Roselet_150_4
+    roams: false
+  150926:
+    template: mirror_roselet
+    at: [169.000, 16.624, -510.000, 0.000]
+    level: [25, 29]
+    unique_id: Mirror_Roselet_150_5
+    roams: false
   # Placements, facing and levels use a minimal class-duty layout.
   150910:
     template: cnj306_hungry_dreadwolf

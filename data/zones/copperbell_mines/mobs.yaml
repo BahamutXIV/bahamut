@@ -307,6 +307,35 @@ templates:
       recast_ms: 0
       cast_type: 0
       despawn_on_condition_loss: true
+  dapper_cadaver:
+    id: 178008
+    pool: dapper_cadaver
+    script: dapper_cadaver
+    loot:
+      drops:
+        - {item: IRON_PLATE, quantity: 1, chance: 5}
+        - {item: BRONZE_ARROW, quantity: 1, chance: 5}
+    attributes:
+      private_area_name: ''
+      private_area_level: 0
+      spawn_type: 0
+      animation_id: 0
+      actor_state: 0
+      is_ambient: true
+      spawn_start_hour: 0
+      spawn_end_hour: 0
+      spawn_weather: 0
+      respawn_time: 60
+      hp: 0
+      mp: 0
+      allegiance: 0
+      spell_id: 0
+      spell_damage: 0
+      spell_range: 0.0
+      cast_ms: 0
+      recast_ms: 0
+      cast_type: 0
+      despawn_on_condition_loss: true
 spawns:
   178128:
     template: antling_digger_39300
@@ -2228,3 +2257,10 @@ spawns:
     slot_key: ''
     link_group: ''
     roams: true
+  # CALIBRATION: positions inside the documented map square.
+  178320:
+    template: dapper_cadaver
+    at: [-331.000, 111.192, -112.000, 0.000]
+    level: [45, 45]
+    unique_id: Dapper_Cadaver_178_1
+    roams: false

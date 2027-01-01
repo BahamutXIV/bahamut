@@ -2831,7 +2831,11 @@ private:
     [[nodiscard]] bool ApplyPlayerExperienceWithItems(
         MapRuntimeResult& result, const MapLuaRuntimeStatus& status, const MapLuaRuntimeAction& action, MapSession& ownerSession, const ExperienceItemOutcome& outcome, std::vector<protocol::SubPacket>& inventoryClientSends, InventorySaveResult& resultCode);
 
-    [[nodiscard]] bool                         RecoverGuildleveReward(MapRuntimeResult& result, std::uint32_t sessionId);
+    [[nodiscard]] bool RecoverGuildleveReward(MapRuntimeResult& result, std::uint32_t sessionId);
+    // Saves a completed attempt with its class EXP. A refusal before the save completes it unpaid
+    // and the claim pays. recovery takes reload packets and experienceSends the award's.
+    [[nodiscard]] CharacterSaveResult SaveGuildleveCompletion(
+        std::uint32_t sessionId, CharacterRegionalGuildleve& journal, MapRuntimeResult& recovery, std::vector<protocol::SubPacket>& experienceSends);
     [[nodiscard]] MapLuaGuildleveRewardHandler MakeGuildleveRewardHandlerForSession(
         MapRuntimeResult& result, const MapSession& session, std::uint32_t eventOwner);
 

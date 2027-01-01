@@ -69,7 +69,7 @@ struct TransactionAbort
 
 std::optional<CharacterRegionalGuildleve> DecodeRegionalGuildleve(const db::ResultSet& row)
 {
-    for (const auto field : { "slot", "guildleve_id", "abandoned", "completed", "attempt_state", "attempt_count", "difficulty", "start_time", "completion_time", "aim_num1", "aim_num2", "aim_num3", "aim_num4", "aim_num_now1", "aim_num_now2", "aim_num_now3", "aim_num_now4", "reward_claimed", "reward_gil", "reward_exp", "history_bonus", "clear_seconds" })
+    for (const auto field : { "slot", "guildleve_id", "abandoned", "completed", "attempt_state", "attempt_count", "difficulty", "start_time", "completion_time", "aim_num1", "aim_num2", "aim_num3", "aim_num4", "aim_num_now1", "aim_num_now2", "aim_num_now3", "aim_num_now4", "reward_claimed", "reward_gil", "reward_exp", "history_bonus", "clear_seconds", "exp_paid" })
     {
         if (row.IsNull(field))
         {
@@ -93,10 +93,12 @@ std::optional<CharacterRegionalGuildleve> DecodeRegionalGuildleve(const db::Resu
     value.aimTargets     = { row.Get<std::uint8_t>("aim_num1"), row.Get<std::uint8_t>("aim_num2"), row.Get<std::uint8_t>("aim_num3"), row.Get<std::uint8_t>("aim_num4") };
     value.aimCurrent     = { row.Get<std::uint8_t>("aim_num_now1"), row.Get<std::uint8_t>("aim_num_now2"), row.Get<std::uint8_t>("aim_num_now3"), row.Get<std::uint8_t>("aim_num_now4") };
     value.rewardClaimed  = row.Get<bool>("reward_claimed");
-    value.rewardGil      = row.Get<std::uint32_t>("reward_gil");
-    value.rewardExp      = row.Get<std::uint32_t>("reward_exp");
-    value.historyBonus   = row.Get<std::uint8_t>("history_bonus");
-    value.clearSeconds   = row.Get<std::uint32_t>("clear_seconds");
+    // Another state's flag is stale, so it must not block the next completion's EXP.
+    value.expPaid      = value.state == State::Completed && row.Get<bool>("exp_paid");
+    value.rewardGil    = row.Get<std::uint32_t>("reward_gil");
+    value.rewardExp    = row.Get<std::uint32_t>("reward_exp");
+    value.historyBonus = row.Get<std::uint8_t>("history_bonus");
+    value.clearSeconds = row.Get<std::uint32_t>("clear_seconds");
     if (value.slot >= 8 || value.guildleveId == 0 || value.attemptCount == 0 ||
         value.abandoned != row.Get<bool>("abandoned") || value.completed != row.Get<bool>("completed") ||
         (value.rewardClaimed && value.state != State::Completed))
@@ -113,7 +115,7 @@ std::optional<CharacterRegionalGuildleve> DecodeRegionalGuildleve(const db::Resu
     return value;
 }
 
-CharacterSaveResult SaveRegionalGuildleve(
+CharacterSaveResult SaveRegionalGuildleveInCurrentTransaction(
     std::uint32_t                     characterId,
     const CharacterRegionalGuildleve& guildleve)
 {
@@ -123,138 +125,140 @@ CharacterSaveResult SaveRegionalGuildleve(
         return { CharacterRepositoryError::InvalidRow, {}, 0 };
     }
     CharacterSaveResult workResult;
+    auto                found = db::PreparedStmt(std::string(kFindCharacterRegionalGuildleveForUpdateSql), characterId, guildleve.slot, guildleve.guildleveId);
+    if (found == nullptr)
+    {
+        return MakeQueryFailure("find regional guildleve failed");
+    }
+    if (!found->Next())
+    {
+        return { CharacterRepositoryError::NotFound, {}, 0 };
+    }
+    const auto previous = DecodeRegionalGuildleve(*found);
+    const auto rowId    = found->IsNull("id") ? 0 : found->Get<std::uint32_t>("id");
+    // Completion replaces the accept quote with the final reward and keeps a lowered difficulty.
+    const bool completes = previous && previous->state == State::Active && guildleve.state == State::Completed;
+    const bool starts    = previous && previous->state == State::Accepted && guildleve.state == State::Active;
+    // A start may fill a count the accept lacked, such as an item row that add rules credit.
+    const bool targetsKept = previous && std::equal(previous->aimTargets.begin(), previous->aimTargets.end(), guildleve.aimTargets.begin(), [starts](const auto before, const auto after)
+                                                    {
+                                                        return before == after || (starts && before == 0);
+                                                    });
+    if (!previous || rowId == 0 || found->Next() || previous->attemptCount != guildleve.attemptCount ||
+        !targetsKept || previous->historyBonus != guildleve.historyBonus ||
+        (!completes && (previous->rewardGil != guildleve.rewardGil || previous->rewardExp != guildleve.rewardExp)) ||
+        previous->rewardClaimed != guildleve.rewardClaimed)
+    {
+        return { CharacterRepositoryError::InvalidRow, {}, 0 };
+    }
+    const bool terminal  = guildleve.state == State::Completed || guildleve.state == State::Failed;
+    const bool sameState = previous->state == guildleve.state;
+    if ((!sameState && !starts && !(previous->state == State::Active && terminal)) ||
+        (starts && (guildleve.startTime == 0 || guildleve.completionTime != 0 || guildleve.difficulty > 4)) ||
+        (!starts && !completes && previous->difficulty != guildleve.difficulty) ||
+        (completes && guildleve.difficulty > previous->difficulty) ||
+        (!terminal && !starts && (previous->startTime != guildleve.startTime || previous->completionTime != guildleve.completionTime)) ||
+        (terminal && (guildleve.startTime != 0 || guildleve.completionTime == 0)) ||
+        (terminal && sameState && previous->completionTime != guildleve.completionTime) ||
+        (guildleve.state == State::Completed && guildleve.aimCurrent != guildleve.aimTargets))
+    {
+        return { CharacterRepositoryError::InvalidRow, {}, 0 };
+    }
+    for (std::size_t index = 0; index < guildleve.aimCurrent.size(); ++index)
+    {
+        if (guildleve.aimCurrent[index] < previous->aimCurrent[index] || guildleve.aimCurrent[index] > guildleve.aimTargets[index] ||
+            ((terminal || previous->state != State::Active) && guildleve.aimCurrent[index] != previous->aimCurrent[index]))
+        {
+            return { CharacterRepositoryError::InvalidRow, {}, 0 };
+        }
+    }
+    auto saved = db::PreparedStmt(std::string(kSaveCharacterRegionalGuildleveSql),
+                                  terminal,
+                                  guildleve.state == State::Active || guildleve.state == State::Completed,
+                                  static_cast<std::uint8_t>(guildleve.state),
+                                  guildleve.difficulty,
+                                  guildleve.startTime,
+                                  guildleve.completionTime,
+                                  guildleve.aimTargets[0],
+                                  guildleve.aimTargets[1],
+                                  guildleve.aimTargets[2],
+                                  guildleve.aimTargets[3],
+                                  guildleve.aimCurrent[0],
+                                  guildleve.aimCurrent[1],
+                                  guildleve.aimCurrent[2],
+                                  guildleve.aimCurrent[3],
+                                  guildleve.rewardGil,
+                                  guildleve.rewardExp,
+                                  completes ? guildleve.expPaid : previous->expPaid,
+                                  rowId,
+                                  characterId,
+                                  guildleve.attemptCount);
+    if (saved == nullptr)
+    {
+        return MakeQueryFailure("save regional guildleve failed");
+    }
+    workResult.rowsAffected = saved->RowsAffected();
+    if (completes && guildleve.clearSeconds != 0)
+    {
+        auto cleared = db::PreparedStmt(std::string(kSaveRegionalGuildleveClearSecondsSql), guildleve.clearSeconds, rowId, characterId, guildleve.attemptCount);
+        if (cleared == nullptr)
+        {
+            return MakeQueryFailure("save regional guildleve clear time failed");
+        }
+    }
+    if (!terminal)
+    {
+        return workResult;
+    }
+    auto history = db::PreparedStmt(std::string(kReadPublisherTerminalSql), characterId, guildleve.guildleveId, guildleve.attemptCount);
+    if (history == nullptr)
+    {
+        return MakeQueryFailure("read regional guildleve terminal receipt failed");
+    }
+    if (history->Next())
+    {
+        for (const auto field : { "difficulty", "outcome", "reward_gil", "reward_exp", "claimed" })
+        {
+            if (history->IsNull(field))
+            {
+                return { CharacterRepositoryError::InvalidRow, {}, 0 };
+            }
+        }
+        if (history->Get<std::uint8_t>("difficulty") != guildleve.difficulty ||
+            history->Get<std::uint8_t>("outcome") != static_cast<std::uint8_t>(guildleve.state) ||
+            history->Get<std::uint32_t>("reward_gil") != guildleve.rewardGil || history->Get<std::uint32_t>("reward_exp") != guildleve.rewardExp ||
+            history->Get<bool>("claimed") != guildleve.rewardClaimed || history->Next())
+        {
+            return { CharacterRepositoryError::InvalidRow, {}, 0 };
+        }
+    }
+    else
+    {
+        auto receipt = db::PreparedStmt(std::string(kSavePublisherTerminalSql), characterId, guildleve.guildleveId, guildleve.completionTime, guildleve.completionTime, guildleve.completionTime, guildleve.attemptCount, guildleve.difficulty, static_cast<std::uint8_t>(guildleve.state), guildleve.rewardGil, guildleve.rewardExp, guildleve.rewardClaimed);
+        if (receipt == nullptr || receipt->RowsAffected() != 1)
+        {
+            return MakeQueryFailure("save regional guildleve terminal receipt failed");
+        }
+        workResult.rowsAffected += receipt->RowsAffected();
+    }
+    auto interactionRows = db::PreparedStmt(std::string(kDeleteGuildleveEvidenceSql), characterId, guildleve.guildleveId, guildleve.attemptCount);
+    if (!interactionRows)
+    {
+        return MakeQueryFailure("clean regional guildleve interaction failed");
+    }
+    return workResult;
+}
+
+CharacterSaveResult SaveRegionalGuildleve(
+    std::uint32_t                     characterId,
+    const CharacterRegionalGuildleve& guildleve)
+{
+    CharacterSaveResult workResult;
     const bool          committed = RunTransaction([&]()
                                                    {
-                                              auto found = db::PreparedStmt(std::string(kFindCharacterRegionalGuildleveForUpdateSql), characterId, guildleve.slot, guildleve.guildleveId);
-                                              if (found == nullptr)
+                                              workResult = SaveRegionalGuildleveInCurrentTransaction(characterId, guildleve);
+                                              if (!workResult.Succeeded())
                                               {
-                                                  workResult = MakeQueryFailure("find regional guildleve failed");
-                                                  throw TransactionAbort{};
-                                              }
-                                              if (!found->Next())
-                                              {
-                                                  workResult = { CharacterRepositoryError::NotFound, {}, 0 };
-                                                  throw TransactionAbort{};
-                                              }
-                                              const auto previous = DecodeRegionalGuildleve(*found);
-                                              const auto rowId    = found->IsNull("id") ? 0 : found->Get<std::uint32_t>("id");
-                                              // Completion replaces the accept quote with the final reward and keeps a lowered difficulty.
-                                              const bool completes = previous && previous->state == State::Active && guildleve.state == State::Completed;
-                                              const bool starts    = previous && previous->state == State::Accepted && guildleve.state == State::Active;
-                                              // A start may fill a count the accept lacked, such as an item row that add rules credit.
-                                              const bool targetsKept = previous && std::equal(previous->aimTargets.begin(), previous->aimTargets.end(), guildleve.aimTargets.begin(), [starts](const auto before, const auto after)
-                                                                                              {
-                                                                                                  return before == after || (starts && before == 0);
-                                                                                              });
-                                              if (!previous || rowId == 0 || found->Next() || previous->attemptCount != guildleve.attemptCount ||
-                                                  !targetsKept || previous->historyBonus != guildleve.historyBonus ||
-                                                  (!completes && (previous->rewardGil != guildleve.rewardGil || previous->rewardExp != guildleve.rewardExp)) ||
-                                                  previous->rewardClaimed != guildleve.rewardClaimed)
-                                              {
-                                                  workResult = { CharacterRepositoryError::InvalidRow, {}, 0 };
-                                                  throw TransactionAbort{};
-                                              }
-                                              const bool terminal  = guildleve.state == State::Completed || guildleve.state == State::Failed;
-                                              const bool sameState = previous->state == guildleve.state;
-                                              if ((!sameState && !starts && !(previous->state == State::Active && terminal)) ||
-                                                  (starts && (guildleve.startTime == 0 || guildleve.completionTime != 0 || guildleve.difficulty > 4)) ||
-                                                  (!starts && !completes && previous->difficulty != guildleve.difficulty) ||
-                                                  (completes && guildleve.difficulty > previous->difficulty) ||
-                                                  (!terminal && !starts && (previous->startTime != guildleve.startTime || previous->completionTime != guildleve.completionTime)) ||
-                                                  (terminal && (guildleve.startTime != 0 || guildleve.completionTime == 0)) ||
-                                                  (terminal && sameState && previous->completionTime != guildleve.completionTime) ||
-                                                  (guildleve.state == State::Completed && guildleve.aimCurrent != guildleve.aimTargets))
-                                              {
-                                                  workResult = { CharacterRepositoryError::InvalidRow, {}, 0 };
-                                                  throw TransactionAbort{};
-                                              }
-                                              for (std::size_t index = 0; index < guildleve.aimCurrent.size(); ++index)
-                                              {
-                                                  if (guildleve.aimCurrent[index] < previous->aimCurrent[index] || guildleve.aimCurrent[index] > guildleve.aimTargets[index] ||
-                                                      ((terminal || previous->state != State::Active) && guildleve.aimCurrent[index] != previous->aimCurrent[index]))
-                                                  {
-                                                      workResult = { CharacterRepositoryError::InvalidRow, {}, 0 };
-                                                      throw TransactionAbort{};
-                                                  }
-                                              }
-                                              auto saved = db::PreparedStmt(std::string(kSaveCharacterRegionalGuildleveSql),
-                                                                            terminal,
-                                                                            guildleve.state == State::Active || guildleve.state == State::Completed,
-                                                                            static_cast<std::uint8_t>(guildleve.state),
-                                                                            guildleve.difficulty,
-                                                                            guildleve.startTime,
-                                                                            guildleve.completionTime,
-                                                                            guildleve.aimTargets[0],
-                                                                            guildleve.aimTargets[1],
-                                                                            guildleve.aimTargets[2],
-                                                                            guildleve.aimTargets[3],
-                                                                            guildleve.aimCurrent[0],
-                                                                            guildleve.aimCurrent[1],
-                                                                            guildleve.aimCurrent[2],
-                                                                            guildleve.aimCurrent[3],
-                                                                            guildleve.rewardGil,
-                                                                            guildleve.rewardExp,
-                                                                            rowId,
-                                                                            characterId,
-                                                                            guildleve.attemptCount);
-                                              if (saved == nullptr)
-                                              {
-                                                  workResult = MakeQueryFailure("save regional guildleve failed");
-                                                  throw TransactionAbort{};
-                                              }
-                                              workResult.rowsAffected = saved->RowsAffected();
-                                              if (completes && guildleve.clearSeconds != 0)
-                                              {
-                                                  auto cleared = db::PreparedStmt(std::string(kSaveRegionalGuildleveClearSecondsSql), guildleve.clearSeconds, rowId, characterId, guildleve.attemptCount);
-                                                  if (cleared == nullptr)
-                                                  {
-                                                      workResult = MakeQueryFailure("save regional guildleve clear time failed");
-                                                      throw TransactionAbort{};
-                                                  }
-                                              }
-                                              if (!terminal)
-                                              {
-                                                  return;
-                                              }
-                                              auto history = db::PreparedStmt(std::string(kReadPublisherTerminalSql), characterId, guildleve.guildleveId, guildleve.attemptCount);
-                                              if (history == nullptr)
-                                              {
-                                                  workResult = MakeQueryFailure("read regional guildleve terminal receipt failed");
-                                                  throw TransactionAbort{};
-                                              }
-                                              if (history->Next())
-                                              {
-                                                  for (const auto field : { "difficulty", "outcome", "reward_gil", "reward_exp", "claimed" })
-                                                  {
-                                                      if (history->IsNull(field))
-                                                      {
-                                                          workResult = { CharacterRepositoryError::InvalidRow, {}, 0 };
-                                                          throw TransactionAbort{};
-                                                      }
-                                                  }
-                                                  if (history->Get<std::uint8_t>("difficulty") != guildleve.difficulty ||
-                                                      history->Get<std::uint8_t>("outcome") != static_cast<std::uint8_t>(guildleve.state) ||
-                                                      history->Get<std::uint32_t>("reward_gil") != guildleve.rewardGil || history->Get<std::uint32_t>("reward_exp") != guildleve.rewardExp ||
-                                                      history->Get<bool>("claimed") != guildleve.rewardClaimed || history->Next())
-                                                  {
-                                                      workResult = { CharacterRepositoryError::InvalidRow, {}, 0 };
-                                                      throw TransactionAbort{};
-                                                  }
-                                              }
-                                              else
-                                              {
-                                                  auto receipt = db::PreparedStmt(std::string(kSavePublisherTerminalSql), characterId, guildleve.guildleveId, guildleve.completionTime, guildleve.completionTime, guildleve.completionTime, guildleve.attemptCount, guildleve.difficulty, static_cast<std::uint8_t>(guildleve.state), guildleve.rewardGil, guildleve.rewardExp, guildleve.rewardClaimed);
-                                                  if (receipt == nullptr || receipt->RowsAffected() != 1)
-                                                  {
-                                                      workResult = MakeQueryFailure("save regional guildleve terminal receipt failed");
-                                                      throw TransactionAbort{};
-                                                  }
-                                                  workResult.rowsAffected += receipt->RowsAffected();
-                                              }
-                                              auto interactionRows = db::PreparedStmt(std::string(kDeleteGuildleveEvidenceSql), characterId, guildleve.guildleveId, guildleve.attemptCount);
-                                              if (!interactionRows)
-                                              {
-                                                  workResult = MakeQueryFailure("clean regional guildleve interaction failed");
                                                   throw TransactionAbort{};
                                               }
                                                    });

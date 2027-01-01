@@ -3356,6 +3356,96 @@ bool MapRuntime::ApplyPlayerExperienceWithItems(
     return PublishPlayerExperience(result, status, *session, award, nextCharacter);
 }
 
+CharacterSaveResult MapRuntime::SaveGuildleveCompletion(
+    const std::uint32_t               sessionId,
+    CharacterRegionalGuildleve&       journal,
+    MapRuntimeResult&                 recovery,
+    std::vector<protocol::SubPacket>& experienceSends)
+{
+    // An award is new progress, so a settlement never lifts its ownership check.
+    const SuspendCharacterSessionOwnership enforced(false);
+    MapSession*                            session = sessions_.GetSession(sessionId);
+    if (session == nullptr || !session->character)
+    {
+        return { CharacterRepositoryError::NotFound, {}, 0 };
+    }
+    const auto generation  = session->registrationGeneration;
+    const auto characterId = session->character->id;
+    if (auto& held = session->guildleveExpClass; held.guildleveId != journal.guildleveId || held.attemptCount != journal.attemptCount)
+    {
+        held = { journal.guildleveId, journal.attemptCount, session->character->parameters.mainSkill };
+    }
+    const ClassId classId = session->guildleveExpClass.classId;
+    const auto    reload  = [&]
+    {
+        if (MapSession* live = sessions_.GetSession(sessionId); live && live->registrationGeneration == generation)
+        {
+            live->guildleveRewardReloadPending = true;
+            static_cast<void>(RecoverGuildleveReward(recovery, sessionId));
+        }
+    };
+    // Rows that still differ after a reload leave the EXP to the claim.
+    for (int attempt = 0;; ++attempt)
+    {
+        session = sessions_.GetSession(sessionId);
+        if (session != nullptr && session->registrationGeneration == generation && session->guildleveRewardReloadPending)
+        {
+            static_cast<void>(RecoverGuildleveReward(recovery, sessionId));
+            session = sessions_.GetSession(sessionId);
+        }
+        if (session == nullptr || session->registrationGeneration != generation || !session->character)
+        {
+            return { CharacterRepositoryError::NotFound, {}, 0 };
+        }
+        PendingPlayerExperience      award;
+        std::optional<CharacterCore> nextCharacter;
+        MapRuntimeResult             refused;
+        const MapLuaRuntimeStatus    status{ .sessionId = sessionId, .sessionGeneration = generation, .characterId = characterId };
+        bool                         pays = attempt < 2 && !outerGenericVars_ && journal.rewardExp != 0 && playerExperienceGatesOpen(refused, status, *session, false);
+        if (pays)
+        {
+            CharacterCore earner        = *session->character;
+            earner.parameters.mainSkill = classId;
+            pays                        = PreparePlayerExperience(earner, journal.rewardExp, levelGrowth_ ? &*levelGrowth_ : nullptr, true, award) == PlayerExperienceError::None &&
+                                          PrepareLeveledCharacter(*session->character, award, nextCharacter);
+            award.reward                = true;
+        }
+        bool       stale    = false;
+        bool       replayed = false;
+        const auto saved    = SaveRegionalGuildleveCompletion(
+            characterId, journal, pays ? &*session->character : nullptr, pays ? &award.progress : nullptr, stale, replayed);
+        if (stale)
+        {
+            reload();
+            continue;
+        }
+        if (!saved.save.Succeeded())
+        {
+            // The commit may have landed, so the cached class EXP is unsafe until reloaded.
+            if (pays && saved.outcome == InventorySaveResult::Unknown)
+            {
+                reload();
+            }
+            return saved.save;
+        }
+        if (replayed)
+        {
+            if (journal.expPaid)
+            {
+                reload();
+            }
+        }
+        else if (pays)
+        {
+            // The award is saved, so a publication failure changes nothing durable.
+            MapRuntimeResult published;
+            static_cast<void>(PublishPlayerExperience(published, status, *session, award, nextCharacter));
+            experienceSends = std::move(published.clientSends);
+        }
+        return saved.save;
+    }
+}
+
 bool MapRuntime::PrepareLeveledCharacter(
     const CharacterCore&           character,
     const PendingPlayerExperience& pending,
@@ -3429,7 +3519,8 @@ bool MapRuntime::PublishPlayerExperience(
             return false;
         }
 
-        for (std::uint16_t gainedIdx = static_cast<std::uint16_t>(levelUp.levelsGained);
+        // Placement writes onto the active hotbar, so another class's award equips nothing.
+        for (std::uint16_t gainedIdx = classId == session->character->parameters.mainSkill ? static_cast<std::uint16_t>(levelUp.levelsGained) : std::uint16_t{ 0 };
              gainedIdx > 0;
              --gainedIdx)
         {
@@ -3474,7 +3565,9 @@ bool MapRuntime::PublishPlayerExperience(
             "failed to apply Lua runtime action PlayerAddExp");
         return false;
     }
-    if (!AppendExpEarnedCommandResult(
+    // A claim after a paid completion earns nothing and prints no EXP line.
+    if (!(pending.reward && pending.gain == 0) &&
+        !AppendExpEarnedCommandResult(
             result.clientSends, session->character->id, classId, pending.gain, pending.bonusPercent, session->character->id, pending.reward))
     {
         SetLuaActionFailure(

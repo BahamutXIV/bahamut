@@ -48,6 +48,17 @@ struct GuildleveFactionAward
     const GuildleveFactionAward&        award      = {},
     std::span<const InventoryOperation> itemGrants = {});
 
+// Saves a completed attempt and, with before and experience, its class EXP in the same transaction.
+// stale means the rows no longer match before. replayed means the attempt was already completed,
+// and journal then holds the saved row.
+[[nodiscard]] CharacterTransactionResult SaveRegionalGuildleveCompletion(
+    std::uint32_t                      characterId,
+    CharacterRegionalGuildleve&        journal,
+    const CharacterCore*               before,
+    const CharacterExperienceProgress* experience,
+    bool&                              stale,
+    bool&                              replayed);
+
 // Saves the gather record, then unless the rows already hold it, the items and EXP.
 [[nodiscard]] CharacterTransactionResult SaveGuildleveGatherAward(
     std::uint32_t                      characterId,

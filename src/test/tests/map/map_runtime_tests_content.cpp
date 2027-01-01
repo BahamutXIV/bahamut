@@ -8229,7 +8229,7 @@ void ExerciseGuildleveCampEntry(const std::uint16_t guildleveId, const bool prob
             {
                 progressWritten_ = false;
             }
-            if (query == std::string(bahamut::map::kSaveCharacterRegionalGuildleveSql) && parameters.size() == 19 && result)
+            if (query == std::string(bahamut::map::kSaveCharacterRegionalGuildleveSql) && parameters.size() == 20 && result)
             {
                 if (const auto* state = std::get_if<std::uint8_t>(&parameters[2]); state && *state == 1)
                 {
@@ -11479,7 +11479,7 @@ public:
 
     std::unique_ptr<bahamut::db::ResultSet> Execute(const std::string& query, const std::vector<bahamut::db::BoundValue>& parameters) override
     {
-        if (armed && query == std::string(bahamut::map::kSaveCharacterRegionalGuildleveSql) && parameters.size() == 19)
+        if (armed && query == std::string(bahamut::map::kSaveCharacterRegionalGuildleveSql) && parameters.size() == 20)
         {
             if (const auto* state = std::get_if<std::uint8_t>(&parameters[2]); state && *state == 3)
             {
@@ -11517,9 +11517,9 @@ public:
 
     std::unique_ptr<bahamut::db::ResultSet> Execute(const std::string& query, const std::vector<bahamut::db::BoundValue>& parameters) override
     {
-        if (query == std::string(bahamut::map::kSaveCharacterRegionalGuildleveSql) && parameters.size() == 19)
+        if (query == std::string(bahamut::map::kSaveCharacterRegionalGuildleveSql) && parameters.size() == 20)
         {
-            const auto* character = std::get_if<std::uint32_t>(&parameters[17]);
+            const auto* character = std::get_if<std::uint32_t>(&parameters[18]);
             const auto* state     = std::get_if<std::uint8_t>(&parameters[2]);
             if (character && *character == 0x100)
             {
@@ -11755,6 +11755,298 @@ TEST_CASE("A Guildleve Return keeps a saved completion", "[map][guildleve][lua][
     CHECK_FALSE(session->character->regionalGuildleves.front().rewardClaimed);
     CHECK(SavedAttemptState(0x100, 10863) == 2U);
     CHECK(player.FindDirector("Guildleve/PrivateGLBattleGatherNormal") == 0);
+}
+
+// The 33921 reward EXP rows addressed to one character.
+template <typename Packets>
+std::size_t GuildleveExpRows(const Packets& packets, const std::uint32_t characterId)
+{
+    return static_cast<std::size_t>(std::count_if(packets.begin(), packets.end(), [characterId](const auto& packet)
+                                                  {
+                                                      return packet.opcode == static_cast<std::uint16_t>(bahamut::protocol::MapServerOpcode::CommandResultX01) &&
+                                                             ReadUInt16At(packet.payload, bahamut::protocol::map::kCommandResultX01TextIdOffset) == 33921 &&
+                                                             ReadUInt32At(packet.payload, bahamut::protocol::map::kCommandResultX01TargetIdOffset) == characterId;
+                                                  }));
+}
+
+bool SavedExpPaid(const std::uint32_t characterId, const std::uint16_t guildleveId)
+{
+    const auto row = bahamut::db::PreparedStmt("SELECT exp_paid FROM chara_quest_guildleve_regional WHERE character_id=? AND guildleve_id=?", characterId, guildleveId);
+    REQUIRE(row);
+    REQUIRE(row->Next());
+    return row->Get<bool>("exp_paid");
+}
+
+namespace
+{
+
+// Fails one completion save: either its row update, or the reply to its commit after the server applied it.
+class FailCompletionSave final : public bahamut::db::Database
+{
+public:
+    explicit FailCompletionSave(const bool loseReply)
+    : real_(&bahamut::db::GetDatabase())
+    , loseReply_(loseReply)
+    {
+    }
+
+    std::unique_ptr<bahamut::db::ResultSet> Execute(const std::string& query, const std::vector<bahamut::db::BoundValue>& parameters) override
+    {
+        if (query == std::string(bahamut::map::kSaveCharacterRegionalGuildleveSql) && armed_)
+        {
+            if (const auto* state = std::get_if<std::uint8_t>(&parameters[2]); state && *state == 2)
+            {
+                if (!loseReply_)
+                {
+                    armed_ = false;
+                    fired  = true;
+                    return nullptr;
+                }
+                completing_ = true;
+            }
+        }
+        auto result = real_->Execute(query, parameters);
+        if (query == "COMMIT" && completing_ && armed_)
+        {
+            armed_ = false;
+            fired  = true;
+            bahamut::db::detail::SetLastErrorNumber(2013);
+            return nullptr;
+        }
+        return result;
+    }
+
+    std::string GetVersion() override
+    {
+        return real_->GetVersion();
+    }
+
+    std::string GetDriverVersion() override
+    {
+        return real_->GetDriverVersion();
+    }
+
+    bool fired = false;
+
+private:
+    bahamut::db::Database* real_;
+    bool                   loseReply_;
+    bool                   armed_      = true;
+    bool                   completing_ = false;
+};
+
+} // namespace
+
+TEST_CASE("A completed regional leve pays class EXP once, at completion", "[map][guildleve][lua][database][map-runtime-content]")
+{
+    using namespace bahamut::map;
+    enum class Case
+    {
+        Plain,
+        GateClosed,
+        StaleCache,
+        FailedSave,
+        LostReply,
+        UnsavedRest,
+        Relog,
+        LevelUp
+    };
+    const auto which = GENERATE(Case::Plain, Case::GateClosed, Case::StaleCache, Case::FailedSave, Case::LostReply, Case::UnsavedRest, Case::Relog, Case::LevelUp);
+    INFO("case=" << static_cast<int>(which));
+    bahamut::test::TestApplication app{ bahamut::test::MapStaticDataWithCollectGuildleves() };
+    bahamut::test::TestPlayer      player(app, 0x100);
+    static_cast<void>(EnterBloodshoreGuildleve(app, player, 10863));
+    auto* session = app.Runtime().Sessions().GetSession(0x100);
+    REQUIRE(session);
+    const auto moveTo = [&](const MapContentActorState& actor)
+    {
+        const auto move = BuildPositionUpdatePacket(0x100, static_cast<float>(actor.position.x), static_cast<float>(actor.position.y), static_cast<float>(actor.position.z), static_cast<float>(actor.position.rotation), 2);
+        REQUIRE(move);
+        REQUIRE(ProcessClientPacket(app.Runtime(), *move).Succeeded());
+    };
+    const auto classId  = session->character->parameters.mainSkill;
+    const auto savedExp = [&](const bahamut::ClassId id)
+    {
+        const auto loaded = LoadCharacterCore(0x100);
+        REQUIRE(loaded.Succeeded());
+        return loaded.character->classExperience.GetExperienceForClassId(id).value_or(0);
+    };
+    const auto before      = savedExp(classId);
+    const auto levelBefore = session->character->classLevels.GetLevelForClassId(classId).value_or(1);
+    const auto savedLevel  = [&]()
+    {
+        const auto loaded = LoadCharacterCore(0x100);
+        REQUIRE(loaded.Succeeded());
+        return loaded.character->classLevels.GetLevelForClassId(classId).value_or(1);
+    };
+    const auto gilOf = [](const CharacterCore& character)
+    {
+        const auto*   currency = FindCharacterItemPackage(character, kCharacterItemPackageCurrencyCrystals);
+        std::uint32_t total    = 0;
+        for (const auto& item : currency ? currency->items : decltype(currency->items){})
+        {
+            total += item.itemId == 1000001 ? item.quantity : 0U;
+        }
+        return total;
+    };
+    const auto other       = static_cast<bahamut::ClassId>(bahamut::ClassIdValue<std::uint8_t>(classId) == 3 ? 2 : 3);
+    const auto otherBefore = savedExp(other);
+    const auto placement   = LoadBloodshorePlacement(10863);
+    REQUIRE(placement.interactionSources);
+    const auto&                                                sources = *placement.interactionSources;
+    std::vector<bahamut::test::ClientSendView>                 sends;
+    FailCompletionSave                                         database{ which == Case::LostReply };
+    std::optional<bahamut::db::testing::ScopedDatabaseInstall> install;
+    for (std::size_t index = 0; index < sources.size(); ++index)
+    {
+        const auto& actors = session->contentAreas.front().spawnedActors;
+        const auto  actor  = std::find_if(actors.begin(), actors.end(), [&](const auto& row)
+                                          {
+                                            return row.uniqueId == sources[index].uniqueId;
+                                          });
+        REQUIRE(actor != actors.end());
+        const auto actorId = actor->actorId;
+        moveTo(*actor);
+        static_cast<void>(player.DrainPendingSessionSends());
+        const bool last = index + 1 == sources.size();
+        if (last)
+        {
+            if (which == Case::GateClosed)
+            {
+                session->tonicMedicineRaisePending = true;
+            }
+            if (which == Case::StaleCache)
+            {
+                REQUIRE(session->character->classExperience.SetExperienceForClassId(classId, before + 7));
+            }
+            if (which == Case::UnsavedRest)
+            {
+                // Rested EXP accrued in an inn and not yet saved.
+                session->character->restBonus = 10;
+            }
+            if (which == Case::LevelUp)
+            {
+                // Any award crosses this level and none crosses the next.
+                auto growth = bahamut::tests::harness::MakeTestLevelGrowth();
+
+                growth.entries.at(static_cast<std::size_t>(levelBefore - 1)).expToNext = 1;
+                growth.entries.at(static_cast<std::size_t>(levelBefore)).expToNext     = 1000000;
+                app.Runtime().SetLevelGrowth(growth);
+            }
+            if (which == Case::FailedSave || which == Case::LostReply)
+            {
+                install.emplace(&database);
+            }
+        }
+        const auto talk = player.StartEvent(actorId, "talkDefault", 2);
+        if (last)
+        {
+            sends = talk.clientSends;
+        }
+        else
+        {
+            REQUIRE(talk.succeeded);
+        }
+    }
+    session = app.Runtime().Sessions().GetSession(0x100);
+    REQUIRE(session);
+    if (which == Case::FailedSave || which == Case::LostReply)
+    {
+        REQUIRE(database.fired);
+        CHECK(savedExp(classId) == (which == Case::LostReply ? before + session->character->regionalGuildleves.front().rewardExp : before));
+        // The retry pays the class that was active at the first attempt.
+        session->character->parameters.mainSkill = other;
+        const auto director                      = std::find_if(session->directors.begin(), session->directors.end(), [](const auto& row)
+                                                                {
+                                               return row.guildleve && row.guildleve->pendingTerminalJournal;
+                                                                });
+        REQUIRE(director != session->directors.end());
+        director->guildleve->terminalRetryAtMillis = 0;
+    }
+    player.TickContentUpdate();
+    player.TickEventCoroutines(1000);
+    const auto pending = player.DrainPendingSessionSends().clientSends;
+    sends.insert(sends.end(), pending.begin(), pending.end());
+    session = app.Runtime().Sessions().GetSession(0x100);
+    REQUIRE(session);
+    session->character->parameters.mainSkill = classId;
+    session->tonicMedicineRaisePending       = false;
+    const auto journal                       = session->character->regionalGuildleves.front();
+    REQUIRE(journal.state == CharacterRegionalGuildleve::AttemptState::Completed);
+    REQUIRE(journal.rewardExp != 0);
+    const bool paid = which != Case::GateClosed;
+    CHECK(journal.expPaid == paid);
+    CHECK(SavedExpPaid(0x100, 10863) == paid);
+    const auto completedExp = savedExp(classId);
+    if (which == Case::LevelUp)
+    {
+        CHECK(savedLevel() == levelBefore + 1);
+        CHECK(session->character->classLevels.GetLevelForClassId(classId).value_or(1) == levelBefore + 1);
+        CHECK(GuildleveExpRows(sends, 0x100) == 1);
+    }
+    else
+    {
+        CHECK(completedExp == before + (paid ? journal.rewardExp : 0U));
+    }
+    CHECK(savedExp(other) == otherBefore);
+    CHECK(session->character->classExperience.GetExperienceForClassId(classId).value_or(0) == savedExp(classId));
+    if (which == Case::UnsavedRest)
+    {
+        CHECK(session->character->restBonus == 10);
+        const auto rested = LoadCharacterCore(0x100);
+        REQUIRE(rested.Succeeded());
+        CHECK(rested.character->restBonus == 10);
+    }
+    if (which == Case::Plain)
+    {
+        const auto notice = std::find_if(sends.begin(), sends.end(), [](const auto& packet)
+                                         {
+                                             const auto view = bahamut::test::ReadGameMessage(packet);
+                                             return view && view->textId == 50023;
+                                         });
+        REQUIRE(notice != sends.end());
+        CHECK(GuildleveExpRows(sends, 0x100) == 1);
+        CHECK(GuildleveExpRows(std::vector<bahamut::test::ClientSendView>(notice, sends.end()), 0x100) == 1);
+    }
+
+    const auto& spawned = session->contentAreas.front().spawnedActors;
+    const auto  point   = std::find_if(spawned.begin(), spawned.end(), [](const auto& actor)
+                                       {
+                                        return actor.actorClassId == 1200040;
+                                       });
+    REQUIRE(point != spawned.end());
+    const auto pointId = point->actorId;
+    moveTo(*point);
+    if (which == Case::Relog)
+    {
+        // The claim works from what the database holds.
+        const auto loaded = LoadCharacterCore(0x100);
+        REQUIRE(loaded.Succeeded());
+        session->character->regionalGuildleves  = loaded.character->regionalGuildleves;
+        session->character->classExperience     = loaded.character->classExperience;
+        session->character->classLevels         = loaded.character->classLevels;
+        session->character->itemPackages        = loaded.character->itemPackages;
+        session->character->restBonus           = loaded.character->restBonus;
+        session->character->restBonusCheckpoint = loaded.character->restBonusCheckpoint;
+        CHECK(session->character->regionalGuildleves.front().expPaid);
+    }
+    const auto gilBefore = gilOf(*session->character);
+    const auto claim     = player.StartEvent(pointId, "talkDefault", 2);
+    REQUIRE(claim.succeeded);
+    session = app.Runtime().Sessions().GetSession(0x100);
+    REQUIRE(session);
+    CHECK(session->character->regionalGuildleves.front().rewardClaimed);
+    CHECK(savedExp(classId) == (paid ? completedExp : before + journal.rewardExp));
+    CHECK(gilOf(*session->character) == gilBefore + journal.rewardGil);
+    if (which == Case::LevelUp)
+    {
+        CHECK(savedLevel() == levelBefore + 1);
+    }
+    CHECK(GuildleveExpRows(claim.clientSends, 0x100) == (paid ? 0U : 1U));
+
+    // A retried attempt starts unpaid.
+    REQUIRE(bahamut::db::PreparedStmt(std::string(kRetryPublisherRegionalSql), std::uint16_t{ 2 }, journal.aimTargets[0], journal.aimTargets[1], journal.aimTargets[2], journal.aimTargets[3], journal.rewardGil, journal.rewardExp, 0x100U, std::uint16_t{ 10863 }));
+    CHECK_FALSE(SavedExpPaid(0x100, 10863));
 }
 
 namespace
@@ -12530,8 +12822,13 @@ TEST_CASE("Guildleve party kills share the saved aims and completion", "[map][gu
     CHECK(owner->character->regionalGuildleves.front().state == CharacterRegionalGuildleve::AttemptState::Completed);
     CHECK(entrant->character->regionalGuildleves.front().state == CharacterRegionalGuildleve::AttemptState::Completed);
     CHECK(SavedAttemptState(member.SessionId(), 10862) == 2U);
-    // A linked member reads the completion notice on its own session.
-    CHECK(bahamut::test::HasGameMessage(member.DrainPendingSessionSends().clientSends, 50023));
+    // A linked member reads the completion notice and its EXP on its own session.
+    const auto memberSends = member.DrainPendingSessionSends().clientSends;
+    CHECK(bahamut::test::HasGameMessage(memberSends, 50023));
+    CHECK(GuildleveExpRows(memberSends, member.SessionId()) == 1);
+    CHECK(GuildleveExpRows(leader.DrainPendingSessionSends().clientSends, member.SessionId()) == 0);
+    CHECK(SavedExpPaid(leader.SessionId(), 10862));
+    CHECK(SavedExpPaid(member.SessionId(), 10862));
     // Both earn the same stars, clear time and link bonus. Only the member's bonus leve adds
     // 20 percent.
     const auto& led    = owner->character->regionalGuildleves.front();
@@ -14206,8 +14503,8 @@ TEST_CASE("Guildleve Fieldcraft reserves gathering sources per party member", "[
             CHECK(entrant->character->regionalGuildleves.front().state == CharacterRegionalGuildleve::AttemptState::Completed);
             CHECK(SavedAttemptState(member.SessionId(), guildleveId) == 2U);
         }
-        // A member without the leve is paid the helper share when the run completes.
-        const auto completedExp = afterExp + (eligible ? 0U : HelperShareExp(*owner));
+        // Completion pays a linked member its own reward and any other member the helper share.
+        const auto completedExp = afterExp + (eligible ? entrant->character->regionalGuildleves.front().rewardExp : HelperShareExp(*owner));
         const auto retried      = LoadCharacterCore(member.SessionId());
         REQUIRE(retried.Succeeded());
         CHECK(retried.character->classExperience.GetExperienceForClassId(classId).value_or(0) == completedExp);
@@ -14720,7 +15017,9 @@ TEST_CASE("Guildleve Fieldcraft native party gathers interleave across receipt r
             CHECK(placementCount() == 1);
             leader.TickContentUpdate();
             CHECK(placementCount() == 0);
-            // The helper without the leve is paid its share when the run completes.
+            // Completion pays the leve holders their reward and the helper its share.
+            expectedExp[0] += owner->character->regionalGuildleves.front().rewardExp;
+            expectedExp[1] += entrant->character->regionalGuildleves.front().rewardExp;
             expectedExp[2] += HelperShareExp(*owner);
             checkExperience();
             for (auto* player : { &leader, &member })
@@ -14806,7 +15105,9 @@ TEST_CASE("Guildleve Fieldcraft native party gathers interleave across receipt r
         CHECK(owner->character->regionalGuildleves.front().completionTime == completedAt);
         CHECK(owner->character->regionalGuildleves.front().aimCurrent == seeded.aimTargets);
         CHECK((database.completionSaves == std::array<std::size_t, 2>{ 1, 1 }));
-        // The helper without the leve is paid its share when the run completes.
+        // Completion pays the leve holders their reward and the helper its share.
+        expectedExp[0] += owner->character->regionalGuildleves.front().rewardExp;
+        expectedExp[1] += entrant->character->regionalGuildleves.front().rewardExp;
         expectedExp[2] += HelperShareExp(*owner);
         if (unresolvedOwner)
         {

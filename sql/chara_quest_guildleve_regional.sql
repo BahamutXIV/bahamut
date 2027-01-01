@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS `chara_quest_guildleve_regional` (
   `reward_exp` int unsigned NOT NULL DEFAULT 0,
   `history_bonus` tinyint unsigned NOT NULL DEFAULT 0 COMMENT 'percent a history bonus leve adds to its reward',
   `clear_seconds` int unsigned NOT NULL DEFAULT 0 COMMENT 'run duration of a completed attempt',
+  `exp_paid` tinyint(1) unsigned NOT NULL DEFAULT 0 COMMENT 'class EXP was paid at completion',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_guildleve_regional_slot` (`character_id`,`slot`),
   UNIQUE KEY `uq_guildleve_regional_identity` (`character_id`,`guildleve_id`)

@@ -22,7 +22,7 @@ namespace bahamut::map
 {
 
 inline constexpr std::string_view kFindCharacterRegionalGuildleveForUpdateSql =
-    "SELECT id, slot, guildleve_id, abandoned, completed, attempt_state, attempt_count, difficulty, start_time, completion_time, aim_num1, aim_num2, aim_num3, aim_num4, aim_num_now1, aim_num_now2, aim_num_now3, aim_num_now4, reward_claimed, reward_gil, reward_exp, history_bonus, clear_seconds "
+    "SELECT id, slot, guildleve_id, abandoned, completed, attempt_state, attempt_count, difficulty, start_time, completion_time, aim_num1, aim_num2, aim_num3, aim_num4, aim_num_now1, aim_num_now2, aim_num_now3, aim_num_now4, reward_claimed, reward_gil, reward_exp, history_bonus, clear_seconds, exp_paid "
     "FROM chara_quest_guildleve_regional "
     "WHERE character_id = ? AND slot = ? AND guildleve_id = ? FOR UPDATE";
 
@@ -30,7 +30,7 @@ inline constexpr std::string_view kSaveCharacterRegionalGuildleveSql =
     "UPDATE chara_quest_guildleve_regional "
     "SET abandoned = ?, completed = ?, attempt_state = ?, difficulty = ?, "
     "start_time = ?, completion_time = ?, aim_num1 = ?, aim_num2 = ?, aim_num3 = ?, aim_num4 = ?, "
-    "aim_num_now1 = ?, aim_num_now2 = ?, aim_num_now3 = ?, aim_num_now4 = ?, reward_gil = ?, reward_exp = ? "
+    "aim_num_now1 = ?, aim_num_now2 = ?, aim_num_now3 = ?, aim_num_now4 = ?, reward_gil = ?, reward_exp = ?, exp_paid = ? "
     "WHERE id = ? AND character_id = ? AND attempt_count = ?";
 
 inline constexpr std::string_view kSaveRegionalGuildleveClearSecondsSql =
@@ -125,6 +125,11 @@ struct GuildleveInteractionItemReceipt
     std::uint32_t characterId, const CharacterRegionalGuildleve& quote, std::span<const std::uint8_t> stageAimSlots, std::uint32_t deadlineUtc);
 
 [[nodiscard]] CharacterSaveResult SaveRegionalGuildleve(
+    std::uint32_t                     characterId,
+    const CharacterRegionalGuildleve& guildleve);
+
+// SaveRegionalGuildleve for a caller that owns the transaction.
+[[nodiscard]] CharacterSaveResult SaveRegionalGuildleveInCurrentTransaction(
     std::uint32_t                     characterId,
     const CharacterRegionalGuildleve& guildleve);
 inline constexpr std::string_view kRecordGuildleveRosterItemSql =
@@ -251,7 +256,7 @@ inline constexpr std::string_view kDeletePublisherOfferSql =
 inline constexpr std::string_view kInsertPublisherRegionalSql =
     "INSERT INTO chara_quest_guildleve_regional (character_id, slot, guildleve_id, aim_num1, aim_num2, aim_num3, aim_num4, reward_gil, reward_exp, attempt_count) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 inline constexpr std::string_view kRetryPublisherRegionalSql =
-    "UPDATE chara_quest_guildleve_regional SET abandoned = 0, completed = 0, attempt_state = 0, attempt_count = ?, difficulty = 0, start_time = 0, completion_time = 0, aim_num1 = ?, aim_num2 = ?, aim_num3 = ?, aim_num4 = ?, aim_num_now1 = 0, aim_num_now2 = 0, aim_num_now3 = 0, aim_num_now4 = 0, reward_claimed = 0, reward_gil = ?, reward_exp = ?, history_bonus = 0, clear_seconds = 0 WHERE character_id = ? AND guildleve_id = ?";
+    "UPDATE chara_quest_guildleve_regional SET abandoned = 0, completed = 0, attempt_state = 0, attempt_count = ?, difficulty = 0, start_time = 0, completion_time = 0, aim_num1 = ?, aim_num2 = ?, aim_num3 = ?, aim_num4 = ?, aim_num_now1 = 0, aim_num_now2 = 0, aim_num_now3 = 0, aim_num_now4 = 0, reward_claimed = 0, reward_gil = ?, reward_exp = ?, history_bonus = 0, clear_seconds = 0, exp_paid = 0 WHERE character_id = ? AND guildleve_id = ?";
 inline constexpr std::string_view kSavePublisherHistoryBonusSql =
     "UPDATE chara_quest_guildleve_regional SET history_bonus = ? WHERE character_id = ? AND slot = ? AND guildleve_id = ? AND attempt_count = ?";
 

@@ -19,6 +19,80 @@
 namespace bahamut::map
 {
 
+namespace
+{
+
+// Experience persistence writes every class and the rested pool, so a copy behind the rows must not save.
+// Rested EXP accrues live and is saved later, so only a larger saved pool marks the copy stale.
+bool savedExperienceMoved(const CharacterCore& current, const CharacterCore& before)
+{
+    if (current.restBonus > before.restBonus || current.restBonusCheckpoint > before.restBonusCheckpoint)
+    {
+        return true;
+    }
+    for (unsigned int classId = 0; classId <= 255; ++classId)
+    {
+        const auto id = ClassIdFromValue(classId);
+        if (current.classExperience.GetExperienceForClassId(id) != before.classExperience.GetExperienceForClassId(id) ||
+            current.classLevels.GetLevelForClassId(id) != before.classLevels.GetLevelForClassId(id))
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+} // namespace
+
+CharacterTransactionResult SaveRegionalGuildleveCompletion(
+    std::uint32_t                      characterId,
+    CharacterRegionalGuildleve&        journal,
+    const CharacterCore*               before,
+    const CharacterExperienceProgress* experience,
+    bool&                              stale,
+    bool&                              replayed)
+{
+    using State     = CharacterRegionalGuildleve::AttemptState;
+    stale           = false;
+    replayed        = false;
+    const bool pays = before != nullptr && experience != nullptr;
+    return RunCharacterTransaction(characterId, [&]() -> CharacterSaveResult
+                                   {
+                                       auto found = db::PreparedStmt(std::string(kFindCharacterRegionalGuildleveForUpdateSql), characterId, journal.slot, journal.guildleveId);
+                                       if (!found)
+                                       {
+                                           return MakeQueryFailure("find regional guildleve failed");
+                                       }
+                                       if (found->Next())
+                                       {
+                                           // An earlier commit whose reply was lost owns the reward and the EXP flag.
+                                           if (const auto saved = DecodeRegionalGuildleve(*found); saved && saved->state == State::Completed && journal.state == State::Completed &&
+                                                                                                   saved->attemptCount == journal.attemptCount && saved->completionTime == journal.completionTime)
+                                           {
+                                               journal  = *saved;
+                                               replayed = true;
+                                               return {};
+                                           }
+                                       }
+                                       journal.expPaid = pays;
+                                       auto completed  = SaveRegionalGuildleveInCurrentTransaction(characterId, journal);
+                                       if (!completed.Succeeded() || !pays)
+                                       {
+                                           return completed;
+                                       }
+                                       const auto loaded = LoadCharacterCore(characterId);
+                                       if (!loaded.Succeeded() || savedExperienceMoved(*loaded.character, *before))
+                                       {
+                                           stale = true;
+                                           return { CharacterRepositoryError::TransactionFailed, {}, 0 };
+                                       }
+                                       auto applied       = *experience;
+                                       applied.checkpoint = std::max(applied.checkpoint, before->restBonusCheckpoint);
+                                       const auto written = SaveExperienceProgressInCurrentTransaction(std::span{ &applied, std::size_t{ 1 } });
+                                       return written.Succeeded() ? completed : written;
+                                   });
+}
+
 CharacterSaveResult SaveLocalGuildleveTerminal(std::uint32_t                              characterId,
                                                const LocalGuildleveTerminalReceipt&       expected,
                                                std::span<const MapLuaLocalGuildleveEntry> definitions,
@@ -808,7 +882,7 @@ CharacterSaveResult SaveItemChangesWithGuildleveReward(
                                                     savedResult->attemptCount != quote.attemptCount || savedResult->rewardGil != quote.rewardGil ||
                                                     savedResult->rewardExp != quote.rewardExp || savedResult->difficulty != quote.difficulty ||
                                                     savedResult->completionTime != quote.completionTime || savedResult->aimTargets != quote.aimTargets ||
-                                                    savedResult->aimCurrent != quote.aimCurrent)
+                                                    savedResult->aimCurrent != quote.aimCurrent || savedResult->expPaid != quote.expPaid)
                                                 {
                                                     reject();
                                                 }
@@ -842,24 +916,12 @@ CharacterSaveResult SaveItemChangesWithGuildleveReward(
                                                     return { loaded.error, {}, 0 };
                                                 }
                                                 const auto& current = *loaded.character;
-                                                if (current.parameters.mainSkill != beforeCharacter.parameters.mainSkill ||
-                                                    current.restBonus != beforeCharacter.restBonus || current.restBonusCheckpoint > beforeCharacter.restBonusCheckpoint)
+                                                if (current.parameters.mainSkill != beforeCharacter.parameters.mainSkill || savedExperienceMoved(current, beforeCharacter))
                                                 {
                                                     reject();
                                                 }
                                                 // Login and normal ticks advance this live clock without changing rested EXP.
                                                 // The same claim transaction persists the forward checkpoint; a stale one cannot overwrite it.
-                                                // Experience persistence writes all classes; fence every preserved
-                                                // class as well as the one receiving this attempt's reward.
-                                                for (unsigned int classId = 0; classId <= 255; ++classId)
-                                                {
-                                                    const auto id = ClassIdFromValue(classId);
-                                                    if (current.classExperience.GetExperienceForClassId(id) != beforeCharacter.classExperience.GetExperienceForClassId(id) ||
-                                                        current.classLevels.GetLevelForClassId(id) != beforeCharacter.classLevels.GetLevelForClassId(id))
-                                                    {
-                                                        reject();
-                                                    }
-                                                }
                                                 const auto* before = FindCharacterItemPackage(beforeCharacter, kCharacterItemPackageCurrencyCrystals);
                                                 const auto* now    = FindCharacterItemPackage(current, kCharacterItemPackageCurrencyCrystals);
                                                 if (!before || !now || before->items.size() != now->items.size())

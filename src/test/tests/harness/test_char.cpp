@@ -663,7 +663,7 @@ bool TestChar::InsertStateRows() noexcept
     for (const bahamut::map::CharacterRegionalGuildleve& guildleve : character_.regionalGuildleves)
     {
         if (!ExecuteQuery(
-                "INSERT INTO chara_quest_guildleve_regional (character_id, slot, guildleve_id, abandoned, completed, attempt_state, attempt_count, difficulty, start_time, completion_time, aim_num1, aim_num2, aim_num3, aim_num4, aim_num_now1, aim_num_now2, aim_num_now3, aim_num_now4, reward_claimed, reward_gil, reward_exp, history_bonus, clear_seconds) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO chara_quest_guildleve_regional (character_id, slot, guildleve_id, abandoned, completed, attempt_state, attempt_count, difficulty, start_time, completion_time, aim_num1, aim_num2, aim_num3, aim_num4, aim_num_now1, aim_num_now2, aim_num_now3, aim_num_now4, reward_claimed, reward_gil, reward_exp, history_bonus, clear_seconds, exp_paid) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 characterId_,
                 guildleve.slot,
                 guildleve.guildleveId,
@@ -686,7 +686,8 @@ bool TestChar::InsertStateRows() noexcept
                 guildleve.rewardGil,
                 guildleve.rewardExp,
                 guildleve.historyBonus,
-                guildleve.clearSeconds))
+                guildleve.clearSeconds,
+                guildleve.expPaid))
         {
             return SetError("database character fixture could not insert regional guildleve");
         }

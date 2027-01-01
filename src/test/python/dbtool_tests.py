@@ -3060,6 +3060,44 @@ class DbToolTests(unittest.TestCase):
         )
         self.assertIn("`clear_seconds` int unsigned NOT NULL DEFAULT 0", sql)
 
+    def test_exp_paid_migration_adds_the_column_once_without_backfill(self) -> None:
+        module = dbtool.LoadMigrationModule(
+            REPO_ROOT / "tools" / "migrations" / "052_regional_guildleve_exp_paid.py"
+        )
+
+        class _Cursor:
+            def __init__(self) -> None:
+                self.columns = {"clear_seconds"}
+                self.written: list[str] = []
+                self.row = None
+
+            def execute(self, query: str, params=()) -> None:
+                if "information_schema.columns" in query:
+                    self.row = (1,) if params[1] in self.columns else None
+                elif "information_schema.tables" in query:
+                    self.row = (1,)
+                else:
+                    self.written.append(query)
+                    self.columns.add("exp_paid")
+
+            def fetchone(self):
+                return self.row
+
+        cursor = _Cursor()
+        self.assertTrue(module.check_preconditions(cursor))
+        self.assertTrue(module.needs_to_run(cursor))
+        module.migrate(cursor, None)
+        self.assertEqual(len(cursor.written), 1)
+        self.assertIn("ADD COLUMN `exp_paid`", cursor.written[0])
+        self.assertIn("DEFAULT 0", cursor.written[0])
+        self.assertIn("AFTER `clear_seconds`", cursor.written[0])
+        self.assertFalse(module.needs_to_run(cursor))
+
+        sql = (REPO_ROOT / "sql" / "chara_quest_guildleve_regional.sql").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("`exp_paid` tinyint(1) unsigned NOT NULL DEFAULT 0", sql)
+
     def test_zone_ward_flag_migration_marks_the_seeded_wards_once(self) -> None:
         module = dbtool.LoadMigrationModule(
             REPO_ROOT / "tools" / "migrations" / "029_zone_ward_flag.py"

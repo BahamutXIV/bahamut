@@ -643,6 +643,7 @@ MapSessionPlan MapSessionContainer::ApplySessionBegin(
         session.pendingGuildleveHelperGather = reservation->pendingGuildleveHelperGather;
         session.nextDolSessionSequence       = reservation->nextDolSessionSequence;
         session.guildleveItemReloadPending   = reservation->guildleveItemReloadPending;
+        session.guildleveExpClass            = reservation->guildleveExpClass;
         session.backgroundCoroutineWait      = reservation->backgroundCoroutineWait;
         // A command's timer cannot outlive its client event; the teardown callback releases it on the
         // old session, so the replacement carries only the duty's own waiter.

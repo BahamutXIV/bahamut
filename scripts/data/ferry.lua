@@ -87,8 +87,8 @@ bahamut.ferry.exits =
 -- Where Lorhzant sets a passenger down after his talk.
 bahamut.ferry.lorhzantExit = { -804.137, 8.000, 240.982, 1.563 }
 
--- Placement names of the animated dock ship ports and deck route-land objects, with the
--- route-land layout. The animation windows follow the client scheduler.
+-- Both coasts supply both clips. The same coast recedes on one deck and approaches
+-- the other, so each placement selects the clip for its own direction of travel.
 -- xivl-decomp:docs/resource/ferry-door-schedulers.md, section "Scripted map-object selectors".
 bahamut.ferry.visuals =
 {
@@ -99,7 +99,11 @@ bahamut.ferry.visuals =
     },
     routeLand =
     {
-        Ferry_Route_Nosceatothan = 5145,
-        Ferry_Route_Thantonoscea = 5144,
+        -- From Lower Decks (z < 0).
+        Ferry_Departure_Limsa = 'fdot',
+        Ferry_Arrival_Vesper_Bay = 'fdin',
+        -- From Vesper Bay (z > 0). Keep the original placement names.
+        Ferry_Route_Nosceatothan = 'fdot',
+        Ferry_Route_Thantonoscea = 'fdin',
     },
 }

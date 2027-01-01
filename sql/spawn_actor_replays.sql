@@ -226,3 +226,5 @@ INSERT INTO `spawn_actor_replays` VALUES (3186, 1, 414, 2661, 0);
 INSERT INTO `spawn_actor_replays` VALUES (3223, 1, 496, 456, 0);
 INSERT INTO `spawn_actor_replays` VALUES (3224, 1, 321, 2937, 0);
 INSERT INTO `spawn_actor_replays` VALUES (3429, 1, 321, 2952, 0);
+INSERT INTO `spawn_actor_replays` VALUES (3487, 1, 5144, 201, 0);
+INSERT INTO `spawn_actor_replays` VALUES (3488, 1, 5145, 252, 0);

@@ -219,10 +219,10 @@ class CatalogEnumTests(unittest.TestCase):
                 )
             )
 
-        self.assertEqual(len(rows), 2445)
+        self.assertEqual(len(rows), 2447)
         self.assertEqual(
             digest.hexdigest(),
-            "e54c15d8e8b7548433bda889d14c1c17cde14fb2fd0290ea41b0eb6e38341836",
+            "44f2d907825c345abafe130a2e2d78732a1807e3f49b7884f3de6563c9d3998a",
         )
         rotations = {
             3226: 2.474,
@@ -235,6 +235,35 @@ class CatalogEnumTests(unittest.TestCase):
         for actor_id, rotation in rotations.items():
             with self.subTest(actor_id=actor_id):
                 self.assertEqual(rows_by_id[actor_id][9], rotation)
+
+        # Each ferry deck must stream its origin and destination coast. Keep
+        # the reviewed placement IDs and directions explicit alongside the digest.
+        coast_placements = {
+            729: (5900013, "Ferry_Route_Thantonoscea", 128.0),
+            730: (5900014, "Ferry_Route_Nosceatothan", 128.0),
+            3487: (5900014, "Ferry_Departure_Limsa", -128.0),
+            3488: (5900013, "Ferry_Arrival_Vesper_Bay", -128.0),
+        }
+        for actor_id, (actor_class_id, name, deck_z) in coast_placements.items():
+            with self.subTest(actor_id=actor_id):
+                self.assertEqual(
+                    rows_by_id[actor_id],
+                    (
+                        actor_id,
+                        actor_class_id,
+                        name,
+                        200,
+                        "",
+                        0,
+                        0.0,
+                        10.0,
+                        deck_z,
+                        0.0,
+                        0,
+                        0,
+                        None,
+                    ),
+                )
 
     def test_sql_aliases_match_canonical_enums(self) -> None:
         class_document = yaml.safe_load(

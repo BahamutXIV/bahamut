@@ -134,6 +134,7 @@ describe('ferry registration production paths', function()
                     if name == arrival then
                         expectedOffset = arrivalOffset
                     end
+
                     local actorCalls = 0
                     npc.playBgAnimation = function(_self, animation, elapsed, plainFirst)
                         assert(animation == expectedAnimation and elapsed == expectedOffset)
@@ -144,6 +145,7 @@ describe('ferry registration production paths', function()
                     assert(actorCalls == (expectedAnimation and 1 or 0), 'unexpected coast count at second ' .. second .. ': ' .. name)
                     count = count + actorCalls
                 end
+
                 assert(count == (departureOffset and 2 or 1))
             end
 

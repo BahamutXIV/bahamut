@@ -15,6 +15,8 @@ dofile('scripts/enum/game_message.lua')
 dofile('scripts/enum/message_type.lua')
 dofile('scripts/enum/actor_id.lua')
 dofile('scripts/enum/bnpc_class.lua')
+dofile('scripts/enum/npc_linkshell.lua')
+dofile('scripts/enum/action.lua')
 dofile('scripts/data/instance_routes.lua')
 dofile('scripts/data/company_field_posts.lua')
 dofile('scripts/globals/interaction/quest_items.lua')
@@ -91,6 +93,18 @@ describe('quest journal replies', function()
             expectReply(request(path, 2, case.held),
                 { 'requestedData', 'qtdata', 111804, 2, case.flags[1], case.flags[2], case.flags[3], 0, 0 })
         end
+    end)
+
+    it('returns the original Unfading Scars marker while the hunt is active', function()
+        expectReply(request('scripts/quests/job/drg/03_Unfading_Scars.lua', 0, {}, 1),
+            { 'requestedData', 'qtmap', 111323, 11226201 })
+    end)
+
+    it('omits the Unfading Scars marker once the hunt is finished', function()
+        local reply = request('scripts/quests/job/drg/03_Unfading_Scars.lua', 1, {}, 1)
+        assert(reply.count == 4)
+        assert(reply[1] == 'requestedData' and reply[2] == 'qtmap' and reply[3] == 111323)
+        assert(reply[4] == nil)
     end)
 
     it('sends the empty campaign values as separate numbers', function()

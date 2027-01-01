@@ -679,6 +679,19 @@ TEST_CASE("Map runtime starts a BG animation part way in for a late viewer", "[m
     BAHAMUT_REQUIRE(HasOpcode(both.clientSends[1], bahamut::protocol::MapServerOpcode::RunEventFunction), "runtime paired bg animation should then call the scheduler");
 }
 
+TEST_CASE("Map runtime sends a route-land idle pose without a midstream scheduler call", "[map][map-runtime-actor-lifecycle][ferry]")
+{
+    PrimedMapRuntime          primed(MakeCharacter());
+    bahamut::map::MapRuntime& runtime = primed.runtime;
+
+    const bahamut::map::EventRuntimeResult result = runtime.PlayBGAnimation(0x100, 0x300, "set0");
+    BAHAMUT_REQUIRE(result.Succeeded(), "ferry idle pose should succeed");
+    BAHAMUT_REQUIRE(result.clientSends.size() == 1, "ferry idle pose is an instantaneous timeline");
+    BAHAMUT_REQUIRE(HasOpcode(result.clientSends[0], bahamut::protocol::MapServerOpcode::PlayBGAnimation), "ferry idle pose should send only the BG animation");
+    BAHAMUT_REQUIRE(result.clientSends[0].header.sourceId == 0x300, "ferry idle pose should address its coast actor");
+    BAHAMUT_REQUIRE(PayloadMatchesString(result.clientSends[0], 0x00, "set0"), "ferry idle pose should preserve the exact four-byte alias");
+}
+
 TEST_CASE("Map runtime rejects a BG animation without an actor", "[map][map-runtime-actor-lifecycle]")
 {
     PrimedMapRuntime          primed(MakeCharacter());

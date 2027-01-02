@@ -201,6 +201,25 @@ TEST_CASE("Class hotbar only places learned job actions", "[map][map-runtime-bat
                                 }));
 }
 
+TEST_CASE("Hotbar places a granted action of the shared class", "[map][map-runtime-battle-command]")
+{
+    using namespace bahamut::map;
+    constexpr std::uint32_t kFingerprints = 29742;
+    CommandAcquisition      acquisition;
+    acquisition.availabilityIndex.Add(bahamut::ClassIdFromValue(200), 18, kFingerprints, 0);
+    auto character                 = MakeCharacter();
+    character.parameters.mainSkill = bahamut::ClassId::Min;
+    character.classLevels.min      = 50;
+    INFO("The class level alone grants nothing");
+    CHECK_FALSE(IsActionAcquired(character, acquisition, kFingerprints));
+    character.acquiredCommands = { kFingerprints };
+    CHECK(IsActionAcquired(character, acquisition, kFingerprints));
+    CHECK(IsActionSourceCompatible(character, acquisition, kFingerprints));
+    INFO("A Disciple of War holds no action of the shared class");
+    character.parameters.mainSkill = bahamut::ClassId::Gla;
+    CHECK_FALSE(IsActionSourceCompatible(character, acquisition, kFingerprints));
+}
+
 TEST_CASE("Non-job grant does not publish job flags", "[map][map-runtime-battle-command]")
 {
     using namespace bahamut::map;

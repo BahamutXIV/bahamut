@@ -163,6 +163,9 @@ std::size_t CommandAcquisition::Size() const noexcept
     return entries_.size();
 }
 
+// The class_job of an action the Disciples of the Hand or Land share. It has no level of its own.
+constexpr ClassId kSharedClassId = ClassIdFromValue(200);
+
 bool IsAdditionalAction(
     const CharacterCore&      character,
     const CommandAcquisition& acquisition,
@@ -201,7 +204,7 @@ bool IsActionAcquired(
     {
         return true;
     }
-    if (requirement->classId == kNoClassId)
+    if (requirement->classId == kNoClassId || requirement->classId == kSharedClassId)
     {
         return std::ranges::find(character.acquiredCommands, commandId) != character.acquiredCommands.end();
     }
@@ -226,6 +229,10 @@ bool IsActionSourceCompatible(
     }
     const auto    requirement = *acquisition.availabilityIndex.RequirementFor(commandId);
     const ClassId source      = requirement.classId;
+    if (source == kSharedClassId)
+    {
+        return IsDiscipleOfHandOrLand(character.parameters.mainSkill);
+    }
     for (const auto& policy : kCharacterJobPolicies)
     {
         if (source == policy.jobId)

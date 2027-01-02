@@ -83,7 +83,6 @@ end
 -- xivl-decomp:docs/resource/ferry-door-schedulers.md, section "Scripted map-object selectors".
 local VISUAL_CYCLE_SECONDS = 600
 local DOCK_HALF_SECONDS = 300
-local ROUTE_LAND_OUT_LAYOUT = 5145
 local ROUTE_LAND_OUT_END_SECOND = 240
 local ROUTE_LAND_IN_START_SECOND = 360
 
@@ -105,18 +104,12 @@ end
 -- Returns the animation a deck route-land object plays at the given server time and its client
 -- offset, or nil outside its windows. The outbound clip's offset counts down to its window's end.
 function bahamut.ferry.getRouteLandAnimation(actorName, serverTime)
-    local layout = bahamut.ferry.visuals.routeLand[actorName]
-    if layout == nil then
-        return nil
-    end
-
+    local clip = bahamut.ferry.visuals.routeLand[actorName]
     local second = serverTime % VISUAL_CYCLE_SECONDS
-    if layout == ROUTE_LAND_OUT_LAYOUT then
-        if second < ROUTE_LAND_OUT_END_SECOND then
-            return 'fdot', ROUTE_LAND_OUT_END_SECOND - second
-        end
-    elseif second >= ROUTE_LAND_IN_START_SECOND then
-        return 'fdin', second - ROUTE_LAND_IN_START_SECOND
+    if clip == 'fdot' and second < ROUTE_LAND_OUT_END_SECOND then
+        return clip, ROUTE_LAND_OUT_END_SECOND - second
+    elseif clip == 'fdin' and second >= ROUTE_LAND_IN_START_SECOND then
+        return clip, second - ROUTE_LAND_IN_START_SECOND
     end
 
     return nil

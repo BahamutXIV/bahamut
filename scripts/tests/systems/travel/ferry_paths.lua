@@ -113,6 +113,42 @@ describe('ferry registration production paths', function()
         return loadScript(path, env), env
     end
 
+    it('shows the departing coast and then the destination coast on each ferry crossing', function()
+        local entity, env = loadNpc('scripts/actor_templates/mapobj/MapObjShipRouteLand.lua', newCalls())
+        local routes =
+        {
+            { GERT,    'Ferry_Departure_Limsa',    'Ferry_Arrival_Vesper_Bay' },
+            { SYLVIEL, 'Ferry_Route_Nosceatothan', 'Ferry_Route_Thantonoscea' },
+        }
+        for _, route in ipairs(routes) do
+            local attendant, departure, arrival = unpack(route)
+            local deck = env.bahamut.ferry.routes[attendant].deck
+            assert((deck[3] < 0) == (attendant == GERT))
+            local function check(second, expectedActor, clip, offset)
+                local player = { getServerTime = function() return 600000 + second end }
+                local count = 0
+                for _, name in ipairs({ departure, arrival }) do
+                    local npc = makeNpc(nil, env.bahamut.ferry.deckZone, name)
+                    npc.playBgAnimation = function(_self, animation, elapsed, plainFirst)
+                        assert(name == expectedActor and animation == clip and elapsed == offset and plainFirst == true)
+                        count = count + 1
+                    end
+                    entity.onSpawn(player, npc)
+                end
+
+                assert(count == (clip and 1 or 0), 'unexpected coast count at second ' .. second)
+            end
+
+            check(0, departure, 'fdot', 240)
+            check(239, departure, 'fdot', 1)
+            check(240)
+            check(359)
+            check(360, arrival, 'fdin', 0)
+            check(510, arrival, 'fdin', 150)
+            check(539, arrival, 'fdin', 179)
+        end
+    end)
+
     it('registers from Gert and Sylviel without changing zone or sending a scene', function()
         for _, classId in ipairs({ GERT, SYLVIEL }) do
             local calls = newCalls()

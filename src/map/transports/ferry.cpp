@@ -39,12 +39,12 @@ std::int64_t latestDeparture(const FerrySchedule& schedule, const std::int64_t n
 } // namespace
 
 FerryCatalog::FerryCatalog(
-    FerrySchedule            schedule,
-    FerryTextIds             text,
-    std::uint32_t            steersmanActorClassId,
-    std::uint32_t            deckZoneId,
-    std::vector<FerryRoute>  routes,
-    std::vector<std::string> visualPlacements)
+    FerrySchedule                     schedule,
+    FerryTextIds                      text,
+    std::uint32_t                     steersmanActorClassId,
+    std::uint32_t                     deckZoneId,
+    std::vector<FerryRoute>           routes,
+    std::vector<FerryVisualPlacement> visualPlacements)
 : schedule_(schedule)
 , text_(text)
 , steersmanActorClassId_(steersmanActorClassId)
@@ -78,6 +78,21 @@ bool FerryCatalog::Valid() const
             route.destinationZoneId == deckZoneId_ || route.departureScene.empty() || route.arrivalTextId == 0 ||
             !finitePosition(route.waiting) || !finitePosition(route.deck) || !finitePosition(route.landing) ||
             (index != 0 && routes_[index - 1].attendantActorClassId == route.attendantActorClassId))
+        {
+            return false;
+        }
+    }
+    for (std::size_t index = 0; index < visualPlacements_.size(); ++index)
+    {
+        const auto& placement = visualPlacements_[index];
+        if (placement.uniqueId.empty() ||
+            (placement.role != FerryVisualRole::DockPort &&
+             placement.role != FerryVisualRole::DepartureCoast &&
+             placement.role != FerryVisualRole::ArrivalCoast) ||
+            std::any_of(visualPlacements_.begin(), visualPlacements_.begin() + index, [&placement](const FerryVisualPlacement& other)
+                        {
+                            return other.uniqueId == placement.uniqueId;
+                        }))
         {
             return false;
         }
@@ -121,7 +136,25 @@ const FerryRoute* FerryCatalog::Route(const std::uint32_t attendantActorClassId)
 
 bool FerryCatalog::IsVisualPlacement(const std::string_view uniqueId) const
 {
-    return std::find(visualPlacements_.begin(), visualPlacements_.end(), uniqueId) != visualPlacements_.end();
+    return VisualRole(uniqueId).has_value();
+}
+
+std::optional<FerryVisualRole> FerryCatalog::VisualRole(const std::string_view uniqueId) const
+{
+    const auto found = std::find_if(visualPlacements_.begin(), visualPlacements_.end(), [uniqueId](const FerryVisualPlacement& placement)
+                                    {
+                                        return placement.uniqueId == uniqueId;
+                                    });
+    return found == visualPlacements_.end() ? std::nullopt : std::optional{ found->role };
+}
+
+// xivl-decomp:docs/resource/ferry-door-schedulers.md, "Scripted map-object selectors".
+std::int64_t FerryVisualWindow(const FerryVisualRole role, const std::int64_t seconds)
+{
+    constexpr std::int64_t cycle    = 600;
+    const std::int64_t     boundary = role == FerryVisualRole::DockPort ? 300 : role == FerryVisualRole::DepartureCoast ? 240
+                                                                                                                        : 360;
+    return (seconds / cycle) * 2 + (seconds % cycle >= boundary ? 1 : 0);
 }
 
 const FerryRoute* FerryCatalog::RouteForDeckSide(const double z) const

@@ -716,7 +716,7 @@ INSERT INTO `actor_spawn_locations` VALUES (721, 1000071, 'Bertennant', 155, '',
 INSERT INTO `actor_spawn_locations` VALUES (722, 1001433, 'Ulta', 155, '', 0, 192.070, -0.850, -1159.970, 0.780, 0, 1015, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (723, 1001432, 'Mathye', 155, '', 0, 179.560, 2.750, -1144.660, -2.970, 0, 1041, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (724, 1000951, 'Lonsygg', 155, '', 0, 162.790, -1.480, -1153.320, 1.940, 0, 0, NULL);
-INSERT INTO `actor_spawn_locations` VALUES (729, 5900013, 'Ferry_Route_Thantonoscea', 200, '', 0, 0.000, 10.000, -128.000, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (729, 5900014, 'Ferry_Route_Thantonoscea', 200, '', 0, 0.000, 10.000, 128.000, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (730, 5900014, 'Ferry_Route_Nosceatothan', 200, '', 0, 0.000, 10.000, 128.000, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (731, 1280001, 'Limsa_Aetheryte', 230, '', 0, -395.100, 42.500, 337.120, 0.000, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (732, 1280002, 'Camp_Beardedrock_Aetheryte', 128, '', 0, 29.970, 45.830, -35.470, 0.000, 0, 0, NULL);
@@ -2462,3 +2462,5 @@ INSERT INTO `actor_spawn_locations` VALUES (3465, 1500251, 'Monh_Mujuuk', 170, '
 INSERT INTO `actor_spawn_locations` VALUES (3466, 1500240, 'Daimbert', 128, '', 0, 15.180, 45.870, -38.200, 1.390, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3467, 1500253, 'Jeantremont', 129, '', 0, -1793.600, 62.430, -955.200, -1.500, 0, 0, NULL);
 INSERT INTO `actor_spawn_locations` VALUES (3468, 1500263, 'Baynard', 171, '', 0, 1355.610, 255.530, -228.560, 2.026, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3487, 5900013, 'Ferry_Departure_Limsa', 200, '', 0, 0.000, 10.000, -128.000, 0.000, 0, 0, NULL);
+INSERT INTO `actor_spawn_locations` VALUES (3488, 5900013, 'Ferry_Arrival_Vesper_Bay', 200, '', 0, 0.000, 10.000, -128.000, 0.000, 0, 0, NULL);

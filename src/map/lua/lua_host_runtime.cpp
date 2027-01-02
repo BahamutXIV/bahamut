@@ -347,9 +347,10 @@ std::shared_ptr<const FerryCatalog> readFerryCatalog(lua::LuaHost& host)
         }
         routes.push_back({ *actorClass, *origin, *scene, *waiting, *deck, *dest, *landing, static_cast<std::uint16_t>(*arrival) });
     }
-    // The animated placements are the keys of the visuals tables.
-    std::vector<std::string> placements;
-    sol::object              visualsObject = catalog["visuals"];
+    // Coast classes encode the sailing direction. Keep the animation role from
+    // the authored placement, so the native tick replays its own window.
+    std::vector<FerryVisualPlacement> placements;
+    sol::object                       visualsObject = catalog["visuals"];
     if (visualsObject.get_type() == sol::type::table)
     {
         sol::table visuals = visualsObject.as<sol::table>();
@@ -366,7 +367,29 @@ std::shared_ptr<const FerryCatalog> readFerryCatalog(lua::LuaHost& host)
                 {
                     return {};
                 }
-                placements.push_back(entry.first.as<std::string>());
+                const bool dock = std::string_view(group) == "shipPorts";
+                if (dock)
+                {
+                    if (entry.second.get_type() != sol::type::boolean || !entry.second.as<bool>())
+                    {
+                        return {};
+                    }
+                    placements.push_back({ entry.first.as<std::string>(), FerryVisualRole::DockPort });
+                }
+                else
+                {
+                    if (entry.second.get_type() != sol::type::string)
+                    {
+                        return {};
+                    }
+                    const auto clip = entry.second.as<std::string>();
+                    if (clip != "fdot" && clip != "fdin")
+                    {
+                        return {};
+                    }
+                    placements.push_back({ entry.first.as<std::string>(),
+                                           clip == "fdot" ? FerryVisualRole::DepartureCoast : FerryVisualRole::ArrivalCoast });
+                }
             }
         }
     }
